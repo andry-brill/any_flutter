@@ -8,21 +8,16 @@ class StraightSideEnd extends SideEnd {
   const StraightSideEnd({required super.trim});
 
   @override
-  StraightSideEnd copyWith({double? trim}) =>
-      StraightSideEnd(trim: trim ?? this.trim);
+  StraightSideEnd copyWith({double? trim}) => StraightSideEnd(trim: trim ?? this.trim);
 
   @override
   bool get requiresClipping => false;
 
   @override
-  List<CornerSegment> buildSegments(SideFrame frame) =>
-      [CornerSegment.line(frame.outer, frame.inner)];
+  List<CornerSegment> buildSegments(SideFrame frame) => [CornerSegment.line(frame.outer, frame.inner)];
 
   @override
-  bool operator ==(Object other) =>
-      other is StraightSideEnd &&
-      other.runtimeType == runtimeType &&
-      trim == other.trim;
+  bool operator ==(Object other) => other is StraightSideEnd && other.runtimeType == runtimeType && trim == other.trim;
   @override
   int get hashCode => Object.hash(runtimeType, trim);
 }
@@ -46,18 +41,14 @@ class SlantedSideEnd extends StraightSideEnd {
 
   @override
   SlantedSideEnd lerpTo(covariant SlantedSideEnd other, double t) =>
-      SlantedSideEnd(
-          trim: lerpDouble(trim, other.trim, t)!,
-          depth: lerpDouble(depth, other.depth, t)!);
+      SlantedSideEnd(trim: lerpDouble(trim, other.trim, t)!, depth: lerpDouble(depth, other.depth, t)!);
 
   @override
-  ({double outer, double inner}) boundaryOffsets(
-          {required bool isStart, required double limit}) =>
+  ({double outer, double inner}) boundaryOffsets({required bool isStart, required double limit}) =>
       (outer: -depth, inner: depth);
 
   @override
-  bool operator ==(Object other) =>
-      other is SlantedSideEnd && super == other && depth == other.depth;
+  bool operator ==(Object other) => other is SlantedSideEnd && super == other && depth == other.depth;
   @override
   int get hashCode => Object.hash(super.hashCode, depth);
 }
@@ -67,8 +58,7 @@ class RoundedSideEnd extends SideEnd {
   const RoundedSideEnd({required super.trim});
 
   @override
-  RoundedSideEnd copyWith({double? trim}) =>
-      RoundedSideEnd(trim: trim ?? this.trim);
+  RoundedSideEnd copyWith({double? trim}) => RoundedSideEnd(trim: trim ?? this.trim);
 
   @override
   List<CornerSegment> buildSegments(SideFrame frame) {
@@ -78,18 +68,13 @@ class RoundedSideEnd extends SideEnd {
     final tip = frame.center + along;
     const k = .5522847498307936;
     return [
-      CornerSegment(
-          frame.outer, frame.outer + along * k, tip - across * k, tip),
-      CornerSegment(
-          tip, tip + across * k, frame.inner + along * k, frame.inner),
+      CornerSegment(frame.outer, frame.outer + along * k, tip - across * k, tip),
+      CornerSegment(tip, tip + across * k, frame.inner + along * k, frame.inner),
     ];
   }
 
   @override
-  bool operator ==(Object other) =>
-      other is RoundedSideEnd &&
-      other.runtimeType == runtimeType &&
-      trim == other.trim;
+  bool operator ==(Object other) => other is RoundedSideEnd && other.runtimeType == runtimeType && trim == other.trim;
   @override
   int get hashCode => Object.hash(runtimeType, trim);
 }
@@ -98,31 +83,25 @@ class RoundedSideEnd extends SideEnd {
 class ZigZagSideEnd extends SideEnd {
   final double depth, rounding;
   const ZigZagSideEnd({required super.trim, this.depth = 3, this.rounding = 0});
-  const ZigZagSideEnd.wave({required super.trim, this.depth = 3})
-      : rounding = 1;
+  const ZigZagSideEnd.wave({required super.trim, this.depth = 3}) : rounding = 1;
 
   @override
   void validate() {
     super.validate();
     if (!depth.isFinite || !rounding.isFinite || rounding < 0 || rounding > 1) {
-      throw ArgumentError(
-          'Zigzag depth must be finite and rounding must be in [0, 1].');
+      throw ArgumentError('Zigzag depth must be finite and rounding must be in [0, 1].');
     }
   }
 
   @override
   ZigZagSideEnd copyWith({double? trim, double? depth, double? rounding}) =>
-      ZigZagSideEnd(
-          trim: trim ?? this.trim,
-          depth: depth ?? this.depth,
-          rounding: rounding ?? this.rounding);
+      ZigZagSideEnd(trim: trim ?? this.trim, depth: depth ?? this.depth, rounding: rounding ?? this.rounding);
 
   @override
-  ZigZagSideEnd lerpTo(covariant ZigZagSideEnd other, double t) =>
-      ZigZagSideEnd(
-          trim: lerpDouble(trim, other.trim, t)!,
-          depth: lerpDouble(depth, other.depth, t)!,
-          rounding: lerpDouble(rounding, other.rounding, t)!);
+  ZigZagSideEnd lerpTo(covariant ZigZagSideEnd other, double t) => ZigZagSideEnd(
+      trim: lerpDouble(trim, other.trim, t)!,
+      depth: lerpDouble(depth, other.depth, t)!,
+      rounding: lerpDouble(rounding, other.rounding, t)!);
 
   @override
   bool get requiresClipping => false;
@@ -131,21 +110,15 @@ class ZigZagSideEnd extends SideEnd {
   List<CornerSegment> buildSegments(SideFrame frame) {
     final d = depth.clamp(-frame.gap * .45, frame.gap * .45);
     final a = frame.outer, b = frame.inner;
-    final p = frame.at(d, -frame.width * .16),
-        q = frame.at(-d, frame.width * .16);
+    final p = frame.at(d, -frame.width * .16), q = frame.at(-d, frame.width * .16);
     final r = rounding / 2;
     if (r == 0) {
-      return [
-        CornerSegment.line(a, p),
-        CornerSegment.line(p, q),
-        CornerSegment.line(q, b)
-      ];
+      return [CornerSegment.line(a, p), CornerSegment.line(p, q), CornerSegment.line(q, b)];
     }
     // Express each quadratic bend exactly in the shared cubic format.
     CornerSegment bend(Offset prev, Offset point, Offset next) {
       final u = Offset.lerp(point, prev, r)!, v = Offset.lerp(point, next, r)!;
-      return CornerSegment(
-          u, Offset.lerp(u, point, 2 / 3)!, Offset.lerp(v, point, 2 / 3)!, v);
+      return CornerSegment(u, Offset.lerp(u, point, 2 / 3)!, Offset.lerp(v, point, 2 / 3)!, v);
     }
 
     final first = bend(a, p, q), last = bend(p, q, b);

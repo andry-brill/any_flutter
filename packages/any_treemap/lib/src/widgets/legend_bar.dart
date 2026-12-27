@@ -34,14 +34,12 @@ class TreemapLegendBar extends StatelessWidget {
     decoration: BoxDecoration(
       gradient: LinearGradient(
         begin: direction == Axis.horizontal
-            ? ((textDirection ?? Directionality.of(context)) ==
-                      TextDirection.ltr
+            ? ((textDirection ?? Directionality.of(context)) == TextDirection.ltr
                   ? Alignment.centerLeft
                   : Alignment.centerRight)
             : Alignment.bottomCenter,
         end: direction == Axis.horizontal
-            ? ((textDirection ?? Directionality.of(context)) ==
-                      TextDirection.ltr
+            ? ((textDirection ?? Directionality.of(context)) == TextDirection.ltr
                   ? Alignment.centerRight
                   : Alignment.centerLeft)
             : Alignment.topCenter,

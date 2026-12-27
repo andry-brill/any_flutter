@@ -31,14 +31,8 @@ final class TreemapSurroundingGrid<K> implements TreemapSurroundingLayer<K> {
     this.rowGap = 0,
     this.columnGap = 0,
     this.clipBehavior = Clip.none,
-  }) : assert(
-         top == null ||
-             (topStart == null && topCenter == null && topEnd == null),
-       ),
-       assert(
-         bottom == null ||
-             (bottomStart == null && bottomCenter == null && bottomEnd == null),
-       ),
+  }) : assert(top == null || (topStart == null && topCenter == null && topEnd == null)),
+       assert(bottom == null || (bottomStart == null && bottomCenter == null && bottomEnd == null)),
        assert(rowGap >= 0 && rowGap < double.infinity),
        assert(columnGap >= 0 && columnGap < double.infinity);
 
@@ -93,24 +87,9 @@ final class TreemapSurroundingGrid<K> implements TreemapSurroundingLayer<K> {
   final Clip clipBehavior;
 
   @override
-  Widget wrap(
-    BuildContext context,
-    Widget treemap,
-    TreemapVisualContext<K> visual, {
-    required TreemapSizing sizing,
-  }) {
-    Widget? build(
-      TreemapSurroundingContent<K>? content, {
-      bool side = false,
-      double? extent,
-    }) => resolveSurroundingContent(
-      content,
-      context,
-      visual,
-      sizing,
-      side: side,
-      sideExtent: extent,
-    );
+  Widget wrap(BuildContext context, Widget treemap, TreemapVisualContext<K> visual, {required TreemapSizing sizing}) {
+    Widget? build(TreemapSurroundingContent<K>? content, {bool side = false, double? extent}) =>
+        resolveSurroundingContent(content, context, visual, sizing, side: side, sideExtent: extent);
     return TreemapSurroundingLayout(
       treemap: treemap,
       sizing: sizing,

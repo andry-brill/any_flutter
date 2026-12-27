@@ -23,8 +23,7 @@ final class TreemapLayoutRequest<K> {
   /// Null disables headers; zero records an empty header region.
   final double? parentHeaderHeight;
 
-  TreemapGeometrySnapshot<K> execute(TreemapLayoutEngine<K> engine) =>
-      engine._layout(this, ++engine._revision);
+  TreemapGeometrySnapshot<K> execute(TreemapLayoutEngine<K> engine) => engine._layout(this, ++engine._revision);
 
   Future<TreemapGeometrySnapshot<K>> executeAsync(
     TreemapLayoutEngine<K> engine, {
@@ -34,11 +33,7 @@ final class TreemapLayoutRequest<K> {
     try {
       final indexed = await _runIndexed(this, revision);
       final sources = tree.nodes.values.toList(growable: false);
-      return _mapSnapshot<int, K>(
-        indexed,
-        (i) => sources[i].key,
-        (n) => sources[n.key],
-      );
+      return _mapSnapshot<int, K>(indexed, (i) => sources[i].key, (n) => sources[n.key]);
     } on Object {
       if (!fallbackToSynchronous) rethrow;
       return engine._layout(this, revision);
@@ -48,17 +43,10 @@ final class TreemapLayoutRequest<K> {
 
 // Keep the isolate closure outside the caller's stack frame so it cannot
 // capture the calling engine or the decoded result.
-Future<TreemapGeometrySnapshot<int>> _runIndexed<K>(
-  TreemapLayoutRequest<K> request,
-  int revision,
-) => Isolate.run(() {
+Future<TreemapGeometrySnapshot<int>> _runIndexed<K>(TreemapLayoutRequest<K> request, int revision) => Isolate.run(() {
   final indices = {for (final e in request.tree.nodes.keys.indexed) e.$2: e.$1};
   final snapshot = TreemapLayoutEngine<K>()._layout(request, revision);
-  return _mapSnapshot<K, int>(
-    snapshot,
-    (k) => indices[k]!,
-    (node) => TreemapNode(key: indices[node.key]!),
-  );
+  return _mapSnapshot<K, int>(snapshot, (k) => indices[k]!, (node) => TreemapNode(key: indices[node.key]!));
 });
 
 TreemapGeometrySnapshot<B> _mapSnapshot<A, B>(
@@ -68,12 +56,8 @@ TreemapGeometrySnapshot<B> _mapSnapshot<A, B>(
 ) {
   TreemapKey<B> key(TreemapKey<A> value) => value.isSource
       ? TreemapKey.source(source(value.sourceKey as A))
-      : TreemapKey.aggregate(
-          aggregateParent: key(value.aggregateParent!),
-          memberKeys: value.memberKeys.map(source),
-        );
-  TreemapPathEntry<B> entry(TreemapPathEntry<A> e) =>
-      TreemapPathEntry(key: key(e.key), label: e.label, depth: e.depth);
+      : TreemapKey.aggregate(aggregateParent: key(value.aggregateParent!), memberKeys: value.memberKeys.map(source));
+  TreemapPathEntry<B> entry(TreemapPathEntry<A> e) => TreemapPathEntry(key: key(e.key), label: e.label, depth: e.depth);
   return TreemapGeometrySnapshot(
     viewport: snapshot.viewport,
     focusKey: snapshot.focusKey == null ? null : key(snapshot.focusKey!),
@@ -81,11 +65,7 @@ TreemapGeometrySnapshot<B> _mapSnapshot<A, B>(
     hasLogicalOrder: snapshot.hasLogicalOrder,
     path: snapshot.path.map(entry),
     hiddenItems: snapshot.hiddenItems.map(
-      (h) => TreemapHiddenItem(
-        node: node(h.node),
-        weight: h.weight,
-        path: h.path.map(entry),
-      ),
+      (h) => TreemapHiddenItem(node: node(h.node), weight: h.weight, path: h.path.map(entry)),
     ),
     nodes: snapshot.nodes.map(
       (n) => TreemapGeometryNode(

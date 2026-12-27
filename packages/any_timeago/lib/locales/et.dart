@@ -28,36 +28,18 @@ const _localeName = 'et';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'nüüd',
-        past: '{0} sekundi eest',
-        future: '{0} sekundi pärast'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'nüüd', past: '{0} sekundi eest', future: '{0} sekundi pärast'),
     minute: TimeAgoRelativeUnitLabels.same(
-        current: 'praegusel minutil',
-        past: '{0} minuti eest',
-        future: '{0} minuti pärast'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'praegusel tunnil',
-        past: '{0} tunni eest',
-        future: '{0} tunni pärast'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'täna', past: '{0} päeva eest', future: '{0} päeva pärast'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'käesolev nädal',
-        past: '{0} nädala eest',
-        future: '{0} nädala pärast'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'käesolev kuu',
-        past: '{0} kuu eest',
-        future: '{0} kuu pärast'),
+        current: 'praegusel minutil', past: '{0} minuti eest', future: '{0} minuti pärast'),
+    hour:
+        TimeAgoRelativeUnitLabels.same(current: 'praegusel tunnil', past: '{0} tunni eest', future: '{0} tunni pärast'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'täna', past: '{0} päeva eest', future: '{0} päeva pärast'),
+    week:
+        TimeAgoRelativeUnitLabels.same(current: 'käesolev nädal', past: '{0} nädala eest', future: '{0} nädala pärast'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'käesolev kuu', past: '{0} kuu eest', future: '{0} kuu pärast'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'käesolev kvartal',
-        past: '{0} kvartali eest',
-        future: '{0} kvartali pärast'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'käesolev aasta',
-        past: '{0} aasta eest',
-        future: '{0} aasta pärast'),
+        current: 'käesolev kvartal', past: '{0} kvartali eest', future: '{0} kvartali pärast'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'käesolev aasta', past: '{0} aasta eest', future: '{0} aasta pärast'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} sekundi'),
@@ -83,26 +65,15 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'nüüd', past: '{0} sek eest', future: '{0} sek pärast'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'praegusel minutil',
-        past: '{0} min eest',
-        future: '{0} min pärast'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'praegusel tunnil',
-        past: '{0} t eest',
-        future: '{0} t pärast'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'täna', past: '{0} p eest', future: '{0} p pärast'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'see näd', past: '{0} näd eest', future: '{0} näd pärast'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'see kuu', past: '{0} kuu eest', future: '{0} kuu pärast'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'käesolev kv', past: '{0} kv eest', future: '{0} kv pärast'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'käesolev a', past: '{0} a eest', future: '{0} a pärast'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'nüüd', past: '{0} sek eest', future: '{0} sek pärast'),
+    minute:
+        TimeAgoRelativeUnitLabels.same(current: 'praegusel minutil', past: '{0} min eest', future: '{0} min pärast'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'praegusel tunnil', past: '{0} t eest', future: '{0} t pärast'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'täna', past: '{0} p eest', future: '{0} p pärast'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'see näd', past: '{0} näd eest', future: '{0} näd pärast'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'see kuu', past: '{0} kuu eest', future: '{0} kuu pärast'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'käesolev kv', past: '{0} kv eest', future: '{0} kv pärast'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'käesolev a', past: '{0} a eest', future: '{0} a pärast'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} sek'),
@@ -128,26 +99,15 @@ const _short = TimeAgoFormatLabels(
 
 const _narrow = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'nüüd', past: '{0} s eest', future: '{0} s pärast'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'praegusel minutil',
-        past: '{0} min eest',
-        future: '{0} min pärast'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'praegusel tunnil',
-        past: '{0} t eest',
-        future: '{0} t pärast'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'täna', past: '{0} p eest', future: '{0} p pärast'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'see n', past: '{0} näd eest', future: '{0} näd pärast'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'see k', past: '{0} k eest', future: '{0} k pärast'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'käesolev kv', past: '{0} kv eest', future: '{0} kv pärast'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'see a', past: '{0} a eest', future: '{0} a pärast'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'nüüd', past: '{0} s eest', future: '{0} s pärast'),
+    minute:
+        TimeAgoRelativeUnitLabels.same(current: 'praegusel minutil', past: '{0} min eest', future: '{0} min pärast'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'praegusel tunnil', past: '{0} t eest', future: '{0} t pärast'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'täna', past: '{0} p eest', future: '{0} p pärast'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'see n', past: '{0} näd eest', future: '{0} näd pärast'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'see k', past: '{0} k eest', future: '{0} k pärast'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'käesolev kv', past: '{0} kv eest', future: '{0} kv pärast'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'see a', past: '{0} a eest', future: '{0} a pärast'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} s'),

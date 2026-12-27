@@ -22,7 +22,15 @@ export 'src/formats.dart'
         volumeLitres,
         massMetric;
 export 'src/notation.dart' show CompactNotation, CompactScript, ZeroCountSides;
-export 'src/formatter.dart' show compactFormat, defaultFallbackFormatter, CompactPower, CompactInterval, CompactFormatDefinition, CompactFormatter, CompactFormattingContext;
+export 'src/formatter.dart'
+    show
+        compactFormat,
+        defaultFallbackFormatter,
+        CompactPower,
+        CompactInterval,
+        CompactFormatDefinition,
+        CompactFormatter,
+        CompactFormattingContext;
 export 'src/options.dart' show CompactFormatOptions, CompactPrecision, CompactRounding;
 export 'src/flutter.dart' show CompactFormatProvider, CompactFormatContext, CompactFormatText;
 

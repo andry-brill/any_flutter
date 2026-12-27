@@ -3,8 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'showcase/location.dart';
 import 'showcase/router.dart';
 import 'showcase/store.dart';
-import 'showcase/url_strategy_stub.dart'
-    if (dart.library.js_interop) 'showcase/url_strategy_web.dart';
+import 'showcase/url_strategy_stub.dart' if (dart.library.js_interop) 'showcase/url_strategy_web.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -13,12 +12,7 @@ void main() {
 }
 
 class TreemapExampleApp extends StatefulWidget {
-  const TreemapExampleApp({
-    super.key,
-    this.store,
-    this.initialUri,
-    this.routeProvider,
-  });
+  const TreemapExampleApp({super.key, this.store, this.initialUri, this.routeProvider});
   final ShowcaseStore? store;
   final Uri? initialUri;
   final RouteInformationProvider? routeProvider;
@@ -34,9 +28,7 @@ class _TreemapExampleAppState extends State<TreemapExampleApp> {
   @override
   void initState() {
     super.initState();
-    final initial =
-        widget.initialUri ??
-        Uri.parse(WidgetsBinding.instance.platformDispatcher.defaultRouteName);
+    final initial = widget.initialUri ?? Uri.parse(WidgetsBinding.instance.platformDispatcher.defaultRouteName);
     _store = widget.store ?? ShowcaseStore(initial: decodeLocation(initial));
     _dark = _store.settings.appearance.dark;
     _delegate = ShowcaseRouterDelegate(_store);
@@ -45,9 +37,7 @@ class _TreemapExampleAppState extends State<TreemapExampleApp> {
         ShowcaseRouteProvider(
           store: _store,
           initialRouteInformation: RouteInformation(
-            uri:
-                widget.initialUri ??
-                (widget.store == null ? initial : _store.location.uri),
+            uri: widget.initialUri ?? (widget.store == null ? initial : _store.location.uri),
           ),
         );
     _store.addListener(_onThemeChanged);

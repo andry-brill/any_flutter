@@ -14,8 +14,7 @@ int? calendarMonthsForUnit(TimeAgoUnit unit) {
 int calendarUnitCount(DateTime from, DateTime to, int monthsPerUnit) {
   final totalMonths = (to.year - from.year) * 12 + to.month - from.month;
   var count = math.max(0, totalMonths ~/ monthsPerUnit);
-  while (
-      count > 0 && addMonthsClamped(from, count * monthsPerUnit).isAfter(to)) {
+  while (count > 0 && addMonthsClamped(from, count * monthsPerUnit).isAfter(to)) {
     count--;
   }
   while (!addMonthsClamped(from, (count + 1) * monthsPerUnit).isAfter(to)) {
@@ -28,10 +27,7 @@ DateTime addMonthsClamped(DateTime value, int months) {
   final zeroBased = value.month - 1 + months;
   final year = value.year + zeroBased ~/ 12;
   final month = zeroBased % 12 + 1;
-  final lastDay = (value.isUtc
-          ? DateTime.utc(year, month + 1, 0)
-          : DateTime(year, month + 1, 0))
-      .day;
+  final lastDay = (value.isUtc ? DateTime.utc(year, month + 1, 0) : DateTime(year, month + 1, 0)).day;
   final arguments = <int>[
     year,
     month,

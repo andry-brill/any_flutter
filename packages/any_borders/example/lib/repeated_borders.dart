@@ -23,8 +23,7 @@ class _RepeatedBordersExampleState extends State<RepeatedBordersExample> {
   // Normalized positions remain the same when resizing or rebuilding the page.
   final _positions = List<Offset>.unmodifiable(() {
     final random = math.Random(42);
-    return List.generate(RepeatedBordersExample.count,
-        (_) => Offset(random.nextDouble(), random.nextDouble()));
+    return List.generate(RepeatedBordersExample.count, (_) => Offset(random.nextDouble(), random.nextDouble()));
   }());
   final _beginRotations = _randomRotations(43);
   final _endRotations = _randomRotations(44);
@@ -32,8 +31,8 @@ class _RepeatedBordersExampleState extends State<RepeatedBordersExample> {
   static List<double> _randomRotations(int seed) {
     final random = math.Random(seed);
     const maxAngle = 17 * math.pi / 180;
-    return List<double>.unmodifiable(List.generate(RepeatedBordersExample.count,
-        (_) => (random.nextDouble() * 2 - 1) * maxAngle));
+    return List<double>.unmodifiable(
+        List.generate(RepeatedBordersExample.count, (_) => (random.nextDouble() * 2 - 1) * maxAngle));
   }
 
   final _decoration = BoxDecoration(
@@ -121,8 +120,8 @@ class _RepeatedBordersExampleState extends State<RepeatedBordersExample> {
 }
 
 class _RepeatedBordersPainter extends CustomPainter {
-  _RepeatedBordersPainter(this.renderer, this.positions, this.beginRotations,
-      this.endRotations, this.animation, Listenable repaint)
+  _RepeatedBordersPainter(
+      this.renderer, this.positions, this.beginRotations, this.endRotations, this.animation, Listenable repaint)
       : super(repaint: Listenable.merge([repaint, animation]));
 
   final DecorationRenderer renderer;
@@ -134,21 +133,16 @@ class _RepeatedBordersPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     const inset = 8.0;
-    final width = math.max(
-        0.0, size.width - RepeatedBordersExample.boxSize.width - inset * 2);
-    final height = math.max(
-        0.0, size.height - RepeatedBordersExample.boxSize.height - inset * 2);
-    final center = Offset(RepeatedBordersExample.boxSize.width / 2,
-        RepeatedBordersExample.boxSize.height / 2);
+    final width = math.max(0.0, size.width - RepeatedBordersExample.boxSize.width - inset * 2);
+    final height = math.max(0.0, size.height - RepeatedBordersExample.boxSize.height - inset * 2);
+    final center = Offset(RepeatedBordersExample.boxSize.width / 2, RepeatedBordersExample.boxSize.height / 2);
     final t = animation.value;
     for (var i = 0; i < positions.length; i++) {
       final point = positions[i];
       canvas.save();
       try {
-        canvas.translate(inset + point.dx * width + center.dx,
-            inset + point.dy * height + center.dy);
-        canvas.rotate(
-            beginRotations[i] + (endRotations[i] - beginRotations[i]) * t);
+        canvas.translate(inset + point.dx * width + center.dx, inset + point.dy * height + center.dy);
+        canvas.rotate(beginRotations[i] + (endRotations[i] - beginRotations[i]) * t);
         renderer.paint(canvas, -center);
       } finally {
         canvas.restore();

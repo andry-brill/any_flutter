@@ -28,24 +28,15 @@ const _localeName = 'ba';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'хәҙер', past: '{0} секунд элек', future: '{0} секундтан'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'был минутта', past: '{0} минут элек', future: '{0} минуттан'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'был сәғәттә', past: '{0} сәғәт элек', future: '{0} сәғәттән'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'бөгөн', past: '{0} көн элек', future: '{0} көндән'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'был аҙнала', past: '{0} аҙна элек', future: '{0} аҙнанан'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'был айҙа', past: '{0} ай элек', future: '{0} айҙан'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'был кварталда',
-        past: '{0} квартал элек',
-        future: '{0} кварталдан'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'быйыл', past: '{0} йыл элек', future: '{0} йылдан'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'хәҙер', past: '{0} секунд элек', future: '{0} секундтан'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'был минутта', past: '{0} минут элек', future: '{0} минуттан'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'был сәғәттә', past: '{0} сәғәт элек', future: '{0} сәғәттән'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'бөгөн', past: '{0} көн элек', future: '{0} көндән'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'был аҙнала', past: '{0} аҙна элек', future: '{0} аҙнанан'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'был айҙа', past: '{0} ай элек', future: '{0} айҙан'),
+    quarter:
+        TimeAgoRelativeUnitLabels.same(current: 'был кварталда', past: '{0} квартал элек', future: '{0} кварталдан'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'быйыл', past: '{0} йыл элек', future: '{0} йылдан'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} секунд'),
@@ -71,22 +62,14 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'хәҙер', past: '{0} сек. элек', future: '{0} секундтан'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'был минутта', past: '{0} мин. элек', future: '{0} минуттан'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'был сәғәттә', past: '{0} сәғ. элек', future: '{0} сәғәттән'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'бөгөн', past: '{0} көн элек', future: '{0} көндән'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'был аҙнала', past: '{0} аҙн. элек', future: '{0} аҙнанан'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'был айҙа', past: '{0} ай элек', future: '{0} айҙан'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'был кв.', past: '{0} кв. элек', future: '{0} кв. һуң'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'быйыл', past: '{0} йыл элек', future: '{0} йылдан'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'хәҙер', past: '{0} сек. элек', future: '{0} секундтан'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'был минутта', past: '{0} мин. элек', future: '{0} минуттан'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'был сәғәттә', past: '{0} сәғ. элек', future: '{0} сәғәттән'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'бөгөн', past: '{0} көн элек', future: '{0} көндән'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'был аҙнала', past: '{0} аҙн. элек', future: '{0} аҙнанан'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'был айҙа', past: '{0} ай элек', future: '{0} айҙан'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'был кв.', past: '{0} кв. элек', future: '{0} кв. һуң'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'быйыл', past: '{0} йыл элек', future: '{0} йылдан'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} сек'),
@@ -112,22 +95,14 @@ const _short = TimeAgoFormatLabels(
 
 const _narrow = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'хәҙер', past: '{0} сек. элек', future: '{0} секундтан'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'был минутта', past: '{0} мин. элек', future: '{0} минуттан'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'был сәғәттә', past: '{0} сәғ. элек', future: '{0} сәғәттән'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'бөгөн', past: '{0} көн элек', future: '{0} көндән'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'был аҙнала', past: '{0} аҙна элек', future: '{0} аҙнанан'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'был айҙа', past: '{0} ай элек', future: '{0} айҙан'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'был кв.', past: '{0} кв. элек', future: '{0} кв. һуң'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'быйыл', past: '{0} йыл элек', future: '{0} йылдан'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'хәҙер', past: '{0} сек. элек', future: '{0} секундтан'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'был минутта', past: '{0} мин. элек', future: '{0} минуттан'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'был сәғәттә', past: '{0} сәғ. элек', future: '{0} сәғәттән'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'бөгөн', past: '{0} көн элек', future: '{0} көндән'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'был аҙнала', past: '{0} аҙна элек', future: '{0} аҙнанан'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'был айҙа', past: '{0} ай элек', future: '{0} айҙан'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'был кв.', past: '{0} кв. элек', future: '{0} кв. һуң'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'быйыл', past: '{0} йыл элек', future: '{0} йылдан'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} сек'),

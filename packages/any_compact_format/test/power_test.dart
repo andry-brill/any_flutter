@@ -30,7 +30,12 @@ void main() {
     expect(unbounded.to, isNull);
     expect(unbounded.scale, CompactPower.one);
     expect(unbounded, const CompactInterval(scale: CompactPower(power: 0)));
-    const interval = CompactInterval(from: CompactPower(base: 1024, power: 1), to: CompactPower(base: 1024, power: 2), scale: CompactPower(base: 1024, power: 1), suffix: ' KiB');
+    const interval = CompactInterval(
+      from: CompactPower(base: 1024, power: 1),
+      to: CompactPower(base: 1024, power: 2),
+      scale: CompactPower(base: 1024, power: 1),
+      suffix: ' KiB',
+    );
     final equal = CompactInterval(from: binary(1), to: binary(2), scale: binary(1), suffix: ' KiB');
     expect(interval.from, binary(1));
     expect(interval.to, binary(2));
@@ -101,8 +106,14 @@ void main() {
     );
     expect(render(BigInt.from(10).pow(400), upper), 'large');
     expect(render(1, upper), 'A');
-    expect(target.copyWith(overrides: [CompactInterval(to: decimal(-1))]).overrides.first.from, CompactPower.negativeInfinity);
-    expect(target.copyWith(overrides: [CompactInterval(from: binary(3))]).overrides.last.to, CompactPower.positiveInfinity);
+    expect(
+      target.copyWith(overrides: [CompactInterval(to: decimal(-1))]).overrides.first.from,
+      CompactPower.negativeInfinity,
+    );
+    expect(
+      target.copyWith(overrides: [CompactInterval(from: binary(3))]).overrides.last.to,
+      CompactPower.positiveInfinity,
+    );
     expect(
       target
           .copyWith(
@@ -115,9 +126,15 @@ void main() {
   });
 
   test('mixed-base touching ranges are valid; overlap uses the original snapshot', () {
-    final touching = [CompactInterval(from: decimal(3), to: binary(1), suffix: ' lower'), CompactInterval(from: const CompactPower(base: 2, power: 10), to: decimal(4), suffix: ' upper')];
+    final touching = [
+      CompactInterval(from: decimal(3), to: binary(1), suffix: ' lower'),
+      CompactInterval(from: const CompactPower(base: 2, power: 10), to: decimal(4), suffix: ' upper'),
+    ];
     expect(target.copyWith(overrides: touching).overrides, target.copyWith(overrides: touching.reversed).overrides);
-    final overlapping = [const CompactInterval(from: CompactPower(base: 2, power: 10), to: CompactPower(base: 2, power: 11)), const CompactInterval(to: CompactPower(base: 2, power: 12))];
+    final overlapping = [
+      const CompactInterval(from: CompactPower(base: 2, power: 10), to: CompactPower(base: 2, power: 11)),
+      const CompactInterval(to: CompactPower(base: 2, power: 12)),
+    ];
     // The second override must still infer 1024, not the new boundary 2048.
     expect(() => target.copyWith(overrides: overlapping), throwsArgumentError);
     expect(() => target.copyWith(overrides: overlapping.reversed), throwsArgumentError);
@@ -133,10 +150,26 @@ void main() {
     String? callback(CompactFormattingContext context) => '${context.defaultText}!';
     final source = CompactFormatDefinition(
       base: fileSizeBinary,
-      overrides: [CompactInterval(from: binary(1), to: binary(2), scale: binary(1), prefix: 'about ', suffix: ' KiB', notation: const CompactNotation.zeroCount(), formatter: callback)],
+      overrides: [
+        CompactInterval(
+          from: binary(1),
+          to: binary(2),
+          scale: binary(1),
+          prefix: 'about ',
+          suffix: ' KiB',
+          notation: const CompactNotation.zeroCount(),
+          formatter: callback,
+        ),
+      ],
     );
     final merged = source.copyWith(
-      overrides: [const CompactInterval(from: CompactPower(base: 2, power: 12), to: CompactPower(base: 2, power: 13), suffix: ' custom')],
+      overrides: [
+        const CompactInterval(
+          from: CompactPower(base: 2, power: 12),
+          to: CompactPower(base: 2, power: 13),
+          suffix: ' custom',
+        ),
+      ],
     );
     expect(merged.overrides, hasLength(3));
     for (final interval in [merged.overrides.first, merged.overrides.last]) {
@@ -167,6 +200,12 @@ void main() {
     expect(render(1048576, format), '1 MiB');
     final fractional = CompactFormatDefinition(overrides: [CompactInterval(scale: binary(-1))]);
     expect(render(Decimal.parse('0.001953125'), fractional), '2');
-    expect(render(BigInt.from(2).pow(400), CompactFormatDefinition(overrides: [const CompactInterval(scale: CompactPower(base: 2, power: 400))])), '1');
+    expect(
+      render(
+        BigInt.from(2).pow(400),
+        CompactFormatDefinition(overrides: [const CompactInterval(scale: CompactPower(base: 2, power: 400))]),
+      ),
+      '1',
+    );
   });
 }

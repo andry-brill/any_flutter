@@ -12,15 +12,11 @@ const _green = Color(0xff119944);
 class _Split extends Decoration {
   final SideEnd before, after;
   final bool dashed;
-  const _Split(this.before, this.after, this.dashed)
-      : super(enableCache: false);
+  const _Split(this.before, this.after, this.dashed) : super(enableCache: false);
 
   @override
-  List<Point> buildPoints(Rect bounds, TextDirection? direction, Border border,
-      List<double> sideOffsets) {
-    final dash = dashed
-        ? const Dash(pattern: [72, 12], resizing: {}, cap: DashCap.round)
-        : null;
+  List<Point> buildPoints(Rect bounds, TextDirection? direction, Border border, List<double> sideOffsets) {
+    final dash = dashed ? const Dash(pattern: [72, 12], resizing: {}, cap: DashCap.round) : null;
     final side = Side(width: 12, align: 0, dash: dash, color: _red);
     return [
       point(bounds.topLeft, border: border, side: side.copyWith(end: before)),
@@ -36,10 +32,7 @@ class _Split extends Decoration {
 
   @override
   bool operator ==(Object other) =>
-      other is _Split &&
-      before == other.before &&
-      after == other.after &&
-      dashed == other.dashed;
+      other is _Split && before == other.before && after == other.after && dashed == other.dashed;
   @override
   int get hashCode => Object.hash(before, after, dashed);
 }
@@ -59,12 +52,9 @@ Future<int> checkSideEnds() async {
     for (final dashed in [false, true]) {
       final decoration = _Split(end(12), end(20), dashed);
       for (final dpr in [1, 2, 3]) {
-        final recorder = ui.PictureRecorder(),
-            canvas = Canvas(recorder)..scale(dpr.toDouble());
+        final recorder = ui.PictureRecorder(), canvas = Canvas(recorder)..scale(dpr.toDouble());
         final renderer = decoration.resolveRenderer(ImageConfiguration(
-            size: const Size(160, 80),
-            devicePixelRatio: dpr.toDouble(),
-            textDirection: TextDirection.ltr));
+            size: const Size(160, 80), devicePixelRatio: dpr.toDouble(), textDirection: TextDirection.ltr));
         try {
           renderer.paint(canvas, const Offset(0, 10));
         } finally {
@@ -81,11 +71,8 @@ Future<int> checkSideEnds() async {
             final dx = x * dpr + dpr ~/ 2;
             final dy = (10 + y) * dpr + dpr ~/ 2;
             final i = (dy * image.width + dx) * 4;
-            final actual = Color.fromARGB(
-                bytes.getUint8(i + 3),
-                bytes.getUint8(i),
-                bytes.getUint8(i + 1),
-                bytes.getUint8(i + 2));
+            final actual =
+                Color.fromARGB(bytes.getUint8(i + 3), bytes.getUint8(i), bytes.getUint8(i + 1), bytes.getUint8(i + 2));
             if (actual != (expected ?? const Color(0))) {
               throw StateError('end=$cap dashed=$dashed dpr=$dpr ($x,$y) '
                   'expected $expected got $actual');

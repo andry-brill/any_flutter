@@ -5,29 +5,21 @@ import '../presentation/state.dart';
 import 'color_scale.dart';
 import 'style.dart';
 
-typedef TreemapValueFormatter<K> = String Function(
-  TreemapNodeDetails<K> details,
-);
-typedef TreemapLocalizedValueFormatter<K> = String Function(
-  TreemapNodeDetails<K> details,
-  Locale locale,
-);
+typedef TreemapValueFormatter<K> = String Function(TreemapNodeDetails<K> details);
+typedef TreemapLocalizedValueFormatter<K> = String Function(TreemapNodeDetails<K> details, Locale locale);
 
 /// Resolves a canvas label color from the tile appearance.
-typedef TreemapLabelColorResolver = Color Function(
-  TreemapAppearance appearance,
-);
+typedef TreemapLabelColorResolver = Color Function(TreemapAppearance appearance);
 
 /// Builds arbitrary styled lines for the optimized canvas label renderer.
 /// The fourth argument contains resolved base/state/per-node typography. Both
 /// styles are populated; the callback owns its returned styles and colors.
-typedef TreemapCanvasLabelLinesBuilder<K> =
-    Iterable<TreemapCanvasLabelLine> Function(
-      TreemapNodeDetails<K> details,
-      TreemapAppearance appearance,
-      Locale? locale,
-      TreemapLabelStyle styles,
-    );
+typedef TreemapCanvasLabelLinesBuilder<K> = Iterable<TreemapCanvasLabelLine> Function(
+  TreemapNodeDetails<K> details,
+  TreemapAppearance appearance,
+  Locale? locale,
+  TreemapLabelStyle styles,
+);
 
 const _unchangedLabelStyle = Object();
 
@@ -41,23 +33,15 @@ final class TreemapLabelStyle {
   final TextStyle? valueStyle;
 
   /// Omitted arguments are preserved; explicit null clears an override.
-  TreemapLabelStyle copyWith({
-    Object? titleStyle = _unchangedLabelStyle,
-    Object? valueStyle = _unchangedLabelStyle,
-  }) => TreemapLabelStyle(
-    titleStyle: identical(titleStyle, _unchangedLabelStyle)
-        ? this.titleStyle
-        : titleStyle as TextStyle?,
-    valueStyle: identical(valueStyle, _unchangedLabelStyle)
-        ? this.valueStyle
-        : valueStyle as TextStyle?,
-  );
+  TreemapLabelStyle copyWith({Object? titleStyle = _unchangedLabelStyle, Object? valueStyle = _unchangedLabelStyle}) =>
+      TreemapLabelStyle(
+        titleStyle: identical(titleStyle, _unchangedLabelStyle) ? this.titleStyle : titleStyle as TextStyle?,
+        valueStyle: identical(valueStyle, _unchangedLabelStyle) ? this.valueStyle : valueStyle as TextStyle?,
+      );
 
   @override
   bool operator ==(Object other) =>
-      other is TreemapLabelStyle &&
-      titleStyle == other.titleStyle &&
-      valueStyle == other.valueStyle;
+      other is TreemapLabelStyle && titleStyle == other.titleStyle && valueStyle == other.valueStyle;
 
   @override
   int get hashCode => Object.hash(titleStyle, valueStyle);
@@ -98,10 +82,7 @@ final class TreemapLabelConfig<K> {
     this.localizedValueFormatter,
     this.fallbackTitle = 'Other',
     this.weightFractionDigits = 2,
-    this.titleStyle = const TextStyle(
-      fontWeight: FontWeight.w600,
-      fontSize: 12,
-    ),
+    this.titleStyle = const TextStyle(fontWeight: FontWeight.w600, fontSize: 12),
     this.valueStyle = const TextStyle(fontSize: 11),
     this.hoverStyle,
     this.selectedStyle,
@@ -218,15 +199,12 @@ final class TreemapLabelConfig<K> {
     showValue: showValue ?? this.showValue,
     titleFormatter: titleFormatter ?? this.titleFormatter,
     valueFormatter: valueFormatter ?? this.valueFormatter,
-    localizedValueFormatter:
-        localizedValueFormatter ?? this.localizedValueFormatter,
+    localizedValueFormatter: localizedValueFormatter ?? this.localizedValueFormatter,
     fallbackTitle: fallbackTitle ?? this.fallbackTitle,
     weightFractionDigits: weightFractionDigits ?? this.weightFractionDigits,
     titleStyle: titleStyle ?? this.titleStyle,
     valueStyle: valueStyle ?? this.valueStyle,
-    hoverStyle: identical(hoverStyle, _unchangedLabelStyle)
-        ? this.hoverStyle
-        : hoverStyle as TreemapLabelStyle?,
+    hoverStyle: identical(hoverStyle, _unchangedLabelStyle) ? this.hoverStyle : hoverStyle as TreemapLabelStyle?,
     selectedStyle: identical(selectedStyle, _unchangedLabelStyle)
         ? this.selectedStyle
         : selectedStyle as TreemapLabelStyle?,
@@ -307,11 +285,7 @@ final class TreemapLabelConfig<K> {
   /// Both returned styles are populated. A nonnull override replaces the whole
   /// preceding TextStyle. This does not apply contrast colors or value opacity.
   /// Widget builders may call this during building, never during measurement.
-  TreemapLabelStyle resolveStyles(
-    BuildContext context,
-    TreemapNodeDetails<K> details,
-    Set<TreemapVisualState> states,
-  ) {
+  TreemapLabelStyle resolveStyles(BuildContext context, TreemapNodeDetails<K> details, Set<TreemapVisualState> states) {
     var title = titleStyle;
     var value = valueStyle;
     void apply(TreemapLabelStyle? override) {
@@ -338,42 +312,29 @@ final class TreemapLabelConfig<K> {
     if (customLines != null) return List.unmodifiable(customLines);
 
     final fallbackLabel = details.key.sourceKey?.toString() ?? fallbackTitle;
-    final title =
-        titleFormatter?.call(details) ?? details.label ?? fallbackLabel;
+    final title = titleFormatter?.call(details) ?? details.label ?? fallbackLabel;
     final localizedFormatter = localizedValueFormatter;
     final value = localizedFormatter != null
         ? localizedFormatter(details, locale!)
         : valueFormatter?.call(details) ??
               details.node?.valueLabel ??
               details.weight.toStringAsFixed(
-                details.weight.truncateToDouble() == details.weight
-                    ? 0
-                    : weightFractionDigits,
+                details.weight.truncateToDouble() == details.weight ? 0 : weightFractionDigits,
               );
-    final baseColor =
-        compositedColor != null &&
-            colorResolver == _contrastingTreemapLabelColor
+    final baseColor = compositedColor != null && colorResolver == _contrastingTreemapLabelColor
         ? treemapContrastingTextColor(compositedColor)
         : colorResolver(appearance);
     return [
       if (showTitle && title.isNotEmpty)
-        TreemapCanvasLabelLine(
-          text: title,
-          style: _withFallbackTextColor(styles.titleStyle!, baseColor),
-        ),
+        TreemapCanvasLabelLine(text: title, style: _withFallbackTextColor(styles.titleStyle!, baseColor)),
       if (showValue && value.isNotEmpty)
         TreemapCanvasLabelLine(
           text: value,
-          style: _withFallbackTextColor(
-            styles.valueStyle!,
-            baseColor.withValues(alpha: valueColorOpacity),
-          ),
+          style: _withFallbackTextColor(styles.valueStyle!, baseColor.withValues(alpha: valueColorOpacity)),
         ),
     ];
   }
 }
 
 TextStyle _withFallbackTextColor(TextStyle style, Color fallback) =>
-    style.color != null || style.foreground != null
-    ? style
-    : style.copyWith(color: fallback);
+    style.color != null || style.foreground != null ? style : style.copyWith(color: fallback);

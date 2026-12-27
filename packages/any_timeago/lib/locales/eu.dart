@@ -27,34 +27,17 @@ const _localeName = 'eu';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'orain',
-        past: 'duela {0} segundo',
-        future: '{0} segundo barru'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'minutu honetan',
-        past: 'duela {0} minutu',
-        future: '{0} minutu barru'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'ordu honetan',
-        past: 'duela {0} ordu',
-        future: '{0} ordu barru'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'gaur', past: 'duela {0} egun', future: '{0} egun barru'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'aste honetan',
-        past: 'duela {0} aste',
-        future: '{0} aste barru'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'orain', past: 'duela {0} segundo', future: '{0} segundo barru'),
+    minute:
+        TimeAgoRelativeUnitLabels.same(current: 'minutu honetan', past: 'duela {0} minutu', future: '{0} minutu barru'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'ordu honetan', past: 'duela {0} ordu', future: '{0} ordu barru'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'gaur', past: 'duela {0} egun', future: '{0} egun barru'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'aste honetan', past: 'duela {0} aste', future: '{0} aste barru'),
     month: TimeAgoRelativeUnitLabels.same(
-        current: 'hilabete honetan',
-        past: 'duela {0} hilabete',
-        future: '{0} hilabete barru'),
+        current: 'hilabete honetan', past: 'duela {0} hilabete', future: '{0} hilabete barru'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'hiruhileko hau',
-        past: 'duela {0} hiruhileko',
-        future: '{0} hiruhileko barru'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'aurten', past: 'duela {0} urte', future: '{0} urte barru'),
+        current: 'hiruhileko hau', past: 'duela {0} hiruhileko', future: '{0} hiruhileko barru'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'aurten', past: 'duela {0} urte', future: '{0} urte barru'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} segundo'),
@@ -80,34 +63,17 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'orain',
-        past: 'duela {0} segundo',
-        future: '{0} segundo barru'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'minutu honetan',
-        past: 'duela {0} minutu',
-        future: '{0} minutu barru'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'ordu honetan',
-        past: 'duela {0} ordu',
-        future: '{0} ordu barru'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'gaur', past: 'duela {0} egun', future: '{0} egun barru'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'aste honetan',
-        past: 'duela {0} aste',
-        future: '{0} aste barru'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'orain', past: 'duela {0} segundo', future: '{0} segundo barru'),
+    minute:
+        TimeAgoRelativeUnitLabels.same(current: 'minutu honetan', past: 'duela {0} minutu', future: '{0} minutu barru'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'ordu honetan', past: 'duela {0} ordu', future: '{0} ordu barru'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'gaur', past: 'duela {0} egun', future: '{0} egun barru'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'aste honetan', past: 'duela {0} aste', future: '{0} aste barru'),
     month: TimeAgoRelativeUnitLabels.same(
-        current: 'hilabete honetan',
-        past: 'duela {0} hilabete',
-        future: '{0} hilabete barru'),
+        current: 'hilabete honetan', past: 'duela {0} hilabete', future: '{0} hilabete barru'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'hiruhil. hau',
-        past: 'duela {0} hiruhileko',
-        future: '{0} hiruhileko barru'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'aurten', past: 'duela {0} urte', future: '{0} urte barru'),
+        current: 'hiruhil. hau', past: 'duela {0} hiruhileko', future: '{0} hiruhileko barru'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'aurten', past: 'duela {0} urte', future: '{0} urte barru'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} segundo'),

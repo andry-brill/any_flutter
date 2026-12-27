@@ -339,8 +339,7 @@ void main() {
     );
     var error = tester.takeException();
     expect(error, isA<ArgumentError>());
-    expect(
-        error.toString(), contains('steps is only valid when multi is false'));
+    expect(error.toString(), contains('steps is only valid when multi is false'));
 
     await tester.pumpWidget(
       const Directionality(
@@ -354,8 +353,7 @@ void main() {
     );
     error = tester.takeException();
     expect(error, isA<ArgumentError>());
-    expect(
-        error.toString(), contains('units is only valid when multi is true'));
+    expect(error.toString(), contains('units is only valid when multi is true'));
   });
 
   testWidgets('future grammar resolves from provider and can be overridden', (
@@ -395,8 +393,7 @@ void main() {
     );
   });
 
-  testWidgets('renderer exposes complete results and follows update deadlines',
-      (
+  testWidgets('renderer exposes complete results and follows update deadlines', (
     tester,
   ) async {
     var now = DateTime(2026, 1, 1, 12);
@@ -460,9 +457,7 @@ void main() {
                   resolves++;
                   return TimeAgoResult(
                     live ? 'live' : 'stable',
-                    live
-                        ? const TimeAgoUpdate.after(Duration(seconds: 1))
-                        : const TimeAgoUpdate.never(),
+                    live ? const TimeAgoUpdate.after(Duration(seconds: 1)) : const TimeAgoUpdate.never(),
                     const [],
                   );
                 },
@@ -615,9 +610,7 @@ void main() {
     scheduler.dispose();
   });
 
-  testWidgets(
-      'custom fallback polling remains bounded by an exact step transition',
-      (tester) async {
+  testWidgets('custom fallback polling remains bounded by an exact step transition', (tester) async {
     var now = DateTime(2026, 1, 1, 12);
     final time = now.subtract(const Duration(seconds: 1));
     final scheduler = TimeAgoScheduler(
@@ -634,8 +627,7 @@ void main() {
             time: time,
             steps: <TimeAgoStep>[
               TimeAgoStep.custom(
-                formatter: (context) =>
-                    'custom ${context.absoluteDuration.inSeconds}',
+                formatter: (context) => 'custom ${context.absoluteDuration.inSeconds}',
               ),
               TimeAgoStep.custom(
                 minTime: const Duration(seconds: 25),
@@ -709,8 +701,7 @@ void main() {
     scheduler.dispose();
   });
 
-  testWidgets('frozen provider remains stable and can be moved',
-      (tester) async {
+  testWidgets('frozen provider remains stable and can be moved', (tester) async {
     final key = GlobalKey();
     final time = DateTime(2026, 1, 1, 11, 59, 30);
     Widget build(DateTime frozenAt) {

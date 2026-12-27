@@ -1,10 +1,7 @@
 /// Controls text visibility and reserved space inside expanded parent tiles.
 final class TreemapParentLabelConfig {
-  const TreemapParentLabelConfig({
-    this.showTitle = true,
-    this.showValue = true,
-    this.height,
-  }) : assert(height == null || (height >= 0 && height < double.infinity));
+  const TreemapParentLabelConfig({this.showTitle = true, this.showValue = true, this.height})
+    : assert(height == null || (height >= 0 && height < double.infinity));
 
   final bool showTitle;
   final bool showValue;
@@ -19,17 +16,12 @@ final class TreemapParentLabelConfig {
   bool get enabled => showTitle || showValue;
 
   /// Omitted height is preserved; an explicit null restores automatic sizing.
-  TreemapParentLabelConfig copyWith({
-    bool? showTitle,
-    bool? showValue,
-    Object? height = _unspecifiedHeight,
-  }) => TreemapParentLabelConfig(
-    showTitle: showTitle ?? this.showTitle,
-    showValue: showValue ?? this.showValue,
-    height: identical(height, _unspecifiedHeight)
-        ? this.height
-        : (height as num?)?.toDouble(),
-  );
+  TreemapParentLabelConfig copyWith({bool? showTitle, bool? showValue, Object? height = _unspecifiedHeight}) =>
+      TreemapParentLabelConfig(
+        showTitle: showTitle ?? this.showTitle,
+        showValue: showValue ?? this.showValue,
+        height: identical(height, _unspecifiedHeight) ? this.height : (height as num?)?.toDouble(),
+      );
 
   @override
   bool operator ==(Object other) =>

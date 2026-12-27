@@ -135,7 +135,11 @@ void main() {
       layout.Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         key: k,
-        children: [layout.Shrinkable(child: LayoutBuilder(builder: (_, bounds) => tile('opaque', bounds.maxWidth < 80 ? 24 : 100)))],
+        children: [
+          layout.Shrinkable(
+            child: LayoutBuilder(builder: (_, bounds) => tile('opaque', bounds.maxWidth < 80 ? 24 : 100)),
+          ),
+        ],
       ),
       width: w,
     );
@@ -205,12 +209,28 @@ void main() {
       baselineType: TextBaseline.alphabetic,
       child: SizedBox(height: height, child: _Probe(Counts(), 8)),
     );
-    Widget cell(int row, int column, Widget child, {bool aligned = false}) => layout.GridPlacement(rowStart: row, columnStart: column, alignSelf: aligned ? layout.AlignmentMode.baseline : null, child: child);
-    Future<void> check(List<Widget> children, {required double alphabetic, required double ideographic, TextBaseline? textBaseline}) async {
+    Widget cell(int row, int column, Widget child, {bool aligned = false}) => layout.GridPlacement(
+      rowStart: row,
+      columnStart: column,
+      alignSelf: aligned ? layout.AlignmentMode.baseline : null,
+      child: child,
+    );
+    Future<void> check(
+      List<Widget> children, {
+      required double alphabetic,
+      required double ideographic,
+      TextBaseline? textBaseline,
+    }) async {
       await t.pumpWidget(
         frame(
           _BaselineReader(
-            child: layout.Grid(key: gridKey, columns: columns, autoRows: row, textBaseline: textBaseline, children: children),
+            child: layout.Grid(
+              key: gridKey,
+              columns: columns,
+              autoRows: row,
+              textBaseline: textBaseline,
+              children: children,
+            ),
           ),
           width: 40,
         ),
@@ -228,14 +248,36 @@ void main() {
     final secondColumn = cell(1, 2, label(11)), firstColumn = cell(1, 1, label(6));
     await check([laterRow, secondColumn, firstColumn], alphabetic: 6, ideographic: 7);
     await check([laterRow, cell(1, 2, label(6), aligned: true), cell(1, 1, label(18))], alphabetic: 6, ideographic: 7);
-    await check([laterRow, secondColumn, const layout.GridPlacement(rowStart: 1, columnStart: 1, alignSelf: layout.AlignmentMode.start, child: SizedBox(height: 12))], alphabetic: 12, ideographic: 12);
+    await check(
+      [
+        laterRow,
+        secondColumn,
+        const layout.GridPlacement(
+          rowStart: 1,
+          columnStart: 1,
+          alignSelf: layout.AlignmentMode.start,
+          child: SizedBox(height: 12),
+        ),
+      ],
+      alphabetic: 12,
+      ideographic: 12,
+    );
 
     // The taller label has a 2 px difference between baseline types, the shorter one 1 px.
     final group = [laterRow, cell(1, 2, label(11), aligned: true), cell(1, 1, label(6, height: 20), aligned: true)];
     await check(group, alphabetic: 11, ideographic: 13);
     await check(group, alphabetic: 10, ideographic: 12, textBaseline: TextBaseline.ideographic);
-    final nested = layout.Grid(columns: columns, autoRows: row, textBaseline: TextBaseline.ideographic, children: group);
-    await check([laterRow, layout.GridPlacement(rowStart: 1, columnStart: 1, columnSpan: 2, child: nested)], alphabetic: 10, ideographic: 12);
+    final nested = layout.Grid(
+      columns: columns,
+      autoRows: row,
+      textBaseline: TextBaseline.ideographic,
+      children: group,
+    );
+    await check(
+      [laterRow, layout.GridPlacement(rowStart: 1, columnStart: 1, columnSpan: 2, child: nested)],
+      alphabetic: 10,
+      ideographic: 12,
+    );
   });
   testWidgets('supported dry size and both baselines predict 160/80/160 and preserve the current frame', (t) async {
     final counts = Counts(), k = GlobalKey();
@@ -283,7 +325,12 @@ void main() {
       Widget scroll(double gap) => frame(
         SingleChildScrollView(
           scrollDirection: axis,
-          child: layout.Flex(direction: axis, spacing: gap, crossAxisAlignment: CrossAxisAlignment.stretch, children: [child, const SizedBox.square(dimension: 16)]),
+          child: layout.Flex(
+            direction: axis,
+            spacing: gap,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [child, const SizedBox.square(dimension: 16)],
+          ),
         ),
         width: 100,
         height: 80,
@@ -312,7 +359,9 @@ void main() {
           ),
         ],
       );
-      await t.pumpWidget(frame(root, width: axis == Axis.horizontal ? 150 : 20, height: axis == Axis.horizontal ? 20 : 150));
+      await t.pumpWidget(
+        frame(root, width: axis == Axis.horizontal ? 150 : 20, height: axis == Axis.horizontal ? 20 : 150),
+      );
       final label = t.getSize(key('label')), action = t.getSize(key('action'));
       expect(axis == Axis.horizontal ? label.width : label.height, 60);
       expect(axis == Axis.horizontal ? action.width : action.height, 90);
@@ -322,7 +371,9 @@ void main() {
       await t.pumpWidget(const SizedBox.shrink());
     }
   });
-  testWidgets('real stretched row answers all intrinsic queries, natural text height changes at fixed width', (t) async {
+  testWidgets('real stretched row answers all intrinsic queries, natural text height changes at fixed width', (
+    t,
+  ) async {
     final k = GlobalKey();
     Widget row(String title, double scale) => frame(
       layout.Row(

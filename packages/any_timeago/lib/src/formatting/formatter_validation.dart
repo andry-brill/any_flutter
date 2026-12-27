@@ -37,8 +37,7 @@ void _validateStepConfiguration(TimeAgoStep step, String name) {
       'Unit multiplier must be greater than zero.',
     );
   }
-  if (step.unitMultiplier != 1 &&
-      (step.unit == null || step.unit == TimeAgoUnit.now)) {
+  if (step.unitMultiplier != 1 && (step.unit == null || step.unit == TimeAgoUnit.now)) {
     throw ArgumentError.value(
       step.unitMultiplier,
       '$name.unitMultiplier',

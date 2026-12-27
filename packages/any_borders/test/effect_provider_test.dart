@@ -8,16 +8,13 @@ import 'package:flutter_test/flutter_test.dart';
 class _OffsetEnd extends SideEnd {
   final double outer, inner;
   final List<SideFrame> frames;
-  const _OffsetEnd(this.frames,
-      {required super.trim, this.outer = -3, this.inner = 3});
+  const _OffsetEnd(this.frames, {required super.trim, this.outer = -3, this.inner = 3});
 
   @override
-  _OffsetEnd copyWith({double? trim}) =>
-      _OffsetEnd(frames, trim: trim ?? this.trim, outer: outer, inner: inner);
+  _OffsetEnd copyWith({double? trim}) => _OffsetEnd(frames, trim: trim ?? this.trim, outer: outer, inner: inner);
 
   @override
-  ({double outer, double inner}) boundaryOffsets(
-          {required bool isStart, required double limit}) =>
+  ({double outer, double inner}) boundaryOffsets({required bool isStart, required double limit}) =>
       (outer: outer, inner: inner);
 
   @override
@@ -38,16 +35,12 @@ class _Diamond extends Marker {
   }
 
   @override
-  _Diamond lerpTo(covariant _Diamond other, double t) =>
-      _Diamond(lerpDouble(radius, other.radius, t)!,
-          fill: lerpFill(other, t),
-          overhang: lerpDouble(overhang, other.overhang, t)!);
+  _Diamond lerpTo(covariant _Diamond other, double t) => _Diamond(lerpDouble(radius, other.radius, t)!,
+      fill: lerpFill(other, t), overhang: lerpDouble(overhang, other.overhang, t)!);
 
   @override
-  Path buildPath(SideFrame f) => Path()
-    ..addPolygon(
-        [f.at(-radius, 0), f.at(0, radius), f.at(radius, 0), f.at(0, -radius)],
-        true);
+  Path buildPath(SideFrame f) =>
+      Path()..addPolygon([f.at(-radius, 0), f.at(0, radius), f.at(radius, 0), f.at(0, -radius)], true);
 }
 
 const _ink = Side(color: Color(0xff112233), width: 10, align: 0);
@@ -55,31 +48,19 @@ const _size = Size(160, 100);
 
 Regions _regions(SideEnd end, {Marker? marker, Dash? dash}) => BoxDecoration(
         enableCache: false,
-        border: BoxBorder(
-            sides: _ink.copyWith(dash: dash),
-            breaks: [BoxBreak.vertical(ends: end, marker: marker)]))
+        border: BoxBorder(sides: _ink.copyWith(dash: dash), breaks: [BoxBreak.vertical(ends: end, marker: marker)]))
     .buildContour(_size, null)
     .regions(backgroundMerge: false);
 
 void main() {
-  test(
-      'a third-party end can reproduce slanted cuts, including round dash subtraction',
-      () {
+  test('a third-party end can reproduce slanted cuts, including round dash subtraction', () {
     for (final dash in [
       null,
-      const Dash(
-          pattern: [130, 10],
-          resizing: {},
-          flow: DashFlow.restartPerSide,
-          cap: DashCap.round)
+      const Dash(pattern: [130, 10], resizing: {}, flow: DashFlow.restartPerSide, cap: DashCap.round)
     ]) {
       final frames = <SideFrame>[];
-      final custom =
-          _regions(_OffsetEnd(frames, trim: 12), dash: dash).regions.single.$2;
-      final builtIn = _regions(const SlantedSideEnd(trim: 12), dash: dash)
-          .regions
-          .single
-          .$2;
+      final custom = _regions(_OffsetEnd(frames, trim: 12), dash: dash).regions.single.$2;
+      final builtIn = _regions(const SlantedSideEnd(trim: 12), dash: dash).regions.single.$2;
       expect(frames, hasLength(4));
       for (final frame in frames) {
         final s = frame.isStart ? 92.0 : 68.0;
@@ -102,8 +83,7 @@ void main() {
     final end = frames.firstWhere((f) => !f.isStart && f.tangent.dx > 0);
     expect(end.outer.dx, closeTo(61, .001));
     expect(end.inner.dx, closeTo(71, .001));
-    expect(() => _regions(_OffsetEnd([], trim: 10, outer: double.nan)),
-        throwsArgumentError);
+    expect(() => _regions(_OffsetEnd([], trim: 10, outer: double.nan)), throwsArgumentError);
   });
 
   test('only the trim interpolates across different side end types', () {
@@ -113,12 +93,10 @@ void main() {
     expect(SideEnd.lerp(a, b, .5), const RoundedSideEnd(trim: 8));
     expect(SideEnd.lerp(a, null, .75), const SlantedSideEnd(trim: 1, depth: 8));
     expect(SideEnd.lerp(null, b, .5), const RoundedSideEnd(trim: 6));
-    expect(SideEnd.lerp(a, a.copyWith(trim: 6, depth: -4), .5),
-        const SlantedSideEnd(trim: 5, depth: 2));
+    expect(SideEnd.lerp(a, a.copyWith(trim: 6, depth: -4), .5), const SlantedSideEnd(trim: 5, depth: 2));
     expect(const StraightSideEnd(trim: 4), isNot(a));
     expect(a, isNot(const StraightSideEnd(trim: 4)));
-    expect(const ZigZagSideEnd.wave(trim: 5),
-        const ZigZagSideEnd(trim: 5, rounding: 1));
+    expect(const ZigZagSideEnd.wave(trim: 5), const ZigZagSideEnd(trim: 5, rounding: 1));
   });
 
   test('slash count is a preset, distinct from a change of marker type', () {
@@ -126,19 +104,15 @@ void main() {
     const pair = SlashMarker.doubleSlash();
     expect(pair, const SlashMarker(count: 2));
     expect(pair.hashCode, const SlashMarker(count: 2).hashCode);
-    expect(Marker.lerp(const SlashMarker(width: 1), pair, .5),
-        const SlashMarker.doubleSlash(width: 1.5));
+    expect(Marker.lerp(const SlashMarker(width: 1), pair, .5), const SlashMarker.doubleSlash(width: 1.5));
     expect(Marker.lerp(pair, const ZigZagMarker(), .5), const ZigZagMarker());
     for (final n in [1, 2, 3]) {
-      final mask =
-          _regions(cut, marker: SlashMarker(count: n)).overlays.first.$2;
+      final mask = _regions(cut, marker: SlashMarker(count: n)).overlays.first.$2;
       expect(mask.computeMetrics().length, n);
       expect(mask.getBounds().center.dx, closeTo(80, .001));
     }
-    expect(() => _regions(cut, marker: const SlashMarker(count: 0)),
-        throwsArgumentError);
-    expect(() => _regions(cut, marker: const ZigZagMarker(width: -2)),
-        throwsArgumentError);
+    expect(() => _regions(cut, marker: const SlashMarker(count: 0)), throwsArgumentError);
+    expect(() => _regions(cut, marker: const ZigZagMarker(width: -2)), throwsArgumentError);
   });
 
   test('flip mirrors the slant on both pairs of opposite edges', () {
@@ -158,10 +132,7 @@ void main() {
           BoxBreak.horizontal(ends: cut, marker: marker),
         ]),
       );
-      final overlays = box
-          .buildContour(_size, null)
-          .regions(backgroundMerge: false)
-          .overlays;
+      final overlays = box.buildContour(_size, null).regions(backgroundMerge: false).overlays;
       expect(overlays, hasLength(4));
       for (final (_, path) in overlays) {
         final center = path.getBounds().center;
@@ -185,18 +156,15 @@ void main() {
     const cut = StraightSideEnd(trim: 15);
     final path = _regions(cut, marker: m).overlays.first.$2;
     expect(path.getBounds(), const Rect.fromLTRB(70, -7, 90, 7));
-    expect(
-        () => _regions(cut, marker: const _Diamond(-1)), throwsArgumentError);
+    expect(() => _regions(cut, marker: const _Diamond(-1)), throwsArgumentError);
   });
 
   test('box axis presets carry one source of truth for the gap', () {
     const ends = ZigZagSideEnd.wave(trim: 10);
     const vertical = BoxBreak.vertical(ends: ends, position: .3);
-    expect(vertical,
-        const BoxBreak(axis: Axis.vertical, ends: ends, position: .3));
+    expect(vertical, const BoxBreak(axis: Axis.vertical, ends: ends, position: .3));
     expect(vertical.length, 20);
     expect(vertical.ends, same(ends));
-    expect(
-        vertical, isNot(const BoxBreak.horizontal(ends: ends, position: .3)));
+    expect(vertical, isNot(const BoxBreak.horizontal(ends: ends, position: .3)));
   });
 }

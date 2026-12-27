@@ -17,25 +17,15 @@ enum TreemapLegendKind {
 }
 
 /// Builds a legend title from the configured title string.
-typedef TreemapLegendTitleBuilder = Widget Function(
-  BuildContext context,
-  String title,
-);
+typedef TreemapLegendTitleBuilder = Widget Function(BuildContext context, String title);
 
 /// Builds the label widget used by discrete items and bar endpoints.
-typedef TreemapLegendLabelBuilder = Widget Function(
-  BuildContext context,
-  TreemapLegendEntry entry,
-);
+typedef TreemapLegendLabelBuilder = Widget Function(BuildContext context, TreemapLegendEntry entry);
 
 /// Builds one complete discrete legend item around its resolved label.
 ///
 /// The default builder returns a configurable [TreemapLegendItem].
-typedef TreemapLegendItemBuilder = Widget Function(
-  BuildContext context,
-  TreemapLegendEntry entry,
-  Widget label,
-);
+typedef TreemapLegendItemBuilder = Widget Function(BuildContext context, TreemapLegendEntry entry, Widget label);
 
 /// Logical low-to-high paint stops, including repeated stops at band boundaries.
 final class TreemapLegendBarData {
@@ -55,41 +45,25 @@ final class TreemapLegendBarData {
 /// Builds the color bar for sampled colors and the configured axis.
 ///
 /// The default builder returns a configurable [TreemapLegendBar].
-typedef TreemapLegendBarBuilder = Widget Function(
-  BuildContext context,
-  TreemapLegendBarData data,
-);
+typedef TreemapLegendBarBuilder = Widget Function(BuildContext context, TreemapLegendBarData data);
 
 /// Builds the marker for the current value on a color bar.
 ///
 /// Supply a [TreemapLegendPointer] with an explicit color or a custom marker.
-typedef TreemapLegendPointerBuilder = Widget Function(
-  BuildContext context,
-  Color color,
-  double fraction,
-);
+typedef TreemapLegendPointerBuilder = Widget Function(BuildContext context, Color color, double fraction);
 
-Widget _buildTreemapLegendItem(
-  BuildContext context,
-  TreemapLegendEntry entry,
-  Widget label,
-) => TreemapLegendItem(color: entry.color, label: label);
+Widget _buildTreemapLegendItem(BuildContext context, TreemapLegendEntry entry, Widget label) =>
+    TreemapLegendItem(color: entry.color, label: label);
 
-Widget _buildTreemapLegendBar(
-  BuildContext context,
-  TreemapLegendBarData data,
-) => TreemapLegendBar(
+Widget _buildTreemapLegendBar(BuildContext context, TreemapLegendBarData data) => TreemapLegendBar(
   colors: data.colors,
   stops: data.stops,
   direction: data.direction,
   textDirection: data.textDirection,
 );
 
-Widget _buildTreemapLegendPointer(
-  BuildContext context,
-  Color color,
-  double fraction,
-) => TreemapLegendPointer(color: color);
+Widget _buildTreemapLegendPointer(BuildContext context, Color color, double fraction) =>
+    TreemapLegendPointer(color: color);
 
 Widget _wrapTreemapLegend(BuildContext context, Widget child) =>
     TreemapOverlayContainer(padding: const EdgeInsets.all(8), child: child);
@@ -255,10 +229,8 @@ final class TreemapLegendConfig {
           horizontalBarSize: horizontalBarSize ?? this.horizontalBarSize,
           verticalBarSize: verticalBarSize ?? this.verticalBarSize,
           pointerExtent: pointerExtent ?? this.pointerExtent,
-          horizontalPointerOffset:
-              horizontalPointerOffset ?? this.horizontalPointerOffset,
-          verticalPointerOffset:
-              verticalPointerOffset ?? this.verticalPointerOffset,
+          horizontalPointerOffset: horizontalPointerOffset ?? this.horizontalPointerOffset,
+          verticalPointerOffset: verticalPointerOffset ?? this.verticalPointerOffset,
           showLabels: showLabels ?? this.showLabels,
           sampleCount: sampleCount ?? this.sampleCount,
         );

@@ -66,8 +66,7 @@ class _TimeAgoRendererState extends State<TimeAgoRenderer> {
       _disconnect();
       return;
     }
-    final nextScheduler = TimeAgoProvider.maybeOf(context)?.scheduler ??
-        (_ownedScheduler ??= TimeAgoScheduler());
+    final nextScheduler = TimeAgoProvider.maybeOf(context)?.scheduler ?? (_ownedScheduler ??= TimeAgoScheduler());
     if (!identical(_scheduler, nextScheduler)) {
       _disconnect();
       _scheduler = nextScheduler;

@@ -182,8 +182,7 @@ String _format(
 }) {
   return durationAgo(
     Duration(
-          microseconds:
-              step.unit!.microseconds * step.unitMultiplier * amount.abs(),
+          microseconds: step.unit!.microseconds * step.unitMultiplier * amount.abs(),
         ) *
         amount.sign,
     locale: locale,

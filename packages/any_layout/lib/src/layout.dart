@@ -1,14 +1,42 @@
 import 'dart:math' as math;
 
 import 'package:any_layout_engine/any_layout_engine.dart';
-import 'package:flutter/rendering.dart' show Axis, BoxConstraints, Clip, CrossAxisAlignment, FlexFit, MainAxisAlignment, MainAxisSize, RenderObject, TextBaseline, TextDirection;
-import 'package:flutter/widgets.dart' show BuildContext, ConstrainedBox, Directionality, ExcludeFocus, MultiChildRenderObjectWidget, ParentDataWidget, SizedBox, State, StatefulWidget, StatelessWidget, ValueKey, Widget, WidgetsBinding;
+import 'package:flutter/rendering.dart'
+    show
+        Axis,
+        BoxConstraints,
+        Clip,
+        CrossAxisAlignment,
+        FlexFit,
+        MainAxisAlignment,
+        MainAxisSize,
+        RenderObject,
+        TextBaseline,
+        TextDirection;
+import 'package:flutter/widgets.dart'
+    show
+        BuildContext,
+        ConstrainedBox,
+        Directionality,
+        ExcludeFocus,
+        MultiChildRenderObjectWidget,
+        ParentDataWidget,
+        SizedBox,
+        State,
+        StatefulWidget,
+        StatelessWidget,
+        ValueKey,
+        Widget,
+        WidgetsBinding;
 
 import 'render.dart';
 
 part 'wrap.dart';
 
-FlowDirection _direction(BuildContext context, TextDirection? explicit) => (explicit ?? Directionality.maybeOf(context) ?? TextDirection.ltr) == TextDirection.rtl ? FlowDirection.rtl : FlowDirection.ltr;
+FlowDirection _direction(BuildContext context, TextDirection? explicit) =>
+    (explicit ?? Directionality.maybeOf(context) ?? TextDirection.ltr) == TextDirection.rtl
+    ? FlowDirection.rtl
+    : FlowDirection.ltr;
 AlignmentMode _main(MainAxisAlignment v) => AlignmentMode.values.byName(v.name);
 AlignmentMode _cross(CrossAxisAlignment v) => AlignmentMode.values.byName(v.name);
 
@@ -296,12 +324,40 @@ class FlexItem extends _Metadata {
       maxWidth: bound(maxWidth, row ? maxMain : maxCross, math.min),
       minHeight: bound(minHeight, row ? minCross : minMain, math.max),
       maxHeight: bound(maxHeight, row ? maxCross : maxMain, math.min),
-      flex: FlexChild(basis: basis, grow: grow, shrink: shrink, weight: weight, looseAllocation: fit == FlexFit.loose, adaptive: adaptive, gapBefore: gap, align: alignSelf == null ? null : _cross(alignSelf!)),
+      flex: FlexChild(
+        basis: basis,
+        grow: grow,
+        shrink: shrink,
+        weight: weight,
+        looseAllocation: fit == FlexFit.loose,
+        adaptive: adaptive,
+        gapBefore: gap,
+        align: alignSelf == null ? null : _cross(alignSelf!),
+      ),
     );
   }
 
   @override
-  Object get settings => (basis, grow, shrink, weight, fit, minMain, maxMain, minCross, maxCross, minWidth, maxWidth, minHeight, maxHeight, alignSelf, adaptive, expandedCross, compactCross, dryBaseline);
+  Object get settings => (
+    basis,
+    grow,
+    shrink,
+    weight,
+    fit,
+    minMain,
+    maxMain,
+    minCross,
+    maxCross,
+    minWidth,
+    maxWidth,
+    minHeight,
+    maxHeight,
+    alignSelf,
+    adaptive,
+    expandedCross,
+    compactCross,
+    dryBaseline,
+  );
 }
 
 /// A [FlexItem] that can use up to its share of the remaining main-axis space.
@@ -311,19 +367,62 @@ class FlexItem extends _Metadata {
 /// A zero factor keeps the child's natural extent within its bounds.
 /// Use [FlexFit.tight] or [Expanded] to fill the share.
 class Flexible extends FlexItem {
-  const Flexible({super.key, required super.child, num flex = 1, FlexFit fit = FlexFit.loose, super.minMain = 0, super.maxMain, super.minCross, super.maxCross, super.minWidth, super.maxWidth, super.minHeight, super.maxHeight, super.alignSelf})
-    : super(basis: flex == 0 ? auto : const Dimension.percent(0), grow: 1.0 * flex, shrink: flex == 0 ? 0 : 1, fit: fit);
+  const Flexible({
+    super.key,
+    required super.child,
+    num flex = 1,
+    FlexFit fit = FlexFit.loose,
+    super.minMain = 0,
+    super.maxMain,
+    super.minCross,
+    super.maxCross,
+    super.minWidth,
+    super.maxWidth,
+    super.minHeight,
+    super.maxHeight,
+    super.alignSelf,
+  }) : super(
+         basis: flex == 0 ? auto : const Dimension.percent(0),
+         grow: 1.0 * flex,
+         shrink: flex == 0 ? 0 : 1,
+         fit: fit,
+       );
 
   double get flex => grow;
 }
 
 /// A tight [Flexible] that fills its share within its size bounds.
 class Expanded extends Flexible {
-  const Expanded({super.key, required super.child, super.flex, super.minMain, super.maxMain, super.minCross, super.maxCross, super.minWidth, super.maxWidth, super.minHeight, super.maxHeight, super.alignSelf}) : super(fit: FlexFit.tight);
+  const Expanded({
+    super.key,
+    required super.child,
+    super.flex,
+    super.minMain,
+    super.maxMain,
+    super.minCross,
+    super.maxCross,
+    super.minWidth,
+    super.maxWidth,
+    super.minHeight,
+    super.maxHeight,
+    super.alignSelf,
+  }) : super(fit: FlexFit.tight);
 
   @override
-  Expanded withChild(Widget child) =>
-      Expanded(key: key, flex: flex, minMain: minMain, maxMain: maxMain, minCross: minCross, maxCross: maxCross, minWidth: minWidth, maxWidth: maxWidth, minHeight: minHeight, maxHeight: maxHeight, alignSelf: alignSelf, child: child);
+  Expanded withChild(Widget child) => Expanded(
+    key: key,
+    flex: flex,
+    minMain: minMain,
+    maxMain: maxMain,
+    minCross: minCross,
+    maxCross: maxCross,
+    minWidth: minWidth,
+    maxWidth: maxWidth,
+    minHeight: minHeight,
+    maxHeight: maxHeight,
+    alignSelf: alignSelf,
+    child: child,
+  );
 }
 
 /// An auto-shrinking [FlexItem] with a zero main-axis minimum by default.
@@ -352,7 +451,10 @@ class Shrinkable extends FlexItem {
 
 /// A zero-basis item that grows into its share of surplus space.
 class Spacer extends _Metadata {
-  const Spacer({super.key, num flex = 1}) : assert(flex > 0 && flex < double.infinity), flex = 1.0 * flex, super(child: const SizedBox.shrink());
+  const Spacer({super.key, num flex = 1})
+    : assert(flex > 0 && flex < double.infinity),
+      flex = 1.0 * flex,
+      super(child: const SizedBox.shrink());
   final double flex;
   @override
   NodeStyle Function(bool, double?) get _flexStyle => _resolveStyle;
@@ -368,13 +470,31 @@ class Spacer extends _Metadata {
 
 /// One-based grid position, positive spans or a rectangular named area.
 class GridPlacement extends _Metadata {
-  const GridPlacement({super.key, required super.child, this.columnStart, this.rowStart, this.columnSpan = 1, this.rowSpan = 1, this.area, this.justifySelf, this.alignSelf});
+  const GridPlacement({
+    super.key,
+    required super.child,
+    this.columnStart,
+    this.rowStart,
+    this.columnSpan = 1,
+    this.rowSpan = 1,
+    this.area,
+    this.justifySelf,
+    this.alignSelf,
+  });
   final int? columnStart, rowStart;
   final int columnSpan, rowSpan;
   final String? area;
   final AlignmentMode? justifySelf, alignSelf;
   @override
-  Cell get _cell => Cell(columnStart: columnStart, rowStart: rowStart, columnSpan: columnSpan, rowSpan: rowSpan, area: area, justify: justifySelf, align: alignSelf);
+  Cell get _cell => Cell(
+    columnStart: columnStart,
+    rowStart: rowStart,
+    columnSpan: columnSpan,
+    rowSpan: rowSpan,
+    area: area,
+    justify: justifySelf,
+    align: alignSelf,
+  );
 
   @override
   Object get settings => (columnStart, rowStart, columnSpan, rowSpan, area, justifySelf, alignSelf);
@@ -383,7 +503,16 @@ class GridPlacement extends _Metadata {
 }
 
 class _Layout extends MultiChildRenderObjectWidget implements LayoutConfig {
-  const _Layout({required this.style, required this.expandWidth, required this.expandHeight, required this.baseline, required this.clip, this.gapBetween, this.onLayout, required super.children});
+  const _Layout({
+    required this.style,
+    required this.expandWidth,
+    required this.expandHeight,
+    required this.baseline,
+    required this.clip,
+    this.gapBetween,
+    this.onLayout,
+    required super.children,
+  });
   @override
   final void Function(NodeLayout)? onLayout;
   @override

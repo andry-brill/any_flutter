@@ -17,10 +17,8 @@ enum TreemapContentRegion {
 /// its own structural header. Reservations affect presentation only; geometry,
 /// aggregation and hit testing are unchanged.
 final class TreemapLabelPlacement<K> {
-  TreemapLabelPlacement({
-    required this.child,
-    Map<TreemapKey<K>, Rect> contentBounds = const {},
-  }) : contentBounds = Map.unmodifiable(contentBounds);
+  TreemapLabelPlacement({required this.child, Map<TreemapKey<K>, Rect> contentBounds = const {}})
+    : contentBounds = Map.unmodifiable(contentBounds);
 
   final Widget child;
   final Map<TreemapKey<K>, Rect> contentBounds;

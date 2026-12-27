@@ -7,7 +7,6 @@ import 'sparklines_painter.dart';
 
 /// Main sparklines chart widget
 class SparklinesChart extends StatefulWidget {
-
   final double? width;
   final double? height;
   final double? aspectRatio;
@@ -40,8 +39,7 @@ class SparklinesChart extends StatefulWidget {
   State<SparklinesChart> createState() => _SparklinesChartState();
 }
 
-class _SparklinesChartState extends State<SparklinesChart>
-    with SingleTickerProviderStateMixin {
+class _SparklinesChartState extends State<SparklinesChart> with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
   late Animation<double> _animation;
   List<ISparklinesData>? _oldCharts;
@@ -102,8 +100,7 @@ class _SparklinesChartState extends State<SparklinesChart>
     final interpolated = <ISparklinesData>[];
 
     for (int i = 0; i < _currentCharts.length; i++) {
-      if (i < _oldCharts!.length &&
-          _oldCharts![i].runtimeType == _currentCharts[i].runtimeType) {
+      if (i < _oldCharts!.length && _oldCharts![i].runtimeType == _currentCharts[i].runtimeType) {
         interpolated.add(_interpolateChart(_oldCharts![i], _currentCharts[i], t));
       } else {
         interpolated.add(_currentCharts[i]);
@@ -253,7 +250,6 @@ class _SparklinesRenderWidget extends StatelessWidget {
     return AnimatedBuilder(
       animation: animation,
       builder: (context, child) {
-
         final charts = getCharts(animation.value);
 
         return CustomPaint(

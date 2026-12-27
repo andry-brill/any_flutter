@@ -63,37 +63,30 @@ class Dash {
       setEquals(resizing, other.resizing) &&
       listEquals(pattern, other.pattern);
   @override
-  int get hashCode => Object.hash(phase, cap, flow, Object.hashAll(pattern),
-      Object.hashAllUnordered(resizing));
+  int get hashCode => Object.hash(phase, cap, flow, Object.hashAll(pattern), Object.hashAllUnordered(resizing));
 
   void validate() {
     if (!flow.usesPhase && resizing.isEmpty) {
-      throw ArgumentError(
-          'Corner fitting requires at least one dash resize target.');
+      throw ArgumentError('Corner fitting requires at least one dash resize target.');
     }
     if (pattern.isEmpty ||
         !phase.isFinite ||
         pattern.any((d) => d <= 0 || !d.isFinite) ||
         !pattern.fold(0.0, (a, b) => a + b).isFinite) {
-      throw ArgumentError(
-          'Dash entries must be positive and finite, and phase finite.');
+      throw ArgumentError('Dash entries must be positive and finite, and phase finite.');
     }
   }
 
   // An ignored target must not restart a continuous pattern at a fill change.
   bool _samePattern(Dash other) {
     if (identical(this, other)) return true;
-    if (flow != other.flow ||
-        cap != other.cap ||
-        !listEquals(pattern, other.pattern)) {
+    if (flow != other.flow || cap != other.cap || !listEquals(pattern, other.pattern)) {
       return false;
     }
     if (!flow.usesPhase) return setEquals(resizing, other.resizing);
     return phase == other.phase &&
-        resizing.contains(DashResize.dashes) ==
-            other.resizing.contains(DashResize.dashes) &&
-        resizing.contains(DashResize.gaps) ==
-            other.resizing.contains(DashResize.gaps);
+        resizing.contains(DashResize.dashes) == other.resizing.contains(DashResize.dashes) &&
+        resizing.contains(DashResize.gaps) == other.resizing.contains(DashResize.gaps);
   }
 
   static Dash? _lerp(Dash? a, Dash? b, double t) {
@@ -102,8 +95,7 @@ class Dash {
       return t < .5 ? a : b;
     }
     return Dash(
-        pattern: List.unmodifiable(List.generate(a.pattern.length,
-            (i) => lerpDouble(a.pattern[i], b.pattern[i], t)!)),
+        pattern: List.unmodifiable(List.generate(a.pattern.length, (i) => lerpDouble(a.pattern[i], b.pattern[i], t)!)),
         phase: lerpDouble(a.phase, b.phase, t)!,
         cap: t < .5 ? a.cap : b.cap,
         flow: t < .5 ? a.flow : b.flow,
@@ -122,12 +114,10 @@ class SideFrame {
 
   /// True at the start of a painted section. Always false for markers.
   final bool isStart;
-  const SideFrame._(this.outer, this.inner, this.tangent, this.gap,
-      this.overhang, this.isStart);
+  const SideFrame._(this.outer, this.inner, this.tangent, this.gap, this.overhang, this.isStart);
   Offset get center => (outer + inner) / 2;
   double get width => (inner - outer).distance;
-  Offset at(double x, double y) =>
-      center + tangent * x + geometryUnit(inner - outer) * y;
+  Offset at(double x, double y) => center + tangent * x + geometryUnit(inner - outer) * y;
 }
 
 /// One paint cut on a fitted side, measured from its corner ownership split.
@@ -139,8 +129,7 @@ abstract class SideEnd {
 
   /// Signed distances along the outer and inner rails from the cut.
   /// Each is limited to [limit] so neighboring cuts cannot cross.
-  ({double outer, double inner}) boundaryOffsets(
-          {required bool isStart, required double limit}) =>
+  ({double outer, double inner}) boundaryOffsets({required bool isStart, required double limit}) =>
       (outer: 0, inner: 0);
 
   /// Return a finite, connected chain from [SideFrame.outer] to
@@ -154,8 +143,7 @@ abstract class SideEnd {
   @mustCallSuper
   void validate() {
     if (!trim.isFinite || trim < 0) {
-      throw ArgumentError.value(
-          trim, 'trim', 'Must be finite and nonnegative.');
+      throw ArgumentError.value(trim, 'trim', 'Must be finite and nonnegative.');
     }
   }
 
@@ -193,8 +181,7 @@ abstract class Marker {
   @mustCallSuper
   void validate() {
     if (!overhang.isFinite || overhang < 0) {
-      throw ArgumentError.value(
-          overhang, 'overhang', 'Must be finite and nonnegative.');
+      throw ArgumentError.value(overhang, 'overhang', 'Must be finite and nonnegative.');
     }
   }
 
@@ -230,25 +217,11 @@ class BoxBreak {
   final SideEnd ends;
   final Marker? marker;
 
-  const BoxBreak(
-      {required this.axis,
-      this.position = .5,
-      required this.ends,
-      this.marker});
-  const BoxBreak.horizontal(
-      {double position = .5, required SideEnd ends, Marker? marker})
-      : this(
-            axis: Axis.horizontal,
-            position: position,
-            ends: ends,
-            marker: marker);
-  const BoxBreak.vertical(
-      {double position = .5, required SideEnd ends, Marker? marker})
-      : this(
-            axis: Axis.vertical,
-            position: position,
-            ends: ends,
-            marker: marker);
+  const BoxBreak({required this.axis, this.position = .5, required this.ends, this.marker});
+  const BoxBreak.horizontal({double position = .5, required SideEnd ends, Marker? marker})
+      : this(axis: Axis.horizontal, position: position, ends: ends, marker: marker);
+  const BoxBreak.vertical({double position = .5, required SideEnd ends, Marker? marker})
+      : this(axis: Axis.vertical, position: position, ends: ends, marker: marker);
 
   double get length => 2 * ends.trim;
 
@@ -283,8 +256,7 @@ class BoxBreak {
     if (identical(a, b) || a.length != b.length || a.isEmpty) {
       return t < .5 ? a : b;
     }
-    return List.unmodifiable(
-        [for (int i = 0; i < a.length; i++) _lerp(a[i], b[i], t)]);
+    return List.unmodifiable([for (int i = 0; i < a.length; i++) _lerp(a[i], b[i], t)]);
   }
 }
 
@@ -292,36 +264,27 @@ class BoxBreak {
 // Keep this extension out of the package exports.
 @internal
 extension PointConstruction on Point {
-  Point forBoxEdge(
-          Rect bounds, int index, List<BoxBreak> breaks, Segment segment) =>
-      _copy(
-          point,
-          segment,
-          side,
-          breaks.isEmpty &&
-                  side.dash == null &&
-                  side.start == null &&
-                  side.end == null
-              ? null
-              : _BoxEdgeInfo(bounds, index, breaks));
+  Point forBoxEdge(Rect bounds, int index, List<BoxBreak> breaks, Segment segment) => _copy(
+      point,
+      segment,
+      side,
+      breaks.isEmpty && side.dash == null && side.start == null && side.end == null
+          ? null
+          : _BoxEdgeInfo(bounds, index, breaks));
 
-  Point inBoxProfile(Point start, Offset position, Segment segment) =>
-      _copy(position, segment, side, start._boxEdge);
+  Point inBoxProfile(Point start, Offset position, Segment segment) => _copy(position, segment, side, start._boxEdge);
 
-  Point withoutWidth() =>
-      _copy(point, segment, side.copyWith(width: 0), _boxEdge);
+  Point withoutWidth() => _copy(point, segment, side.copyWith(width: 0), _boxEdge);
 
-  Point _copy(
-          Offset position, Segment segment, Side side, _BoxEdgeInfo? edge) =>
-      Point._(
-          point: position,
-          segment: segment,
-          side: side,
-          shape: shape,
-          outer: outer,
-          inner: inner,
-          marker: marker,
-          boxEdge: edge);
+  Point _copy(Offset position, Segment segment, Side side, _BoxEdgeInfo? edge) => Point._(
+      point: position,
+      segment: segment,
+      side: side,
+      shape: shape,
+      outer: outer,
+      inner: inner,
+      marker: marker,
+      boxEdge: edge);
 }
 
 class _BoxEdgeInfo {
@@ -340,12 +303,8 @@ class _BoxEdgeInfo {
       return _BoxEdgeInfo(edge.bounds, edge.edge, const []);
     }
     if (a.edge != b.edge) return t < .5 ? a : b;
-    return _BoxEdgeInfo(
-        Rect.lerp(a.bounds, b.bounds, t)!,
-        a.edge,
-        a.breaks.isEmpty && b.breaks.isEmpty
-            ? const []
-            : BoxBreak._list(a.breaks, b.breaks, t));
+    return _BoxEdgeInfo(Rect.lerp(a.bounds, b.bounds, t)!, a.edge,
+        a.breaks.isEmpty && b.breaks.isEmpty ? const [] : BoxBreak._list(a.breaks, b.breaks, t));
   }
 }
 

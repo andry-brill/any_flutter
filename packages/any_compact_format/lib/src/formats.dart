@@ -22,7 +22,9 @@ const subscriptOverrides = [
 final subscriptCompact = localizedCompact.copyWith(overrides: subscriptOverrides);
 
 final zeroSubscriptCompact = CompactFormatDefinition(notation: const CompactNotation.zeroCount());
-final zeroSuperscriptCompact = CompactFormatDefinition(notation: const CompactNotation.zeroCount(script: CompactScript.superscript));
+final zeroSuperscriptCompact = CompactFormatDefinition(
+  notation: const CompactNotation.zeroCount(script: CompactScript.superscript),
+);
 final scientificCompact = CompactFormatDefinition(notation: const CompactNotation.scientific());
 final engineeringCompact = CompactFormatDefinition(notation: const CompactNotation.engineering());
 
@@ -33,9 +35,24 @@ final narrowNatural = CompactFormatDefinition(
   overrides: [
     ...subscriptOverrides,
     const CompactInterval(from: CompactPower(power: 0), to: CompactPower(power: 3)),
-    const CompactInterval(from: CompactPower(power: 3), to: CompactPower(power: 6), scale: CompactPower(power: 3), suffixLabel: CompactLabel.thousand),
-    const CompactInterval(from: CompactPower(power: 6), to: CompactPower(power: 9), scale: CompactPower(power: 6), suffixLabel: CompactLabel.million),
-    const CompactInterval(from: CompactPower(power: 9), to: CompactPower(power: 12), scale: CompactPower(power: 9), suffixLabel: CompactLabel.billion),
+    const CompactInterval(
+      from: CompactPower(power: 3),
+      to: CompactPower(power: 6),
+      scale: CompactPower(power: 3),
+      suffixLabel: CompactLabel.thousand,
+    ),
+    const CompactInterval(
+      from: CompactPower(power: 6),
+      to: CompactPower(power: 9),
+      scale: CompactPower(power: 6),
+      suffixLabel: CompactLabel.million,
+    ),
+    const CompactInterval(
+      from: CompactPower(power: 9),
+      to: CompactPower(power: 12),
+      scale: CompactPower(power: 9),
+      suffixLabel: CompactLabel.billion,
+    ),
   ],
 );
 
@@ -77,7 +94,17 @@ final narrowCompact = CompactFormatDefinition(
 );
 
 /// Binary byte sizes, with exact 1024 steps through YiB. Input is bytes.
-final fileSizeBinary = _fileSizes(1024, const [CompactLabel.byte, CompactLabel.kibibyte, CompactLabel.mebibyte, CompactLabel.gibibyte, CompactLabel.tebibyte, CompactLabel.pebibyte, CompactLabel.exbibyte, CompactLabel.zebibyte, CompactLabel.yobibyte]);
+final fileSizeBinary = _fileSizes(1024, const [
+  CompactLabel.byte,
+  CompactLabel.kibibyte,
+  CompactLabel.mebibyte,
+  CompactLabel.gibibyte,
+  CompactLabel.tebibyte,
+  CompactLabel.pebibyte,
+  CompactLabel.exbibyte,
+  CompactLabel.zebibyte,
+  CompactLabel.yobibyte,
+]);
 
 /// Decimal byte sizes, with exact 1000 steps through QB. Input is bytes.
 final fileSizeDecimal = _fileSizes(1000, const [
@@ -139,7 +166,9 @@ final massMetric = _units(const [
   (CompactPower(power: 6), CompactLabel.tonne),
 ], zeroLabel: CompactLabel.gram);
 
-CompactFormatDefinition _fileSizes(int base, List<CompactLabel> labels) => _units([for (var index = 0; index < labels.length; index++) (CompactPower(base: base, power: index), labels[index])]);
+CompactFormatDefinition _fileSizes(int base, List<CompactLabel> labels) => _units([
+  for (var index = 0; index < labels.length; index++) (CompactPower(base: base, power: index), labels[index]),
+]);
 
 // One interval path for every unit family, including exact scaling, promotion,
 // precision and labels. Out-of-range magnitudes retain the nearest end unit.
@@ -162,7 +191,11 @@ CompactFormatDefinition _units(List<(CompactPower, CompactLabel)> units, {Compac
           separator: ' ',
           // Zero has no magnitude. Render it through an unscaled interval with
           // the input unit, preserving the same options and label resolver.
-          formatter: index == 0 && zeroFormat != null ? (context) => context.decimalInput == Decimal.zero ? compactFormat(0, options: context.options.copyWith(format: zeroFormat)) : null : null,
+          formatter: index == 0 && zeroFormat != null
+              ? (context) => context.decimalInput == Decimal.zero
+                    ? compactFormat(0, options: context.options.copyWith(format: zeroFormat))
+                    : null
+              : null,
         ),
     ],
   );

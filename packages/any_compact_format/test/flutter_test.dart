@@ -73,7 +73,14 @@ void main() {
       options = options.copyWith(
         format: CompactFormatDefinition(
           base: narrowCompact,
-          overrides: const [CompactInterval(from: CompactPower(power: 6), to: CompactPower(power: 9), scale: CompactPower(power: 6), suffix: 'million')],
+          overrides: const [
+            CompactInterval(
+              from: CompactPower(power: 6),
+              to: CompactPower(power: 9),
+              scale: CompactPower(power: 6),
+              suffix: 'million',
+            ),
+          ],
         ),
       );
     });
@@ -88,7 +95,14 @@ void main() {
   testWidgets('child default replaces format without changing explicit format references', (tester) async {
     final custom = CompactFormatDefinition(
       base: narrowCompact,
-      overrides: const [CompactInterval(from: CompactPower(power: 3), to: CompactPower(power: 6), scale: CompactPower(power: 3), suffix: 'thousand')],
+      overrides: const [
+        CompactInterval(
+          from: CompactPower(power: 3),
+          to: CompactPower(power: 6),
+          scale: CompactPower(power: 3),
+          suffix: 'thousand',
+        ),
+      ],
     );
     await tester.pumpWidget(
       host(
@@ -114,7 +128,17 @@ void main() {
   });
   testWidgets('text forwards styling and semantics', (tester) async {
     final semantics = tester.ensureSemantics();
-    await tester.pumpWidget(host(CompactFormatText(1200, options: en, semanticsLabel: 'Twelve hundred', style: TextStyle(fontSize: 20), maxLines: 1)));
+    await tester.pumpWidget(
+      host(
+        CompactFormatText(
+          1200,
+          options: en,
+          semanticsLabel: 'Twelve hundred',
+          style: TextStyle(fontSize: 20),
+          maxLines: 1,
+        ),
+      ),
+    );
     expect(find.bySemanticsLabel('Twelve hundred'), findsOneWidget);
     final text = tester.widget<Text>(find.byType(Text));
     expect(text.style!.fontSize, 20);

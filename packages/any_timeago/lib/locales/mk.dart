@@ -29,16 +29,12 @@ const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels(
         current: 'сега',
-        past: TimeAgoPluralLabels(
-            one: 'пред {0} секунда', other: 'пред {0} секунди'),
-        future: TimeAgoPluralLabels(
-            one: 'за {0} секунда', other: 'за {0} секунди')),
+        past: TimeAgoPluralLabels(one: 'пред {0} секунда', other: 'пред {0} секунди'),
+        future: TimeAgoPluralLabels(one: 'за {0} секунда', other: 'за {0} секунди')),
     minute: TimeAgoRelativeUnitLabels(
         current: 'оваа минута',
-        past: TimeAgoPluralLabels(
-            one: 'пред {0} минута', other: 'пред {0} минути'),
-        future:
-            TimeAgoPluralLabels(one: 'за {0} минута', other: 'за {0} минути')),
+        past: TimeAgoPluralLabels(one: 'пред {0} минута', other: 'пред {0} минути'),
+        future: TimeAgoPluralLabels(one: 'за {0} минута', other: 'за {0} минути')),
     hour: TimeAgoRelativeUnitLabels(
         current: 'овој час',
         past: TimeAgoPluralLabels(one: 'пред {0} час', other: 'пред {0} часа'),
@@ -49,28 +45,20 @@ const _long = TimeAgoFormatLabels(
         future: TimeAgoPluralLabels(one: 'за {0} ден', other: 'за {0} дена')),
     week: TimeAgoRelativeUnitLabels(
         current: 'оваа седмица',
-        past: TimeAgoPluralLabels(
-            one: 'пред {0} седмица', other: 'пред {0} седмици'),
-        future: TimeAgoPluralLabels(
-            one: 'за {0} седмица', other: 'за {0} седмици')),
+        past: TimeAgoPluralLabels(one: 'пред {0} седмица', other: 'пред {0} седмици'),
+        future: TimeAgoPluralLabels(one: 'за {0} седмица', other: 'за {0} седмици')),
     month: TimeAgoRelativeUnitLabels(
         current: 'овој месец',
-        past: TimeAgoPluralLabels(
-            one: 'пред {0} месец', other: 'пред {0} месеци'),
-        future:
-            TimeAgoPluralLabels(one: 'за {0} месец', other: 'за {0} месеци')),
+        past: TimeAgoPluralLabels(one: 'пред {0} месец', other: 'пред {0} месеци'),
+        future: TimeAgoPluralLabels(one: 'за {0} месец', other: 'за {0} месеци')),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'ова тримесечје',
-        past: TimeAgoPluralLabels(
-            one: 'пред {0} тримесечје', other: 'пред {0} тримесечја'),
-        future: TimeAgoPluralLabels(
-            one: 'за {0} тримесечје', other: 'за {0} тримесечја')),
+        past: TimeAgoPluralLabels(one: 'пред {0} тримесечје', other: 'пред {0} тримесечја'),
+        future: TimeAgoPluralLabels(one: 'за {0} тримесечје', other: 'за {0} тримесечја')),
     year: TimeAgoRelativeUnitLabels(
         current: 'оваа година',
-        past: TimeAgoPluralLabels(
-            one: 'пред {0} година', other: 'пред {0} години'),
-        future:
-            TimeAgoPluralLabels(one: 'за {0} година', other: 'за {0} години')),
+        past: TimeAgoPluralLabels(one: 'пред {0} година', other: 'пред {0} години'),
+        future: TimeAgoPluralLabels(one: 'за {0} година', other: 'за {0} години')),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels(one: '{0} секунда', other: '{0} секунди'),
@@ -79,8 +67,7 @@ const _long = TimeAgoFormatLabels(
     day: TimeAgoPluralLabels(one: '{0} ден', other: '{0} дена'),
     week: TimeAgoPluralLabels(one: '{0} седмица', other: '{0} седмици'),
     month: TimeAgoPluralLabels(one: '{0} месец', other: '{0} месеци'),
-    quarter:
-        TimeAgoPluralLabels(one: '{0} тримесечје', other: '{0} тримесечја'),
+    quarter: TimeAgoPluralLabels(one: '{0} тримесечје', other: '{0} тримесечја'),
     year: TimeAgoPluralLabels(one: '{0} година', other: '{0} години'),
   ),
   list: TimeAgoListPatterns(
@@ -97,10 +84,8 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'сега', past: 'пред {0} сек.', future: 'за {0} сек.'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'оваа минута', past: 'пред {0} мин.', future: 'за {0} мин.'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'сега', past: 'пред {0} сек.', future: 'за {0} сек.'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'оваа минута', past: 'пред {0} мин.', future: 'за {0} мин.'),
     hour: TimeAgoRelativeUnitLabels(
         current: 'овој час',
         past: TimeAgoPluralLabels(one: 'пред {0} час', other: 'пред {0} часа'),
@@ -111,22 +96,15 @@ const _short = TimeAgoFormatLabels(
         future: TimeAgoPluralLabels(one: 'за {0} ден', other: 'за {0} дена')),
     week: TimeAgoRelativeUnitLabels(
         current: 'оваа седмица',
-        past: TimeAgoPluralLabels(
-            one: 'пред {0} седмица', other: 'пред {0} седмици'),
-        future: TimeAgoPluralLabels(
-            one: 'за {0} седмица', other: 'за {0} седмици')),
+        past: TimeAgoPluralLabels(one: 'пред {0} седмица', other: 'пред {0} седмици'),
+        future: TimeAgoPluralLabels(one: 'за {0} седмица', other: 'за {0} седмици')),
     month: TimeAgoRelativeUnitLabels(
         current: 'овој месец',
-        past: TimeAgoPluralLabels(
-            one: 'пред {0} месец', other: 'пред {0} месеци'),
-        future:
-            TimeAgoPluralLabels(one: 'за {0} месец', other: 'за {0} месеци')),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'ова тримесечје',
-        past: 'пред {0} тримес.',
-        future: 'за {0} тримес.'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'оваа год.', past: 'пред {0} год.', future: 'за {0} год.'),
+        past: TimeAgoPluralLabels(one: 'пред {0} месец', other: 'пред {0} месеци'),
+        future: TimeAgoPluralLabels(one: 'за {0} месец', other: 'за {0} месеци')),
+    quarter:
+        TimeAgoRelativeUnitLabels.same(current: 'ова тримесечје', past: 'пред {0} тримес.', future: 'за {0} тримес.'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'оваа год.', past: 'пред {0} год.', future: 'за {0} год.'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} сек.'),

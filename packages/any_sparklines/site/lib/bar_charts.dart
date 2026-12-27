@@ -1,4 +1,3 @@
-
 part of 'main.dart';
 
 final blueBars = [
@@ -25,27 +24,9 @@ final blueBarsMod = [
   dpI(16, 9),
 ];
 
-final orangeBars = [
-  dpI(-6, 3),
-  dpI(-3, 2),
-  dpI(0, 4),
-  dpI(3, 1),
-  dpI(6, 5),
-  dpI(9, 2),
-  dpI(12, 4),
-  dpI(15, 3),
-];
+final orangeBars = [dpI(-6, 3), dpI(-3, 2), dpI(0, 4), dpI(3, 1), dpI(6, 5), dpI(9, 2), dpI(12, 4), dpI(15, 3)];
 
-final orangeBarsMod = [
-  dpI(-6, 2),
-  dpI(-3, 4),
-  dpI(0, 1),
-  dpI(3, 5),
-  dpI(6, 2),
-  dpI(9, 4),
-  dpI(12, 3),
-  dpI(15, 2),
-];
+final orangeBarsMod = [dpI(-6, 2), dpI(-3, 4), dpI(0, 1), dpI(3, 5), dpI(6, 2), dpI(9, 4), dpI(12, 3), dpI(15, 2)];
 
 const thicknessBar1 = ThicknessData(size: Px(6), color: Colors.blue);
 const thicknessBar2 = ThicknessData(size: Px(6), color: Colors.deepOrange);
@@ -60,7 +41,6 @@ final barSimpleToggle = [
   BarData(bars: orangeBarsMod, thickness: thicknessBar2),
 ];
 
-
 final barStacker1 = DataPointPipeline().stack();
 final barStacker2 = DataPointPipeline().stack();
 
@@ -74,11 +54,7 @@ final barStackedToggle = [
   BarData(bars: barStacker2.build(blueBarsMod), thickness: thicknessBar2),
 ];
 
-final barBase = ExampleChart(
-  title: 'Simple bar',
-  initialCharts: barSimpleInitial,
-  toggleCharts: barSimpleToggle,
-);
+final barBase = ExampleChart(title: 'Simple bar', initialCharts: barSimpleInitial, toggleCharts: barSimpleToggle);
 
 final barFull = barBase.modify(
   title: 'FULL',
@@ -95,12 +71,9 @@ List<ExampleChart> barCharts() {
     barBase.modify(
       title: 'Relative finite layout',
       subtitle: 'Chart drawn within explicit bounds (minX–maxX, minY–maxY).',
-      modifier: (c) => c.copyWith(layout: RelativeLayout(
-        minX: xI(0),
-        minY: yI(0),
-        maxX: xI(12),
-        maxY: yI(12),
-      )),
+      modifier: (c) => c.copyWith(
+        layout: RelativeLayout(minX: xI(0), minY: yI(0), maxX: xI(12), maxY: yI(12)),
+      ),
     ),
     barBase.modify(
       title: 'Relative full (independent)',
@@ -130,8 +103,8 @@ List<ExampleChart> barCharts() {
     barFull.modify(
       title: 'Data points',
       modifier: (c) => c.copyWith(
-          borderRadius: Px(4),
-          pointStyle: CircleDataPointStyle(radius: Px(3), color: Color(0xFF272727))
+        borderRadius: Px(4),
+        pointStyle: CircleDataPointStyle(radius: Px(3), color: Color(0xFF272727)),
       ),
     ),
     ExampleChart<BarData>(
@@ -140,27 +113,29 @@ List<ExampleChart> barCharts() {
       initialCharts: [
         BarData(
           thickness: thickness1,
-            bars: [
-          dpI(0, 1, size: Px(2), color: Colors.blue.shade100),
-          dpI(2, 6, size: Px(4), color: Colors.blue.shade300),
-          dpI(4, 3, size: Px(8), color: Colors.blue.shade500),
-          dpI(6, 8, size: Px(16), color: Colors.blue.shade700),
-          dpI(8, 2, size: Px(8), color: Colors.blue.shade900),
-          dpI(10, 1, size: Px(4), color: Colors.blue),
-        ])
+          bars: [
+            dpI(0, 1, size: Px(2), color: Colors.blue.shade100),
+            dpI(2, 6, size: Px(4), color: Colors.blue.shade300),
+            dpI(4, 3, size: Px(8), color: Colors.blue.shade500),
+            dpI(6, 8, size: Px(16), color: Colors.blue.shade700),
+            dpI(8, 2, size: Px(8), color: Colors.blue.shade900),
+            dpI(10, 1, size: Px(4), color: Colors.blue),
+          ],
+        ),
       ],
       toggleCharts: [
         BarData(
-            thickness: thickness1,
-            bars: [
-              dpI(0, 3, size: Px(2), color: Colors.blue.shade100),
-              dpI(2, 1, size: Px(4), color: Colors.blue.shade300),
-              dpI(4, 8, size: Px(8), color: Colors.blue.shade500),
-              dpI(6, 1, size: Px(16), color: Colors.blue.shade700),
-              dpI(8, 5, size: Px(8), color: Colors.blue.shade900),
-              dpI(10, 2, size: Px(4), color: Colors.blue),
-        ])
-      ]
+          thickness: thickness1,
+          bars: [
+            dpI(0, 3, size: Px(2), color: Colors.blue.shade100),
+            dpI(2, 1, size: Px(4), color: Colors.blue.shade300),
+            dpI(4, 8, size: Px(8), color: Colors.blue.shade500),
+            dpI(6, 1, size: Px(16), color: Colors.blue.shade700),
+            dpI(8, 5, size: Px(8), color: Colors.blue.shade900),
+            dpI(10, 2, size: Px(4), color: Colors.blue),
+          ],
+        ),
+      ],
     ),
   ];
 }

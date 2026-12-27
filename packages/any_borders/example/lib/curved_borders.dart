@@ -1,6 +1,5 @@
 import 'package:any_borders/any_borders.dart';
-import 'package:flutter/material.dart'
-    hide Border, BoxBorder, BoxDecoration, Decoration;
+import 'package:flutter/material.dart' hide Border, BoxBorder, BoxDecoration, Decoration;
 
 enum _Edge { line, arc, biarc }
 
@@ -17,8 +16,7 @@ class DotMarker extends Marker {
   const DotMarker({super.fill});
 
   @override
-  Path buildPath(SideFrame frame) => Path()
-    ..addOval(Rect.fromCircle(center: frame.center, radius: frame.width * .4));
+  Path buildPath(SideFrame frame) => Path()..addOval(Rect.fromCircle(center: frame.center, radius: frame.width * .4));
 
   @override
   bool operator ==(Object other) => other is DotMarker && other.fill == fill;
@@ -31,22 +29,17 @@ class NotchedSideEnd extends SideEnd {
   const NotchedSideEnd({required super.trim});
 
   @override
-  NotchedSideEnd copyWith({double? trim}) =>
-      NotchedSideEnd(trim: trim ?? this.trim);
+  NotchedSideEnd copyWith({double? trim}) => NotchedSideEnd(trim: trim ?? this.trim);
 
   @override
   List<CornerSegment> buildSegments(SideFrame frame) {
     final depth = frame.width * .4;
     final tip = frame.at(frame.isStart ? depth : -depth, 0);
-    return [
-      CornerSegment.line(frame.outer, tip),
-      CornerSegment.line(tip, frame.inner)
-    ];
+    return [CornerSegment.line(frame.outer, tip), CornerSegment.line(tip, frame.inner)];
   }
 
   @override
-  bool operator ==(Object other) =>
-      other is NotchedSideEnd && other.trim == trim;
+  bool operator ==(Object other) => other is NotchedSideEnd && other.trim == trim;
   @override
   int get hashCode => Object.hash(runtimeType, trim);
 }
@@ -59,19 +52,14 @@ class _PointSplit extends Decoration {
   final Marker? marker;
 
   _PointSplit(Side side, this.top, this.before, this.after, this.marker)
-      : super(
-            border: Border(sides: side, corners: _corner), background: _paper);
+      : super(border: Border(sides: side, corners: _corner), background: _paper);
 
   @override
-  List<Point> buildPoints(Rect bounds, TextDirection? direction, Border border,
-      List<double> sideOffsets) {
+  List<Point> buildPoints(Rect bounds, TextDirection? direction, Border border, List<double> sideOffsets) {
     final entering = border.sides.copyWith(end: before);
     final leaving = border.sides.copyWith(start: after);
-    Point split(Offset position) => point(position,
-        border: border,
-        shape: const RoundedCorner(),
-        marker: marker,
-        side: leaving);
+    Point split(Offset position) =>
+        point(position, border: border, shape: const RoundedCorner(), marker: marker, side: leaving);
     return [
       point(bounds.topLeft, border: border, segment: top),
       point(bounds.topRight, border: border, side: entering),
@@ -135,8 +123,7 @@ class _CurvedBordersState extends State<CurvedBorders> {
       _Symbol.slash => slashes(1),
       _Symbol.doubleSlash => slashes(2),
       _Symbol.tripleSlash => slashes(3),
-      _Symbol.zigzag =>
-        const ZigZagMarker(overhang: 5, width: 2.5, fill: _accent),
+      _Symbol.zigzag => const ZigZagMarker(overhang: 5, width: 2.5, fill: _accent),
       _Symbol.dot => const DotMarker(fill: _accent),
     };
   }
@@ -197,26 +184,19 @@ class _CurvedBordersState extends State<CurvedBorders> {
       onSelected: !dashed || !available || required
           ? null
           : (value) => setState(() {
-                resizing = value
-                    ? {...resizing, target}
-                    : ({...resizing}..remove(target));
+                resizing = value ? {...resizing, target} : ({...resizing}..remove(target));
               }),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    Widget slider(String name, double value, double a, double b,
-            ValueChanged<double>? change) =>
-        Row(children: [
+    Widget slider(String name, double value, double a, double b, ValueChanged<double>? change) => Row(children: [
           SizedBox(width: 64, child: Text(name)),
-          Expanded(
-              child: Slider(value: value, min: a, max: b, onChanged: change)),
+          Expanded(child: Slider(value: value, min: a, max: b, onChanged: change)),
           SizedBox(
               width: 46,
-              child: Text(
-                  change == null ? '—' : value.toStringAsFixed(b < 1 ? 2 : 1),
-                  textAlign: TextAlign.end)),
+              child: Text(change == null ? '—' : value.toStringAsFixed(b < 1 ? 2 : 1), textAlign: TextAlign.end)),
         ]);
     return Scaffold(
       appBar: AppBar(title: const Text('Curves and breaks')),
@@ -236,9 +216,7 @@ class _CurvedBordersState extends State<CurvedBorders> {
                     height: 188,
                     child: Center(
                         child: Text('Same shape and clip',
-                            style: TextStyle(
-                                color: Color(0xff005d62),
-                                fontWeight: FontWeight.w600)))),
+                            style: TextStyle(color: Color(0xff005d62), fontWeight: FontWeight.w600)))),
               ),
             ),
             SegmentedButton<_Edge>(
@@ -251,8 +229,7 @@ class _CurvedBordersState extends State<CurvedBorders> {
               onSelectionChanged: (v) => setState(() => edge = v.single),
             ),
             const SizedBox(height: 12),
-            slider('Bend', bend, -.35, .35,
-                edge == _Edge.line ? null : (v) => setState(() => bend = v)),
+            slider('Bend', bend, -.35, .35, edge == _Edge.line ? null : (v) => setState(() => bend = v)),
             Row(children: [
               const SizedBox(width: 64, child: Text('Flow')),
               Expanded(
@@ -285,14 +262,7 @@ class _CurvedBordersState extends State<CurvedBorders> {
                 ]),
               ),
             ]),
-            slider(
-                'Phase',
-                phase,
-                0,
-                32,
-                dashed && flow.usesPhase
-                    ? (v) => setState(() => phase = v)
-                    : null),
+            slider('Phase', phase, 0, 32, dashed && flow.usesPhase ? (v) => setState(() => phase = v) : null),
             const SizedBox(height: 6),
             SegmentedButton<bool>(
               segments: const [
@@ -347,36 +317,23 @@ class _CurvedBordersState extends State<CurvedBorders> {
               )),
             ]),
             if (pointTrims) ...[
-              slider(
-                  'Before', before, 0, 36, (v) => setState(() => before = v)),
+              slider('Before', before, 0, 36, (v) => setState(() => before = v)),
               slider('After', after, 0, 36, (v) => setState(() => after = v)),
             ] else
               slider('Break', gap, 0, 72, (v) => setState(() => gap = v)),
-            Wrap(
-                spacing: 8,
-                runSpacing: 4,
-                alignment: WrapAlignment.center,
-                children: [
-                  FilterChip(
-                      label: const Text('Dashes'),
-                      selected: dashed,
-                      onSelected: (v) => setState(() => dashed = v)),
-                  FilterChip(
-                      label: const Text('Round caps'),
-                      selected: round,
-                      onSelected:
-                          dashed ? (v) => setState(() => round = v) : null),
-                  FilterChip(
-                      label: const Text('Markers'),
-                      selected: markers,
-                      onSelected: (v) => setState(() => markers = v)),
-                  FilterChip(
-                      label: const Text('Flip slashes'),
-                      selected: flipSlashes,
-                      onSelected: marker is SlashMarker
-                          ? (v) => setState(() => flipSlashes = v)
-                          : null),
-                ]),
+            Wrap(spacing: 8, runSpacing: 4, alignment: WrapAlignment.center, children: [
+              FilterChip(label: const Text('Dashes'), selected: dashed, onSelected: (v) => setState(() => dashed = v)),
+              FilterChip(
+                  label: const Text('Round caps'),
+                  selected: round,
+                  onSelected: dashed ? (v) => setState(() => round = v) : null),
+              FilterChip(
+                  label: const Text('Markers'), selected: markers, onSelected: (v) => setState(() => markers = v)),
+              FilterChip(
+                  label: const Text('Flip slashes'),
+                  selected: flipSlashes,
+                  onSelected: marker is SlashMarker ? (v) => setState(() => flipSlashes = v) : null),
+            ]),
           ]),
         )),
       ),

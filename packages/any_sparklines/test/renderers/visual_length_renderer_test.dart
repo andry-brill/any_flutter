@@ -42,9 +42,7 @@ class _RecordingDataPointRenderer implements IDataPointRenderer {
   }
 }
 
-class _RecordingDataPointStyle
-    extends ADataPointPlainData<_RecordingDataPointStyle>
-    implements IDataPointStyle {
+class _RecordingDataPointStyle extends ADataPointPlainData<_RecordingDataPointStyle> implements IDataPointStyle {
   final _RecordingDataPointRenderer recordingRenderer;
 
   _RecordingDataPointStyle(this.recordingRenderer);

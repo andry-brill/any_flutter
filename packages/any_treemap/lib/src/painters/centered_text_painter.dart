@@ -2,20 +2,11 @@ import 'package:flutter/widgets.dart';
 
 import '../model.dart';
 
-typedef TreemapCenteredTextPaintEntry<K> = ({
-  TreemapKey<K> key,
-  Rect bounds,
-  double scale,
-  TextPainter painter,
-});
+typedef TreemapCenteredTextPaintEntry<K> = ({TreemapKey<K> key, Rect bounds, double scale, TextPainter painter});
 
 /// Paints cached single-line paragraphs using a shared reference box.
 final class TreemapCenteredTextPainter<K> extends CustomPainter {
-  const TreemapCenteredTextPainter({
-    required this.entries,
-    required this.referenceSize,
-    required this.paintOffset,
-  });
+  const TreemapCenteredTextPainter({required this.entries, required this.referenceSize, required this.paintOffset});
 
   final List<TreemapCenteredTextPaintEntry<K>> entries;
   final Size referenceSize;

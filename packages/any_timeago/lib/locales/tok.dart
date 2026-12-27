@@ -27,32 +27,19 @@ const _localeName = 'tok';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'now', past: '-{0} s', future: '+{0} s'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'this minute', past: '-{0} min', future: '+{0} min'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'now', past: '-{0} s', future: '+{0} s'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'this minute', past: '-{0} min', future: '+{0} min'),
     hour: TimeAgoRelativeUnitLabels.same(
-        current: 'tenpo ilo ni',
-        past: 'tenpo ilo pini {0}',
-        future: 'tenpo ilo kama {0}'),
+        current: 'tenpo ilo ni', past: 'tenpo ilo pini {0}', future: 'tenpo ilo kama {0}'),
     day: TimeAgoRelativeUnitLabels.same(
-        current: 'tenpo suno ni',
-        past: 'tenpo suno pini {0}',
-        future: 'tenpo suno kama {0}'),
+        current: 'tenpo suno ni', past: 'tenpo suno pini {0}', future: 'tenpo suno kama {0}'),
     week: TimeAgoRelativeUnitLabels.same(
-        current: 'tenpo esun ni',
-        past: 'tenpo esun pini {0}',
-        future: 'tenpo esun kama {0}'),
+        current: 'tenpo esun ni', past: 'tenpo esun pini {0}', future: 'tenpo esun kama {0}'),
     month: TimeAgoRelativeUnitLabels.same(
-        current: 'tenpo mun ni',
-        past: 'tenpo mun pini {0}',
-        future: 'tenpo mun kama {0}'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
+        current: 'tenpo mun ni', past: 'tenpo mun pini {0}', future: 'tenpo mun kama {0}'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
     year: TimeAgoRelativeUnitLabels.same(
-        current: 'tenpo sike ni',
-        past: 'tenpo sike pini {0}',
-        future: 'tenpo sike kama {0}'),
+        current: 'tenpo sike ni', past: 'tenpo sike pini {0}', future: 'tenpo sike kama {0}'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} s'),
@@ -78,32 +65,19 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'now', past: '-{0} s', future: '+{0} s'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'this minute', past: '-{0} min', future: '+{0} min'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'now', past: '-{0} s', future: '+{0} s'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'this minute', past: '-{0} min', future: '+{0} min'),
     hour: TimeAgoRelativeUnitLabels.same(
-        current: 'tenpo ilo ni',
-        past: 'tenpo ilo pini {0}',
-        future: 'tenpo ilo kama {0}'),
+        current: 'tenpo ilo ni', past: 'tenpo ilo pini {0}', future: 'tenpo ilo kama {0}'),
     day: TimeAgoRelativeUnitLabels.same(
-        current: 'tenpo suno ni',
-        past: 'tenpo suno pini {0}',
-        future: 'tenpo suno kama {0}'),
+        current: 'tenpo suno ni', past: 'tenpo suno pini {0}', future: 'tenpo suno kama {0}'),
     week: TimeAgoRelativeUnitLabels.same(
-        current: 'tenpo esun ni',
-        past: 'tenpo esun pini {0}',
-        future: 'tenpo esun kama {0}'),
+        current: 'tenpo esun ni', past: 'tenpo esun pini {0}', future: 'tenpo esun kama {0}'),
     month: TimeAgoRelativeUnitLabels.same(
-        current: 'tenpo mun ni',
-        past: 'tenpo mun pini {0}',
-        future: 'tenpo mun kama {0}'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
+        current: 'tenpo mun ni', past: 'tenpo mun pini {0}', future: 'tenpo mun kama {0}'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
     year: TimeAgoRelativeUnitLabels.same(
-        current: 'tenpo sike ni',
-        past: 'tenpo sike pini {0}',
-        future: 'tenpo sike kama {0}'),
+        current: 'tenpo sike ni', past: 'tenpo sike pini {0}', future: 'tenpo sike kama {0}'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} s'),

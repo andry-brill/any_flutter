@@ -49,8 +49,7 @@ void main() {
     expect(beforeCutoff.nextCutoff, same(cutoff));
     expect(
       beforeCutoff.values.single.step.unit!.upperBound(
-        cutoff: beforeCutoff.nextCutoff?.cutoffAmount ??
-            beforeCutoff.values.single.step.cutoffAmount,
+        cutoff: beforeCutoff.nextCutoff?.cutoffAmount ?? beforeCutoff.values.single.step.cutoffAmount,
       ),
       9,
     );
@@ -86,8 +85,7 @@ void main() {
     expect(beforeCutoff.nextCutoff, same(cutoff));
     expect(
       beforeCutoff.values.single.step.unit!.upperBound(
-        cutoff: beforeCutoff.nextCutoff?.cutoffAmount ??
-            beforeCutoff.values.single.step.cutoffAmount,
+        cutoff: beforeCutoff.nextCutoff?.cutoffAmount ?? beforeCutoff.values.single.step.cutoffAmount,
       ),
       9,
     );

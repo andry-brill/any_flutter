@@ -42,14 +42,9 @@ TreemapNode<String> _tree() => TreemapNode(
 );
 
 void main() {
-  testWidgets('core chart renders only the explicitly supplied tile layer', (
-    tester,
-  ) async {
+  testWidgets('core chart renders only the explicitly supplied tile layer', (tester) async {
     final tiles = _RecordingTiles();
-    final chart = TreemapChart<String>(
-      data: TreemapData.fromTree(TreemapNormalizer.normalize(_tree())),
-      tiles: tiles,
-    );
+    final chart = TreemapChart<String>(data: TreemapData.fromTree(TreemapNormalizer.normalize(_tree())), tiles: tiles);
 
     expect(chart.labels, isNull);
     expect(chart.tooltip, isNull);
@@ -71,20 +66,13 @@ void main() {
     );
 
     expect(tiles.latest, isNotNull);
-    expect(
-      tiles.latest!.presentation.visibleLeafNodes.map(
-        (node) => node.key.sourceKey,
-      ),
-      unorderedEquals(['a', 'b']),
-    );
+    expect(tiles.latest!.presentation.visibleLeafNodes.map((node) => node.key.sourceKey), unorderedEquals(['a', 'b']));
     expect(find.byType(ColoredBox), findsNWidgets(2));
     expect(find.text('Alpha'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('explicit no-op layer supports a geometry-only chart', (
-    tester,
-  ) async {
+  testWidgets('explicit no-op layer supports a geometry-only chart', (tester) async {
     TreemapGeometrySnapshot<String>? snapshot;
     await tester.pumpWidget(
       MediaQuery(
@@ -97,8 +85,7 @@ void main() {
             child: TreemapChart<String>(
               data: TreemapData.fromTree(TreemapNormalizer.normalize(_tree())),
               tiles: const TreemapNoopTileLayer(),
-              onPresentationChanged: (presentation) =>
-                  snapshot = presentation.targetSnapshot!,
+              onPresentationChanged: (presentation) => snapshot = presentation.targetSnapshot!,
             ),
           ),
         ),
@@ -123,9 +110,7 @@ void main() {
               data: TreemapData.fromTree(TreemapNormalizer.normalize(_tree())),
               tiles: const TreemapNoopTileLayer(),
               labels: TreemapWidgetLabels(
-                builder: (context, details, states) => CustomPaint(
-                  key: ValueKey('custom-${details.key.sourceKey}'),
-                ),
+                builder: (context, details, states) => CustomPaint(key: ValueKey('custom-${details.key.sourceKey}')),
               ),
             ),
           ),
@@ -139,9 +124,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('layout minimum dimensions reserve widget-label geometry', (
-    tester,
-  ) async {
+  testWidgets('layout minimum dimensions reserve widget-label geometry', (tester) async {
     TreemapGeometrySnapshot<String>? snapshot;
     await tester.pumpWidget(
       MediaQuery(
@@ -160,10 +143,7 @@ void main() {
                       key: 'root',
                       children: [
                         for (final entry in [70.0, 25.0, 3.0, 2.0].indexed)
-                          TreemapNode(
-                            key: 'leaf-${entry.$1}',
-                            weight: entry.$2,
-                          ),
+                          TreemapNode(key: 'leaf-${entry.$1}', weight: entry.$2),
                       ],
                     ),
                   ),
@@ -174,8 +154,7 @@ void main() {
                   minimumHeight: 30,
                   nodeStrategy: const TreemapNodeStrategy<String>.readable(),
                 ),
-                onPresentationChanged: (presentation) =>
-                    snapshot = presentation.targetSnapshot!,
+                onPresentationChanged: (presentation) => snapshot = presentation.targetSnapshot!,
               ),
             ),
           ),
@@ -184,12 +163,7 @@ void main() {
     );
 
     expect(snapshot!.nodes.any((node) => node.isAggregate), isTrue);
-    expect(
-      snapshot!.nodes.every(
-        (node) => node.bounds.width >= 40 && node.bounds.height >= 30,
-      ),
-      isTrue,
-    );
+    expect(snapshot!.nodes.every((node) => node.bounds.width >= 40 && node.bounds.height >= 30), isTrue);
     expect(tester.takeException(), isNull);
   });
 }

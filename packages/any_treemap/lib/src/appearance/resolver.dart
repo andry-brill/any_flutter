@@ -39,8 +39,7 @@ final class TreemapAppearanceResolver<K> {
     final color = colorInput is Color
         ? colorInput
         : (resolvedScale ?? colorScale).colorFor(colorInput ?? details.weight);
-    var appearance = TreemapAppearance(color: color)
-        .merge(style.tileAppearance);
+    var appearance = TreemapAppearance(color: color).merge(style.tileAppearance);
     if (states.contains(TreemapVisualState.hovered)) {
       appearance = appearance.merge(style.hoverAppearance);
     }
@@ -51,8 +50,7 @@ final class TreemapAppearanceResolver<K> {
       appearance = appearance.merge(style.focusedAppearance);
     }
     appearance = appearance.merge(
-      nodeStyleResolver?.call(context, details, states) ??
-          localNodeStyleResolver?.call(details, states),
+      nodeStyleResolver?.call(context, details, states) ?? localNodeStyleResolver?.call(details, states),
     );
     if (appearance.color == null && appearance.gradient == null) {
       throw FlutterError(

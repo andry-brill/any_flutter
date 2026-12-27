@@ -51,22 +51,44 @@ class _SpecimenState extends State<_Specimen> {
   bool uppercase = true;
   bool padded = true;
 
-  static text.TextContent _directionLabel(BuildContext context) => text.TextContent.plain(Directionality.of(context) == TextDirection.rtl ? 'Right to left' : 'Left to right');
+  static text.TextContent _directionLabel(BuildContext context) =>
+      text.TextContent.plain(Directionality.of(context) == TextDirection.rtl ? 'Right to left' : 'Left to right');
 
   static const examples = <(String, text.Text)>[
-    ('Ordered compacts', text.Text(text.TextContent.plain('Wednesday, 16 December 2026'), compacts: [text.TextContent.plain('Wed, 16 Dec 2026'), text.TextContent.plain('16 Dec'), text.TextContent.plain('16')])),
-    ('Stretched pair', text.Text(text.TextContent.stretched(text.TextContent.plain('Completed tasks'), text.TextContent.plain('128 of 150')))),
+    (
+      'Ordered compacts',
+      text.Text(
+        text.TextContent.plain('Wednesday, 16 December 2026'),
+        compacts: [
+          text.TextContent.plain('Wed, 16 Dec 2026'),
+          text.TextContent.plain('16 Dec'),
+          text.TextContent.plain('16'),
+        ],
+      ),
+    ),
+    (
+      'Stretched pair',
+      text.Text(
+        text.TextContent.stretched(text.TextContent.plain('Completed tasks'), text.TextContent.plain('128 of 150')),
+      ),
+    ),
     (
       'Mixed pair · independent modifiers',
       text.Text(
-        text.TextContent.stretched(text.TextContent.plain('Distance this week', modifiers: [text.UppercaseModifier()]), text.TextContent.rich(TextSpan(text: '42.195 km', style: _highlight))),
+        text.TextContent.stretched(
+          text.TextContent.plain('Distance this week', modifiers: [text.UppercaseModifier()]),
+          text.TextContent.rich(TextSpan(text: '42.195 km', style: _highlight)),
+        ),
         compacts: [
           text.TextContent.stretched(text.TextContent.plain('Distance'), text.TextContent.plain('42 km')),
           text.TextContent.rich(TextSpan(text: '42 km', style: _highlight)),
         ],
       ),
     ),
-    ('Start ellipsis', text.Text(text.TextContent.plain('Documents / Summer trip / Tickets.pdf'), ellipsis: text.TextEllipsis.start)),
+    (
+      'Start ellipsis',
+      text.Text(text.TextContent.plain('Documents / Summer trip / Tickets.pdf'), ellipsis: text.TextEllipsis.start),
+    ),
     (
       'Rich middle ellipsis',
       text.Text(
@@ -83,10 +105,24 @@ class _SpecimenState extends State<_Specimen> {
       ),
     ),
     ('End ellipsis', text.Text(text.TextContent.plain('An ordinary label uses Flutter’s native end ellipsis.'))),
-    ('Grapheme clusters', text.Text(text.TextContent.plain('Cafe\u0301 · 👩🏽‍💻 · 東京 · 👨‍👩‍👧‍👦 · نهاية'), ellipsis: text.TextEllipsis.middle)),
+    (
+      'Grapheme clusters',
+      text.Text(
+        text.TextContent.plain('Cafe\u0301 · 👩🏽‍💻 · 東京 · 👨‍👩‍👧‍👦 · نهاية'),
+        ellipsis: text.TextEllipsis.middle,
+      ),
+    ),
     ('Single-line normalization', text.Text(text.TextContent.plain('One\n    continuous\r\n  line'))),
     ('Deferred direction label', text.Text(text.TextSource.builder(_directionLabel))),
-    ('Multiline · 3 lines', text.Text(text.TextContent.plain('A second line starts here.\nDrag the width control to see ordinary wrapping and native overflow.'), maxLines: 3)),
+    (
+      'Multiline · 3 lines',
+      text.Text(
+        text.TextContent.plain(
+          'A second line starts here.\nDrag the width control to see ordinary wrapping and native overflow.',
+        ),
+        maxLines: 3,
+      ),
+    ),
   ];
 
   Widget slider(String name, String value, Slider control) => Column(
@@ -134,8 +170,28 @@ class _SpecimenState extends State<_Specimen> {
                 ];
                 final available = (bounds.maxWidth - 32).clamp(0.0, 788.0);
                 final width = (available * fraction).roundToDouble().clamp(0.0, available);
-                final widthSlider = slider('Width', '${width.round()} px', Slider(key: const Key('width'), min: .1, value: fraction, onChanged: (v) => setState(() => fraction = v)));
-                final scaleSlider = slider('Text scale', '${(scale * 100).round()}%', Slider(key: const Key('scale'), min: .75, max: 2, divisions: 25, value: scale, onChanged: (v) => setState(() => scale = v)));
+                final widthSlider = slider(
+                  'Width',
+                  '${width.round()} px',
+                  Slider(
+                    key: const Key('width'),
+                    min: .1,
+                    value: fraction,
+                    onChanged: (v) => setState(() => fraction = v),
+                  ),
+                );
+                final scaleSlider = slider(
+                  'Text scale',
+                  '${(scale * 100).round()}%',
+                  Slider(
+                    key: const Key('scale'),
+                    min: .75,
+                    max: 2,
+                    divisions: 25,
+                    value: scale,
+                    onChanged: (v) => setState(() => scale = v),
+                  ),
+                );
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -143,7 +199,10 @@ class _SpecimenState extends State<_Specimen> {
                     Row(
                       children: [
                         const Expanded(
-                          child: Text('any_text', style: TextStyle(fontSize: 30, fontWeight: FontWeight.w800, letterSpacing: -1)),
+                          child: Text(
+                            'any_text',
+                            style: TextStyle(fontSize: 30, fontWeight: FontWeight.w800, letterSpacing: -1),
+                          ),
                         ),
                         const Text('RTL', style: TextStyle(fontWeight: FontWeight.w600)),
                         const SizedBox(width: 8),
@@ -185,8 +244,18 @@ class _SpecimenState extends State<_Specimen> {
                                   if (i == examples.length)
                                     Wrap(
                                       children: [
-                                        FilterChip(key: const Key('uppercase'), label: const Text('Uppercase'), selected: uppercase, onSelected: (v) => setState(() => uppercase = v)),
-                                        FilterChip(key: const Key('pad'), label: const Text('Pad'), selected: padded, onSelected: (v) => setState(() => padded = v)),
+                                        FilterChip(
+                                          key: const Key('uppercase'),
+                                          label: const Text('Uppercase'),
+                                          selected: uppercase,
+                                          onSelected: (v) => setState(() => uppercase = v),
+                                        ),
+                                        FilterChip(
+                                          key: const Key('pad'),
+                                          label: const Text('Pad'),
+                                          selected: padded,
+                                          onSelected: (v) => setState(() => padded = v),
+                                        ),
                                       ],
                                     ),
                                   const SizedBox(height: 12),

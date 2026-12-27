@@ -106,8 +106,7 @@ class TimeAgoRelativeUnitLabels {
   final String? current;
 
   TimeAgoPluralLabels get past => _past ?? TimeAgoPluralLabels.same(_samePast!);
-  TimeAgoPluralLabels get future =>
-      _future ?? TimeAgoPluralLabels.same(_sameFuture!);
+  TimeAgoPluralLabels get future => _future ?? TimeAgoPluralLabels.same(_sameFuture!);
 
   String resolvePast(TimeAgoPluralCategory category) {
     return _samePast ?? _past!.resolve(category);

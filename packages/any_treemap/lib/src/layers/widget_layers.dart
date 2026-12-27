@@ -17,12 +17,8 @@ const _neutralTreemapLabelConfig = TreemapLabelConfig<Never>();
 
 /// Widget-per-node tile implementation with no implicit clipping or styling.
 final class TreemapBuilderTileLayer<K> implements TreemapTileLayer<K> {
-  const TreemapBuilderTileLayer({
-    required this.builder,
-    this.appearance,
-    this.maximumNodes,
-    this.ignorePointer = false,
-  }) : assert(maximumNodes == null || maximumNodes > 0);
+  const TreemapBuilderTileLayer({required this.builder, this.appearance, this.maximumNodes, this.ignorePointer = false})
+    : assert(maximumNodes == null || maximumNodes > 0);
 
   final TreemapStatefulNodeWidgetBuilder<K> builder;
 
@@ -35,13 +31,7 @@ final class TreemapBuilderTileLayer<K> implements TreemapTileLayer<K> {
 
   @override
   Widget build(BuildContext context, TreemapVisualContext<K> visual) =>
-      _buildNodeWidgets(
-        context,
-        visual,
-        builder,
-        maximumNodes: maximumNodes,
-        ignorePointer: ignorePointer,
-      );
+      _buildNodeWidgets(context, visual, builder, maximumNodes: maximumNodes, ignorePointer: ignorePointer);
 }
 
 /// Centers a proportionally sized widget in each deepest visible block.
@@ -102,10 +92,7 @@ final class TreemapCenteredWidgetLayer<K> implements TreemapTileLayer<K> {
     final minimum = minimumSize;
     assert(
       minimum == null ||
-          (minimum.width.isFinite &&
-              minimum.width >= 0 &&
-              minimum.height.isFinite &&
-              minimum.height >= 0),
+          (minimum.width.isFinite && minimum.width >= 0 && minimum.height.isFinite && minimum.height >= 0),
       'minimumSize dimensions must be finite and nonnegative.',
     );
     final bounds = {
@@ -152,8 +139,7 @@ final class TreemapCenteredWidgetLayer<K> implements TreemapTileLayer<K> {
 /// label needs reserved geometry, together with an aggregate or hide minimum
 /// node policy.
 /// Opt-in [parentLabels] also build widgets in reserved parent header regions.
-final class TreemapWidgetLabels<K>
-    implements TreemapLabelLayer<K>, TreemapLabelPlacementProvider<K> {
+final class TreemapWidgetLabels<K> implements TreemapLabelLayer<K>, TreemapLabelPlacementProvider<K> {
   const TreemapWidgetLabels({
     required this.builder,
     this._config = _neutralTreemapLabelConfig,
@@ -174,9 +160,7 @@ final class TreemapWidgetLabels<K>
   /// visibility remain the builder's responsibility. Canvas-only
   /// [TreemapLabelConfig.linesBuilder] is ignored.
   TreemapLabelConfig<K> get config =>
-      identical(_config, _neutralTreemapLabelConfig)
-      ? TreemapLabelConfig<K>()
-      : _config;
+      identical(_config, _neutralTreemapLabelConfig) ? TreemapLabelConfig<K>() : _config;
 
   final int? maximumNodes;
   final bool ignorePointer;
@@ -195,29 +179,23 @@ final class TreemapWidgetLabels<K>
   final TreemapStatefulNodeWidgetBuilder<K>? parentBuilder;
 
   @override
-  double? resolveParentHeaderHeight(BuildContext context) =>
-      resolveParentLabelHeight(
-        context,
-        parentLabels,
-        titleStyle: config.titleStyle,
-        valueStyle: config.valueStyle,
-        padding: config.padding,
-        spacing: config.spacing,
-        textDirection: config.textDirection,
-      );
+  double? resolveParentHeaderHeight(BuildContext context) => resolveParentLabelHeight(
+    context,
+    parentLabels,
+    titleStyle: config.titleStyle,
+    valueStyle: config.valueStyle,
+    padding: config.padding,
+    spacing: config.spacing,
+    textDirection: config.textDirection,
+  );
 
   @override
-  Widget build(BuildContext context, TreemapVisualContext<K> visual) =>
-      preparePlacement(context, visual).child;
+  Widget build(BuildContext context, TreemapVisualContext<K> visual) => preparePlacement(context, visual).child;
 
   @override
-  TreemapLabelPlacement<K> preparePlacement(
-    BuildContext context,
-    TreemapVisualContext<K> visual,
-  ) {
+  TreemapLabelPlacement<K> preparePlacement(BuildContext context, TreemapVisualContext<K> visual) {
     assert(
-      reservation.height != null ||
-          !hasLabelReservation(reservation, config.alignment),
+      reservation.height != null || !hasLabelReservation(reservation, config.alignment),
       'Widget label reservations require an explicit height.',
     );
     final bounds = <TreemapKey<K>, Rect>{};
@@ -230,19 +208,10 @@ final class TreemapWidgetLabels<K>
     )) {
       if (node.headerBounds != null) continue;
       final tile = visual.contentBoundsFor(node.key);
-      final reserved = labelReservationBounds(
-        tile,
-        reservation,
-        config.alignment,
-        0,
-      );
+      final reserved = labelReservationBounds(tile, reservation, config.alignment, 0);
       if (reserved != null) {
         bounds[node.key] = reserved;
-        content[node.key] = remainingLabelBounds(
-          tile,
-          reserved,
-          reservationAlignment(reservation, config.alignment),
-        );
+        content[node.key] = remainingLabelBounds(tile, reserved, reservationAlignment(reservation, config.alignment));
       }
     }
     return TreemapLabelPlacement(
@@ -277,16 +246,10 @@ Widget _buildNodeWidgets<K>(
 }) {
   Rect nodeBounds(TreemapGeometryNode<K> node) {
     final base = labels ? labelBounds(node) : node.bounds;
-    return bounds?[node.key] ??
-        Rect.fromLTWH(base.left, base.top, base.width, base.height);
+    return bounds?[node.key] ?? Rect.fromLTWH(base.left, base.top, base.width, base.height);
   }
 
-  final nodes = _widgetNodes(
-    visual,
-    maximumNodes: maximumNodes,
-    labels: labels,
-    includeHeaders: includeHeaders,
-  );
+  final nodes = _widgetNodes(visual, maximumNodes: maximumNodes, labels: labels, includeHeaders: includeHeaders);
   return Stack(
     clipBehavior: Clip.none,
     children: [
@@ -299,9 +262,7 @@ Widget _buildNodeWidgets<K>(
             width: nodeBounds(node).width,
             height: nodeBounds(node).height,
             child: _configureNodeWidget(
-              (labels && node.headerBounds != null
-                  ? parentBuilder ?? builder
-                  : builder)(
+              (labels && node.headerBounds != null ? parentBuilder ?? builder : builder)(
                 context,
                 visual.presentation.details[node.key]!,
                 visual.presentation.statesFor(node.key),
@@ -321,17 +282,11 @@ List<TreemapGeometryNode<K>> _widgetNodes<K>(
   required bool includeHeaders,
 }) {
   final nodes =
-      (labels
-              ? labelNodes(visual.presentation, includeHeaders: includeHeaders)
-              : visual.presentation.visibleLeafNodes)
+      (labels ? labelNodes(visual.presentation, includeHeaders: includeHeaders) : visual.presentation.visibleLeafNodes)
           .toList()
-        ..removeWhere(
-          (node) => (labels ? labelBounds(node) : node.bounds).isEmpty,
-        )
+        ..removeWhere((node) => (labels ? labelBounds(node) : node.bounds).isEmpty)
         ..sort((a, b) {
-          final area = (labels ? labelBounds(b) : b.bounds).area.compareTo(
-            (labels ? labelBounds(a) : a.bounds).area,
-          );
+          final area = (labels ? labelBounds(b) : b.bounds).area.compareTo((labels ? labelBounds(a) : a.bounds).area);
           return area != 0 ? area : a.key.hashCode.compareTo(b.key.hashCode);
         });
   if (maximumNodes != null && nodes.length > maximumNodes) {
@@ -341,11 +296,7 @@ List<TreemapGeometryNode<K>> _widgetNodes<K>(
   return nodes;
 }
 
-Widget _configureNodeWidget(
-  Widget child, {
-  required bool ignorePointer,
-  required Clip clipBehavior,
-}) {
+Widget _configureNodeWidget(Widget child, {required bool ignorePointer, required Clip clipBehavior}) {
   if (clipBehavior != Clip.none) {
     child = ClipRect(clipBehavior: clipBehavior, child: child);
   }

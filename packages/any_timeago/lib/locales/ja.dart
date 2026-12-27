@@ -54,22 +54,14 @@ const TimeAgoStep century = TimeAgoStep.customUnit(
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: '今', past: '{0} 秒前', future: '{0} 秒後'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: '1 分以内', past: '{0} 分前', future: '{0} 分後'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: '1 時間以内', past: '{0} 時間前', future: '{0} 時間後'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: '今日', past: '{0} 日前', future: '{0} 日後'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: '今週', past: '{0} 週間前', future: '{0} 週間後'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: '今月', past: '{0} か月前', future: '{0} か月後'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: '今四半期', past: '{0} 四半期前', future: '{0} 四半期後'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: '今年', past: '{0} 年前', future: '{0} 年後'),
+    second: TimeAgoRelativeUnitLabels.same(current: '今', past: '{0} 秒前', future: '{0} 秒後'),
+    minute: TimeAgoRelativeUnitLabels.same(current: '1 分以内', past: '{0} 分前', future: '{0} 分後'),
+    hour: TimeAgoRelativeUnitLabels.same(current: '1 時間以内', past: '{0} 時間前', future: '{0} 時間後'),
+    day: TimeAgoRelativeUnitLabels.same(current: '今日', past: '{0} 日前', future: '{0} 日後'),
+    week: TimeAgoRelativeUnitLabels.same(current: '今週', past: '{0} 週間前', future: '{0} 週間後'),
+    month: TimeAgoRelativeUnitLabels.same(current: '今月', past: '{0} か月前', future: '{0} か月後'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: '今四半期', past: '{0} 四半期前', future: '{0} 四半期後'),
+    year: TimeAgoRelativeUnitLabels.same(current: '今年', past: '{0} 年前', future: '{0} 年後'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} 秒'),
@@ -95,22 +87,14 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: '今', past: '{0} 秒前', future: '{0} 秒後'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: '1 分以内', past: '{0} 分前', future: '{0} 分後'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: '1 時間以内', past: '{0} 時間前', future: '{0} 時間後'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: '今日', past: '{0} 日前', future: '{0} 日後'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: '今週', past: '{0} 週間前', future: '{0} 週間後'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: '今月', past: '{0} か月前', future: '{0} か月後'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: '今四半期', past: '{0} 四半期前', future: '{0} 四半期後'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: '今年', past: '{0} 年前', future: '{0} 年後'),
+    second: TimeAgoRelativeUnitLabels.same(current: '今', past: '{0} 秒前', future: '{0} 秒後'),
+    minute: TimeAgoRelativeUnitLabels.same(current: '1 分以内', past: '{0} 分前', future: '{0} 分後'),
+    hour: TimeAgoRelativeUnitLabels.same(current: '1 時間以内', past: '{0} 時間前', future: '{0} 時間後'),
+    day: TimeAgoRelativeUnitLabels.same(current: '今日', past: '{0} 日前', future: '{0} 日後'),
+    week: TimeAgoRelativeUnitLabels.same(current: '今週', past: '{0} 週間前', future: '{0} 週間後'),
+    month: TimeAgoRelativeUnitLabels.same(current: '今月', past: '{0} か月前', future: '{0} か月後'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: '今四半期', past: '{0} 四半期前', future: '{0} 四半期後'),
+    year: TimeAgoRelativeUnitLabels.same(current: '今年', past: '{0} 年前', future: '{0} 年後'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} 秒'),
@@ -136,22 +120,14 @@ const _short = TimeAgoFormatLabels(
 
 const _narrow = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: '今', past: '{0}秒前', future: '{0}秒後'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: '1 分以内', past: '{0}分前', future: '{0}分後'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: '1 時間以内', past: '{0}時間前', future: '{0}時間後'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: '今日', past: '{0}日前', future: '{0}日後'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: '今週', past: '{0}週間前', future: '{0}週間後'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: '今月', past: '{0}か月前', future: '{0}か月後'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: '今四半期', past: '{0}四半期前', future: '{0}四半期後'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: '今年', past: '{0}年前', future: '{0}年後'),
+    second: TimeAgoRelativeUnitLabels.same(current: '今', past: '{0}秒前', future: '{0}秒後'),
+    minute: TimeAgoRelativeUnitLabels.same(current: '1 分以内', past: '{0}分前', future: '{0}分後'),
+    hour: TimeAgoRelativeUnitLabels.same(current: '1 時間以内', past: '{0}時間前', future: '{0}時間後'),
+    day: TimeAgoRelativeUnitLabels.same(current: '今日', past: '{0}日前', future: '{0}日後'),
+    week: TimeAgoRelativeUnitLabels.same(current: '今週', past: '{0}週間前', future: '{0}週間後'),
+    month: TimeAgoRelativeUnitLabels.same(current: '今月', past: '{0}か月前', future: '{0}か月後'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: '今四半期', past: '{0}四半期前', future: '{0}四半期後'),
+    year: TimeAgoRelativeUnitLabels.same(current: '今年', past: '{0}年前', future: '{0}年後'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0}秒'),

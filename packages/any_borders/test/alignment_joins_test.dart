@@ -15,15 +15,11 @@ import 'corner_matrix_test.dart' show contour;
 const size = Size(200, 100);
 
 Decoration example(String title, {bool end = false}) {
-  final item = gallery
-      .examples()
-      .whereType<gallery.E>()
-      .singleWhere((e) => e.title == title);
+  final item = gallery.examples().whereType<gallery.E>().singleWhere((e) => e.title == title);
   return end ? item.end : item.begin;
 }
 
-void near(Offset a, Offset b, {double tolerance = .001}) =>
-    expect((a - b).distance, lessThan(tolerance));
+void near(Offset a, Offset b, {double tolerance = .001}) => expect((a - b).distance, lessThan(tolerance));
 
 void expectTangentJoin(List<ResolvedCorner> band, int i) {
   final c = band[i], n = band.length;
@@ -34,23 +30,16 @@ void expectTangentJoin(List<ResolvedCorner> band, int i) {
   near(c.tangentAt(1), outgoing / outgoing.distance);
 }
 
-Future<void> golden(String name, Decoration decoration, Size layout,
-    Offset origin, Size viewport) async {
+Future<void> golden(String name, Decoration decoration, Size layout, Offset origin, Size viewport) async {
   const dpr = 2.0;
   final recorder = ui.PictureRecorder(), canvas = Canvas(recorder)..scale(dpr);
   canvas.drawColor(const Color(0xfff4f9fb), BlendMode.src);
   final painter = decoration.createBoxPainter();
   painter.paint(
-      canvas,
-      origin,
-      ImageConfiguration(
-          size: layout,
-          devicePixelRatio: dpr,
-          textDirection: TextDirection.ltr));
+      canvas, origin, ImageConfiguration(size: layout, devicePixelRatio: dpr, textDirection: TextDirection.ltr));
   painter.dispose();
   final picture = recorder.endRecording();
-  final image = await picture.toImage(
-      (viewport.width * dpr).round(), (viewport.height * dpr).round());
+  final image = await picture.toImage((viewport.width * dpr).round(), (viewport.height * dpr).round());
   picture.dispose();
   try {
     await expectLater(image, matchesGoldenFile('goldens/$name.png'));
@@ -77,8 +66,7 @@ void main() {
     for (var x = 1.37; x < 200; x += .73) {
       final middle = 100 + math.max(0, (x - 100).abs() - 50) * .15;
       for (final dy in [-7.0, 0.0, 7.0]) {
-        expect(paints.where((r) => r.$2.contains(Offset(x, middle + dy))),
-            hasLength(1),
+        expect(paints.where((r) => r.$2.contains(Offset(x, middle + dy))), hasLength(1),
             reason: 'crown ($x, ${middle + dy})');
       }
     }
@@ -89,8 +77,7 @@ void main() {
     ('Cut gem', const Size(152, 100), [3, 4, 6, 7])
   ]) {
     test('$name animates its straight-through joins from rounded to bevel', () {
-      final tween =
-          DecorationTween(begin: example(name), end: example(name, end: true));
+      final tween = DecorationTween(begin: example(name), end: example(name, end: true));
       for (final t in [0.0, .25, .5, .75, 1.0]) {
         final c = tween.lerp(t).buildContour(layout, null);
         final paints = c.regions(backgroundMerge: false).regions;
@@ -107,16 +94,13 @@ void main() {
             }
           }
           for (final u in [.2, .8]) {
-            final p = Offset.lerp(c.outerCorners[i].pointAt(u),
-                c.innerCorners[i].pointAt(u), .5)!;
-            expect(paints.where((r) => r.$2.contains(p)), hasLength(1),
-                reason: '$name join $i at t=$t, u=$u');
+            final p = Offset.lerp(c.outerCorners[i].pointAt(u), c.innerCorners[i].pointAt(u), .5)!;
+            expect(paints.where((r) => r.$2.contains(p)), hasLength(1), reason: '$name join $i at t=$t, u=$u');
           }
           if (name == 'Cut gem') {
             final widths = [c.sides[i - 1].width, c.sides[i].width];
             expect(widths, unorderedEquals([12 - 6 * t, 9 + 15 * t]));
-            expect([c.sides[i - 1].align, c.sides[i].align],
-                unorderedEquals([Side.alignInside, Side.alignOutside]));
+            expect([c.sides[i - 1].align, c.sides[i].align], unorderedEquals([Side.alignInside, Side.alignOutside]));
           }
           near(c.zeroCorners[i].start, c.frames[i].vertex);
           near(c.zeroCorners[i].end, c.frames[i].vertex);
@@ -125,10 +109,7 @@ void main() {
       for (final (lo, hi) in [(0.0, .0001), (.4999, .5001), (.9999, 1.0)]) {
         final a = tween.lerp(lo).buildContour(layout, null);
         final b = tween.lerp(hi).buildContour(layout, null);
-        for (final (first, second) in [
-          (a.outerCorners, b.outerCorners),
-          (a.innerCorners, b.innerCorners)
-        ]) {
+        for (final (first, second) in [(a.outerCorners, b.outerCorners), (a.innerCorners, b.innerCorners)]) {
           for (final i in indices) {
             for (final u in [0.0, .5, 1.0]) {
               near(first[i].pointAt(u), second[i].pointAt(u), tolerance: .05);
@@ -139,8 +120,7 @@ void main() {
     });
 
     test('$name background covers the interior at every sampled frame', () {
-      final tween =
-          DecorationTween(begin: example(name), end: example(name, end: true));
+      final tween = DecorationTween(begin: example(name), end: example(name, end: true));
       for (final t in [0.0, .25, .5, .75, 1.0]) {
         final c = tween.lerp(t).buildContour(layout, TextDirection.ltr);
         final inner = c.pathFor(ShapeBase.innerBorder);
@@ -164,11 +144,7 @@ void main() {
     for (final radius in [0.0, double.infinity]) {
       final c = contour([
         for (final (i, p) in points.indexed)
-          Point(
-              point: p.point,
-              side: p.side,
-              shape:
-                  joins.contains(i) ? RoundedCorner(radius: radius) : p.shape)
+          Point(point: p.point, side: p.side, shape: joins.contains(i) ? RoundedCorner(radius: radius) : p.shape)
       ]);
       for (final band in [c.outerCorners, c.innerCorners]) {
         for (final i in joins) {
@@ -182,8 +158,7 @@ void main() {
         for (var i = 0; i < c.count; i++) {
           final edge = band[(i + 1) % c.count].start - band[i].end;
           final direction = band[i].frame.nextRay;
-          expect(edge.dx * direction.dx + edge.dy * direction.dy,
-              greaterThanOrEqualTo(-1e-8));
+          expect(edge.dx * direction.dx + edge.dy * direction.dy, greaterThanOrEqualTo(-1e-8));
         }
       }
     }
@@ -194,46 +169,33 @@ void main() {
     ('middle', Side.alignCenter),
     ('outside', Side.alignOutside)
   ]) {
-    test(
-        'golden tab with $name border',
-        () => golden('tab_$name', gallery.borderedTab(alignment), size,
-            const Offset(60, 32), const Size(320, 164)));
+    test('golden tab with $name border',
+        () => golden('tab_$name', gallery.borderedTab(alignment), size, const Offset(60, 32), const Size(320, 164)));
     for (final (style, corner) in [
       ('bevel', const BevelCorner(radius: 30)),
       ('inverse_rounded', const InverseRoundedCorner(radius: 30)),
     ]) {
       test(
           'golden $style tab with $name border',
-          () => golden(
-              'tab_${style}_$name',
-              gallery.borderedTab(alignment, corners: corner),
-              size,
-              const Offset(60, 32),
-              const Size(320, 164)));
+          () => golden('tab_${style}_$name', gallery.borderedTab(alignment, corners: corner), size,
+              const Offset(60, 32), const Size(320, 164)));
     }
   }
 
-  test(
-      'golden rounded crown',
-      () => golden('rounded_crown', example('Crown', end: true), size,
-          const Offset(50, 94), const Size(300, 238)));
-  test(
-      'golden ticket',
-      () => golden('alignment_ticket', example('Ticket'), size,
-          const Offset(40, 32), const Size(280, 164)));
+  test('golden rounded crown',
+      () => golden('rounded_crown', example('Crown', end: true), size, const Offset(50, 94), const Size(300, 238)));
+  test('golden ticket',
+      () => golden('alignment_ticket', example('Ticket'), size, const Offset(40, 32), const Size(280, 164)));
   test(
       'golden beveled ticket',
-      () => golden('alignment_ticket_expanded', example('Ticket', end: true),
-          size, const Offset(40, 32), const Size(280, 164)));
+      () => golden(
+          'alignment_ticket_expanded', example('Ticket', end: true), size, const Offset(40, 32), const Size(280, 164)));
   test(
       'golden cut gem',
-      () => golden('alignment_gem', example('Cut gem'), const Size(152, 110),
-          const Offset(36, 32), const Size(224, 174)));
+      () => golden(
+          'alignment_gem', example('Cut gem'), const Size(152, 110), const Offset(36, 32), const Size(224, 174)));
 
-  final gem = gallery
-      .examples()
-      .whereType<gallery.E>()
-      .singleWhere((e) => e.title == 'Cut gem');
+  final gem = gallery.examples().whereType<gallery.E>().singleWhere((e) => e.title == 'Cut gem');
   final gemLayout = gallery.constraints.loosen().constrain(gem.endSize);
   // Keep the rounded endpoint that originally exposed gaps at the shoulders
   // and tip, alongside the current beveled gallery endpoint.
@@ -244,10 +206,8 @@ void main() {
           innerCorners: RoundedCorner(radius: 10)));
   test(
       'golden rounded gem with independently shaped borders',
-      () => golden('alignment_gem_rounded_expanded', roundedGem, gemLayout,
-          const Offset(36, 32), const Size(224, 164)));
-  test(
-      'golden expanded cut gem at gallery size',
-      () => golden('alignment_gem_expanded', gem.end, gemLayout,
-          const Offset(36, 32), const Size(224, 164)));
+      () =>
+          golden('alignment_gem_rounded_expanded', roundedGem, gemLayout, const Offset(36, 32), const Size(224, 164)));
+  test('golden expanded cut gem at gallery size',
+      () => golden('alignment_gem_expanded', gem.end, gemLayout, const Offset(36, 32), const Size(224, 164)));
 }

@@ -43,9 +43,7 @@ List<SemanticsData> _allSemantics(SemanticsNode node) {
 }
 
 void main() {
-  testWidgets('renders constrained immutable data with semantics', (
-    tester,
-  ) async {
+  testWidgets('renders constrained immutable data with semantics', (tester) async {
     final semantics = tester.ensureSemantics();
     TreemapGeometrySnapshot<String>? snapshot;
     await tester.pumpTreemapApp(
@@ -57,8 +55,7 @@ void main() {
           tiles: testTreemapTiles(),
           labels: testTreemapLabels(),
           semantics: const TreemapSemantics(),
-          onPresentationChanged: (presentation) =>
-              snapshot = presentation.targetSnapshot!,
+          onPresentationChanged: (presentation) => snapshot = presentation.targetSnapshot!,
         ),
       ),
     );
@@ -67,16 +64,13 @@ void main() {
     expect(snapshot?.nodes, hasLength(3));
     expect(find.byType(CustomPaint), findsWidgets);
     // The test binding's active view owner is not the root pipeline owner.
-    final semanticsRoot =
-        tester.binding.pipelineOwner.semanticsOwner!.rootSemanticsNode!;
+    final semanticsRoot = tester.binding.pipelineOwner.semanticsOwner!.rootSemanticsNode!;
     expect(_semanticsContains(semanticsRoot, 'Alpha'), isTrue);
     expect(tester.takeException(), isNull);
     semantics.dispose();
   });
 
-  testWidgets('empty and all-zero trees render no package visual', (
-    tester,
-  ) async {
+  testWidgets('empty and all-zero trees render no package visual', (tester) async {
     TreemapGeometrySnapshot<String>? snapshot;
     await tester.pumpTreemapApp(
       SizedBox(
@@ -93,25 +87,19 @@ void main() {
             ),
           ),
           tiles: const TreemapNoopTileLayer(),
-          onPresentationChanged: (presentation) =>
-              snapshot = presentation.targetSnapshot!,
+          onPresentationChanged: (presentation) => snapshot = presentation.targetSnapshot!,
         ),
       ),
     );
     expect(snapshot?.nodes, isEmpty);
     expect(
-      find.descendant(
-        of: find.byKey(const ValueKey('empty-chart')),
-        matching: find.byType(CustomPaint),
-      ),
+      find.descendant(of: find.byKey(const ValueKey('empty-chart')), matching: find.byType(CustomPaint)),
       findsNothing,
     );
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('same-size data and appearance updates rebuild normally', (
-    tester,
-  ) async {
+  testWidgets('same-size data and appearance updates rebuild normally', (tester) async {
     final firstWeight = ValueNotifier(1.0);
     addTearDown(firstWeight.dispose);
     TreemapGeometrySnapshot<String>? latest;
@@ -122,19 +110,12 @@ void main() {
         child: ValueListenableBuilder<double>(
           valueListenable: firstWeight,
           builder: (context, value, _) {
-            final style = TreemapStyle(
-              tileAppearance: TreemapAppearance(
-                borderRadius: BorderRadius.circular(value),
-              ),
-            );
+            final style = TreemapStyle(tileAppearance: TreemapAppearance(borderRadius: BorderRadius.circular(value)));
             return TreemapChart<String>(
-              data: TreemapData.fromTree(
-                TreemapNormalizer.normalize(_root(first: value)),
-              ),
+              data: TreemapData.fromTree(TreemapNormalizer.normalize(_root(first: value))),
               tiles: testTreemapTiles(style: style),
               labels: testTreemapLabels(),
-              onPresentationChanged: (presentation) =>
-                  latest = presentation.targetSnapshot!,
+              onPresentationChanged: (presentation) => latest = presentation.targetSnapshot!,
             );
           },
         ),
@@ -150,9 +131,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('borrowed controller remains usable after chart removal', (
-    tester,
-  ) async {
+  testWidgets('borrowed controller remains usable after chart removal', (tester) async {
     final controller = TreemapController<String>();
     addTearDown(controller.dispose);
     await tester.pumpTreemapApp(
@@ -171,9 +150,7 @@ void main() {
     expect(controller.reset().succeeded, isTrue);
   });
 
-  testWidgets('unbounded constraints produce an actionable Flutter error', (
-    tester,
-  ) async {
+  testWidgets('unbounded constraints produce an actionable Flutter error', (tester) async {
     await tester.pumpTreemapApp(
       SingleChildScrollView(
         child: SizedBox(
@@ -190,44 +167,37 @@ void main() {
     expect(error.toString(), contains('finite width and height'));
   });
 
-  testWidgets(
-    'semantic nodes expose level, selection, focus, and zoom action',
-    (tester) async {
-      final semantics = tester.ensureSemantics();
-      final controller = TreemapController<String>();
-      addTearDown(controller.dispose);
-      await tester.pumpTreemapApp(
-        SizedBox(
-          width: 400,
-          height: 300,
-          child: TreemapChart<String>(
-            data: TreemapData.fromTree(TreemapNormalizer.normalize(_root())),
-            tiles: testTreemapTiles(),
-            labels: testTreemapLabels(),
-            semantics: const TreemapSemantics(),
-            controller: controller,
-            autofocus: true,
-          ),
+  testWidgets('semantic nodes expose level, selection, focus, and zoom action', (tester) async {
+    final semantics = tester.ensureSemantics();
+    final controller = TreemapController<String>();
+    addTearDown(controller.dispose);
+    await tester.pumpTreemapApp(
+      SizedBox(
+        width: 400,
+        height: 300,
+        child: TreemapChart<String>(
+          data: TreemapData.fromTree(TreemapNormalizer.normalize(_root())),
+          tiles: testTreemapTiles(),
+          labels: testTreemapLabels(),
+          semantics: const TreemapSemantics(),
+          controller: controller,
+          autofocus: true,
         ),
-      );
-      controller.select('a');
-      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
-      await tester.pump();
+      ),
+    );
+    controller.select('a');
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+    await tester.pump();
 
-      // The test binding's active view owner is not the root pipeline owner.
-      final root =
-          tester.binding.pipelineOwner.semanticsOwner!.rootSemanticsNode!;
-      final nodes = _allSemantics(root);
-      final alpha = nodes.singleWhere((data) => data.label == 'Alpha');
-      expect(alpha.hasFlag(SemanticsFlag.isSelected), isTrue);
-      expect(
-        nodes.any((data) => data.hasFlag(SemanticsFlag.isFocused)),
-        isTrue,
-      );
-      final group = nodes.singleWhere((data) => data.label == 'Group');
-      expect(group.headingLevel, 2);
-      expect(group.hasAction(SemanticsAction.expand), isTrue);
-      semantics.dispose();
-    },
-  );
+    // The test binding's active view owner is not the root pipeline owner.
+    final root = tester.binding.pipelineOwner.semanticsOwner!.rootSemanticsNode!;
+    final nodes = _allSemantics(root);
+    final alpha = nodes.singleWhere((data) => data.label == 'Alpha');
+    expect(alpha.hasFlag(SemanticsFlag.isSelected), isTrue);
+    expect(nodes.any((data) => data.hasFlag(SemanticsFlag.isFocused)), isTrue);
+    final group = nodes.singleWhere((data) => data.label == 'Group');
+    expect(group.headingLevel, 2);
+    expect(group.hasAction(SemanticsAction.expand), isTrue);
+    semantics.dispose();
+  });
 }

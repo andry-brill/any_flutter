@@ -27,26 +27,15 @@ const _localeName = 'tt';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'хәзер', past: '{0} секунд элек', future: '{0} секундтан'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'бу минутта', past: '{0} минут элек', future: '{0} минуттан'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'бу сәгатьтә',
-        past: '{0} сәгать элек',
-        future: '{0} сәгатьтән'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'бүген', past: '{0} көн элек', future: '{0} көннән'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'бу атнада', past: '{0} атна элек', future: '{0} атнадан'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'бу айда', past: '{0} ай элек', future: '{0} айдан'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'бу кварталда',
-        past: '{0} квартал элек',
-        future: '{0} кварталдан'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'быел', past: '{0} ел элек', future: '{0} елдан'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'хәзер', past: '{0} секунд элек', future: '{0} секундтан'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'бу минутта', past: '{0} минут элек', future: '{0} минуттан'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'бу сәгатьтә', past: '{0} сәгать элек', future: '{0} сәгатьтән'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'бүген', past: '{0} көн элек', future: '{0} көннән'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'бу атнада', past: '{0} атна элек', future: '{0} атнадан'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'бу айда', past: '{0} ай элек', future: '{0} айдан'),
+    quarter:
+        TimeAgoRelativeUnitLabels.same(current: 'бу кварталда', past: '{0} квартал элек', future: '{0} кварталдан'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'быел', past: '{0} ел элек', future: '{0} елдан'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} секунд'),
@@ -72,22 +61,14 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'хәзер', past: '{0} с. элек', future: '{0} с.'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'бу минутта', past: '{0} мин. элек', future: '{0} мин.'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'бу сәгатьтә', past: '{0} сәг. элек', future: '{0} сәг.'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'бүген', past: '{0} көн элек', future: '{0} көннән'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'бу атнада', past: '{0} атна элек', future: '{0} атнадан'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'бу айда', past: '{0} ай элек', future: '{0} айдан'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'бу кварталда', past: '{0} кв. элек', future: '{0} кв.'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'быел', past: '{0} ел элек', future: '{0} елдан'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'хәзер', past: '{0} с. элек', future: '{0} с.'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'бу минутта', past: '{0} мин. элек', future: '{0} мин.'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'бу сәгатьтә', past: '{0} сәг. элек', future: '{0} сәг.'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'бүген', past: '{0} көн элек', future: '{0} көннән'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'бу атнада', past: '{0} атна элек', future: '{0} атнадан'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'бу айда', past: '{0} ай элек', future: '{0} айдан'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'бу кварталда', past: '{0} кв. элек', future: '{0} кв.'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'быел', past: '{0} ел элек', future: '{0} елдан'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} с.'),

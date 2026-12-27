@@ -11,15 +11,9 @@ void main() {
     final designSystem = RegExp(
       r'''(?:import|export)\s+['"]package:(?:material_ui/|cupertino_ui/|flutter/(?:material|cupertino)\.dart|flutter/src/(?:material|cupertino)/)''',
     );
-    for (final file in Directory(
-      'lib',
-    ).listSync(recursive: true).whereType<File>()) {
+    for (final file in Directory('lib').listSync(recursive: true).whereType<File>()) {
       if (file.path.endsWith('.dart')) {
-        expect(
-          designSystem.hasMatch(file.readAsStringSync()),
-          isFalse,
-          reason: file.path,
-        );
+        expect(designSystem.hasMatch(file.readAsStringSync()), isFalse, reason: file.path);
       }
     }
     final dependencies = File('pubspec.yaml')
@@ -32,9 +26,7 @@ void main() {
     expect(dependencies, isNot(contains('cupertino_ui')));
   });
 
-  testWidgets('chart, navigation, legends and tooltips work in WidgetsApp', (
-    tester,
-  ) async {
+  testWidgets('chart, navigation, legends and tooltips work in WidgetsApp', (tester) async {
     final tree = TreemapNormalizer.normalize(
       TreemapNode<String>(
         key: 'root',
@@ -74,15 +66,11 @@ void main() {
                 child: TreemapChart<String>(
                   data: TreemapData.fromTree(tree),
                   controller: controller,
-                  tiles: TreemapTiles(
-                    appearance: TreemapAppearanceResolver(colorScale: scale),
-                  ),
+                  tiles: TreemapTiles(appearance: TreemapAppearanceResolver(colorScale: scale)),
                   labels: TreemapCanvasLabels(),
                   surrounding: TreemapSurroundingGrid(
                     topStart: const TreemapBreadcrumbs<String>(
-                      config: TreemapBreadcrumbsConfig(
-                        itemBuilder: testBreadcrumbItem,
-                      ),
+                      config: TreemapBreadcrumbsConfig(itemBuilder: testBreadcrumbItem),
                     ),
                     bottomCenter: TreemapLegend<String>(
                       scale: scale,
@@ -97,9 +85,7 @@ void main() {
                 ),
               ),
               TreemapLegendView<String>(
-                scale: TreemapColorScale.exact(const {
-                  1: Color(0xFF445588),
-                }, fallback: const Color(0xFF808080)),
+                scale: TreemapColorScale.exact(const {1: Color(0xFF445588)}, fallback: const Color(0xFF808080)),
                 config: const TreemapLegendConfig.discrete(
                   title: 'Categories',
                   titleBuilder: testLegendTitle,
@@ -123,22 +109,16 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets(
-    'pointer requires a color and preserves explicit text overrides',
-    (tester) async {
-      await tester.pumpWidget(
-        const Directionality(
-          textDirection: TextDirection.ltr,
-          child: TreemapLegendPointer(
-            color: Color(0xFF112233),
-            textStyle: TextStyle(color: Color(0xFF445566)),
-          ),
+  testWidgets('pointer requires a color and preserves explicit text overrides', (tester) async {
+    await tester.pumpWidget(
+      const Directionality(
+        textDirection: TextDirection.ltr,
+        child: TreemapLegendPointer(
+          color: Color(0xFF112233),
+          textStyle: TextStyle(color: Color(0xFF445566)),
         ),
-      );
-      expect(
-        tester.widget<Text>(find.text('▼')).style!.color,
-        const Color(0xFF445566),
-      );
-    },
-  );
+      ),
+    );
+    expect(tester.widget<Text>(find.text('▼')).style!.color, const Color(0xFF445566));
+  });
 }

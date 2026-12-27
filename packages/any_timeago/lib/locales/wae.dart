@@ -29,20 +29,15 @@ const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels(
         current: 'now',
-        past: TimeAgoPluralLabels(
-            one: 'vor {0} sekund', other: 'vor {0} sekunde'),
-        future:
-            TimeAgoPluralLabels(one: 'i {0} sekund', other: 'i {0} sekunde')),
+        past: TimeAgoPluralLabels(one: 'vor {0} sekund', other: 'vor {0} sekunde'),
+        future: TimeAgoPluralLabels(one: 'i {0} sekund', other: 'i {0} sekunde')),
     minute: TimeAgoRelativeUnitLabels(
         current: 'this minute',
-        past:
-            TimeAgoPluralLabels(one: 'vor {0} minüta', other: 'vor {0} minüte'),
-        future:
-            TimeAgoPluralLabels(one: 'i {0} minüta', other: 'i {0} minüte')),
+        past: TimeAgoPluralLabels(one: 'vor {0} minüta', other: 'vor {0} minüte'),
+        future: TimeAgoPluralLabels(one: 'i {0} minüta', other: 'i {0} minüte')),
     hour: TimeAgoRelativeUnitLabels(
         current: 'this hour',
-        past:
-            TimeAgoPluralLabels(one: 'vor {0} stund', other: 'vor {0} stunde'),
+        past: TimeAgoPluralLabels(one: 'vor {0} stund', other: 'vor {0} stunde'),
         future: TimeAgoPluralLabels(one: 'i {0} stund', other: 'i {0} stunde')),
     day: TimeAgoRelativeUnitLabels(
         current: 'Hitte',
@@ -52,10 +47,8 @@ const _long = TimeAgoFormatLabels(
         current: 'this week',
         past: TimeAgoPluralLabels(one: 'vor {0} wuča', other: 'cor {0} wučä'),
         future: TimeAgoPluralLabels(one: 'i {0} wuča', other: 'i {0} wučä')),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'this month', past: 'vor {0} mánet', future: 'I {0} mánet'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'this month', past: 'vor {0} mánet', future: 'I {0} mánet'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
     year: TimeAgoRelativeUnitLabels(
         current: 'this year',
         past: TimeAgoPluralLabels(one: 'vor {0} jár', other: 'cor {0} jár'),
@@ -87,20 +80,15 @@ const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels(
         current: 'now',
-        past: TimeAgoPluralLabels(
-            one: 'vor {0} sekund', other: 'vor {0} sekunde'),
-        future:
-            TimeAgoPluralLabels(one: 'i {0} sekund', other: 'i {0} sekunde')),
+        past: TimeAgoPluralLabels(one: 'vor {0} sekund', other: 'vor {0} sekunde'),
+        future: TimeAgoPluralLabels(one: 'i {0} sekund', other: 'i {0} sekunde')),
     minute: TimeAgoRelativeUnitLabels(
         current: 'this minute',
-        past:
-            TimeAgoPluralLabels(one: 'vor {0} minüta', other: 'vor {0} minüte'),
-        future:
-            TimeAgoPluralLabels(one: 'i {0} minüta', other: 'i {0} minüte')),
+        past: TimeAgoPluralLabels(one: 'vor {0} minüta', other: 'vor {0} minüte'),
+        future: TimeAgoPluralLabels(one: 'i {0} minüta', other: 'i {0} minüte')),
     hour: TimeAgoRelativeUnitLabels(
         current: 'this hour',
-        past:
-            TimeAgoPluralLabels(one: 'vor {0} stund', other: 'vor {0} stunde'),
+        past: TimeAgoPluralLabels(one: 'vor {0} stund', other: 'vor {0} stunde'),
         future: TimeAgoPluralLabels(one: 'i {0} stund', other: 'i {0} stunde')),
     day: TimeAgoRelativeUnitLabels(
         current: 'Hitte',
@@ -110,10 +98,8 @@ const _short = TimeAgoFormatLabels(
         current: 'this week',
         past: TimeAgoPluralLabels(one: 'vor {0} wuča', other: 'cor {0} wučä'),
         future: TimeAgoPluralLabels(one: 'i {0} wuča', other: 'i {0} wučä')),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'this month', past: 'vor {0} mánet', future: 'I {0} mánet'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'this month', past: 'vor {0} mánet', future: 'I {0} mánet'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
     year: TimeAgoRelativeUnitLabels(
         current: 'this year',
         past: TimeAgoPluralLabels(one: 'vor {0} jár', other: 'cor {0} jár'),

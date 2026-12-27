@@ -168,9 +168,7 @@ class Side with MFill {
     return Side(
       width: lerpDouble(a.width, b.width, t)!,
       dash: identical(a.dash, b.dash) ? a.dash : Dash._lerp(a.dash, b.dash, t),
-      start: identical(a.start, b.start)
-          ? a.start
-          : SideEnd.lerp(a.start, b.start, t),
+      start: identical(a.start, b.start) ? a.start : SideEnd.lerp(a.start, b.start, t),
       end: identical(a.end, b.end) ? a.end : SideEnd.lerp(a.end, b.end, t),
       align: lerpDouble(a.align, b.align, t)!,
       offset: lerpDouble(a.offset, b.offset, t)!,
@@ -262,19 +260,10 @@ class Point {
       return Point._(
         // Prepared frames cache the first sample. Keep each fixed coordinate
         // exact, even when the other axis is moving.
-        point: from == to
-            ? from
-            : Offset(
-                lerpDouble(from.dx, to.dx, t)!, lerpDouble(from.dy, to.dy, t)!),
-        segment: identical(pa.segment, pb.segment)
-            ? pa.segment
-            : _lerpSegment(a, b, index, t),
-        marker: identical(pa.marker, pb.marker)
-            ? pa.marker
-            : Marker.lerp(pa.marker, pb.marker, t),
-        boxEdge: identical(pa._boxEdge, pb._boxEdge)
-            ? pa._boxEdge
-            : _BoxEdgeInfo._lerp(pa._boxEdge, pb._boxEdge, t),
+        point: from == to ? from : Offset(lerpDouble(from.dx, to.dx, t)!, lerpDouble(from.dy, to.dy, t)!),
+        segment: identical(pa.segment, pb.segment) ? pa.segment : _lerpSegment(a, b, index, t),
+        marker: identical(pa.marker, pb.marker) ? pa.marker : Marker.lerp(pa.marker, pb.marker, t),
+        boxEdge: identical(pa._boxEdge, pb._boxEdge) ? pa._boxEdge : _BoxEdgeInfo._lerp(pa._boxEdge, pb._boxEdge, t),
         shape: Corner.lerp(pa.shape, pb.shape, t),
         outer: lerpOptional(pa.outer, pb.outer),
         inner: lerpOptional(pa.inner, pb.inner),
@@ -286,8 +275,7 @@ class Point {
   static Segment _lerpSegment(List<Point> a, List<Point> b, int i, double t) {
     final j = (i + 1) % a.length;
     final from = a[j].point - a[i].point, to = b[j].point - b[i].point;
-    return Segment._lerp(
-        a[i].segment, b[i].segment, from, to, Offset.lerp(from, to, t)!, t);
+    return Segment._lerp(a[i].segment, b[i].segment, from, to, Offset.lerp(from, to, t)!, t);
   }
 }
 
@@ -314,8 +302,7 @@ List<int>? _pointOwners(List<Point> points) {
   if (owners.isEmpty) {
     throw ArgumentError('A contour must enclose a nonzero area.');
   }
-  while (owners.length > 1 &&
-      _coincident(points[owners.last].point, points[owners.first].point)) {
+  while (owners.length > 1 && _coincident(points[owners.last].point, points[owners.first].point)) {
     owners.removeLast();
   }
   return owners;
@@ -340,20 +327,10 @@ class Regions {
 
   Regions withOffset(Offset offset) {
     return Regions(
-      background: background == null
-          ? null
-          : (background!.$1, background!.$2.shift(offset)),
-      overlays: overlays.isEmpty
-          ? const []
-          : [
-              for (final overlay in overlays)
-                (overlay.$1, overlay.$2.shift(offset))
-            ],
-      fillReferences:
-          fillReferences?.map((p) => p.shift(offset)).toList(growable: false),
-      regions: regions
-          .map((el) => (el.$1, el.$2.shift(offset)))
-          .toList(growable: false),
+      background: background == null ? null : (background!.$1, background!.$2.shift(offset)),
+      overlays: overlays.isEmpty ? const [] : [for (final overlay in overlays) (overlay.$1, overlay.$2.shift(offset))],
+      fillReferences: fillReferences?.map((p) => p.shift(offset)).toList(growable: false),
+      regions: regions.map((el) => (el.$1, el.$2.shift(offset))).toList(growable: false),
     );
   }
 }
@@ -375,16 +352,10 @@ class Contour {
       required ShapeBase shadowBase,
       required List<Point> points})
       : this._resolved(List<Point>.of(points, growable: false), null, 0,
-            background: background,
-            backgroundBase: backgroundBase,
-            clipBase: clipBase,
-            shadowBase: shadowBase);
+            background: background, backgroundBase: backgroundBase, clipBase: clipBase, shadowBase: shadowBase);
 
   Contour._resolved(List<Point> authored, this._transition, this._progress,
-      {required this.background,
-      required this.backgroundBase,
-      required this.clipBase,
-      required this.shadowBase})
+      {required this.background, required this.backgroundBase, required this.clipBase, required this.shadowBase})
       : _owners = _pointOwners(authored) {
     final owners = _owners;
     _prepareGeometry(owners == null
@@ -407,19 +378,15 @@ class Contour {
   /// Untrimmed geometry, measured in logical pixels. Straight contours only
   /// allocate a chain on explicit inspection or when effects are requested.
   SegmentChain segmentAt(int i) =>
-      _curved?.source[i] ??
-      SegmentChain._(
-          [_Span.line(_points[i].point, _points[_wrap(i + 1)].point)]);
+      _curved?.source[i] ?? SegmentChain._([_Span.line(_points[i].point, _points[_wrap(i + 1)].point)]);
 
   /// Arc length consumed at each end, in traversal order.
-  ({double start, double end}) trimsAt(int side,
-      {ShapeBase base = ShapeBase.shapeBorder}) {
+  ({double start, double end}) trimsAt(int side, {ShapeBase base = ShapeBase.shapeBorder}) {
     final corners = _corners(base);
     final fits = _curved?.boundaries[corners]?.fits;
     return (
       start: fits?[side].nextConsumed ?? corners[side].nextExtent,
-      end: fits?[_wrap(side + 1)].previousConsumed ??
-          corners[_wrap(side + 1)].previousExtent
+      end: fits?[_wrap(side + 1)].previousConsumed ?? corners[_wrap(side + 1)].previousExtent
     );
   }
 
@@ -429,18 +396,13 @@ class Contour {
   late final List<CornerFrame> frames;
   late final List<ResolvedCorner> shapeCorners;
   late final List<Point> _points;
-  late final List<Corner?> _outerSettings =
-      List.unmodifiable(_points.map((p) => p.outer));
-  late final List<Corner?> _innerSettings =
-      List.unmodifiable(_points.map((p) => p.inner));
-  late final _outerOnSourceRays =
-      _resolveBand(_outerSettings, ShapeBase.outerBorder);
-  late final List<ResolvedCorner> outerCorners = _fitAlignmentJoins(
-      _outerOnSourceRays, _outerSettings, ShapeBase.outerBorder);
-  late final List<ResolvedCorner> innerCorners = _fitAlignmentJoins(
-      _resolveBand(_innerSettings, ShapeBase.innerBorder),
-      _innerSettings,
-      ShapeBase.innerBorder);
+  late final List<Corner?> _outerSettings = List.unmodifiable(_points.map((p) => p.outer));
+  late final List<Corner?> _innerSettings = List.unmodifiable(_points.map((p) => p.inner));
+  late final _outerOnSourceRays = _resolveBand(_outerSettings, ShapeBase.outerBorder);
+  late final List<ResolvedCorner> outerCorners =
+      _fitAlignmentJoins(_outerOnSourceRays, _outerSettings, ShapeBase.outerBorder);
+  late final List<ResolvedCorner> innerCorners =
+      _fitAlignmentJoins(_resolveBand(_innerSettings, ShapeBase.innerBorder), _innerSettings, ShapeBase.innerBorder);
   late final _straightVertices = {
     for (var i = 0; i < count; i++)
       if (frames[i].parallel &&
@@ -454,15 +416,12 @@ class Contour {
   late final List<double> sideInsideOffset;
   late final List<double> sideOutsideOffset;
   late final List<double> sideLength;
-  late final List<bool> _explicitOuter =
-      _explicitSettings(_outerSettings, ShapeBase.outerBorder);
-  late final List<bool> _explicitInner =
-      _explicitSettings(_innerSettings, ShapeBase.innerBorder);
+  late final List<bool> _explicitOuter = _explicitSettings(_outerSettings, ShapeBase.outerBorder);
+  late final List<bool> _explicitInner = _explicitSettings(_innerSettings, ShapeBase.innerBorder);
   final Map<ShapeBase, Path> _paths = {};
   final Map<ShapeBase, bool> _directBands = {};
   final Map<List<ResolvedCorner>, bool> _simpleBands = Map.identity();
-  final Map<(List<ResolvedCorner>, List<ResolvedCorner>), bool> _partitions =
-      {};
+  final Map<(List<ResolvedCorner>, List<ResolvedCorner>), bool> _partitions = {};
   bool? _directPartition;
   List<Path>? _paintRegions;
   Regions? _regionsMerged;
@@ -479,17 +438,13 @@ class Contour {
   Path pathFor(ShapeBase base) => Path.from(_areaFor(base));
   Path get clipPath => pathFor(clipBase);
   Path get shadowPath => pathFor(shadowBase);
-  Path? get backgroundPath => background == null || !background!.hasFill
-      ? null
-      : pathFor(backgroundBase);
+  Path? get backgroundPath => background == null || !background!.hasFill ? null : pathFor(backgroundBase);
   Path shiftedClipPath(Offset offset) => clipPath.shift(offset);
   Path shiftedShadowPath(Offset offset) => shadowPath.shift(offset);
 
-  Regions regions({required bool backgroundMerge}) =>
-      backgroundMerge && !_hasEffects
-          ? _regionsMerged ??= _buildRegions(true)
-          : _regionsSeparate ??= _buildRegions(false);
-  Regions shiftedRegions(
-          {required Offset offset, required bool backgroundMerge}) =>
+  Regions regions({required bool backgroundMerge}) => backgroundMerge && !_hasEffects
+      ? _regionsMerged ??= _buildRegions(true)
+      : _regionsSeparate ??= _buildRegions(false);
+  Regions shiftedRegions({required Offset offset, required bool backgroundMerge}) =>
       regions(backgroundMerge: backgroundMerge).withOffset(offset);
 }

@@ -508,9 +508,7 @@ TimeAgoResult _formatSingle(
     final wait = thresholds.first - absolute;
     return TimeAgoResult(
       '',
-      basis.canUpdate
-          ? withRequiredUpdate(TimeAgoUpdate.after(wait), nextCutoffUpdate)
-          : const TimeAgoUpdate.never(),
+      basis.canUpdate ? withRequiredUpdate(TimeAgoUpdate.after(wait), nextCutoffUpdate) : const TimeAgoUpdate.never(),
       const [],
       nextCutoff: nextCutoff,
     );
@@ -539,9 +537,7 @@ TimeAgoResult _formatSingle(
     duration,
     absolute,
     thresholds[selectedIndex],
-    selectedIndex + 1 < thresholds.length
-        ? thresholds[selectedIndex + 1]
-        : null,
+    selectedIndex + 1 < thresholds.length ? thresholds[selectedIndex + 1] : null,
   );
   final structuralUpdate = earliestDuration(<Duration>[
     if (stepUpdate != null) stepUpdate,
@@ -704,9 +700,7 @@ TimeAgoResult _formatCutoff(
     );
   }
   final requestedUpdate = step.nextUpdate?.call(context) ??
-      (step is! TimeAgoUnitStep
-          ? const TimeAgoUpdate.unknown()
-          : const TimeAgoUpdate.never());
+      (step is! TimeAgoUnitStep ? const TimeAgoUpdate.unknown() : const TimeAgoUpdate.never());
   final update = withRequiredUpdate(requestedUpdate, cutoff.nextTransition);
   return TimeAgoResult(text, update, values);
 }
@@ -779,14 +773,11 @@ TimeAgoResult _formatMulti(
   }
   final nextUpdate = earliestDuration(<Duration>[
     if (decomposition.nextUpdate != null) decomposition.nextUpdate!,
-    if (standaloneCutoff?.nextTransition != null)
-      standaloneCutoff!.nextTransition!,
+    if (standaloneCutoff?.nextTransition != null) standaloneCutoff!.nextTransition!,
   ]);
   return TimeAgoResult(
     text,
-    nextUpdate == null
-        ? const TimeAgoUpdate.never()
-        : TimeAgoUpdate.after(nextUpdate),
+    nextUpdate == null ? const TimeAgoUpdate.never() : TimeAgoUpdate.after(nextUpdate),
     values,
     nextCutoff: nextCutoff,
   );
@@ -798,12 +789,8 @@ TimeAgoStep? _nextPendingCutoff(Iterable<ResolvedCutoff> cutoffs) {
     if (cutoff.exceeded) {
       continue;
     }
-    final comparison = earliest == null
-        ? -1
-        : cutoff.triggerBoundary.compareTo(earliest.triggerBoundary);
-    if (earliest == null ||
-        comparison < 0 ||
-        (comparison == 0 && cutoff.standalone && !earliest.standalone)) {
+    final comparison = earliest == null ? -1 : cutoff.triggerBoundary.compareTo(earliest.triggerBoundary);
+    if (earliest == null || comparison < 0 || (comparison == 0 && cutoff.standalone && !earliest.standalone)) {
       earliest = cutoff;
     }
   }
@@ -815,8 +802,7 @@ sealed class _FormatMode {
 }
 
 final class _SingleMode extends _FormatMode {
-  _SingleMode(List<TimeAgoStep>? steps)
-      : steps = steps ?? TimeAgoSteps.fromMinuteNow;
+  _SingleMode(List<TimeAgoStep>? steps) : steps = steps ?? TimeAgoSteps.fromMinuteNow;
 
   final List<TimeAgoStep> steps;
 }

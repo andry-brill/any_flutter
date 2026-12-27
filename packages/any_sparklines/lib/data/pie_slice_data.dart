@@ -75,14 +75,11 @@ List<PieSliceData> computePies(
 
   for (var pie in pies) {
     final borderRadius = pie.border?.borderRadius ?? radius;
-    final cornerRadius = borderRadius == null
-        ? 0.0
-        : transform.antiScalar(transform.length(borderRadius));
+    final cornerRadius = borderRadius == null ? 0.0 : transform.antiScalar(transform.length(borderRadius));
 
     final thicknessAlign = pie.thickness?.align ?? thickness.align;
     final thicknessValue = pie.thickness?.size ?? thickness.size;
-    final thicknessSize =
-        transform.antiScalar(transform.length(thicknessValue));
+    final thicknessSize = transform.antiScalar(transform.length(thicknessValue));
 
     if (pie.x <= eps || thicknessSize <= eps || pie.dy <= eps) {
       continue;
@@ -146,8 +143,7 @@ Rect computePieDataBounds(
     for (final angle in angles) {
       final point = center + Offset(pie.x * cos(angle), pie.x * sin(angle));
       final pointBounds = Rect.fromLTWH(point.dx, point.dy, 0, 0);
-      bounds =
-          bounds == null ? pointBounds : bounds.expandToInclude(pointBounds);
+      bounds = bounds == null ? pointBounds : bounds.expandToInclude(pointBounds);
     }
   }
 

@@ -8,18 +8,34 @@ void main() {
   testWidgets('pairs fill loose widths before and after middle ellipsis', (tester) async {
     for (final direction in TextDirection.values) {
       for (final width in [300.0, 90.0, 10.0, 0.0]) {
-        await pumpText(tester, const text.Text(text.TextContent.stretched(text.TextContent.plain('Beginning'), text.TextContent.plain('Ending'))), width: width, loose: true, direction: direction);
+        await pumpText(
+          tester,
+          const text.Text(
+            text.TextContent.stretched(text.TextContent.plain('Beginning'), text.TextContent.plain('Ending')),
+          ),
+          width: width,
+          loose: true,
+          direction: direction,
+        );
         final box = tester.renderObject<RenderBox>(find.byType(text.Text));
         expect(box.size.width, width);
         expect(box.getDryLayout(box.constraints), box.size);
       }
     }
-    await pumpText(tester, const text.Text(text.TextContent.plain('Beginning Ending'), ellipsis: text.TextEllipsis.middle), width: 90, loose: true);
+    await pumpText(
+      tester,
+      const text.Text(text.TextContent.plain('Beginning Ending'), ellipsis: text.TextEllipsis.middle),
+      width: 90,
+      loose: true,
+    );
     expect(tester.getSize(find.byType(text.Text)).width, inExclusiveRange(0, 90));
   });
 
   testWidgets('the final pair stays bounded even when no candidate fits', (tester) async {
-    const label = text.Text(text.TextContent.plain('Much longer primary label'), compacts: [text.TextContent.stretched(text.TextContent.plain('Beginning'), text.TextContent.plain('Ending'))]);
+    const label = text.Text(
+      text.TextContent.plain('Much longer primary label'),
+      compacts: [text.TextContent.stretched(text.TextContent.plain('Beginning'), text.TextContent.plain('Ending'))],
+    );
     for (final width in [50.0, 0.0]) {
       await pumpText(tester, label, width: width, loose: true);
       final box = tester.renderObject<RenderBox>(find.byType(text.Text));
@@ -35,7 +51,12 @@ void main() {
   });
 
   testWidgets('rich pair preserves endpoint labels and scales once', (tester) async {
-    const pair = text.Text(text.TextContent.stretched(text.TextContent.rich(TextSpan(text: 'Open', style: TextStyle(fontSize: 20))), text.TextContent.rich(TextSpan(text: '42', semanticsLabel: 'forty two'))));
+    const pair = text.Text(
+      text.TextContent.stretched(
+        text.TextContent.rich(TextSpan(text: 'Open', style: TextStyle(fontSize: 20))),
+        text.TextContent.rich(TextSpan(text: '42', semanticsLabel: 'forty two')),
+      ),
+    );
     await pumpText(tester, pair);
     final height = tester.getSize(find.byType(text.Text)).height;
     await pumpText(tester, pair, scale: 2, direction: TextDirection.rtl, width: 500);

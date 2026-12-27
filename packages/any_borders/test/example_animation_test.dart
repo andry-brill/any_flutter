@@ -1,8 +1,7 @@
 import 'dart:convert';
 import 'dart:ui' as ui;
 import 'package:any_borders/any_borders.dart';
-import 'package:flutter/material.dart'
-    hide BoxBorder, BoxDecoration, Decoration;
+import 'package:flutter/material.dart' hide BoxBorder, BoxDecoration, Decoration;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 // Exercise the example package from the root package test suite.
@@ -23,12 +22,11 @@ class _Images extends CachingAssetBundle {
     if (key == 'AssetManifest.bin.json') {
       // Flutter Web wraps the same binary manifest in a base64 JSON string.
       final bytes = await load('AssetManifest.bin');
-      return const JSONMessageCodec()
-          .encodeMessage(base64Encode(Uint8List.sublistView(bytes)))!;
+      return const JSONMessageCodec().encodeMessage(base64Encode(Uint8List.sublistView(bytes)))!;
     }
     // The gallery only needs a single decoded pixel for this test.
-    return ByteData.sublistView(base64Decode(
-        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII='));
+    return ByteData.sublistView(
+        base64Decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII='));
   }
 }
 
@@ -49,20 +47,16 @@ class _RotationCanvas extends Fake implements Canvas {
 }
 
 void main() {
-  testWidgets('curve example can change geometry, caps and marker visibility',
-      (tester) async {
+  testWidgets('curve example can change geometry, caps and marker visibility', (tester) async {
     await tester.binding.setSurfaceSize(const Size(1200, 740));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    await tester.pumpWidget(
-        DefaultAssetBundle(bundle: _Images(), child: const example.MyApp()));
+    await tester.pumpWidget(DefaultAssetBundle(bundle: _Images(), child: const example.MyApp()));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Curves and breaks'));
     await tester.pumpAndSettle();
     final preview = find.byKey(const ValueKey('border-preview'));
-    Decoration decoration() =>
-        tester.widget<DecoratedBox>(preview).decoration as Decoration;
-    Contour contour() =>
-        decoration().buildContour(const Size(340, 188), TextDirection.ltr);
+    Decoration decoration() => tester.widget<DecoratedBox>(preview).decoration as Decoration;
+    Contour contour() => decoration().buildContour(const Size(340, 188), TextDirection.ltr);
     expect(contour().segmentAt(0).pieceCount, 2);
     for (final type in ['Line', 'Arc', 'Biarc']) {
       await tester.tap(find.text(type));
@@ -81,8 +75,7 @@ void main() {
 
     final menu = find.byType(DropdownButton<DashFlow>);
     Slider phase() => tester.widget<Slider>(find.byType(Slider).at(1));
-    FilterChip chip(String label) =>
-        tester.widget<FilterChip>(find.widgetWithText(FilterChip, label));
+    FilterChip chip(String label) => tester.widget<FilterChip>(find.widgetWithText(FilterChip, label));
     Future<void> toggle(String label) async {
       await tester.ensureVisible(find.text(label));
       await tester.tap(find.text(label));
@@ -124,8 +117,7 @@ void main() {
       } else if (mode == DashFlow.solidCorners) {
         expect(chip('Corners').selected, isTrue);
         await toggle('Gap length');
-        expect(contour().sides.first.dash!.resizing,
-            {DashResize.corners, DashResize.gaps});
+        expect(contour().sides.first.dash!.resizing, {DashResize.corners, DashResize.gaps});
       } else {
         expect(chip('Corners').selected, isFalse);
         expect(chip('Corners').onSelected, isNull);
@@ -170,37 +162,26 @@ void main() {
     await toggle('Box break');
     final box = decoration().border as BoxBorder;
     expect(box.breaks.single.ends, isA<NotchedSideEnd>());
-    expect(
-        box.breaks.single.marker,
-        const SlashMarker(
-            count: 3,
-            overhang: 5,
-            width: 2.5,
-            fill: Side(color: Color(0xffbb4624))));
+    expect(box.breaks.single.marker,
+        const SlashMarker(count: 3, overhang: 5, width: 2.5, fill: Side(color: Color(0xffbb4624))));
     expect(contour().count, 4);
     expect(contour().regions(backgroundMerge: false).overlays, hasLength(2));
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('repeated borders fill a row and animate on its own tap',
-      (tester) async {
+  testWidgets('repeated borders fill a row and animate on its own tap', (tester) async {
     await tester.binding.setSurfaceSize(const Size(1200, 700));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    await tester.pumpWidget(
-        DefaultAssetBundle(bundle: _Images(), child: const example.MyApp()));
+    await tester.pumpWidget(DefaultAssetBundle(bundle: _Images(), child: const example.MyApp()));
     await tester.pumpAndSettle();
     final demo = find.byType(RepeatedBordersExample);
-    await tester.scrollUntilVisible(demo, 300,
-        scrollable: find.byType(Scrollable).first);
+    await tester.scrollUntilVisible(demo, 300, scrollable: find.byType(Scrollable).first);
     await tester.pumpAndSettle();
-    final expectedWidth =
-        example.rowLimit * example.w + (example.rowLimit - 1) * example.spacing;
+    final expectedWidth = example.rowLimit * example.w + (example.rowLimit - 1) * example.spacing;
     expect(tester.getSize(demo).width, expectedWidth);
-    final canvas =
-        find.descendant(of: demo, matching: find.byType(CustomPaint));
+    final canvas = find.descendant(of: demo, matching: find.byType(CustomPaint));
     expect(tester.getSize(canvas), Size(expectedWidth, 300));
-    expect(find.text('500 wave rectangles · green + blue at 5% opacity'),
-        findsOneWidget);
+    expect(find.text('500 wave rectangles · green + blue at 5% opacity'), findsOneWidget);
 
     final painter = tester.widget<CustomPaint>(canvas).painter!;
     _RotationCanvas sample() {
@@ -228,17 +209,13 @@ void main() {
     expect(end.angles, isNot(orderedEquals(begin.angles)));
     for (var i = 0; i < 500; i++) {
       final delta = end.angles[i] - begin.angles[i];
-      expect(
-          quarter.angles[i],
-          closeTo(
-              begin.angles[i] + delta * example.curve.transform(0.25), 1e-10));
+      expect(quarter.angles[i], closeTo(begin.angles[i] + delta * example.curve.transform(0.25), 1e-10));
       expect(middle.angles[i], closeTo(begin.angles[i] + delta * 0.5, 1e-10));
     }
     expect(quarter.pictures.toSet().single, same(begin.pictures.first));
     expect(end.pictures.toSet().single, same(begin.pictures.first));
     // The bottom padding of the list belongs to the final row.
-    final scrollable =
-        tester.state<ScrollableState>(find.byType(Scrollable).first);
+    final scrollable = tester.state<ScrollableState>(find.byType(Scrollable).first);
     scrollable.position.jumpTo(scrollable.position.maxScrollExtent);
     await tester.pumpAndSettle();
     final listBounds = tester.getRect(find.byType(ListView));
@@ -257,8 +234,7 @@ void main() {
 
     // Isolate the demo when checking narrower layouts: the existing gallery's
     // other rows intentionally retain their four fixed-width examples.
-    await tester.pumpWidget(
-        const MaterialApp(home: Scaffold(body: RepeatedBordersExample())));
+    await tester.pumpWidget(const MaterialApp(home: Scaffold(body: RepeatedBordersExample())));
     await tester.binding.setSurfaceSize(const Size(900, 700));
     await tester.pumpAndSettle();
     expect(tester.getSize(canvas), const Size(900, 300));
@@ -266,23 +242,18 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets(
-      'gallery animates only the tapped row and restores it after scrolling',
-      (tester) async {
+  testWidgets('gallery animates only the tapped row and restores it after scrolling', (tester) async {
     await tester.binding.setSurfaceSize(const Size(1200, 450));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    await tester.pumpWidget(
-        DefaultAssetBundle(bundle: _Images(), child: const example.MyApp()));
+    await tester.pumpWidget(DefaultAssetBundle(bundle: _Images(), child: const example.MyApp()));
     await tester.pumpAndSettle();
-    Finder tile(String title) =>
-        find.byWidgetPredicate((w) => w is example.E && w.title == title);
+    Finder tile(String title) => find.byWidgetPredicate((w) => w is example.E && w.title == title);
     final first = tile('No horizontal');
     final peer = tile('Mixed corners');
     final otherRow = tile('Gradient steps');
-    Decoration decoration(Finder e) => tester
-        .widget<DecoratedBox>(
-            find.descendant(of: e, matching: find.byType(DecoratedBox)).first)
-        .decoration as Decoration;
+    Decoration decoration(Finder e) =>
+        tester.widget<DecoratedBox>(find.descendant(of: e, matching: find.byType(DecoratedBox)).first).decoration
+            as Decoration;
     final widget = tester.widget<example.E>(first);
     final otherBegin = tester.widget<example.E>(otherRow).begin;
     expect(decoration(first), widget.begin);
@@ -309,10 +280,8 @@ void main() {
     ]) {
       await tester.tapAt(p);
       await tester.pumpAndSettle();
-      expect(decoration(first), firstExpanded ? widget.end : widget.begin,
-          reason: 'First row after tapping $p');
-      expect(decoration(otherRow),
-          secondExpanded ? tester.widget<example.E>(otherRow).end : otherBegin,
+      expect(decoration(first), firstExpanded ? widget.end : widget.begin, reason: 'First row after tapping $p');
+      expect(decoration(otherRow), secondExpanded ? tester.widget<example.E>(otherRow).end : otherBegin,
           reason: 'Second row after tapping $p');
     }
     await tester.tap(find.text('No horizontal'));
@@ -324,12 +293,7 @@ void main() {
       expect(d.enableCache, isFalse);
       expect(decoration(peer).enableCache, isFalse);
       expect(decoration(otherRow), same(otherBegin));
-      widths.add(d
-          .buildContours(const Size(200, 100), TextDirection.ltr)
-          .last
-          .sides
-          .last
-          .width);
+      widths.add(d.buildContours(const Size(200, 100), TextDirection.ltr).last.sides.last.width);
     }
     expect(widths.first, lessThan(30));
     expect(widths.last, greaterThan(10));
@@ -340,8 +304,7 @@ void main() {
     expect(decoration(first), widget.end);
     expect(decoration(peer), tester.widget<example.E>(peer).end);
     expect(decoration(otherRow), same(otherBegin));
-    await tester.scrollUntilVisible(find.text('Crown'), 400,
-        scrollable: find.byType(Scrollable).first);
+    await tester.scrollUntilVisible(find.text('Crown'), 400, scrollable: find.byType(Scrollable).first);
     await tester.pumpAndSettle();
     expect(first, findsNothing);
     final crown = tile('Crown');
@@ -349,8 +312,7 @@ void main() {
     await tester.tap(find.text('Crown'));
     await tester.pumpAndSettle();
     expect(decoration(crown), tester.widget<example.E>(crown).end);
-    await tester.scrollUntilVisible(first, -400,
-        scrollable: find.byType(Scrollable).first);
+    await tester.scrollUntilVisible(first, -400, scrollable: find.byType(Scrollable).first);
     await tester.pumpAndSettle();
     expect(decoration(first), widget.end);
     expect(decoration(otherRow), same(otherBegin));

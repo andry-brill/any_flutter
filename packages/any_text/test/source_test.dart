@@ -8,7 +8,8 @@ class _DirectionLabel implements text.TextSource {
   const _DirectionLabel();
 
   @override
-  text.TextContent resolve(BuildContext context) => text.TextContent.plain(Directionality.of(context) == TextDirection.rtl ? 'R' : 'Left');
+  text.TextContent resolve(BuildContext context) =>
+      text.TextContent.plain(Directionality.of(context) == TextDirection.rtl ? 'R' : 'Left');
 }
 
 void main() {
@@ -23,7 +24,9 @@ void main() {
     expect(find.semantics.byLabel('L'), findsNothing);
   });
 
-  testWidgets('build resolves every eligible occurrence once, including reused sources and compact endpoints', (tester) async {
+  testWidgets('build resolves every eligible occurrence once, including reused sources and compact endpoints', (
+    tester,
+  ) async {
     var calls = 0;
     final source = text.TextSource.builder((context) {
       calls++;
@@ -52,7 +55,13 @@ void main() {
         style: TextStyle(fontSize: 20),
       ),
     );
-    final pair = text.TextSource.builder((_) => text.TextContent.stretched(const text.TextContent.plain('a'), end, modifiers: const [text.UppercaseModifier()]));
+    final pair = text.TextSource.builder(
+      (_) => text.TextContent.stretched(
+        const text.TextContent.plain('a'),
+        end,
+        modifiers: const [text.UppercaseModifier()],
+      ),
+    );
     await pumpText(tester, text.Text(pair), width: 75, loose: true);
     final box = tester.renderObject<RenderBox>(find.byType(text.Text));
     expect(box.getMaxIntrinsicWidth(double.infinity), 3 * 14 + 4 * 20);

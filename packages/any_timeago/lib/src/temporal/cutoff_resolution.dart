@@ -36,8 +36,7 @@ ResolvedCutoff resolveCutoff(
   required bool standalone,
 }) {
   final calendarRange = basis.calendarRange;
-  final monthsPerUnit =
-      calendarRange == null ? null : _calendarMonthsPerUnit(step);
+  final monthsPerUnit = calendarRange == null ? null : _calendarMonthsPerUnit(step);
   if (monthsPerUnit == null) {
     return _resolveFixedCutoff(
       step,
@@ -106,15 +105,13 @@ ResolvedCutoff _resolveCalendarCutoff(
   final earlier = time.isBefore(to) ? time : to;
   final later = time.isBefore(to) ? to : time;
   final boundaryDate = addMonthsClamped(earlier, months);
-  final strictCalendarBoundary =
-      boundaryDate.difference(earlier) + const Duration(microseconds: 1);
+  final strictCalendarBoundary = boundaryDate.difference(earlier) + const Duration(microseconds: 1);
   final triggerMicroseconds = math.max(
     minimumBoundary.inMicroseconds,
     strictCalendarBoundary.inMicroseconds,
   );
   final absoluteMicroseconds = basis.absoluteDuration.inMicroseconds;
-  final exceeded = later.isAfter(boundaryDate) &&
-      absoluteMicroseconds >= minimumBoundary.inMicroseconds;
+  final exceeded = later.isAfter(boundaryDate) && absoluteMicroseconds >= minimumBoundary.inMicroseconds;
   Duration? nextTransition;
   if (basis.canUpdate) {
     if (duration.isNegative && exceeded) {
@@ -126,8 +123,7 @@ ResolvedCutoff _resolveCalendarCutoff(
         thresholdExit,
       ]);
     } else if (!duration.isNegative && !exceeded) {
-      final thresholdEntry =
-          minimumBoundary.inMicroseconds - absoluteMicroseconds;
+      final thresholdEntry = minimumBoundary.inMicroseconds - absoluteMicroseconds;
       final calendarEntry = boundaryDate.difference(to).inMicroseconds + 1;
       nextTransition = Duration(
         microseconds: math.max(1, math.max(thresholdEntry, calendarEntry)),
@@ -145,9 +141,7 @@ ResolvedCutoff _resolveCalendarCutoff(
 
 int? _calendarMonthsPerUnit(TimeAgoStep step) {
   final baseMonthsPerUnit = calendarMonthsForUnit(step.unit!);
-  return baseMonthsPerUnit == null
-      ? null
-      : baseMonthsPerUnit * step.unitMultiplier;
+  return baseMonthsPerUnit == null ? null : baseMonthsPerUnit * step.unitMultiplier;
 }
 
 Duration _timeUntilFutureCalendarCutoffExit(
@@ -183,12 +177,8 @@ ResolvedCutoff? earliestExceededCutoff(
     if (!cutoff.exceeded) {
       continue;
     }
-    final comparison = earliest == null
-        ? -1
-        : cutoff.triggerBoundary.compareTo(earliest.triggerBoundary);
-    if (earliest == null ||
-        comparison < 0 ||
-        (comparison == 0 && cutoff.standalone && !earliest.standalone)) {
+    final comparison = earliest == null ? -1 : cutoff.triggerBoundary.compareTo(earliest.triggerBoundary);
+    if (earliest == null || comparison < 0 || (comparison == 0 && cutoff.standalone && !earliest.standalone)) {
       earliest = cutoff;
     }
   }

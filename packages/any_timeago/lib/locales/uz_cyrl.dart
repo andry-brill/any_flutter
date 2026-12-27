@@ -27,28 +27,15 @@ const _localeName = 'uz_Cyrl';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'ҳозир', past: '{0} сония олдин', future: '{0} сониядан сўнг'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'this minute',
-        past: '{0} дақиқа олдин',
-        future: '{0} дақиқадан сўнг'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'this hour',
-        past: '{0} соат олдин',
-        future: '{0} соатдан сўнг'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'бугун', past: '{0} кун олдин', future: '{0} кундан сўнг'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'бу ҳафта',
-        past: '{0} ҳафта олдин',
-        future: '{0} ҳафтадан сўнг'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'бу ой', past: '{0} ой аввал', future: '{0} ойдан сўнг'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'бу йил', past: '{0} йил аввал', future: '{0} йилдан сўнг'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'ҳозир', past: '{0} сония олдин', future: '{0} сониядан сўнг'),
+    minute:
+        TimeAgoRelativeUnitLabels.same(current: 'this minute', past: '{0} дақиқа олдин', future: '{0} дақиқадан сўнг'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'this hour', past: '{0} соат олдин', future: '{0} соатдан сўнг'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'бугун', past: '{0} кун олдин', future: '{0} кундан сўнг'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'бу ҳафта', past: '{0} ҳафта олдин', future: '{0} ҳафтадан сўнг'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'бу ой', past: '{0} ой аввал', future: '{0} ойдан сўнг'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'бу йил', past: '{0} йил аввал', future: '{0} йилдан сўнг'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} сония'),
@@ -74,28 +61,15 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'ҳозир', past: '{0} сония олдин', future: '{0} сониядан сўнг'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'this minute',
-        past: '{0} дақиқа олдин',
-        future: '{0} дақиқадан сўнг'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'this hour',
-        past: '{0} соат олдин',
-        future: '{0} соатдан сўнг'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'бугун', past: '{0} кун олдин', future: '{0} кундан сўнг'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'бу ҳафта',
-        past: '{0} ҳафта олдин',
-        future: '{0} ҳафтадан сўнг'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'бу ой', past: '{0} ой аввал', future: '{0} ойдан сўнг'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'бу йил', past: '{0} йил аввал', future: '{0} йилдан сўнг'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'ҳозир', past: '{0} сония олдин', future: '{0} сониядан сўнг'),
+    minute:
+        TimeAgoRelativeUnitLabels.same(current: 'this minute', past: '{0} дақиқа олдин', future: '{0} дақиқадан сўнг'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'this hour', past: '{0} соат олдин', future: '{0} соатдан сўнг'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'бугун', past: '{0} кун олдин', future: '{0} кундан сўнг'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'бу ҳафта', past: '{0} ҳафта олдин', future: '{0} ҳафтадан сўнг'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'бу ой', past: '{0} ой аввал', future: '{0} ойдан сўнг'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'бу йил', past: '{0} йил аввал', future: '{0} йилдан сўнг'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} сония'),

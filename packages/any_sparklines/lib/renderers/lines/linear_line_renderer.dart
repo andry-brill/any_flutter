@@ -9,12 +9,10 @@ import 'base_line_type_renderer.dart';
 
 /// Renders linear (straight line) connections between points
 class LinearLineRenderer extends BaseLineTypeRenderer<LinearLineData> {
-
   const LinearLineRenderer();
 
   @override
   Path toLinePath(LinearLineData lineType, Path path, List<DataPoint> points, {bool reverse = false}) {
-
     if (reverse) {
       for (int i = points.length - 2; i >= 0; i--) {
         final point = points[i];
@@ -31,9 +29,9 @@ class LinearLineRenderer extends BaseLineTypeRenderer<LinearLineData> {
   }
 
   @override
-  void renderComplexPath(Canvas canvas, ChartTransform transform, ILineChartData lineData, bool isDynamicStroke, bool isDynamicPaint) {
+  void renderComplexPath(
+      Canvas canvas, ChartTransform transform, ILineChartData lineData, bool isDynamicStroke, bool isDynamicPaint) {
     if (!renderDynamicPaint(canvas, transform, lineData, isDynamicStroke, isDynamicPaint)) {
-
       final points = lineData.line;
 
       final globalSize = lineData.thickness.size;
@@ -51,7 +49,6 @@ class LinearLineRenderer extends BaseLineTypeRenderer<LinearLineData> {
       // ---- compute extra half thickness per point ----
 
       final halfExtra = List<double>.generate(count, (i) {
-
         final localSize = points[i].thickness?.size ?? globalSize;
         final localHalf = transform.length(localSize) / 2;
 
@@ -63,7 +60,6 @@ class LinearLineRenderer extends BaseLineTypeRenderer<LinearLineData> {
       final normals = <Offset>[];
 
       for (int i = 0; i < count - 1; i++) {
-
         final d = center[i + 1] - center[i];
         final len = d.distance;
 
@@ -80,12 +76,11 @@ class LinearLineRenderer extends BaseLineTypeRenderer<LinearLineData> {
       // ---- intersection helper ----
 
       Offset intersectLines(
-          Offset p,
-          Offset r,
-          Offset q,
-          Offset s,
-          ) {
-
+        Offset p,
+        Offset r,
+        Offset q,
+        Offset s,
+      ) {
         final cross = r.dx * s.dy - r.dy * s.dx;
 
         if (cross.abs() < 0.00001) {
@@ -105,7 +100,7 @@ class LinearLineRenderer extends BaseLineTypeRenderer<LinearLineData> {
       final bottom = <Offset>[];
 
       // first point
-          {
+      {
         final n = normals.first;
         final h = halfExtra.first;
 
@@ -115,7 +110,6 @@ class LinearLineRenderer extends BaseLineTypeRenderer<LinearLineData> {
 
       // interior points
       for (int i = 1; i < count - 1; i++) {
-
         final nPrev = normals[i - 1];
         final nNext = normals[i];
 
@@ -150,7 +144,7 @@ class LinearLineRenderer extends BaseLineTypeRenderer<LinearLineData> {
       }
 
       // last point
-          {
+      {
         final n = normals.last;
         final h = halfExtra.last;
 

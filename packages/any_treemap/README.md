@@ -83,15 +83,10 @@ class ProductTreemap extends StatelessWidget {
         tiles: TreemapTiles(appearance: appearance),
         labels: TreemapCanvasLabels(),
         tooltip: TreemapTooltip(
-          builder: (context, details) => Text(
-            '${details.label}: ${details.weight}',
-            style: const TextStyle(color: Color(0xFFFFFFFF)),
-          ),
+          builder: (context, details) =>
+              Text('${details.label}: ${details.weight}', style: const TextStyle(color: Color(0xFFFFFFFF))),
         ),
-        layout: const TreemapLayoutConfig(
-          innerSpacing: 3,
-          outerPadding: TreemapInsets.all(8),
-        ),
+        layout: const TreemapLayoutConfig(innerSpacing: 3, outerPadding: TreemapInsets.all(8)),
       ),
     );
   }
@@ -117,21 +112,21 @@ This separation lets an application replace labels without reimplementing naviga
 flowchart TD
     Source["Source hierarchy<br/>TreemapNode"] --> Prepare["Validation and indexing<br/>TreemapNormalizer.normalize"]
     Prepare --> Tree["Prepared source and global extrema<br/>TreemapNormalizedTree"]
-    Tree --> Controller["Navigation and uncontrolled selection<br/>TreemapController · TreemapFocus"]
-    Tree --> Coordinator["Chart update pipeline<br/>TreemapChart · TreemapChartCoordinator (internal)"]
+    Tree --> Controller["Navigation and uncontrolled selection<br/>TreemapController Â· TreemapFocus"]
+    Tree --> Coordinator["Chart update pipeline<br/>TreemapChart Â· TreemapChartCoordinator (internal)"]
     Controller --> Coordinator
     LabelInputs["Parent label configuration and base typography<br/>TreemapLabelConfig + TreemapParentLabelConfig"] --> Metrics["Input-side single-line metrics<br/>TreemapLabelLayer.resolveParentHeaderHeight"]
     Metrics -->|Resolved numeric height| Coordinator
-    Inputs["Configuration, viewport and transient commands<br/>TreemapLayoutConfig · TreemapInteractionConfig<br/>TreemapSelectionConfig · TreemapActions"] --> Coordinator
-    Coordinator -->|Internal geometry request| Target["Target layout and visible domain<br/>TreemapLayoutEngine · TreemapGeometrySnapshot"]
-    Target --> Frame["Interaction reconciliation and displayed frame<br/>TreemapGeometryTransition · TreemapPresentationProjector (internal)"]
+    Inputs["Configuration, viewport and transient commands<br/>TreemapLayoutConfig Â· TreemapInteractionConfig<br/>TreemapSelectionConfig Â· TreemapActions"] --> Coordinator
+    Coordinator -->|Internal geometry request| Target["Target layout and visible domain<br/>TreemapLayoutEngine Â· TreemapGeometrySnapshot"]
+    Target --> Frame["Interaction reconciliation and displayed frame<br/>TreemapGeometryTransition Â· TreemapPresentationProjector (internal)"]
     Frame --> Presentation["Immutable output<br/>TreemapPresentationState"]
-    Presentation --> Visual["Rendering context and shared appearances<br/>TreemapVisualContext · TreemapAppearanceResolver"]
+    Presentation --> Visual["Rendering context and shared appearances<br/>TreemapVisualContext Â· TreemapAppearanceResolver"]
     TileSource["Declared tile appearance source<br/>TreemapTileLayer.appearance"] --> Visual
     LabelOverrides["Label state and per-node typography<br/>TreemapLabelConfig.resolveStyles"] --> Views
-    Visual --> Views["Visual and surrounding layers<br/>TreemapTiles · TreemapCanvasLabels · TreemapTooltip<br/>TreemapSemantics · TreemapLegendView · TreemapBreadcrumbsView"]
-    Presentation --> Observers["Published output<br/>TreemapPresentationScope · onPresentationChanged"]
-    Commands["Navigation and selection commands<br/>TreemapActions · TreemapController"] --> Controller
+    Visual --> Views["Visual and surrounding layers<br/>TreemapTiles Â· TreemapCanvasLabels Â· TreemapTooltip<br/>TreemapSemantics Â· TreemapLegendView Â· TreemapBreadcrumbsView"]
+    Presentation --> Observers["Published output<br/>TreemapPresentationScope Â· onPresentationChanged"]
+    Commands["Navigation and selection commands<br/>TreemapActions Â· TreemapController"] --> Controller
 ```
 
 Source binding updates the controller's navigation and selection inputs. Computed layout, color domains and transient interaction stay downstream; commands start the next update through their owning handler.
@@ -203,7 +198,7 @@ The mappers receive the first record in a group. The class describes group nodes
 
 - `sourceKey` - the original `K` for a source identity; null for an aggregate identity.
 - `aggregateParent` - parent identity used to scope a generated aggregate.
-- `memberKeys` - immutable unordered set of source keys. An aggregate’s identity combines its source parent with this set and survives weight and ordering changes.
+- `memberKeys` - immutable unordered set of source keys. An aggregateâ€™s identity combines its source parent with this set and survives weight and ordering changes.
 - `isSource` - true when the key wraps caller data.
 - `isAggregate` - true when the layout engine generated the identity.
 
@@ -223,8 +218,8 @@ final tree = TreemapNormalizer.normalize(
 );
 ```
 
-For `All → [A → [Ten, Thirty], B → [Sixty]]`, promotion produces
-`All → [A → [Ten, Thirty], Sixty]`. The container root and sibling order are
+For `All â†’ [A â†’ [Ten, Thirty], B â†’ [Sixty]]`, promotion produces
+`All â†’ [A â†’ [Ten, Thirty], Sixty]`. The container root and sibling order are
 preserved. The promoted child retains its own key, weight, labels, color and
 payload; parent metadata is discarded, even when the child's fields are null.
 The input remains untouched. Eligibility counts all source children, including
@@ -965,7 +960,7 @@ The layer supplies positioning but no clipping or styling. Choose it for images,
 - `clipBehavior` - clips to the allocated content box; defaults to `Clip.hardEdge`.
 - `appearance` - optional background declaration for labels; the layer paints no background.
 
-The layer starts with width `region.width * widthFactor` and height `region.height * heightFactor`, applies `aspect` when supplied, then checks `minimumSize` against the final dimensions and wraps content in a centered `SizedBox`. For a 200 × 100 available region with both factors 0.5, `aspect: 1` produces a 50 × 50 box. It allocates space without automatically scaling the child's internal content. Use `FittedBox` inside the builder to scale an icon or image. The cutoff affects only the widget, leaving tile geometry, aggregation and hit testing unchanged. Top- and bottom-aligned canvas labels reserve space automatically; centered content uses the remaining body by default.
+The layer starts with width `region.width * widthFactor` and height `region.height * heightFactor`, applies `aspect` when supplied, then checks `minimumSize` against the final dimensions and wraps content in a centered `SizedBox`. For a 200 Ã— 100 available region with both factors 0.5, `aspect: 1` produces a 50 Ã— 50 box. It allocates space without automatically scaling the child's internal content. Use `FittedBox` inside the builder to scale an icon or image. The cutoff affects only the widget, leaving tile geometry, aggregation and hit testing unchanged. Top- and bottom-aligned canvas labels reserve space automatically; centered content uses the remaining body by default.
 
 ```dart
 TreemapChart<String>(
@@ -1282,7 +1277,7 @@ ordinary full-tile labels. The current root/focus is not given an extra wrapper.
 - `colorScale` - required scale for category, numeric, or missing color inputs.
 - `style` - base and state-specific `TreemapStyle`; defaults to `TreemapStyle()`.
 - `nodeStyleResolver` receives the build context, details, and visual states. Its results are shared within a frame and build context.
-- `localNodeStyleResolver` takes only details and visual states. Settled charts reuse its results until the node’s state, geometry, style or scale changes. Choose one style callback.
+- `localNodeStyleResolver` takes only details and visual states. Settled charts reuse its results until the nodeâ€™s state, geometry, style or scale changes. Choose one style callback.
 - `resolve(context, details, states, {resolvedScale})` - returns one complete `TreemapAppearance` or throws when neither a color nor gradient remains. Custom layers can pass a chart-resolved or standalone-resolved scale; standard tiles and labels do this automatically.
 
 Resolution starts with a direct source `Color`, otherwise sends the source color value or resolved weight through `colorScale`. It then merges base, hovered, selected, focused, and node-specific appearances in that order.
@@ -1490,7 +1485,7 @@ omitted arguments are preserved. It supports value equality and hashing.
 
 `TreemapLabelConfig` also accepts `hoverStyle`, `selectedStyle`, `focusedStyle`,
 and a final `nodeStyleResolver(context, details, states)` returning
-`TreemapLabelStyle?`. Resolution is **base → hovered → selected → focused →
+`TreemapLabelStyle?`. Resolution is **base â†’ hovered â†’ selected â†’ focused â†’
 per-node**. Null results or null individual styles preserve the preceding value.
 Each supplied `TextStyle` replaces the entire preceding style, without merging.
 All four override fields support explicit null resets in `copyWith`.
@@ -1808,7 +1803,7 @@ screenshot compositions use the same primitive.
 
 ## Surrounding grid
 
-**`TreemapSurroundingGrid<K>`** - strict, direction-aware 3×3 composition whose center is always the treemap viewport.
+**`TreemapSurroundingGrid<K>`** - strict, direction-aware 3Ã—3 composition whose center is always the treemap viewport.
 
 - `topStart`, `topCenter`, `topEnd` - content in the top row.
 - `middleStart`, `middleEnd` - side content beside the treemap. `middleStartExtent` and `middleEndExtent` optionally fix their widths; occupied sides require these widths in viewport mode.
@@ -1858,7 +1853,7 @@ Builders own complete widgets, including semantics, focus, keyboard and pointer 
 
 **`TreemapBreadcrumbSeparator`** - standard centered separator between adjacent breadcrumb items.
 
-- `label` - separator text; defaults to `›`.
+- `label` - separator text; defaults to `â€º`.
 - `dimension` - square reserved extent; defaults to 16 pixels.
 - `textStyle` - separator style; defaults to a compact 16-pixel style.
 
@@ -1944,7 +1939,7 @@ The legend config determines whether these colors came from continuous sampling 
 
 **`TreemapLegendPointer`** - standard text-glyph marker for the current value on a color bar.
 
-- `symbol` - marker glyph; defaults to `▼`.
+- `symbol` - marker glyph; defaults to `â–¼`.
 - `dimension` - square reserved extent; defaults to 18 pixels.
 - `color` - required explicit marker color; `textStyle.color` takes precedence.
 - `textStyle` - optional additional text styling.
@@ -2022,7 +2017,7 @@ For a keyboard-first chart, supply `TreemapSemantics`, set `autofocus` only when
 | External navigation/selection controls | `TreemapController` |
 | Custom accessibility tree | `TreemapSemanticsLayer` |
 | One custom composition around the viewport | `TreemapSurroundingLayer` |
-| Breadcrumbs, legends, or controls in a strict 3×3 grid | `TreemapSurroundingGrid` |
+| Breadcrumbs, legends, or controls in a strict 3Ã—3 grid | `TreemapSurroundingGrid` |
 
 ## Validation
 

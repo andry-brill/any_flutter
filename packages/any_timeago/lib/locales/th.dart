@@ -27,34 +27,17 @@ const _localeName = 'th';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'ขณะนี้',
-        past: '{0} วินาทีที่ผ่านมา',
-        future: 'ในอีก {0} วินาที'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'นาทีนี้',
-        past: '{0} นาทีที่ผ่านมา',
-        future: 'ในอีก {0} นาที'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'ขณะนี้', past: '{0} วินาทีที่ผ่านมา', future: 'ในอีก {0} วินาที'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'นาทีนี้', past: '{0} นาทีที่ผ่านมา', future: 'ในอีก {0} นาที'),
     hour: TimeAgoRelativeUnitLabels.same(
-        current: 'ชั่วโมงนี้',
-        past: '{0} ชั่วโมงที่ผ่านมา',
-        future: 'ในอีก {0} ชั่วโมง'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'วันนี้', past: '{0} วันที่ผ่านมา', future: 'ในอีก {0} วัน'),
+        current: 'ชั่วโมงนี้', past: '{0} ชั่วโมงที่ผ่านมา', future: 'ในอีก {0} ชั่วโมง'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'วันนี้', past: '{0} วันที่ผ่านมา', future: 'ในอีก {0} วัน'),
     week: TimeAgoRelativeUnitLabels.same(
-        current: 'สัปดาห์นี้',
-        past: '{0} สัปดาห์ที่ผ่านมา',
-        future: 'ในอีก {0} สัปดาห์'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'เดือนนี้',
-        past: '{0} เดือนที่ผ่านมา',
-        future: 'ในอีก {0} เดือน'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'ไตรมาสนี้',
-        past: '{0} ไตรมาสที่แล้ว',
-        future: 'ในอีก {0} ไตรมาส'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'ปีนี้', past: '{0} ปีที่แล้ว', future: 'ในอีก {0} ปี'),
+        current: 'สัปดาห์นี้', past: '{0} สัปดาห์ที่ผ่านมา', future: 'ในอีก {0} สัปดาห์'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'เดือนนี้', past: '{0} เดือนที่ผ่านมา', future: 'ในอีก {0} เดือน'),
+    quarter:
+        TimeAgoRelativeUnitLabels.same(current: 'ไตรมาสนี้', past: '{0} ไตรมาสที่แล้ว', future: 'ในอีก {0} ไตรมาส'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'ปีนี้', past: '{0} ปีที่แล้ว', future: 'ในอีก {0} ปี'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} วินาที'),
@@ -80,26 +63,14 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'ขณะนี้', past: '{0} วินาทีที่แล้ว', future: 'ใน {0} วินาที'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'นาทีนี้', past: '{0} นาทีที่แล้ว', future: 'ใน {0} นาที'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'ชั่วโมงนี้', past: '{0} ชม. ที่แล้ว', future: 'ใน {0} ชม.'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'วันนี้', past: '{0} วันที่แล้ว', future: 'ใน {0} วัน'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'สัปดาห์นี้',
-        past: '{0} สัปดาห์ที่แล้ว',
-        future: 'ใน {0} สัปดาห์'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'เดือนนี้', past: '{0} เดือนที่แล้ว', future: 'ใน {0} เดือน'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'ไตรมาสนี้',
-        past: '{0} ไตรมาสที่แล้ว',
-        future: 'ใน {0} ไตรมาส'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'ปีนี้', past: '{0} ปีที่แล้ว', future: 'ใน {0} ปี'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'ขณะนี้', past: '{0} วินาทีที่แล้ว', future: 'ใน {0} วินาที'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'นาทีนี้', past: '{0} นาทีที่แล้ว', future: 'ใน {0} นาที'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'ชั่วโมงนี้', past: '{0} ชม. ที่แล้ว', future: 'ใน {0} ชม.'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'วันนี้', past: '{0} วันที่แล้ว', future: 'ใน {0} วัน'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'สัปดาห์นี้', past: '{0} สัปดาห์ที่แล้ว', future: 'ใน {0} สัปดาห์'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'เดือนนี้', past: '{0} เดือนที่แล้ว', future: 'ใน {0} เดือน'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'ไตรมาสนี้', past: '{0} ไตรมาสที่แล้ว', future: 'ใน {0} ไตรมาส'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'ปีนี้', past: '{0} ปีที่แล้ว', future: 'ใน {0} ปี'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} วินาที'),

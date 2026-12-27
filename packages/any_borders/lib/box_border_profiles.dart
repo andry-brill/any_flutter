@@ -41,6 +41,5 @@ class BoxBorderProfiles {
       other.left == left;
 
   @override
-  int get hashCode =>
-      Object.hash(all, horizontal, vertical, top, right, bottom, left);
+  int get hashCode => Object.hash(all, horizontal, vertical, top, right, bottom, left);
 }

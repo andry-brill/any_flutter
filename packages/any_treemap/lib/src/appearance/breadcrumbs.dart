@@ -18,26 +18,17 @@ typedef TreemapBreadcrumbItemBuilder<K> = Widget Function(
 /// Builds the separator placed between adjacent breadcrumbs.
 ///
 /// The default builder returns a configurable [TreemapBreadcrumbSeparator].
-typedef TreemapBreadcrumbSeparatorBuilder = Widget Function(
-  BuildContext context,
-);
+typedef TreemapBreadcrumbSeparatorBuilder = Widget Function(BuildContext context);
 
 /// Builds the marker shown when earlier breadcrumbs are omitted.
-typedef TreemapBreadcrumbOverflowIndicatorBuilder = Widget Function(
-  BuildContext context,
-);
+typedef TreemapBreadcrumbOverflowIndicatorBuilder = Widget Function(BuildContext context);
 
-Widget _buildTreemapBreadcrumbSeparator(BuildContext context) =>
-    const TreemapBreadcrumbSeparator();
+Widget _buildTreemapBreadcrumbSeparator(BuildContext context) => const TreemapBreadcrumbSeparator();
 
-Widget _buildTreemapBreadcrumbOverflowIndicator(BuildContext context) =>
-    const Text('…');
+Widget _buildTreemapBreadcrumbOverflowIndicator(BuildContext context) => const Text('…');
 
 Widget _wrapTreemapBreadcrumbs(BuildContext context, Widget child) =>
-    TreemapOverlayContainer(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      child: child,
-    );
+    TreemapOverlayContainer(padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4), child: child);
 
 /// Configures breadcrumb placement, item construction, and overflow behavior.
 final class TreemapBreadcrumbsConfig<K> {
@@ -85,10 +76,8 @@ final class TreemapBreadcrumbsConfig<K> {
     separatorBuilder: separatorBuilder ?? this.separatorBuilder,
     itemBuilder: itemBuilder ?? this.itemBuilder,
     wrapperBuilder: wrapperBuilder ?? this.wrapperBuilder,
-    ellipsisMaximumChildren:
-        ellipsisMaximumChildren ?? this.ellipsisMaximumChildren,
-    overflowIndicatorBuilder:
-        overflowIndicatorBuilder ?? this.overflowIndicatorBuilder,
+    ellipsisMaximumChildren: ellipsisMaximumChildren ?? this.ellipsisMaximumChildren,
+    overflowIndicatorBuilder: overflowIndicatorBuilder ?? this.overflowIndicatorBuilder,
   );
 
   @override

@@ -489,16 +489,10 @@ class _LazyShadowGeometry {
   // The shadow itself is always offset. Only clip/cutout depends on offsetClip.
   late final Path innerHolePath = _shiftIfNeeded(innerSpreadPath);
 
-  late final Rect innerLayerBounds = innerClipPath
-      .getBounds()
-      .expandToInclude(innerHolePath.getBounds())
-      .inflate(
+  late final Rect innerLayerBounds = innerClipPath.getBounds().expandToInclude(innerHolePath.getBounds()).inflate(
         math.max(
           1.0,
-          blurRadius * 3.0 +
-              offset.distance +
-              math.max(spreadRadius.dx.abs(), spreadRadius.dy.abs()) +
-              1.0,
+          blurRadius * 3.0 + offset.distance + math.max(spreadRadius.dx.abs(), spreadRadius.dy.abs()) + 1.0,
         ),
       );
 
@@ -513,12 +507,10 @@ class _LazyShadowGeometry {
   // - fill must fully cover the hole
   late final Path solidCutoutPath = clipBasePath;
   late final Path solidFillPath = offsetClip ? shiftedBasePath : clipBasePath;
-  late final Rect solidFillBounds =
-      offsetClip ? shiftedBaseBounds : clipBaseBounds;
+  late final Rect solidFillBounds = offsetClip ? shiftedBaseBounds : clipBaseBounds;
 
   // Shared image rect for seamless repeating between blurred and sharp parts.
-  late final Rect solidImageBounds =
-      outerSourceBounds.expandToInclude(solidFillBounds);
+  late final Rect solidImageBounds = outerSourceBounds.expandToInclude(solidFillBounds);
 
   Path _shiftIfNeeded(Path source) {
     return offset == Offset.zero ? source : source.shift(offset);

@@ -58,7 +58,10 @@ TextBaseline? _nativeBaseline(BaselineKind? value) => switch (value) {
 };
 
 /// Shared layout box. Track sizes, runs and overflow refer to the last live layout.
-class RenderLayoutBox extends RenderBox with ContainerRenderObjectMixin<RenderBox, LayoutParentData>, RenderBoxContainerDefaultsMixin<RenderBox, LayoutParentData> {
+class RenderLayoutBox extends RenderBox
+    with
+        ContainerRenderObjectMixin<RenderBox, LayoutParentData>,
+        RenderBoxContainerDefaultsMixin<RenderBox, LayoutParentData> {
   RenderLayoutBox(this._config);
   LayoutConfig _config;
 
@@ -110,7 +113,13 @@ class RenderLayoutBox extends RenderBox with ContainerRenderObjectMixin<RenderBo
     if (child.parentData is! LayoutParentData) child.parentData = LayoutParentData();
   }
 
-  LayoutResult _solve(BoxConstraints bounds, _Host host, {TextBaseline? baseline, IntrinsicSize width = IntrinsicSize.none, IntrinsicSize height = IntrinsicSize.none}) {
+  LayoutResult _solve(
+    BoxConstraints bounds,
+    _Host host, {
+    TextBaseline? baseline,
+    IntrinsicSize width = IntrinsicSize.none,
+    IntrinsicSize height = IntrinsicSize.none,
+  }) {
     AxisOffer axis(double min, double max, bool expand, IntrinsicSize intrinsic) {
       final low = expand && max.isFinite && intrinsic == IntrinsicSize.none ? max : min;
       return AxisOffer(min: low, max: max, basis: low == max && max.isFinite ? max : null, intrinsic: intrinsic);
@@ -119,14 +128,21 @@ class RenderLayoutBox extends RenderBox with ContainerRenderObjectMixin<RenderBo
     return computeLayout(
       host,
       this,
-      LayoutInput(x: axis(bounds.minWidth, bounds.maxWidth, _config.expandWidth, width), y: axis(bounds.minHeight, bounds.maxHeight, _config.expandHeight, height), query: host.query, baseline: _baseline(baseline ?? _config.baseline)),
+      LayoutInput(
+        x: axis(bounds.minWidth, bounds.maxWidth, _config.expandWidth, width),
+        y: axis(bounds.minHeight, bounds.maxHeight, _config.expandHeight, height),
+        query: host.query,
+        baseline: _baseline(baseline ?? _config.baseline),
+      ),
     );
   }
 
   @override
   void performLayout() {
     if (_config.style case WrapStyle(columns: final int _)) {
-      if (!constraints.hasBoundedWidth && firstChild != null) throw FlutterError('Wrap.columns requires a bounded width.');
+      if (!constraints.hasBoundedWidth && firstChild != null) {
+        throw FlutterError('Wrap.columns requires a bounded width.');
+      }
     }
     final layout = _solve(constraints, _Host(this, QueryKind.live));
     final geometry = _geometry = layout[this];
@@ -148,11 +164,18 @@ class RenderLayoutBox extends RenderBox with ContainerRenderObjectMixin<RenderBo
   }
 
   @override
-  double? computeDryBaseline(BoxConstraints constraints, TextBaseline baseline) => _prediction(constraints, baseline: baseline)?.baseline;
+  double? computeDryBaseline(BoxConstraints constraints, TextBaseline baseline) =>
+      _prediction(constraints, baseline: baseline)?.baseline;
 
-  Measurement _measureDry(BoxConstraints bounds, {TextBaseline? baseline, IntrinsicSize width = IntrinsicSize.none, IntrinsicSize height = IntrinsicSize.none}) {
+  Measurement _measureDry(
+    BoxConstraints bounds, {
+    TextBaseline? baseline,
+    IntrinsicSize width = IntrinsicSize.none,
+    IntrinsicSize height = IntrinsicSize.none,
+  }) {
     final host = _Host(this, QueryKind.dry);
-    final otherGridBaseline = _config.style is GridStyle && baseline != null && baseline != (_config.baseline ?? TextBaseline.alphabetic);
+    final otherGridBaseline =
+        _config.style is GridStyle && baseline != null && baseline != (_config.baseline ?? TextBaseline.alphabetic);
     // A different requested baseline must use the cell's position from the
     // configured alignment. Switching the alignment itself can move that cell.
     final layout = _solve(bounds, host, baseline: otherGridBaseline ? null : baseline, width: width, height: height);
@@ -160,13 +183,23 @@ class RenderLayoutBox extends RenderBox with ContainerRenderObjectMixin<RenderBo
     var distance = baseline == null ? null : box.baseline;
     if (otherGridBaseline && source != null) {
       final cell = layout[source];
-      final request = LayoutInput(x: cell.offer.x, y: cell.offer.y, query: QueryKind.dry, baseline: _baseline(baseline));
+      final request = LayoutInput(
+        x: cell.offer.x,
+        y: cell.offer.y,
+        query: QueryKind.dry,
+        baseline: _baseline(baseline),
+      );
       distance = cell.rect.y + (host.measure(source, request).baseline ?? cell.rect.height);
     }
     return Measurement(box.rect.width, box.rect.height, baseline: distance);
   }
 
-  Measurement? _prediction(BoxConstraints bounds, {TextBaseline? baseline, IntrinsicSize width = IntrinsicSize.none, IntrinsicSize height = IntrinsicSize.none}) {
+  Measurement? _prediction(
+    BoxConstraints bounds, {
+    TextBaseline? baseline,
+    IntrinsicSize width = IntrinsicSize.none,
+    IntrinsicSize height = IntrinsicSize.none,
+  }) {
     try {
       return _measureDry(bounds, baseline: baseline, width: width, height: height);
     } on UnsupportedMeasurement catch (error) {
@@ -189,7 +222,8 @@ class RenderLayoutBox extends RenderBox with ContainerRenderObjectMixin<RenderBo
     if (baseline == _config.baseline && _geometry?.baseline != null) return _geometry!.baseline;
     final child = _geometry?.baselineChild as RenderBox?;
     if (child != null) {
-      final distance = child.getDistanceToActualBaseline(baseline) ?? (_config.style is GridStyle ? child.size.height : null);
+      final distance =
+          child.getDistanceToActualBaseline(baseline) ?? (_config.style is GridStyle ? child.size.height : null);
       if (distance != null) return distance + (child.parentData! as LayoutParentData).offset.dy;
     }
     if (_config.style is! WrapStyle) return defaultComputeDistanceToFirstActualBaseline(baseline);
@@ -204,7 +238,11 @@ class RenderLayoutBox extends RenderBox with ContainerRenderObjectMixin<RenderBo
 
   double _intrinsic(bool horizontal, double other, IntrinsicSize type) {
     final b = horizontal ? BoxConstraints.tightForFinite(height: other) : BoxConstraints.tightForFinite(width: other);
-    final r = _prediction(b, width: horizontal ? type : IntrinsicSize.none, height: horizontal ? IntrinsicSize.none : type);
+    final r = _prediction(
+      b,
+      width: horizontal ? type : IntrinsicSize.none,
+      height: horizontal ? IntrinsicSize.none : type,
+    );
     return (horizontal ? r?.width : r?.height) ?? 0;
   }
 
@@ -234,7 +272,14 @@ class RenderLayoutBox extends RenderBox with ContainerRenderObjectMixin<RenderBo
       _paintChildren(context, offset);
       return;
     }
-    _clipLayer.layer = context.pushClipRect(needsCompositing, offset, Offset.zero & size, _paintChildren, clipBehavior: _config.clip, oldLayer: _clipLayer.layer);
+    _clipLayer.layer = context.pushClipRect(
+      needsCompositing,
+      offset,
+      Offset.zero & size,
+      _paintChildren,
+      clipBehavior: _config.clip,
+      oldLayer: _clipLayer.layer,
+    );
   }
 
   @override
@@ -294,14 +339,20 @@ class _Host implements LayoutHost {
             ? 0
             : gapBetween(previous, index);
         if (!data.isSpacer) previous = index;
-        styles[child] = data.flexStyle?.call(style.axis == LayoutAxis.horizontal, gap) ?? NodeStyle(flex: FlexChild(gapBefore: gap));
+        styles[child] =
+            data.flexStyle?.call(style.axis == LayoutAxis.horizontal, gap) ??
+            NodeStyle(flex: FlexChild(gapBefore: gap));
       } else if (style is WrapStyle) {
         final item = data.wrap;
         if (data.cell != null || data.flexStyle != null && (style.columns == null || data.expandedFlex == null)) {
           throw FlutterError('Wrap accepts ordinary children. Wrap.columns also accepts WrapItem and Expanded.');
         }
-        if (style.columns == null && item != null && !item.isOverflow) throw FlutterError('WrapItem requires a Wrap.columns parent.');
-        if (style.columns != null && (item?.span ?? 1) > style.columns!) throw FlutterError('WrapItem.span exceeds the number of columns.');
+        if (style.columns == null && item != null && !item.isOverflow) {
+          throw FlutterError('WrapItem requires a Wrap.columns parent.');
+        }
+        if (style.columns != null && (item?.span ?? 1) > style.columns!) {
+          throw FlutterError('WrapItem.span exceeds the number of columns.');
+        }
         final gap = index == 0 || item != null ? null : parent._config.gapBetween?.call(index - 1, index);
         styles[child] = NodeStyle(
           wrap: item ?? WrapChild(flex: data.expandedFlex ?? 1, gapBefore: gap),
@@ -351,7 +402,12 @@ class _Host implements LayoutHost {
   @override
   Measurement measure(Object node, LayoutInput input) {
     final child = node as RenderBox;
-    final constraints = BoxConstraints(minWidth: input.x.min, maxWidth: input.x.max, minHeight: input.y.min, maxHeight: input.y.max);
+    final constraints = BoxConstraints(
+      minWidth: input.x.min,
+      maxWidth: input.x.max,
+      minHeight: input.y.min,
+      maxHeight: input.y.max,
+    );
     final baseline = input.preferredAxis == null ? _nativeBaseline(input.baseline) : null;
     if (input.query == QueryKind.live) {
       child.layout(constraints, parentUsesSize: true);
@@ -359,8 +415,13 @@ class _Host implements LayoutHost {
       // Register the geometry dependency so a child-only change reaches the
       // parent even across that relayout boundary. A null baseline counts.
       final flex = styles[child]!.flex;
-      final needsGeometry = baseline != null || _livePreferred.contains(child) || constraints.isTight && flex.shrink == FlexShrink.auto && flex.looseAllocation;
-      final distance = needsGeometry ? child.getDistanceToBaseline(baseline ?? TextBaseline.alphabetic, onlyReal: true) : null;
+      final needsGeometry =
+          baseline != null ||
+          _livePreferred.contains(child) ||
+          constraints.isTight && flex.shrink == FlexShrink.auto && flex.looseAllocation;
+      final distance = needsGeometry
+          ? child.getDistanceToBaseline(baseline ?? TextBaseline.alphabetic, onlyReal: true)
+          : null;
       return Measurement(child.size.width, child.size.height, baseline: baseline == null ? null : distance);
     }
     final data = child.parentData! as LayoutParentData;
@@ -372,7 +433,11 @@ class _Host implements LayoutHost {
       final c = (compact ? data.compactCross : data.expandedCross) ?? cross.exact;
       if (c != null && (baseline == null || data.dryBaseline != null)) {
         final m = main.constrain(compact ? spec.compact : spec.expanded);
-        return Measurement(row ? m : cross.constrain(c), row ? cross.constrain(c) : m, baseline: baseline == null ? null : data.dryBaseline!(constraints, baseline));
+        return Measurement(
+          row ? m : cross.constrain(c),
+          row ? cross.constrain(c) : m,
+          baseline: baseline == null ? null : data.dryBaseline!(constraints, baseline),
+        );
       }
     }
     if (input.preferredAxis != null && query == QueryKind.live && !_canPredict(child)) {
@@ -383,8 +448,16 @@ class _Host implements LayoutHost {
       final axis = horizontal ? input.x : input.y;
       if (axis.intrinsic != IntrinsicSize.none && !_hasLayoutOnlyDescendant(child)) {
         final min = axis.intrinsic == IntrinsicSize.minContent;
-        if (horizontal) return Measurement(axis.constrain(min ? child.getMinIntrinsicWidth(input.y.max) : child.getMaxIntrinsicWidth(input.y.max)), input.y.min);
-        return Measurement(input.x.min, axis.constrain(min ? child.getMinIntrinsicHeight(input.x.max) : child.getMaxIntrinsicHeight(input.x.max)));
+        if (horizontal) {
+          return Measurement(
+            axis.constrain(min ? child.getMinIntrinsicWidth(input.y.max) : child.getMaxIntrinsicWidth(input.y.max)),
+            input.y.min,
+          );
+        }
+        return Measurement(
+          input.x.min,
+          axis.constrain(min ? child.getMinIntrinsicHeight(input.x.max) : child.getMaxIntrinsicHeight(input.x.max)),
+        );
       }
       throw UnsupportedMeasurement('Measure this child during live layout.');
     }
@@ -399,16 +472,24 @@ class _Host implements LayoutHost {
     // A containing engine solve can retry unsupported contributions during live
     // layout. Preserve that signal across nested layout widgets before crossing
     // Flutter's public dry-query boundary.
-    if (child is RenderLayoutBox && (input.preferredAxis == null || input.x.intrinsic != IntrinsicSize.none || input.y.intrinsic != IntrinsicSize.none || query == QueryKind.dry && !_canPredict(child))) {
+    if (child is RenderLayoutBox &&
+        (input.preferredAxis == null ||
+            input.x.intrinsic != IntrinsicSize.none ||
+            input.y.intrinsic != IntrinsicSize.none ||
+            query == QueryKind.dry && !_canPredict(child))) {
       return child._measureDry(constraints, baseline: baseline, width: input.x.intrinsic, height: input.y.intrinsic);
     }
     var probe = constraints;
     if (input.x.intrinsic != IntrinsicSize.none && !probe.hasTightWidth) {
-      final w = input.x.intrinsic == IntrinsicSize.minContent ? child.getMinIntrinsicWidth(probe.maxHeight) : child.getMaxIntrinsicWidth(probe.maxHeight);
+      final w = input.x.intrinsic == IntrinsicSize.minContent
+          ? child.getMinIntrinsicWidth(probe.maxHeight)
+          : child.getMaxIntrinsicWidth(probe.maxHeight);
       probe = probe.tighten(width: w);
     }
     if (input.y.intrinsic != IntrinsicSize.none && !probe.hasTightHeight) {
-      final h = input.y.intrinsic == IntrinsicSize.minContent ? child.getMinIntrinsicHeight(probe.maxWidth) : child.getMaxIntrinsicHeight(probe.maxWidth);
+      final h = input.y.intrinsic == IntrinsicSize.minContent
+          ? child.getMinIntrinsicHeight(probe.maxWidth)
+          : child.getMaxIntrinsicHeight(probe.maxWidth);
       probe = probe.tighten(height: h);
     }
     // Intrinsic contribution queries can reach an expanding box before its
@@ -420,6 +501,10 @@ class _Host implements LayoutHost {
       probe = probe.tighten(width: child.getMaxIntrinsicWidth(probe.maxHeight));
     }
     final size = probe.isTight ? probe.smallest : child.getDryLayout(probe);
-    return Measurement(size.width, size.height, baseline: baseline == null ? null : child.getDryBaseline(probe, baseline));
+    return Measurement(
+      size.width,
+      size.height,
+      baseline: baseline == null ? null : child.getDryBaseline(probe, baseline),
+    );
   }
 }

@@ -10,15 +10,13 @@ class ExampleAnimationRow extends StatefulWidget {
   static const curve = Curves.easeInOut;
 
   static Animation<double> of(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<_RowAnimation>()?.animation ??
-      kAlwaysDismissedAnimation;
+      context.dependOnInheritedWidgetOfExactType<_RowAnimation>()?.animation ?? kAlwaysDismissedAnimation;
 
   @override
   State<ExampleAnimationRow> createState() => _ExampleAnimationRowState();
 }
 
-class _ExampleAnimationRowState extends State<ExampleAnimationRow>
-    with SingleTickerProviderStateMixin {
+class _ExampleAnimationRowState extends State<ExampleAnimationRow> with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
   late final CurvedAnimation _animation;
 
@@ -27,12 +25,8 @@ class _ExampleAnimationRowState extends State<ExampleAnimationRow>
     super.initState();
     // The list retires offscreen rows. Restore their last selected endpoint.
     final expanded = PageStorage.maybeOf(context)?.readState(context) == true;
-    _controller = AnimationController(
-        vsync: this,
-        duration: ExampleAnimationRow.duration,
-        value: expanded ? 1 : 0);
-    _animation =
-        CurvedAnimation(parent: _controller, curve: ExampleAnimationRow.curve);
+    _controller = AnimationController(vsync: this, duration: ExampleAnimationRow.duration, value: expanded ? 1 : 0);
+    _animation = CurvedAnimation(parent: _controller, curve: ExampleAnimationRow.curve);
   }
 
   void _toggle() {
@@ -86,6 +80,5 @@ class _RowAnimation extends InheritedWidget {
   const _RowAnimation({required this.animation, required super.child});
 
   @override
-  bool updateShouldNotify(_RowAnimation oldWidget) =>
-      animation != oldWidget.animation;
+  bool updateShouldNotify(_RowAnimation oldWidget) => animation != oldWidget.animation;
 }

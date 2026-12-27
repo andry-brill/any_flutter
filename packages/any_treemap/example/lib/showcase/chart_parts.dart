@@ -6,14 +6,12 @@ import '../recipes/material.dart';
 import 'data.dart';
 import 'settings.dart';
 
-TreemapColorScale categoryScale() =>
-    TreemapColorScale.exact(const {}, fallback: const Color(0xFF8392B7));
+TreemapColorScale categoryScale() => TreemapColorScale.exact(const {}, fallback: const Color(0xFF8392B7));
 
 TreemapBreadcrumbs<String> breadcrumbs(Appearance a) => TreemapBreadcrumbs(
   config: TreemapBreadcrumbsConfig(
     overflow: TreemapOverflowMode.wrap,
-    itemBuilder: (context, entry, current, onPressed) =>
-        a.design == Design.material
+    itemBuilder: (context, entry, current, onPressed) => a.design == Design.material
         ? MaterialTreemapBreadcrumbItem(
             label: entry.label ?? entry.key.sourceKey ?? 'Other',
             isCurrent: current,
@@ -29,8 +27,7 @@ TreemapBreadcrumbs<String> breadcrumbs(Appearance a) => TreemapBreadcrumbs(
             onPressed: onPressed,
             padding: const EdgeInsets.symmetric(vertical: 8),
           ),
-    wrapperBuilder: (context, child) =>
-        Align(alignment: AlignmentDirectional.centerStart, child: child),
+    wrapperBuilder: (context, child) => Align(alignment: AlignmentDirectional.centerStart, child: child),
   ),
 );
 
@@ -62,38 +59,22 @@ TreemapChart<String> demoChart({
       final presentation = TreemapPresentationScope.of<String>(context);
       final expanded =
           details.headerBounds != null ||
-          (presentation.displayedSnapshot?.visibleNodes.any(
-                (node) => node.parentKey == details.key,
-              ) ??
-              false);
+          (presentation.displayedSnapshot?.visibleNodes.any((node) => node.parentKey == details.key) ?? false);
       if (!expanded) return null;
       final dark = Theme.of(context).brightness == Brightness.dark;
       return TreemapAppearance(
         color: dark
-            ? (details.depth.isOdd
-                  ? const Color(0xFF272D3B)
-                  : const Color(0xFF353D4D))
-            : (details.depth.isOdd
-                  ? const Color(0xFFE7EAF2)
-                  : const Color(0xFFF3F5FA)),
+            ? (details.depth.isOdd ? const Color(0xFF272D3B) : const Color(0xFF353D4D))
+            : (details.depth.isOdd ? const Color(0xFFE7EAF2) : const Color(0xFFF3F5FA)),
         border: states.isEmpty
-            ? BorderSide(
-                width: 1,
-                color: dark ? const Color(0xFF4B566A) : const Color(0xFFCCD2E0),
-              )
+            ? BorderSide(width: 1, color: dark ? const Color(0xFF4B566A) : const Color(0xFFCCD2E0))
             : BorderSide.none,
       );
     },
     style: TreemapStyle(
-      tileAppearance: TreemapAppearance(
-        borderRadius: BorderRadius.circular(a.radius),
-      ),
-      selectedAppearance: const TreemapAppearance(
-        border: BorderSide(color: Color(0xFFFFD36B), width: 3),
-      ),
-      focusedAppearance: const TreemapAppearance(
-        border: BorderSide(color: Color(0xFFFFFFFF), width: 2),
-      ),
+      tileAppearance: TreemapAppearance(borderRadius: BorderRadius.circular(a.radius)),
+      selectedAppearance: const TreemapAppearance(border: BorderSide(color: Color(0xFFFFD36B), width: 3)),
+      focusedAppearance: const TreemapAppearance(border: BorderSide(color: Color(0xFFFFFFFF), width: 2)),
     ),
   );
   Widget label(
@@ -107,8 +88,7 @@ TreemapChart<String> demoChart({
           context,
           details,
           states,
-          resolvedScale: TreemapPresentationScope.of<String>(context)
-              .resolveColorScale(scale),
+          resolvedScale: TreemapPresentationScope.of<String>(context).resolveColorScale(scale),
         )
         .color!;
     final foreground = treemapContrastingTextColor(color);
@@ -131,8 +111,7 @@ TreemapChart<String> demoChart({
       child: LayoutBuilder(
         builder: (context, bounds) {
           final name = details.label ?? 'Other';
-          final value =
-              labelValue?.call(details) ?? formatValue(details.weight);
+          final value = labelValue?.call(details) ?? formatValue(details.weight);
           double lineHeight(String text, TextStyle style) {
             final painter = TextPainter(
               text: TextSpan(text: text, style: style),
@@ -146,8 +125,7 @@ TreemapChart<String> demoChart({
             return height;
           }
 
-          if (bounds.maxWidth < 16 ||
-              bounds.maxHeight < lineHeight(name, titleStyle)) {
+          if (bounds.maxWidth < 16 || bounds.maxHeight < lineHeight(name, titleStyle)) {
             return const SizedBox.shrink();
           }
           final valuePainter = TextPainter(
@@ -161,34 +139,17 @@ TreemapChart<String> demoChart({
           final showValue =
               !header &&
               valueFitsWidth &&
-              bounds.maxHeight >=
-                  lineHeight(name, titleStyle) +
-                      5 +
-                      lineHeight(value, valueStyle);
+              bounds.maxHeight >= lineHeight(name, titleStyle) + 5 + lineHeight(value, valueStyle);
           return Align(
-            alignment: centered
-                ? Alignment.center
-                : AlignmentDirectional.topStart,
+            alignment: centered ? Alignment.center : AlignmentDirectional.topStart,
             child: Column(
               mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: centered
-                  ? CrossAxisAlignment.center
-                  : CrossAxisAlignment.start,
+              crossAxisAlignment: centered ? CrossAxisAlignment.center : CrossAxisAlignment.start,
               children: [
-                Text(
-                  name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: titleStyle,
-                ),
+                Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: titleStyle),
                 if (showValue) ...[
                   const SizedBox(height: 5),
-                  Text(
-                    value,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: valueStyle,
-                  ),
+                  Text(value, maxLines: 1, overflow: TextOverflow.ellipsis, style: valueStyle),
                 ],
               ],
             ),
@@ -219,12 +180,9 @@ TreemapChart<String> demoChart({
                 height: 1.25,
               ),
             ),
-            parentLabels: parents
-                ? const TreemapParentLabelConfig(showValue: false)
-                : null,
+            parentLabels: parents ? const TreemapParentLabelConfig(showValue: false) : null,
             builder: label,
-            parentBuilder: (context, details, states) =>
-                label(context, details, states, header: true),
+            parentBuilder: (context, details, states) => label(context, details, states, header: true),
           ),
     interaction: TreemapInteractionConfig(
       selectOnNodeTap: selection,
@@ -232,18 +190,13 @@ TreemapChart<String> demoChart({
       onNodeTap: (_) {},
     ),
     tooltip: TreemapTooltip(
-      builder: (context, details) => Text(
-        '${details.label ?? 'Other'}\n${tooltipValue?.call(details) ?? formatValue(details.weight)}',
-      ),
+      builder: (context, details) =>
+          Text('${details.label ?? 'Other'}\n${tooltipValue?.call(details) ?? formatValue(details.weight)}'),
       config: TreemapTooltipConfig(
-        containerBuilder: a.design == Design.material
-            ? materialTreemapTooltip
-            : cupertinoTreemapTooltip,
+        containerBuilder: a.design == Design.material ? materialTreemapTooltip : cupertinoTreemapTooltip,
       ),
     ),
-    semantics: TreemapSemantics(
-      valueResolver: (details) => formatValue(details.weight),
-    ),
+    semantics: TreemapSemantics(valueResolver: (details) => formatValue(details.weight)),
     transition: animate ? TreemapTransitions.standard : null,
     nonSevereIssueBuilder: demoNonSevereIssue,
     severeIssueBuilder: (context, issues) => const IssueMessage(
@@ -254,13 +207,8 @@ TreemapChart<String> demoChart({
   );
 }
 
-Widget demoNonSevereIssue(
-  BuildContext context,
-  List<TreemapValidationIssue<String>> issues,
-) {
-  if (issues.any(
-    (issue) => issue.code == TreemapValidationCode.allItemsHidden,
-  )) {
+Widget demoNonSevereIssue(BuildContext context, List<TreemapValidationIssue<String>> issues) {
+  if (issues.any((issue) => issue.code == TreemapValidationCode.allItemsHidden)) {
     return Text(
       issues.map((issue) => issue.code.name).toSet().join(', '),
       textAlign: TextAlign.center,
@@ -268,20 +216,13 @@ Widget demoNonSevereIssue(
     );
   }
   return IssueMessage(
-    title: issues.first.code == TreemapValidationCode.empty
-        ? 'No data to display'
-        : 'All values are zero',
+    title: issues.first.code == TreemapValidationCode.empty ? 'No data to display' : 'All values are zero',
     message: 'Clear the data check to return to this demo.',
   );
 }
 
 class IssueMessage extends StatelessWidget {
-  const IssueMessage({
-    super.key,
-    required this.title,
-    required this.message,
-    this.error = false,
-  });
+  const IssueMessage({super.key, required this.title, required this.message, this.error = false});
   final String title, message;
   final bool error;
   @override
@@ -297,11 +238,7 @@ class IssueMessage extends StatelessWidget {
             color: Theme.of(context).colorScheme.primary,
           ),
           const SizedBox(height: 12),
-          Text(
-            title,
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
+          Text(title, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
           Text(message, textAlign: TextAlign.center),
         ],
@@ -310,10 +247,7 @@ class IssueMessage extends StatelessWidget {
   );
 }
 
-Widget hiddenFiles(
-  BuildContext context,
-  TreemapHiddenItemsState<String> state,
-) => Padding(
+Widget hiddenFiles(BuildContext context, TreemapHiddenItemsState<String> state) => Padding(
   padding: const EdgeInsets.symmetric(vertical: 8),
   child: Text(
     '${state.items.length} files below the minimum tile size · ${bytes(state.totalWeight)}\n'

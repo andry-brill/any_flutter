@@ -27,34 +27,15 @@ const _localeName = 'kk_Arab';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'قازىر',
-        past: '{0} سەكۋند بۇرىن',
-        future: '{0} سەكۋندتان كەيىن'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'وسى مينۋت',
-        past: '{0} مينۋت بۇرىن',
-        future: '{0} مينۋتتان كەيىن'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'وسى ساعات',
-        past: '{0} ساعات بۇرىن',
-        future: '{0} ساعاتتان كەيىن'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'بۇگىن', past: '{0} كۇن بۇرىن', future: '{0} كۇننەن كەيىن'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'وسى اپتا',
-        past: '{0} اپتا بۇرىن',
-        future: '{0} اپتادان كەيىن'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'وسى اي', past: '{0} اي بۇرىن', future: '{0} ايدان كەيىن'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'وسى توقسان',
-        past: '{0} توقسان بۇرىن',
-        future: '{0} توقساننان كەيىن'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'بيىلعى جىل',
-        past: '{0} جىل بۇرىن',
-        future: '{0} جىلدان كەيىن'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'قازىر', past: '{0} سەكۋند بۇرىن', future: '{0} سەكۋندتان كەيىن'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'وسى مينۋت', past: '{0} مينۋت بۇرىن', future: '{0} مينۋتتان كەيىن'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'وسى ساعات', past: '{0} ساعات بۇرىن', future: '{0} ساعاتتان كەيىن'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'بۇگىن', past: '{0} كۇن بۇرىن', future: '{0} كۇننەن كەيىن'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'وسى اپتا', past: '{0} اپتا بۇرىن', future: '{0} اپتادان كەيىن'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'وسى اي', past: '{0} اي بۇرىن', future: '{0} ايدان كەيىن'),
+    quarter:
+        TimeAgoRelativeUnitLabels.same(current: 'وسى توقسان', past: '{0} توقسان بۇرىن', future: '{0} توقساننان كەيىن'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'بيىلعى جىل', past: '{0} جىل بۇرىن', future: '{0} جىلدان كەيىن'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} سەكۋند'),
@@ -80,34 +61,15 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'قازىر',
-        past: '{0} سەكۋند بۇرىن',
-        future: '{0} سەكۋندتان كەيىن'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'وسى مينۋت',
-        past: '{0} مينۋت بۇرىن',
-        future: '{0} مينۋتتان كەيىن'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'وسى ساعات',
-        past: '{0} ساعات بۇرىن',
-        future: '{0} ساعاتتان كەيىن'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'بۇگىن', past: '{0} كۇن بۇرىن', future: '{0} كۇننەن كەيىن'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'وسى اپتا',
-        past: '{0} اپتا بۇرىن',
-        future: '{0} اپتادان كەيىن'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'وسى اي', past: '{0} اي بۇرىن', future: '{0} ايدان كەيىن'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'وسى توقسان',
-        past: '{0} توقسان بۇرىن',
-        future: '{0} توقساننان كەيىن'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'بيىلعى جىل',
-        past: '{0} جىل بۇرىن',
-        future: '{0} جىلدان كەيىن'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'قازىر', past: '{0} سەكۋند بۇرىن', future: '{0} سەكۋندتان كەيىن'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'وسى مينۋت', past: '{0} مينۋت بۇرىن', future: '{0} مينۋتتان كەيىن'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'وسى ساعات', past: '{0} ساعات بۇرىن', future: '{0} ساعاتتان كەيىن'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'بۇگىن', past: '{0} كۇن بۇرىن', future: '{0} كۇننەن كەيىن'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'وسى اپتا', past: '{0} اپتا بۇرىن', future: '{0} اپتادان كەيىن'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'وسى اي', past: '{0} اي بۇرىن', future: '{0} ايدان كەيىن'),
+    quarter:
+        TimeAgoRelativeUnitLabels.same(current: 'وسى توقسان', past: '{0} توقسان بۇرىن', future: '{0} توقساننان كەيىن'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'بيىلعى جىل', past: '{0} جىل بۇرىن', future: '{0} جىلدان كەيىن'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} سەكۋند'),

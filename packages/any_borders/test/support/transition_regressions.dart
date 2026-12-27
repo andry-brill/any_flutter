@@ -28,16 +28,13 @@ Future<int> checkTransitionRegressions() async {
       final image = await picture.toImage(280 * dpr, 140 * dpr);
       picture.dispose();
       painter.dispose();
-      final bytes =
-          (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!;
+      final bytes = (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!;
       final width = 30 - 20 * t, radius = 30 - 10 * t;
       final outer = Path()
         ..addRRect(RRect.fromRectAndRadius(
-            Rect.fromLTRB(-width, 0, 200 + width, 100).shift(origin),
-            Radius.elliptical(30, radius)));
+            Rect.fromLTRB(-width, 0, 200 + width, 100).shift(origin), Radius.elliptical(30, radius)));
       final inner = Path()
-        ..addRRect(RRect.fromRectAndRadius(
-            (Offset.zero & size).shift(origin), Radius.circular(radius)));
+        ..addRRect(RRect.fromRectAndRadius((Offset.zero & size).shift(origin), Radius.circular(radius)));
       bool inside(Offset p) => outer.contains(p) && !inner.contains(p);
       try {
         // Require stable coverage around each probe, excluding antialiased edges.
@@ -45,17 +42,11 @@ Future<int> checkTransitionRegressions() async {
           for (var x = 3; x < 277; x += 3) {
             final center = Offset(x + .5, y + .5);
             final expected = inside(center);
-            if ([
-              const Offset(-1.5, -1.5),
-              const Offset(1.5, -1.5),
-              const Offset(-1.5, 1.5),
-              const Offset(1.5, 1.5)
-            ].any((delta) => inside(center + delta) != expected)) {
+            if ([const Offset(-1.5, -1.5), const Offset(1.5, -1.5), const Offset(-1.5, 1.5), const Offset(1.5, 1.5)]
+                .any((delta) => inside(center + delta) != expected)) {
               continue;
             }
-            final i = ((center.dy * dpr).floor() * image.width +
-                    (center.dx * dpr).floor()) *
-                4;
+            final i = ((center.dy * dpr).floor() * image.width + (center.dx * dpr).floor()) * 4;
             final alpha = bytes.getUint8(i + 3);
             if ((alpha - (expected ? 128 : 0)).abs() > 1) {
               throw StateError('Transition t=$t DPR=$dpr at $center: '

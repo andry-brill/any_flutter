@@ -16,8 +16,9 @@ import '../renderers/pie_chart_renderer.dart';
 import 'data_point.dart';
 import 'pie_slice_data.dart';
 
-
-class PieData with IterableMixin<DataPoint> implements ISparklinesData, IChartThickness, IChartBorder, IChartDataPointStyle, IChartPieOffset {
+class PieData
+    with IterableMixin<DataPoint>
+    implements ISparklinesData, IChartThickness, IChartBorder, IChartDataPointStyle, IChartPieOffset {
   static final IChartRenderer defaultRenderer = PieChartRenderer();
 
   @override
@@ -63,7 +64,6 @@ class PieData with IterableMixin<DataPoint> implements ISparklinesData, IChartTh
   Rect? _bounds;
 
   Rect get bounds {
-
     if (_bounds != null) return _bounds!;
 
     return _bounds = computePieDataBounds(pies, pieOffset);
@@ -124,7 +124,8 @@ class PieData with IterableMixin<DataPoint> implements ISparklinesData, IChartTh
     this.border,
     this.borderRadius,
     this.pointStyle,
-  }) : rotation = ChartRotation.d90, flip = ChartFlip.acrossY;
+  })  : rotation = ChartRotation.d90,
+        flip = ChartFlip.acrossY;
 
   PieData copyWith({
     bool? visible,
@@ -210,5 +211,4 @@ class PieData with IterableMixin<DataPoint> implements ISparklinesData, IChartTh
       borderRadius: ILengthValue.lerp(borderRadius, next.borderRadius, t),
     );
   }
-
 }

@@ -53,18 +53,30 @@ class Edges {
 /// Declared main-axis metrics. Equality with [threshold] keeps the expanded mode.
 class AdaptiveSize {
   const AdaptiveSize({required this.expanded, required this.compact, required this.threshold})
-    : assert(compact >= 0 && compact <= threshold && threshold <= expanded && expanded < double.infinity, 'Expected finite extents with 0 <= compact <= threshold <= expanded.');
+    : assert(
+        compact >= 0 && compact <= threshold && threshold <= expanded && expanded < double.infinity,
+        'Expected finite extents with 0 <= compact <= threshold <= expanded.',
+      );
   final double expanded, compact, threshold;
 }
 
 /// Allocation parameters on a Flex child. The default is CSS 0 1 auto.
 class FlexChild {
-  const FlexChild({this.basis = auto, this.grow = 0, this.shrink = 1, this.align, this.weight = 1, this.adaptive, this.gapBefore, this.isSpacer = false, bool? looseAllocation})
-    : looseAllocation = looseAllocation ?? shrink == FlexShrink.auto,
-      assert(grow >= 0 && grow < double.infinity),
-      assert(shrink >= 0),
-      assert(weight > 0 && weight < double.infinity),
-      assert(gapBefore == null || gapBefore >= 0 && gapBefore < double.infinity);
+  const FlexChild({
+    this.basis = auto,
+    this.grow = 0,
+    this.shrink = 1,
+    this.align,
+    this.weight = 1,
+    this.adaptive,
+    this.gapBefore,
+    this.isSpacer = false,
+    bool? looseAllocation,
+  }) : looseAllocation = looseAllocation ?? shrink == FlexShrink.auto,
+       assert(grow >= 0 && grow < double.infinity),
+       assert(shrink >= 0),
+       assert(weight > 0 && weight < double.infinity),
+       assert(gapBefore == null || gapBefore >= 0 && gapBefore < double.infinity);
   final Dimension basis;
   final double grow, shrink;
 
@@ -85,9 +97,16 @@ class FlexChild {
 
 /// A grid item's one-based CSS lines. Negative lines count from the explicit end.
 class Cell {
-  const Cell({this.columnStart, this.rowStart, this.columnSpan = 1, this.rowSpan = 1, this.area, this.justify, this.align})
-    : assert(columnStart != 0 && rowStart != 0, 'Grid lines must be nonzero.'),
-      assert(columnSpan > 0 && rowSpan > 0, 'Grid spans must be positive.');
+  const Cell({
+    this.columnStart,
+    this.rowStart,
+    this.columnSpan = 1,
+    this.rowSpan = 1,
+    this.area,
+    this.justify,
+    this.align,
+  }) : assert(columnStart != 0 && rowStart != 0, 'Grid lines must be nonzero.'),
+       assert(columnSpan > 0 && rowSpan > 0, 'Grid spans must be positive.');
   final int? columnStart, rowStart;
   final int columnSpan, rowSpan;
   final String? area;
@@ -123,14 +142,28 @@ class FlexStyle extends ContainerStyle {
 
 /// Horizontal runs of loosely measured children or independently weighted rows.
 class WrapStyle extends ContainerStyle {
-  const WrapStyle({this.columns, this.gap = 0, this.runGap = 0, AlignmentMode? align, FlowDirection direction = FlowDirection.ltr, this.maxRuns, this.expanded = false})
-    : assert(columns == null || columns > 0),
-      assert(maxRuns == null || maxRuns > 0 && columns == null),
-      assert(gap >= 0 && gap < double.infinity),
-      assert(runGap >= 0 && runGap < double.infinity),
-      assert(align == null || align == AlignmentMode.start || align == AlignmentMode.end || align == AlignmentMode.center || align == AlignmentMode.stretch || align == AlignmentMode.baseline),
-      align = align ?? (columns == null ? AlignmentMode.start : AlignmentMode.center),
-      super(direction);
+  const WrapStyle({
+    this.columns,
+    this.gap = 0,
+    this.runGap = 0,
+    AlignmentMode? align,
+    FlowDirection direction = FlowDirection.ltr,
+    this.maxRuns,
+    this.expanded = false,
+  }) : assert(columns == null || columns > 0),
+       assert(maxRuns == null || maxRuns > 0 && columns == null),
+       assert(gap >= 0 && gap < double.infinity),
+       assert(runGap >= 0 && runGap < double.infinity),
+       assert(
+         align == null ||
+             align == AlignmentMode.start ||
+             align == AlignmentMode.end ||
+             align == AlignmentMode.center ||
+             align == AlignmentMode.stretch ||
+             align == AlignmentMode.baseline,
+       ),
+       align = align ?? (columns == null ? AlignmentMode.start : AlignmentMode.center),
+       super(direction);
 
   final int? columns, maxRuns;
   final double gap, runGap;
@@ -140,7 +173,10 @@ class WrapStyle extends ContainerStyle {
 
 /// Placement in a Wrap. An overflow action must be the last child.
 class WrapChild {
-  const WrapChild({this.span = 1, this.flex = 1, this.gapBefore, this.isOverflow = false}) : assert(span > 0), assert(flex > 0 && flex < double.infinity), assert(gapBefore == null || gapBefore >= 0 && gapBefore < double.infinity);
+  const WrapChild({this.span = 1, this.flex = 1, this.gapBefore, this.isOverflow = false})
+    : assert(span > 0),
+      assert(flex > 0 && flex < double.infinity),
+      assert(gapBefore == null || gapBefore >= 0 && gapBefore < double.infinity);
 
   final int span;
 
@@ -150,13 +186,36 @@ class WrapChild {
   final bool isOverflow;
 }
 
-enum TrackKind { fixed, percent, fr, auto, minContent, maxContent, minmax, fitContent, repeat, autoFit, autoFill, smaller, larger }
+enum TrackKind {
+  fixed,
+  percent,
+  fr,
+  auto,
+  minContent,
+  maxContent,
+  minmax,
+  fitContent,
+  repeat,
+  autoFit,
+  autoFill,
+  smaller,
+  larger,
+}
 
 /// A grid track sizing function or repeat expression.
 class Track {
-  const Track._(this.kind, {this.value = 0, this.minimum, this.maximum, this._first, this.second, this.fitContentFraction, this.pattern = const [], this.count = 1})
-    : assert(value >= 0 && value < double.infinity, 'Track extent or weight must be finite and nonnegative.'),
-      assert(fitContentFraction == null || fitContentFraction >= 0 && fitContentFraction < double.infinity);
+  const Track._(
+    this.kind, {
+    this.value = 0,
+    this.minimum,
+    this.maximum,
+    this._first,
+    this.second,
+    this.fitContentFraction,
+    this.pattern = const [],
+    this.count = 1,
+  }) : assert(value >= 0 && value < double.infinity, 'Track extent or weight must be finite and nonnegative.'),
+       assert(fitContentFraction == null || fitContentFraction >= 0 && fitContentFraction < double.infinity);
   const Track.px(double extent) : this._(TrackKind.fixed, value: extent);
 
   /// A proportion of the grid's inner size on this axis. Use 0.5 for 50%.
@@ -181,7 +240,9 @@ class Track {
   factory Track.autoFill(List<Track> pattern) => Track._repeat(TrackKind.autoFill, 1, pattern);
   factory Track.autoFit(List<Track> pattern) => Track._repeat(TrackKind.autoFit, 1, pattern);
   factory Track._repeat(TrackKind kind, int count, List<Track> pattern) {
-    if (count < 1 || pattern.isEmpty || pattern.any((t) => t.pattern.isNotEmpty)) throw ArgumentError('Expected a positive repeat and nonempty track pattern.');
+    if (count < 1 || pattern.isEmpty || pattern.any((t) => t.pattern.isNotEmpty)) {
+      throw ArgumentError('Expected a positive repeat and nonempty track pattern.');
+    }
     return Track._(kind, count: count, pattern: List.unmodifiable(pattern));
   }
   bool get _simple => pattern.isEmpty && kind != TrackKind.minmax && kind != TrackKind.fitContent;
@@ -208,12 +269,16 @@ class Track {
     switch (kind) {
       case TrackKind.minmax:
         final min = minimum!, max = maximum!;
-        if (min.kind == TrackKind.fr || !min._simple || !max._simple) throw ArgumentError('Invalid minmax sizing function.');
+        if (min.kind == TrackKind.fr || !min._simple || !max._simple) {
+          throw ArgumentError('Invalid minmax sizing function.');
+        }
         min._validate();
         max._validate();
       case TrackKind.smaller || TrackKind.larger:
         final a = first!, b = second!;
-        if (!a._simple || !b._simple || a.kind == TrackKind.fr || b.kind == TrackKind.fr) throw ArgumentError('Expected two inflexible breadths.');
+        if (!a._simple || !b._simple || a.kind == TrackKind.fr || b.kind == TrackKind.fr) {
+          throw ArgumentError('Expected two inflexible breadths.');
+        }
         a._validate();
         b._validate();
       case TrackKind.repeat || TrackKind.autoFill || TrackKind.autoFit:
@@ -250,7 +315,9 @@ class GridStyle extends ContainerStyle {
        columnGap = resolveGap(columnGap, 'columnGap'),
        rowGap = resolveGap(rowGap, 'rowGap'),
        super(direction) {
-    if (autoColumns.pattern.isNotEmpty || autoRows.pattern.isNotEmpty) throw ArgumentError('Implicit tracks take a single sizing function.');
+    if (autoColumns.pattern.isNotEmpty || autoRows.pattern.isNotEmpty) {
+      throw ArgumentError('Implicit tracks take a single sizing function.');
+    }
     autoColumns._validate();
     autoRows._validate();
     for (final track in this.columns.followedBy(this.rows)) {
@@ -297,7 +364,8 @@ class NodeStyle {
 
 /// Constraints and percentage basis for one axis. A finite maximum alone is loose.
 class AxisOffer {
-  const AxisOffer({this.min = 0, this.max = double.infinity, this.basis, this.intrinsic = IntrinsicSize.none}) : assert(min >= 0 && max >= min);
+  const AxisOffer({this.min = 0, this.max = double.infinity, this.basis, this.intrinsic = IntrinsicSize.none})
+    : assert(min >= 0 && max >= min);
   const AxisOffer.tight(double size, {double? basis}) : this(min: size, max: size, basis: basis);
   final double min, max;
   final double? basis;
@@ -309,8 +377,17 @@ class AxisOffer {
 
 /// Both axes, measurement phase, and the optional requested first baseline.
 class LayoutInput {
-  const LayoutInput({this.x = const AxisOffer(), this.y = const AxisOffer(), this.query = QueryKind.live, this.baseline, this.preferredAxis});
-  LayoutInput.tight({required double width, required double height, this.query = QueryKind.live, this.baseline}) : x = AxisOffer.tight(width, basis: width), y = AxisOffer.tight(height, basis: height), preferredAxis = null;
+  const LayoutInput({
+    this.x = const AxisOffer(),
+    this.y = const AxisOffer(),
+    this.query = QueryKind.live,
+    this.baseline,
+    this.preferredAxis,
+  });
+  LayoutInput.tight({required double width, required double height, this.query = QueryKind.live, this.baseline})
+    : x = AxisOffer.tight(width, basis: width),
+      y = AxisOffer.tight(height, basis: height),
+      preferredAxis = null;
   final AxisOffer x, y;
   final QueryKind query;
   final BaselineKind? baseline;
@@ -353,16 +430,26 @@ class LayoutTree implements LayoutHost {
   _TreeNode? _node(Object id) => id is _TreeNode && identical(id.owner, _owner) ? id : null;
 
   /// Adds a measured or fixed leaf.
-  Object leaf({NodeStyle style = const NodeStyle(), MeasureLeaf? measure}) => _TreeNode(_owner, style, null, const [], measure);
+  Object leaf({NodeStyle style = const NodeStyle(), MeasureLeaf? measure}) =>
+      _TreeNode(_owner, style, null, const [], measure);
 
   /// Adds a Grid. Omit [layout] to use the default [GridStyle].
-  Object grid({NodeStyle style = const NodeStyle(), GridStyle? layout, required List<Object> children}) => _TreeNode(_owner, style, layout ?? _defaultGrid, List.unmodifiable(children), null);
+  Object grid({NodeStyle style = const NodeStyle(), GridStyle? layout, required List<Object> children}) =>
+      _TreeNode(_owner, style, layout ?? _defaultGrid, List.unmodifiable(children), null);
 
   /// Adds a Flex. Omit [layout] to use the default [FlexStyle].
-  Object flex({NodeStyle style = const NodeStyle(), FlexStyle layout = const FlexStyle(), required List<Object> children}) => _TreeNode(_owner, style, layout, List.unmodifiable(children), null);
+  Object flex({
+    NodeStyle style = const NodeStyle(),
+    FlexStyle layout = const FlexStyle(),
+    required List<Object> children,
+  }) => _TreeNode(_owner, style, layout, List.unmodifiable(children), null);
 
   /// Adds a Wrap. Set [WrapStyle.columns] for fixed-column rows.
-  Object wrap({NodeStyle style = const NodeStyle(), WrapStyle layout = const WrapStyle(), required List<Object> children}) => _TreeNode(_owner, style, layout, List.unmodifiable(children), null);
+  Object wrap({
+    NodeStyle style = const NodeStyle(),
+    WrapStyle layout = const WrapStyle(),
+    required List<Object> children,
+  }) => _TreeNode(_owner, style, layout, List.unmodifiable(children), null);
 
   @override
   NodeStyle style(Object node) => _node(node)!.style;
@@ -415,7 +502,15 @@ class LayoutRun {
 
 /// A Grid child's logical tracks and physical rectangles relative to the Grid.
 class GridItemPlacement {
-  const GridItemPlacement({required this.index, required this.row, required this.column, required this.rowSpan, required this.columnSpan, required this.bounds, required this.cellBounds});
+  const GridItemPlacement({
+    required this.index,
+    required this.row,
+    required this.column,
+    required this.rowSpan,
+    required this.columnSpan,
+    required this.bounds,
+    required this.cellBounds,
+  });
 
   /// Zero-based index in the source children.
   final int index;

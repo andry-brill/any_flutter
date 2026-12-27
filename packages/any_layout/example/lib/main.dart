@@ -66,7 +66,14 @@ class _PreviewState extends State<_Preview> {
                     children: [
                       Text('Preview width', style: theme.textTheme.labelLarge),
                       layout.Expanded(
-                        child: Slider(value: fraction, min: .35, max: 1, label: '${(fraction * 100).round()}%', semanticFormatterCallback: (value) => '${(value * 100).round()} percent', onChanged: (value) => setState(() => fraction = value)),
+                        child: Slider(
+                          value: fraction,
+                          min: .35,
+                          max: 1,
+                          label: '${(fraction * 100).round()}%',
+                          semanticFormatterCallback: (value) => '${(value * 100).round()} percent',
+                          onChanged: (value) => setState(() => fraction = value),
+                        ),
                       ),
                     ],
                   ),
@@ -79,12 +86,18 @@ class _PreviewState extends State<_Preview> {
                           key: const ValueKey('preview'),
                           width: width,
                           child: DecoratedBox(
-                            decoration: BoxDecoration(color: theme.colorScheme.surfaceContainer, borderRadius: BorderRadius.circular(unit)),
+                            decoration: BoxDecoration(
+                              color: theme.colorScheme.surfaceContainer,
+                              borderRadius: BorderRadius.circular(unit),
+                            ),
                             child: Padding(
                               padding: EdgeInsets.all(unit),
                               child: layout.Grid(
                                 key: const ValueKey('grid'),
-                                columns: const [layout.Track.minmax(layout.Track.px(0), layout.Track.fr(2)), layout.Track.minmax(layout.Track.px(0), layout.Track.fr(1))],
+                                columns: const [
+                                  layout.Track.minmax(layout.Track.px(0), layout.Track.fr(2)),
+                                  layout.Track.minmax(layout.Track.px(0), layout.Track.fr(1)),
+                                ],
                                 columnGap: unit,
                                 rowGap: unit,
                                 children: [
@@ -97,25 +110,44 @@ class _PreviewState extends State<_Preview> {
                                       children: [
                                         layout.Shrinkable(
                                           minMain: 0,
-                                          child: Text('Everyday account', style: theme.textTheme.titleLarge, maxLines: 1, overflow: TextOverflow.ellipsis),
+                                          child: Text(
+                                            'Everyday account',
+                                            style: theme.textTheme.titleLarge,
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
                                         ),
                                         const layout.Spacer(),
                                         layout.FlexItem(
                                           shrink: layout.FlexShrink.auto,
                                           minMain: 0,
-                                          adaptive: layout.AdaptiveSize(expanded: unit * 6, compact: unit * 1.5, threshold: unit * 5),
+                                          adaptive: layout.AdaptiveSize(
+                                            expanded: unit * 6,
+                                            compact: unit * 1.5,
+                                            threshold: unit * 5,
+                                          ),
                                           child: LayoutBuilder(
-                                            builder: (context, bounds) => bounds.maxWidth < unit * 5 ? Icon(Icons.receipt_long, size: unit * 1.5, semanticLabel: 'Statement') : SizedBox(width: unit * 6, child: const Text('Statement')),
+                                            builder: (context, bounds) => bounds.maxWidth < unit * 5
+                                                ? Icon(Icons.receipt_long, size: unit * 1.5, semanticLabel: 'Statement')
+                                                : SizedBox(width: unit * 6, child: const Text('Statement')),
                                           ),
                                         ),
                                       ],
                                     ),
                                   ),
-                                  const Text('Balance available after scheduled payments', key: ValueKey('description')),
+                                  const Text(
+                                    'Balance available after scheduled payments',
+                                    key: ValueKey('description'),
+                                  ),
                                   Text('€240', style: theme.textTheme.titleMedium),
                                   layout.GridPlacement(
                                     columnSpan: 2,
-                                    child: layout.ReorderableWrap(onReorder: reorder(labels), spacing: unit / 2, runSpacing: unit / 2, children: [for (final label in labels) movable(label)]),
+                                    child: layout.ReorderableWrap(
+                                      onReorder: reorder(labels),
+                                      spacing: unit / 2,
+                                      runSpacing: unit / 2,
+                                      children: [for (final label in labels) movable(label)],
+                                    ),
                                   ),
                                   layout.GridPlacement(
                                     columnSpan: 2,
@@ -138,9 +170,23 @@ class _PreviewState extends State<_Preview> {
                                       expanded: expanded,
                                       spacing: unit / 2,
                                       runSpacing: unit / 2,
-                                      overflowBuilder: (_, hidden) => TextButton(key: const ValueKey('toggle-categories'), onPressed: () => setState(() => expanded = !expanded), child: Text(expanded ? 'Collapse' : '+$hidden')),
+                                      overflowBuilder: (_, hidden) => TextButton(
+                                        key: const ValueKey('toggle-categories'),
+                                        onPressed: () => setState(() => expanded = !expanded),
+                                        child: Text(expanded ? 'Collapse' : '+$hidden'),
+                                      ),
                                       children: [
-                                        for (final name in ['Housing', 'Groceries', 'Transport', 'Entertainment', 'Utilities', 'Health', 'Savings', 'Travel']) Chip(label: Text(name, overflow: TextOverflow.ellipsis)),
+                                        for (final name in [
+                                          'Housing',
+                                          'Groceries',
+                                          'Transport',
+                                          'Entertainment',
+                                          'Utilities',
+                                          'Health',
+                                          'Savings',
+                                          'Travel',
+                                        ])
+                                          Chip(label: Text(name, overflow: TextOverflow.ellipsis)),
                                       ],
                                     ),
                                   ),
@@ -166,7 +212,11 @@ class _PreviewState extends State<_Preview> {
                         columnStart: 3,
                         rowStart: 1,
                         rowSpan: 2,
-                        child: IconButton(tooltip: 'Reset priorities', onPressed: () => setState(() => priorities.setAll(0, originalPriorities)), icon: const Icon(Icons.restart_alt)),
+                        child: IconButton(
+                          tooltip: 'Reset priorities',
+                          onPressed: () => setState(() => priorities.setAll(0, originalPriorities)),
+                          icon: const Icon(Icons.restart_alt),
+                        ),
                       ),
                     ],
                   ),

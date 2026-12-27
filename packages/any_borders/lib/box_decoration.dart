@@ -101,12 +101,8 @@ class BoxBorder extends Border {
     this.innerBottomRight,
     this.innerBottomLeft,
   }) : super(
-          corners: shape == BoxShape.circle || shape == BoxShape.pill
-              ? const RoundedCorner.infinity()
-              : corners,
-          ratio: shape == BoxShape.circle || shape == BoxShape.square
-              ? 1.0
-              : ratio,
+          corners: shape == BoxShape.circle || shape == BoxShape.pill ? const RoundedCorner.infinity() : corners,
+          ratio: shape == BoxShape.circle || shape == BoxShape.square ? 1.0 : ratio,
         );
 
   /// Whole-side fallbacks in top, right, bottom, left construction order.
@@ -149,9 +145,7 @@ class BoxBorder extends Border {
   @override
   int get hashCode => Object.hash(
         super.hashCode,
-        breaks.isEmpty
-            ? profiles
-            : Object.hash(profiles, Object.hashAll(breaks)),
+        breaks.isEmpty ? profiles : Object.hash(profiles, Object.hashAll(breaks)),
         left,
         top,
         right,
@@ -203,27 +197,18 @@ class BoxDecoration extends Decoration {
   BoxBorder get border => super.border as BoxBorder;
 
   @override
-  Rect adjustBounds(
-          Rect layoutBounds,
-          TextDirection? textDirection,
-          covariant BoxBorder border,
-          double offset,
+  Rect adjustBounds(Rect layoutBounds, TextDirection? textDirection, covariant BoxBorder border, double offset,
           List<double> sideOffsets) =>
       Utils.displaceBox(layoutBounds, offset,
-          top: sideOffsets[0],
-          right: sideOffsets[1],
-          bottom: sideOffsets[2],
-          left: sideOffsets[3]);
+          top: sideOffsets[0], right: sideOffsets[1], bottom: sideOffsets[2], left: sideOffsets[3]);
 
   @override
-  List<Point> buildPoints(Rect bounds, TextDirection? textDirection,
-      covariant BoxBorder border, List<double> sideOffsets) {
+  List<Point> buildPoints(
+      Rect bounds, TextDirection? textDirection, covariant BoxBorder border, List<double> sideOffsets) {
     final resolved = border.resolvedSides;
     final sides = [
       for (var i = 0; i < resolved.length; i++)
-        resolved[i].offset == sideOffsets[i]
-            ? resolved[i]
-            : resolved[i].copyWith(offset: sideOffsets[i]),
+        resolved[i].offset == sideOffsets[i] ? resolved[i] : resolved[i].copyWith(offset: sideOffsets[i]),
     ];
     if (bounds.isEmpty) return const [];
     final vertices = [
@@ -261,8 +246,7 @@ class BoxDecoration extends Decoration {
       ),
     ];
     // The overwhelmingly common box has no profile points to expand.
-    if (identical(border.profiles, const BoxBorderProfiles()) &&
-        border.breaks.isEmpty) {
+    if (identical(border.profiles, const BoxBorderProfiles()) && border.breaks.isEmpty) {
       return vertices;
     }
     final profiles = border.profiles.resolvedProfiles;
@@ -276,16 +260,14 @@ class BoxDecoration extends Decoration {
         continue;
       }
       final edge = vertices[(i + 1) % 4].point - p.point;
-      final segment = profile is WholeEdgeProfile
-          ? _localSegment(profile.firstSegment(edge.distance, p.side), edge)
-          : p.segment;
+      final segment =
+          profile is WholeEdgeProfile ? _localSegment(profile.firstSegment(edge.distance, p.side), edge) : p.segment;
       vertices[i] = p.forBoxEdge(bounds, i, border.breaks, segment);
     }
     return [
       for (var i = 0; i < vertices.length; i++) ...[
         vertices[i],
-        ..._profilePoints(
-            vertices[i], vertices[(i + 1) % vertices.length], profiles[i]),
+        ..._profilePoints(vertices[i], vertices[(i + 1) % vertices.length], profiles[i]),
       ],
     ];
   }
@@ -294,22 +276,17 @@ class BoxDecoration extends Decoration {
     if (segment is! Biarc) return segment;
     final u = edge / edge.distance, v = Offset(-u.dy, u.dx);
     Offset map(Offset t) => u * t.dx + v * t.dy;
-    return Biarc(
-        startTangent: map(segment.startTangent),
-        endTangent: map(segment.endTangent));
+    return Biarc(startTangent: map(segment.startTangent), endTangent: map(segment.endTangent));
   }
 
-  Iterable<Point> _profilePoints(
-      Point start, Point end, EdgeProfile profile) sync* {
+  Iterable<Point> _profilePoints(Point start, Point end, EdgeProfile profile) sync* {
     final edge = end.point - start.point;
     final tangent = edge / edge.distance;
     // Box traversal is clockwise in screen coordinates.
     final inward = Offset(-tangent.dy, tangent.dx);
     for (final p in profile.buildPoints(edge.distance, start.side)) {
       yield p.inBoxProfile(
-          start,
-          start.point + tangent * p.point.dx + inward * p.point.dy,
-          _localSegment(p.segment, edge));
+          start, start.point + tangent * p.point.dx + inward * p.point.dy, _localSegment(p.segment, edge));
     }
   }
 

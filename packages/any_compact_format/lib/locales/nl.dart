@@ -25,4 +25,6 @@ final locale = en.locale.copyWith(
 
 /// Returns this locale with customizable labels for 10³, 10⁶, 10⁹ and 10¹².
 // ignore: non_constant_identifier_names
-CompactLocale narrow({String k = 'K', String M = 'M', String B = 'Md', String T = 'B'}) => locale.copyWith(labels: {CompactLabel.thousand: k, CompactLabel.million: M, CompactLabel.billion: B, CompactLabel.trillion: T});
+CompactLocale narrow({String k = 'K', String M = 'M', String B = 'Md', String T = 'B'}) => locale.copyWith(
+  labels: {CompactLabel.thousand: k, CompactLabel.million: M, CompactLabel.billion: B, CompactLabel.trillion: T},
+);

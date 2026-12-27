@@ -27,30 +27,15 @@ const _localeName = 'ug';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'now',
-        past: '{0} سېكۇنت ئىلگىرى',
-        future: '{0} سېكۇنتتىن كېيىن'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'this minute',
-        past: '{0} مىنۇت ئىلگىرى',
-        future: '{0} مىنۇتتىن كېيىن'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'this hour',
-        past: '{0} سائەت ئىلگىرى',
-        future: '{0} سائەتتىن كېيىن'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'بۈگۈن', past: '{0} كۈن ئىلگىرى', future: '{0} كۈندىن كېيىن'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'بۇ ھەپتە',
-        past: '{0} ھەپتە ئىلگىرى',
-        future: '{0} ھەپتىدىن كېيىن'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'بۇ ئاي', past: '{0} ئاي ئىلگىرى', future: '{0} ئايدىن كېيىن'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'بۇ يىل', past: '{0} يىل ئىلگىرى', future: '{0} يىلدىن كېيىن'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'now', past: '{0} سېكۇنت ئىلگىرى', future: '{0} سېكۇنتتىن كېيىن'),
+    minute:
+        TimeAgoRelativeUnitLabels.same(current: 'this minute', past: '{0} مىنۇت ئىلگىرى', future: '{0} مىنۇتتىن كېيىن'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'this hour', past: '{0} سائەت ئىلگىرى', future: '{0} سائەتتىن كېيىن'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'بۈگۈن', past: '{0} كۈن ئىلگىرى', future: '{0} كۈندىن كېيىن'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'بۇ ھەپتە', past: '{0} ھەپتە ئىلگىرى', future: '{0} ھەپتىدىن كېيىن'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'بۇ ئاي', past: '{0} ئاي ئىلگىرى', future: '{0} ئايدىن كېيىن'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'بۇ يىل', past: '{0} يىل ئىلگىرى', future: '{0} يىلدىن كېيىن'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} سېكۇنت'),
@@ -76,30 +61,15 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'now',
-        past: '{0} سېكۇنت ئىلگىرى',
-        future: '{0} سېكۇنتتىن كېيىن'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'this minute',
-        past: '{0} مىنۇت ئىلگىرى',
-        future: '{0} مىنۇتتىن كېيىن'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'this hour',
-        past: '{0} سائەت ئىلگىرى',
-        future: '{0} سائەتتىن كېيىن'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'بۈگۈن', past: '{0} كۈن ئىلگىرى', future: '{0} كۈندىن كېيىن'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'بۇ ھەپتە',
-        past: '{0} ھەپتە ئىلگىرى',
-        future: '{0} ھەپتىدىن كېيىن'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'بۇ ئاي', past: '{0} ئاي ئىلگىرى', future: '{0} ئايدىن كېيىن'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'بۇ يىل', past: '{0} يىل ئىلگىرى', future: '{0} يىلدىن كېيىن'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'now', past: '{0} سېكۇنت ئىلگىرى', future: '{0} سېكۇنتتىن كېيىن'),
+    minute:
+        TimeAgoRelativeUnitLabels.same(current: 'this minute', past: '{0} مىنۇت ئىلگىرى', future: '{0} مىنۇتتىن كېيىن'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'this hour', past: '{0} سائەت ئىلگىرى', future: '{0} سائەتتىن كېيىن'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'بۈگۈن', past: '{0} كۈن ئىلگىرى', future: '{0} كۈندىن كېيىن'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'بۇ ھەپتە', past: '{0} ھەپتە ئىلگىرى', future: '{0} ھەپتىدىن كېيىن'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'بۇ ئاي', past: '{0} ئاي ئىلگىرى', future: '{0} ئايدىن كېيىن'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'بۇ يىل', past: '{0} يىل ئىلگىرى', future: '{0} يىلدىن كېيىن'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} سېكۇنت'),

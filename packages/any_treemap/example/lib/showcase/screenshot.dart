@@ -19,18 +19,11 @@ Widget screenshotChart(
   final scale = categoryScale();
   final appearance = TreemapAppearanceResolver<String>(
     colorScale: scale,
-    style: TreemapStyle(
-      tileAppearance: TreemapAppearance(
-        borderRadius: BorderRadius.circular(a.radius),
-      ),
-    ),
+    style: TreemapStyle(tileAppearance: TreemapAppearance(borderRadius: BorderRadius.circular(a.radius))),
     localNodeStyleResolver: (details, states) {
       if (details.isAggregate) {
         final memberColor = details.aggregateMembers.first.color! as Color;
-        return TreemapAppearance(
-          color: memberColor.withValues(alpha: 1),
-          opacity: .2,
-        );
+        return TreemapAppearance(color: memberColor.withValues(alpha: 1), opacity: .2);
       }
       // Containers remain transparent; only leaves carry the opacity palette.
       if (details.hasChildren) return const TreemapAppearance(opacity: 0);
@@ -50,26 +43,14 @@ Widget screenshotChart(
       config: TreemapLegendConfig.bar(
         horizontalBarSize: const Size(120, 8),
         wrapperBuilder: (context, child) => child,
-        titleBuilder: material
-            ? materialTreemapLegendTitle
-            : cupertinoTreemapLegendTitle,
-        labelBuilder: material
-            ? materialTreemapLegendLabel
-            : cupertinoTreemapLegendLabel,
-        pointerBuilder: material
-            ? materialTreemapLegendPointer
-            : cupertinoTreemapLegendPointer,
+        titleBuilder: material ? materialTreemapLegendTitle : cupertinoTreemapLegendTitle,
+        labelBuilder: material ? materialTreemapLegendLabel : cupertinoTreemapLegendLabel,
+        pointerBuilder: material ? materialTreemapLegendPointer : cupertinoTreemapLegendPointer,
       ),
     );
     return material
-        ? MaterialTreemapScaleLegend(
-            title: group == 0 ? 'Blue' : 'Pink',
-            child: bar,
-          )
-        : CupertinoTreemapScaleLegend(
-            title: group == 0 ? 'Blue' : 'Pink',
-            child: bar,
-          );
+        ? MaterialTreemapScaleLegend(title: group == 0 ? 'Blue' : 'Pink', child: bar)
+        : CupertinoTreemapScaleLegend(title: group == 0 ? 'Blue' : 'Pink', child: bar);
   }
 
   return LayoutBuilder(
@@ -89,17 +70,11 @@ Widget screenshotChart(
           nodeStrategy: const TreemapNodeStrategy.readable(),
           policy: TreemapLayoutPolicy(
             rootRule: TreemapLayoutRule(
-              strategy: narrow
-                  ? const TreemapLayoutStrategy.slice()
-                  : const TreemapLayoutStrategy.dice(),
+              strategy: narrow ? const TreemapLayoutStrategy.slice() : const TreemapLayoutStrategy.dice(),
             ),
             byParentKey: const {
-              'screenshot-blue': TreemapLayoutRule(
-                strategy: TreemapLayoutStrategy.squarified(),
-              ),
-              'screenshot-pink': TreemapLayoutRule(
-                strategy: TreemapLayoutStrategy.squarified(),
-              ),
+              'screenshot-blue': TreemapLayoutRule(strategy: TreemapLayoutStrategy.squarified()),
+              'screenshot-pink': TreemapLayoutRule(strategy: TreemapLayoutStrategy.squarified()),
             },
           ),
         ),
@@ -115,11 +90,8 @@ Widget screenshotChart(
                     height: 1.2,
                     decoration: TextDecoration.none,
                   ),
-                  titleFormatter: (details) =>
-                      details.isAggregate ? 'Other...' : details.label ?? '',
-                  colorResolver: (_) => a.dark
-                      ? const Color(0xFFFFFFFF)
-                      : const Color(0xCC000000),
+                  titleFormatter: (details) => details.isAggregate ? 'Other...' : details.label ?? '',
+                  colorResolver: (_) => a.dark ? const Color(0xFFFFFFFF) : const Color(0xCC000000),
                 ),
               )
             : null,
@@ -138,14 +110,8 @@ Widget screenshotChart(
                       runSpacing: 12,
                       children: [
                         // Let the wrapping header measure the natural breadcrumb width.
-                        IntrinsicWidth(
-                          child: breadcrumbs(a).build(context, visual),
-                        ),
-                        Wrap(
-                          spacing: 20,
-                          runSpacing: 12,
-                          children: [legend(0), legend(1)],
-                        ),
+                        IntrinsicWidth(child: breadcrumbs(a).build(context, visual)),
+                        Wrap(spacing: 20, runSpacing: 12, children: [legend(0), legend(1)]),
                       ],
                     ),
                   ),

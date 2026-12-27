@@ -26,14 +26,20 @@ void main() {
       ],
     );
     for (final placement in [text.TextEllipsis.start, text.TextEllipsis.middle]) {
-      await pumpText(tester, RepaintBoundary(child: text.Text(text.TextContent.rich(label), ellipsis: placement)), width: 98);
+      await pumpText(
+        tester,
+        RepaintBoundary(child: text.Text(text.TextContent.rich(label), ellipsis: placement)),
+        width: 98,
+      );
       final colors = await _paintedColors(tester);
       expect(colors.$1, placement == text.TextEllipsis.middle ? greaterThan(0) : equals(0));
       expect(colors.$2, greaterThan(0));
     }
   });
 
-  testWidgets('the pair controls truncation even when reused endpoints have different overflow settings', (tester) async {
+  testWidgets('the pair controls truncation even when reused endpoints have different overflow settings', (
+    tester,
+  ) async {
     const first = text.TextContent.plain(
       'ABCDE',
       style: TextStyle(color: Color(0xffff0000)),
@@ -49,7 +55,12 @@ void main() {
       ellipsis: text.TextEllipsis.end,
       overflow: TextOverflow.fade,
     );
-    for (final (widget, pair, red, blue) in [(null, null, true, true), (text.TextEllipsis.start, null, false, true), (text.TextEllipsis.start, text.TextEllipsis.end, true, false), (text.TextEllipsis.end, text.TextEllipsis.middle, true, true)]) {
+    for (final (widget, pair, red, blue) in [
+      (null, null, true, true),
+      (text.TextEllipsis.start, null, false, true),
+      (text.TextEllipsis.start, text.TextEllipsis.end, true, false),
+      (text.TextEllipsis.end, text.TextEllipsis.middle, true, true),
+    ]) {
       final sample = text.Text(text.TextContent.stretched(first, last, ellipsis: pair), ellipsis: widget);
       await pumpText(tester, RepaintBoundary(child: sample), width: 98);
       final colors = await _paintedColors(tester);
@@ -61,7 +72,9 @@ void main() {
 }
 
 Future<(int, int)> _paintedColors(WidgetTester tester) async {
-  final boundary = tester.renderObject<RenderRepaintBoundary>(find.ancestor(of: find.byType(text.Text), matching: find.byType(RepaintBoundary)).first);
+  final boundary = tester.renderObject<RenderRepaintBoundary>(
+    find.ancestor(of: find.byType(text.Text), matching: find.byType(RepaintBoundary)).first,
+  );
   final colors = await tester.runAsync(() async {
     final image = await boundary.toImage();
     try {

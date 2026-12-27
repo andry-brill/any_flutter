@@ -13,11 +13,14 @@ abstract interface class IDataPointExtent implements IDataPointData {
 /// Screen-space insets applied inside the chart viewport or around a data point.
 @immutable
 class ChartInsets extends ADataPointData<ChartInsets> implements IDataPointExtent {
-
-  @override final ILengthValue? left;
-  @override final ILengthValue? top;
-  @override final ILengthValue? right;
-  @override final ILengthValue? bottom;
+  @override
+  final ILengthValue? left;
+  @override
+  final ILengthValue? top;
+  @override
+  final ILengthValue? right;
+  @override
+  final ILengthValue? bottom;
 
   const ChartInsets({
     this.left,
@@ -26,23 +29,23 @@ class ChartInsets extends ADataPointData<ChartInsets> implements IDataPointExten
     this.bottom,
   });
 
-  const ChartInsets.all(ILengthValue value) :
-    left = value,
-    top = value,
-    right = value,
-    bottom = value;
+  const ChartInsets.all(ILengthValue value)
+      : left = value,
+        top = value,
+        right = value,
+        bottom = value;
 
-  const ChartInsets.horizontal(ILengthValue value) :
-    left = value,
-    top = null,
-    right = value,
-    bottom = null;
+  const ChartInsets.horizontal(ILengthValue value)
+      : left = value,
+        top = null,
+        right = value,
+        bottom = null;
 
-  const ChartInsets.vertical(ILengthValue value) :
-    left = null,
-    top = value,
-    right = null,
-    bottom = value;
+  const ChartInsets.vertical(ILengthValue value)
+      : left = null,
+        top = value,
+        right = null,
+        bottom = value;
 
   bool get isEmpty => left == null && top == null && right == null && bottom == null;
 
@@ -60,13 +63,12 @@ class ChartInsets extends ADataPointData<ChartInsets> implements IDataPointExten
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     return other is ChartInsets &&
-      left == other.left &&
-      top == other.top &&
-      right == other.right &&
-      bottom == other.bottom;
+        left == other.left &&
+        top == other.top &&
+        right == other.right &&
+        bottom == other.bottom;
   }
 
   @override
   int get hashCode => Object.hash(left, top, right, bottom);
-
 }

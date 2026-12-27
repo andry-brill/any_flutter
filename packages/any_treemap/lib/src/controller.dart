@@ -41,17 +41,12 @@ final class TreemapCommandResult<K> {
 
 /// Combines node geometry and navigation path for callbacks and visual layers.
 final class TreemapNodeDetails<K> {
-  TreemapNodeDetails({
-    required this.geometry,
-    required Iterable<TreemapPathEntry<K>> path,
-  }) : _path = List.unmodifiable(path),
-       _resolvePath = null;
+  TreemapNodeDetails({required this.geometry, required Iterable<TreemapPathEntry<K>> path})
+    : _path = List.unmodifiable(path),
+      _resolvePath = null;
 
   @internal
-  TreemapNodeDetails.withLazyPath({
-    required this.geometry,
-    required this._resolvePath,
-  });
+  TreemapNodeDetails.withLazyPath({required this.geometry, required this._resolvePath});
 
   List<TreemapPathEntry<K>>? _path;
   final List<TreemapPathEntry<K>> Function()? _resolvePath;
@@ -59,8 +54,7 @@ final class TreemapNodeDetails<K> {
   bool get isPathMaterialized => _path != null;
 
   final TreemapGeometryNode<K> geometry;
-  List<TreemapPathEntry<K>> get path =>
-      _path ??= List.unmodifiable(_resolvePath!());
+  List<TreemapPathEntry<K>> get path => _path ??= List.unmodifiable(_resolvePath!());
 
   TreemapKey<K> get key => geometry.key;
   TreemapNode<K>? get node => geometry.node;
@@ -80,20 +74,15 @@ final class TreemapNodeDetails<K> {
 }
 
 /// Owns navigation and uncontrolled selection against a prepared source tree.
-final class TreemapController<K> extends ChangeNotifier
-    with DiagnosticableTreeMixin {
-  TreemapController({this.maximumSelections = 1})
-    : _effectiveLimit = maximumSelections {
+final class TreemapController<K> extends ChangeNotifier with DiagnosticableTreeMixin {
+  TreemapController({this.maximumSelections = 1}) : _effectiveLimit = maximumSelections {
     if (maximumSelections != null && maximumSelections! < 1) {
       throw ArgumentError.value(maximumSelections, 'maximumSelections');
     }
   }
 
-  final _hiddenNotifier = ValueNotifier<TreemapHiddenItemsState<K>>(
-    TreemapHiddenItemsState<K>.empty(),
-  );
-  late final ValueListenable<TreemapHiddenItemsState<K>> _hiddenView =
-      _HiddenItemsView(_hiddenNotifier);
+  final _hiddenNotifier = ValueNotifier<TreemapHiddenItemsState<K>>(TreemapHiddenItemsState<K>.empty());
+  late final ValueListenable<TreemapHiddenItemsState<K>> _hiddenView = _HiddenItemsView(_hiddenNotifier);
   TreemapControllerAttachment<K>? _attachment;
   TreemapHiddenItemsState<K>? _pendingHidden;
   bool _hiddenScheduled = false;
@@ -139,9 +128,7 @@ final class TreemapController<K> extends ChangeNotifier
   TreemapKey<K>? get focusKey => _focus?.key;
   List<TreemapPathEntry<K>> get currentPath => List.unmodifiable(_path);
   Set<TreemapKey<K>> get selectedEntries => Set.unmodifiable(_selected);
-  Set<K> get selectedKeys => Set.unmodifiable(
-    _selected.where((key) => key.isSource).map((key) => key.sourceKey as K),
-  );
+  Set<K> get selectedKeys => Set.unmodifiable(_selected.where((key) => key.isSource).map((key) => key.sourceKey as K));
   bool get canZoomOut => _path.length > 1;
 
   TreemapFocus<K>? get layoutFocus => _focus;
@@ -170,9 +157,7 @@ final class TreemapController<K> extends ChangeNotifier
       }
     } else {
       final sourceKey = oldFocus?.key.sourceKey;
-      if (sourceKey != null &&
-          (next.nodes[sourceKey]?.children.isNotEmpty == true ||
-              sourceKey == next.root.key)) {
+      if (sourceKey != null && (next.nodes[sourceKey]?.children.isNotEmpty == true || sourceKey == next.root.key)) {
         _setSourceFocus(next.nodes[sourceKey]!, notify: false);
       } else {
         _fallbackToNearestAncestor(next, _path);
@@ -202,16 +187,10 @@ final class TreemapController<K> extends ChangeNotifier
       );
     }
     if (_focus?.key == TreemapKey<K>.source(key)) {
-      return TreemapCommandResult(
-        TreemapCommandStatus.unchanged,
-        key: TreemapKey.source(key),
-      );
+      return TreemapCommandResult(TreemapCommandStatus.unchanged, key: TreemapKey.source(key));
     }
     _setSourceFocus(node);
-    return TreemapCommandResult(
-      TreemapCommandStatus.completed,
-      key: TreemapKey.source(key),
-    );
+    return TreemapCommandResult(TreemapCommandStatus.completed, key: TreemapKey.source(key));
   }
 
   /// Reveals source members of a generated aggregate without retaining geometry.
@@ -243,16 +222,10 @@ final class TreemapController<K> extends ChangeNotifier
       return const TreemapCommandResult(TreemapCommandStatus.missingKey);
     }
     if (_focus?.key == TreemapKey<K>.source(root.key)) {
-      return TreemapCommandResult(
-        TreemapCommandStatus.unchanged,
-        key: TreemapKey.source(root.key),
-      );
+      return TreemapCommandResult(TreemapCommandStatus.unchanged, key: TreemapKey.source(root.key));
     }
     _setSourceFocus(root);
-    return TreemapCommandResult(
-      TreemapCommandStatus.completed,
-      key: TreemapKey.source(root.key),
-    );
+    return TreemapCommandResult(TreemapCommandStatus.completed, key: TreemapKey.source(root.key));
   }
 
   bool _validKey(TreemapKey<K> key) {
@@ -261,16 +234,11 @@ final class TreemapController<K> extends ChangeNotifier
     if (key.isSource) return tree.nodes.containsKey(key.sourceKey);
     final parent = key.aggregateParent!.sourceKey;
     return tree.nodes.containsKey(parent) &&
-        key.memberKeys.every(
-          (k) => tree.nodes.containsKey(k) && tree.parents[k] == parent,
-        );
+        key.memberKeys.every((k) => tree.nodes.containsKey(k) && tree.parents[k] == parent);
   }
 
-  List<TreemapNode<K>> _members(TreemapKey<K> key) => _tree!
-      .nodes[key.aggregateParent!.sourceKey]!
-      .children
-      .where((n) => key.memberKeys.contains(n.key))
-      .toList();
+  List<TreemapNode<K>> _members(TreemapKey<K> key) =>
+      _tree!.nodes[key.aggregateParent!.sourceKey]!.children.where((n) => key.memberKeys.contains(n.key)).toList();
 
   void select(K key, {bool toggle = false}) {
     selectEntry(TreemapKey.source(key), toggle: toggle);
@@ -319,13 +287,7 @@ final class TreemapController<K> extends ChangeNotifier
     _tree!
         .pathTo(key)
         .indexed
-        .map(
-          (entry) => TreemapPathEntry(
-            key: TreemapKey.source(entry.$2.key),
-            label: entry.$2.label,
-            depth: entry.$1,
-          ),
-        ),
+        .map((entry) => TreemapPathEntry(key: TreemapKey.source(entry.$2.key), label: entry.$2.label, depth: entry.$1)),
   );
 
   void _setAggregateFocus(TreemapKey<K> key, List<TreemapNode<K>> members) {
@@ -333,10 +295,7 @@ final class TreemapController<K> extends ChangeNotifier
     // and depths. A revealed aggregate belongs to its source members' parent,
     // even when it was activated from a more distant chart focus.
     final path = _sourcePath(_tree!.parents[members.first.key] as K);
-    _path = List.unmodifiable([
-      ...path,
-      TreemapPathEntry(key: key, depth: path.length),
-    ]);
+    _path = List.unmodifiable([...path, TreemapPathEntry(key: key, depth: path.length)]);
     _focus = TreemapFocus.aggregate(key: key, members: members, path: _path);
   }
 
@@ -346,10 +305,7 @@ final class TreemapController<K> extends ChangeNotifier
     if (notify) notifyListeners();
   }
 
-  void _fallbackToNearestAncestor(
-    TreemapNormalizedTree<K> tree,
-    Iterable<TreemapPathEntry<K>> previousPath,
-  ) {
+  void _fallbackToNearestAncestor(TreemapNormalizedTree<K> tree, Iterable<TreemapPathEntry<K>> previousPath) {
     for (final entry in previousPath.toList().reversed) {
       final key = entry.key.sourceKey;
       if (key != null && tree.nodes[key]?.children.isNotEmpty == true) {

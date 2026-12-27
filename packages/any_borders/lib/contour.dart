@@ -16,8 +16,7 @@ import 'src/geometry_diagnostics.dart' as diagnostics;
 import 'src/geometry/core.dart';
 import 'src/corners/rounded_corner.dart';
 
-export 'src/geometry/core.dart'
-    hide ContourTransition, ContourSample, PointConstruction;
+export 'src/geometry/core.dart' hide ContourTransition, ContourSample, PointConstruction;
 export 'src/side_ends.dart';
 export 'src/markers.dart';
 export 'src/corners/corner_converter.dart';
@@ -201,15 +200,13 @@ abstract class Decoration extends flutter.Decoration {
   /// override this hook. Return crossed/empty bounds when an inset exhausts
   /// the available area; do not normalize them or fit corners here.
   @protected
-  Rect adjustBounds(Rect layoutBounds, TextDirection? textDirection,
-      Border border, double offset, List<double> sideOffsets) {
+  Rect adjustBounds(
+      Rect layoutBounds, TextDirection? textDirection, Border border, double offset, List<double> sideOffsets) {
     if (sideOffsets.length > 1) {
-      throw UnsupportedError(
-          'Multiple side slots require an adjustBounds override.');
+      throw UnsupportedError('Multiple side slots require an adjustBounds override.');
     }
     final side = sideOffsets.isEmpty ? 0.0 : sideOffsets.single;
-    return Utils.displaceBox(layoutBounds, offset,
-        top: side, right: side, bottom: side, left: side);
+    return Utils.displaceBox(layoutBounds, offset, top: side, right: side, bottom: side, left: side);
   }
 
   /// Build points from already adjusted, ratio-fitted [bounds].
@@ -246,8 +243,7 @@ abstract class Decoration extends flutter.Decoration {
   /// Includes all authored vertices for interpolation, even when consecutive
   /// points coincide. [Contour] resolves them when constructing geometry.
   @nonVirtual
-  List<Point> points(Rect bounds, TextDirection? textDirection,
-      {int? borderIndex}) {
+  List<Point> points(Rect bounds, TextDirection? textDirection, {int? borderIndex}) {
     final index = borderIndex ?? primaryBorderIndex;
     _validateBorders();
     RangeError.checkValidIndex(index, borders, 'borderIndex');
@@ -259,21 +255,16 @@ abstract class Decoration extends flutter.Decoration {
     final layoutBounds = context.bounds, direction = context.direction;
     return _LayerRecipe(
       sideOffsetsForBorder(layoutBounds, direction, selected),
-      (offset, slots) =>
-          adjustBounds(layoutBounds, direction, selected, offset, slots),
+      (offset, slots) => adjustBounds(layoutBounds, direction, selected, offset, slots),
       (_) => selected.ratio,
-      (bounds, slots) =>
-          ContourSample(buildPoints(bounds, direction, selected, slots)),
+      (bounds, slots) => ContourSample(buildPoints(bounds, direction, selected, slots)),
     );
   }
 
-  ContourSample _construct(
-      Rect layoutBounds, TextDirection? direction, int index) {
+  ContourSample _construct(Rect layoutBounds, TextDirection? direction, int index) {
     Utils.validateBounds(layoutBounds);
-    final recipe =
-        _ConstructionContext(layoutBounds, direction, index).recipe(this);
-    final available =
-        recipe.adjust(offset + borders[index].offset, recipe.slots);
+    final recipe = _ConstructionContext(layoutBounds, direction, index).recipe(this);
+    final available = recipe.adjust(offset + borders[index].offset, recipe.slots);
     if (available.isEmpty) return ContourSample(const []);
     final fitted = Utils.fitRatio(available, recipe.ratio(available));
     if (fitted.isEmpty) return ContourSample(const []);
@@ -288,8 +279,7 @@ abstract class Decoration extends flutter.Decoration {
 
   /// Borders in paint order. Later borders paint over earlier borders.
   /// Lists passed to the const constructor must not be mutated afterwards.
-  List<Border> get borders =>
-      UnmodifiableListView(_multipleBorders ?? [_singleBorder!]);
+  List<Border> get borders => UnmodifiableListView(_multipleBorders ?? [_singleBorder!]);
 
   /// Border supplying background, clipping, and shadow boundaries.
   final int primaryBorderIndex;
@@ -352,15 +342,12 @@ abstract class Decoration extends flutter.Decoration {
     }
     final count = _multipleBorders?.length ?? 1;
     if (count == 0) {
-      throw ArgumentError.value(
-          _multipleBorders, 'borders', 'Must not be empty');
+      throw ArgumentError.value(_multipleBorders, 'borders', 'Must not be empty');
     }
-    RangeError.checkValidIndex(primaryBorderIndex,
-        _multipleBorders ?? [_singleBorder!], 'primaryBorderIndex');
+    RangeError.checkValidIndex(primaryBorderIndex, _multipleBorders ?? [_singleBorder!], 'primaryBorderIndex');
     for (final border in _multipleBorders ?? [_singleBorder!]) {
       if (!border.offset.isFinite || !(offset + border.offset).isFinite) {
-        throw ArgumentError(
-            'Border offsets and combined offsets must be finite.');
+        throw ArgumentError('Border offsets and combined offsets must be finite.');
       }
     }
   }
@@ -389,8 +376,7 @@ abstract class Decoration extends flutter.Decoration {
 
   // Every entry point constructs from raw layout bounds. Recipes preserve
   // the original raw context through nested tween samples.
-  Contour _buildContourForBorder(
-          Rect bounds, TextDirection? textDirection, int index) =>
+  Contour _buildContourForBorder(Rect bounds, TextDirection? textDirection, int index) =>
       _construct(bounds, textDirection, index).contour(
         background: index == primaryBorderIndex ? background : null,
         backgroundBase: background?.shapeBase ?? ShapeBase.shapeBorder,
@@ -412,9 +398,7 @@ abstract class Decoration extends flutter.Decoration {
 
     final contours = List<Contour>.unmodifiable(
       List<Contour>.generate(
-          borders.length,
-          (index) =>
-              _buildContourForBorder(Offset.zero & size, textDirection, index)),
+          borders.length, (index) => _buildContourForBorder(Offset.zero & size, textDirection, index)),
     );
 
     if (enableCache) {
@@ -489,8 +473,7 @@ class _DecorationPainter extends BoxPainter {
   _DecorationPainter(this.decoration, super.onChanged);
 
   final Decoration decoration;
-  final Map<DecorationImage, DecorationImagePainter> _imagePainters =
-      <DecorationImage, DecorationImagePainter>{};
+  final Map<DecorationImage, DecorationImagePainter> _imagePainters = <DecorationImage, DecorationImagePainter>{};
 
   DecorationImagePainter? painterOf(Fill fill) {
     if (fill.image == null) return null;
@@ -516,13 +499,11 @@ class _DecorationPainter extends BoxPainter {
       }
     }
 
-    final contours =
-        decoration.buildContours(size, configuration.textDirection);
+    final contours = decoration.buildContours(size, configuration.textDirection);
     final contour = contours[decoration.primaryBorderIndex];
     final layerRegions = contours
         .map((layer) => topLeft == Offset.zero
-            ? layer.regions(
-                backgroundMerge: contours.length == 1 && innerShadows.isEmpty)
+            ? layer.regions(backgroundMerge: contours.length == 1 && innerShadows.isEmpty)
             : layer.shiftedRegions(
                 offset: topLeft,
                 backgroundMerge: contours.length == 1 && innerShadows.isEmpty,
@@ -555,9 +536,7 @@ class _DecorationPainter extends BoxPainter {
     }
 
     for (final layer in layerRegions) {
-      if (layer.regions.length == 1 &&
-          layer.overlays.isEmpty &&
-          layer.fillReferences == null) {
+      if (layer.regions.length == 1 && layer.overlays.isEmpty && layer.fillReferences == null) {
         final region = layer.regions.first;
         if (region.$1.hasFill) {
           _paintRegion(canvas, region.$1, region.$2, configuration);
@@ -571,28 +550,22 @@ class _DecorationPainter extends BoxPainter {
         return i < 0 ? null : layer.fillReferences![i];
       }
 
-      final combineCoverage = regions.length > 1 &&
-          regions.every((r) =>
-              r.$1.blendMode == null || r.$1.blendMode == BlendMode.srcOver);
+      final combineCoverage =
+          regions.length > 1 && regions.every((r) => r.$1.blendMode == null || r.$1.blendMode == BlendMode.srcOver);
       if (combineCoverage) {
         // Adjacent antialiased masks describe disjoint subpixel coverage.
         // Accumulate their premultiplied colors before compositing the layer;
         // source-over on each mask separately creates translucent seams.
-        final bounds = regions
-            .map((r) => r.$2.getBounds())
-            .reduce((a, b) => a.expandToInclude(b));
+        final bounds = regions.map((r) => r.$2.getBounds()).reduce((a, b) => a.expandToInclude(b));
         canvas.saveLayer(bounds, Paint());
         assert(diagnostics.record(diagnostics.GeometryWork.layer));
         for (final region in regions) {
           final fill = region.$1, path = region.$2, bounds = path.getBounds();
           if (bounds.isEmpty) continue;
-          if (!diagnostics.legacyPainter &&
-              fill.runtimeType == Side &&
-              fill.image == null) {
+          if (!diagnostics.legacyPainter && fill.runtimeType == Side && fill.image == null) {
             // A built-in base fill is one draw: accumulate its premultiplied
             // coverage directly. Images/custom fills retain grouped rendering.
-            final paint =
-                fill.createBasePaint(reference(path) ?? path, configuration);
+            final paint = fill.createBasePaint(reference(path) ?? path, configuration);
             if (paint != null) {
               canvas.drawPath(path, paint..blendMode = BlendMode.plus);
             }
@@ -606,8 +579,7 @@ class _DecorationPainter extends BoxPainter {
         canvas.restore();
       } else {
         for (final region in regions) {
-          _paintRegion(canvas, region.$1, region.$2, configuration,
-              reference(region.$2));
+          _paintRegion(canvas, region.$1, region.$2, configuration, reference(region.$2));
         }
       }
       for (final overlay in layer.overlays) {
@@ -634,8 +606,7 @@ class _DecorationPainter extends BoxPainter {
   ]) {
     final imagePainter = painterOf(fill);
     if (imagePainter != null) {
-      imagePainter.paint(
-          canvas, (reference ?? path).getBounds(), path, configuration);
+      imagePainter.paint(canvas, (reference ?? path).getBounds(), path, configuration);
     }
 
     final paint = fill.createBasePaint(reference ?? path, configuration);

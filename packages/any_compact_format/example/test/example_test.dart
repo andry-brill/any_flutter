@@ -5,9 +5,11 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   const cells = ['en-localized', 'en-narrow'];
-  Finder pageScroll() => find.descendant(of: find.byKey(const ValueKey('page-scroll')), matching: find.byType(Scrollable)).first;
+  Finder pageScroll() =>
+      find.descendant(of: find.byKey(const ValueKey('page-scroll')), matching: find.byType(Scrollable)).first;
   Finder cell(String id) => find.byKey(ValueKey(id));
-  Finder sample(String cellId, String sampleId) => find.descendant(of: cell(cellId), matching: find.byKey(ValueKey(sampleId)));
+  Finder sample(String cellId, String sampleId) =>
+      find.descendant(of: cell(cellId), matching: find.byKey(ValueKey(sampleId)));
   Future<void> verify(WidgetTester tester, String sampleId, List<String> expected) async {
     for (var i = 0; i < cells.length; i++) {
       final target = sample(cells[i], sampleId);
@@ -30,7 +32,10 @@ void main() {
     expect(find.byType(ListView), findsNothing);
     for (final id in cells) {
       expect(find.descendant(of: cell(id), matching: find.byType(Scrollable)), findsNothing);
-      expect(tester.getBottomRight(sample(id, 'null-custom')).dy, lessThanOrEqualTo(tester.getBottomRight(cell(id)).dy));
+      expect(
+        tester.getBottomRight(sample(id, 'null-custom')).dy,
+        lessThanOrEqualTo(tester.getBottomRight(cell(id)).dy),
+      );
     }
     expect(tester.getSize(cell('en-localized')).height, tester.getSize(cell('en-narrow')).height);
     final topTables = find.descendant(of: find.byKey(const ValueKey('feature-showcase')), matching: find.byType(Table));
@@ -54,7 +59,9 @@ void main() {
     await verify(tester, 'three-significant-digits', ['12.0K', '12.0k']);
     await verify(tester, 'two-decimal-places', ['12.50K', '12.50k']);
     for (final id in cells) {
-      final text = tester.widget<CompactFormatText>(find.descendant(of: sample(id, 'two-decimal-places'), matching: find.byType(CompactFormatText)));
+      final text = tester.widget<CompactFormatText>(
+        find.descendant(of: sample(id, 'two-decimal-places'), matching: find.byType(CompactFormatText)),
+      );
       expect(text.value, 12500);
       expect(text.options!.precision, const CompactPrecision.fraction(minimum: 2, maximum: 2));
     }
@@ -102,8 +109,38 @@ void main() {
     await tester.pumpAndSettle();
     final dropdown = tester.widget<DropdownButtonFormField<String>>(selector);
     expect(dropdown.initialValue, 'en');
-    final button = tester.widget<DropdownButton<String>>(find.descendant(of: selector, matching: find.byType(DropdownButton<String>)));
-    expect(button.items!.map((item) => item.value), containsAll(['bg', 'cs', 'de', 'en', 'es', 'fr', 'hi', 'hu', 'id', 'it', 'ja', 'ko', 'nl', 'pl', 'pt', 'pt_pt', 'ro', 'ru', 'sk', 'sv', 'tr', 'uk', 'vi', 'zh']));
+    final button = tester.widget<DropdownButton<String>>(
+      find.descendant(of: selector, matching: find.byType(DropdownButton<String>)),
+    );
+    expect(
+      button.items!.map((item) => item.value),
+      containsAll([
+        'bg',
+        'cs',
+        'de',
+        'en',
+        'es',
+        'fr',
+        'hi',
+        'hu',
+        'id',
+        'it',
+        'ja',
+        'ko',
+        'nl',
+        'pl',
+        'pt',
+        'pt_pt',
+        'ro',
+        'ru',
+        'sk',
+        'sv',
+        'tr',
+        'uk',
+        'vi',
+        'zh',
+      ]),
+    );
     await tester.tap(selector);
     await tester.pumpAndSettle();
     final ukrainian = find.text('Ukrainian (uk)').last;
@@ -155,7 +192,12 @@ void main() {
     await tester.pumpAndSettle();
     final samples = find.byKey(const ValueKey('notation-samples'));
     for (final series in [
-      ('Growing integers · 0…+36', '123 456 789 012 345 678 901', '1 234 567 890 123 456 789 012 345 678 901 234 567', '1230³⁴0'),
+      (
+        'Growing integers · 0…+36',
+        '123 456 789 012 345 678 901',
+        '1 234 567 890 123 456 789 012 345 678 901 234 567',
+        '1230³⁴0',
+      ),
       ('Growing fractions · 1…36 digits', '0.12', '0.123456789012345678901234567890123456', '0.123'),
       ('Leading zeros · −1…−36', '0.00123456789', '0.${'0' * 35}123456789', '0.0₃₅123'),
     ]) {
@@ -169,7 +211,10 @@ void main() {
         final last = find.byKey(ValueKey('notation-row-$sign${series.$3}'));
         expect(last, findsOneWidget);
         final input = find.descendant(of: last, matching: find.byType(Tooltip)).first;
-        expect(Decimal.parse(tester.widget<Tooltip>(input).message!), Decimal.parse('$sign${series.$3.replaceAll(' ', '')}'));
+        expect(
+          Decimal.parse(tester.widget<Tooltip>(input).message!),
+          Decimal.parse('$sign${series.$3.replaceAll(' ', '')}'),
+        );
         final natural = tester.widget<Row>(last).children[3];
         expect(find.descendant(of: find.byWidget(natural), matching: find.text('$sign${series.$4}')), findsOneWidget);
       }
@@ -185,12 +230,19 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.descendant(of: panel, matching: find.text('fileSizeBinary')), findsOneWidget);
     expect(find.descendant(of: panel, matching: find.text('fileSizeDecimal')), findsOneWidget);
-    for (final sample in [('1536', '1.5 KiB', '1.54 kB'), ('-1536', '-1.5 KiB', '-1.54 kB'), ('1048575', '1 MiB', '1.05 MB')]) {
+    for (final sample in [
+      ('1536', '1.5 KiB', '1.54 kB'),
+      ('-1536', '-1.5 KiB', '-1.54 kB'),
+      ('1048575', '1 MiB', '1.05 MB'),
+    ]) {
       final row = find.byKey(ValueKey('notation-row-${sample.$1}'));
       expect(find.descendant(of: row, matching: find.text(sample.$2)), findsOneWidget);
       expect(find.descendant(of: row, matching: find.text(sample.$3)), findsOneWidget);
     }
-    expect(find.descendant(of: find.byKey(const ValueKey('notation-row-0')), matching: find.text('0 B')), findsNWidgets(2));
+    expect(
+      find.descendant(of: find.byKey(const ValueKey('notation-row-0')), matching: find.text('0 B')),
+      findsNWidgets(2),
+    );
     final locale = find.byKey(const ValueKey('notation-locale'));
     await tester.ensureVisible(locale);
     await tester.tap(locale);
@@ -200,7 +252,10 @@ void main() {
     final translated = find.byKey(const ValueKey('notation-row-1536'));
     expect(find.descendant(of: translated, matching: find.text('1,5 КіБ')), findsOneWidget);
     expect(find.descendant(of: translated, matching: find.text('1,54 кБ')), findsOneWidget);
-    expect(find.descendant(of: find.byKey(const ValueKey('notation-row-0')), matching: find.text('0 Б')), findsNWidgets(2));
+    expect(
+      find.descendant(of: find.byKey(const ValueKey('notation-row-0')), matching: find.text('0 Б')),
+      findsNWidgets(2),
+    );
     expect(tester.takeException(), isNull);
   });
   testWidgets('metric sample sets render English and opt-in Ukrainian labels', (tester) async {
@@ -230,7 +285,10 @@ void main() {
     ]) {
       await select(samples, sample.$1);
       await select(locale, 'en');
-      expect(find.descendant(of: find.byKey(const ValueKey('notation-comparison')), matching: find.text(sample.$2)), findsOneWidget);
+      expect(
+        find.descendant(of: find.byKey(const ValueKey('notation-comparison')), matching: find.text(sample.$2)),
+        findsOneWidget,
+      );
       final row = find.byKey(const ValueKey('notation-row-1500'));
       final zero = find.byKey(const ValueKey('notation-row-0'));
       expect(find.descendant(of: row, matching: find.text(sample.$3)), findsOneWidget);

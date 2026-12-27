@@ -28,9 +28,16 @@ final class CompactPower implements Comparable<CompactPower> {
       fives++;
       remaining ~/= 5;
     }
-    if (remaining != 1) throw ArgumentError.value(base, 'base', 'Only factors 2 and 5 are supported for exact decimal scaling.');
-    if (power.isNaN || isFinite && (power != power.truncateToDouble() || power.abs() * math.max(twos, fives) > 100000)) {
-      throw ArgumentError.value(power, 'power', 'Expected an integer power with at most 100000 factors of either 2 or 5, or an infinite bound.');
+    if (remaining != 1) {
+      throw ArgumentError.value(base, 'base', 'Only factors 2 and 5 are supported for exact decimal scaling.');
+    }
+    if (power.isNaN ||
+        isFinite && (power != power.truncateToDouble() || power.abs() * math.max(twos, fives) > 100000)) {
+      throw ArgumentError.value(
+        power,
+        'power',
+        'Expected an integer power with at most 100000 factors of either 2 or 5, or an infinite bound.',
+      );
     }
     return (twos, fives);
   }

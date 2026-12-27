@@ -39,19 +39,14 @@ void main() {
     const horizontal = ZigZagProfile(count: 3, depth: 6);
     const vertical = StepsProfile(count: 4, depth: 5);
     const straight = StraightProfile();
-    expect(const BoxBorderProfiles().resolvedProfiles,
-        [straight, straight, straight, straight]);
-    expect(const BoxBorderProfiles(all: all).resolvedProfiles,
-        [all, all, all, all]);
-    const profiles = BoxBorderProfiles(
-        all: all, horizontal: horizontal, vertical: vertical, right: straight);
-    expect(profiles.resolvedProfiles,
-        [horizontal, straight, horizontal, vertical]);
+    expect(const BoxBorderProfiles().resolvedProfiles, [straight, straight, straight, straight]);
+    expect(const BoxBorderProfiles(all: all).resolvedProfiles, [all, all, all, all]);
+    const profiles = BoxBorderProfiles(all: all, horizontal: horizontal, vertical: vertical, right: straight);
+    expect(profiles.resolvedProfiles, [horizontal, straight, horizontal, vertical]);
     expect(() => profiles.resolvedProfiles.add(all), throwsUnsupportedError);
   });
 
-  test('steps map onto all clockwise edges with their original side ownership',
-      () {
+  test('steps map onto all clockwise edges with their original side ownership', () {
     const sides = [
       Side(width: 1),
       Side(width: 2),
@@ -64,8 +59,7 @@ void main() {
         right: sides[1],
         bottom: sides[2],
         left: sides[3],
-        profiles:
-            const BoxBorderProfiles(all: StepsProfile(count: 1, depth: 10)),
+        profiles: const BoxBorderProfiles(all: StepsProfile(count: 1, depth: 10)),
       ),
     ).points(const Rect.fromLTWH(10, 20, 80, 40), null);
     const expected = [
@@ -97,14 +91,9 @@ void main() {
   });
 
   test('zigzags and clearances preserve endpoints and reflect for outset', () {
-    const inset =
-        ZigZagProfile(count: 2, depth: 9, startClearance: 10, endClearance: 30);
-    const outset = ZigZagProfile(
-        count: 2,
-        depth: 9,
-        startClearance: 10,
-        endClearance: 30,
-        placement: EdgePlacement.outset);
+    const inset = ZigZagProfile(count: 2, depth: 9, startClearance: 10, endClearance: 30);
+    const outset =
+        ZigZagProfile(count: 2, depth: 9, startClearance: 10, endClearance: 30, placement: EdgePlacement.outset);
     final a = inset.buildPoints(120, const Side());
     final b = outset.buildPoints(120, const Side());
     expect(a.map((p) => p.point), const [
@@ -114,26 +103,17 @@ void main() {
       Offset(70, 9),
       Offset(90, 0),
     ]);
-    expect(
-        b.map((p) => p.point), a.map((p) => Offset(p.point.dx, -p.point.dy)));
-    expect(
-        const ZigZagProfile(count: 1, depth: 9)
-            .buildPoints(120, const Side())
-            .map((p) => p.point),
+    expect(b.map((p) => p.point), a.map((p) => Offset(p.point.dx, -p.point.dy)));
+    expect(const ZigZagProfile(count: 1, depth: 9).buildPoints(120, const Side()).map((p) => p.point),
         [const Offset(60, 9)]);
     expect(
-        const StepsProfile(count: 1, depth: 9, placement: EdgePlacement.outset)
-            .buildPoints(40, const Side())[1]
-            .point,
+        const StepsProfile(count: 1, depth: 9, placement: EdgePlacement.outset).buildPoints(40, const Side())[1].point,
         const Offset(10, -9));
   });
 
   test('generated corners do not inherit box corner or boundary overrides', () {
-    const profile = StepsProfile(
-        count: 1,
-        depth: 10,
-        corners: RoundedCorner.infinity(),
-        innerCorners: BevelCorner(radius: 2));
+    const profile =
+        StepsProfile(count: 1, depth: 10, corners: RoundedCorner.infinity(), innerCorners: BevelCorner(radius: 2));
     const d = BoxDecoration(
         border: BoxBorder(
       corners: BevelCorner(radius: 8),
@@ -153,19 +133,15 @@ void main() {
     }
   });
 
-  test('profiles use fitted bounds and carry current interpolated side offsets',
-      () {
+  test('profiles use fitted bounds and carry current interpolated side offsets', () {
     BoxDecoration decoration(double offset, double depth) => BoxDecoration(
           border: BoxBorder(
             right: Side(offset: offset, width: 3),
-            profiles:
-                BoxBorderProfiles(right: StepsProfile(count: 2, depth: depth)),
+            profiles: BoxBorderProfiles(right: StepsProfile(count: 2, depth: depth)),
           ),
         );
-    final tween =
-        DecorationTween(begin: decoration(2, 10), end: decoration(6, 30));
-    final points =
-        tween.lerp(.5).points(const Rect.fromLTWH(0, 0, 100, 80), null);
+    final tween = DecorationTween(begin: decoration(2, 10), end: decoration(6, 30));
+    final points = tween.lerp(.5).points(const Rect.fromLTWH(0, 0, 100, 80), null);
     expect(points[1].point, const Offset(104, 0));
     expect(points[3].point, const Offset(84, 10));
     for (final p in points.skip(1).take(9)) {
@@ -201,12 +177,10 @@ void main() {
       const StraightProfile(),
       const StepsProfile(count: 2, depth: 0),
       const ZigZagProfile(count: 2, depth: 0),
-      const StepsProfile(
-          count: 2, depth: 5, startClearance: 60, endClearance: 40),
+      const StepsProfile(count: 2, depth: 5, startClearance: 60, endClearance: 40),
       const ZigZagProfile(count: 2, depth: 5, startClearance: 110),
     ]) {
-      final d = BoxDecoration(
-          border: BoxBorder(profiles: BoxBorderProfiles(all: profile)));
+      final d = BoxDecoration(border: BoxBorder(profiles: BoxBorderProfiles(all: profile)));
       final points = d.points(const Rect.fromLTWH(0, 0, 100, 60), null);
       expect(points.map((p) => p.point), const [
         Offset.zero,
@@ -233,9 +207,8 @@ void main() {
   });
 
   test('profile values distinguish cache keys and multi-border geometry', () {
-    BoxBorder border(double depth) => BoxBorder(
-        profiles:
-            BoxBorderProfiles(right: StepsProfile(count: 2, depth: depth)));
+    BoxBorder border(double depth) =>
+        BoxBorder(profiles: BoxBorderProfiles(right: StepsProfile(count: 2, depth: depth)));
     final a = BoxDecoration(border: border(10));
     final sameValue = BoxDecoration(border: border(10));
     final b = BoxDecoration(border: border(20));
@@ -243,70 +216,46 @@ void main() {
     expect(a.hashCode, sameValue.hashCode);
     expect(a, isNot(b));
     final first = a.buildContours(const Size(100, 80), null);
-    expect(sameValue.buildContours(const Size(100, 80), null).single,
-        same(first.single));
+    expect(sameValue.buildContours(const Size(100, 80), null).single, same(first.single));
     final second = b.buildContour(const Size(100, 80), null);
     expect(first.single.clipPath.contains(const Offset(85, 20)), isTrue);
     expect(second.clipPath.contains(const Offset(85, 20)), isFalse);
-    final layers = BoxDecoration.multi(
-        borders: [border(10), border(20)], primaryBorderIndex: 1);
+    final layers = BoxDecoration.multi(borders: [border(10), border(20)], primaryBorderIndex: 1);
     expect(layers.buildContours(const Size(100, 80), null), hasLength(2));
-    expect(
-        layers
-            .buildContour(const Size(100, 80), null)
-            .clipPath
-            .contains(const Offset(85, 20)),
-        isFalse);
+    expect(layers.buildContour(const Size(100, 80), null).clipPath.contains(const Offset(85, 20)), isFalse);
+    expect(const StepsProfile(count: 2, depth: 10), isNot(const ZigZagProfile(count: 2, depth: 10)));
     expect(const StepsProfile(count: 2, depth: 10),
-        isNot(const ZigZagProfile(count: 2, depth: 10)));
-    expect(
-        const StepsProfile(count: 2, depth: 10),
-        isNot(const StepsProfile(
-            count: 2, depth: 10, corners: RoundedCorner.infinity())));
+        isNot(const StepsProfile(count: 2, depth: 10, corners: RoundedCorner.infinity())));
   });
 
-  test(
-      'sharp notches and rounded turns share the normal contour/effects pipeline',
-      () {
-    for (final corner in [
-      const RoundedCorner(),
-      const RoundedCorner.infinity()
-    ]) {
+  test('sharp notches and rounded turns share the normal contour/effects pipeline', () {
+    for (final corner in [const RoundedCorner(), const RoundedCorner.infinity()]) {
       final d = BoxDecoration(
         border: BoxBorder(
           sides: const Side(width: 3, color: Color(0xff102030)),
-          profiles: BoxBorderProfiles(
-              right: StepsProfile(count: 2, depth: 20, corners: corner)),
+          profiles: BoxBorderProfiles(right: StepsProfile(count: 2, depth: 20, corners: corner)),
         ),
         background: const Background(color: Color(0xffffaacc)),
         clipBase: ShapeBase.shapeBorder,
         shadowBase: ShapeBase.shapeBorder,
       );
       final contour = d.buildContour(const Size(100, 80), null);
-      for (final path in [
-        contour.clipPath,
-        contour.shadowPath,
-        contour.backgroundPath!
-      ]) {
+      for (final path in [contour.clipPath, contour.shadowPath, contour.backgroundPath!]) {
         expect(path.contains(const Offset(90, 20)), isFalse);
         expect(path.contains(const Offset(70, 20)), isTrue);
         expect(path.contains(const Offset(90, 40)), isTrue);
       }
       // Resolve both offset boundaries and the filled border bands too.
-      expect(
-          contour.pathFor(ShapeBase.outerBorder).getBounds().isEmpty, isFalse);
-      expect(
-          contour.pathFor(ShapeBase.innerBorder).getBounds().isEmpty, isFalse);
+      expect(contour.pathFor(ShapeBase.outerBorder).getBounds().isEmpty, isFalse);
+      expect(contour.pathFor(ShapeBase.innerBorder).getBounds().isEmpty, isFalse);
       expect(contour.regions(backgroundMerge: false).regions, isNotEmpty);
     }
   });
 
-  test('count changes retain the existing complete-sample midpoint fallback',
-      () {
+  test('count changes retain the existing complete-sample midpoint fallback', () {
     BoxDecoration d(int count) => BoxDecoration(
             border: BoxBorder(
-          profiles:
-              BoxBorderProfiles(right: StepsProfile(count: count, depth: 10)),
+          profiles: BoxBorderProfiles(right: StepsProfile(count: count, depth: 10)),
         ));
     final tween = DecorationTween(begin: d(2), end: d(3));
     const rect = Rect.fromLTWH(0, 0, 100, 80);
@@ -335,8 +284,7 @@ void main() {
       expect(shape.contains(const Offset(40, 30)), isTrue);
     }
     expect(
-        const ZigZagProfile(
-                count: 2, depth: 20, placement: EdgePlacement.center)
+        const ZigZagProfile(count: 2, depth: 20, placement: EdgePlacement.center)
             .buildPoints(80, side)
             .map((p) => p.point),
         const [
@@ -347,16 +295,11 @@ void main() {
         ]);
   });
 
-  test(
-      'centered zigzags support odd counts, either first direction and auto ends',
-      () {
+  test('centered zigzags support odd counts, either first direction and auto ends', () {
     for (final count in [1, 3, 4, 7]) {
       for (final firstInside in [true, false]) {
-        final profile = ZigZagProfile(
-            count: count,
-            depth: 20,
-            placement: EdgePlacement.center,
-            firstInside: firstInside);
+        final profile =
+            ZigZagProfile(count: count, depth: 20, placement: EdgePlacement.center, firstInside: firstInside);
         final points = profile.buildPoints(180, const Side());
         final pitch = 180 / (count + 2);
         expect(points, hasLength(count + 2));
@@ -364,51 +307,31 @@ void main() {
         expect(points.last.point, Offset(180 - pitch, 0));
         for (var i = 0; i < count; i++) {
           expect(points[i + 1].point.dx, closeTo(pitch * (i + 1.5), 1e-10));
-          expect(
-              points[i + 1].point.dy, (i.isEven == firstInside ? 1 : -1) * 10);
+          expect(points[i + 1].point.dy, (i.isEven == firstInside ? 1 : -1) * 10);
         }
       }
     }
-    const a =
-        ZigZagProfile(count: 7, depth: 20, placement: EdgePlacement.center);
-    const b = ZigZagProfile(
-        count: 7,
-        depth: 20,
-        placement: EdgePlacement.center,
-        firstInside: false);
+    const a = ZigZagProfile(count: 7, depth: 20, placement: EdgePlacement.center);
+    const b = ZigZagProfile(count: 7, depth: 20, placement: EdgePlacement.center, firstInside: false);
     expect(a, isNot(b));
     expect({a, b}, hasLength(2));
-    final explicit = const ZigZagProfile(
-            count: 3,
-            depth: 20,
-            placement: EdgePlacement.center,
-            startClearance: 12,
-            endClearance: 18)
-        .buildPoints(180, const Side());
+    final explicit =
+        const ZigZagProfile(count: 3, depth: 20, placement: EdgePlacement.center, startClearance: 12, endClearance: 18)
+            .buildPoints(180, const Side());
     expect(explicit.first.point, const Offset(12, 0));
     expect(explicit.last.point, const Offset(162, 0));
-    final mixed = const ZigZagProfile(
-            count: 3,
-            depth: 20,
-            placement: EdgePlacement.center,
-            startClearance: 20)
+    final mixed = const ZigZagProfile(count: 3, depth: 20, placement: EdgePlacement.center, startClearance: 20)
         .buildPoints(180, const Side());
     expect(mixed.first.point, const Offset(20, 0));
     expect(mixed.last.point, const Offset(140, 0)); // Automatic half-wave = 40.
-    final zero = const ZigZagProfile(
-            count: 3,
-            depth: 20,
-            placement: EdgePlacement.center,
-            startClearance: 0,
-            endClearance: 0)
-        .buildPoints(180, const Side());
+    final zero =
+        const ZigZagProfile(count: 3, depth: 20, placement: EdgePlacement.center, startClearance: 0, endClearance: 0)
+            .buildPoints(180, const Side());
     expect(zero, hasLength(3));
   });
 
-  test('infinite zigzag radii remain uniform through retargeting and reversal',
-      () {
-    BoxDecoration decoration(double depth, {bool firstInside = true}) =>
-        BoxDecoration(
+  test('infinite zigzag radii remain uniform through retargeting and reversal', () {
+    BoxDecoration decoration(double depth, {bool firstInside = true}) => BoxDecoration(
             border: BoxBorder(
           corners: const RoundedCorner(radius: 5),
           profiles: BoxBorderProfiles(
@@ -423,21 +346,17 @@ void main() {
     final a = decoration(8), b = decoration(32);
     final saved = DecorationTween(begin: a, end: b).lerp(.35);
     final retargeted = DecorationTween(begin: saved, end: decoration(18));
-    final reversed =
-        DecorationTween(begin: a, end: decoration(8, firstInside: false));
+    final reversed = DecorationTween(begin: a, end: decoration(8, firstInside: false));
     for (final width in [160.0, 240.0]) {
       for (final t in [.1, .3, .5, .7, .9]) {
         for (final tween in [retargeted, reversed]) {
           final contour = tween.lerp(t).buildContour(Size(width, 80), null);
           final peaks = contour.shapeCorners.skip(2).take(7).toList();
           final amplitudes = peaks
-              .map((peak) =>
-                  List.generate(21, (i) => peak.pointAt(i / 20).dy.abs())
-                      .reduce((a, b) => a > b ? a : b))
+              .map((peak) => List.generate(21, (i) => peak.pointAt(i / 20).dy.abs()).reduce((a, b) => a > b ? a : b))
               .toList();
           for (final amplitude in amplitudes) {
-            expect(amplitude, closeTo(amplitudes.first, .001),
-                reason: 'width=$width t=$t');
+            expect(amplitude, closeTo(amplitudes.first, .001), reason: 'width=$width t=$t');
           }
           expect(contour.clipPath.contains(Offset(width / 2, 40)), isTrue);
         }
@@ -445,8 +364,7 @@ void main() {
     }
   });
 
-  test('centered zigzags remain symmetric after rounding and animation',
-      () async {
+  test('centered zigzags remain symmetric after rounding and animation', () async {
     BoxDecoration decoration(double depth) => BoxDecoration(
           border: BoxBorder(
             corners: const RoundedCorner(radius: 10),
@@ -462,8 +380,7 @@ void main() {
         );
     final tween = DecorationTween(begin: decoration(12), end: decoration(24));
     final recorder = ui.PictureRecorder();
-    final canvas = Canvas(recorder)
-      ..drawColor(const Color(0xfff4f9fb), BlendMode.src);
+    final canvas = Canvas(recorder)..drawColor(const Color(0xfff4f9fb), BlendMode.src);
     for (var col = 0; col < 3; col++) {
       final d = tween.lerp(col / 2);
       final contour = d.buildContour(const Size(200, 100), TextDirection.ltr);
@@ -483,8 +400,7 @@ void main() {
         for (var j = 0; j <= 20; j++) {
           final p = top[i].pointAt(j / 20);
           final opposite = top[top.length - 1 - i].pointAt(1 - j / 20);
-          expect((p - Offset(200 - opposite.dx, opposite.dy)).distance,
-              lessThan(.001),
+          expect((p - Offset(200 - opposite.dx, opposite.dy)).distance, lessThan(.001),
               reason: 'frame=$col corner=$i sample=$j');
           heights.add(p.dy);
         }
@@ -494,18 +410,12 @@ void main() {
       expect(maximum, greaterThan(1));
       expect(minimum, closeTo(-maximum, .001));
       for (final peak in top.skip(1).take(7)) {
-        final amplitude =
-            List.generate(21, (i) => peak.pointAt(i / 20).dy.abs())
-                .reduce((a, b) => a > b ? a : b);
+        final amplitude = List.generate(21, (i) => peak.pointAt(i / 20).dy.abs()).reduce((a, b) => a > b ? a : b);
         expect(amplitude, closeTo(maximum, .001));
       }
       final origin = Offset(35 + col * 250.0, 65);
       final painter = d.createBoxPainter();
-      painter.paint(
-          canvas,
-          origin,
-          const ImageConfiguration(
-              size: Size(200, 100), textDirection: TextDirection.ltr));
+      painter.paint(canvas, origin, const ImageConfiguration(size: Size(200, 100), textDirection: TextDirection.ltr));
       painter.dispose();
     }
     final picture = recorder.endRecording();
@@ -519,17 +429,11 @@ void main() {
     image.dispose();
   });
 
-  test('gradient breaks and dashes paint endpoints and intermediate frames',
-      () async {
-    final examples = gallery
-        .examples()
-        .whereType<gallery.E>()
-        .where((e) => e.title.startsWith('Gradient'))
-        .toList();
+  test('gradient breaks and dashes paint endpoints and intermediate frames', () async {
+    final examples = gallery.examples().whereType<gallery.E>().where((e) => e.title.startsWith('Gradient')).toList();
     expect(examples.map((e) => e.title), ['Gradient steps', 'Gradient dash']);
     final recorder = ui.PictureRecorder();
-    final canvas = Canvas(recorder)
-      ..drawColor(const Color(0xfff4f4f4), BlendMode.src);
+    final canvas = Canvas(recorder)..drawColor(const Color(0xfff4f4f4), BlendMode.src);
     for (var row = 0; row < examples.length; row++) {
       final e = examples[row];
       final tween = DecorationTween(begin: e.begin, end: e.end);
@@ -538,11 +442,7 @@ void main() {
         final d = tween.lerp(t);
         final origin = Offset(30 + col * 240.0, 30 + row * 160.0);
         final painter = d.createBoxPainter();
-        painter.paint(
-            canvas,
-            origin,
-            const ImageConfiguration(
-                size: Size(200, 100), textDirection: TextDirection.ltr));
+        painter.paint(canvas, origin, const ImageConfiguration(size: Size(200, 100), textDirection: TextDirection.ltr));
         painter.dispose();
         final contour = d.buildContour(const Size(200, 100), TextDirection.ltr);
         expect(contour.clipPath.contains(const Offset(100, 50)), isTrue);

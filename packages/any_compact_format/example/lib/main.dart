@@ -57,18 +57,98 @@ class _FeatureShowcase extends StatelessWidget {
   const _FeatureShowcase();
 
   static final _samples = <({String feature, String preset, String input, Object value, CompactFormatOptions options})>[
-    (feature: 'Compact numbers', preset: 'narrowNatural', input: '1 234 567', value: 1234567, options: CompactFormatOptions(format: narrowNatural)),
-    (feature: 'Tiny decimals', preset: 'narrowNatural · Decimal', input: '0.000000000001234', value: Decimal.parse('0.000000000001234'), options: CompactFormatOptions(format: narrowNatural)),
-    (feature: 'Huge integers', preset: 'narrowNatural · BigInt', input: '123 000 000 000 000 000', value: BigInt.parse('123000000000000000'), options: CompactFormatOptions(format: narrowNatural)),
-    (feature: 'Scientific', preset: 'scientificCompact', input: '0.000000000001234', value: Decimal.parse('0.000000000001234'), options: CompactFormatOptions(format: scientificCompact)),
-    (feature: 'Engineering', preset: 'engineeringCompact', input: '12 345 000', value: 12345000, options: CompactFormatOptions(format: engineeringCompact)),
-    (feature: 'SI prefixes', preset: 'narrowCompact', input: '0.00000123', value: Decimal.parse('0.00000123'), options: CompactFormatOptions(format: narrowCompact)),
-    (feature: 'Sign & precision', preset: 'Explicit sign · 2 fraction digits', input: '1 200', value: 1200, options: CompactFormatOptions(format: narrowNatural, explicitSign: true, precision: const CompactPrecision.fraction(minimum: 2, maximum: 2))),
-    (feature: 'Localization', preset: 'narrowNatural · Ukrainian', input: '1 234', value: 1234, options: CompactFormatOptions(format: narrowNatural, locale: uk.locale)),
-    (feature: 'File sizes', preset: 'fileSizeBinary', input: '1 536 bytes', value: 1536, options: CompactFormatOptions(format: fileSizeBinary)),
-    (feature: 'Area', preset: 'areaMetric', input: '1 500 000 m²', value: 1500000, options: CompactFormatOptions(format: areaMetric)),
-    (feature: 'Mass', preset: 'massMetric', input: '0.0000025 g', value: Decimal.parse('0.0000025'), options: CompactFormatOptions(format: massMetric)),
-    (feature: 'Precision & rounding', preset: 'Half even · 1 fraction digit', input: '−1 250', value: -1250, options: CompactFormatOptions(format: narrowNatural, precision: const CompactPrecision.fraction(maximum: 1), rounding: CompactRounding.halfEven)),
+    (
+      feature: 'Compact numbers',
+      preset: 'narrowNatural',
+      input: '1 234 567',
+      value: 1234567,
+      options: CompactFormatOptions(format: narrowNatural),
+    ),
+    (
+      feature: 'Tiny decimals',
+      preset: 'narrowNatural · Decimal',
+      input: '0.000000000001234',
+      value: Decimal.parse('0.000000000001234'),
+      options: CompactFormatOptions(format: narrowNatural),
+    ),
+    (
+      feature: 'Huge integers',
+      preset: 'narrowNatural · BigInt',
+      input: '123 000 000 000 000 000',
+      value: BigInt.parse('123000000000000000'),
+      options: CompactFormatOptions(format: narrowNatural),
+    ),
+    (
+      feature: 'Scientific',
+      preset: 'scientificCompact',
+      input: '0.000000000001234',
+      value: Decimal.parse('0.000000000001234'),
+      options: CompactFormatOptions(format: scientificCompact),
+    ),
+    (
+      feature: 'Engineering',
+      preset: 'engineeringCompact',
+      input: '12 345 000',
+      value: 12345000,
+      options: CompactFormatOptions(format: engineeringCompact),
+    ),
+    (
+      feature: 'SI prefixes',
+      preset: 'narrowCompact',
+      input: '0.00000123',
+      value: Decimal.parse('0.00000123'),
+      options: CompactFormatOptions(format: narrowCompact),
+    ),
+    (
+      feature: 'Sign & precision',
+      preset: 'Explicit sign · 2 fraction digits',
+      input: '1 200',
+      value: 1200,
+      options: CompactFormatOptions(
+        format: narrowNatural,
+        explicitSign: true,
+        precision: const CompactPrecision.fraction(minimum: 2, maximum: 2),
+      ),
+    ),
+    (
+      feature: 'Localization',
+      preset: 'narrowNatural · Ukrainian',
+      input: '1 234',
+      value: 1234,
+      options: CompactFormatOptions(format: narrowNatural, locale: uk.locale),
+    ),
+    (
+      feature: 'File sizes',
+      preset: 'fileSizeBinary',
+      input: '1 536 bytes',
+      value: 1536,
+      options: CompactFormatOptions(format: fileSizeBinary),
+    ),
+    (
+      feature: 'Area',
+      preset: 'areaMetric',
+      input: '1 500 000 m²',
+      value: 1500000,
+      options: CompactFormatOptions(format: areaMetric),
+    ),
+    (
+      feature: 'Mass',
+      preset: 'massMetric',
+      input: '0.0000025 g',
+      value: Decimal.parse('0.0000025'),
+      options: CompactFormatOptions(format: massMetric),
+    ),
+    (
+      feature: 'Precision & rounding',
+      preset: 'Half even · 1 fraction digit',
+      input: '−1 250',
+      value: -1250,
+      options: CompactFormatOptions(
+        format: narrowNatural,
+        precision: const CompactPrecision.fraction(maximum: 1),
+        rounding: CompactRounding.halfEven,
+      ),
+    ),
   ];
 
   @override
@@ -156,22 +236,55 @@ class _FeatureShowcase extends StatelessWidget {
                                           child: ClipRRect(
                                             borderRadius: radius,
                                             child: Table(
-                                              border: const TableBorder(top: side, right: side, bottom: side, left: side, horizontalInside: side, verticalInside: side, borderRadius: radius),
-                                              columnWidths: const {0: FlexColumnWidth(1.05), 1: FlexColumnWidth(1.45), 2: FlexColumnWidth(1.1)},
+                                              border: const TableBorder(
+                                                top: side,
+                                                right: side,
+                                                bottom: side,
+                                                left: side,
+                                                horizontalInside: side,
+                                                verticalInside: side,
+                                                borderRadius: radius,
+                                              ),
+                                              columnWidths: const {
+                                                0: FlexColumnWidth(1.05),
+                                                1: FlexColumnWidth(1.45),
+                                                2: FlexColumnWidth(1.1),
+                                              },
                                               defaultVerticalAlignment: TableCellVerticalAlignment.middle,
                                               children: [
                                                 TableRow(
                                                   decoration: const BoxDecoration(color: accent),
                                                   children: [
-                                                    for (final label in ['Feature', 'Input', 'Result']) cell(text(label, size: 18, color: secondary), headerHeight),
+                                                    for (final label in ['Feature', 'Input', 'Result'])
+                                                      cell(text(label, size: 18, color: secondary), headerHeight),
                                                   ],
                                                 ),
                                                 for (var row = 0; row < rowCount; row++)
                                                   TableRow(
                                                     children: [
-                                                      cell(feature(_samples[row * 2 + half].feature, _samples[row * 2 + half].preset), rowHeight, fit: true),
-                                                      cell(text(_samples[row * 2 + half].input, size: 18, color: secondary), rowHeight),
-                                                      cell(result(_samples[row * 2 + half].value, _samples[row * 2 + half].options), rowHeight),
+                                                      cell(
+                                                        feature(
+                                                          _samples[row * 2 + half].feature,
+                                                          _samples[row * 2 + half].preset,
+                                                        ),
+                                                        rowHeight,
+                                                        fit: true,
+                                                      ),
+                                                      cell(
+                                                        text(
+                                                          _samples[row * 2 + half].input,
+                                                          size: 18,
+                                                          color: secondary,
+                                                        ),
+                                                        rowHeight,
+                                                      ),
+                                                      cell(
+                                                        result(
+                                                          _samples[row * 2 + half].value,
+                                                          _samples[row * 2 + half].options,
+                                                        ),
+                                                        rowHeight,
+                                                      ),
                                                     ],
                                                   ),
                                               ],
@@ -248,11 +361,25 @@ class _NotationComparisonState extends State<_NotationComparison> {
   static final _samples = <(String, Object)>[
     ('Zero', Decimal.zero),
     ('Trailing zeros', BigInt.parse('213000000')),
-    for (final value in ['1.25', '-1.25', '1.35', '-1.35', '999.5', '-999500', '999500000000', '0.000009999', '-0.00000123456789', '1.234567890123456789', '21300000000000']) (value, Decimal.parse(value)),
+    for (final value in [
+      '1.25',
+      '-1.25',
+      '1.35',
+      '-1.35',
+      '999.5',
+      '-999500',
+      '999500000000',
+      '0.000009999',
+      '-0.00000123456789',
+      '1.234567890123456789',
+      '21300000000000',
+    ])
+      (value, Decimal.parse(value)),
     ('BigInt · 10^400', BigInt.from(10).pow(400)),
     ('Decimal · 10^-1000', Decimal.parse('1e-1000')),
     for (var exponent = -36; exponent <= 36; exponent++)
-      for (final sign in ['', '-']) ('${sign}10^${exponent > 0 ? '+' : ''}$exponent', Decimal.parse('${sign}1e$exponent')),
+      for (final sign in ['', '-'])
+        ('${sign}10^${exponent > 0 ? '+' : ''}$exponent', Decimal.parse('${sign}1e$exponent')),
   ];
   static final _measurements = <String, (String, CompactFormatDefinition)>{
     'Length · metres': ('lengthMetric', lengthMetric),
@@ -263,7 +390,19 @@ class _NotationComparisonState extends State<_NotationComparison> {
   };
   static final _measurementSamples = <(String, Object)>[
     ('0', Decimal.zero),
-    for (final value in ['0.000000001', '0.000001', '0.001', '0.01', '0.1', '1', '1.25', '999.5', '1500', '1000000', '1000000000'])
+    for (final value in [
+      '0.000000001',
+      '0.000001',
+      '0.001',
+      '0.01',
+      '0.1',
+      '1',
+      '1.25',
+      '999.5',
+      '1500',
+      '1000000',
+      '1000000000',
+    ])
       for (final sign in ['', '-']) ('$sign$value', Decimal.parse('$sign$value')),
     ('Beyond largest unit', BigInt.from(10).pow(36)),
     ('Below smallest unit', Decimal.parse('1e-36')),
@@ -273,7 +412,21 @@ class _NotationComparisonState extends State<_NotationComparison> {
     'Scattered & powers': _samples,
     'File sizes · bytes': [
       ('0', BigInt.zero),
-      for (final bytes in ['1', '512', '999', '1000', '1023', '1024', '1280', '1500', '1536', '999999', '1048575', '1048576', '1073741824'])
+      for (final bytes in [
+        '1',
+        '512',
+        '999',
+        '1000',
+        '1023',
+        '1024',
+        '1280',
+        '1500',
+        '1536',
+        '999999',
+        '1048575',
+        '1048576',
+        '1073741824',
+      ])
         for (final sign in ['', '-']) ('$sign$bytes', BigInt.parse('$sign$bytes')),
       ('Fractional bytes', Decimal.parse('0.125')),
       ('Just below KiB', Decimal.parse('1023.999999999999999999999')),
@@ -284,15 +437,21 @@ class _NotationComparisonState extends State<_NotationComparison> {
     ],
     'Growing integers · 0…+36': [
       for (var length = 1; length <= 37; length++)
-        for (final sign in ['', '-']) ('$sign${_digits.substring(0, length).replaceAllMapped(RegExp(r'(\d)(?=(\d{3})+$)'), (match) => '${match[1]} ')}', BigInt.parse('$sign${_digits.substring(0, length)}')),
+        for (final sign in ['', '-'])
+          (
+            '$sign${_digits.substring(0, length).replaceAllMapped(RegExp(r'(\d)(?=(\d{3})+$)'), (match) => '${match[1]} ')}',
+            BigInt.parse('$sign${_digits.substring(0, length)}'),
+          ),
     ],
     'Growing fractions · 1…36 digits': [
       for (var length = 1; length <= 36; length++)
-        for (final sign in ['', '-']) ('${sign}0.${_digits.substring(0, length)}', Decimal.parse('${sign}0.${_digits.substring(0, length)}')),
+        for (final sign in ['', '-'])
+          ('${sign}0.${_digits.substring(0, length)}', Decimal.parse('${sign}0.${_digits.substring(0, length)}')),
     ],
     'Leading zeros · −1…−36': [
       for (var exponent = 1; exponent <= 36; exponent++)
-        for (final sign in ['', '-']) ('${sign}0.${'0' * (exponent - 1)}123456789', Decimal.parse('${sign}0.${'0' * (exponent - 1)}123456789')),
+        for (final sign in ['', '-'])
+          ('${sign}0.${'0' * (exponent - 1)}123456789', Decimal.parse('${sign}0.${'0' * (exponent - 1)}123456789')),
     ],
     for (final name in _measurements.keys) name: _measurementSamples,
   };
@@ -352,9 +511,17 @@ class _NotationComparisonState extends State<_NotationComparison> {
             'Exact Decimal and BigInt inputs · choose powers, growing 1234567890 digits, growing fractions or leading zeros across −36…+36. Each sequence pairs a positive value with its negative counterpart. Scroll across to compare; hover a value for its full text.',
           ),
           const SizedBox(height: 8),
-          const Text('2130₆0 and 2130⁶0 mean 213 followed by exactly six zeros: 213000000. Both visible zeros are markers for that run. Precision applies to the coefficient; fractional precision can round tiny values to zero.'),
-          if (fileSizes) const Text('Inputs are bytes. Binary steps use 1024 (KiB, MiB…YiB); decimal steps use 1000 (kB, MB…QB). Try 2 fraction digits to inspect rounding near unit boundaries. Zero keeps B; larger values retain the last unit.'),
-          if (measurement != null) Text('Input: ${_sampleSet.split(' · ').last}. Select en or uk_UA to compare the default English catalog and the separately imported Ukrainian catalog. Zero keeps the input unit.'),
+          const Text(
+            '2130₆0 and 2130⁶0 mean 213 followed by exactly six zeros: 213000000. Both visible zeros are markers for that run. Precision applies to the coefficient; fractional precision can round tiny values to zero.',
+          ),
+          if (fileSizes)
+            const Text(
+              'Inputs are bytes. Binary steps use 1024 (KiB, MiB…YiB); decimal steps use 1000 (kB, MB…QB). Try 2 fraction digits to inspect rounding near unit boundaries. Zero keeps B; larger values retain the last unit.',
+            ),
+          if (measurement != null)
+            Text(
+              'Input: ${_sampleSet.split(' · ').last}. Select en or uk_UA to compare the default English catalog and the separately imported Ukrainian catalog. Zero keeps the input unit.',
+            ),
           Wrap(
             spacing: 24,
             children: [
@@ -385,7 +552,8 @@ class _NotationComparisonState extends State<_NotationComparison> {
                   key: const ValueKey('notation-locale'),
                   value: _locale,
                   items: [
-                    for (final locale in ['en', 'nb', 'uk']) DropdownMenuItem(value: locale, child: Text(locale == 'uk' ? 'uk_UA' : locale)),
+                    for (final locale in ['en', 'nb', 'uk'])
+                      DropdownMenuItem(value: locale, child: Text(locale == 'uk' ? 'uk_UA' : locale)),
                   ],
                   onChanged: (value) => setState(() => _locale = value!),
                 ),
@@ -412,7 +580,9 @@ class _NotationComparisonState extends State<_NotationComparison> {
                   isExpanded: true,
                   key: const ValueKey('notation-rounding'),
                   value: _rounding,
-                  items: [for (final mode in CompactRounding.values) DropdownMenuItem(value: mode, child: Text(mode.name))],
+                  items: [
+                    for (final mode in CompactRounding.values) DropdownMenuItem(value: mode, child: Text(mode.name)),
+                  ],
                   onChanged: (value) => setState(() => _rounding = value!),
                 ),
               ),
@@ -449,7 +619,9 @@ class _NotationComparisonState extends State<_NotationComparison> {
                             children: [
                               for (var index = 0; index < samples.length; index++)
                                 ColoredBox(
-                                  color: index.isEven ? Theme.of(context).colorScheme.surface : Theme.of(context).colorScheme.surfaceContainerLow,
+                                  color: index.isEven
+                                      ? Theme.of(context).colorScheme.surface
+                                      : Theme.of(context).colorScheme.surfaceContainerLow,
                                   child: Row(
                                     key: ValueKey('notation-row-${samples[index].$1}'),
                                     children: [
@@ -459,7 +631,9 @@ class _NotationComparisonState extends State<_NotationComparison> {
                                           context.compactFormat(
                                             samples[index].$2,
                                             options: CompactFormatOptions(
-                                              locale: _locale == 'uk' ? uk.locale.copyWith(locale: const Locale('uk', 'UA')) : en.locale.copyWith(locale: Locale(_locale)),
+                                              locale: _locale == 'uk'
+                                                  ? uk.locale.copyWith(locale: const Locale('uk', 'UA'))
+                                                  : en.locale.copyWith(locale: Locale(_locale)),
                                               format: format,
                                               precision: _precisions[_precision],
                                               rounding: _rounding,
@@ -545,7 +719,10 @@ class _LocaleComparisonState extends State<_LocaleComparison> {
                       for (final entry in _locales.entries)
                         DropdownMenuItem(
                           value: entry.key,
-                          child: Text('${entry.value.name} (${entry.value.configuration.locale})', overflow: TextOverflow.ellipsis),
+                          child: Text(
+                            '${entry.value.name} (${entry.value.configuration.locale})',
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
                     ],
                     onChanged: (value) {
@@ -560,7 +737,12 @@ class _LocaleComparisonState extends State<_LocaleComparison> {
                       for (final format in {'localized': localizedCompact, 'narrow': narrowCompact}.entries) ...[
                         if (format.key == 'narrow') const SizedBox(width: 16),
                         Expanded(
-                          child: _ExampleCell(key: ValueKey('$_selectedLocale-${format.key}'), locale: locale, formatName: format.key, format: format.value),
+                          child: _ExampleCell(
+                            key: ValueKey('$_selectedLocale-${format.key}'),
+                            locale: locale,
+                            formatName: format.key,
+                            format: format.value,
+                          ),
                         ),
                       ],
                     ],
@@ -585,11 +767,26 @@ class _ExampleCell extends StatelessWidget {
   Widget build(BuildContext context) {
     final millions = CompactFormatDefinition(
       base: format,
-      overrides: [CompactInterval(from: CompactPower(power: 6), to: CompactPower(power: 9), scale: CompactPower(power: 6), suffix: ' million', formatter: (context) => context.decimalValue == Decimal.one ? '${context.defaultText} exactly' : null)],
+      overrides: [
+        CompactInterval(
+          from: CompactPower(power: 6),
+          to: CompactPower(power: 9),
+          scale: CompactPower(power: 6),
+          suffix: ' million',
+          formatter: (context) => context.decimalValue == Decimal.one ? '${context.defaultText} exactly' : null,
+        ),
+      ],
     );
     final symbols = CompactFormatDefinition(
       base: format,
-      overrides: const [CompactInterval(from: CompactPower(power: 9), to: CompactPower(power: 12), scale: CompactPower(power: 9), suffix: 'bn')],
+      overrides: const [
+        CompactInterval(
+          from: CompactPower(power: 9),
+          to: CompactPower(power: 12),
+          scale: CompactPower(power: 9),
+          suffix: 'bn',
+        ),
+      ],
     );
     final regional = CompactFormatDefinition(
       base: format,
@@ -597,14 +794,22 @@ class _ExampleCell extends StatelessWidget {
         CompactInterval(to: CompactPower(power: 3), scale: CompactPower(power: 0)),
         CompactInterval(from: CompactPower(power: 3), scale: CompactPower(power: 3), suffix: ' k'),
         CompactInterval(from: CompactPower(power: 5), scale: CompactPower(power: 5), suffix: ' L'),
-        CompactInterval(from: CompactPower(power: 7), to: CompactPower(power: 9), scale: CompactPower(power: 7), suffix: ' Cr'),
+        CompactInterval(
+          from: CompactPower(power: 7),
+          to: CompactPower(power: 9),
+          scale: CompactPower(power: 7),
+          suffix: ' Cr',
+        ),
       ],
     );
     final noSmall = CompactFormatDefinition(
       base: format,
       overrides: const [CompactInterval(to: CompactPower(power: 0), scale: CompactPower(power: 0))],
     );
-    final custom = CompactFormatDefinition(base: format, formatter: (context) => context.value == 42 ? 'Value ${context.numberText}' : null);
+    final custom = CompactFormatDefinition(
+      base: format,
+      formatter: (context) => context.value == 42 ? 'Value ${context.numberText}' : null,
+    );
 
     Widget row(String id, String label, Widget value, {String? description}) => Padding(
       key: ValueKey(id),
@@ -619,7 +824,8 @@ class _ExampleCell extends StatelessWidget {
         ],
       ),
     );
-    Widget number(String id, String label, num value, {CompactFormatOptions? options, String? description}) => row(id, label, CompactFormatText(value, options: options), description: description);
+    Widget number(String id, String label, num value, {CompactFormatOptions? options, String? description}) =>
+        row(id, label, CompactFormatText(value, options: options), description: description);
 
     return CompactFormatProvider(
       options: CompactFormatOptions(locale: locale, format: format),
@@ -638,7 +844,12 @@ class _ExampleCell extends StatelessWidget {
             number('billions', 'Billions · 1000000000', 1e9),
             number('milli', 'Milli · 0.001', 0.001),
             number('micro', 'Micro · 0.000001', 0.000001),
-            number('two-digits', 'Up to two significant digits · 1234567', 1234567, options: const CompactFormatOptions(precision: CompactPrecision.significant(maximum: 2))),
+            number(
+              'two-digits',
+              'Up to two significant digits · 1234567',
+              1234567,
+              options: const CompactFormatOptions(precision: CompactPrecision.significant(maximum: 2)),
+            ),
             number(
               'three-significant-digits',
               'Exactly three significant digits · 12000',
@@ -666,14 +877,24 @@ class _ExampleCell extends StatelessWidget {
               number(sample.$1, sample.$2, sample.$3, options: CompactFormatOptions(format: millions)),
             number('symbol', 'Symbol override · 1000000000', 1e9, options: CompactFormatOptions(format: symbols)),
             number('regional', 'Custom intervals · 123456', 123456, options: CompactFormatOptions(format: regional)),
-            number('unscaled', 'Unscaled sub-unit interval · 0.000001', 0.000001, options: CompactFormatOptions(format: noSmall)),
+            number(
+              'unscaled',
+              'Unscaled sub-unit interval · 0.000001',
+              0.000001,
+              options: CompactFormatOptions(format: noSmall),
+            ),
             CompactFormatProvider(
               options: const CompactFormatOptions(precision: CompactPrecision.significant(maximum: 2)),
               child: number('nested', 'Nested provider inherits format + two digits · 1234567', 1234567),
             ),
             row('builder', 'Builder · 1200', Builder(builder: (context) => Text(context.compactFormat(1200)))),
             number('custom', 'Custom formatter · 42', 42, options: CompactFormatOptions(format: custom)),
-            number('null-custom', 'Custom formatter delegates null to base · 1200', 1200, options: CompactFormatOptions(format: custom)),
+            number(
+              'null-custom',
+              'Custom formatter delegates null to base · 1200',
+              1200,
+              options: CompactFormatOptions(format: custom),
+            ),
           ],
         ),
       ),

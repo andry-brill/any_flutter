@@ -9,7 +9,20 @@ void main() {
     (lengthMetric, 'm', 'м', [(-6, 'µm', 'мкм'), (-3, 'mm', 'мм'), (-2, 'cm', 'см'), (0, 'm', 'м'), (3, 'km', 'км')]),
     (areaMetric, 'm²', 'м²', [(-6, 'mm²', 'мм²'), (-4, 'cm²', 'см²'), (0, 'm²', 'м²'), (6, 'km²', 'км²')]),
     (volumeMetric, 'm³', 'м³', [(-9, 'mm³', 'мм³'), (-6, 'cm³', 'см³'), (0, 'm³', 'м³'), (9, 'km³', 'км³')]),
-    (volumeLitres, 'L', 'л', [(-6, 'µL', 'мкл'), (-3, 'mL', 'мл'), (-2, 'cL', 'сл'), (-1, 'dL', 'дл'), (0, 'L', 'л'), (2, 'hL', 'гл'), (3, 'kL', 'кл')]),
+    (
+      volumeLitres,
+      'L',
+      'л',
+      [
+        (-6, 'µL', 'мкл'),
+        (-3, 'mL', 'мл'),
+        (-2, 'cL', 'сл'),
+        (-1, 'dL', 'дл'),
+        (0, 'L', 'л'),
+        (2, 'hL', 'гл'),
+        (3, 'kL', 'кл'),
+      ],
+    ),
     (massMetric, 'g', 'г', [(-6, 'µg', 'мкг'), (-3, 'mg', 'мг'), (0, 'g', 'г'), (3, 'kg', 'кг'), (6, 't', 'т')]),
   ];
 
@@ -39,7 +52,10 @@ void main() {
         final almost = Decimal.parse('9.999999e${power - 1}');
         expect(compactFormat(almost, options: options), '1 $symbol');
         expect(compactFormat(-almost, options: options), '-1 $symbol');
-        final truncated = options.copyWith(precision: const CompactPrecision.significant(maximum: 3), rounding: CompactRounding.towardZero);
+        final truncated = options.copyWith(
+          precision: const CompactPrecision.significant(maximum: 3),
+          rounding: CompactRounding.towardZero,
+        );
         expect(compactFormat(almost, options: truncated), endsWith(' ${units[index - 1].$2}'));
       }
     }
@@ -57,7 +73,16 @@ void main() {
         ),
         '0 $ukrainian',
       );
-      expect(compactFormat(0, options: options.copyWith(explicitSign: true, precision: const CompactPrecision.fraction(minimum: 2, maximum: 2))), '+0.00 $english');
+      expect(
+        compactFormat(
+          0,
+          options: options.copyWith(
+            explicitSign: true,
+            precision: const CompactPrecision.fraction(minimum: 2, maximum: 2),
+          ),
+        ),
+        '+0.00 $english',
+      );
       expect(
         compactFormat(
           0,
@@ -80,11 +105,20 @@ void main() {
     expect(
       compactFormat(
         1250,
-        options: options.copyWith(precision: const CompactPrecision.fraction(maximum: 1), rounding: CompactRounding.halfEven),
+        options: options.copyWith(
+          precision: const CompactPrecision.fraction(maximum: 1),
+          rounding: CompactRounding.halfEven,
+        ),
       ),
       '1.2 kg',
     );
-    expect(compactFormat(1250, options: options.copyWith(precision: const CompactPrecision.fraction(minimum: 2, maximum: 2))), '1.25 kg');
+    expect(
+      compactFormat(
+        1250,
+        options: options.copyWith(precision: const CompactPrecision.fraction(minimum: 2, maximum: 2)),
+      ),
+      '1.25 kg',
+    );
     expect(compactFormat(BigInt.from(10).pow(400), options: options), '1${'0' * 394} t');
     expect(compactFormat(Decimal.parse('1e-400'), options: options), '0.${'0' * 393}1 µg');
   });

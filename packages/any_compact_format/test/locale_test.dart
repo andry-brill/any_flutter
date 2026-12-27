@@ -72,7 +72,17 @@ void main() {
       '1,5 КиБ',
     );
     final custom = pl.narrow(k: '', M: 'x', B: 'G', T: 'y');
-    expect(custom, pl.locale.copyWith(labels: {CompactLabel.thousand: '', CompactLabel.million: 'x', CompactLabel.billion: 'G', CompactLabel.trillion: 'y'}));
+    expect(
+      custom,
+      pl.locale.copyWith(
+        labels: {
+          CompactLabel.thousand: '',
+          CompactLabel.million: 'x',
+          CompactLabel.billion: 'G',
+          CompactLabel.trillion: 'y',
+        },
+      ),
+    );
     expect(
       compactFormat(
         1.5e9,
@@ -121,14 +131,20 @@ void main() {
       '1.5 custom',
     );
     final localized = options.copyWith(format: localizedCompact);
-    expect(compactFormat(1500, options: localized), compactFormat(1500, options: localized.copyWith(locale: uk.locale)));
+    expect(
+      compactFormat(1500, options: localized),
+      compactFormat(1500, options: localized.copyWith(locale: uk.locale)),
+    );
   });
 
   test('locale snapshots and equality are immutable and independent of map order', () {
     final values = {CompactLabel.byte: 'Б', CompactLabel.kilobyte: 'кБ'};
     final first = CompactLocale(locale: const Locale('uk'), labels: values);
     values.clear();
-    final equal = CompactLocale(locale: const Locale('uk'), labels: {CompactLabel.kilobyte: 'кБ', CompactLabel.byte: 'Б'});
+    final equal = CompactLocale(
+      locale: const Locale('uk'),
+      labels: {CompactLabel.kilobyte: 'кБ', CompactLabel.byte: 'Б'},
+    );
     expect(first, equal);
     expect(first.hashCode, equal.hashCode);
     expect(first.copyWith(), first);
@@ -192,7 +208,16 @@ void main() {
     const suffix = CompactLabel('custom.suffix');
     final locale = en.locale.copyWith(labels: {prefix: 'about', suffix: 'units'});
     final format = CompactFormatDefinition(
-      overrides: const [CompactInterval(from: CompactPower(power: 3), to: CompactPower(power: 9), scale: CompactPower(power: 3), prefixLabel: prefix, suffixLabel: suffix, separator: '\u00a0')],
+      overrides: const [
+        CompactInterval(
+          from: CompactPower(power: 3),
+          to: CompactPower(power: 9),
+          scale: CompactPower(power: 3),
+          prefixLabel: prefix,
+          suffixLabel: suffix,
+          separator: '\u00a0',
+        ),
+      ],
     );
     final split = format.copyWith(
       overrides: [const CompactInterval(from: CompactPower(power: 4), to: CompactPower(power: 5))],
@@ -208,7 +233,9 @@ void main() {
       '1 МБ',
     );
     final callback = CompactFormatDefinition(
-      overrides: [CompactInterval(suffixLabel: suffix, separator: ' ', formatter: (context) => '${context.defaultText}!')],
+      overrides: [
+        CompactInterval(suffixLabel: suffix, separator: ' ', formatter: (context) => '${context.defaultText}!'),
+      ],
     );
     expect(compactFormat(2, options: options.copyWith(format: callback)), '2 units!');
   });
@@ -234,7 +261,9 @@ void main() {
                     Builder(builder: (context) => Text(context.compactFormat(1500))),
                     CompactFormatText(
                       1500,
-                      options: CompactFormatOptions(locale: uk.locale.copyWith(labels: {CompactLabel.kilobyte: 'text'})),
+                      options: CompactFormatOptions(
+                        locale: uk.locale.copyWith(labels: {CompactLabel.kilobyte: 'text'}),
+                      ),
                     ),
                   ],
                 ),

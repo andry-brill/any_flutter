@@ -8,25 +8,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 Future<void> loadShowcaseFont() async {
-  final loader = FontLoader('Inter')
-    ..addFont(rootBundle.load('assets/fonts/Inter.ttf'));
+  final loader = FontLoader('Inter')..addFont(rootBundle.load('assets/fonts/Inter.ttf'));
   await loader.load();
-  final icons = FontLoader('MaterialIcons')
-    ..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
+  final icons = FontLoader('MaterialIcons')..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
   await icons.load();
   final cupertino = FontLoader('CupertinoIcons')
-    ..addFont(
-      rootBundle.load('packages/cupertino_icons/assets/CupertinoIcons.ttf'),
-    );
+    ..addFont(rootBundle.load('packages/cupertino_icons/assets/CupertinoIcons.ttf'));
   await cupertino.load();
 }
 
-Future<void> pumpDemo(
-  WidgetTester tester,
-  ShowcaseSettings settings, {
-  double width = 800,
-  Key? cardKey,
-}) async {
+Future<void> pumpDemo(WidgetTester tester, ShowcaseSettings settings, {double width = 800, Key? cardKey}) async {
   await tester.binding.setSurfaceSize(Size(width, 1600));
   addTearDown(() => tester.binding.setSurfaceSize(null));
   final store = ShowcaseStore()..update(settings);
@@ -38,9 +29,7 @@ Future<void> pumpDemo(
       theme: ThemeData(
         fontFamily: 'Inter',
         colorSchemeSeed: const Color(0xFF5061A7),
-        brightness: settings.appearance.dark
-            ? Brightness.dark
-            : Brightness.light,
+        brightness: settings.appearance.dark ? Brightness.dark : Brightness.light,
       ),
       home: Scaffold(
         body: SingleChildScrollView(

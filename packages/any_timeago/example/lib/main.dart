@@ -170,8 +170,7 @@ class _ExamplePage extends StatelessWidget {
         rows: <_ShowcaseRow>[
           _ShowcaseRow(
             shortcut: 'timeAgo(..., steps: TimeAgoSteps.precise)',
-            explanation:
-                'Includes seconds instead of rounding the interval to a minute.',
+            explanation: 'Includes seconds instead of rounding the interval to a minute.',
             result: TimeAgoText(
               time: now.subtract(const Duration(seconds: 45)),
               steps: TimeAgoSteps.precise,
@@ -179,8 +178,7 @@ class _ExamplePage extends StatelessWidget {
           ),
           _ShowcaseRow(
             shortcut: 'timeAgo(..., steps: TimeAgoSteps.fromMinuteNow)',
-            explanation:
-                'Uses the localized now label below the first rounded minute.',
+            explanation: 'Uses the localized now label below the first rounded minute.',
             result: TimeAgoText(
               time: now.subtract(const Duration(seconds: 20)),
               steps: TimeAgoSteps.fromMinuteNow,
@@ -188,8 +186,7 @@ class _ExamplePage extends StatelessWidget {
           ),
           _ShowcaseRow(
             shortcut: 'timeAgo(..., steps: twitter.steps)',
-            explanation:
-                'Switches older values from relative units to a localized '
+            explanation: 'Switches older values from relative units to a localized '
                 'calendar date.',
             result: TimeAgoText(
               time: DateTime(2020, 5, 20),
@@ -204,8 +201,7 @@ class _ExamplePage extends StatelessWidget {
           _ShowcaseRow(
             shortcut: 'timeAgo(..., steps: [TimeAgoStep.unit(..., '
                 'rounding: TimeAgoRounding.floor)])',
-            explanation:
-                'Counts only completed minutes in a 1-minute, 36-second '
+            explanation: 'Counts only completed minutes in a 1-minute, 36-second '
                 'interval.',
             result: TimeAgoText(
               time: oneMinute36SecondsAgo,
@@ -305,8 +301,7 @@ class _ExamplePage extends StatelessWidget {
           _ShowcaseRow(
             shortcut: 'timeAgoMulti(..., units: '
                 '[TimeAgoUnit.year, TimeAgoUnit.day])',
-            explanation:
-                'Decomposes the interval using only the requested units.',
+            explanation: 'Decomposes the interval using only the requested units.',
             result: TimeAgoText(
               time: oneYearAndFiveDaysAgo,
               multi: true,

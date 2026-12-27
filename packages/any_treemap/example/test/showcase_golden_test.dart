@@ -28,10 +28,7 @@ void main() {
   }
   Future<void> golden(WidgetTester tester, String name) async {
     expect(tester.takeException(), isNull);
-    await expectLater(
-      find.byKey(const ValueKey('golden')),
-      matchesGoldenFile('goldens/$name.png'),
-    );
+    await expectLater(find.byKey(const ValueKey('golden')), matchesGoldenFile('goldens/$name.png'));
   }
 
   for (final demo in Demo.values) {
@@ -59,38 +56,20 @@ void main() {
       });
     }
     testWidgets('${demo.name} dark', (tester) async {
-      await pumpDemo(
-        tester,
-        ShowcaseSettings(demo: demo, appearance: const Appearance(dark: true)),
-      );
+      await pumpDemo(tester, ShowcaseSettings(demo: demo, appearance: const Appearance(dark: true)));
       await golden(tester, '${demo.name}-dark');
     });
   }
-  for (final check in [
-    DataCheck.empty,
-    DataCheck.allZero,
-    DataCheck.multipleIssues,
-  ]) {
-    testWidgets('issue ${check.name} readable at narrow RTL 150%', (
-      tester,
-    ) async {
-      await pumpDemo(
-        tester,
-        ShowcaseSettings(
-          checks: Checks(data: check, rtl: true, largeText: true),
-        ),
-        width: 320,
-      );
+  for (final check in [DataCheck.empty, DataCheck.allZero, DataCheck.multipleIssues]) {
+    testWidgets('issue ${check.name} readable at narrow RTL 150%', (tester) async {
+      await pumpDemo(tester, ShowcaseSettings(checks: Checks(data: check, rtl: true, largeText: true)), width: 320);
       await golden(tester, 'check-${check.name}');
     });
   }
   testWidgets('original screenshot framing', (tester) async {
     await pumpDemo(
       tester,
-      const ShowcaseSettings(
-        demo: Demo.screenshot,
-        appearance: Appearance(gap: 16, radius: 16, labelPadding: 16),
-      ),
+      const ShowcaseSettings(demo: Demo.screenshot, appearance: Appearance(gap: 16, radius: 16, labelPadding: 16)),
       width: 672,
     );
     await golden(tester, 'screenshot-original');
@@ -107,8 +86,7 @@ void main() {
       final controller = chartOf(tester).controller!;
       controller.zoomTo('screenshot-blue');
       await tester.pumpAndSettle();
-      final aggregate = tilesOf(tester).snapshot.visibleNodes
-          .singleWhere((node) => node.isAggregate);
+      final aggregate = tilesOf(tester).snapshot.visibleNodes.singleWhere((node) => node.isAggregate);
       controller.revealAggregate(aggregate.key);
       await tester.pumpAndSettle();
       await golden(tester, 'screenshot-other-${design.name}');
@@ -122,10 +100,7 @@ void main() {
   });
   for (final levels in [SpendingLevels.one, SpendingLevels.all]) {
     testWidgets('Spending ${levels.name} levels', (tester) async {
-      await pumpDemo(
-        tester,
-        ShowcaseSettings(spending: SpendingOptions(levels: levels)),
-      );
+      await pumpDemo(tester, ShowcaseSettings(spending: SpendingOptions(levels: levels)));
       await golden(tester, 'spending-levels-${levels.name}');
     });
   }
@@ -152,19 +127,13 @@ void main() {
       tester,
       const ShowcaseSettings(
         demo: Demo.storage,
-        storage: StorageOptions(
-          smallItems: SmallItems.hide,
-          sizing: ChartSizing.fixedHeight,
-          separateHidden: true,
-        ),
+        storage: StorageOptions(smallItems: SmallItems.hide, sizing: ChartSizing.fixedHeight, separateHidden: true),
       ),
       width: 600,
     );
     await golden(tester, 'storage-hidden');
   });
-  testWidgets('all-hidden message with breadcrumbs and hidden items', (
-    tester,
-  ) async {
+  testWidgets('all-hidden message with breadcrumbs and hidden items', (tester) async {
     await pumpDemo(
       tester,
       const ShowcaseSettings(

@@ -18,8 +18,9 @@ class CompactPrecision {
   const CompactPrecision.fraction({this.minimum = 0, required this.maximum}) : isSignificant = false;
 
   /// Retains the precision mode and replaces the requested bounds.
-  CompactPrecision copyWith({int? minimum, int? maximum}) =>
-      isSignificant ? CompactPrecision.significant(minimum: minimum ?? this.minimum, maximum: maximum ?? this.maximum) : CompactPrecision.fraction(minimum: minimum ?? this.minimum, maximum: maximum ?? this.maximum);
+  CompactPrecision copyWith({int? minimum, int? maximum}) => isSignificant
+      ? CompactPrecision.significant(minimum: minimum ?? this.minimum, maximum: maximum ?? this.maximum)
+      : CompactPrecision.fraction(minimum: minimum ?? this.minimum, maximum: maximum ?? this.maximum);
 
   /// Rejects invalid configurations in release builds too.
   void validate() {
@@ -31,7 +32,11 @@ class CompactPrecision {
   }
 
   @override
-  bool operator ==(Object other) => other is CompactPrecision && isSignificant == other.isSignificant && minimum == other.minimum && maximum == other.maximum;
+  bool operator ==(Object other) =>
+      other is CompactPrecision &&
+      isSignificant == other.isSignificant &&
+      minimum == other.minimum &&
+      maximum == other.maximum;
   @override
   int get hashCode => Object.hash(isSignificant, minimum, maximum);
 }
@@ -57,8 +62,20 @@ class CompactFormatOptions {
   /// available inside this callback without invoking the fallback again.
   CompactFormatter get fallbackFormatter => _fallbackFormatter ?? defaultFallbackFormatter;
 
-  const CompactFormatOptions({this.locale, this.format, this.precision, this.explicitSign, this.rounding, this._fallbackFormatter});
-  static final defaults = CompactFormatOptions(locale: en.locale, format: localizedCompact, explicitSign: false, rounding: CompactRounding.halfAwayFromZero);
+  const CompactFormatOptions({
+    this.locale,
+    this.format,
+    this.precision,
+    this.explicitSign,
+    this.rounding,
+    this._fallbackFormatter,
+  });
+  static final defaults = CompactFormatOptions(
+    locale: en.locale,
+    format: localizedCompact,
+    explicitSign: false,
+    rounding: CompactRounding.halfAwayFromZero,
+  );
 
   CompactFormatOptions merge(CompactFormatOptions? overrides) => CompactFormatOptions(
     locale: overrides?.locale ?? locale,
@@ -70,17 +87,32 @@ class CompactFormatOptions {
   );
 
   /// Omitted fields are retained; explicit null clears a local override.
-  CompactFormatOptions copyWith({Object? locale = _keep, Object? format = _keep, Object? precision = _keep, Object? explicitSign = _keep, Object? rounding = _keep, Object? fallbackFormatter = _keep}) => CompactFormatOptions(
+  CompactFormatOptions copyWith({
+    Object? locale = _keep,
+    Object? format = _keep,
+    Object? precision = _keep,
+    Object? explicitSign = _keep,
+    Object? rounding = _keep,
+    Object? fallbackFormatter = _keep,
+  }) => CompactFormatOptions(
     locale: identical(locale, _keep) ? this.locale : locale as CompactLocale?,
     format: identical(format, _keep) ? this.format : format as CompactFormatDefinition?,
     precision: identical(precision, _keep) ? this.precision : precision as CompactPrecision?,
     explicitSign: identical(explicitSign, _keep) ? this.explicitSign : explicitSign as bool?,
     rounding: identical(rounding, _keep) ? this.rounding : rounding as CompactRounding?,
-    fallbackFormatter: identical(fallbackFormatter, _keep) ? _fallbackFormatter : fallbackFormatter as CompactFormatter?,
+    fallbackFormatter: identical(fallbackFormatter, _keep)
+        ? _fallbackFormatter
+        : fallbackFormatter as CompactFormatter?,
   );
   @override
   bool operator ==(Object other) =>
-      other is CompactFormatOptions && locale == other.locale && format == other.format && precision == other.precision && explicitSign == other.explicitSign && rounding == other.rounding && _fallbackFormatter == other._fallbackFormatter;
+      other is CompactFormatOptions &&
+      locale == other.locale &&
+      format == other.format &&
+      precision == other.precision &&
+      explicitSign == other.explicitSign &&
+      rounding == other.rounding &&
+      _fallbackFormatter == other._fallbackFormatter;
   @override
   int get hashCode => Object.hash(locale, format, precision, explicitSign, rounding, _fallbackFormatter);
 }

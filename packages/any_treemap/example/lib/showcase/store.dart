@@ -22,22 +22,15 @@ class ShowcaseStore extends ChangeNotifier {
   (Demo, int, DataCheck)? _dataKey;
   TreemapData<String>? _data;
   TreemapData<String> get data {
-    final key = (
-      settings.demo,
-      settings.demo == Demo.sales ? settings.sales.period : 0,
-      settings.checks.data,
-    );
+    final key = (settings.demo, settings.demo == Demo.sales ? settings.sales.period : 0, settings.checks.data);
     if (_dataKey != key) {
-      _data = TreemapNormalizer.prepare(
-        applyDataCheck(demoSource(key.$1, period: key.$2), key.$3),
-      );
+      _data = TreemapNormalizer.prepare(applyDataCheck(demoSource(key.$1, period: key.$2), key.$3));
       _dataKey = key;
     }
     return _data!;
   }
 
-  ShowcaseLocation get location =>
-      ShowcaseLocation(settings, base, notice: notice);
+  ShowcaseLocation get location => ShowcaseLocation(settings, base, notice: notice);
   void update(ShowcaseSettings value) {
     if (value.demo != settings.demo || value.checks != settings.checks) {
       resetGeneration++;
@@ -58,16 +51,10 @@ class ShowcaseStore extends ChangeNotifier {
     // Only the active demo is in a URL. Keep other session preferences.
     final incoming = location.settings;
     settings = incoming.copyWith(
-      spending: incoming.demo == Demo.spending
-          ? incoming.spending
-          : settings.spending,
+      spending: incoming.demo == Demo.spending ? incoming.spending : settings.spending,
       sales: incoming.demo == Demo.sales ? incoming.sales : settings.sales,
-      storage: incoming.demo == Demo.storage
-          ? incoming.storage
-          : settings.storage,
-      screenshot: incoming.demo == Demo.screenshot
-          ? incoming.screenshot
-          : settings.screenshot,
+      storage: incoming.demo == Demo.storage ? incoming.storage : settings.storage,
+      screenshot: incoming.demo == Demo.screenshot ? incoming.screenshot : settings.screenshot,
     );
     base = location.base;
     notice = location.notice;

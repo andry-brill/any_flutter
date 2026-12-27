@@ -13,10 +13,8 @@ BoxDecoration wave(double depth, {double align = -1}) => BoxDecoration(
         corners: const RoundedCorner(radius: 16),
         sides: Side(width: 3, align: align, color: const Color(0xff000000)),
         profiles: BoxBorderProfiles(
-          horizontal: WaveProfile(
-              count: 7, depth: depth, startClearance: 16, endClearance: 16),
-          vertical: WaveProfile(
-              count: 3, depth: depth, startClearance: 16, endClearance: 16),
+          horizontal: WaveProfile(count: 7, depth: depth, startClearance: 16, endClearance: 16),
+          vertical: WaveProfile(count: 3, depth: depth, startClearance: 16, endClearance: 16),
         ),
       ),
     );
@@ -40,8 +38,7 @@ void main() {
         final start = c.start - c.frame.vertex;
         final middle = c.pointAt(.5) - c.frame.vertex;
         final end = c.end - c.frame.vertex;
-        double inward(Offset p) =>
-            p.dx * c.frame.nextNormal.dx + p.dy * c.frame.nextNormal.dy;
+        double inward(Offset p) => p.dx * c.frame.nextNormal.dx + p.dy * c.frame.nextNormal.dy;
         expect(inward(start), closeTo(0, 1e-8));
         expect(inward(end), closeTo(0, 1e-8));
         expect(inward(middle), closeTo(5, 1e-8));
@@ -55,14 +52,11 @@ void main() {
     for (var i = 0; i < corners.length; i++) {
       final next = corners[(i + 1) % corners.length];
       expect((corners[i].end - next.start).distance, lessThan(1e-8));
-      expect((corners[i].tangentAt(1) - next.tangentAt(0)).distance,
-          lessThan(1e-8));
+      expect((corners[i].tangentAt(1) - next.tangentAt(0)).distance, lessThan(1e-8));
     }
   });
 
-  test(
-      'wave boundaries follow normal offsets, including outer-to-zero continuation',
-      () {
+  test('wave boundaries follow normal offsets, including outer-to-zero continuation', () {
     final contour = wave(4, align: 0).buildContour(const Size(200, 100), null);
     for (var i = 0; i < contour.shapeCorners.length; i++) {
       final source = contour.shapeCorners[i];
@@ -71,20 +65,9 @@ void main() {
         final t = j / 20;
         final tangent = source.tangentAt(t);
         final inward = Offset(-tangent.dy, tangent.dx) * source.frame.winding;
-        expect(
-            (contour.innerCorners[i].pointAt(t) -
-                    source.pointAt(t) -
-                    inward * 1.5)
-                .distance,
-            lessThan(.001));
-        expect(
-            (contour.outerCorners[i].pointAt(t) -
-                    source.pointAt(t) +
-                    inward * 1.5)
-                .distance,
-            lessThan(.001));
-        expect((contour.zeroCorners[i].pointAt(t) - source.pointAt(t)).distance,
-            lessThan(.001));
+        expect((contour.innerCorners[i].pointAt(t) - source.pointAt(t) - inward * 1.5).distance, lessThan(.001));
+        expect((contour.outerCorners[i].pointAt(t) - source.pointAt(t) + inward * 1.5).distance, lessThan(.001));
+        expect((contour.zeroCorners[i].pointAt(t) - source.pointAt(t)).distance, lessThan(.001));
       }
     }
     expect(contour.regions(backgroundMerge: false).regions, isNotEmpty);
@@ -99,8 +82,7 @@ void main() {
         for (final d in [tween.lerp(t), nested.lerp(t)]) {
           final c = d.buildContour(size, null);
           expect(c.clipPath.getBounds(), Offset.zero & size);
-          expect(
-              c.pathFor(ShapeBase.outerBorder).getBounds(), Offset.zero & size);
+          expect(c.pathFor(ShapeBase.outerBorder).getBounds(), Offset.zero & size);
           expect(c.clipPath.contains(size.center(Offset.zero)), isTrue);
         }
       }
@@ -108,10 +90,7 @@ void main() {
   });
 
   test('shallow waves use circular fillets', () {
-    final source = wave(5)
-        .buildContour(const Size(200, 100), null)
-        .shapeCorners
-        .firstWhere((c) => c.frame.parallel);
+    final source = wave(5).buildContour(const Size(200, 100), null).shapeCorners.firstWhere((c) => c.frame.parallel);
     // Horizontal repeat width is (200 - 32) / 7 = 24; half-width is 12.
     // A tangent arc pair spanning 12 horizontally and 5 vertically has R=8.45.
     const radius = (12.0 * 12 + 5.0 * 5) / (4 * 5);
@@ -133,10 +112,7 @@ void main() {
         )),
       ));
       final c = d.buildContour(const Size(80, 100), null);
-      expect(
-          c.clipPath.getBounds(),
-          Rect.fromLTRB(
-              0, placement == EdgePlacement.inset ? 0 : -24, 80, 100));
+      expect(c.clipPath.getBounds(), Rect.fromLTRB(0, placement == EdgePlacement.inset ? 0 : -24, 80, 100));
       for (final corner in c.shapeCorners.where((c) => c.frame.parallel)) {
         var previousX = corner.start.dx;
         for (var i = 0; i <= 80; i++) {
@@ -163,46 +139,31 @@ void main() {
     ]) {
       expect(() => p.buildPoints(100, const Side()), throwsArgumentError);
     }
-    expect(const WaveProfile(count: 2, depth: 0).buildPoints(100, const Side()),
-        isEmpty);
-    expect(
-        const WaveProfile(count: 2, depth: 5, startClearance: 100)
-            .buildPoints(100, const Side()),
-        isEmpty);
-    expect(
-        WaveProfile(count: 2, depth: 5), const WaveProfile(count: 2, depth: 5));
-    expect(const WaveProfile(count: 2, depth: 5),
-        isNot(const WaveProfile(count: 2, depth: 6)));
+    expect(const WaveProfile(count: 2, depth: 0).buildPoints(100, const Side()), isEmpty);
+    expect(const WaveProfile(count: 2, depth: 5, startClearance: 100).buildPoints(100, const Side()), isEmpty);
+    expect(WaveProfile(count: 2, depth: 5), const WaveProfile(count: 2, depth: 5));
+    expect(const WaveProfile(count: 2, depth: 5), isNot(const WaveProfile(count: 2, depth: 6)));
     expect(
         const WaveProfile(
           count: 2,
           depth: 5,
         ),
-        isNot(const ZigZagProfile(
-            count: 2, depth: 5, corners: RoundedCorner.infinity())));
+        isNot(const ZigZagProfile(count: 2, depth: 5, corners: RoundedCorner.infinity())));
   });
 
   test('bounded wave shadow example paints the actual contour', () async {
-    final example = gallery
-        .examples()
-        .whereType<gallery.E>()
-        .singleWhere((e) => e.title == 'Bounded waves');
+    final example = gallery.examples().whereType<gallery.E>().singleWhere((e) => e.title == 'Bounded waves');
     final tween = DecorationTween(begin: example.begin, end: example.end);
     final recorder = ui.PictureRecorder();
-    final canvas = Canvas(recorder)
-      ..drawColor(const Color(0xfff4f9fb), BlendMode.src);
+    final canvas = Canvas(recorder)..drawColor(const Color(0xfff4f9fb), BlendMode.src);
     for (var col = 0; col < 3; col++) {
       final d = tween.lerp(col / 2);
       final painter = d.createBoxPainter();
-      painter.paint(
-          canvas,
-          Offset(30 + col * 250.0, 40),
-          const ImageConfiguration(
-              size: Size(200, 100), textDirection: TextDirection.ltr));
+      painter.paint(canvas, Offset(30 + col * 250.0, 40),
+          const ImageConfiguration(size: Size(200, 100), textDirection: TextDirection.ltr));
       painter.dispose();
       final contour = d.buildContour(const Size(200, 100), TextDirection.ltr);
-      expect(
-          contour.shadowPath.getBounds(), const Rect.fromLTWH(0, 0, 200, 100));
+      expect(contour.shadowPath.getBounds(), const Rect.fromLTWH(0, 0, 200, 100));
     }
     final picture = recorder.endRecording();
     final image = await picture.toImage(760, 190);

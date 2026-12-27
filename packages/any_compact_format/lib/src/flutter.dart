@@ -9,8 +9,11 @@ class CompactFormatProvider extends StatelessWidget {
   final CompactFormatOptions? options;
   final Widget child;
   const CompactFormatProvider({super.key, this.options, required this.child});
-  static CompactFormatOptions? maybeOf(BuildContext context) => context.dependOnInheritedWidgetOfExactType<_Scope>()?.options;
-  static CompactFormatOptions of(BuildContext context) => maybeOf(context) ?? (throw FlutterError('No CompactFormatProvider found. Supply options with a locale or add a provider.'));
+  static CompactFormatOptions? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_Scope>()?.options;
+  static CompactFormatOptions of(BuildContext context) =>
+      maybeOf(context) ??
+      (throw FlutterError('No CompactFormatProvider found. Supply options with a locale or add a provider.'));
   @override
   Widget build(BuildContext context) {
     final resolved = (maybeOf(context) ?? CompactFormatOptions.defaults).merge(options);
@@ -26,7 +29,10 @@ class _Scope extends InheritedWidget {
 }
 
 extension CompactFormatContext on BuildContext {
-  String compactFormat(Object value, {CompactFormatOptions? options}) => core.compactFormat(value, options: (CompactFormatProvider.maybeOf(this) ?? CompactFormatOptions.defaults).merge(options));
+  String compactFormat(Object value, {CompactFormatOptions? options}) => core.compactFormat(
+    value,
+    options: (CompactFormatProvider.maybeOf(this) ?? CompactFormatOptions.defaults).merge(options),
+  );
 }
 
 /// Ordinary Text presentation, with no currency labels, fitting or tooltips.

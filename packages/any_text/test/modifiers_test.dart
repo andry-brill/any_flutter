@@ -23,11 +23,23 @@ void main() {
     expect(custom.priority, text.ModifierPriority.content);
     expect(text.WhitespaceModifier.collapse.priority, text.ModifierPriority.normalization);
     expect(text.WhitespaceModifier.preserve.priority, text.ModifierPriority.normalization);
-    expect([text.ModifierPriority.normalization, text.ModifierPriority.content, text.ModifierPriority.typography, text.ModifierPriority.styling], [1000, 0, -1000, -2000]);
+    expect(
+      [
+        text.ModifierPriority.normalization,
+        text.ModifierPriority.content,
+        text.ModifierPriority.typography,
+        text.ModifierPriority.styling,
+      ],
+      [1000, 0, -1000, -2000],
+    );
   });
 
   test('built-in priorities control casing and padding and participate in equality', () {
-    const modifiers = [text.UppercaseModifier(priority: 10), text.PadModifier(minCharacters: 3, character: 'z', priority: -10), text.LowercaseModifier(priority: 20)];
+    const modifiers = [
+      text.UppercaseModifier(priority: 10),
+      text.PadModifier(minCharacters: 3, character: 'z', priority: -10),
+      text.LowercaseModifier(priority: 20),
+    ];
     expect(text.ModifierText.run(['Ok'], modifiers).text, 'zOKz');
     expect(modifiers[0], isNot(upper));
     expect(modifiers[1], isNot(const text.PadModifier(minCharacters: 3, character: 'z')));
@@ -42,8 +54,14 @@ void main() {
     expect(a.text, 'ZZOKZ');
     expect(b.text, 'zzOKz');
     expect(a.runAt(0), 'OK');
-    expect(text.ModifierText.run(['a'], [const text.PadModifier(minCharacters: 2, character: '👩🏽‍💻', end: 0)]).text, '👩🏽‍💻a');
-    expect(text.ModifierText.run(['a'], [const text.PadModifier(minCharacters: 2, character: '\u2009', start: 0)]).text, 'a\u2009');
+    expect(
+      text.ModifierText.run(['a'], [const text.PadModifier(minCharacters: 2, character: '👩🏽‍💻', end: 0)]).text,
+      '👩🏽‍💻a',
+    );
+    expect(
+      text.ModifierText.run(['a'], [const text.PadModifier(minCharacters: 2, character: '\u2009', start: 0)]).text,
+      'a\u2009',
+    );
     expect(text.ModifierText.run(['a'], [const text.PadModifier(minCharacters: 0)]).text, 'a');
     expect(text.PadModifier(minCharacters: 3, character: 'z', start: 2, end: 1), pad);
     expect(text.UppercaseModifier(), upper);
@@ -161,7 +179,13 @@ void main() {
     box.getDryLayout(const BoxConstraints(maxWidth: 120));
     expect(calls, ['·ONE ·', '· TWO·']);
     expect(find.semantics.byLabel('ONE    TWO'), findsOne);
-    await pumpText(tester, const text.Text(text.TextContent.stretched(text.TextContent.plain('ONE'), text.TextContent.plain('Two')), modifiers: [lower]));
+    await pumpText(
+      tester,
+      const text.Text(
+        text.TextContent.stretched(text.TextContent.plain('ONE'), text.TextContent.plain('Two')),
+        modifiers: [lower],
+      ),
+    );
     expect(find.semantics.byLabel('one  two'), findsOne);
   });
 

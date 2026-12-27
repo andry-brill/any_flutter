@@ -24,11 +24,16 @@ final class _DecimalDigits {
 
   factory _DecimalDigits.from(Object value) {
     if (value is BigInt) return _DecimalDigits(value, 0);
-    if (value is! Decimal && value is! num) throw ArgumentError.value(value, 'value', 'Expected num, Decimal or BigInt.');
+    if (value is! Decimal && value is! num) {
+      throw ArgumentError.value(value, 'value', 'Expected num, Decimal or BigInt.');
+    }
     if (value is num && !value.isFinite) throw ArgumentError.value(value, 'value', 'Expected a finite value.');
     final parts = value.toString().toLowerCase().split('e');
     final decimal = parts.first.split('.');
-    return _DecimalDigits(BigInt.parse(decimal.join()), (parts.length == 1 ? 0 : int.parse(parts.last)) - (decimal.length == 1 ? 0 : decimal.last.length));
+    return _DecimalDigits(
+      BigInt.parse(decimal.join()),
+      (parts.length == 1 ? 0 : int.parse(parts.last)) - (decimal.length == 1 ? 0 : decimal.last.length),
+    );
   }
 
   bool get isZero => coefficient == BigInt.zero;
@@ -36,13 +41,16 @@ final class _DecimalDigits {
   String get digits => coefficient.abs().toString();
   int get order => isZero ? 0 : digits.length - 1 + exponent;
   Decimal get decimal => Decimal.parse('${coefficient}e$exponent');
-  _DecimalDigits multiply(_DecimalDigits other) => _DecimalDigits(coefficient * other.coefficient, exponent + other.exponent);
+  _DecimalDigits multiply(_DecimalDigits other) =>
+      _DecimalDigits(coefficient * other.coefficient, exponent + other.exponent);
 
   int compareMagnitude(_DecimalDigits other) {
     if (isZero || other.isZero) return (isZero ? 0 : 1).compareTo(other.isZero ? 0 : 1);
     if (order != other.order) return order.compareTo(other.order);
     final common = math.min(exponent, other.exponent);
-    return (coefficient.abs() * BigInt.from(10).pow(exponent - common)).compareTo(other.coefficient.abs() * BigInt.from(10).pow(other.exponent - common));
+    return (coefficient.abs() * BigInt.from(10).pow(exponent - common)).compareTo(
+      other.coefficient.abs() * BigInt.from(10).pow(other.exponent - common),
+    );
   }
 
   _DecimalDigits round(CompactPrecision precision, CompactRounding mode) {
@@ -79,7 +87,9 @@ final class _DecimalDigits {
       whole = digits.substring(0, position);
       fraction = digits.substring(position);
     }
-    final minimumFraction = precision.isSignificant ? math.max(0, precision.minimum - (isZero ? 1 : order + 1)) : precision.minimum;
+    final minimumFraction = precision.isSignificant
+        ? math.max(0, precision.minimum - (isZero ? 1 : order + 1))
+        : precision.minimum;
     fraction = fraction.padRight(minimumFraction, '0');
     return '$whole${fraction.isEmpty ? '' : '.$fraction'}';
   }
@@ -93,7 +103,14 @@ final class _PreparedNumber {
   _DecimalDigits get magnitude => rounded.multiply(scale._decimal());
 }
 
-_PreparedNumber _prepare(_DecimalDigits original, CompactNotation notation, CompactPower fixedScale, String locale, CompactFormatOptions options, {CompactPrecision? defaultPrecision}) {
+_PreparedNumber _prepare(
+  _DecimalDigits original,
+  CompactNotation notation,
+  CompactPower fixedScale,
+  String locale,
+  CompactFormatOptions options, {
+  CompactPrecision? defaultPrecision,
+}) {
   notation.validate();
   final precision = options.precision ?? defaultPrecision ?? const CompactPrecision.significant(maximum: 3);
   final mode = options.rounding ?? CompactRounding.halfAwayFromZero;
@@ -110,13 +127,18 @@ _PreparedNumber _prepare(_DecimalDigits original, CompactNotation notation, Comp
   var ascii = rounded.ascii(precision);
   if (notation.compressesZeros && !rounded.isZero) ascii = _compressZeros(ascii, notation);
   var text = _localizeDecimal(ascii, rounded.isNegative, locale, options.explicitSign ?? false);
-  if (notation.isExponential && !rounded.isZero) text = '$text × 10${_script('${scale.power.toInt()}', CompactScript.superscript)}';
+  if (notation.isExponential && !rounded.isZero) {
+    text = '$text × 10${_script('${scale.power.toInt()}', CompactScript.superscript)}';
+  }
   return _PreparedNumber(rounded, scale, text);
 }
 
 String _script(String text, CompactScript script) {
   final digits = script == CompactScript.subscript ? '₀₁₂₃₄₅₆₇₈₉' : '⁰¹²³⁴⁵⁶⁷⁸⁹';
-  return text.split('').map((char) => char == '-' ? (script == CompactScript.subscript ? '₋' : '⁻') : digits[int.parse(char)]).join();
+  return text
+      .split('')
+      .map((char) => char == '-' ? (script == CompactScript.subscript ? '₋' : '⁻') : digits[int.parse(char)])
+      .join();
 }
 
 String _compressZeros(String ascii, CompactNotation notation) {
@@ -141,8 +163,14 @@ String _compressZeros(String ascii, CompactNotation notation) {
 String _localizeDecimal(String ascii, bool negative, String locale, bool explicitSign) {
   final formatter = NumberFormat.decimalPattern(locale);
   final zero = formatter.symbols.ZERO_DIGIT.runes.single;
-  final localized = String.fromCharCodes(ascii.runes.expand((code) => code == 46 ? formatter.symbols.DECIMAL_SEP.runes : [code >= 48 && code <= 57 ? zero + code - 48 : code]));
-  final prefix = negative ? formatter.negativePrefix : '${explicitSign ? formatter.symbols.PLUS_SIGN : ''}${formatter.positivePrefix}';
+  final localized = String.fromCharCodes(
+    ascii.runes.expand(
+      (code) => code == 46 ? formatter.symbols.DECIMAL_SEP.runes : [code >= 48 && code <= 57 ? zero + code - 48 : code],
+    ),
+  );
+  final prefix = negative
+      ? formatter.negativePrefix
+      : '${explicitSign ? formatter.symbols.PLUS_SIGN : ''}${formatter.positivePrefix}';
   return '$prefix$localized${negative ? formatter.negativeSuffix : formatter.positiveSuffix}';
 }
 
@@ -182,9 +210,30 @@ String _formatLocaleCompact(_DecimalDigits original, String locale, CompactForma
     // beyond safe operand precision/range; numeric rendering stays exact.
     final pluralValue = num.tryParse('${result.rounded.coefficient}e${result.rounded.exponent}');
     final fractionDigits = ascii.contains('.') ? ascii.split('.').last.length : 0;
-    final safePlural = fractionDigits <= 15 && pluralValue != null && pluralValue.isFinite && pluralValue.abs() * math.pow(10, fractionDigits) <= 9007199254740991;
-    final category = !safePlural ? 'other' : Intl.pluralLogic(pluralValue.abs(), locale: locale, precision: fractionDigits, useExplicitNumberCases: false, zero: 'zero', one: 'one', two: 'two', few: 'few', many: 'many', other: 'other');
-    final selected = (!result.rounded.isNegative ? variants[ascii] : null) ?? variants[category] ?? (category == 'two' ? variants['few'] : null) ?? pattern;
+    final safePlural =
+        fractionDigits <= 15 &&
+        pluralValue != null &&
+        pluralValue.isFinite &&
+        pluralValue.abs() * math.pow(10, fractionDigits) <= 9007199254740991;
+    final category = !safePlural
+        ? 'other'
+        : Intl.pluralLogic(
+            pluralValue.abs(),
+            locale: locale,
+            precision: fractionDigits,
+            useExplicitNumberCases: false,
+            zero: 'zero',
+            one: 'one',
+            two: 'two',
+            few: 'few',
+            many: 'many',
+            other: 'other',
+          );
+    final selected =
+        (!result.rounded.isNegative ? variants[ascii] : null) ??
+        variants[category] ??
+        (category == 'two' ? variants['few'] : null) ??
+        pattern;
     if (!selected.contains('0')) {
       final sign = _localizeDecimal('', result.rounded.isNegative, locale, options.explicitSign ?? false);
       return '$sign${selected.replaceAll("'", '')}';
@@ -195,7 +244,9 @@ String _formatLocaleCompact(_DecimalDigits original, String locale, CompactForma
     final explicitNegative = result.rounded.isNegative && signedPatterns.length > 1;
     final selectedPattern = explicitNegative ? signedPatterns[1] : signedPatterns.first;
     final match = RegExp(r'([^0]*)(0+)(.*)').firstMatch(selectedPattern)!;
-    final sign = explicitNegative ? '' : _localizeDecimal('', result.rounded.isNegative, locale, options.explicitSign ?? false);
+    final sign = explicitNegative
+        ? ''
+        : _localizeDecimal('', result.rounded.isNegative, locale, options.explicitSign ?? false);
     return '$sign${match.group(1)}${_localizeDecimal(ascii, false, locale, false)}${match.group(3)}';
   }
 }

@@ -22,14 +22,23 @@ class Wrap extends StatefulWidget {
        assert(overflowBuilder == null || maxRuns != null);
 
   /// Fills the bounded width. Empty columns retain their shares in the last row.
-  const Wrap.columns({super.key, required int columns, this.children = const [], this.spacing = 0, this.runSpacing = 0, this.crossAxisAlignment = CrossAxisAlignment.center, this.textDirection, this.textBaseline, this.clipBehavior = Clip.none})
-    : assert(columns > 0),
-      columns = columns,
-      gapBetween = null,
-      maxRuns = null,
-      expanded = false,
-      overflowBuilder = null,
-      onVisibleLayoutChanged = null;
+  const Wrap.columns({
+    super.key,
+    required int columns,
+    this.children = const [],
+    this.spacing = 0,
+    this.runSpacing = 0,
+    this.crossAxisAlignment = CrossAxisAlignment.center,
+    this.textDirection,
+    this.textBaseline,
+    this.clipBehavior = Clip.none,
+  }) : assert(columns > 0),
+       columns = columns,
+       gapBetween = null,
+       maxRuns = null,
+       expanded = false,
+       overflowBuilder = null,
+       onVisibleLayoutChanged = null;
 
   final List<Widget> children;
   final int? columns;
@@ -71,7 +80,9 @@ class _WrapState extends State<Wrap> {
     _measuredWidths.clear();
     _reserved = 0;
     if (!_collapsible || widget.expanded || widget.maxRuns == null) _visible = widget.children.length;
-    if (oldWidget.children.length != widget.children.length || oldWidget.expanded != widget.expanded) _hidden = widget.children.isEmpty ? 0 : 1;
+    if (oldWidget.children.length != widget.children.length || oldWidget.expanded != widget.expanded) {
+      _hidden = widget.children.isEmpty ? 0 : 1;
+    }
   }
 
   // Layout can run multiple times before paint. Only the last allocation
@@ -92,7 +103,8 @@ class _WrapState extends State<Wrap> {
       // one more child from fitting. Probe the smaller count once.
       final retry = grew && count > 1 && count == _hidden;
       final nextCount = retry ? count - 1 : count;
-      final labelChanged = widget.overflowBuilder != null && layout.collapsible && !widget.expanded && nextCount != _hidden;
+      final labelChanged =
+          widget.overflowBuilder != null && layout.collapsible && !widget.expanded && nextCount != _hidden;
       if (labelChanged) {
         final action = layout.runs.last.children.last;
         if (retry) {
@@ -107,7 +119,8 @@ class _WrapState extends State<Wrap> {
       } else {
         _measuredWidths.clear();
       }
-      if (widget.maxRuns != null && (labelChanged || _visible != layout.visibleCount || _collapsible != layout.collapsible)) {
+      if (widget.maxRuns != null &&
+          (labelChanged || _visible != layout.visibleCount || _collapsible != layout.collapsible)) {
         setState(() {
           _visible = layout.visibleCount;
           _hidden = nextCount;
@@ -126,7 +139,15 @@ class _WrapState extends State<Wrap> {
   Widget build(BuildContext context) {
     final builder = widget.overflowBuilder;
     final limited = widget.maxRuns != null;
-    final style = WrapStyle(columns: widget.columns, direction: _direction(context, widget.textDirection), gap: widget.spacing, runGap: widget.runSpacing, align: _cross(widget.crossAxisAlignment), maxRuns: widget.maxRuns, expanded: widget.expanded);
+    final style = WrapStyle(
+      columns: widget.columns,
+      direction: _direction(context, widget.textDirection),
+      gap: widget.spacing,
+      runGap: widget.runSpacing,
+      align: _cross(widget.crossAxisAlignment),
+      maxRuns: widget.maxRuns,
+      expanded: widget.expanded,
+    );
     return _Layout(
       style: style,
       expandWidth: false,
@@ -138,7 +159,12 @@ class _WrapState extends State<Wrap> {
       children: !limited
           ? widget.children
           : [
-              for (final (index, child) in widget.children.indexed) ExcludeFocus(key: child.key == null ? null : ValueKey(child.key), excluding: !widget.expanded && index >= _visible, child: child),
+              for (final (index, child) in widget.children.indexed)
+                ExcludeFocus(
+                  key: child.key == null ? null : ValueKey(child.key),
+                  excluding: !widget.expanded && index >= _visible,
+                  child: child,
+                ),
               if (builder != null)
                 WrapItem._overflow(
                   child: ExcludeFocus(
@@ -157,8 +183,15 @@ class _WrapState extends State<Wrap> {
 /// A child of [Wrap.columns]. [flex] weights the first column and each
 /// remaining column in the span contributes one additional unit.
 class WrapItem extends _Metadata {
-  const WrapItem({super.key, required super.child, this.span = 1, this.flex = 1}) : assert(span > 0), assert(flex > 0 && flex < double.infinity), _overflow = false;
-  const WrapItem._overflow({required super.child}) : span = 1, flex = 1, _overflow = true, super(key: const ValueKey(#wrapOverflow));
+  const WrapItem({super.key, required super.child, this.span = 1, this.flex = 1})
+    : assert(span > 0),
+      assert(flex > 0 && flex < double.infinity),
+      _overflow = false;
+  const WrapItem._overflow({required super.child})
+    : span = 1,
+      flex = 1,
+      _overflow = true,
+      super(key: const ValueKey(#wrapOverflow));
   final int span;
   final double flex;
   final bool _overflow;

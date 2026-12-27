@@ -52,8 +52,7 @@ List<Point> fixture600() {
           side: Side(width: widths[i], align: aligns[i])));
 }
 
-List<Point> reversePoints(List<Point> points) =>
-    List.generate(points.length, (i) {
+List<Point> reversePoints(List<Point> points) => List.generate(points.length, (i) {
       final old = points.length - 1 - i, p = points[old];
       return Point(
           point: p.point,
@@ -118,86 +117,16 @@ List<Point> fixture80() {
 // failed in PathOps despite every individual swept region being finite.
 List<Point> fixture280() {
   const data = [
-    (
-      42.361197495625504,
-      96.95390499363538,
-      21.927804833300286,
-      11.948849226438355,
-      5.841067454657257,
-      1.0
-    ),
-    (
-      94.09809185623897,
-      43.816306968129496,
-      12.637669449280864,
-      15.124249004224248,
-      8.933967007388135,
-      -1.0
-    ),
-    (
-      167.18761509179456,
-      31.23727062981284,
-      4.945049256292751,
-      2.1378199658187533,
-      2.159353670345155,
-      0.0
-    ),
-    (
-      233.7120535478353,
-      64.02156031420228,
-      19.915093280174485,
-      24.114674453011308,
-      10.24893405458722,
-      -0.5
-    ),
-    (
-      268.26133281665415,
-      129.6466916588836,
-      3.9510731244515203,
-      7.104900945902699,
-      7.517890745214843,
-      0.5
-    ),
-    (
-      257.6388025043745,
-      203.04609500636465,
-      20.107286824710577,
-      7.453981776239218,
-      7.317501298649873,
-      -1.0
-    ),
-    (
-      205.90190814376106,
-      256.18369303187046,
-      9.683018909843899,
-      10.875163387966598,
-      1.169810307494381,
-      0.5
-    ),
-    (
-      132.81238490820544,
-      268.7627293701872,
-      4.758029752064525,
-      25.685906858072375,
-      10.79049048910016,
-      -0.5
-    ),
-    (
-      66.28794645216473,
-      235.97843968579775,
-      10.225672778522387,
-      25.14899888333571,
-      10.825875831019701,
-      0.5
-    ),
-    (
-      31.73866718334584,
-      170.35330834111642,
-      22.4793974886234,
-      10.177962927298871,
-      0.26519120879656954,
-      0.0
-    ),
+    (42.361197495625504, 96.95390499363538, 21.927804833300286, 11.948849226438355, 5.841067454657257, 1.0),
+    (94.09809185623897, 43.816306968129496, 12.637669449280864, 15.124249004224248, 8.933967007388135, -1.0),
+    (167.18761509179456, 31.23727062981284, 4.945049256292751, 2.1378199658187533, 2.159353670345155, 0.0),
+    (233.7120535478353, 64.02156031420228, 19.915093280174485, 24.114674453011308, 10.24893405458722, -0.5),
+    (268.26133281665415, 129.6466916588836, 3.9510731244515203, 7.104900945902699, 7.517890745214843, 0.5),
+    (257.6388025043745, 203.04609500636465, 20.107286824710577, 7.453981776239218, 7.317501298649873, -1.0),
+    (205.90190814376106, 256.18369303187046, 9.683018909843899, 10.875163387966598, 1.169810307494381, 0.5),
+    (132.81238490820544, 268.7627293701872, 4.758029752064525, 25.685906858072375, 10.79049048910016, -0.5),
+    (66.28794645216473, 235.97843968579775, 10.225672778522387, 25.14899888333571, 10.825875831019701, 0.5),
+    (31.73866718334584, 170.35330834111642, 22.4793974886234, 10.177962927298871, 0.26519120879656954, 0.0),
   ];
   return List.generate(data.length, (i) {
     final d = data[i];
@@ -214,8 +143,7 @@ List<Point> fixture280() {
 }
 
 void main() {
-  test('generated 280: coincident sweep subtraction preserves the interior',
-      () {
+  test('generated 280: coincident sweep subtraction preserves the interior', () {
     final forward = contour(fixture280());
     final reverse = contour(reversePoints(fixture280()));
     for (final c in [forward, reverse]) {
@@ -229,22 +157,18 @@ void main() {
           final p = Offset(x, y);
           if (inner.contains(p)) expect(shape.contains(p), isTrue);
           if (shape.contains(p)) expect(outer.contains(p), isTrue);
-          expect(inner.contains(p),
-              forward.pathFor(ShapeBase.innerBorder).contains(p));
+          expect(inner.contains(p), forward.pathFor(ShapeBase.innerBorder).contains(p));
         }
       }
     }
   });
-  test(
-      'generated 80: folded elliptical offset can be assembled in either winding',
-      () {
+  test('generated 80: folded elliptical offset can be assembled in either winding', () {
     for (final points in [fixture80(), reversePoints(fixture80())]) {
       final c = contour(points);
       for (final base in ShapeBase.values) {
         expect(c.pathFor(base).getBounds().isFinite, isTrue);
       }
-      final outer = c.pathFor(ShapeBase.outerBorder),
-          inner = c.pathFor(ShapeBase.innerBorder);
+      final outer = c.pathFor(ShapeBase.outerBorder), inner = c.pathFor(ShapeBase.innerBorder);
       for (var x = 0.37; x < 300; x += 5) {
         for (var y = 0.73; y < 300; y += 5) {
           final point = Offset(x, y);
@@ -256,9 +180,7 @@ void main() {
   });
   test('generated 600: outer assembly retains source in either winding', () {
     for (final points in [fixture600(), reversePoints(fixture600())]) {
-      final c = contour(points),
-          shape = c.pathFor(ShapeBase.shapeBorder),
-          outer = c.pathFor(ShapeBase.outerBorder);
+      final c = contour(points), shape = c.pathFor(ShapeBase.shapeBorder), outer = c.pathFor(ShapeBase.outerBorder);
       const point = Offset(81.28755287760812, 102.71432712837196);
       expect(shape.contains(point), isTrue);
       expect(outer.contains(point), isTrue);

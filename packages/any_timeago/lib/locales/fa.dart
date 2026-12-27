@@ -28,24 +28,15 @@ const _localeName = 'fa';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'اکنون', past: '{0} ثانیه پیش', future: '{0} ثانیه بعد'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'همین دقیقه', past: '{0} دقیقه پیش', future: '{0} دقیقه بعد'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'همین ساعت', past: '{0} ساعت پیش', future: '{0} ساعت بعد'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'امروز', past: '{0} روز پیش', future: '{0} روز دیگر'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'این هفته', past: '{0} هفته پیش', future: '{0} هفته بعد'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'این ماه', past: '{0} ماه پیش', future: '{0} ماه بعد'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'سه‌ماههٔ کنونی',
-        past: '{0} سه‌ماههٔ پیش',
-        future: '{0} سه‌ماههٔ بعد'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'امسال', past: '{0} سال پیش', future: '{0} سال بعد'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'اکنون', past: '{0} ثانیه پیش', future: '{0} ثانیه بعد'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'همین دقیقه', past: '{0} دقیقه پیش', future: '{0} دقیقه بعد'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'همین ساعت', past: '{0} ساعت پیش', future: '{0} ساعت بعد'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'امروز', past: '{0} روز پیش', future: '{0} روز دیگر'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'این هفته', past: '{0} هفته پیش', future: '{0} هفته بعد'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'این ماه', past: '{0} ماه پیش', future: '{0} ماه بعد'),
+    quarter:
+        TimeAgoRelativeUnitLabels.same(current: 'سه‌ماههٔ کنونی', past: '{0} سه‌ماههٔ پیش', future: '{0} سه‌ماههٔ بعد'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'امسال', past: '{0} سال پیش', future: '{0} سال بعد'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} ثانیه'),
@@ -82,24 +73,15 @@ const _shortNarrowUnits = TimeAgoUnitLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'اکنون', past: '{0} ثانیه پیش', future: '{0} ثانیه بعد'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'همین دقیقه', past: '{0} دقیقه پیش', future: '{0} دقیقه بعد'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'همین ساعت', past: '{0} ساعت پیش', future: '{0} ساعت بعد'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'امروز', past: '{0} روز پیش', future: '{0} روز دیگر'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'این هفته', past: '{0} هفته پیش', future: '{0} هفته بعد'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'این ماه', past: '{0} ماه پیش', future: '{0} ماه بعد'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'سه‌ماههٔ کنونی',
-        past: '{0} سه‌ماههٔ پیش',
-        future: '{0} سه‌ماههٔ بعد'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'امسال', past: '{0} سال پیش', future: '{0} سال بعد'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'اکنون', past: '{0} ثانیه پیش', future: '{0} ثانیه بعد'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'همین دقیقه', past: '{0} دقیقه پیش', future: '{0} دقیقه بعد'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'همین ساعت', past: '{0} ساعت پیش', future: '{0} ساعت بعد'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'امروز', past: '{0} روز پیش', future: '{0} روز دیگر'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'این هفته', past: '{0} هفته پیش', future: '{0} هفته بعد'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'این ماه', past: '{0} ماه پیش', future: '{0} ماه بعد'),
+    quarter:
+        TimeAgoRelativeUnitLabels.same(current: 'سه‌ماههٔ کنونی', past: '{0} سه‌ماههٔ پیش', future: '{0} سه‌ماههٔ بعد'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'امسال', past: '{0} سال پیش', future: '{0} سال بعد'),
   ),
   units: _shortNarrowUnits,
   list: TimeAgoListPatterns(
@@ -116,24 +98,15 @@ const _short = TimeAgoFormatLabels(
 
 const _narrow = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'اکنون', past: '{0} ثانیه پیش', future: '{0} ثانیه بعد'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'همین دقیقه', past: '{0} دقیقه پیش', future: '{0} دقیقه بعد'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'همین ساعت', past: '{0} ساعت پیش', future: '{0} ساعت بعد'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'امروز', past: '{0} روز پیش', future: '{0} روز بعد'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'این هفته', past: '{0} هفته پیش', future: '{0} هفته بعد'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'این ماه', past: '{0} ماه پیش', future: '{0} ماه بعد'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'سه‌ماههٔ کنونی',
-        past: '{0} سه‌ماههٔ پیش',
-        future: '{0} سه‌ماههٔ بعد'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'امسال', past: '{0} سال پیش', future: '{0} سال بعد'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'اکنون', past: '{0} ثانیه پیش', future: '{0} ثانیه بعد'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'همین دقیقه', past: '{0} دقیقه پیش', future: '{0} دقیقه بعد'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'همین ساعت', past: '{0} ساعت پیش', future: '{0} ساعت بعد'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'امروز', past: '{0} روز پیش', future: '{0} روز بعد'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'این هفته', past: '{0} هفته پیش', future: '{0} هفته بعد'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'این ماه', past: '{0} ماه پیش', future: '{0} ماه بعد'),
+    quarter:
+        TimeAgoRelativeUnitLabels.same(current: 'سه‌ماههٔ کنونی', past: '{0} سه‌ماههٔ پیش', future: '{0} سه‌ماههٔ بعد'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'امسال', past: '{0} سال پیش', future: '{0} سال بعد'),
   ),
   units: _shortNarrowUnits,
   list: TimeAgoListPatterns(

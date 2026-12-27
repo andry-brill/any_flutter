@@ -10,7 +10,6 @@ import '../interfaces/data_point_style.dart';
 import '../interfaces/lerp.dart';
 import '../interfaces/thickness.dart';
 
-
 typedef DataPoints = List<DataPoint>;
 
 const _dataPointKeyNotProvided = Object();
@@ -18,7 +17,6 @@ const _dataPointKeyNotProvided = Object();
 /// A single data point with x, y coordinates and optional style
 /// DataPoint could be used as interface if needed
 class DataPoint implements ILerpTo<DataPoint> {
-
   /// Offset by X
   final double x;
 
@@ -39,16 +37,17 @@ class DataPoint implements ILerpTo<DataPoint> {
 
   final DataPointDataMap data;
 
-  const DataPoint({
-    required this.x,
-    this.key,
-    this.y = 0.0,
-    required this.dy,
-    this.z = 0.0,
-    this.data = const {},
-    /// Can be used in case need in snap function
-    double? fy
-  }) : fy = fy ?? (y + dy);
+  const DataPoint(
+      {required this.x,
+      this.key,
+      this.y = 0.0,
+      required this.dy,
+      this.z = 0.0,
+      this.data = const {},
+
+      /// Can be used in case need in snap function
+      double? fy})
+      : fy = fy ?? (y + dy);
 
   DataPoint copyWith({
     double? x,
@@ -59,26 +58,26 @@ class DataPoint implements ILerpTo<DataPoint> {
     double? z,
     double? fy,
     DataPointDataMap? data,
-  }) => DataPoint(
-    x: x ?? this.x,
-    key: identical(key, _dataPointKeyNotProvided) ? this.key : key,
-    y: y ?? this.y,
-    dy: dy ?? this.dy,
-    z: z ?? this.z,
-    fy: fy, // NB! Must be without ?? this.fy,
-    data: data != null ? this.data.copyWith(data) : this.data,
-  );
+  }) =>
+      DataPoint(
+        x: x ?? this.x,
+        key: identical(key, _dataPointKeyNotProvided) ? this.key : key,
+        y: y ?? this.y,
+        dy: dy ?? this.dy,
+        z: z ?? this.z,
+        fy: fy, // NB! Must be without ?? this.fy,
+        data: data != null ? this.data.copyWith(data) : this.data,
+      );
 
   @override
   DataPoint lerpTo(DataPoint next, double t) {
     return DataPoint(
-      x: lerpDouble(x, next.x, t) ?? next.x,
-      key: t <= 0.0 ? key : next.key,
-      y: lerpDouble(y, next.y, t) ?? next.y,
-      dy: lerpDouble(dy, next.dy, t) ?? next.dy,
-      z: lerpDouble(z, next.z, t) ?? next.z,
-      data: data.lerpTo(next.data, t)
-    );
+        x: lerpDouble(x, next.x, t) ?? next.x,
+        key: t <= 0.0 ? key : next.key,
+        y: lerpDouble(y, next.y, t) ?? next.y,
+        dy: lerpDouble(dy, next.dy, t) ?? next.dy,
+        z: lerpDouble(z, next.z, t) ?? next.z,
+        data: data.lerpTo(next.data, t));
   }
 
   @override
@@ -87,7 +86,6 @@ class DataPoint implements ILerpTo<DataPoint> {
     if (other is! DataPoint) return false;
 
     if (data.isNotEmpty || other.data.isNotEmpty) {
-
       if (data.length != other.data.length) return false;
 
       for (var entry in other.data.entries) {
@@ -102,7 +100,6 @@ class DataPoint implements ILerpTo<DataPoint> {
 
   @override
   int get hashCode {
-
     var dataHash = 0;
 
     for (final entry in data.entries) {
@@ -111,11 +108,9 @@ class DataPoint implements ILerpTo<DataPoint> {
 
     return Object.hash(x, y, dy, z, key, dataHash);
   }
-
 }
 
 extension DataPointExtension on DataPoint {
-
   M? of<M>() => data[M] as M?;
 
   IThicknessOverride? get thickness => of<IThicknessOverride>();
@@ -123,7 +118,6 @@ extension DataPointExtension on DataPoint {
   IDataPointExtent? get extent => of<IDataPointExtent>();
   IPieOffset? get pieOffset => of<IPieOffset>();
   IDataPointBorder? get border => of<IDataPointBorder>();
-
 }
 
 /// Extension on `Iterable<DataPoint>` for calculating bounds
@@ -160,4 +154,3 @@ extension DataPointBounds on Iterable<DataPoint> {
     return sum;
   }
 }
-

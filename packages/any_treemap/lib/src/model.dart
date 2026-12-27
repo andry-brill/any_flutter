@@ -2,20 +2,14 @@ import 'dart:collection';
 
 /// Identifies either a caller-owned node or a collision-free generated node.
 final class TreemapKey<K> {
-  const TreemapKey.source(this.sourceKey)
-    : aggregateParent = null,
-      _membership = null;
+  const TreemapKey.source(this.sourceKey) : aggregateParent = null, _membership = null;
 
-  TreemapKey.aggregate({
-    required TreemapKey<K> aggregateParent,
-    required Iterable<K> memberKeys,
-  }) : sourceKey = null,
-       aggregateParent = aggregateParent,
-       _membership = _Membership(memberKeys) {
+  TreemapKey.aggregate({required TreemapKey<K> aggregateParent, required Iterable<K> memberKeys})
+    : sourceKey = null,
+      aggregateParent = aggregateParent,
+      _membership = _Membership(memberKeys) {
     if (!aggregateParent.isSource || _membership!.keys.length < 2) {
-      throw ArgumentError(
-        'An aggregate requires a source parent and at least two distinct members.',
-      );
+      throw ArgumentError('An aggregate requires a source parent and at least two distinct members.');
     }
   }
 
@@ -33,13 +27,10 @@ final class TreemapKey<K> {
           isSource == other.isSource &&
           sourceKey == other.sourceKey &&
           aggregateParent == other.aggregateParent &&
-          (isSource ||
-              (memberKeys.length == other.memberKeys.length &&
-                  other.memberKeys.containsAll(memberKeys)));
+          (isSource || (memberKeys.length == other.memberKeys.length && other.memberKeys.containsAll(memberKeys)));
 
   @override
-  int get hashCode =>
-      Object.hash(sourceKey, aggregateParent, _membership?.hash);
+  int get hashCode => Object.hash(sourceKey, aggregateParent, _membership?.hash);
 
   @override
   String toString() => isSource
@@ -176,11 +167,7 @@ final class TreemapNode<K> {
       );
     }
 
-    return TreemapNode<K2>(
-      key: rootKey,
-      label: rootLabel,
-      children: buildLevel(source, 0),
-    );
+    return TreemapNode<K2>(key: rootKey, label: rootLabel, children: buildLevel(source, 0));
   }
 
   TreemapNode<K> copyWith({
@@ -206,20 +193,14 @@ final class TreemapNode<K> {
   }
 
   @override
-  String toString() =>
-      'TreemapNode(key: $key, weight: $weight, children: ${children.length})';
+  String toString() => 'TreemapNode(key: $key, weight: $weight, children: ${children.length})';
 }
 
 typedef TreemapRecordMapper<T, R> = R Function(T record);
 
 /// Describes one grouping level used by [TreemapNode.fromRecords].
 final class TreemapRecordLevel<T, K> {
-  const TreemapRecordLevel({
-    required this.key,
-    this.label,
-    this.semanticLabel,
-    this.color,
-  });
+  const TreemapRecordLevel({required this.key, this.label, this.semanticLabel, this.color});
 
   final TreemapRecordMapper<T, K> key;
   final TreemapRecordMapper<T, String?>? label;
@@ -260,12 +241,7 @@ enum TreemapValidationCode {
 
 /// Describes one data or presentation issue and its suggested correction.
 final class TreemapValidationIssue<K> {
-  const TreemapValidationIssue({
-    required this.code,
-    required this.message,
-    required this.correction,
-    this.key,
-  });
+  const TreemapValidationIssue({required this.code, required this.message, required this.correction, this.key});
 
   final TreemapValidationCode code;
   bool get isSevere => code.isSevere;
@@ -281,35 +257,27 @@ final class TreemapValidationIssue<K> {
 
 /// Collects all hierarchy validation issues found during normalization.
 final class TreemapValidationException<K> implements Exception {
-  TreemapValidationException(Iterable<TreemapValidationIssue<K>> issues)
-    : issues = List.unmodifiable(issues);
+  TreemapValidationException(Iterable<TreemapValidationIssue<K>> issues) : issues = List.unmodifiable(issues);
 
   final List<TreemapValidationIssue<K>> issues;
 
   @override
-  String toString() =>
-      'TreemapValidationException:\n${issues.map((issue) => '- $issue').join('\n')}';
+  String toString() => 'TreemapValidationException:\n${issues.map((issue) => '- $issue').join('\n')}';
 }
 
 /// Prepared chart input. A valid tree and fatal issues are mutually exclusive.
 /// Prepare once when source data changes, then share with chart consumers.
 final class TreemapData<K> {
-  TreemapData._(this.tree, Iterable<TreemapValidationIssue<K>> issues)
-    : issues = List.unmodifiable(issues);
+  TreemapData._(this.tree, Iterable<TreemapValidationIssue<K>> issues) : issues = List.unmodifiable(issues);
 
   /// Wraps a previously validated tree and derives empty/all-zero diagnostics.
-  factory TreemapData.fromTree(TreemapNormalizedTree<K> tree) =>
-      TreemapData._(tree, _emptyDataIssues(tree, tree.root));
+  factory TreemapData.fromTree(TreemapNormalizedTree<K> tree) => TreemapData._(tree, _emptyDataIssues(tree, tree.root));
 
   /// Creates unusable input with all detected problems, retaining their order.
   factory TreemapData.invalid(Iterable<TreemapValidationIssue<K>> issues) {
     final values = List<TreemapValidationIssue<K>>.unmodifiable(issues);
     if (!values.any((issue) => issue.isSevere)) {
-      throw ArgumentError.value(
-        issues,
-        'issues',
-        'At least one severe issue is required.',
-      );
+      throw ArgumentError.value(issues, 'issues', 'At least one severe issue is required.');
     }
     return TreemapData._(null, values);
   }
@@ -317,11 +285,10 @@ final class TreemapData<K> {
   final TreemapNormalizedTree<K>? tree;
   final List<TreemapValidationIssue<K>> issues;
   bool get hasSevereIssues => tree == null;
-  late final List<TreemapValidationIssue<K>> severeIssues = List.unmodifiable(
-    issues.where((issue) => issue.isSevere),
+  late final List<TreemapValidationIssue<K>> severeIssues = List.unmodifiable(issues.where((issue) => issue.isSevere));
+  late final List<TreemapValidationIssue<K>> nonSevereIssues = List.unmodifiable(
+    issues.where((issue) => !issue.isSevere),
   );
-  late final List<TreemapValidationIssue<K>> nonSevereIssues =
-      List.unmodifiable(issues.where((issue) => !issue.isSevere));
 
   /// Data conditions at a source focus; never classifies layout omissions.
   /// The original dataset diagnostics remain unchanged when navigating.
@@ -331,16 +298,11 @@ final class TreemapData<K> {
       return issues;
     }
     final node = source.nodes[focusKey];
-    return node == null
-        ? issues
-        : List.unmodifiable(_emptyDataIssues(source, node));
+    return node == null ? issues : List.unmodifiable(_emptyDataIssues(source, node));
   }
 }
 
-List<TreemapValidationIssue<K>> _emptyDataIssues<K>(
-  TreemapNormalizedTree<K> tree,
-  TreemapNode<K> node,
-) {
+List<TreemapValidationIssue<K>> _emptyDataIssues<K>(TreemapNormalizedTree<K> tree, TreemapNode<K> node) {
   final code = node.children.isEmpty
       ? TreemapValidationCode.empty
       : tree.totals[node.key] == 0
@@ -421,13 +383,10 @@ abstract final class TreemapNormalizer {
   /// Returns expected validation failures as data; unrelated errors still throw.
   static TreemapData<K> prepare<K>(
     TreemapNode<K> root, {
-    TreemapSingleChildPolicy singleChildPolicy =
-        TreemapSingleChildPolicy.preserve,
+    TreemapSingleChildPolicy singleChildPolicy = TreemapSingleChildPolicy.preserve,
   }) {
     try {
-      return TreemapData.fromTree(
-        normalize(root, singleChildPolicy: singleChildPolicy),
-      );
+      return TreemapData.fromTree(normalize(root, singleChildPolicy: singleChildPolicy));
     } on TreemapValidationException<K> catch (error) {
       return TreemapData.invalid(error.issues);
     }
@@ -440,8 +399,7 @@ abstract final class TreemapNormalizer {
   /// resulting hierarchy. The caller-owned input is never mutated.
   static TreemapNormalizedTree<K> normalize<K>(
     TreemapNode<K> root, {
-    TreemapSingleChildPolicy singleChildPolicy =
-        TreemapSingleChildPolicy.preserve,
+    TreemapSingleChildPolicy singleChildPolicy = TreemapSingleChildPolicy.preserve,
   }) {
     final issues = <TreemapValidationIssue<K>>[];
     final sourceNodes = <K, TreemapNode<K>>{};
@@ -461,8 +419,7 @@ abstract final class TreemapNormalizer {
         );
         continue;
       }
-      if (node.key == null ||
-          (node.key is String && (node.key as String).trim().isEmpty)) {
+      if (node.key == null || (node.key is String && (node.key as String).trim().isEmpty)) {
         issues.add(
           TreemapValidationIssue<K>(
             code: TreemapValidationCode.emptyKey,
@@ -506,12 +463,8 @@ abstract final class TreemapNormalizer {
           promoted[node.key] = promoted[node.children.single.key]!;
           continue;
         }
-        final children = [
-          for (final child in node.children) promoted[child.key]!,
-        ];
-        final changed = node.children.indexed.any(
-          (entry) => !identical(entry.$2, children[entry.$1]),
-        );
+        final children = [for (final child in node.children) promoted[child.key]!];
+        final changed = node.children.indexed.any((entry) => !identical(entry.$2, children[entry.$1]));
         promoted[node.key] = changed ? node.copyWith(children: children) : node;
       }
       root = promoted[root.key]!;
@@ -521,28 +474,22 @@ abstract final class TreemapNormalizer {
     final parents = <K, K?>{};
     final depths = <K, int>{};
     final totals = <K, double>{};
-    final pending =
-        <({TreemapNode<K> node, K? parent, int depth, bool visited})>[
-          (node: root, parent: null, depth: 0, visited: false),
-        ];
+    final pending = <({TreemapNode<K> node, K? parent, int depth, bool visited})>[
+      (node: root, parent: null, depth: 0, visited: false),
+    ];
     while (pending.isNotEmpty) {
       final frame = pending.removeLast();
       if (frame.visited) {
         totals[frame.node.key] = frame.node.children.isEmpty
             ? frame.node.weight
-            : frame.node.children.fold<double>(
-                0,
-                (sum, child) => sum + totals[child.key]!,
-              );
+            : frame.node.children.fold<double>(0, (sum, child) => sum + totals[child.key]!);
         if (!totals[frame.node.key]!.isFinite) {
           issues.add(
             TreemapValidationIssue<K>(
               code: TreemapValidationCode.weightTotalOverflow,
               key: frame.node.key,
-              message:
-                  'The sum of child weights exceeds the finite double range.',
-              correction:
-                  'Express the entire hierarchy in smaller weight units.',
+              message: 'The sum of child weights exceeds the finite double range.',
+              correction: 'Express the entire hierarchy in smaller weight units.',
             ),
           );
         }
@@ -551,19 +498,9 @@ abstract final class TreemapNormalizer {
       nodes[frame.node.key] = frame.node;
       parents[frame.node.key] = frame.parent;
       depths[frame.node.key] = frame.depth;
-      pending.add((
-        node: frame.node,
-        parent: frame.parent,
-        depth: frame.depth,
-        visited: true,
-      ));
+      pending.add((node: frame.node, parent: frame.parent, depth: frame.depth, visited: true));
       for (final child in frame.node.children.reversed) {
-        pending.add((
-          node: child,
-          parent: frame.node.key,
-          depth: frame.depth + 1,
-          visited: false,
-        ));
+        pending.add((node: child, parent: frame.node.key, depth: frame.depth + 1, visited: false));
       }
     }
     if (issues.isNotEmpty) throw TreemapValidationException<K>(issues);

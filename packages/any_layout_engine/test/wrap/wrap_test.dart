@@ -71,7 +71,10 @@ void main() {
 
   test('spans occupy internal gaps and their additional columns have unit weight', () {
     final tail = box(80, wrap: const WrapChild(span: 2));
-    final root = tree.wrap(layout: const WrapStyle(columns: 3, gap: 10), children: [for (var i = 0; i < 4; i++) box(20), tail]);
+    final root = tree.wrap(
+      layout: const WrapStyle(columns: 3, gap: 10),
+      children: [for (var i = 0; i < 4; i++) box(20), tail],
+    );
     final intrinsic = computeLayout(
       tree,
       root,
@@ -119,7 +122,13 @@ void main() {
   });
 
   test('each run owns its cross alignment and first baseline', () {
-    for (final align in [AlignmentMode.start, AlignmentMode.center, AlignmentMode.end, AlignmentMode.stretch, AlignmentMode.baseline]) {
+    for (final align in [
+      AlignmentMode.start,
+      AlignmentMode.center,
+      AlignmentMode.end,
+      AlignmentMode.stretch,
+      AlignmentMode.baseline,
+    ]) {
       final small = box(15, height: 10, baseline: 7);
       final tall = box(15, height: 20, baseline: 13);
       final next = box(25, height: 12);

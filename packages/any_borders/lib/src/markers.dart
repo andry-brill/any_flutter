@@ -14,13 +14,11 @@ abstract class _StrokeMarker extends Marker {
   void validate() {
     super.validate();
     if (!width.isFinite || width < 0) {
-      throw ArgumentError.value(
-          width, 'width', 'Must be finite and nonnegative.');
+      throw ArgumentError.value(width, 'width', 'Must be finite and nonnegative.');
     }
   }
 
-  double _span(SideFrame f) =>
-      f.gap > 0 ? f.gap : math.max(f.width + 2 * overhang, 6 * width);
+  double _span(SideFrame f) => f.gap > 0 ? f.gap : math.max(f.width + 2 * overhang, 6 * width);
 
   @override
   bool operator ==(Object other) =>
@@ -93,10 +91,7 @@ class SlashMarker extends _StrokeMarker {
 
   @override
   bool operator ==(Object other) =>
-      other is SlashMarker &&
-      super == other &&
-      count == other.count &&
-      flip == other.flip;
+      other is SlashMarker && super == other && count == other.count && flip == other.flip;
   @override
   int get hashCode => Object.hash(super.hashCode, count, flip);
 }

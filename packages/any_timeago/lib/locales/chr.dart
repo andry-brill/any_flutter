@@ -30,43 +30,32 @@ const _long = TimeAgoFormatLabels(
     second: TimeAgoRelativeUnitLabels(
         current: 'ᏃᏊ',
         past: TimeAgoPluralLabels(one: '{0} ᎠᏎᏢ ᏥᎨᏒ', other: '{0} ᏓᏓᎾᏩᏍᎬ ᏥᎨᏒ'),
-        future:
-            TimeAgoPluralLabels(one: 'ᎾᎿ {0} ᎠᏎᏢ', other: 'ᎾᎿ {0} ᏓᏓᎾᏩᏍᎬ ᏥᎨᏒ')),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'ᎯᎠ ᎢᏯᏔᏬᏍᏔᏅ',
-        past: '{0} ᎢᏯᏔᏬᏍᏔᏅ ᏥᎨᏒ',
-        future: 'ᎾᎿ {0} ᎢᏯᏔᏬᏍᏔᏅ'),
+        future: TimeAgoPluralLabels(one: 'ᎾᎿ {0} ᎠᏎᏢ', other: 'ᎾᎿ {0} ᏓᏓᎾᏩᏍᎬ ᏥᎨᏒ')),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'ᎯᎠ ᎢᏯᏔᏬᏍᏔᏅ', past: '{0} ᎢᏯᏔᏬᏍᏔᏅ ᏥᎨᏒ', future: 'ᎾᎿ {0} ᎢᏯᏔᏬᏍᏔᏅ'),
     hour: TimeAgoRelativeUnitLabels(
         current: 'ᎯᎠ ᏑᏟᎶᏓ',
         past: TimeAgoPluralLabels(one: '{0} ᏑᏟᎶᏓ ᏥᎨᏒ', other: '{0} ᎢᏳᏟᎶᏓ ᏥᎨᏒ'),
         future: TimeAgoPluralLabels(one: 'ᎾᎿ {0} ᏑᏟᎶᏓ', other: 'ᎾᎿ {0} ᎢᏳᏟᎶᏓ')),
     day: TimeAgoRelativeUnitLabels(
         current: 'ᎪᎯ ᎢᎦ',
-        past:
-            TimeAgoPluralLabels(one: '{0} ᎢᎦ ᏥᎨᏒ', other: '{0} ᎯᎸᏍᎩ ᏧᏒᎯᏛ ᏥᎨᏒ'),
-        future:
-            TimeAgoPluralLabels(one: 'ᎾᎿ {0} ᎢᎦ', other: 'ᎾᎿ {0} ᎯᎸᏍᎩ ᏧᏒᎯᏛ')),
+        past: TimeAgoPluralLabels(one: '{0} ᎢᎦ ᏥᎨᏒ', other: '{0} ᎯᎸᏍᎩ ᏧᏒᎯᏛ ᏥᎨᏒ'),
+        future: TimeAgoPluralLabels(one: 'ᎾᎿ {0} ᎢᎦ', other: 'ᎾᎿ {0} ᎯᎸᏍᎩ ᏧᏒᎯᏛ')),
     week: TimeAgoRelativeUnitLabels(
         current: 'ᎯᎠ ᎠᎵᎵᏌ',
-        past: TimeAgoPluralLabels(
-            one: '{0} ᏒᎾᏙᏓᏆᏍᏗ ᏥᎨᏒ', other: '{0} ᎢᏳᎾᏙᏓᏆᏍᏗ ᏥᎨᏒ'),
-        future: TimeAgoPluralLabels(
-            one: 'ᎾᎿ {0} ᏒᎾᏙᏓᏆᏍᏗ', other: 'ᎾᎿ {0} ᎢᏳᎾᏙᏓᏆᏍᏗ')),
+        past: TimeAgoPluralLabels(one: '{0} ᏒᎾᏙᏓᏆᏍᏗ ᏥᎨᏒ', other: '{0} ᎢᏳᎾᏙᏓᏆᏍᏗ ᏥᎨᏒ'),
+        future: TimeAgoPluralLabels(one: 'ᎾᎿ {0} ᏒᎾᏙᏓᏆᏍᏗ', other: 'ᎾᎿ {0} ᎢᏳᎾᏙᏓᏆᏍᏗ')),
     month: TimeAgoRelativeUnitLabels(
         current: 'ᎯᎠ ᎧᎸᎢ',
         past: TimeAgoPluralLabels(one: '{0} ᎧᎸᎢ ᏥᎨᏒ', other: '{0} ᏗᎧᎸᎢ ᏥᎨᏒ'),
         future: TimeAgoPluralLabels(one: 'ᎾᎿ {0} ᎧᎸᎢ', other: 'ᎾᎿ {0} ᏗᎧᎸᎢ')),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'ᎯᎠ ᎩᏄᏙᏗ',
-        past:
-            TimeAgoPluralLabels(one: 'ᎾᎿ {0} ᎩᏄᏙᏗ ᏥᎨᏒ', other: '{0} ᎩᏄᏙᏗ ᏥᎨᏒ'),
+        past: TimeAgoPluralLabels(one: 'ᎾᎿ {0} ᎩᏄᏙᏗ ᏥᎨᏒ', other: '{0} ᎩᏄᏙᏗ ᏥᎨᏒ'),
         future: TimeAgoPluralLabels.same('ᎾᎿ {0} ᎩᏄᏙᏗ')),
     year: TimeAgoRelativeUnitLabels(
         current: 'ᎯᎠ ᏧᏕᏘᏴᏒᏘ',
-        past: TimeAgoPluralLabels(
-            one: '{0} ᎤᏕᏘᏴᏌᏗᏒᎢ ᏥᎨᏒ', other: '{0} ᎢᏧᏕᏘᏴᏌᏗᏒᎢ ᏥᎨᏒ'),
-        future: TimeAgoPluralLabels(
-            one: 'ᎾᎿ {0} ᎤᏕᏘᏴᏌᏗᏒᎢ', other: 'ᎾᎿ {0} ᎢᏧᏕᏘᏴᏌᏗᏒᎢ')),
+        past: TimeAgoPluralLabels(one: '{0} ᎤᏕᏘᏴᏌᏗᏒᎢ ᏥᎨᏒ', other: '{0} ᎢᏧᏕᏘᏴᏌᏗᏒᎢ ᏥᎨᏒ'),
+        future: TimeAgoPluralLabels(one: 'ᎾᎿ {0} ᎤᏕᏘᏴᏌᏗᏒᎢ', other: 'ᎾᎿ {0} ᎢᏧᏕᏘᏴᏌᏗᏒᎢ')),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels(one: '{0} ᎠᏎᏢ', other: '{0} ᏓᏓᎾᏩᏍᎬ'),
@@ -92,26 +81,17 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'ᏃᏊ', past: '{0} ᎠᏎ. ᏥᎨᏒ', future: 'ᎾᎿ {0} ᎠᏎ.'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'ᎯᎠ ᎢᏯᏔᏬᏍᏔᏅ', past: '{0} ᎢᏯᏔ. ᏥᎨᏒ', future: 'ᎾᎿ {0} ᎢᏯᏔ.'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'ᎯᎠ ᏑᏟᎶᏓ', past: '{0} ᏑᏟ. ᏥᎨᏒ', future: 'ᎾᎿ {0} ᏑᏟ.'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'ᏃᏊ', past: '{0} ᎠᏎ. ᏥᎨᏒ', future: 'ᎾᎿ {0} ᎠᏎ.'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'ᎯᎠ ᎢᏯᏔᏬᏍᏔᏅ', past: '{0} ᎢᏯᏔ. ᏥᎨᏒ', future: 'ᎾᎿ {0} ᎢᏯᏔ.'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'ᎯᎠ ᏑᏟᎶᏓ', past: '{0} ᏑᏟ. ᏥᎨᏒ', future: 'ᎾᎿ {0} ᏑᏟ.'),
     day: TimeAgoRelativeUnitLabels(
         current: 'ᎪᎯ ᎢᎦ',
-        past:
-            TimeAgoPluralLabels(one: '{0} ᎢᎦ ᏥᎨᏒ', other: '{0} ᎯᎸᏍᎩ ᏧᏒᎯᏛ ᏥᎨᏒ'),
-        future:
-            TimeAgoPluralLabels(one: 'ᎾᎿ {0} ᎢᎦ', other: 'ᎾᎿ {0} ᎯᎸᏍᎩ ᏧᏒᎯᏛ')),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'ᎯᎠ ᎠᎵᎵᏌ.', past: '{0} ᏒᎾ. ᏥᎨᏒ', future: 'ᎾᎿ {0} ᏒᎾ.'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'ᎯᎠ ᎧᎸ.', past: '{0} ᎧᎸ. ᏥᎨᏒ', future: 'ᎾᎿ {0} ᎧᎸ.'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'ᎯᎠ ᎩᏄᏙᏗ', past: '{0} ᎩᏄᏘ. ᏥᎨᏒ', future: 'ᎾᎿ {0} ᎩᏄᏘ.'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'ᎯᎠ ᏧᏕᏘᏴᏒᏘ.', past: '{0} ᎤᏕ. ᏥᎨᏒ', future: 'ᎾᎿ {0} ᎤᏕ.'),
+        past: TimeAgoPluralLabels(one: '{0} ᎢᎦ ᏥᎨᏒ', other: '{0} ᎯᎸᏍᎩ ᏧᏒᎯᏛ ᏥᎨᏒ'),
+        future: TimeAgoPluralLabels(one: 'ᎾᎿ {0} ᎢᎦ', other: 'ᎾᎿ {0} ᎯᎸᏍᎩ ᏧᏒᎯᏛ')),
+    week: TimeAgoRelativeUnitLabels.same(current: 'ᎯᎠ ᎠᎵᎵᏌ.', past: '{0} ᏒᎾ. ᏥᎨᏒ', future: 'ᎾᎿ {0} ᏒᎾ.'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'ᎯᎠ ᎧᎸ.', past: '{0} ᎧᎸ. ᏥᎨᏒ', future: 'ᎾᎿ {0} ᎧᎸ.'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'ᎯᎠ ᎩᏄᏙᏗ', past: '{0} ᎩᏄᏘ. ᏥᎨᏒ', future: 'ᎾᎿ {0} ᎩᏄᏘ.'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'ᎯᎠ ᏧᏕᏘᏴᏒᏘ.', past: '{0} ᎤᏕ. ᏥᎨᏒ', future: 'ᎾᎿ {0} ᎤᏕ.'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} ᎠᏎ.'),

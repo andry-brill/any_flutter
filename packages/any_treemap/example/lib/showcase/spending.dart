@@ -14,8 +14,7 @@ Widget spendingChart(
 }) {
   final tree = data.tree;
   final total = tree == null ? 0.0 : tree.totals[tree.root.key]!;
-  String share(double weight) =>
-      '${(total == 0 ? 0 : weight / total * 100).toStringAsFixed(1)}%';
+  String share(double weight) => '${(total == 0 ? 0 : weight / total * 100).toStringAsFixed(1)}%';
   return Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
@@ -41,11 +40,9 @@ Widget spendingChart(
         labelValue: (details) => switch (options.values) {
           ValueDisplay.amount => money(details.weight),
           ValueDisplay.percentage => share(details.weight),
-          ValueDisplay.both =>
-            '${money(details.weight)} · ${share(details.weight)}',
+          ValueDisplay.both => '${money(details.weight)} · ${share(details.weight)}',
         },
-        tooltipValue: (details) =>
-            '${money(details.weight)} · ${share(details.weight)} of monthly spending',
+        tooltipValue: (details) => '${money(details.weight)} · ${share(details.weight)} of monthly spending',
       ),
       if (options.selectionDetails && data.issues.isEmpty)
         ListenableBuilder(

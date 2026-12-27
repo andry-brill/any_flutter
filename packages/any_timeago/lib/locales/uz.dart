@@ -27,32 +27,16 @@ const _localeName = 'uz';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'hozir',
-        past: '{0} soniya oldin',
-        future: '{0} soniyadan keyin'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'hozir', past: '{0} soniya oldin', future: '{0} soniyadan keyin'),
     minute: TimeAgoRelativeUnitLabels.same(
-        current: 'shu daqiqada',
-        past: '{0} daqiqa oldin',
-        future: '{0} daqiqadan keyin'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'shu soatda',
-        past: '{0} soat oldin',
-        future: '{0} soatdan keyin'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'bugun', past: '{0} kun oldin', future: '{0} kundan keyin'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'shu hafta',
-        past: '{0} hafta oldin',
-        future: '{0} haftadan keyin'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'shu oy', past: '{0} oy oldin', future: '{0} oydan keyin'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'shu chorak',
-        past: '{0} chorak oldin',
-        future: '{0} chorakdan keyin'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'shu yil', past: '{0} yil oldin', future: '{0} yildan keyin'),
+        current: 'shu daqiqada', past: '{0} daqiqa oldin', future: '{0} daqiqadan keyin'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'shu soatda', past: '{0} soat oldin', future: '{0} soatdan keyin'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'bugun', past: '{0} kun oldin', future: '{0} kundan keyin'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'shu hafta', past: '{0} hafta oldin', future: '{0} haftadan keyin'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'shu oy', past: '{0} oy oldin', future: '{0} oydan keyin'),
+    quarter:
+        TimeAgoRelativeUnitLabels.same(current: 'shu chorak', past: '{0} chorak oldin', future: '{0} chorakdan keyin'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'shu yil', past: '{0} yil oldin', future: '{0} yildan keyin'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} soniya'),
@@ -78,32 +62,16 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'hozir',
-        past: '{0} soniya oldin',
-        future: '{0} soniyadan keyin'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'hozir', past: '{0} soniya oldin', future: '{0} soniyadan keyin'),
     minute: TimeAgoRelativeUnitLabels.same(
-        current: 'shu daqiqada',
-        past: '{0} daqiqa oldin',
-        future: '{0} daqiqadan keyin'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'shu soatda',
-        past: '{0} soat oldin',
-        future: '{0} soatdan keyin'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'bugun', past: '{0} kun oldin', future: '{0} kundan keyin'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'bu hafta',
-        past: '{0} hafta oldin',
-        future: '{0} haftadan keyin'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'bu oy', past: '{0} oy oldin', future: '{0} oydan keyin'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'shu chorak',
-        past: '{0} chorak oldin',
-        future: '{0} chorakdan keyin'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'bu yil', past: '{0} yil oldin', future: '{0} yildan keyin'),
+        current: 'shu daqiqada', past: '{0} daqiqa oldin', future: '{0} daqiqadan keyin'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'shu soatda', past: '{0} soat oldin', future: '{0} soatdan keyin'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'bugun', past: '{0} kun oldin', future: '{0} kundan keyin'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'bu hafta', past: '{0} hafta oldin', future: '{0} haftadan keyin'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'bu oy', past: '{0} oy oldin', future: '{0} oydan keyin'),
+    quarter:
+        TimeAgoRelativeUnitLabels.same(current: 'shu chorak', past: '{0} chorak oldin', future: '{0} chorakdan keyin'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'bu yil', past: '{0} yil oldin', future: '{0} yildan keyin'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} soniya'),

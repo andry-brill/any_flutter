@@ -6,9 +6,7 @@ import 'support/pump_app.dart';
 
 final class _EqualColumns implements TreemapLayoutStrategy<String> {
   @override
-  Map<TreemapKey<String>, TreemapBounds> layout(
-    TreemapStrategyInput<String> input,
-  ) {
+  Map<TreemapKey<String>, TreemapBounds> layout(TreemapStrategyInput<String> input) {
     final width = input.bounds.width / input.items.length;
     return {
       for (final entry in input.items.indexed)
@@ -36,9 +34,7 @@ void main() {
       tree: TreemapNormalizer.normalize(_tree()),
       viewport: const TreemapBounds.fromLTWH(0, 0, 200, 100),
       config: TreemapLayoutConfig(
-        policy: TreemapLayoutPolicy(
-          rootRule: TreemapLayoutRule(strategy: _EqualColumns()),
-        ),
+        policy: TreemapLayoutPolicy(rootRule: TreemapLayoutRule(strategy: _EqualColumns())),
       ),
     );
     expect(snapshot.index[const TreemapKey.source('a')]!.bounds.width, 100);
@@ -62,39 +58,27 @@ void main() {
     }
   });
 
-  testWidgets('a fromRecords node uses the standard chart contract', (
-    tester,
-  ) async {
-    final records = [
-      (region: 'North', item: 'A', value: 3.0),
-      (region: 'South', item: 'B', value: 2.0),
-    ];
+  testWidgets('a fromRecords node uses the standard chart contract', (tester) async {
+    final records = [(region: 'North', item: 'A', value: 3.0), (region: 'South', item: 'B', value: 2.0)];
     TreemapGeometrySnapshot<String>? snapshot;
     await tester.pumpTreemapApp(
       TreemapChart<String>(
         data: TreemapData.fromTree(
           TreemapNormalizer.normalize(
-            TreemapNode.fromRecords<
-              ({String region, String item, double value}),
-              String
-            >(
+            TreemapNode.fromRecords<({String region, String item, double value}), String>(
               rootKey: 'root',
               records: records,
               leafKey: (record) => record.item,
               weight: (record) => record.value,
               levels: [
-                TreemapRecordLevel(
-                  key: (record) => 'region:${record.region}',
-                  label: (record) => record.region,
-                ),
+                TreemapRecordLevel(key: (record) => 'region:${record.region}', label: (record) => record.region),
               ],
             ),
           ),
         ),
         tiles: testTreemapTiles(),
         labels: testTreemapLabels(),
-        onPresentationChanged: (presentation) =>
-            snapshot = presentation.targetSnapshot!,
+        onPresentationChanged: (presentation) => snapshot = presentation.targetSnapshot!,
       ),
     );
     expect(snapshot!.nodes, hasLength(4));
@@ -111,9 +95,6 @@ void main() {
       tooltip.copyWith(placement: TreemapTooltipPlacement.left),
       tooltip.copyWith(placement: TreemapTooltipPlacement.left),
     );
-    expect(
-      const TreemapAppearance(color: Colors.blue),
-      const TreemapAppearance(color: Colors.blue),
-    );
+    expect(const TreemapAppearance(color: Colors.blue), const TreemapAppearance(color: Colors.blue));
   });
 }

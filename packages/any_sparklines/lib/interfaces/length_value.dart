@@ -43,9 +43,7 @@ abstract class _SingleLengthValue implements ILengthValue {
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        other.runtimeType == runtimeType &&
-            other is _SingleLengthValue &&
-            other.value == value;
+        other.runtimeType == runtimeType && other is _SingleLengthValue && other.value == value;
   }
 
   @override
@@ -73,8 +71,7 @@ final class Vh extends _SingleLengthValue {
   const Vh(super.value);
 
   @override
-  double resolve(ILengthContext context) =>
-      context.viewportHeight * value / 100;
+  double resolve(ILengthContext context) => context.viewportHeight * value / 100;
 }
 
 /// A percentage of the shorter logical viewport dimension (`Vmin(1)` is 1%).
@@ -83,9 +80,7 @@ final class Vmin extends _SingleLengthValue {
 
   @override
   double resolve(ILengthContext context) {
-    final side = context.viewportWidth < context.viewportHeight
-        ? context.viewportWidth
-        : context.viewportHeight;
+    final side = context.viewportWidth < context.viewportHeight ? context.viewportWidth : context.viewportHeight;
     return side * value / 100;
   }
 }
@@ -96,9 +91,7 @@ final class Vmax extends _SingleLengthValue {
 
   @override
   double resolve(ILengthContext context) {
-    final side = context.viewportWidth > context.viewportHeight
-        ? context.viewportWidth
-        : context.viewportHeight;
+    final side = context.viewportWidth > context.viewportHeight ? context.viewportWidth : context.viewportHeight;
     return side * value / 100;
   }
 }
@@ -139,8 +132,7 @@ final class Lp implements ILengthValue {
 
   @override
   bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is Lp && other.a == a && other.b == b && other.t == t;
+    return identical(this, other) || other is Lp && other.a == a && other.b == b && other.t == t;
   }
 
   @override

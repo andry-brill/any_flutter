@@ -21,27 +21,21 @@ class CornerFrame {
       : _turnEdges = null;
 
   /// Construct a frame from the two unit tangents in traversal order.
-  CornerFrame.fromEdges(
-      Offset vertex, Offset incoming, Offset outgoing, double winding)
+  CornerFrame.fromEdges(Offset vertex, Offset incoming, Offset outgoing, double winding)
       : this._fromEdges(vertex, incoming, outgoing, winding);
 
-  CornerFrame._fromEdges(
-      this.vertex, Offset incoming, this.nextRay, this.winding,
-      {CornerFrame? turnEdges})
+  CornerFrame._fromEdges(this.vertex, Offset incoming, this.nextRay, this.winding, {CornerFrame? turnEdges})
       : _turnEdges = turnEdges,
         previousRay = -incoming,
         previousNormal = geometryLeft(incoming) * winding,
         nextNormal = geometryLeft(nextRay) * winding;
-  double get angle => math.atan2(geometryCross(previousRay, nextRay).abs(),
-      geometryDot(previousRay, nextRay));
-  bool get parallel =>
-      geometryCross(previousRay, nextRay).abs() < geometryAngleTolerance;
+  double get angle => math.atan2(geometryCross(previousRay, nextRay).abs(), geometryDot(previousRay, nextRay));
+  bool get parallel => geometryCross(previousRay, nextRay).abs() < geometryAngleTolerance;
 
   /// Parallel rays in the same direction form a reversing helper vertex.
   /// Opposite rays form a straight-through vertex.
   bool get backtracking => parallel && geometryDot(previousRay, nextRay) > 0;
-  double get convexity =>
-      -geometryCross(previousRay, nextRay) * winding >= 0 ? 1 : -1;
+  double get convexity => -geometryCross(previousRay, nextRay) * winding >= 0 ? 1 : -1;
   double get cotangentHalfAngle {
     final cross = geometryCross(previousRay, nextRay).abs();
     final dot = geometryDot(previousRay, nextRay);
@@ -52,27 +46,20 @@ class CornerFrame {
   Offset shiftedVertex(double previousDistance, double nextDistance) {
     final det = geometryCross(previousNormal, nextNormal);
     if (det.abs() < geometryAngleTolerance) {
-      return vertex +
-          (previousNormal * previousDistance + nextNormal * nextDistance) / 2;
+      return vertex + (previousNormal * previousDistance + nextNormal * nextDistance) / 2;
     }
     return vertex +
-        Offset(
-            (previousDistance * nextNormal.dy -
-                    previousNormal.dy * nextDistance) /
-                det,
-            (previousNormal.dx * nextDistance -
-                    previousDistance * nextNormal.dx) /
-                det);
+        Offset((previousDistance * nextNormal.dy - previousNormal.dy * nextDistance) / det,
+            (previousNormal.dx * nextDistance - previousDistance * nextNormal.dx) / det);
   }
 
-  CornerFrame shifted(double previousDistance, double nextDistance) =>
-      CornerFrame(
-          vertex: shiftedVertex(previousDistance, nextDistance),
-          previousRay: previousRay,
-          nextRay: nextRay,
-          previousNormal: previousNormal,
-          nextNormal: nextNormal,
-          winding: winding);
+  CornerFrame shifted(double previousDistance, double nextDistance) => CornerFrame(
+      vertex: shiftedVertex(previousDistance, nextDistance),
+      previousRay: previousRay,
+      nextRay: nextRay,
+      previousNormal: previousNormal,
+      nextNormal: nextNormal,
+      winding: winding);
   Offset affine(Offset value, double p, double n) {
     if (p == n) return value * p;
     final det = geometryCross(previousRay, nextRay);
@@ -89,12 +76,8 @@ class CornerFrame {
     final scale = math.max(x.distance, y.distance);
     if (scale == 0) return 0;
     final a = x / scale, b = y / scale;
-    final xx = geometryDot(a, a),
-        yy = geometryDot(b, b),
-        xy = geometryDot(a, b);
-    return scale *
-        math.sqrt(
-            (xx + yy + math.sqrt((xx - yy) * (xx - yy) + 4 * xy * xy)) / 2);
+    final xx = geometryDot(a, a), yy = geometryDot(b, b), xy = geometryDot(a, b);
+    return scale * math.sqrt((xx + yy + math.sqrt((xx - yy) * (xx - yy) + 4 * xy * xy)) / 2);
   }
 }
 
@@ -110,16 +93,11 @@ class CornerSegment {
   final bool isLine;
   const CornerSegment(this.start, this.control1, this.control2, this.end,
       {this.from = 0, this.to = 1, this.isLine = false});
-  factory CornerSegment.line(Offset a, Offset b,
-          {double from = 0, double to = 1}) =>
-      CornerSegment(a, Offset.lerp(a, b, 1 / 3)!, Offset.lerp(a, b, 2 / 3)!, b,
-          from: from, to: to, isLine: true);
+  factory CornerSegment.line(Offset a, Offset b, {double from = 0, double to = 1}) =>
+      CornerSegment(a, Offset.lerp(a, b, 1 / 3)!, Offset.lerp(a, b, 2 / 3)!, b, from: from, to: to, isLine: true);
   Offset pointAt(double t) {
     final u = 1 - t;
-    return start * (u * u * u) +
-        control1 * (3 * u * u * t) +
-        control2 * (3 * u * t * t) +
-        end * (t * t * t);
+    return start * (u * u * u) + control1 * (3 * u * u * t) + control2 * (3 * u * t * t) + end * (t * t * t);
   }
 
   Offset derivativeAt(double t) =>
@@ -181,8 +159,7 @@ class ResolvedCorner {
   final CornerTraits? _declaredTraits;
   // Classification is only needed for requested areas. Intermediate boundary
   // curves and shape-only requests must not eagerly classify unused results.
-  late final CornerTraits traits = _declaredTraits ??
-      source.geometry.traitsFor(source, parameters, circleRadius);
+  late final CornerTraits traits = _declaredTraits ?? source.geometry.traitsFor(source, parameters, circleRadius);
   // Local memoization lives only as long as this immutable resolved corner.
   // Tween contours still bypass the decoration LRU cache.
   final Map<double, List<(double, Offset)>> _flattened = {};
@@ -204,19 +181,14 @@ class ResolvedCorner {
         segments.last.to != 1 ||
         tolerance <= 0 ||
         !tolerance.isFinite) {
-      throw ArgumentError(
-          'Segments must cover [0,1] and tolerance must be positive and finite.');
+      throw ArgumentError('Segments must cover [0,1] and tolerance must be positive and finite.');
     }
     for (var i = 0; i < segments.length; i++) {
       final s = segments[i];
       if (s.to <= s.from ||
-          ![s.start, s.control1, s.control2, s.end]
-              .every((p) => p.dx.isFinite && p.dy.isFinite) ||
-          (i > 0 &&
-              (s.from != segments[i - 1].to ||
-                  (s.start - segments[i - 1].end).distance > tolerance))) {
-        throw ArgumentError(
-            'Corner segments must be finite, contiguous and ordered.');
+          ![s.start, s.control1, s.control2, s.end].every((p) => p.dx.isFinite && p.dy.isFinite) ||
+          (i > 0 && (s.from != segments[i - 1].to || (s.start - segments[i - 1].end).distance > tolerance))) {
+        throw ArgumentError('Corner segments must be finite, contiguous and ordered.');
       }
     }
     return _resolved(source, frame, segments,
@@ -244,8 +216,7 @@ class ResolvedCorner {
 
   Offset get start => segments.first.start;
   Offset get end => segments.last.end;
-  CornerSegment _segmentAt(double t) =>
-      segments.firstWhere((s) => t <= s.to, orElse: () => segments.last);
+  CornerSegment _segmentAt(double t) => segments.firstWhere((s) => t <= s.to, orElse: () => segments.last);
   Offset pointAt(double t) {
     t = t.clamp(0.0, 1.0);
     final s = _segmentAt(t);
@@ -255,12 +226,10 @@ class ResolvedCorner {
   Offset tangentAt(double t) {
     t = t.clamp(0.0, 1.0);
     final s = _segmentAt(t);
-    return geometryUnit(
-        s.derivativeAt(((t - s.from) / (s.to - s.from)).clamp(0.0, 1.0)));
+    return geometryUnit(s.derivativeAt(((t - s.from) / (s.to - s.from)).clamp(0.0, 1.0)));
   }
 
-  void appendTo(Path path,
-      {double from = 0, double to = 1, bool moveTo = false}) {
+  void appendTo(Path path, {double from = 0, double to = 1, bool moveTo = false}) {
     final p = pointAt(from);
     if (moveTo) path.moveTo(p.dx, p.dy);
     final low = math.min(from, to).clamp(0.0, 1.0);
@@ -270,9 +239,7 @@ class ResolvedCorner {
     for (final s in list) {
       final a = math.max(low, s.from), b = math.min(high, s.to);
       if (b <= a) continue;
-      s
-          .range((a - s.from) / (s.to - s.from), (b - s.from) / (s.to - s.from))
-          .appendTo(path, reverse: to < from);
+      s.range((a - s.from) / (s.to - s.from), (b - s.from) / (s.to - s.from)).appendTo(path, reverse: to < from);
     }
   }
 
@@ -280,8 +247,7 @@ class ResolvedCorner {
     for (final s in segments) {
       final a = math.max(from, s.from), b = math.min(to, s.to);
       if (b > a) {
-        yield s.range(
-            (a - s.from) / (s.to - s.from), (b - s.from) / (s.to - s.from));
+        yield s.range((a - s.from) / (s.to - s.from), (b - s.from) / (s.to - s.from));
       }
     }
   }
@@ -296,8 +262,7 @@ class ResolvedCorner {
       final chord = s.end - s.start;
       final length = chord.distance;
       final flatness = length == 0
-          ? math.max(
-              (s.control1 - s.start).distance, (s.control2 - s.start).distance)
+          ? math.max((s.control1 - s.start).distance, (s.control2 - s.start).distance)
           : math.max(geometryCross(chord, s.control1 - s.start).abs() / length,
               geometryCross(chord, s.control2 - s.start).abs() / length);
       if (s.isLine || flatness <= (error ?? tolerance) || depth >= 24) {
@@ -325,8 +290,7 @@ class CornerCurve {
   const CornerCurve(this.at, this.derivative);
 }
 
-ResolvedCorner _turnArc(
-    Corner corner, CornerFrame frame, Offset a, Offset b, double sweep) {
+ResolvedCorner _turnArc(Corner corner, CornerFrame frame, Offset a, Offset b, double sweep) {
   if (sweep.abs() < geometryAngleTolerance) {
     return _resolved(corner, frame, [CornerSegment.line(a, b)]);
   }
@@ -334,9 +298,7 @@ ResolvedCorner _turnArc(
   final middle = a - radial, normal = geometryLeft(radial);
   final half = sweep / 2, sine = math.sin(half);
   final radius = radial.distance / sine.abs();
-  final center = sweep.abs() == math.pi
-      ? middle
-      : middle - normal * (math.cos(half) / sine);
+  final center = sweep.abs() == math.pi ? middle : middle - normal * (math.cos(half) / sine);
   final curve = CornerCurve((t) {
     if (t == 0) return a;
     if (t == 1) return b;
@@ -346,8 +308,7 @@ ResolvedCorner _turnArc(
         normal * (2 * math.sin(t * half) * math.sin((1 - t) * half) / sine);
   }, (t) {
     final angle = (1 - 2 * t) * half;
-    return (normal * math.sin(angle) - radial * math.cos(angle)) *
-        (sweep / sine);
+    return (normal * math.sin(angle) - radial * math.cos(angle)) * (sweep / sine);
   });
   final tolerance = math.max(.001, radial.distance * 1e-7);
   return _resolved(corner, frame, _directArc(curve, sweep, radius, tolerance),
@@ -357,15 +318,13 @@ ResolvedCorner _turnArc(
 // Cubic Hermite interpolation has error <= B * deltaAngle^4 / 384 for
 // an affine circular arc with maximum stretch B. Use the same quarter-budget
 // and angular parameter as _fit, without constructing/rejecting candidates.
-List<CornerSegment> _directArc(
-    CornerCurve curve, double sweep, double stretch, double tolerance) {
+List<CornerSegment> _directArc(CornerCurve curve, double sweep, double stretch, double tolerance) {
   var count = 1;
   while (true) {
     final angle = sweep.abs() / count, squared = angle * angle;
     if (stretch * squared * squared / 384 <= tolerance * 0.25) break;
     if (count >= 4096) {
-      throw StateError(
-          'Corner approximation exceeded its error/segment budget.');
+      throw StateError('Corner approximation exceeded its error/segment budget.');
     }
     count *= 2;
   }
@@ -373,11 +332,9 @@ List<CornerSegment> _directArc(
   var p = curve.at(0), velocity = curve.derivative(0);
   for (var i = 1; i <= count; i++) {
     final t = i / count, q = curve.at(t), nextVelocity = curve.derivative(t);
-    final s = CornerSegment(
-        p, p + velocity / (3.0 * count), q - nextVelocity / (3.0 * count), q,
+    final s = CornerSegment(p, p + velocity / (3.0 * count), q - nextVelocity / (3.0 * count), q,
         from: (i - 1) / count, to: t);
-    if (![s.start, s.control1, s.control2, s.end]
-        .every((v) => v.dx.isFinite && v.dy.isFinite)) {
+    if (![s.start, s.control1, s.control2, s.end].every((v) => v.dx.isFinite && v.dy.isFinite)) {
       throw StateError('Corner calculation produced non-finite geometry.');
     }
     result.add(s);
@@ -387,31 +344,26 @@ List<CornerSegment> _directArc(
   return result;
 }
 
-List<CornerSegment> _fit(CornerCurve curve, double tolerance,
-    {double from = 0, double to = 1}) {
+List<CornerSegment> _fit(CornerCurve curve, double tolerance, {double from = 0, double to = 1}) {
   assert(diagnostics.record(diagnostics.GeometryWork.fit));
   final result = <CornerSegment>[];
   void fit(double a, double b, int depth) {
     final p = curve.at(a), q = curve.at(b);
-    final s = CornerSegment(p, p + curve.derivative(a) * ((b - a) / 3),
-        q - curve.derivative(b) * ((b - a) / 3), q,
+    final s = CornerSegment(p, p + curve.derivative(a) * ((b - a) / 3), q - curve.derivative(b) * ((b - a) / 3), q,
         from: a, to: b);
-    if (![s.start, s.control1, s.control2, s.end]
-        .every((v) => v.dx.isFinite && v.dy.isFinite)) {
+    if (![s.start, s.control1, s.control2, s.end].every((v) => v.dx.isFinite && v.dy.isFinite)) {
       throw StateError('Corner calculation produced non-finite geometry.');
     }
     var error = 0.0;
     for (var i = 1; i < 8; i++) {
-      error = math.max(
-          error, (s.pointAt(i / 8) - curve.at(a + (b - a) * i / 8)).distance);
+      error = math.max(error, (s.pointAt(i / 8) - curve.at(a + (b - a) * i / 8)).distance);
     }
     if (error <= tolerance * 0.25) {
       result.add(s);
       return;
     }
     if (depth >= 20 || result.length >= 4096) {
-      throw StateError(
-          'Corner approximation exceeded its error/segment budget.');
+      throw StateError('Corner approximation exceeded its error/segment budget.');
     }
     fit(a, (a + b) / 2, depth + 1);
     fit((a + b) / 2, b, depth + 1);
@@ -421,8 +373,7 @@ List<CornerSegment> _fit(CornerCurve curve, double tolerance,
   return result;
 }
 
-ResolvedCorner _resolved(
-    Corner source, CornerFrame frame, List<CornerSegment> segments,
+ResolvedCorner _resolved(Corner source, CornerFrame frame, List<CornerSegment> segments,
     {Corner? parameters,
     Offset? center,
     double? circleRadius,
@@ -439,7 +390,6 @@ ResolvedCorner _resolved(
       tolerance: tolerance,
       geometryState: geometryState,
       traits: traits,
-      previousExtent:
-          geometryDot(segments.first.start - frame.vertex, frame.previousRay),
+      previousExtent: geometryDot(segments.first.start - frame.vertex, frame.previousRay),
       nextExtent: geometryDot(segments.last.end - frame.vertex, frame.nextRay));
 }

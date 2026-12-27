@@ -15,17 +15,10 @@ BoxDecoration authoredBox(Corner shape) => BoxDecoration(
         innerBottomLeft: const RoundedCorner.elliptical(p: 30, n: 20),
         vertical: const Side(width: 30, align: -1, color: dark),
         horizontal: const Side(width: 20, align: 1, color: light)));
-Contour build(Decoration d) =>
-    d.buildContour(const Size(200, 100), TextDirection.ltr);
-Path darkRegion(Contour c) => c
-    .regions(backgroundMerge: false)
-    .regions
-    .singleWhere((r) => r.$1.color == dark)
-    .$2;
+Contour build(Decoration d) => d.buildContour(const Size(200, 100), TextDirection.ltr);
+Path darkRegion(Contour c) => c.regions(backgroundMerge: false).regions.singleWhere((r) => r.$1.color == dark).$2;
 void main() {
-  test(
-      'a zero-width neighbor leaves the entire authored corner to the painted side',
-      () {
+  test('a zero-width neighbor leaves the entire authored corner to the painted side', () {
     final c = build(const BoxDecoration(
         border: BoxBorder(
             corners: InverseRoundedCorner(radius: 5),
@@ -34,19 +27,15 @@ void main() {
             left: Side(width: 20, align: -1, color: dark))));
     final region = darkRegion(c);
     for (final t in [0.25, 0.5, 0.75, 0.9]) {
-      final angle = math.pi + t * math.pi / 2,
-          direction = Offset(math.cos(angle), math.sin(angle));
+      final angle = math.pi + t * math.pi / 2, direction = Offset(math.cos(angle), math.sin(angle));
       final outer = const Offset(20, 20) + direction * 20;
       final inner = const Offset(30, 10) + direction * 10;
       expect(region.contains(Offset.lerp(outer, inner, 0.5)!), isTrue);
     }
   });
-  test('authored fill ownership survives winding reversal with remapped sides',
-      () {
+  test('authored fill ownership survives winding reversal with remapped sides', () {
     final d = authoredBox(const BevelCorner(radius: 30));
-    final original = build(d),
-        points =
-            d.points(Offset.zero & const Size(200, 100), TextDirection.ltr);
+    final original = build(d), points = d.points(Offset.zero & const Size(200, 100), TextDirection.ltr);
     final reversed = Contour(
         points: List.generate(points.length, (i) {
           final old = points.length - 1 - i, p = points[old];
@@ -70,8 +59,7 @@ void main() {
     }
   });
 
-  test('explicit boundary fills do not depend on an unrelated shape corner',
-      () {
+  test('explicit boundary fills do not depend on an unrelated shape corner', () {
     final reference = darkRegion(build(authoredBox(const RoundedCorner())));
     for (final shape in [
       const RoundedCorner(radius: 50),
@@ -79,36 +67,23 @@ void main() {
       const InverseRoundedCorner(radius: 20)
     ]) {
       expect(
-          Path.combine(PathOperation.xor, reference,
-                  darkRegion(build(authoredBox(shape))))
-              .computeMetrics(),
-          isEmpty);
+          Path.combine(PathOperation.xor, reference, darkRegion(build(authoredBox(shape)))).computeMetrics(), isEmpty);
     }
   });
-  test('mixed alignment side split is the straight outer-to-inner connector',
-      () {
-    final c = build(authoredBox(const RoundedCorner(radius: 50))),
-        darkPath = darkRegion(c);
+  test('mixed alignment side split is the straight outer-to-inner connector', () {
+    final c = build(authoredBox(const RoundedCorner(radius: 50))), darkPath = darkRegion(c);
     // Independent ellipse midpoint equations at the top-left boundary corner.
     final outer = Offset(50 - 50 / math.sqrt(2), 30 - 50 / math.sqrt(2));
     final inner = Offset(60 - 30 / math.sqrt(2), 20 - 20 / math.sqrt(2));
-    final along = inner - outer,
-        normal = Offset(-along.dy, along.dx) / along.distance;
+    final along = inner - outer, normal = Offset(-along.dy, along.dx) / along.distance;
     for (final t in [0.2, 0.4, 0.6, 0.8]) {
       final midpoint = Offset.lerp(outer, inner, t)!;
       expect(darkPath.contains(midpoint + normal * 0.25), isTrue);
       expect(darkPath.contains(midpoint - normal * 0.25), isFalse);
     }
   });
-  test('authored straight-vertex corners retain one averaged boundary anchor',
-      () {
-    final points = const [
-      Offset(0, 0),
-      Offset(200, 0),
-      Offset(200, 100),
-      Offset(100, 100),
-      Offset(0, 100)
-    ];
+  test('authored straight-vertex corners retain one averaged boundary anchor', () {
+    final points = const [Offset(0, 0), Offset(200, 0), Offset(200, 100), Offset(100, 100), Offset(0, 100)];
     final c = Contour(
         points: [
           for (var i = 0; i < points.length; i++)

@@ -20,8 +20,7 @@ String renderSelectedStep(
 String _renderLocalizedStep(TimeAgoUnit unit, TimeAgoStepContext context) {
   if (unit == TimeAgoUnit.now) {
     if (!context.directional) {
-      return context.locale.labelsFor(context.format).now ??
-          context.locale.now.current;
+      return context.locale.labelsFor(context.format).now ?? context.locale.now.current;
     }
     if (context.isCurrent && !context.isFuture) {
       return context.locale.now.current;
@@ -34,8 +33,7 @@ String _renderLocalizedStep(TimeAgoUnit unit, TimeAgoStepContext context) {
       return style.units.forUnit(unit);
     },
     resolveRelativeLabels: (style) {
-      if (context.format == TimeAgoFormat.mini &&
-          context.locale.supportsFormat(TimeAgoFormat.mini)) {
+      if (context.format == TimeAgoFormat.mini && context.locale.supportsFormat(TimeAgoFormat.mini)) {
         return null;
       }
       return style.relative.forUnit(unit);
@@ -64,10 +62,7 @@ String renderComponents(
   final values = components.map((component) {
     final number = functions.formatNumber(component.amount);
     final category = functions.resolvePlural(component.amount);
-    return style.units
-        .forUnit(component.unit)
-        .resolve(category)
-        .replaceAll('{0}', number);
+    return style.units.forUnit(component.unit).resolve(category).replaceAll('{0}', number);
   }).toList(growable: false);
   final list = style.list.join(values);
   if (!directional) {

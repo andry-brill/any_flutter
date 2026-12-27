@@ -27,8 +27,7 @@ Size? resolveCenteredContentSize(
   }
   if (width <= 0 ||
       height <= 0 ||
-      (minimumSize != null &&
-          (width < minimumSize.width || height < minimumSize.height))) {
+      (minimumSize != null && (width < minimumSize.width || height < minimumSize.height))) {
     return null;
   }
   return Size(width, height);

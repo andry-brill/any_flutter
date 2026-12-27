@@ -22,7 +22,20 @@ void main() {
     final header = tester.widget<Text>(find.descendant(of: showcase, matching: find.text('Input')).first);
     final input = tester.widget<Text>(find.descendant(of: showcase, matching: find.text('1 234')));
     expect(header.style, input.style);
-    const features = ['Compact numbers', 'Tiny decimals', 'Huge integers', 'Scientific', 'Engineering', 'SI prefixes', 'Sign & precision', 'Localization', 'File sizes', 'Area', 'Mass', 'Precision & rounding'];
+    const features = [
+      'Compact numbers',
+      'Tiny decimals',
+      'Huge integers',
+      'Scientific',
+      'Engineering',
+      'SI prefixes',
+      'Sign & precision',
+      'Localization',
+      'File sizes',
+      'Area',
+      'Mass',
+      'Precision & rounding',
+    ];
     for (var index = 0; index < features.length; index++) {
       final featureCell = tables[index % 2].children[index ~/ 2 + 1].children[0];
       expect(find.descendant(of: find.byWidget(featureCell), matching: find.text(features[index])), findsOneWidget);
@@ -32,14 +45,30 @@ void main() {
     expect(find.descendant(of: showcase, matching: find.text('Українська')), findsNothing);
     expect(find.descendant(of: showcase, matching: find.text('123 000 000 000 000 000')), findsOneWidget);
     expect(find.descendant(of: showcase, matching: find.text('0.000000000001234')), findsNWidgets(2));
-    for (final result in ['1.23M', '0.0₁₁123', '1230¹⁵0', '1.23 × 10⁻¹²', '12.3 × 10⁶', '1.23µ', '+1.20k', '1,23тис.', '1.5 KiB', '1.5 km²', '2.5 µg', '-1.2k']) {
+    for (final result in [
+      '1.23M',
+      '0.0₁₁123',
+      '1230¹⁵0',
+      '1.23 × 10⁻¹²',
+      '12.3 × 10⁶',
+      '1.23µ',
+      '+1.20k',
+      '1,23тис.',
+      '1.5 KiB',
+      '1.5 km²',
+      '2.5 µg',
+      '-1.2k',
+    ]) {
       expect(
         find.descendant(of: showcase, matching: find.text(result)),
         findsWidgets,
         reason: result,
       );
     }
-    expect(tester.getBottomRight(showcase).dy, lessThan(tester.getTopLeft(find.byKey(const ValueKey('en-localized'))).dy));
+    expect(
+      tester.getBottomRight(showcase).dy,
+      lessThan(tester.getTopLeft(find.byKey(const ValueKey('en-localized'))).dy),
+    );
     expect(tester.takeException(), isNull);
   });
 

@@ -28,36 +28,17 @@ const _localeName = 'id';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'sekarang',
-        past: '{0} detik yang lalu',
-        future: 'dalam {0} detik'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'menit ini',
-        past: '{0} menit yang lalu',
-        future: 'dalam {0} menit'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'jam ini', past: '{0} jam yang lalu', future: 'dalam {0} jam'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'hari ini',
-        past: '{0} hari yang lalu',
-        future: 'dalam {0} hari'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'minggu ini',
-        past: '{0} minggu yang lalu',
-        future: 'dalam {0} minggu'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'bulan ini',
-        past: '{0} bulan yang lalu',
-        future: 'dalam {0} bulan'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'sekarang', past: '{0} detik yang lalu', future: 'dalam {0} detik'),
+    minute:
+        TimeAgoRelativeUnitLabels.same(current: 'menit ini', past: '{0} menit yang lalu', future: 'dalam {0} menit'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'jam ini', past: '{0} jam yang lalu', future: 'dalam {0} jam'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'hari ini', past: '{0} hari yang lalu', future: 'dalam {0} hari'),
+    week:
+        TimeAgoRelativeUnitLabels.same(current: 'minggu ini', past: '{0} minggu yang lalu', future: 'dalam {0} minggu'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'bulan ini', past: '{0} bulan yang lalu', future: 'dalam {0} bulan'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'kuartal ini',
-        past: '{0} kuartal yang lalu',
-        future: 'dalam {0} kuartal'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'tahun ini',
-        past: '{0} tahun yang lalu',
-        future: 'dalam {0} tahun'),
+        current: 'kuartal ini', past: '{0} kuartal yang lalu', future: 'dalam {0} kuartal'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'tahun ini', past: '{0} tahun yang lalu', future: 'dalam {0} tahun'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} detik'),
@@ -83,22 +64,14 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'sekarang', past: '{0} dtk lalu', future: 'dlm {0} dtk'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'mnt ini', past: '{0} mnt lalu', future: 'dlm {0} mnt'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'jam ini', past: '{0} jam lalu', future: 'dalam {0} jam'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'hari ini', past: '{0} h lalu', future: 'dalam {0} h'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'mgg ini', past: '{0} mgg lalu', future: 'dlm {0} mgg'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'bln ini', past: '{0} bln lalu', future: 'dlm {0} bln'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'krtl ini', past: '{0} krtl. lalu', future: 'dlm {0} krtl.'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'thn ini', past: '{0} thn lalu', future: 'dlm {0} thn'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'sekarang', past: '{0} dtk lalu', future: 'dlm {0} dtk'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'mnt ini', past: '{0} mnt lalu', future: 'dlm {0} mnt'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'jam ini', past: '{0} jam lalu', future: 'dalam {0} jam'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'hari ini', past: '{0} h lalu', future: 'dalam {0} h'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'mgg ini', past: '{0} mgg lalu', future: 'dlm {0} mgg'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'bln ini', past: '{0} bln lalu', future: 'dlm {0} bln'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'krtl ini', past: '{0} krtl. lalu', future: 'dlm {0} krtl.'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'thn ini', past: '{0} thn lalu', future: 'dlm {0} thn'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} dtk.'),
@@ -124,22 +97,14 @@ const _short = TimeAgoFormatLabels(
 
 const _narrow = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'sekarang', past: '{0} dtk lalu', future: 'dlm {0} dtk'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'mnt ini', past: '{0} mnt lalu', future: 'dlm {0} mnt'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'jam ini', past: '{0} jam lalu', future: 'dlm {0} jam'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'hari ini', past: '{0} h lalu', future: 'dalam {0} h'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'mgg ini', past: '{0} mgg lalu', future: 'dlm {0} mgg'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'bln ini', past: '{0} bln lalu', future: 'dlm {0} bln'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'krtl ini', past: '{0} krtl. lalu', future: 'dlm {0} krtl.'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'thn ini', past: '{0} thn lalu', future: 'dlm {0} thn'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'sekarang', past: '{0} dtk lalu', future: 'dlm {0} dtk'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'mnt ini', past: '{0} mnt lalu', future: 'dlm {0} mnt'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'jam ini', past: '{0} jam lalu', future: 'dlm {0} jam'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'hari ini', past: '{0} h lalu', future: 'dalam {0} h'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'mgg ini', past: '{0} mgg lalu', future: 'dlm {0} mgg'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'bln ini', past: '{0} bln lalu', future: 'dlm {0} bln'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'krtl ini', past: '{0} krtl. lalu', future: 'dlm {0} krtl.'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'thn ini', past: '{0} thn lalu', future: 'dlm {0} thn'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} dtk'),
@@ -166,29 +131,21 @@ const _narrow = TimeAgoFormatLabels(
 const _mini = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('{0}dtk lalu'),
-        future: TimeAgoPluralLabels.same('dlm {0}dtk')),
+        past: TimeAgoPluralLabels.same('{0}dtk lalu'), future: TimeAgoPluralLabels.same('dlm {0}dtk')),
     minute: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('{0}mnt lalu'),
-        future: TimeAgoPluralLabels.same('dlm {0}mnt')),
+        past: TimeAgoPluralLabels.same('{0}mnt lalu'), future: TimeAgoPluralLabels.same('dlm {0}mnt')),
     hour: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('{0}jam lalu'),
-        future: TimeAgoPluralLabels.same('dlm {0}jam')),
+        past: TimeAgoPluralLabels.same('{0}jam lalu'), future: TimeAgoPluralLabels.same('dlm {0}jam')),
     day: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('{0}hr lalu'),
-        future: TimeAgoPluralLabels.same('dlm {0}hr')),
+        past: TimeAgoPluralLabels.same('{0}hr lalu'), future: TimeAgoPluralLabels.same('dlm {0}hr')),
     week: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('{0}mg lalu'),
-        future: TimeAgoPluralLabels.same('dlm {0}mg')),
+        past: TimeAgoPluralLabels.same('{0}mg lalu'), future: TimeAgoPluralLabels.same('dlm {0}mg')),
     month: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('{0}bln lalu'),
-        future: TimeAgoPluralLabels.same('dlm {0}bln')),
+        past: TimeAgoPluralLabels.same('{0}bln lalu'), future: TimeAgoPluralLabels.same('dlm {0}bln')),
     quarter: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('{0} krtl. lalu'),
-        future: TimeAgoPluralLabels.same('dlm {0} krtl.')),
+        past: TimeAgoPluralLabels.same('{0} krtl. lalu'), future: TimeAgoPluralLabels.same('dlm {0} krtl.')),
     year: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('{0}thn lalu'),
-        future: TimeAgoPluralLabels.same('dlm {0}thn')),
+        past: TimeAgoPluralLabels.same('{0}thn lalu'), future: TimeAgoPluralLabels.same('dlm {0}thn')),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0}dtk'),

@@ -128,11 +128,7 @@ const _long = TimeAgoFormatLabels(
     year: TimeAgoRelativeUnitLabels(
         current: 'din is-sena',
         past: TimeAgoPluralLabels(
-            one: 'sena ilu',
-            two: 'sentejn ilu',
-            few: '{0} snin ilu',
-            many: '{0}-il sena ilu',
-            other: '{0} sena ilu'),
+            one: 'sena ilu', two: 'sentejn ilu', few: '{0} snin ilu', many: '{0}-il sena ilu', other: '{0} sena ilu'),
         future: TimeAgoPluralLabels(
             one: 'fi żmien sena',
             two: 'fi żmien sentejn oħra',
@@ -142,53 +138,23 @@ const _long = TimeAgoFormatLabels(
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels(
-        one: 'sekonda',
-        two: '{0} sekondi',
-        few: '{0} sekondi',
-        many: '{0}-il sekonda',
-        other: '{0} sekonda'),
+        one: 'sekonda', two: '{0} sekondi', few: '{0} sekondi', many: '{0}-il sekonda', other: '{0} sekonda'),
     minute: TimeAgoPluralLabels(
-        one: 'minuta',
-        two: '{0} minuti',
-        few: '{0} minuti',
-        many: '{0}-il minuta',
-        other: '{0} minuta'),
+        one: 'minuta', two: '{0} minuti', few: '{0} minuti', many: '{0}-il minuta', other: '{0} minuta'),
     hour: TimeAgoPluralLabels(
-        one: 'siegħa',
-        two: 'sagħtejn',
-        few: '{0} sigħat',
-        many: '{0}-il siegħa',
-        other: '{0} siegħa'),
+        one: 'siegħa', two: 'sagħtejn', few: '{0} sigħat', many: '{0}-il siegħa', other: '{0} siegħa'),
     day: TimeAgoPluralLabels(
-        one: 'ġurnata',
-        two: 'jumejn',
-        few: '{0} ġranet',
-        many: '{0}-il ġurnata',
-        other: '{0} ġurnata'),
+        one: 'ġurnata', two: 'jumejn', few: '{0} ġranet', many: '{0}-il ġurnata', other: '{0} ġurnata'),
     week: TimeAgoPluralLabels(
-        one: 'ġimgħa',
-        two: 'ġimagħtejn',
-        few: '{0} ġimgħat',
-        many: '{0}-il ġimgħa',
-        other: '{0} ġimgħa'),
-    month: TimeAgoPluralLabels(
-        one: 'xahar',
-        two: 'xahrejn',
-        few: '{0} xhur',
-        many: '{0}-',
-        other: '{0} xahar'),
+        one: 'ġimgħa', two: 'ġimagħtejn', few: '{0} ġimgħat', many: '{0}-il ġimgħa', other: '{0} ġimgħa'),
+    month: TimeAgoPluralLabels(one: 'xahar', two: 'xahrejn', few: '{0} xhur', many: '{0}-', other: '{0} xahar'),
     quarter: TimeAgoPluralLabels(
         one: 'il-kwart ta’ sena li għadda',
         two: '{0} kwarti ta’ sena',
         few: '{0} kwarti ta’ sena',
         many: '{0}-il kwart ta’ sena',
         other: '{0} kwart ta’ sena'),
-    year: TimeAgoPluralLabels(
-        one: 'sena',
-        two: 'sentejn',
-        few: '{0} snin',
-        many: '{0}-il sena',
-        other: '{0} sena'),
+    year: TimeAgoPluralLabels(one: 'sena', two: 'sentejn', few: '{0} snin', many: '{0}-il sena', other: '{0} sena'),
   ),
   list: TimeAgoListPatterns(
     pair: '{0}, {1}',
@@ -206,20 +172,12 @@ const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels(
         current: 'issa',
-        past: TimeAgoPluralLabels(
-            one: 'sek. ilu', many: '{0}-il sek. ilu', other: '{0} sek. ilu'),
-        future: TimeAgoPluralLabels(
-            one: 'sa sek. oħra',
-            many: 'sa {0}-il sek. oħra',
-            other: 'sa {0} sek. oħra')),
+        past: TimeAgoPluralLabels(one: 'sek. ilu', many: '{0}-il sek. ilu', other: '{0} sek. ilu'),
+        future: TimeAgoPluralLabels(one: 'sa sek. oħra', many: 'sa {0}-il sek. oħra', other: 'sa {0} sek. oħra')),
     minute: TimeAgoRelativeUnitLabels(
         current: 'din il-minuta',
-        past: TimeAgoPluralLabels(
-            one: 'min. ilu', many: '{0}-il min. ilu', other: '{0} min. ilu'),
-        future: TimeAgoPluralLabels(
-            one: 'sa min. oħra',
-            many: 'sa {0}-il min. oħra',
-            other: 'sa {0} min. oħra')),
+        past: TimeAgoPluralLabels(one: 'min. ilu', many: '{0}-il min. ilu', other: '{0} min. ilu'),
+        future: TimeAgoPluralLabels(one: 'sa min. oħra', many: 'sa {0}-il min. oħra', other: 'sa {0} min. oħra')),
     hour: TimeAgoRelativeUnitLabels(
         current: 'din is-siegħa',
         past: TimeAgoPluralLabels(
@@ -265,10 +223,7 @@ const _short = TimeAgoFormatLabels(
     month: TimeAgoRelativeUnitLabels(
         current: 'dan ix-xahar',
         past: TimeAgoPluralLabels(
-            two: 'xahrejn ilu',
-            few: '{0} xhur ilu',
-            many: '{0}-il xahar ilu',
-            other: '{0} xahar ilu'),
+            two: 'xahrejn ilu', few: '{0} xhur ilu', many: '{0}-il xahar ilu', other: '{0} xahar ilu'),
         future: TimeAgoPluralLabels(
             one: 'sa xahar ieħor',
             two: 'sa xahrejn oħra',
@@ -305,46 +260,23 @@ const _short = TimeAgoFormatLabels(
             other: 'fi żmien {0} sena oħra')),
   ),
   units: TimeAgoUnitLabels(
-    second: TimeAgoPluralLabels(
-        one: 'sek.', many: '{0}-il sek.', other: '{0} sek.'),
-    minute: TimeAgoPluralLabels(
-        one: 'min.', many: '{0}-il min.', other: '{0} min.'),
+    second: TimeAgoPluralLabels(one: 'sek.', many: '{0}-il sek.', other: '{0} sek.'),
+    minute: TimeAgoPluralLabels(one: 'min.', many: '{0}-il min.', other: '{0} min.'),
     hour: TimeAgoPluralLabels(
-        one: 'siegħa',
-        two: 'sagħtejn',
-        few: '{0} sigħat',
-        many: '{0}-il siegħa',
-        other: '{0} siegħa'),
+        one: 'siegħa', two: 'sagħtejn', few: '{0} sigħat', many: '{0}-il siegħa', other: '{0} siegħa'),
     day: TimeAgoPluralLabels(
-        one: 'ġurnata',
-        two: 'jumejn',
-        few: '{0} ġranet',
-        many: '{0}-il ġurnata',
-        other: '{0} ġurnata'),
+        one: 'ġurnata', two: 'jumejn', few: '{0} ġranet', many: '{0}-il ġurnata', other: '{0} ġurnata'),
     week: TimeAgoPluralLabels(
-        one: 'ġimgħa',
-        two: 'ġimagħtejn',
-        few: '{0} ġimgħat',
-        many: '{0}-il ġimgħa',
-        other: '{0} ġimgħa'),
+        one: 'ġimgħa', two: 'ġimagħtejn', few: '{0} ġimgħat', many: '{0}-il ġimgħa', other: '{0} ġimgħa'),
     month: TimeAgoPluralLabels(
-        one: '{0} xahar',
-        two: 'xahrejn',
-        few: '{0} xhur',
-        many: '{0}-il xahar',
-        other: '{0} xahar'),
+        one: '{0} xahar', two: 'xahrejn', few: '{0} xhur', many: '{0}-il xahar', other: '{0} xahar'),
     quarter: TimeAgoPluralLabels(
         one: 'fil-kwart tas-sena li għadda',
         two: '{0} kwarti ta’ sena',
         few: '{0} kwarti ta’ sena',
         many: '{0}-il kwart ta’ sena',
         other: '{0} kwart ta’ sena'),
-    year: TimeAgoPluralLabels(
-        one: 'sa sena',
-        two: 'sentejn',
-        few: '{0} snin',
-        many: '{0}-il sena',
-        other: '{0} sena'),
+    year: TimeAgoPluralLabels(one: 'sa sena', two: 'sentejn', few: '{0} snin', many: '{0}-il sena', other: '{0} sena'),
   ),
   list: TimeAgoListPatterns(
     pair: '{0}, {1}',
@@ -362,20 +294,12 @@ const _narrow = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels(
         current: 'issa',
-        past: TimeAgoPluralLabels(
-            one: 'sek. ilu', many: '{0}-il sek. ilu', other: '{0} sek. ilu'),
-        future: TimeAgoPluralLabels(
-            one: 'sa sek. oħra',
-            many: 'sa {0}-il sek. oħra',
-            other: 'sa {0} sek. oħra')),
+        past: TimeAgoPluralLabels(one: 'sek. ilu', many: '{0}-il sek. ilu', other: '{0} sek. ilu'),
+        future: TimeAgoPluralLabels(one: 'sa sek. oħra', many: 'sa {0}-il sek. oħra', other: 'sa {0} sek. oħra')),
     minute: TimeAgoRelativeUnitLabels(
         current: 'din il-minuta',
-        past: TimeAgoPluralLabels(
-            one: 'min. ilu', many: '{0}-il min. ilu', other: '{0} min. ilu'),
-        future: TimeAgoPluralLabels(
-            one: 'sa min. oħra',
-            many: 'sa {0}-il min',
-            other: 'sa {0} min. oħra')),
+        past: TimeAgoPluralLabels(one: 'min. ilu', many: '{0}-il min. ilu', other: '{0} min. ilu'),
+        future: TimeAgoPluralLabels(one: 'sa min. oħra', many: 'sa {0}-il min', other: 'sa {0} min. oħra')),
     hour: TimeAgoRelativeUnitLabels(
         current: 'din is-siegħa',
         past: TimeAgoPluralLabels(
@@ -448,11 +372,7 @@ const _narrow = TimeAgoFormatLabels(
     year: TimeAgoRelativeUnitLabels(
         current: 'din is-sena',
         past: TimeAgoPluralLabels(
-            one: 'sena ilu',
-            two: 'sentejn ilu',
-            few: '{0} snin ilu',
-            many: '{0}-il sena ilu',
-            other: '{0} sena ilu'),
+            one: 'sena ilu', two: 'sentejn ilu', few: '{0} snin ilu', many: '{0}-il sena ilu', other: '{0} sena ilu'),
         future: TimeAgoPluralLabels(
             one: 'fi żmien sena',
             two: 'fi żmien sentejn oħra',
@@ -461,46 +381,21 @@ const _narrow = TimeAgoFormatLabels(
             other: 'fi żmien {0} sena oħra')),
   ),
   units: TimeAgoUnitLabels(
-    second: TimeAgoPluralLabels(
-        one: 'sek.', many: '{0}-il sek.', other: '{0} sek.'),
-    minute:
-        TimeAgoPluralLabels(one: 'min.', many: '{0}-il min', other: '{0} min.'),
+    second: TimeAgoPluralLabels(one: 'sek.', many: '{0}-il sek.', other: '{0} sek.'),
+    minute: TimeAgoPluralLabels(one: 'min.', many: '{0}-il min', other: '{0} min.'),
     hour: TimeAgoPluralLabels(
-        one: 'siegħa',
-        two: 'sagħtejn',
-        few: '{0} sigħat',
-        many: '{0}-il siegħa',
-        other: '{0} siegħa'),
-    day: TimeAgoPluralLabels(
-        one: 'ġurnata',
-        two: 'jumejn',
-        few: '{0} ġ',
-        many: '{0}-il ġurnata',
-        other: '{0} ġurnata'),
+        one: 'siegħa', two: 'sagħtejn', few: '{0} sigħat', many: '{0}-il siegħa', other: '{0} siegħa'),
+    day: TimeAgoPluralLabels(one: 'ġurnata', two: 'jumejn', few: '{0} ġ', many: '{0}-il ġurnata', other: '{0} ġurnata'),
     week: TimeAgoPluralLabels(
-        one: 'ġimgħa',
-        two: 'ġimagħtejn',
-        few: '{0} ġimgħat',
-        many: '{0}-il ġimgħa',
-        other: '{0} ġimgħa'),
-    month: TimeAgoPluralLabels(
-        one: 'xahar',
-        two: 'xahrejn',
-        few: '{0} xhur',
-        many: '{0}-il xahar',
-        other: '{0} xahar'),
+        one: 'ġimgħa', two: 'ġimagħtejn', few: '{0} ġimgħat', many: '{0}-il ġimgħa', other: '{0} ġimgħa'),
+    month: TimeAgoPluralLabels(one: 'xahar', two: 'xahrejn', few: '{0} xhur', many: '{0}-il xahar', other: '{0} xahar'),
     quarter: TimeAgoPluralLabels(
         one: 'fil-kwart tas-sena li għadda',
         two: '{0} kwarti ta’ sena',
         few: '{0} kwarti ta’ sena',
         many: '{0}-il kwart ta’ sena',
         other: '{0} kwart ta’ sena'),
-    year: TimeAgoPluralLabels(
-        one: 'sena',
-        two: 'sentejn',
-        few: '{0} snin',
-        many: '{0}-il sena',
-        other: '{0} sena'),
+    year: TimeAgoPluralLabels(one: 'sena', two: 'sentejn', few: '{0} snin', many: '{0}-il sena', other: '{0} sena'),
   ),
   list: TimeAgoListPatterns(
     pair: '{0}, {1}',

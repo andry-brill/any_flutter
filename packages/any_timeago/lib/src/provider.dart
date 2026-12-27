@@ -95,9 +95,7 @@ class TimeAgoProvider extends StatefulWidget {
   }
 
   static TimeAgoProviderData? maybeOf(BuildContext context) {
-    return context
-        .dependOnInheritedWidgetOfExactType<_TimeAgoInherited>()
-        ?.data;
+    return context.dependOnInheritedWidgetOfExactType<_TimeAgoInherited>()?.data;
   }
 
   @override
@@ -122,9 +120,7 @@ class _TimeAgoProviderState extends State<TimeAgoProvider> {
     } else {
       _ownedScheduler.setFrozenAt(widget.frozenAt);
     }
-    if (widget.scheduler == oldWidget.scheduler &&
-        widget.scheduler != null &&
-        widget.frozenAt != oldWidget.frozenAt) {
+    if (widget.scheduler == oldWidget.scheduler && widget.scheduler != null && widget.frozenAt != oldWidget.frozenAt) {
       widget.scheduler!.setFrozenAt(widget.frozenAt);
     }
   }
@@ -132,9 +128,7 @@ class _TimeAgoProviderState extends State<TimeAgoProvider> {
   @override
   Widget build(BuildContext context) {
     final parent = TimeAgoProvider.maybeOf(context);
-    final scheduler = widget.scheduler ??
-        (widget.frozenAt == null ? parent?.scheduler : null) ??
-        _ownedScheduler;
+    final scheduler = widget.scheduler ?? (widget.frozenAt == null ? parent?.scheduler : null) ?? _ownedScheduler;
     if (widget.scheduler != null && widget.frozenAt != null) {
       widget.scheduler!.setFrozenAt(widget.frozenAt);
     }
@@ -147,9 +141,7 @@ class _TimeAgoProviderState extends State<TimeAgoProvider> {
         steps: widget.steps,
         multiUnits: widget.multiUnits,
         cutoffStep: widget.cutoffStep,
-        fallbackFunctions: widget.fallbackFunctions ??
-            parent?.fallbackFunctions ??
-            englishTimeAgoLocaleFunctions,
+        fallbackFunctions: widget.fallbackFunctions ?? parent?.fallbackFunctions ?? englishTimeAgoLocaleFunctions,
         scheduler: scheduler,
       ),
       child: widget.child,
@@ -218,9 +210,7 @@ extension TimeAgoExtension on BuildContext {
       future: future ?? provider?.future ?? false,
       steps: steps ?? provider?.steps,
       cutoffStep: cutoffStep ?? provider?.cutoffStep,
-      fallbackFunctions: fallbackFunctions ??
-          provider?.fallbackFunctions ??
-          englishTimeAgoLocaleFunctions,
+      fallbackFunctions: fallbackFunctions ?? provider?.fallbackFunctions ?? englishTimeAgoLocaleFunctions,
     );
   }
 
@@ -248,9 +238,7 @@ extension TimeAgoExtension on BuildContext {
       future: future ?? provider?.future ?? false,
       units: units ?? provider?.multiUnits,
       cutoffStep: cutoffStep ?? provider?.cutoffStep,
-      fallbackFunctions: fallbackFunctions ??
-          provider?.fallbackFunctions ??
-          englishTimeAgoLocaleFunctions,
+      fallbackFunctions: fallbackFunctions ?? provider?.fallbackFunctions ?? englishTimeAgoLocaleFunctions,
     );
   }
 
@@ -278,9 +266,7 @@ extension TimeAgoExtension on BuildContext {
       future: future ?? provider?.future ?? false,
       steps: steps ?? provider?.steps,
       cutoffStep: cutoffStep ?? provider?.cutoffStep,
-      fallbackFunctions: fallbackFunctions ??
-          provider?.fallbackFunctions ??
-          englishTimeAgoLocaleFunctions,
+      fallbackFunctions: fallbackFunctions ?? provider?.fallbackFunctions ?? englishTimeAgoLocaleFunctions,
     );
   }
 
@@ -308,9 +294,7 @@ extension TimeAgoExtension on BuildContext {
       future: future ?? provider?.future ?? false,
       units: units ?? provider?.multiUnits,
       cutoffStep: cutoffStep ?? provider?.cutoffStep,
-      fallbackFunctions: fallbackFunctions ??
-          provider?.fallbackFunctions ??
-          englishTimeAgoLocaleFunctions,
+      fallbackFunctions: fallbackFunctions ?? provider?.fallbackFunctions ?? englishTimeAgoLocaleFunctions,
     );
   }
 
@@ -336,9 +320,7 @@ extension TimeAgoExtension on BuildContext {
       future: future ?? provider?.future ?? false,
       steps: steps ?? provider?.steps,
       cutoffStep: cutoffStep ?? provider?.cutoffStep,
-      fallbackFunctions: fallbackFunctions ??
-          provider?.fallbackFunctions ??
-          englishTimeAgoLocaleFunctions,
+      fallbackFunctions: fallbackFunctions ?? provider?.fallbackFunctions ?? englishTimeAgoLocaleFunctions,
     );
   }
 
@@ -364,9 +346,7 @@ extension TimeAgoExtension on BuildContext {
       future: future ?? provider?.future ?? false,
       units: units ?? provider?.multiUnits,
       cutoffStep: cutoffStep ?? provider?.cutoffStep,
-      fallbackFunctions: fallbackFunctions ??
-          provider?.fallbackFunctions ??
-          englishTimeAgoLocaleFunctions,
+      fallbackFunctions: fallbackFunctions ?? provider?.fallbackFunctions ?? englishTimeAgoLocaleFunctions,
     );
   }
 
@@ -392,9 +372,7 @@ extension TimeAgoExtension on BuildContext {
       future: future ?? provider?.future ?? false,
       steps: steps ?? provider?.steps,
       cutoffStep: cutoffStep ?? provider?.cutoffStep,
-      fallbackFunctions: fallbackFunctions ??
-          provider?.fallbackFunctions ??
-          englishTimeAgoLocaleFunctions,
+      fallbackFunctions: fallbackFunctions ?? provider?.fallbackFunctions ?? englishTimeAgoLocaleFunctions,
     );
   }
 
@@ -420,9 +398,7 @@ extension TimeAgoExtension on BuildContext {
       future: future ?? provider?.future ?? false,
       units: units ?? provider?.multiUnits,
       cutoffStep: cutoffStep ?? provider?.cutoffStep,
-      fallbackFunctions: fallbackFunctions ??
-          provider?.fallbackFunctions ??
-          englishTimeAgoLocaleFunctions,
+      fallbackFunctions: fallbackFunctions ?? provider?.fallbackFunctions ?? englishTimeAgoLocaleFunctions,
     );
   }
 

@@ -5,4 +5,3 @@ abstract class IChartArea {
   Color? get areaColor;
   PathFillType? get areaFillType;
 }
-

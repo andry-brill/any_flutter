@@ -1,15 +1,12 @@
 abstract interface class ISeatLabelBuilder {
-
   /// Return the label for the next emitted seat.
   String? next(int row, int column, Object? area);
 
   /// Validate the completed build and reset any per-build state.
   void validate();
-
 }
 
 class NullLabels implements ISeatLabelBuilder {
-
   const NullLabels();
 
   @override
@@ -17,11 +14,9 @@ class NullLabels implements ISeatLabelBuilder {
 
   @override
   void validate() {}
-
 }
 
 class ListLabels implements ISeatLabelBuilder {
-
   final List<String> labels;
 
   int _index = 0;
@@ -45,5 +40,4 @@ class ListLabels implements ISeatLabelBuilder {
       throw StateError('Expected all ${labels.length} seat labels to be used, but used $used');
     }
   }
-
 }

@@ -16,8 +16,9 @@ import '../renderers/bar_chart_renderer.dart';
 import 'data_point.dart';
 
 /// Bar chart data
-class BarData with IterableMixin<DataPoint> implements ISparklinesData, IChartBorder, IChartThickness, IChartDataPointStyle {
-
+class BarData
+    with IterableMixin<DataPoint>
+    implements ISparklinesData, IChartBorder, IChartThickness, IChartDataPointStyle {
   static final IChartRenderer defaultRenderer = BarChartRenderer();
 
   @override
@@ -68,35 +69,33 @@ class BarData with IterableMixin<DataPoint> implements ISparklinesData, IChartBo
   @override
   final IDataPointStyle? pointStyle;
 
-  const BarData({
-    this.visible = true,
-    this.rotation = ChartRotation.d0,
-    this.flip = ChartFlip.none,
-    this.origin = Offset.zero,
-    this.layout,
-    this.crop,
-    this.padding = const ChartInsets(),
-    required this.bars,
-    this.thickness = const ThicknessData(size: Px(2.0)),
-    this.border,
-    this.borderRadius,
-    this.pointStyle
-  });
+  const BarData(
+      {this.visible = true,
+      this.rotation = ChartRotation.d0,
+      this.flip = ChartFlip.none,
+      this.origin = Offset.zero,
+      this.layout,
+      this.crop,
+      this.padding = const ChartInsets(),
+      required this.bars,
+      this.thickness = const ThicknessData(size: Px(2.0)),
+      this.border,
+      this.borderRadius,
+      this.pointStyle});
 
-  BarData copyWith({
-    bool? visible,
-    ChartRotation? rotation,
-    ChartFlip? flip,
-    Offset? origin,
-    IChartLayout? layout,
-    bool? crop,
-    ChartInsets? padding,
-    List<DataPoint>? bars,
-    ThicknessData? thickness,
-    ThicknessData? border,
-    ILengthValue? borderRadius,
-    IDataPointStyle? pointStyle
-  }) {
+  BarData copyWith(
+      {bool? visible,
+      ChartRotation? rotation,
+      ChartFlip? flip,
+      Offset? origin,
+      IChartLayout? layout,
+      bool? crop,
+      ChartInsets? padding,
+      List<DataPoint>? bars,
+      ThicknessData? thickness,
+      ThicknessData? border,
+      ILengthValue? borderRadius,
+      IDataPointStyle? pointStyle}) {
     return BarData(
       visible: visible ?? this.visible,
       rotation: rotation ?? this.rotation,

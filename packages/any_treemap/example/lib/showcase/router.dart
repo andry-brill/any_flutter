@@ -8,19 +8,14 @@ import 'store.dart';
 class ShowcaseRouteParser extends RouteInformationParser<ShowcaseLocation> {
   const ShowcaseRouteParser();
   @override
-  Future<ShowcaseLocation> parseRouteInformation(
-    RouteInformation routeInformation,
-  ) => SynchronousFuture(decodeLocation(routeInformation.uri));
+  Future<ShowcaseLocation> parseRouteInformation(RouteInformation routeInformation) =>
+      SynchronousFuture(decodeLocation(routeInformation.uri));
   @override
-  RouteInformation restoreRouteInformation(ShowcaseLocation configuration) =>
-      RouteInformation(uri: configuration.uri);
+  RouteInformation restoreRouteInformation(ShowcaseLocation configuration) => RouteInformation(uri: configuration.uri);
 }
 
 class ShowcaseRouteProvider extends PlatformRouteInformationProvider {
-  ShowcaseRouteProvider({
-    required super.initialRouteInformation,
-    required this.store,
-  });
+  ShowcaseRouteProvider({required super.initialRouteInformation, required this.store});
   final ShowcaseStore store;
   @override
   void routerReportsNewRouteInformation(

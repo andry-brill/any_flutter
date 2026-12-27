@@ -10,7 +10,12 @@ import 'package:intl/intl.dart';
 final en = CompactFormatOptions(locale: english.locale);
 String render(num value, {CompactPrecision? precision, CompactLocale? locale, bool? sign}) => compactFormat(
   value,
-  options: CompactFormatOptions(locale: locale ?? english.locale, format: narrowCompact, precision: precision, explicitSign: sign),
+  options: CompactFormatOptions(
+    locale: locale ?? english.locale,
+    format: narrowCompact,
+    precision: precision,
+    explicitSign: sign,
+  ),
 );
 
 // Neighbours around positive doubles, without 64-bit integers (also runs on web).
@@ -39,7 +44,29 @@ double adjacent(double value, int direction) {
 }
 
 void main() {
-  const narrowSymbols = ['q', 'r', 'y', 'z', 'a', 'f', 'p', 'n', 'µ', 'm', '', 'k', 'M', 'B', 'T', 'P', 'E', 'Z', 'Y', 'R', 'Q'];
+  const narrowSymbols = [
+    'q',
+    'r',
+    'y',
+    'z',
+    'a',
+    'f',
+    'p',
+    'n',
+    'µ',
+    'm',
+    '',
+    'k',
+    'M',
+    'B',
+    'T',
+    'P',
+    'E',
+    'Z',
+    'Y',
+    'R',
+    'Q',
+  ];
   test('localizedCompact preserves locale patterns with shared decimal rounding', () {
     for (final language in ['en', 'nb', 'fr', 'de', 'ja', 'hi', 'ar', 'fa']) {
       for (final value in [0, -0.0, 0.000001, -0.25, 1, 999, 999.9, 1200, -1234567, 1e9]) {
@@ -48,7 +75,10 @@ void main() {
         try {
           expected = NumberFormat.compact(locale: language).format(value == 0 ? 0 : value);
         } catch (error) {
-          expect(() => compactFormat(value, options: options), throwsA(predicate((Object thrown) => thrown.runtimeType == error.runtimeType)));
+          expect(
+            () => compactFormat(value, options: options),
+            throwsA(predicate((Object thrown) => thrown.runtimeType == error.runtimeType)),
+          );
           continue;
         }
         expect(compactFormat(value, options: options), expected, reason: '$language: $value');
@@ -184,20 +214,33 @@ void main() {
   });
 
   test('option merging and clearing is field-wise with direct format references', () {
-    final options = en.copyWith(format: narrowCompact, explicitSign: true, precision: const CompactPrecision.significant(maximum: 2));
-    final merged = options.merge(CompactFormatOptions(locale: english.locale.copyWith(locale: Locale('nb')), explicitSign: false));
+    final options = en.copyWith(
+      format: narrowCompact,
+      explicitSign: true,
+      precision: const CompactPrecision.significant(maximum: 2),
+    );
+    final merged = options.merge(
+      CompactFormatOptions(locale: english.locale.copyWith(locale: Locale('nb')), explicitSign: false),
+    );
     expect(merged.format, same(narrowCompact));
     expect(merged.locale, english.locale.copyWith(locale: const Locale('nb')));
     expect(merged.precision, options.precision);
     expect(merged.explicitSign, false);
     expect(options.copyWith(), options);
     expect(options.copyWith().hashCode, options.hashCode);
-    expect(options.copyWith(locale: null, format: null, precision: null, explicitSign: null), const CompactFormatOptions());
+    expect(
+      options.copyWith(locale: null, format: null, precision: null, explicitSign: null),
+      const CompactFormatOptions(),
+    );
   });
 
   test('callbacks receive resolved locale and original input; errors propagate', () {
     final definition = CompactFormatDefinition(formatter: (context) => '${context.locale}:${context.value}');
-    for (final entry in {const Locale('zz', 'ZZ'): 'en', const Locale('nb', 'ZZ'): 'nb', const Locale('en', 'US'): 'en_US'}.entries) {
+    for (final entry in {
+      const Locale('zz', 'ZZ'): 'en',
+      const Locale('nb', 'ZZ'): 'nb',
+      const Locale('en', 'US'): 'en_US',
+    }.entries) {
       expect(
         compactFormat(
           1234,

@@ -37,13 +37,11 @@ void main() {
           fallback += elapsed;
         }
         if (pass == 2) {
-          print(
-              'Fixture ${fixture.name}: ${(elapsed / (samples * 1000)).toStringAsFixed(3)} ms');
+          print('Fixture ${fixture.name}: ${(elapsed / (samples * 1000)).toStringAsFixed(3)} ms');
         }
       }
       if (pass == 2) {
-        print(
-            'Fixtures ordinary=${(ordinary / (samples * 1000)).toStringAsFixed(3)} ms, '
+        print('Fixtures ordinary=${(ordinary / (samples * 1000)).toStringAsFixed(3)} ms, '
             'fallback=${(fallback / (samples * 1000)).toStringAsFixed(3)} ms');
       }
     }
@@ -55,9 +53,7 @@ void main() {
         for (final e in examples) {
           final tween = DecorationTween(begin: e.begin, end: e.end);
           for (final t in [0.1, 0.3, 0.5, 0.7, 0.9]) {
-            final contours = tween
-                .lerp(t)
-                .buildContours(const Size(200, 100), TextDirection.ltr);
+            final contours = tween.lerp(t).buildContours(const Size(200, 100), TextDirection.ltr);
             for (final c in contours) {
               c.regions(backgroundMerge: contours.length == 1);
             }
@@ -75,9 +71,7 @@ void main() {
         var build = 0, regions = 0;
         for (final t in [0.1, 0.3, 0.5, 0.7, 0.9]) {
           final watch = Stopwatch()..start();
-          final contours = tween
-              .lerp(t)
-              .buildContours(const Size(200, 100), TextDirection.ltr);
+          final contours = tween.lerp(t).buildContours(const Size(200, 100), TextDirection.ltr);
           build += watch.elapsedMicroseconds;
           watch.reset();
           for (final c in contours) {

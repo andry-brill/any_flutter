@@ -18,10 +18,7 @@ TreemapNode<int> _flat(int count, {int revision = 0}) => TreemapNode(
   key: -1,
   children: [
     for (var index = 0; index < count; index++)
-      TreemapNode(
-        key: index,
-        weight: ((index * 17 + revision) % 97 + 1).toDouble(),
-      ),
+      TreemapNode(key: index, weight: ((index * 17 + revision) % 97 + 1).toDouble()),
   ],
 );
 
@@ -33,10 +30,7 @@ TreemapNode<int> _grouped(int groupCount, int childrenPerGroup) => TreemapNode(
         key: 100000 + group,
         children: [
           for (var child = 0; child < childrenPerGroup; child++)
-            TreemapNode(
-              key: group * childrenPerGroup + child,
-              weight: (child % 13 + 1).toDouble(),
-            ),
+            TreemapNode(key: group * childrenPerGroup + child, weight: (child % 13 + 1).toDouble()),
         ],
       ),
   ],
@@ -74,13 +68,7 @@ Future<void> main(List<String> arguments) async {
 
   for (final size in [100, 1000, 10000]) {
     final root = _flat(size);
-    results.add(
-      _measure(
-        'prepare-$size',
-        size == 10000 ? 5 : 12,
-        (_) => TreemapNormalizer.normalize(root),
-      ),
-    );
+    results.add(_measure('prepare-$size', size == 10000 ? 5 : 12, (_) => TreemapNormalizer.normalize(root)));
     final tree = TreemapNormalizer.normalize(root);
     results.add(
       _measure('layout-$size', size == 10000 ? 5 : 12, (_) {
@@ -95,12 +83,7 @@ Future<void> main(List<String> arguments) async {
     _measure('resize-1000', 12, (run) {
       resizeEngine.layout(
         tree: resizeTree,
-        viewport: TreemapBounds.fromLTWH(
-          0,
-          0,
-          800 + (run % 5) * 120,
-          500 + (run % 3) * 90,
-        ),
+        viewport: TreemapBounds.fromLTWH(0, 0, 800 + (run % 5) * 120, 500 + (run % 3) * 90),
       );
     }),
   );
@@ -109,11 +92,7 @@ Future<void> main(List<String> arguments) async {
   final zoomEngine = TreemapLayoutEngine<int>();
   results.add(
     _measure('zoom-1000', 12, (run) {
-      zoomEngine.layout(
-        tree: grouped,
-        viewport: viewport,
-        focus: TreemapFocus.source(100000 + run % 50),
-      );
+      zoomEngine.layout(tree: grouped, viewport: viewport, focus: TreemapFocus.source(100000 + run % 50));
     }),
   );
 
@@ -125,10 +104,7 @@ Future<void> main(List<String> arguments) async {
   );
 
   final transitionEngine = TreemapLayoutEngine<int>();
-  final before = transitionEngine.layout(
-    tree: TreemapNormalizer.normalize(_flat(1000)),
-    viewport: viewport,
-  );
+  final before = transitionEngine.layout(tree: TreemapNormalizer.normalize(_flat(1000)), viewport: viewport);
   final after = transitionEngine.layout(
     tree: TreemapNormalizer.normalize(_flat(1000, revision: 1)),
     viewport: viewport,
@@ -161,9 +137,7 @@ Future<void> main(List<String> arguments) async {
     final p50 = result.percentile(.5);
     final p95 = result.percentile(.95);
     final budget = p95BudgetsUs[result.name]!;
-    stdout.writeln(
-      '${result.name},$p50,$p95,${result.memoryDeltaBytes},$budget',
-    );
+    stdout.writeln('${result.name},$p50,$p95,${result.memoryDeltaBytes},$budget');
     if (verify && (p95 > budget || result.memoryDeltaBytes > memoryBudget)) {
       failed = true;
       stderr.writeln('Budget exceeded by ${result.name}.');

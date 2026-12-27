@@ -27,22 +27,14 @@ const _localeName = 'mzn';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'now', past: '{0} ثانیه پیش', future: '{0} ثانیه دله'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'this minute', past: '{0} دَقه پیش', future: '{0} دقیقه دله'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'this hour', past: '{0} ساعِت پیش', future: '{0} ساعِت دله'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'اَمروز', past: '{0} روز پیش', future: '{0} روز دله'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'این هفته', past: '{0} هفته پیش', future: '{0} هفته دله'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'این ماه', past: '{0} ماه پیش', future: '{0} ماه دله'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'this quarter', past: '{0} ربع پیش', future: '{0} ربع دله'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'امسال', past: '{0} سال پیش', future: '{0} سال دله'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'now', past: '{0} ثانیه پیش', future: '{0} ثانیه دله'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'this minute', past: '{0} دَقه پیش', future: '{0} دقیقه دله'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'this hour', past: '{0} ساعِت پیش', future: '{0} ساعِت دله'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'اَمروز', past: '{0} روز پیش', future: '{0} روز دله'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'این هفته', past: '{0} هفته پیش', future: '{0} هفته دله'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'این ماه', past: '{0} ماه پیش', future: '{0} ماه دله'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'this quarter', past: '{0} ربع پیش', future: '{0} ربع دله'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'امسال', past: '{0} سال پیش', future: '{0} سال دله'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} ثانیه'),
@@ -68,22 +60,14 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'now', past: '{0} ثانیه پیش', future: '{0} ثانیه دله'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'this minute', past: '{0} دَقه پیش', future: '{0} دَقه دله'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'this hour', past: '{0} ساعت پیش', future: '{0} ساعت دله'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'اَمروز', past: '{0} روز پیش', future: '{0} روز دله'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'این هفته', past: '{0} هفته پیش', future: '{0} هفته دله'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'این ماه', past: '{0} ماه پیش', future: '{0} ماه دله'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'this quarter', past: '{0} ربع پیش', future: '{0} ربع دله'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'امسال', past: '{0} سال پیش', future: '{0} سال دله'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'now', past: '{0} ثانیه پیش', future: '{0} ثانیه دله'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'this minute', past: '{0} دَقه پیش', future: '{0} دَقه دله'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'this hour', past: '{0} ساعت پیش', future: '{0} ساعت دله'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'اَمروز', past: '{0} روز پیش', future: '{0} روز دله'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'این هفته', past: '{0} هفته پیش', future: '{0} هفته دله'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'این ماه', past: '{0} ماه پیش', future: '{0} ماه دله'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'this quarter', past: '{0} ربع پیش', future: '{0} ربع دله'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'امسال', past: '{0} سال پیش', future: '{0} سال دله'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} ثانیه'),

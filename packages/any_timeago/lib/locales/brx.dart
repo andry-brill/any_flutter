@@ -27,26 +27,15 @@ const _localeName = 'brx';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'दा', past: '{0} सेकेण्ड सिगां', future: '{0} सेकेण्डआव'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'बे मिनिट', past: '{0} मिनिट सिगां', future: '{0} मिनिटआव'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'बे घन्टा', past: '{0} घन्टा सिगां', future: '{0} घन्टायाव'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'दिनै', past: '{0} सान सिगां', future: '{0} सानाव'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'बे सप्थाह',
-        past: '{0} सप्थाह सिगां',
-        future: '{0} सप्थाहयाव'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'बे दान', past: '{0} दान सिगां', future: '{0} दानाव'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'बे खोन्दोसे',
-        past: '{0} खोन्दोसे सिगां',
-        future: '{0} खोन्दोसेआव'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'बे बोसोर', past: '{0} बोसोर सिगां', future: '{0} बोसोरआव'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'दा', past: '{0} सेकेण्ड सिगां', future: '{0} सेकेण्डआव'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'बे मिनिट', past: '{0} मिनिट सिगां', future: '{0} मिनिटआव'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'बे घन्टा', past: '{0} घन्टा सिगां', future: '{0} घन्टायाव'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'दिनै', past: '{0} सान सिगां', future: '{0} सानाव'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'बे सप्थाह', past: '{0} सप्थाह सिगां', future: '{0} सप्थाहयाव'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'बे दान', past: '{0} दान सिगां', future: '{0} दानाव'),
+    quarter:
+        TimeAgoRelativeUnitLabels.same(current: 'बे खोन्दोसे', past: '{0} खोन्दोसे सिगां', future: '{0} खोन्दोसेआव'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'बे बोसोर', past: '{0} बोसोर सिगां', future: '{0} बोसोरआव'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} सेकेण्ड'),
@@ -72,26 +61,15 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'दा', past: '{0} सेकेण्ड सिगां', future: '{0} सेकेण्डआव'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'बे मिनिट', past: '{0} मिनिट सिगां', future: '{0} मिनिटआव'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'बे घन्टा', past: '{0} घन्टा सिगां', future: '{0} घन्टायाव'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'दिनै', past: '{0} सान सिगां', future: '{0} सानाव'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'बे सप्थाह',
-        past: '{0} सप्थाह सिगां',
-        future: '{0} सप्थाहयाव'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'बे दान', past: '{0} दान सिगां', future: '{0} दानाव'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'बे खोन्दोसे',
-        past: '{0} खोन्दोसे सिगां',
-        future: '{0} खोन्दोसेआव'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'बे बोसोर', past: '{0} बोसोर सिगां', future: '{0} बोसोरआव'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'दा', past: '{0} सेकेण्ड सिगां', future: '{0} सेकेण्डआव'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'बे मिनिट', past: '{0} मिनिट सिगां', future: '{0} मिनिटआव'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'बे घन्टा', past: '{0} घन्टा सिगां', future: '{0} घन्टायाव'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'दिनै', past: '{0} सान सिगां', future: '{0} सानाव'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'बे सप्थाह', past: '{0} सप्थाह सिगां', future: '{0} सप्थाहयाव'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'बे दान', past: '{0} दान सिगां', future: '{0} दानाव'),
+    quarter:
+        TimeAgoRelativeUnitLabels.same(current: 'बे खोन्दोसे', past: '{0} खोन्दोसे सिगां', future: '{0} खोन्दोसेआव'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'बे बोसोर', past: '{0} बोसोर सिगां', future: '{0} बोसोरआव'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} सेकेण्ड'),

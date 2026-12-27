@@ -13,8 +13,7 @@ class SteppedLineRenderer extends BaseLineTypeRenderer<SteppedLineData> {
   const SteppedLineRenderer();
 
   @override
-  Path toLinePath(SteppedLineData lineType, Path path, List<DataPoint> points,
-      {bool reverse = false}) {
+  Path toLinePath(SteppedLineData lineType, Path path, List<DataPoint> points, {bool reverse = false}) {
     if (reverse) {
       for (int i = points.length - 1; i >= 1; i--) {
         final curr = points[i];
@@ -42,8 +41,8 @@ class SteppedLineRenderer extends BaseLineTypeRenderer<SteppedLineData> {
   ///   Joins - vertical lines (jumps between prev.fy and next.fy) - using "global" thickness
   ///   Values - horizontal lines (value lines) - using "local" thickness
   @override
-  void renderComplexPath(Canvas canvas, ChartTransform transform,
-      ILineChartData lineData, bool isDynamicStroke, bool isDynamicPaint) {
+  void renderComplexPath(
+      Canvas canvas, ChartTransform transform, ILineChartData lineData, bool isDynamicStroke, bool isDynamicPaint) {
     final lineType = lineData.lineType as SteppedLineData;
     final points = lineData.line;
     final halfJoinScreen = transform.length(lineData.thickness.size) / 2;
@@ -77,10 +76,7 @@ class SteppedLineRenderer extends BaseLineTypeRenderer<SteppedLineData> {
       }
 
       // ---- Transform to screen space ----
-      final screen = ctrl
-          .map((v) => transform.v3(v))
-          .map((v) => Offset(v.x, v.y))
-          .toList();
+      final screen = ctrl.map((v) => transform.v3(v)).map((v) => Offset(v.x, v.y)).toList();
 
       final segCount = screen.length - 1;
 
@@ -100,11 +96,9 @@ class SteppedLineRenderer extends BaseLineTypeRenderer<SteppedLineData> {
         );
 
         // subtract global half
-        halfScreen
-            .add((localHalf0 - globalHalfScreen).clamp(0.0, double.infinity));
+        halfScreen.add((localHalf0 - globalHalfScreen).clamp(0.0, double.infinity));
         halfScreen.add(0); // vertical join uses only global stroke
-        halfScreen
-            .add((localHalf1 - globalHalfScreen).clamp(0.0, double.infinity));
+        halfScreen.add((localHalf1 - globalHalfScreen).clamp(0.0, double.infinity));
       }
 
       final topPoints = <Offset>[];
@@ -199,10 +193,8 @@ class SteppedLineRenderer extends BaseLineTypeRenderer<SteppedLineData> {
 
     final joinsPath = Path();
     for (int i = 0; i < stepX.length; i++) {
-      final yMin =
-          points[i].fy < points[i + 1].fy ? points[i].fy : points[i + 1].fy;
-      final yMax =
-          points[i].fy < points[i + 1].fy ? points[i + 1].fy : points[i].fy;
+      final yMin = points[i].fy < points[i + 1].fy ? points[i].fy : points[i + 1].fy;
+      final yMax = points[i].fy < points[i + 1].fy ? points[i + 1].fy : points[i].fy;
       var top = transform.xy(stepX[i], yMin);
       var bottom = transform.xy(stepX[i], yMax);
       final delta = bottom - top;
@@ -224,10 +216,8 @@ class SteppedLineRenderer extends BaseLineTypeRenderer<SteppedLineData> {
     // Draw value lines as filled rectangles with rounded corners (uniform thickness in screen space)
     for (int i = 0; i < points.length; i++) {
       final valueSize = points[i].thickness?.size ?? lineData.thickness.size;
-      var left =
-          transform.xy(i == 0 ? points[0].x : stepX[i - 1], points[i].fy);
-      var right = transform.xy(
-          i == points.length - 1 ? points[i].x : stepX[i], points[i].fy);
+      var left = transform.xy(i == 0 ? points[0].x : stepX[i - 1], points[i].fy);
+      var right = transform.xy(i == points.length - 1 ? points[i].x : stepX[i], points[i].fy);
       final delta = right - left;
       if (delta.distance > 0) {
         final direction = delta / delta.distance;
@@ -247,8 +237,7 @@ class SteppedLineRenderer extends BaseLineTypeRenderer<SteppedLineData> {
 
       final screenRadius = halfJoinScreen.clamp(0.0, halfScreen);
       final leftRounded = (i == 0 && isCapRound) || (i > 0 && isJoinRound);
-      final rightRounded = (i == points.length - 1 && isCapRound) ||
-          (i < points.length - 1 && isJoinRound);
+      final rightRounded = (i == points.length - 1 && isCapRound) || (i < points.length - 1 && isJoinRound);
 
       final rrect = RRect.fromRectAndCorners(
         rect,

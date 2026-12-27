@@ -28,10 +28,8 @@ final class TreemapVisualContext<K> {
   }) : _contentBounds = const {},
        _resources = _TreemapFrameResources<K>();
 
-  TreemapVisualContext._withContentBounds(
-    TreemapVisualContext<K> source,
-    Map<TreemapKey<K>, Rect> bounds,
-  ) : presentation = source.presentation,
+  TreemapVisualContext._withContentBounds(TreemapVisualContext<K> source, Map<TreemapKey<K>, Rect> bounds)
+    : presentation = source.presentation,
       actions = source.actions,
       textDirection = source.textDirection,
       textScaler = source.textScaler,
@@ -61,35 +59,19 @@ final class TreemapVisualContext<K> {
 
   /// Displayed content space, excluding only this node's own reservations.
   /// Children already exclude their ancestors' headers through geometry.
-  Rect contentBoundsFor(
-    TreemapKey<K> key, {
-    TreemapContentRegion region = TreemapContentRegion.available,
-  }) {
+  Rect contentBoundsFor(TreemapKey<K> key, {TreemapContentRegion region = TreemapContentRegion.available}) {
     final details = presentation.details[key]!;
     final bounds = details.bounds;
-    final tile = Rect.fromLTWH(
-      bounds.left,
-      bounds.top,
-      bounds.width,
-      bounds.height,
-    );
+    final tile = Rect.fromLTWH(bounds.left, bounds.top, bounds.width, bounds.height);
     if (region == TreemapContentRegion.tile) return tile;
-    final top = (details.headerBounds?.bottom ?? tile.top).clamp(
-      tile.top,
-      tile.bottom,
-    );
+    final top = (details.headerBounds?.bottom ?? tile.top).clamp(tile.top, tile.bottom);
     final body = Rect.fromLTRB(tile.left, top, tile.right, tile.bottom);
     final reserved = _contentBounds[key];
     if (reserved == null) return body;
     // Clamp custom reservations to the body, including empty rectangles.
     final left = reserved.left.clamp(body.left, body.right);
     final y = reserved.top.clamp(body.top, body.bottom);
-    return Rect.fromLTRB(
-      left,
-      y,
-      reserved.right.clamp(left, body.right),
-      reserved.bottom.clamp(y, body.bottom),
-    );
+    return Rect.fromLTRB(left, y, reserved.right.clamp(left, body.right), reserved.bottom.clamp(y, body.bottom));
   }
 
   /// Shares appearance results between layers using the same resolver.
@@ -101,9 +83,7 @@ final class TreemapVisualContext<K> {
   /// Resolves the source declared by the tile layer.
   /// Results share the ordinary frame/environment cache with tile painting.
   /// A missing source is an error; no background color is guessed.
-  Map<TreemapKey<K>, TreemapAppearance> resolveTileAppearances(
-    BuildContext context,
-  ) {
+  Map<TreemapKey<K>, TreemapAppearance> resolveTileAppearances(BuildContext context) {
     final resolver = tileAppearance;
     if (resolver == null) {
       throw FlutterError(
@@ -120,11 +100,8 @@ final class TreemapVisualContext<K> {
 
 /// Internal frame-scoped memoization. Never stored in published presentation.
 final class _TreemapFrameResources<K> {
-  final Map<
-    BuildContext,
-    Map<TreemapAppearanceResolver<K>, Map<TreemapKey<K>, TreemapAppearance>>
-  >
-  _contexts = HashMap.identity();
+  final Map<BuildContext, Map<TreemapAppearanceResolver<K>, Map<TreemapKey<K>, TreemapAppearance>>> _contexts =
+      HashMap.identity();
   bool _clearScheduled = false;
 
   Map<TreemapKey<K>, TreemapAppearance> resolve(
@@ -138,12 +115,7 @@ final class _TreemapFrameResources<K> {
       if (resolver.nodeStyleResolver != null || snapshot == null) {
         return Map.unmodifiable({
           for (final e in state.details.entries)
-            e.key: resolver.resolve(
-              context,
-              e.value,
-              state.statesFor(e.key),
-              resolvedScale: scale,
-            ),
+            e.key: resolver.resolve(context, e.value, state.statesFor(e.key), resolvedScale: scale),
         });
       }
       final byResolver = _localAppearances[snapshot] ??= Expando<Object>();
@@ -156,10 +128,7 @@ final class _TreemapFrameResources<K> {
           old!.interactionEnabled == state.interactionEnabled;
       final changed = reuse
           ? <TreemapKey<K>>{
-              if (old.hoveredKey != state.hoveredKey) ...[
-                ?old.hoveredKey,
-                ?state.hoveredKey,
-              ],
+              if (old.hoveredKey != state.hoveredKey) ...[?old.hoveredKey, ?state.hoveredKey],
               if (old.keyboardFocusedKey != state.keyboardFocusedKey) ...[
                 ?old.keyboardFocusedKey,
                 ?state.keyboardFocusedKey,
@@ -169,18 +138,11 @@ final class _TreemapFrameResources<K> {
             }
           : state.details.keys;
       if (reuse && changed.isEmpty) return previous.values;
-      final next = reuse
-          ? Map.of(previous.values)
-          : <TreemapKey<K>, TreemapAppearance>{};
+      final next = reuse ? Map.of(previous.values) : <TreemapKey<K>, TreemapAppearance>{};
       for (final key in changed) {
         final details = state.details[key];
         if (details != null) {
-          next[key] = resolver.resolve(
-            context,
-            details,
-            state.statesFor(key),
-            resolvedScale: scale,
-          );
+          next[key] = resolver.resolve(context, details, state.statesFor(key), resolvedScale: scale);
         }
       }
       final result = UnmodifiableMapView(next);
@@ -202,9 +164,7 @@ final class _TreemapFrameResources<K> {
         _clearScheduled = false;
       });
     }
-    return _contexts
-        .putIfAbsent(context, () => HashMap.identity())
-        .putIfAbsent(resolver, resolve);
+    return _contexts.putIfAbsent(context, () => HashMap.identity()).putIfAbsent(resolver, resolve);
   }
 }
 

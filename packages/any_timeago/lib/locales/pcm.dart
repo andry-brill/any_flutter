@@ -28,38 +28,20 @@ const _localeName = 'pcm';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'nau',
-        past: '{0} sẹ́kọn wé dọ́n pas',
-        future: 'Fọ {0} Sẹ́kọn'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'nau', past: '{0} sẹ́kọn wé dọ́n pas', future: 'Fọ {0} Sẹ́kọn'),
     minute: TimeAgoRelativeUnitLabels.same(
-        current: 'Dís mínit',
-        past: '{0} mínit wé dọ́n pas',
-        future: 'Fọ {0} mínit wé de kọm'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'Dís áwa',
-        past: '{0} áwa wé dọ́n pas',
-        future: 'Fọ {0} áwa wé de kọm'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'Todè',
-        past: '{0} dè wé dọ́n pas',
-        future: 'Fọ {0}dè wé de kọm'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'Dís wik',
-        past: '{0} wik wé dọ́n pas',
-        future: 'Fọ {0}wik wé de kọm'),
+        current: 'Dís mínit', past: '{0} mínit wé dọ́n pas', future: 'Fọ {0} mínit wé de kọm'),
+    hour:
+        TimeAgoRelativeUnitLabels.same(current: 'Dís áwa', past: '{0} áwa wé dọ́n pas', future: 'Fọ {0} áwa wé de kọm'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'Todè', past: '{0} dè wé dọ́n pas', future: 'Fọ {0}dè wé de kọm'),
+    week:
+        TimeAgoRelativeUnitLabels.same(current: 'Dís wik', past: '{0} wik wé dọ́n pas', future: 'Fọ {0}wik wé de kọm'),
     month: TimeAgoRelativeUnitLabels.same(
-        current: 'Dís mọnt',
-        past: '{0} mọnt wé dọ́n pas',
-        future: 'Fọ {0}mọnt wé de kọm'),
+        current: 'Dís mọnt', past: '{0} mọnt wé dọ́n pas', future: 'Fọ {0}mọnt wé de kọm'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'Dís kwọ́ta',
-        past: '{0} kwọ́ta wé dọ́n pas',
-        future: 'fọ {0} kwọ́ta wé de kọm'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'Dís yiẹ',
-        past: '{0} yiẹ wé dọ́n pas',
-        future: 'fọ {0} yiẹ wé de kọm'),
+        current: 'Dís kwọ́ta', past: '{0} kwọ́ta wé dọ́n pas', future: 'fọ {0} kwọ́ta wé de kọm'),
+    year:
+        TimeAgoRelativeUnitLabels.same(current: 'Dís yiẹ', past: '{0} yiẹ wé dọ́n pas', future: 'fọ {0} yiẹ wé de kọm'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} sẹ́kọn wé d'),
@@ -85,38 +67,20 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'nau',
-        past: '{0} sẹ́kọn wé dọ́n pas',
-        future: 'Fọ {0} Sẹ́kọn'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'nau', past: '{0} sẹ́kọn wé dọ́n pas', future: 'Fọ {0} Sẹ́kọn'),
     minute: TimeAgoRelativeUnitLabels.same(
-        current: 'Dís mínit',
-        past: '{0} mínit wé dọ́n pas',
-        future: 'Fọ {0} mínit wé de kọm'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'Dís áwa',
-        past: '{0} áwa wé dọ́n pas',
-        future: 'Fọ {0} áwa wé de kọm'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'Todè',
-        past: '{0} dè wé dọ́n pas',
-        future: 'Fọ {0}dè wé de kọm'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'Dís wik',
-        past: '{0} wik wé dọ́n pas',
-        future: 'Fọ {0}wik wé de kọm'),
+        current: 'Dís mínit', past: '{0} mínit wé dọ́n pas', future: 'Fọ {0} mínit wé de kọm'),
+    hour:
+        TimeAgoRelativeUnitLabels.same(current: 'Dís áwa', past: '{0} áwa wé dọ́n pas', future: 'Fọ {0} áwa wé de kọm'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'Todè', past: '{0} dè wé dọ́n pas', future: 'Fọ {0}dè wé de kọm'),
+    week:
+        TimeAgoRelativeUnitLabels.same(current: 'Dís wik', past: '{0} wik wé dọ́n pas', future: 'Fọ {0}wik wé de kọm'),
     month: TimeAgoRelativeUnitLabels.same(
-        current: 'Dís mọnt',
-        past: '{0} mọnt wé dọ́n pas',
-        future: 'Fọ {0}mọnt wé de kọm'),
+        current: 'Dís mọnt', past: '{0} mọnt wé dọ́n pas', future: 'Fọ {0}mọnt wé de kọm'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'Dís kwọ́ta',
-        past: '{0} kwọ́ta wé dọ́n pas',
-        future: 'fọ {0} kwọ́ta wé de kọm'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'Dís yiẹ',
-        past: '{0} yiẹ wé dọ́n pas',
-        future: 'fọ {0} yiẹ wé de kọm'),
+        current: 'Dís kwọ́ta', past: '{0} kwọ́ta wé dọ́n pas', future: 'fọ {0} kwọ́ta wé de kọm'),
+    year:
+        TimeAgoRelativeUnitLabels.same(current: 'Dís yiẹ', past: '{0} yiẹ wé dọ́n pas', future: 'fọ {0} yiẹ wé de kọm'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} sẹ́kọn wé d'),
@@ -142,38 +106,20 @@ const _short = TimeAgoFormatLabels(
 
 const _narrow = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'nau',
-        past: '{0} sẹ́kọn wé dọ́n pas',
-        future: 'Fọ {0} Sẹ́kọn'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'nau', past: '{0} sẹ́kọn wé dọ́n pas', future: 'Fọ {0} Sẹ́kọn'),
     minute: TimeAgoRelativeUnitLabels.same(
-        current: 'Dís mínit',
-        past: '{0} mínit wé dọ́n pas',
-        future: 'Fọ {0} mínit wé de kọm'),
+        current: 'Dís mínit', past: '{0} mínit wé dọ́n pas', future: 'Fọ {0} mínit wé de kọm'),
     hour: TimeAgoRelativeUnitLabels.same(
-        current: 'Dís áwa',
-        past: 'Fọ {0} áwa wé de kọm',
-        future: 'Fọ {0} áwa wé de kọm'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'Todè',
-        past: '{0} dè wé dọ́n pas',
-        future: 'Fọ {0}dè wé de kọm'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'Dís wik',
-        past: '{0} wik wé dọ́n pas',
-        future: 'Fọ {0}wik wé de kọm'),
+        current: 'Dís áwa', past: 'Fọ {0} áwa wé de kọm', future: 'Fọ {0} áwa wé de kọm'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'Todè', past: '{0} dè wé dọ́n pas', future: 'Fọ {0}dè wé de kọm'),
+    week:
+        TimeAgoRelativeUnitLabels.same(current: 'Dís wik', past: '{0} wik wé dọ́n pas', future: 'Fọ {0}wik wé de kọm'),
     month: TimeAgoRelativeUnitLabels.same(
-        current: 'Dís mọnt',
-        past: '{0} mọnt wé dọ́n pas',
-        future: 'Fọ {0}mọnt wé de kọm'),
+        current: 'Dís mọnt', past: '{0} mọnt wé dọ́n pas', future: 'Fọ {0}mọnt wé de kọm'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'Dís kwọ́ta',
-        past: '{0} kwọ́ta wé dọ́n pas',
-        future: 'fọ {0} kwọ́ta wé de kọm'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'Dís yiẹ',
-        past: '{0} yiẹ wé dọ́n pas',
-        future: 'fọ {0} yiẹ wé de kọm'),
+        current: 'Dís kwọ́ta', past: '{0} kwọ́ta wé dọ́n pas', future: 'fọ {0} kwọ́ta wé de kọm'),
+    year:
+        TimeAgoRelativeUnitLabels.same(current: 'Dís yiẹ', past: '{0} yiẹ wé dọ́n pas', future: 'fọ {0} yiẹ wé de kọm'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} sẹ́kọn wé d'),

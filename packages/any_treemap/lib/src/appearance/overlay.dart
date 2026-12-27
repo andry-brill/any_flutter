@@ -1,8 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 /// Wraps the complete contents of a surrounding treemap layer.
-typedef TreemapOverlayWrapperBuilder =
-    Widget Function(BuildContext context, Widget child);
+typedef TreemapOverlayWrapperBuilder = Widget Function(BuildContext context, Widget child);
 
 /// Selects a directional cell around the treemap viewport.
 enum TreemapOverlayPosition {

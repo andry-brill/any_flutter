@@ -27,26 +27,14 @@ const _localeName = 'tr';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'şimdi', past: '{0} saniye önce', future: '{0} saniye sonra'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'bu dakika',
-        past: '{0} dakika önce',
-        future: '{0} dakika sonra'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'bu saat', past: '{0} saat önce', future: '{0} saat sonra'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'bugün', past: '{0} gün önce', future: '{0} gün sonra'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'bu hafta', past: '{0} hafta önce', future: '{0} hafta sonra'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'bu ay', past: '{0} ay önce', future: '{0} ay sonra'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'bu çeyrek',
-        past: '{0} çeyrek önce',
-        future: '{0} çeyrek sonra'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'bu yıl', past: '{0} yıl önce', future: '{0} yıl sonra'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'şimdi', past: '{0} saniye önce', future: '{0} saniye sonra'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'bu dakika', past: '{0} dakika önce', future: '{0} dakika sonra'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'bu saat', past: '{0} saat önce', future: '{0} saat sonra'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'bugün', past: '{0} gün önce', future: '{0} gün sonra'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'bu hafta', past: '{0} hafta önce', future: '{0} hafta sonra'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'bu ay', past: '{0} ay önce', future: '{0} ay sonra'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'bu çeyrek', past: '{0} çeyrek önce', future: '{0} çeyrek sonra'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'bu yıl', past: '{0} yıl önce', future: '{0} yıl sonra'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} saniye'),
@@ -72,22 +60,14 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'şimdi', past: '{0} sn. önce', future: '{0} sn. sonra'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'bu dakika', past: '{0} dk. önce', future: '{0} dk. sonra'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'bu saat', past: '{0} sa. önce', future: '{0} sa. sonra'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'bugün', past: '{0} gün önce', future: '{0} gün sonra'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'bu hf.', past: '{0} hf. önce', future: '{0} hf. sonra'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'bu ay', past: '{0} ay önce', future: '{0} ay sonra'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'bu çyr.', past: '{0} çyr. önce', future: '{0} çyr. sonra'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'bu yıl', past: '{0} yıl önce', future: '{0} yıl sonra'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'şimdi', past: '{0} sn. önce', future: '{0} sn. sonra'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'bu dakika', past: '{0} dk. önce', future: '{0} dk. sonra'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'bu saat', past: '{0} sa. önce', future: '{0} sa. sonra'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'bugün', past: '{0} gün önce', future: '{0} gün sonra'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'bu hf.', past: '{0} hf. önce', future: '{0} hf. sonra'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'bu ay', past: '{0} ay önce', future: '{0} ay sonra'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'bu çyr.', past: '{0} çyr. önce', future: '{0} çyr. sonra'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'bu yıl', past: '{0} yıl önce', future: '{0} yıl sonra'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} sn.'),

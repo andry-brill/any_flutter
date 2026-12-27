@@ -34,60 +34,38 @@ void main() {
       RepaintBoundary(
         key: const ValueKey('golden'),
         child: TreemapChart<String>(
-          data: TreemapData.fromTree(
-            TreemapNormalizer.normalize(_goldenTree()),
-          ),
+          data: TreemapData.fromTree(TreemapNormalizer.normalize(_goldenTree())),
           tiles: testTreemapTiles(),
-          layout: TreemapLayoutConfig(
-            innerSpacing: 2,
-            outerPadding: const TreemapInsets.all(8),
-          ),
+          layout: TreemapLayoutConfig(innerSpacing: 2, outerPadding: const TreemapInsets.all(8)),
         ),
       ),
       surfaceSize: const Size(600, 400),
     );
-    await expectLater(
-      find.byKey(const ValueKey('golden')),
-      matchesGoldenFile('goldens/default.png'),
-    );
+    await expectLater(find.byKey(const ValueKey('golden')), matchesGoldenFile('goldens/default.png'));
   });
 
-  testWidgets('default canvas labels use deterministic text rendering', (
-    tester,
-  ) async {
+  testWidgets('default canvas labels use deterministic text rendering', (tester) async {
     await tester.pumpTreemapApp(
       RepaintBoundary(
         key: const ValueKey('golden'),
         child: TreemapChart<String>(
-          data: TreemapData.fromTree(
-            TreemapNormalizer.normalize(_goldenTree()),
-          ),
+          data: TreemapData.fromTree(TreemapNormalizer.normalize(_goldenTree())),
           tiles: testTreemapTiles(),
           labels: testTreemapLabels(config: goldenLabelConfig<String>()),
-          layout: TreemapLayoutConfig(
-            innerSpacing: 2,
-            outerPadding: const TreemapInsets.all(8),
-          ),
+          layout: TreemapLayoutConfig(innerSpacing: 2, outerPadding: const TreemapInsets.all(8)),
         ),
       ),
       surfaceSize: const Size(600, 400),
     );
-    await expectLater(
-      find.byKey(const ValueKey('golden')),
-      matchesGoldenFile('goldens/default_labels.png'),
-    );
+    await expectLater(find.byKey(const ValueKey('golden')), matchesGoldenFile('goldens/default_labels.png'));
   });
 
-  testWidgets('RTL, text scaling, and alternate origin visual contract', (
-    tester,
-  ) async {
+  testWidgets('RTL, text scaling, and alternate origin visual contract', (tester) async {
     await tester.pumpTreemapApp(
       RepaintBoundary(
         key: const ValueKey('golden'),
         child: TreemapChart<String>(
-          data: TreemapData.fromTree(
-            TreemapNormalizer.normalize(_goldenTree()),
-          ),
+          data: TreemapData.fromTree(TreemapNormalizer.normalize(_goldenTree())),
           tiles: testTreemapTiles(
             colorScale: TreemapColorScale.interpolated(
               minimum: 2,
@@ -102,9 +80,7 @@ void main() {
             outerPadding: const TreemapInsets.all(8),
             policy: TreemapLayoutPolicy(
               rootRule: const TreemapLayoutRule(
-                strategy: TreemapLayoutStrategy<String>.binaryByWeight(
-                  squareSplitAxis: TreemapAxis.vertical,
-                ),
+                strategy: TreemapLayoutStrategy<String>.binaryByWeight(squareSplitAxis: TreemapAxis.vertical),
                 direction: TreemapLayoutDirection.topRight,
               ),
             ),
@@ -115,9 +91,6 @@ void main() {
       textDirection: TextDirection.rtl,
       textScaler: const TextScaler.linear(1.5),
     );
-    await expectLater(
-      find.byKey(const ValueKey('golden')),
-      matchesGoldenFile('goldens/rtl_text_scale.png'),
-    );
+    await expectLater(find.byKey(const ValueKey('golden')), matchesGoldenFile('goldens/rtl_text_scale.png'));
   });
 }

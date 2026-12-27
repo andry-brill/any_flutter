@@ -30,24 +30,18 @@ Contour contour(List<Point> points) => Contour(
 void main() {
   for (final angle in [30.0, 60.0, 90.0, 120.0, 150.0]) {
     for (final reflex in [false, true]) {
-      test(
-          'circular construction and signed distances angle=$angle reflex=$reflex',
-          () {
+      test('circular construction and signed distances angle=$angle reflex=$reflex', () {
         final f = frame(angle, reflex: reflex), sign = reflex ? -1 : 1;
         final sourceSettings = const RoundedCorner(radius: 20);
         final source = sourceSettings.geometry.resolve(sourceSettings, f);
-        final center =
-            Offset(20 / math.tan(angle * math.pi / 360), sign * 20.0);
+        final center = Offset(20 / math.tan(angle * math.pi / 360), sign * 20.0);
         closePoint(source.center!, center, 1e-8);
-        expect(source.previousExtent,
-            closeTo(20 / math.tan(angle * math.pi / 360), 1e-8));
+        expect(source.previousExtent, closeTo(20 / math.tan(angle * math.pi / 360), 1e-8));
         for (var i = 0; i <= 40; i++) {
-          expect(
-              (source.pointAt(i / 40) - center).distance, closeTo(20, 0.001));
+          expect((source.pointAt(i / 40) - center).distance, closeTo(20, 0.001));
         }
         for (final d in [-4.0, 4.0]) {
-          final b = source.source.geometry
-              .resolveBoundary(source, previousDistance: d, nextDistance: d);
+          final b = source.source.geometry.resolveBoundary(source, previousDistance: d, nextDistance: d);
           closePoint(b.center!, center, 1e-8);
           expect(b.circleRadius, 20 - sign * d);
           expect(dot(f.previousNormal, b.start), closeTo(d, 1e-8));
@@ -63,8 +57,7 @@ void main() {
         final edge = source.end - source.start;
         final normal = Offset(-edge.dy, edge.dx) / edge.distance;
         for (final sign in [-1.0, 1.0]) {
-          final b = source.source.geometry.resolveBoundary(source,
-              previousDistance: sign * 2, nextDistance: sign * 4);
+          final b = source.source.geometry.resolveBoundary(source, previousDistance: sign * 2, nextDistance: sign * 4);
           expect(dot(normal, b.start - source.start), closeTo(sign * 2, 1e-8));
           expect(dot(normal, b.end - source.start), closeTo(sign * 4, 1e-8));
           expect(dot(f.previousNormal, b.start), closeTo(sign * 2, 1e-8));
@@ -78,8 +71,7 @@ void main() {
     for (final r in [0.0, 1e-8, 0.001, 0.1, 1.0, 3.9999, 4.0, 4.0001, 20.0]) {
       final sourceSettings = RoundedCorner(radius: r);
       final source = sourceSettings.geometry.resolve(sourceSettings, f);
-      final b = source.source.geometry
-          .resolveBoundary(source, previousDistance: -4, nextDistance: -4);
+      final b = source.source.geometry.resolveBoundary(source, previousDistance: -4, nextDistance: -4);
       final q = r / 4 - 1;
       final expected = r >= 4 ? r + 4 : r + 4 * (1 + q * q * q);
       expect(b.parameters!.p, closeTo(expected, 1e-12));
@@ -89,22 +81,13 @@ void main() {
       }
     }
   });
-  test(
-      'source normalization preserves proportions and prevents opposite scoop overlap',
-      () {
-    final points = const [
-      Offset(0, 0),
-      Offset(100, 0),
-      Offset(100, 100),
-      Offset(0, 100)
-    ];
+  test('source normalization preserves proportions and prevents opposite scoop overlap', () {
+    final points = const [Offset(0, 0), Offset(100, 0), Offset(100, 100), Offset(0, 100)];
     final c = contour([
       for (var i = 0; i < 4; i++)
         Point(
             point: points[i],
-            shape: i.isEven
-                ? const InverseRoundedCorner(radius: 80)
-                : const RoundedCorner(),
+            shape: i.isEven ? const InverseRoundedCorner(radius: 80) : const RoundedCorner(),
             side: const Side())
     ]);
     expect(c.shapeCorners[0].parameters!.p, lessThan(71));
@@ -112,37 +95,25 @@ void main() {
     expect(c.shapeCorners[0].parameters!.p, c.shapeCorners[0].parameters!.n);
     expect(c.pathFor(ShapeBase.shapeBorder).getBounds().isFinite, isTrue);
   });
-  test(
-      'geometry rejects non-finite points and widths while accepting infinite corner dimensions',
-      () {
+  test('geometry rejects non-finite points and widths while accepting infinite corner dimensions', () {
     for (final corner in [
       const RoundedCorner.infinity(),
       const InverseRoundedCorner.elliptical(p: double.infinity, n: 20),
       const BevelCorner.elliptical(p: 20, n: double.infinity)
     ]) {
-      final c = BoxDecoration(border: BoxBorder(corners: corner))
-          .buildContour(const Size(100, 60), TextDirection.ltr);
-      expect(
-          c.shapeCorners
-              .expand((c) => c.segments)
-              .every((s) => s.start.dx.isFinite && s.end.dy.isFinite),
-          isTrue);
+      final c = BoxDecoration(border: BoxBorder(corners: corner)).buildContour(const Size(100, 60), TextDirection.ltr);
+      expect(c.shapeCorners.expand((c) => c.segments).every((s) => s.start.dx.isFinite && s.end.dy.isFinite), isTrue);
     }
     expect(
-        () => BoxDecoration(
-                border:
-                    const BoxBorder(corners: RoundedCorner(radius: double.nan)))
+        () => BoxDecoration(border: const BoxBorder(corners: RoundedCorner(radius: double.nan)))
             .buildContour(const Size(100, 100), TextDirection.ltr),
         throwsArgumentError);
     expect(
-        () => BoxDecoration(
-                border: const BoxBorder(sides: Side(width: double.infinity)))
+        () => BoxDecoration(border: const BoxBorder(sides: Side(width: double.infinity)))
             .buildContour(const Size(100, 100), TextDirection.ltr),
         throwsArgumentError);
   });
-  test(
-      '1000 generated outlines preserve geometry under reversal and rigid transforms',
-      () {
+  test('1000 generated outlines preserve geometry under reversal and rigid transforms', () {
     const seed = 20260915;
     final random = math.Random(seed);
     for (var index = 0; index < 1000; index++) {
@@ -154,8 +125,7 @@ void main() {
         return Offset(150 + radius * math.cos(a), 150 + radius * math.sin(a));
       });
       final points = List.generate(count, (i) {
-        final p = 2 + random.nextDouble() * 26,
-            n = index % 3 == 0 ? p : 2 + random.nextDouble() * 26;
+        final p = 2 + random.nextDouble() * 26, n = index % 3 == 0 ? p : 2 + random.nextDouble() * 26;
         final corner = switch ((index + i) % 3) {
           0 => RoundedCorner.elliptical(p: p, n: n),
           1 => InverseRoundedCorner.elliptical(p: p, n: n),
@@ -164,9 +134,7 @@ void main() {
         return Point(
             point: vertices[i],
             shape: corner,
-            side: Side(
-                width: random.nextDouble() * 12,
-                align: [-1.0, -0.5, 0.0, 0.5, 1.0][random.nextInt(5)]));
+            side: Side(width: random.nextDouble() * 12, align: [-1.0, -0.5, 0.0, 0.5, 1.0][random.nextInt(5)]));
       });
       final reproduction =
           'seed=$seed case=$index points=${points.map((p) => '${p.point.dx},${p.point.dy}:${p.shape.runtimeType}(${p.shape.p},${p.shape.n}):${p.side.width},${p.side.align}').join(';')}';
@@ -186,10 +154,7 @@ void main() {
           }
           for (final corner in [a, c.innerCorners[i], c.outerCorners[i]]) {
             for (final s in corner.segments) {
-              expect(
-                  [s.start, s.control1, s.control2, s.end]
-                      .every((p) => p.dx.isFinite && p.dy.isFinite),
-                  isTrue);
+              expect([s.start, s.control1, s.control2, s.end].every((p) => p.dx.isFinite && p.dy.isFinite), isTrue);
             }
           }
           final current = c.frames[i].nextRay;
@@ -199,43 +164,29 @@ void main() {
         if (index % 20 == 0) {
           final theta = 0.731, translation = const Offset(31.25, -17.5);
           Offset transform(Offset p) =>
-              Offset(p.dx * math.cos(theta) - p.dy * math.sin(theta),
-                  p.dx * math.sin(theta) + p.dy * math.cos(theta)) +
+              Offset(p.dx * math.cos(theta) - p.dy * math.sin(theta), p.dx * math.sin(theta) + p.dy * math.cos(theta)) +
               translation;
-          final moved = contour(points
-              .map((p) => Point(
-                  point: transform(p.point), shape: p.shape, side: p.side))
-              .toList());
+          final moved =
+              contour(points.map((p) => Point(point: transform(p.point), shape: p.shape, side: p.side)).toList());
           for (var i = 0; i < count; i++) {
-            closePoint(transform(c.shapeCorners[i].pointAt(0.371)),
-                moved.shapeCorners[i].pointAt(0.371), 0.003);
+            closePoint(transform(c.shapeCorners[i].pointAt(0.371)), moved.shapeCorners[i].pointAt(0.371), 0.003);
           }
           final reflected = contour(points
-              .map((p) => Point(
-                  point: Offset(300 - p.point.dx, p.point.dy),
-                  shape: p.shape,
-                  side: p.side))
+              .map((p) => Point(point: Offset(300 - p.point.dx, p.point.dy), shape: p.shape, side: p.side))
               .toList());
           final cyclic = contour([...points.skip(2), ...points.take(2)]);
           for (var i = 0; i < count; i++) {
             final p = c.shapeCorners[i].pointAt(0.371);
-            closePoint(Offset(300 - p.dx, p.dy),
-                reflected.shapeCorners[i].pointAt(0.371), 0.003);
-            closePoint(
-                p, cyclic.shapeCorners[(i - 2) % count].pointAt(0.371), 0.003);
+            closePoint(Offset(300 - p.dx, p.dy), reflected.shapeCorners[i].pointAt(0.371), 0.003);
+            closePoint(p, cyclic.shapeCorners[(i - 2) % count].pointAt(0.371), 0.003);
           }
-          final inner = c.pathFor(ShapeBase.innerBorder),
-              outer = c.pathFor(ShapeBase.outerBorder),
-              shape = c.clipPath;
+          final inner = c.pathFor(ShapeBase.innerBorder), outer = c.pathFor(ShapeBase.outerBorder), shape = c.clipPath;
           final reverseInner = reverse.pathFor(ShapeBase.innerBorder),
               reverseOuter = reverse.pathFor(ShapeBase.outerBorder);
           for (var k = 0; k < 30; k++) {
-            final p =
-                Offset(random.nextDouble() * 300, random.nextDouble() * 300);
-            expect(inner.contains(p), reverseInner.contains(p),
-                reason: 'inner winding point=${p.dx},${p.dy}');
-            expect(outer.contains(p), reverseOuter.contains(p),
-                reason: 'outer winding point=${p.dx},${p.dy}');
+            final p = Offset(random.nextDouble() * 300, random.nextDouble() * 300);
+            expect(inner.contains(p), reverseInner.contains(p), reason: 'inner winding point=${p.dx},${p.dy}');
+            expect(outer.contains(p), reverseOuter.contains(p), reason: 'outer winding point=${p.dx},${p.dy}');
             if (inner.contains(p)) expect(shape.contains(p), isTrue);
             if (shape.contains(p)) expect(outer.contains(p), isTrue);
           }

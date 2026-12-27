@@ -28,28 +28,15 @@ const _localeName = 'qu';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'now', past: '{0} qipa segundu', future: '{0} segundupi'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'kay minuto', past: '{0} qipa minutu', future: '{0} minutupi'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'kay hora', past: '{0} qipa ura', future: '{0} urapi'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'kunan punchaw',
-        past: '{0} qipa punchaw',
-        future: '{0} punchawpi'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'kunan semana',
-        past: '{0} qipa semana',
-        future: '{0} semanapi'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'kunan killa', past: '{0} qipa killa', future: '{0} killapi'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'now', past: '{0} qipa segundu', future: '{0} segundupi'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'kay minuto', past: '{0} qipa minutu', future: '{0} minutupi'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'kay hora', past: '{0} qipa ura', future: '{0} urapi'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'kunan punchaw', past: '{0} qipa punchaw', future: '{0} punchawpi'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'kunan semana', past: '{0} qipa semana', future: '{0} semanapi'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'kunan killa', past: '{0} qipa killa', future: '{0} killapi'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'kunan kimsa killa',
-        past: '{0} qipa kimsa killa',
-        future: '{0} kimsa killapi'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'kunan wata', past: '-{0} y', future: '+{0} y'),
+        current: 'kunan kimsa killa', past: '{0} qipa kimsa killa', future: '{0} kimsa killapi'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'kunan wata', past: '-{0} y', future: '+{0} y'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} qipa segundu'),
@@ -75,28 +62,15 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'now', past: '{0} qipa segundu', future: '{0} segundupi'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'kay minuto', past: '{0} qipa minutu', future: '{0} minutupi'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'kay hora', past: '{0} qipa ura', future: '{0} urapi'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'kunan punchaw',
-        past: '{0} qipa punchaw',
-        future: '{0} punchawpi'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'kunan semana',
-        past: '{0} qipa semana',
-        future: '{0} semanapi'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'kunan killa', past: '{0} qipa killa', future: '{0} killapi'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'now', past: '{0} qipa segundu', future: '{0} segundupi'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'kay minuto', past: '{0} qipa minutu', future: '{0} minutupi'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'kay hora', past: '{0} qipa ura', future: '{0} urapi'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'kunan punchaw', past: '{0} qipa punchaw', future: '{0} punchawpi'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'kunan semana', past: '{0} qipa semana', future: '{0} semanapi'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'kunan killa', past: '{0} qipa killa', future: '{0} killapi'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'kunan kimsa killa',
-        past: '{0} qipa kimsa killa',
-        future: '{0} kimsa killapi'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'kunan wata', past: '{0} qipa watapi', future: '{0} watapi'),
+        current: 'kunan kimsa killa', past: '{0} qipa kimsa killa', future: '{0} kimsa killapi'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'kunan wata', past: '{0} qipa watapi', future: '{0} watapi'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} qipa segundu'),
@@ -122,30 +96,15 @@ const _short = TimeAgoFormatLabels(
 
 const _narrow = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'now', past: '{0} qipa segundu', future: '{0} segundupi'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'kay minuto', past: '{0} qipa minutu', future: '{0} minutupi'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'kay hora', past: '{0} qipa ura', future: '{0} urapi'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'kunan punchaw',
-        past: '{0} qipa punchaw',
-        future: '{0} punchawpi'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'kunan semana',
-        past: '{0} qipa semana',
-        future: '{0} semanapi'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'kunan killa', past: '{0} qipa killa', future: '{0} killapi'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'now', past: '{0} qipa segundu', future: '{0} segundupi'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'kay minuto', past: '{0} qipa minutu', future: '{0} minutupi'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'kay hora', past: '{0} qipa ura', future: '{0} urapi'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'kunan punchaw', past: '{0} qipa punchaw', future: '{0} punchawpi'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'kunan semana', past: '{0} qipa semana', future: '{0} semanapi'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'kunan killa', past: '{0} qipa killa', future: '{0} killapi'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'kunan kimsa killa',
-        past: '{0} qipa kimsa killa',
-        future: '{0} kimsa killapi'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'kunan wata',
-        past: '{0} ñawpaq watapi',
-        future: '{0} hamuq watapi'),
+        current: 'kunan kimsa killa', past: '{0} qipa kimsa killa', future: '{0} kimsa killapi'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'kunan wata', past: '{0} ñawpaq watapi', future: '{0} hamuq watapi'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} qipa segundu'),

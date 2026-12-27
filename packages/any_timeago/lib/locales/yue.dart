@@ -27,22 +27,14 @@ const _localeName = 'yue';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: '宜家', past: '{0} 秒前', future: '{0} 秒後'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: '呢分鐘', past: '{0} 分鐘前', future: '{0} 分鐘後'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: '呢個小時', past: '{0} 小時前', future: '{0} 小時後'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: '今日', past: '{0} 日前', future: '{0} 日後'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: '今個星期', past: '{0} 個星期前', future: '{0} 個星期後'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: '今個月', past: '{0} 個月前', future: '{0} 個月後'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: '今季', past: '{0} 季前', future: '{0} 季後'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: '今年', past: '{0} 年前', future: '{0} 年後'),
+    second: TimeAgoRelativeUnitLabels.same(current: '宜家', past: '{0} 秒前', future: '{0} 秒後'),
+    minute: TimeAgoRelativeUnitLabels.same(current: '呢分鐘', past: '{0} 分鐘前', future: '{0} 分鐘後'),
+    hour: TimeAgoRelativeUnitLabels.same(current: '呢個小時', past: '{0} 小時前', future: '{0} 小時後'),
+    day: TimeAgoRelativeUnitLabels.same(current: '今日', past: '{0} 日前', future: '{0} 日後'),
+    week: TimeAgoRelativeUnitLabels.same(current: '今個星期', past: '{0} 個星期前', future: '{0} 個星期後'),
+    month: TimeAgoRelativeUnitLabels.same(current: '今個月', past: '{0} 個月前', future: '{0} 個月後'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: '今季', past: '{0} 季前', future: '{0} 季後'),
+    year: TimeAgoRelativeUnitLabels.same(current: '今年', past: '{0} 年前', future: '{0} 年後'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} 秒'),
@@ -68,22 +60,14 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: '宜家', past: '{0} 秒前', future: '{0} 秒後'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: '呢分鐘', past: '{0} 分鐘前', future: '{0} 分鐘後'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: '呢個小時', past: '{0} 小時前', future: '{0} 小時後'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: '今日', past: '{0} 日前', future: '{0} 日後'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: '今個星期', past: '{0} 個星期前', future: '{0} 個星期後'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: '今個月', past: '{0} 個月前', future: '{0} 個月後'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: '今季', past: '{0} 季前', future: '{0} 季後'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: '今年', past: '{0} 年前', future: '{0} 年後'),
+    second: TimeAgoRelativeUnitLabels.same(current: '宜家', past: '{0} 秒前', future: '{0} 秒後'),
+    minute: TimeAgoRelativeUnitLabels.same(current: '呢分鐘', past: '{0} 分鐘前', future: '{0} 分鐘後'),
+    hour: TimeAgoRelativeUnitLabels.same(current: '呢個小時', past: '{0} 小時前', future: '{0} 小時後'),
+    day: TimeAgoRelativeUnitLabels.same(current: '今日', past: '{0} 日前', future: '{0} 日後'),
+    week: TimeAgoRelativeUnitLabels.same(current: '今個星期', past: '{0} 個星期前', future: '{0} 個星期後'),
+    month: TimeAgoRelativeUnitLabels.same(current: '今個月', past: '{0} 個月前', future: '{0} 個月後'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: '今季', past: '{0} 季前', future: '{0} 季後'),
+    year: TimeAgoRelativeUnitLabels.same(current: '今年', past: '{0} 年前', future: '{0} 年後'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} 秒'),

@@ -7,13 +7,8 @@ import 'model.dart';
 
 typedef TreemapNodeCallback<K> = void Function(TreemapNodeDetails<K> details);
 typedef TreemapHoverCallback<K> = void Function(TreemapNodeDetails<K>? details);
-typedef TreemapSelectionCallback<K> = void Function(
-  Set<TreemapKey<K>> selection,
-  TreemapNodeDetails<K>? changed,
-);
-typedef TreemapCursorResolver<K> = MouseCursor Function(
-  TreemapNodeDetails<K>? details,
-);
+typedef TreemapSelectionCallback<K> = void Function(Set<TreemapKey<K>> selection, TreemapNodeDetails<K>? changed);
+typedef TreemapCursorResolver<K> = MouseCursor Function(TreemapNodeDetails<K>? details);
 
 /// Core pointer, keyboard, navigation, and callback behavior.
 final class TreemapInteractionConfig<K> {
@@ -87,8 +82,7 @@ final class TreemapInteractionConfig<K> {
     longPressDuration: longPressDuration ?? this.longPressDuration,
     tapSlop: tapSlop ?? this.tapSlop,
     hitTestPadding: hitTestPadding ?? this.hitTestPadding,
-    directionalCrossAxisWeight:
-        directionalCrossAxisWeight ?? this.directionalCrossAxisWeight,
+    directionalCrossAxisWeight: directionalCrossAxisWeight ?? this.directionalCrossAxisWeight,
     onNodeTap: onNodeTap ?? this.onNodeTap,
     onNodeLongPress: onNodeLongPress ?? this.onNodeLongPress,
     onHoverChanged: onHoverChanged ?? this.onHoverChanged,
@@ -142,11 +136,7 @@ final class TreemapSelectionConfig<K> {
     this.fallbackToNearestAncestor = false,
   }) : selected = selected == null ? null : Set.unmodifiable(selected) {
     if (maximumSelections != null && maximumSelections! < 1) {
-      throw ArgumentError.value(
-        maximumSelections,
-        'maximumSelections',
-        'Must be positive or null.',
-      );
+      throw ArgumentError.value(maximumSelections, 'maximumSelections', 'Must be positive or null.');
     }
   }
 
@@ -166,11 +156,8 @@ final class TreemapSelectionConfig<K> {
   }) => TreemapSelectionConfig<K>(
     selected: selected ?? this.selected,
     toggleable: toggleable ?? this.toggleable,
-    maximumSelections: identical(maximumSelections, _inheritLimit)
-        ? this.maximumSelections
-        : maximumSelections as int?,
-    fallbackToNearestAncestor:
-        fallbackToNearestAncestor ?? this.fallbackToNearestAncestor,
+    maximumSelections: identical(maximumSelections, _inheritLimit) ? this.maximumSelections : maximumSelections as int?,
+    fallbackToNearestAncestor: fallbackToNearestAncestor ?? this.fallbackToNearestAncestor,
   );
 
   @override

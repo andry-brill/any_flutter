@@ -24,4 +24,6 @@ final locale = en.locale.copyWith(
 
 /// Returns this locale with short, customizable magnitude labels for narrow displays.
 // ignore: non_constant_identifier_names
-CompactLocale narrow({String k = 't', String M = 'M', String B = 'Md', String T = 'B'}) => locale.copyWith(labels: {CompactLabel.thousand: k, CompactLabel.million: M, CompactLabel.billion: B, CompactLabel.trillion: T});
+CompactLocale narrow({String k = 't', String M = 'M', String B = 'Md', String T = 'B'}) => locale.copyWith(
+  labels: {CompactLabel.thousand: k, CompactLabel.million: M, CompactLabel.billion: B, CompactLabel.trillion: T},
+);

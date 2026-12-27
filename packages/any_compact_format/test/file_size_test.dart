@@ -4,7 +4,11 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  final binary = CompactFormatOptions(locale: english.locale, format: fileSizeBinary, precision: const CompactPrecision.fraction(maximum: 2));
+  final binary = CompactFormatOptions(
+    locale: english.locale,
+    format: fileSizeBinary,
+    precision: const CompactPrecision.fraction(maximum: 2),
+  );
   final decimal = binary.copyWith(format: fileSizeDecimal);
 
   test('binary and decimal byte units share precision, signs and exact inputs', () {
@@ -27,7 +31,13 @@ void main() {
         expect(compactFormat(-value, options: decimal), '-${sample.value.$2}');
       }
     }
-    expect(compactFormat(1536, options: binary.copyWith(precision: const CompactPrecision.significant(minimum: 3, maximum: 3))), '1.50 KiB');
+    expect(
+      compactFormat(
+        1536,
+        options: binary.copyWith(precision: const CompactPrecision.significant(minimum: 3, maximum: 3)),
+      ),
+      '1.50 KiB',
+    );
     expect(
       compactFormat(
         1536,
@@ -42,7 +52,16 @@ void main() {
       ),
       '−1,5 KiB',
     );
-    expect(compactFormat(-0.0, options: binary.copyWith(explicitSign: true, precision: const CompactPrecision.fraction(minimum: 2, maximum: 2))), '+0.00 B');
+    expect(
+      compactFormat(
+        -0.0,
+        options: binary.copyWith(
+          explicitSign: true,
+          precision: const CompactPrecision.fraction(minimum: 2, maximum: 2),
+        ),
+      ),
+      '+0.00 B',
+    );
   });
 
   test('every unit threshold is exact and larger amounts retain the last unit', () {
@@ -55,10 +74,19 @@ void main() {
         expect(compactFormat(amount, options: entry.$3), '1 ${entry.$2[index]}');
         expect(compactFormat(-amount, options: entry.$3), '-1 ${entry.$2[index]}');
       }
-      expect(compactFormat(BigInt.from(entry.$1).pow(entry.$2.length), options: entry.$3), '${entry.$1} ${entry.$2.last}');
+      expect(
+        compactFormat(BigInt.from(entry.$1).pow(entry.$2.length), options: entry.$3),
+        '${entry.$1} ${entry.$2.last}',
+      );
     }
     expect(compactFormat(BigInt.from(2).pow(400), options: binary), '${BigInt.from(2).pow(320)} YiB');
-    expect(compactFormat(Decimal.parse('1e-400'), options: binary.copyWith(precision: const CompactPrecision.significant(maximum: 3))), '0.${'0' * 399}1 B');
+    expect(
+      compactFormat(
+        Decimal.parse('1e-400'),
+        options: binary.copyWith(precision: const CompactPrecision.significant(maximum: 3)),
+      ),
+      '0.${'0' * 399}1 B',
+    );
   });
 
   test('rounding promotes at exact binary and decimal bounds using original input', () {
@@ -72,12 +100,24 @@ void main() {
     expect(
       compactFormat(
         1280,
-        options: binary.copyWith(precision: const CompactPrecision.fraction(maximum: 1), rounding: CompactRounding.halfEven),
+        options: binary.copyWith(
+          precision: const CompactPrecision.fraction(maximum: 1),
+          rounding: CompactRounding.halfEven,
+        ),
       ),
       '1.2 KiB',
     );
-    expect(compactFormat(1280, options: binary.copyWith(precision: const CompactPrecision.fraction(maximum: 1))), '1.3 KiB');
-    expect(compactFormat(Decimal.parse('1023.999999999999999999999'), options: binary.copyWith(precision: const CompactPrecision.fraction(maximum: 25))), '1023.999999999999999999999 B');
+    expect(
+      compactFormat(1280, options: binary.copyWith(precision: const CompactPrecision.fraction(maximum: 1))),
+      '1.3 KiB',
+    );
+    expect(
+      compactFormat(
+        Decimal.parse('1023.999999999999999999999'),
+        options: binary.copyWith(precision: const CompactPrecision.fraction(maximum: 25)),
+      ),
+      '1023.999999999999999999999 B',
+    );
   });
 
   test('file-size overrides retain zero units and final callbacks after promotion', () {

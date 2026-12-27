@@ -68,8 +68,7 @@ void _expectSnapshot(Object? actual, Object? expected, String location) {
       _expectSnapshot(actual[i], expected[i], '$location[$i]');
     }
   } else if (actual is Map && expected is Map) {
-    expect(actual.keys.toList(), expected.keys.toList(),
-        reason: '$location.keys');
+    expect(actual.keys.toList(), expected.keys.toList(), reason: '$location.keys');
     for (final key in expected.keys) {
       _expectSnapshot(actual[key], expected[key], '$location.$key');
     }
@@ -83,14 +82,12 @@ void _expectSnapshot(Object? actual, Object? expected, String location) {
 String _encodeSnapshot(Object? value, [String indent = '']) {
   final childIndent = '$indent  ';
   if (value is Map && value.isNotEmpty) {
-    final entries =
-        value.entries.map((entry) => '$childIndent${jsonEncode(entry.key)}: '
-            '${_encodeSnapshot(entry.value, childIndent)}');
+    final entries = value.entries.map((entry) => '$childIndent${jsonEncode(entry.key)}: '
+        '${_encodeSnapshot(entry.value, childIndent)}');
     return '{\n${entries.join(',\n')}\n$indent}';
   }
   if (value is List && value.isNotEmpty && value.first is! String) {
-    final entries = value
-        .map((entry) => '$childIndent${_encodeSnapshot(entry, childIndent)}');
+    final entries = value.map((entry) => '$childIndent${_encodeSnapshot(entry, childIndent)}');
     return '[\n${entries.join(',\n')}\n$indent]';
   }
   return jsonEncode(value);
@@ -98,8 +95,7 @@ String _encodeSnapshot(Object? value, [String indent = '']) {
 
 void main() {
   test('numeric snapshots accept roundoff across decimal boundaries', () {
-    _expectSnapshot([1.0000000000500001, -0.0, 1000.000000000001],
-        [1.00000000005, 0.0, 1000.0], 'roundoff');
+    _expectSnapshot([1.0000000000500001, -0.0, 1000.000000000001], [1.00000000005, 0.0, 1000.0], 'roundoff');
     // Actual Windows/Linux control-point values from the CI reproduction.
     _expectSnapshot(114.50314901626047, 114.50314901626048, 'rounded box');
   });
@@ -111,8 +107,7 @@ void main() {
       (double.nan, 0.0),
       (double.infinity, double.infinity),
     ]) {
-      expect(() => _expectSnapshot(pair.$1, pair.$2, 'coordinate'),
-          throwsA(isA<TestFailure>()));
+      expect(() => _expectSnapshot(pair.$1, pair.$2, 'coordinate'), throwsA(isA<TestFailure>()));
     }
   });
 
@@ -124,8 +119,7 @@ void main() {
       ({'fit': 1}, {'fit': 0}),
       ({'from': 0.0}, {'to': 0.0}),
     ]) {
-      expect(() => _expectSnapshot(pair.$1, pair.$2, 'structure'),
-          throwsA(isA<TestFailure>()));
+      expect(() => _expectSnapshot(pair.$1, pair.$2, 'structure'), throwsA(isA<TestFailure>()));
     }
   });
 
@@ -160,8 +154,7 @@ void main() {
                         path.getBounds().toString(),
                         signature([
                           for (var y = -17; y <= 137; y += 7)
-                            for (var x = -19; x <= 239; x += 7)
-                              path.contains(Offset(x + 0.37, y + 0.61)),
+                            for (var x = -19; x <= 239; x += 7) path.contains(Offset(x + 0.37, y + 0.61)),
                         ]),
                       ],
                   ];
@@ -175,8 +168,7 @@ void main() {
         // case is a regression and must show up as an unexpected key.
         'work': {
           for (final kind in GeometryWork.values)
-            if (kind.index <= GeometryWork.layer.index || work[kind] != 0)
-              kind.name: work[kind],
+            if (kind.index <= GeometryWork.layer.index || work[kind] != 0) kind.name: work[kind],
         },
       };
     }
@@ -184,8 +176,7 @@ void main() {
     for (final fixture in directGeometryFixtures()) {
       capture(fixture.name, () => [fixture.build()]);
     }
-    for (final (index, example)
-        in gallery.examples().whereType<gallery.E>().indexed) {
+    for (final (index, example) in gallery.examples().whereType<gallery.E>().indexed) {
       for (final t in [0.1, 0.5, 0.9]) {
         capture(
             '[$index] ${example.title} t=$t',
@@ -220,14 +211,8 @@ void main() {
           final source = c.$2.geometry.resolve(c.$2, frame);
           actual['corner $sign $angle ${c.$1}'] = [
             cornerData(source),
-            for (final d in [
-              (0.0, 0.0),
-              (-4.0, -8.0),
-              (3.0, 3.0),
-              (30.0, 30.0)
-            ])
-              cornerData(c.$2.geometry.resolveBoundary(source,
-                  previousDistance: d.$1, nextDistance: d.$2)),
+            for (final d in [(0.0, 0.0), (-4.0, -8.0), (3.0, 3.0), (30.0, 30.0)])
+              cornerData(c.$2.geometry.resolveBoundary(source, previousDistance: d.$1, nextDistance: d.$2)),
           ];
         }
       }
@@ -237,8 +222,7 @@ void main() {
       file.parent.createSync(recursive: true);
       file.writeAsStringSync(_encodeSnapshot(actual));
     } else {
-      final expected =
-          jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+      final expected = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
       _expectSnapshot(actual, expected, 'snapshot');
     }
   });

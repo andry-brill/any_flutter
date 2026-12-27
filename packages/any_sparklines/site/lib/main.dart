@@ -17,15 +17,17 @@ const gridHeight = 150.0;
 
 double xR(double value) => value / gridWidth;
 double yR(double value) => value / gridHeight;
-List<DataPoint> dpR(Iterable<DataPoint> point) => point.map((p) => DataPoint(x: xR(p.x), y: yR(p.y), dy: yR(p.dy), data: p.data)).toList();
+List<DataPoint> dpR(Iterable<DataPoint> point) =>
+    point.map((p) => DataPoint(x: xR(p.x), y: yR(p.y), dy: yR(p.dy), data: p.data)).toList();
 
 double xI(int i) => (gridWidth / 10.0) * i;
 double yI(int i) => (gridHeight / 10.0) * i;
 DataPoint dpI(int xi, int yi, {ILengthValue? size, Color? color}) => DataPoint(
-    x: xI(xi),
-    y: 0,
-    dy: yI(yi),
-    data: size != null || color != null ? {IThicknessOverride: ThicknessOverride(size: size, color: color)} : const {});
+  x: xI(xi),
+  y: 0,
+  dy: yI(yi),
+  data: size != null || color != null ? {IThicknessOverride: ThicknessOverride(size: size, color: color)} : const {},
+);
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -35,10 +37,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Sparklines Examples',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blueGrey),
-        useMaterial3: true,
-      ),
+      theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.blueGrey), useMaterial3: true),
       home: const MyHomePage(title: 'Sparklines Examples'),
     );
   }
@@ -50,19 +49,9 @@ class CommonOptions {
   final bool animation;
   final bool crop;
 
-  const CommonOptions({
-    this.width,
-    this.height,
-    this.animation = true,
-    this.crop = false,
-  });
+  const CommonOptions({this.width, this.height, this.animation = true, this.crop = false});
 
-  CommonOptions copyWith({
-    double? width,
-    double? height,
-    bool? animation,
-    bool? crop,
-  }) {
+  CommonOptions copyWith({double? width, double? height, bool? animation, bool? crop}) {
     return CommonOptions(
       width: width ?? this.width,
       height: height ?? this.height,
@@ -73,7 +62,6 @@ class CommonOptions {
 }
 
 class ExampleChart<C extends ISparklinesData> {
-
   final String title;
   final String? subtitle;
   final List<C> initialCharts;
@@ -84,17 +72,19 @@ class ExampleChart<C extends ISparklinesData> {
     this.subtitle,
     required List<C> initialCharts,
     required List<C> toggleCharts,
-    C Function(C)? modifier
-  }) :
-    this.initialCharts = modifier == null ? initialCharts : initialCharts.map(modifier).toList(),
-    this.toggleCharts = modifier == null ? toggleCharts : toggleCharts.map(modifier).toList();
+    C Function(C)? modifier,
+  }) : this.initialCharts = modifier == null ? initialCharts : initialCharts.map(modifier).toList(),
+       this.toggleCharts = modifier == null ? toggleCharts : toggleCharts.map(modifier).toList();
 
-  ExampleChart<C> modify({required String title,
-    String? subtitle,
-    required C Function(C) modifier
-  }) => ExampleChart<C>(title: title, subtitle: subtitle, initialCharts: initialCharts, toggleCharts: toggleCharts, modifier: modifier);
+  ExampleChart<C> modify({required String title, String? subtitle, required C Function(C) modifier}) => ExampleChart<C>(
+    title: title,
+    subtitle: subtitle,
+    initialCharts: initialCharts,
+    toggleCharts: toggleCharts,
+    modifier: modifier,
+  );
 
-  Widget plot(options, charts) => SparklinesChart(
+  Widget plot(CommonOptions options, List<ISparklinesData> charts) => SparklinesChart(
     width: options.width,
     height: options.height,
     charts: charts,
@@ -102,7 +92,6 @@ class ExampleChart<C extends ISparklinesData> {
     crop: options.crop,
   );
 }
-
 
 final examples = {
   'Line charts': lineCharts(),
@@ -120,8 +109,7 @@ class MyHomePage extends StatefulWidget {
   State<MyHomePage> createState() => _MyHomePageState();
 }
 
-class _MyHomePageState extends State<MyHomePage>
-    with SingleTickerProviderStateMixin {
+class _MyHomePageState extends State<MyHomePage> with SingleTickerProviderStateMixin {
   late TabController _tabController;
   double _customWidth = gridWidth;
   double _customHeight = gridHeight;
@@ -132,11 +120,7 @@ class _MyHomePageState extends State<MyHomePage>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(
-      initialIndex: 2,
-      length: examples.length,
-      vsync: this,
-    );
+    _tabController = TabController(initialIndex: 2, length: examples.length, vsync: this);
   }
 
   @override
@@ -182,11 +166,7 @@ class _MyHomePageState extends State<MyHomePage>
             decoration: BoxDecoration(
               color: Theme.of(context).colorScheme.surfaceContainerHighest,
               boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.1),
-                  blurRadius: 4,
-                  offset: const Offset(0, 2),
-                ),
+                BoxShadow(color: Colors.black.withValues(alpha: 0.1), blurRadius: 4, offset: const Offset(0, 2)),
               ],
             ),
             child: Column(
@@ -304,10 +284,7 @@ class _MyHomePageState extends State<MyHomePage>
     final isToggled = _isToggled(category, chart.title);
     final currentCharts = isToggled ? chart.toggleCharts : chart.initialCharts;
 
-    final baseOptions = CommonOptions(
-      animation: _animation,
-      crop: _crop,
-    );
+    final baseOptions = CommonOptions(animation: _animation, crop: _crop);
 
     final sizeVariants = [
       {'width': _customWidth, 'height': _customHeight},
@@ -320,9 +297,13 @@ class _MyHomePageState extends State<MyHomePage>
       children: [
         const SizedBox(height: 24),
         Text(chart.title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-        if (chart.subtitle != null) ConstrainedBox(constraints: BoxConstraints(maxWidth: gridWidth * 3), child: Text(chart.subtitle!, softWrap: true, style: const TextStyle(fontSize: 16))),
+        if (chart.subtitle != null)
+          ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: gridWidth * 3),
+            child: Text(chart.subtitle!, softWrap: true, style: const TextStyle(fontSize: 16)),
+          ),
         const SizedBox(height: 16),
-          Wrap(
+        Wrap(
           spacing: 24,
           runSpacing: 24,
           children: sizeVariants.map((variant) {

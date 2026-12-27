@@ -21,8 +21,7 @@ class TimeAgoScheduler with WidgetsBindingObserver {
         'The fallback interval must be positive.',
       );
     }
-    if (maximumTimerDuration <= Duration.zero ||
-        clockCheckInterval <= Duration.zero) {
+    if (maximumTimerDuration <= Duration.zero || clockCheckInterval <= Duration.zero) {
       throw ArgumentError(
         'maximumTimerDuration and clockCheckInterval must be positive.',
       );
@@ -110,15 +109,10 @@ class TimeAgoScheduler with WidgetsBindingObserver {
     final delay = switch (update) {
       TimeAgoUpdateAfter(:final duration) => duration,
       TimeAgoUpdateUnknown(:final maximumDelay) =>
-        maximumDelay == null || unknownUpdateInterval < maximumDelay
-            ? unknownUpdateInterval
-            : maximumDelay,
+        maximumDelay == null || unknownUpdateInterval < maximumDelay ? unknownUpdateInterval : maximumDelay,
       TimeAgoUpdateNever() => null,
     };
-    entry.nextAt = delay == null
-        ? null
-        : now.add(
-            delay <= Duration.zero ? const Duration(microseconds: 1) : delay);
+    entry.nextAt = delay == null ? null : now.add(delay <= Duration.zero ? const Duration(microseconds: 1) : delay);
     _rescheduleTimer();
   }
 

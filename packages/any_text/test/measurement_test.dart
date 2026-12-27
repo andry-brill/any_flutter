@@ -7,7 +7,13 @@ import 'support.dart';
 void main() {
   testWidgets('stretched candidates support constrained, intrinsic and speculative layout', (tester) async {
     final semantics = tester.ensureSemantics();
-    const sample = text.Text(text.TextContent.plain('Primary is too wide'), compacts: [text.TextContent.stretched(text.TextContent.plain('A'), text.TextContent.plain('B')), text.TextContent.plain('X')]);
+    const sample = text.Text(
+      text.TextContent.plain('Primary is too wide'),
+      compacts: [
+        text.TextContent.stretched(text.TextContent.plain('A'), text.TextContent.plain('B')),
+        text.TextContent.plain('X'),
+      ],
+    );
     await pumpText(
       tester,
       const IntrinsicHeight(
@@ -18,7 +24,12 @@ void main() {
       width: 100,
     );
     expect(find.semantics.byLabel('A  B'), findsOne);
-    final stretched = tester.renderObject<RenderBox>(find.descendant(of: find.byType(text.Text), matching: find.byWidgetPredicate((widget) => widget is LeafRenderObjectWidget && widget is! RichText)));
+    final stretched = tester.renderObject<RenderBox>(
+      find.descendant(
+        of: find.byType(text.Text),
+        matching: find.byWidgetPredicate((widget) => widget is LeafRenderObjectWidget && widget is! RichText),
+      ),
+    );
     expect(stretched.size.width, 100);
     final box = tester.renderObject<RenderBox>(find.byType(text.Text));
     final originalSize = box.size;
@@ -36,7 +47,15 @@ void main() {
   });
 
   testWidgets('speculative layout leaves the painted size and baseline unchanged', (tester) async {
-    await pumpText(tester, const Baseline(baseline: 40, baselineType: TextBaseline.alphabetic, child: text.Text(text.TextContent.stretched(text.TextContent.plain('Left'), text.TextContent.plain('Right')))), loose: true);
+    await pumpText(
+      tester,
+      const Baseline(
+        baseline: 40,
+        baselineType: TextBaseline.alphabetic,
+        child: text.Text(text.TextContent.stretched(text.TextContent.plain('Left'), text.TextContent.plain('Right'))),
+      ),
+      loose: true,
+    );
     final box = tester.renderObject<RenderBox>(find.byType(text.Text));
     final before = box.size;
     final baseline = 40 - (tester.getTopLeft(find.byType(text.Text)).dy - tester.getTopLeft(find.byType(Baseline)).dy);

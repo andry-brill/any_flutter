@@ -28,14 +28,12 @@ export 'src/layers/tooltip.dart';
 export 'src/layers/widget_layers.dart';
 export 'src/painters/text_layout_cache.dart';
 export 'src/presentation/actions.dart' hide TreemapActionEligibility;
-export 'src/presentation/context.dart'
-    show TreemapVisualContext, TreemapTooltipContext;
+export 'src/presentation/context.dart' show TreemapVisualContext, TreemapTooltipContext;
 export 'src/presentation/contracts.dart' hide resolveSurroundingContent;
 export 'src/presentation/hidden_items.dart';
 export 'src/presentation/hidden_items_state.dart';
 export 'src/presentation/label_placement.dart';
-export 'src/presentation/state.dart'
-    show TreemapPresentationState, TreemapPresentationScope, TreemapVisualState;
+export 'src/presentation/state.dart' show TreemapPresentationState, TreemapPresentationScope, TreemapVisualState;
 export 'src/presentation/transitions.dart';
 export 'src/widgets/breadcrumb_separator.dart';
 export 'src/widgets/legend_bar.dart';

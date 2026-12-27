@@ -28,43 +28,29 @@ const _localeName = 'ak';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'seesei',
-        past: 'simasin {0} a atwam',
-        future: 'simasin {0} mu'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'sima yi', past: 'sima {0} a atwam', future: 'sima {0} mu'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'seesei', past: 'simasin {0} a atwam', future: 'simasin {0} mu'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'sima yi', past: 'sima {0} a atwam', future: 'sima {0} mu'),
     hour: TimeAgoRelativeUnitLabels(
         current: 'dɔnhwere yi',
-        past: TimeAgoPluralLabels(
-            one: 'dɔnhwere {0} a atwam', other: 'nnɔnhwere {0} a atwam'),
-        future: TimeAgoPluralLabels(
-            one: 'dɔnhwere {0} mu', other: 'nnɔnhwere {0} mu')),
+        past: TimeAgoPluralLabels(one: 'dɔnhwere {0} a atwam', other: 'nnɔnhwere {0} a atwam'),
+        future: TimeAgoPluralLabels(one: 'dɔnhwere {0} mu', other: 'nnɔnhwere {0} mu')),
     day: TimeAgoRelativeUnitLabels(
         current: 'ɛnnɛ',
-        past:
-            TimeAgoPluralLabels(one: 'da{0} a atwam', other: 'nna{0} a atwam'),
+        past: TimeAgoPluralLabels(one: 'da{0} a atwam', other: 'nna{0} a atwam'),
         future: TimeAgoPluralLabels(one: 'da {0} mu', other: 'nna {0} mu')),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'nnawɔtwe yi',
-        past: 'nnawɔtwe{0} a atwam',
-        future: 'nnawɔtwe {0} mu'),
+    week:
+        TimeAgoRelativeUnitLabels.same(current: 'nnawɔtwe yi', past: 'nnawɔtwe{0} a atwam', future: 'nnawɔtwe {0} mu'),
     month: TimeAgoRelativeUnitLabels(
         current: 'bosome yi',
-        past: TimeAgoPluralLabels(
-            one: '-{0} bosome a atwam', other: 'abosome{0} a atwam'),
-        future:
-            TimeAgoPluralLabels(one: 'bosome{0} mu', other: 'abosome{0} mu')),
+        past: TimeAgoPluralLabels(one: '-{0} bosome a atwam', other: 'abosome{0} a atwam'),
+        future: TimeAgoPluralLabels(one: 'bosome{0} mu', other: 'abosome{0} mu')),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'kɔta yi',
-        past: TimeAgoPluralLabels(
-            one: 'kɔta {0} a atwam', other: 'kɔta ahodoɔ {0} a atwam'),
-        future: TimeAgoPluralLabels(
-            one: 'kɔta {0} mu', other: 'kɔta ahodoɔ {0} mu')),
+        past: TimeAgoPluralLabels(one: 'kɔta {0} a atwam', other: 'kɔta ahodoɔ {0} a atwam'),
+        future: TimeAgoPluralLabels(one: 'kɔta {0} mu', other: 'kɔta ahodoɔ {0} mu')),
     year: TimeAgoRelativeUnitLabels(
         current: 'afe yi',
-        past: TimeAgoPluralLabels(
-            one: 'afe {0} a atwam', other: 'mfeɛ {0} a atwam'),
+        past: TimeAgoPluralLabels(one: 'afe {0} a atwam', other: 'mfeɛ {0} a atwam'),
         future: TimeAgoPluralLabels(one: 'afe {0} mu', other: 'mfeɛ {0} mu')),
   ),
   units: TimeAgoUnitLabels(
@@ -91,43 +77,29 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'seesei',
-        past: 'simasin {0} a atwam',
-        future: 'simasin {0} mu'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'sima yi', past: 'sima {0} a atwam', future: 'sima {0} mu'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'seesei', past: 'simasin {0} a atwam', future: 'simasin {0} mu'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'sima yi', past: 'sima {0} a atwam', future: 'sima {0} mu'),
     hour: TimeAgoRelativeUnitLabels(
         current: 'dɔnhwere yi',
-        past: TimeAgoPluralLabels(
-            one: 'dɔnhwere {0} a atwam', other: 'nnɔnhwere {0} a atwam'),
-        future: TimeAgoPluralLabels(
-            one: 'dɔnhwere {0} mu', other: 'nnɔnhwere {0} mu')),
+        past: TimeAgoPluralLabels(one: 'dɔnhwere {0} a atwam', other: 'nnɔnhwere {0} a atwam'),
+        future: TimeAgoPluralLabels(one: 'dɔnhwere {0} mu', other: 'nnɔnhwere {0} mu')),
     day: TimeAgoRelativeUnitLabels(
         current: 'ɛnnɛ',
-        past:
-            TimeAgoPluralLabels(one: 'da{0} a atwam', other: 'nna{0} a atwam'),
+        past: TimeAgoPluralLabels(one: 'da{0} a atwam', other: 'nna{0} a atwam'),
         future: TimeAgoPluralLabels(one: 'da {0} mu', other: 'nna {0} mu')),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'nnawɔtwe yi',
-        past: 'nnawɔtwe{0} a atwam',
-        future: 'nnawɔtwe {0} mu'),
+    week:
+        TimeAgoRelativeUnitLabels.same(current: 'nnawɔtwe yi', past: 'nnawɔtwe{0} a atwam', future: 'nnawɔtwe {0} mu'),
     month: TimeAgoRelativeUnitLabels(
         current: 'bosome yi',
-        past: TimeAgoPluralLabels(
-            one: 'bosome {0} a atwam', other: 'abosome{0} a atwam'),
-        future:
-            TimeAgoPluralLabels(one: 'bosome {0} mu', other: 'abosome{0} mu')),
+        past: TimeAgoPluralLabels(one: 'bosome {0} a atwam', other: 'abosome{0} a atwam'),
+        future: TimeAgoPluralLabels(one: 'bosome {0} mu', other: 'abosome{0} mu')),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'kɔta yi',
-        past: TimeAgoPluralLabels(
-            one: 'kɔta {0} a atwam', other: 'kɔta ahodoɔ {0} a atwam'),
-        future: TimeAgoPluralLabels(
-            one: 'kɔta {0} mu', other: 'kɔta ahodoɔ {0} mu')),
+        past: TimeAgoPluralLabels(one: 'kɔta {0} a atwam', other: 'kɔta ahodoɔ {0} a atwam'),
+        future: TimeAgoPluralLabels(one: 'kɔta {0} mu', other: 'kɔta ahodoɔ {0} mu')),
     year: TimeAgoRelativeUnitLabels(
         current: 'afe yi',
-        past: TimeAgoPluralLabels(
-            one: 'afe {0} a atwam', other: 'mfeɛ {0} a atwam'),
+        past: TimeAgoPluralLabels(one: 'afe {0} a atwam', other: 'mfeɛ {0} a atwam'),
         future: TimeAgoPluralLabels(one: 'afe {0} mu', other: 'mfeɛ {0} mu')),
   ),
   units: TimeAgoUnitLabels(
@@ -154,41 +126,28 @@ const _short = TimeAgoFormatLabels(
 
 const _narrow = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'seesei',
-        past: 'simasin {0} a atwam',
-        future: 'simasin {0} mu'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'sima yi', past: 'sima {0} a atwam', future: 'sima {0} mu'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'seesei', past: 'simasin {0} a atwam', future: 'simasin {0} mu'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'sima yi', past: 'sima {0} a atwam', future: 'sima {0} mu'),
     hour: TimeAgoRelativeUnitLabels(
         current: 'dɔnhwere yi',
-        past: TimeAgoPluralLabels(
-            one: 'dɔnhwere {0} a atwam', other: 'nnɔnhwere {0} a atwam'),
-        future: TimeAgoPluralLabels(
-            one: 'dɔnhwere {0} mu', other: 'nnɔnhwere {0} mu')),
+        past: TimeAgoPluralLabels(one: 'dɔnhwere {0} a atwam', other: 'nnɔnhwere {0} a atwam'),
+        future: TimeAgoPluralLabels(one: 'dɔnhwere {0} mu', other: 'nnɔnhwere {0} mu')),
     day: TimeAgoRelativeUnitLabels(
         current: 'ɛnnɛ',
-        past:
-            TimeAgoPluralLabels(one: 'da{0} a atwam', other: 'nna{0} a atwam'),
+        past: TimeAgoPluralLabels(one: 'da{0} a atwam', other: 'nna{0} a atwam'),
         future: TimeAgoPluralLabels(one: 'da {0} mu', other: 'nna {0} mu')),
     week: TimeAgoRelativeUnitLabels(
         current: 'nnawɔtwe yi',
-        past: TimeAgoPluralLabels(
-            one: 'nnawɔtwe{0} a atwam', other: 'nnawɔtwe {0} a atwam'),
-        future: TimeAgoPluralLabels(
-            one: 'nnawɔtwe {0} mu.', other: 'nnawɔtwe {0} mu')),
+        past: TimeAgoPluralLabels(one: 'nnawɔtwe{0} a atwam', other: 'nnawɔtwe {0} a atwam'),
+        future: TimeAgoPluralLabels(one: 'nnawɔtwe {0} mu.', other: 'nnawɔtwe {0} mu')),
     month: TimeAgoRelativeUnitLabels(
         current: 'bosome yi',
-        past: TimeAgoPluralLabels(
-            one: 'bosome {0} a atwam', other: 'abosome{0} a atwam'),
-        future:
-            TimeAgoPluralLabels(one: 'bosome {0} mu', other: 'abosome{0} mu')),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'kɔta yi', past: 'kɔta {0} a atwam', future: 'kɔta {0} mu'),
+        past: TimeAgoPluralLabels(one: 'bosome {0} a atwam', other: 'abosome{0} a atwam'),
+        future: TimeAgoPluralLabels(one: 'bosome {0} mu', other: 'abosome{0} mu')),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'kɔta yi', past: 'kɔta {0} a atwam', future: 'kɔta {0} mu'),
     year: TimeAgoRelativeUnitLabels(
         current: 'afe yi',
-        past: TimeAgoPluralLabels(
-            one: 'afe {0} a atwam', other: 'mfeɛ {0} a atwam'),
+        past: TimeAgoPluralLabels(one: 'afe {0} a atwam', other: 'mfeɛ {0} a atwam'),
         future: TimeAgoPluralLabels(one: 'afe {0} mu', other: 'mfeɛ {0} mu')),
   ),
   units: TimeAgoUnitLabels(

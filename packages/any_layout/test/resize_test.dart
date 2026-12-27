@@ -46,51 +46,54 @@ class _LiveOnlyBox extends RenderBox {
 
 void main() {
   for (final fixedHeight in [true, false]) {
-    testWidgets('a child-only change releases space and reopens a minimum-clamped sibling with fixedHeight=$fixedHeight', (tester) async {
-      final compact = ValueNotifier(false);
-      addTearDown(compact.dispose);
-      var parentBuilds = 0;
-      final offers = <(double, double)>[];
-      await tester.pumpWidget(
-        frame(
-          Builder(
-            builder: (_) {
-              parentBuilds++;
-              return layout.Row(
-                children: [
-                  layout.FlexItem(basis: const layout.Dimension.px(120), minMain: 60, child: tile('title', 120, 20)),
-                  layout.FlexItem(
-                    basis: const layout.Dimension.px(120),
-                    minMain: 0,
-                    shrink: layout.FlexShrink.auto,
-                    child: ValueListenableBuilder<bool>(
-                      valueListenable: compact,
-                      builder: (_, useIcon, _) => LayoutBuilder(
-                        builder: (_, constraints) {
-                          offers.add((constraints.minWidth, constraints.maxWidth));
-                          return tile('button', useIcon && constraints.maxWidth < 90 ? 24 : 120);
-                        },
+    testWidgets(
+      'a child-only change releases space and reopens a minimum-clamped sibling with fixedHeight=$fixedHeight',
+      (tester) async {
+        final compact = ValueNotifier(false);
+        addTearDown(compact.dispose);
+        var parentBuilds = 0;
+        final offers = <(double, double)>[];
+        await tester.pumpWidget(
+          frame(
+            Builder(
+              builder: (_) {
+                parentBuilds++;
+                return layout.Row(
+                  children: [
+                    layout.FlexItem(basis: const layout.Dimension.px(120), minMain: 60, child: tile('title', 120, 20)),
+                    layout.FlexItem(
+                      basis: const layout.Dimension.px(120),
+                      minMain: 0,
+                      shrink: layout.FlexShrink.auto,
+                      child: ValueListenableBuilder<bool>(
+                        valueListenable: compact,
+                        builder: (_, useIcon, _) => LayoutBuilder(
+                          builder: (_, constraints) {
+                            offers.add((constraints.minWidth, constraints.maxWidth));
+                            return tile('button', useIcon && constraints.maxWidth < 90 ? 24 : 120);
+                          },
+                        ),
                       ),
                     ),
-                  ),
-                ],
-              );
-            },
+                  ],
+                );
+              },
+            ),
+            width: 100,
+            height: fixedHeight ? 20 : null,
           ),
-          width: 100,
-          height: fixedHeight ? 20 : null,
-        ),
-      );
-      for (final useIcon in [false, true, false]) {
-        compact.value = useIcon;
-        await tester.pump();
-        expect(offers, contains((0.0, 40.0)), reason: 'button offer with compact=$useIcon');
-        expect(tester.getSize(key('title')).width, useIcon ? 76 : 60, reason: 'title with compact=$useIcon');
-        expect(tester.getSize(key('button')).width, useIcon ? 24 : 40, reason: 'button with compact=$useIcon');
-        offers.clear();
-      }
-      expect(parentBuilds, 1);
-    });
+        );
+        for (final useIcon in [false, true, false]) {
+          compact.value = useIcon;
+          await tester.pump();
+          expect(offers, contains((0.0, 40.0)), reason: 'button offer with compact=$useIcon');
+          expect(tester.getSize(key('title')).width, useIcon ? 76 : 60, reason: 'title with compact=$useIcon');
+          expect(tester.getSize(key('button')).width, useIcon ? 24 : 40, reason: 'button with compact=$useIcon');
+          offers.clear();
+        }
+        expect(parentBuilds, 1);
+      },
+    );
   }
   testWidgets('a live-only child that fills a finite offer keeps its allocation around a compact icon', (tester) async {
     final offers = <double>[];
@@ -125,14 +128,18 @@ void main() {
   });
   for (final alignment in [CrossAxisAlignment.start, CrossAxisAlignment.stretch]) {
     for (final text in [false, true]) {
-      testWidgets('child-only ${text ? 'text' : 'box'} resize moves its sibling with ${alignment.name} alignment', (tester) async {
+      testWidgets('child-only ${text ? 'text' : 'box'} resize moves its sibling with ${alignment.name} alignment', (
+        tester,
+      ) async {
         Future<List<double>> offsets(bool native) async {
           final expanded = ValueNotifier(false);
           addTearDown(expanded.dispose);
           final children = [
             ValueListenableBuilder<bool>(
               valueListenable: expanded,
-              builder: (_, large, _) => text ? Text(large ? 'AAAAAA' : 'A', style: const TextStyle(fontSize: 12)) : SizedBox(width: large ? 100 : 40, height: 18),
+              builder: (_, large, _) => text
+                  ? Text(large ? 'AAAAAA' : 'A', style: const TextStyle(fontSize: 12))
+                  : SizedBox(width: large ? 100 : 40, height: 18),
             ),
             tile('sibling', 8),
           ];
@@ -142,7 +149,9 @@ void main() {
               Builder(
                 builder: (_) {
                   builds++;
-                  return native ? Row(crossAxisAlignment: alignment, children: children) : layout.Row(crossAxisAlignment: alignment, children: children);
+                  return native
+                      ? Row(crossAxisAlignment: alignment, children: children)
+                      : layout.Row(crossAxisAlignment: alignment, children: children);
                 },
               ),
               width: 250,
@@ -166,7 +175,9 @@ void main() {
       });
     }
   }
-  testWidgets('nested rows, live-only boxes and wrapped builders reflow and receive their final allocation', (tester) async {
+  testWidgets('nested rows, live-only boxes and wrapped builders reflow and receive their final allocation', (
+    tester,
+  ) async {
     for (final kind in ['nested row', 'live only', 'wrapped builder']) {
       final width = ValueNotifier(40.0);
       addTearDown(width.dispose);
@@ -184,7 +195,13 @@ void main() {
           ),
         },
       );
-      await tester.pumpWidget(frame(layout.Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [child, tile('sibling', 8)]), width: 250, height: 32));
+      await tester.pumpWidget(
+        frame(
+          layout.Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [child, tile('sibling', 8)]),
+          width: 250,
+          height: 32,
+        ),
+      );
       for (final w in [40.0, 100.0, 40.0]) {
         width.value = w;
         await tester.pump();
@@ -222,7 +239,10 @@ void main() {
         );
         final label = layout.Shrinkable(child: tile('label', 160));
         Widget row(double width) => frame(
-          layout.Row(crossAxisAlignment: CrossAxisAlignment.start, children: reverse ? [action, label] : [label, action]),
+          layout.Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: reverse ? [action, label] : [label, action],
+          ),
           width: width,
         );
         for (final width in [150.0, 180.0, 80.0, 150.0]) {
@@ -240,7 +260,8 @@ void main() {
     }
   });
   testWidgets('two opaque actions release room around ordinary trailing content', (t) async {
-    Widget action(String name) => layout.Shrinkable(child: LayoutBuilder(builder: (_, c) => tile(name, c.maxWidth < 90 ? 24 : 100)));
+    Widget action(String name) =>
+        layout.Shrinkable(child: LayoutBuilder(builder: (_, c) => tile(name, c.maxWidth < 90 ? 24 : 100)));
     await t.pumpWidget(
       frame(
         layout.Row(
@@ -262,7 +283,8 @@ void main() {
     var disposals = 0;
     addTearDown(focus.dispose);
     Widget row(bool shrink, bool reorder, double width) {
-      final a = _Tracked(() => disposals++, key: tracked), b = Focus(key: kept, focusNode: focus, child: const Text('name'));
+      final a = _Tracked(() => disposals++, key: tracked),
+          b = Focus(key: kept, focusNode: focus, child: const Text('name'));
       return frame(
         layout.Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -316,7 +338,9 @@ void main() {
       expect(box.overflowBounds.left, -10);
       expect(box.describeApproximatePaintClip(box.firstChild!), const Rect.fromLTWH(0, 0, 50, 10));
       final semantics = t.getSemantics(find.byKey(owner));
-      final labels = semantics.debugListChildrenInOrder(DebugSemanticsDumpOrder.traversalOrder).map((n) => n.getSemanticsData().label);
+      final labels = semantics
+          .debugListChildrenInOrder(DebugSemanticsDumpOrder.traversalOrder)
+          .map((n) => n.getSemanticsData().label);
       expect(labels, ['first', 'second']);
     } finally {
       handle.dispose();

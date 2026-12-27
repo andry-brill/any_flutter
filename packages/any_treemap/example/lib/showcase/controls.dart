@@ -32,8 +32,7 @@ class DemoControls extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = store.settings, a = s.appearance, c = s.checks;
-    void appearance(Appearance next) =>
-        store.update(s.copyWith(appearance: next));
+    void appearance(Appearance next) => store.update(s.copyWith(appearance: next));
     void checks(Checks next) => store.update(s.copyWith(checks: next));
     final demoControls = switch (s.demo) {
       Demo.screenshot => [
@@ -48,60 +47,46 @@ class DemoControls extends StatelessWidget {
           label: 'Visible levels',
           value: s.spending.levels,
           values: SpendingLevels.values,
-          onChanged: (v) => store.update(
-            s.copyWith(spending: s.spending.copyWith(levels: v)),
-          ),
+          onChanged: (v) => store.update(s.copyWith(spending: s.spending.copyWith(levels: v))),
         ),
         Choice(
           label: 'Values',
           value: s.spending.values,
           values: ValueDisplay.values,
-          onChanged: (v) => store.update(
-            s.copyWith(spending: s.spending.copyWith(values: v)),
-          ),
+          onChanged: (v) => store.update(s.copyWith(spending: s.spending.copyWith(values: v))),
         ),
         Toggle(
           label: 'Center labels',
           value: s.spending.centered,
-          onChanged: (v) => store.update(
-            s.copyWith(spending: s.spending.copyWith(centered: v)),
-          ),
+          onChanged: (v) => store.update(s.copyWith(spending: s.spending.copyWith(centered: v))),
         ),
         Toggle(
           label: 'Selection details',
           value: s.spending.selectionDetails,
-          onChanged: (v) => store.update(
-            s.copyWith(spending: s.spending.copyWith(selectionDetails: v)),
-          ),
+          onChanged: (v) => store.update(s.copyWith(spending: s.spending.copyWith(selectionDetails: v))),
         ),
       ],
       Demo.sales => [
         Toggle(
           label: 'Q2 2026',
           value: s.sales.period == 1,
-          onChanged: (v) => store.update(
-            s.copyWith(sales: s.sales.copyWith(period: v ? 1 : 0)),
-          ),
+          onChanged: (v) => store.update(s.copyWith(sales: s.sales.copyWith(period: v ? 1 : 0))),
         ),
         Toggle(
           label: 'Banded colors',
           value: s.sales.banded,
-          onChanged: (v) =>
-              store.update(s.copyWith(sales: s.sales.copyWith(banded: v))),
+          onChanged: (v) => store.update(s.copyWith(sales: s.sales.copyWith(banded: v))),
         ),
         Choice(
           label: 'Growth scale',
           value: s.sales.domain,
           values: GrowthDomain.values,
-          onChanged: (v) =>
-              store.update(s.copyWith(sales: s.sales.copyWith(domain: v))),
+          onChanged: (v) => store.update(s.copyWith(sales: s.sales.copyWith(domain: v))),
         ),
         Toggle(
           label: 'Show product groups',
           value: s.sales.depth == 2,
-          onChanged: (v) => store.update(
-            s.copyWith(sales: s.sales.copyWith(depth: v ? 2 : 1)),
-          ),
+          onChanged: (v) => store.update(s.copyWith(sales: s.sales.copyWith(depth: v ? 2 : 1))),
         ),
       ],
       Demo.storage => _storage(s),
@@ -114,11 +99,7 @@ class DemoControls extends StatelessWidget {
           initiallyExpanded: true,
           children: [
             ...demoControls,
-            Toggle(
-              label: 'Animation',
-              value: s.animate,
-              onChanged: (value) => store.update(s.withAnimation(value)),
-            ),
+            Toggle(label: 'Animation', value: s.animate, onChanged: (value) => store.update(s.withAnimation(value))),
           ],
         ),
         const SizedBox(height: 12),
@@ -204,11 +185,7 @@ class DemoControls extends StatelessWidget {
               value: c.narrow,
               onChanged: (v) => checks(c.copyWith(narrow: v)),
             ),
-            if (c.active)
-              TextButton(
-                onPressed: () => checks(const Checks()),
-                child: const Text('Clear checks'),
-              ),
+            if (c.active) TextButton(onPressed: () => checks(const Checks()), child: const Text('Clear checks')),
             if (store.data.issues.isNotEmpty)
               ExpansionTile(
                 title: Text('${store.data.issues.length} data issues'),
@@ -287,9 +264,7 @@ class DemoControls extends StatelessWidget {
       ),
       if (o.sizing != ChartSizing.square)
         NumberControl(
-          label: o.sizing == ChartSizing.allocated
-              ? 'Allocated height'
-              : 'Plot height',
+          label: o.sizing == ChartSizing.allocated ? 'Allocated height' : 'Plot height',
           value: o.height,
           min: 240,
           max: 720,
@@ -305,21 +280,13 @@ class DemoControls extends StatelessWidget {
 }
 
 class ControlSection extends StatelessWidget {
-  const ControlSection({
-    super.key,
-    required this.title,
-    required this.children,
-    this.initiallyExpanded = false,
-  });
+  const ControlSection({super.key, required this.title, required this.children, this.initiallyExpanded = false});
   final String title;
   final List<Widget> children;
   final bool initiallyExpanded;
   @override
   Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(14),
-      color: Theme.of(context).colorScheme.surface,
-    ),
+    decoration: BoxDecoration(borderRadius: BorderRadius.circular(14), color: Theme.of(context).colorScheme.surface),
     child: ExpansionTile(
       key: PageStorageKey(title.split(' ·').first),
       initiallyExpanded: initiallyExpanded,
@@ -346,13 +313,7 @@ class ControlLabel extends StatelessWidget {
 }
 
 class Choice<T extends Enum> extends StatelessWidget {
-  const Choice({
-    super.key,
-    required this.label,
-    required this.value,
-    required this.values,
-    required this.onChanged,
-  });
+  const Choice({super.key, required this.label, required this.value, required this.values, required this.onChanged});
   final String label;
   final T value;
   final List<T> values;
@@ -364,20 +325,12 @@ class Choice<T extends Enum> extends StatelessWidget {
       key: ValueKey('$label-${value.name}'),
       initialValue: value,
       isExpanded: true,
-      decoration: InputDecoration(
-        labelText: label,
-        border: const OutlineInputBorder(),
-        isDense: true,
-      ),
+      decoration: InputDecoration(labelText: label, border: const OutlineInputBorder(), isDense: true),
       items: [
         for (final v in values)
           DropdownMenuItem(
             value: v,
-            child: Text(
-              optionLabel(v),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
+            child: Text(optionLabel(v), maxLines: 1, overflow: TextOverflow.ellipsis),
           ),
       ],
       onChanged: (v) {
@@ -388,12 +341,7 @@ class Choice<T extends Enum> extends StatelessWidget {
 }
 
 class Toggle extends StatelessWidget {
-  const Toggle({
-    super.key,
-    required this.label,
-    required this.value,
-    required this.onChanged,
-  });
+  const Toggle({super.key, required this.label, required this.value, required this.onChanged});
   final String label;
   final bool value;
   final ValueChanged<bool> onChanged;
@@ -437,12 +385,7 @@ class _NumberControlState extends State<NumberControl> {
     children: [
       Row(
         children: [
-          Expanded(
-            child: Text(
-              widget.label,
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
-          ),
+          Expanded(child: Text(widget.label, style: Theme.of(context).textTheme.bodyMedium)),
           Text('${(_draft ?? widget.value).round()}'),
         ],
       ),

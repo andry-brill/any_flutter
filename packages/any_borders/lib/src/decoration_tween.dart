@@ -44,15 +44,12 @@ class _TweenDecoration extends Decoration {
     required this.t,
   }) : super.multi(
           borders: List<Border>.generate(
-            math.max(
-                beginDecoration.borders.length, endDecoration.borders.length),
+            math.max(beginDecoration.borders.length, endDecoration.borders.length),
             (index) {
               final a = index < beginDecoration.borders.length
                   ? beginDecoration.borders[index]
                   : endDecoration.borders[index];
-              final b = index < endDecoration.borders.length
-                  ? endDecoration.borders[index]
-                  : a;
+              final b = index < endDecoration.borders.length ? endDecoration.borders[index] : a;
               return _TweenBorder(index, a, lerpDouble(a.offset, b.offset, t)!);
             },
             growable: false,
@@ -89,24 +86,15 @@ class _TweenDecoration extends Decoration {
   @override
   _LayerRecipe _recipe(_ConstructionContext context) {
     final index = context.index, direction = context.direction;
-    final a = index < beginDecoration.borders.length
-        ? beginDecoration
-        : endDecoration;
+    final a = index < beginDecoration.borders.length ? beginDecoration : endDecoration;
     final b = index < endDecoration.borders.length ? endDecoration : a;
     final from = context.recipe(a);
     final to = context.recipe(b);
     final matching = from.slots.length == to.slots.length;
-    (List<double>, List<double>) split(List<double> slots) => matching
-        ? (slots, slots)
-        : (
-            slots.sublist(0, from.slots.length),
-            slots.sublist(from.slots.length)
-          );
+    (List<double>, List<double>) split(List<double> slots) =>
+        matching ? (slots, slots) : (slots.sublist(0, from.slots.length), slots.sublist(from.slots.length));
     final slots = matching
-        ? [
-            for (var i = 0; i < from.slots.length; i++)
-              lerpDouble(from.slots[i], to.slots[i], t)!
-          ]
+        ? [for (var i = 0; i < from.slots.length; i++) lerpDouble(from.slots[i], to.slots[i], t)!]
         : [...from.slots, ...to.slots];
     return _LayerRecipe(
       slots,
@@ -121,13 +109,13 @@ class _TweenDecoration extends Decoration {
         final aFits = ar != null && ar > 0;
         final bFits = br != null && br > 0;
         if (!aFits && !bFits) return null;
-        return lerpDouble(aFits ? ar : available.width / available.height,
-            bFits ? br : available.width / available.height, t);
+        return lerpDouble(
+            aFits ? ar : available.width / available.height, bFits ? br : available.width / available.height, t);
       },
       (bounds, values) {
         final (left, right) = split(values);
-        final transition = prepared.layer(bounds, direction, index, left, right,
-            () => from.build(bounds, left), () => to.build(bounds, right));
+        final transition = prepared.layer(
+            bounds, direction, index, left, right, () => from.build(bounds, left), () => to.build(bounds, right));
         return transition.sample(t);
       },
     );
@@ -136,10 +124,8 @@ class _TweenDecoration extends Decoration {
   // Internal sampled decorations compose complete geometry through _recipe.
   // Their public points/buildContour entry points never dispatch this leaf hook.
   @override
-  List<Point> buildPoints(Rect bounds, TextDirection? direction, Border border,
-          List<double> sideOffsets) =>
-      throw UnsupportedError(
-          'Use points or buildContour to construct a tween sample.');
+  List<Point> buildPoints(Rect bounds, TextDirection? direction, Border border, List<double> sideOffsets) =>
+      throw UnsupportedError('Use points or buildContour to construct a tween sample.');
 
   @override
   bool operator ==(Object other) {
@@ -183,10 +169,7 @@ class _TweenBorder extends Border {
 
   @override
   bool operator ==(Object other) =>
-      other is _TweenBorder &&
-      other.index == index &&
-      other.source == source &&
-      super == other;
+      other is _TweenBorder && other.index == index && other.source == source && super == other;
 
   @override
   int get hashCode => Object.hash(super.hashCode, index, source);
@@ -196,21 +179,11 @@ class _TweenBorder extends Border {
 // Sampled decorations keep their original plan when the Tween is retargeted.
 class _DecorationTransition {
   final Decoration begin, end;
-  final _layers = <int,
-      (
-    (Rect, TextDirection?, List<double>, List<double>),
-    ContourTransition
-  )>{};
+  final _layers = <int, ((Rect, TextDirection?, List<double>, List<double>), ContourTransition)>{};
   _DecorationTransition(this.begin, this.end);
 
-  ContourTransition layer(
-      Rect bounds,
-      TextDirection? direction,
-      int index,
-      List<double> fromSideOffsets,
-      List<double> toSideOffsets,
-      ContourSample Function() buildFrom,
-      ContourSample Function() buildTo) {
+  ContourTransition layer(Rect bounds, TextDirection? direction, int index, List<double> fromSideOffsets,
+      List<double> toSideOffsets, ContourSample Function() buildFrom, ContourSample Function() buildTo) {
     final cached = _layers[index];
     if (cached != null &&
         cached.$1.$1 == bounds &&

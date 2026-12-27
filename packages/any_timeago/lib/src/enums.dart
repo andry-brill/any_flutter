@@ -93,9 +93,7 @@ enum TimeAgoUnit {
     if (nextUnit == null) {
       return null;
     }
-    if (this == TimeAgoUnit.now ||
-        nextUnit == TimeAgoUnit.now ||
-        nextUnit.microseconds <= microseconds) {
+    if (this == TimeAgoUnit.now || nextUnit == TimeAgoUnit.now || nextUnit.microseconds <= microseconds) {
       throw ArgumentError.value(
         nextUnit,
         'nextUnits[$name]',

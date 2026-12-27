@@ -19,12 +19,23 @@ void main() {
     for (final direction in FlowDirection.values) {
       final grid = tree.grid(
         style: const NodeStyle(padding: Edges.all(Dimension.px(3))),
-        layout: GridStyle(columns: const [Track.px(20), Track.px(30), Track.px(10)], areas: const ['title title .'], autoRows: const Track.px(16), rowGap: 4, columnGap: 2, direction: direction),
+        layout: GridStyle(
+          columns: const [Track.px(20), Track.px(30), Track.px(10)],
+          areas: const ['title title .'],
+          autoRows: const Track.px(16),
+          rowGap: 4,
+          columnGap: 2,
+          direction: direction,
+        ),
         children: [auto, named, action],
       );
       final result = computeLayout(tree, grid, const LayoutInput());
       final cells = result[grid].placements;
-      expect(cells.map((p) => (p.index, p.row, p.column, p.rowSpan, p.columnSpan)), [(0, 2, 1, 1, 1), (1, 1, 1, 1, 2), (2, 1, 3, 2, 1)]);
+      expect(cells.map((p) => (p.index, p.row, p.column, p.rowSpan, p.columnSpan)), [
+        (0, 2, 1, 1, 1),
+        (1, 1, 1, 1, 2),
+        (2, 1, 3, 2, 1),
+      ]);
       final rtl = direction == FlowDirection.rtl;
       expect(_rect(cells[0].cellBounds), (rtl ? 47 : 3, 23, 20, 16));
       expect(_rect(cells[1].cellBounds), (rtl ? 15 : 3, 3, 52, 16));
@@ -48,7 +59,8 @@ void main() {
       children: [grid],
       layout: GridStyle(columns: const [Track.fr(1)]),
     );
-    LayoutResult solve(double w) => computeLayout(tree, outer, LayoutInput(x: AxisOffer.tight(w)), round: true, pixelRatio: 2);
+    LayoutResult solve(double w) =>
+        computeLayout(tree, outer, LayoutInput(x: AxisOffer.tight(w)), round: true, pixelRatio: 2);
     final before = solve(21.2)[grid].placements.single;
     final after = solve(41.2)[grid].placements.single;
     expect(_rect(before.cellBounds), _rect(before.bounds));
@@ -64,10 +76,16 @@ void main() {
       ),
       measure: (input) => Measurement(10, 20, baseline: input.baseline == null ? null : baseline),
     );
-    final laterRow = item(3, 1, 18, align: AlignmentMode.baseline), laterColumn = item(2, 2, 14), firstCell = item(2, 1, 6);
+    final laterRow = item(3, 1, 18, align: AlignmentMode.baseline),
+        laterColumn = item(2, 2, 14),
+        firstCell = item(2, 1, 6);
     for (final direction in FlowDirection.values) {
       final grid = tree.grid(
-        layout: GridStyle(columns: const [Track.px(20), Track.px(20)], autoRows: const Track.px(24), direction: direction),
+        layout: GridStyle(
+          columns: const [Track.px(20), Track.px(20)],
+          autoRows: const Track.px(24),
+          direction: direction,
+        ),
         children: [laterRow, laterColumn, firstCell],
       );
       for (final query in QueryKind.values) {
@@ -79,23 +97,28 @@ void main() {
     }
   });
   for (final alignSecond in [false, true]) {
-    test(alignSecond ? 'a baseline-aligned second cell supplies the first row baseline' : 'two ordinary cells in one row keep the first baseline at 18', () {
-      final tree = LayoutTree();
-      final first = tree.leaf(measure: (_) => const Measurement(20, 24, baseline: 18));
-      final second = tree.leaf(
-        style: NodeStyle(cell: Cell(align: alignSecond ? AlignmentMode.baseline : null)),
-        measure: (_) => const Measurement(20, 24, baseline: 6),
-      );
-      final grid = tree.grid(
-        layout: GridStyle(columns: const [Track.px(20), Track.px(20)], rows: const [Track.px(24)]),
-        children: [first, second],
-      );
-      for (final query in QueryKind.values) {
-        final result = computeLayout(tree, grid, LayoutInput(query: query, baseline: BaselineKind.alphabetic));
-        expect(result[grid].baseline, alignSecond ? 6 : 18);
-        expect(result[grid].baselineChild, alignSecond ? second : first);
-      }
-    });
+    test(
+      alignSecond
+          ? 'a baseline-aligned second cell supplies the first row baseline'
+          : 'two ordinary cells in one row keep the first baseline at 18',
+      () {
+        final tree = LayoutTree();
+        final first = tree.leaf(measure: (_) => const Measurement(20, 24, baseline: 18));
+        final second = tree.leaf(
+          style: NodeStyle(cell: Cell(align: alignSecond ? AlignmentMode.baseline : null)),
+          measure: (_) => const Measurement(20, 24, baseline: 6),
+        );
+        final grid = tree.grid(
+          layout: GridStyle(columns: const [Track.px(20), Track.px(20)], rows: const [Track.px(24)]),
+          children: [first, second],
+        );
+        for (final query in QueryKind.values) {
+          final result = computeLayout(tree, grid, LayoutInput(query: query, baseline: BaselineKind.alphabetic));
+          expect(result[grid].baseline, alignSecond ? 6 : 18);
+          expect(result[grid].baselineChild, alignSecond ? second : first);
+        }
+      },
+    );
   }
   test('a first grid cell without a text baseline contributes its bottom edge', () {
     final tree = LayoutTree();
@@ -144,7 +167,13 @@ void main() {
         Track.repeat(3, [Track.px(10)]),
       ];
       final root = t.grid(
-        layout: GridStyle(flow: flow, columns: column ? [] : repeated, rows: column ? repeated : [], autoColumns: Track.px(10), autoRows: Track.px(10)),
+        layout: GridStyle(
+          flow: flow,
+          columns: column ? [] : repeated,
+          rows: column ? repeated : [],
+          autoColumns: Track.px(10),
+          autoRows: Track.px(10),
+        ),
         children: [a, b, c],
       );
       final r = computeLayout(t, root, const LayoutInput());
@@ -212,7 +241,13 @@ void main() {
     );
     final start = item('main-panel-start'), end = item('main-panel-end'), missing = item('missing');
     final grid = tree.grid(
-      layout: GridStyle(areas: ['. main-panel main-panel', '. main-panel main-panel'], columns: [Track.px(10), Track.px(20)], rows: [Track.px(7), Track.px(11)], autoColumns: Track.px(8), autoRows: Track.px(6)),
+      layout: GridStyle(
+        areas: ['. main-panel main-panel', '. main-panel main-panel'],
+        columns: [Track.px(10), Track.px(20)],
+        rows: [Track.px(7), Track.px(11)],
+        autoColumns: Track.px(8),
+        autoRows: Track.px(6),
+      ),
       children: [start, end, missing],
     );
     final result = computeLayout(tree, grid, const LayoutInput());
@@ -230,7 +265,12 @@ void main() {
           style: NodeStyle(cell: Cell(area: 'title')),
         );
     final root = t.grid(
-      layout: GridStyle(areas: ['title title', 'a b'], columns: [Track.px(10), Track.px(10)], autoColumns: Track.px(5), autoRows: Track.px(8)),
+      layout: GridStyle(
+        areas: ['title title', 'a b'],
+        columns: [Track.px(10), Track.px(10)],
+        autoColumns: Track.px(5),
+        autoRows: Track.px(8),
+      ),
       children: [left, title, overlay],
     );
     final r = computeLayout(t, root, const LayoutInput());

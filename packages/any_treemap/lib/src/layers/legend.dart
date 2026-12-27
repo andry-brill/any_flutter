@@ -10,8 +10,7 @@ import 'surrounding_grid.dart';
 import '../presentation/sizing.dart';
 
 /// Places a color-scale legend around a chart viewport.
-final class TreemapLegend<K>
-    implements TreemapSurroundingContent<K>, TreemapSurroundingLayer<K> {
+final class TreemapLegend<K> implements TreemapSurroundingContent<K>, TreemapSurroundingLayer<K> {
   const TreemapLegend({required this.scale, required this.config});
 
   final TreemapColorScale scale;
@@ -19,31 +18,16 @@ final class TreemapLegend<K>
 
   @override
   Widget build(BuildContext context, TreemapVisualContext<K> visual) =>
-      TreemapLegendView<K>(
-        scale: scale,
-        config: config,
-        presentation: visual.presentation,
-      );
+      TreemapLegendView<K>(scale: scale, config: config, presentation: visual.presentation);
 
   @override
-  Widget wrap(
-    BuildContext context,
-    Widget treemap,
-    TreemapVisualContext<K> visual, {
-    required TreemapSizing sizing,
-  }) =>
-      TreemapSurroundingGrid<K>.fromMap({config.position: this})
-          .wrap(context, treemap, visual, sizing: sizing);
+  Widget wrap(BuildContext context, Widget treemap, TreemapVisualContext<K> visual, {required TreemapSizing sizing}) =>
+      TreemapSurroundingGrid<K>.fromMap({config.position: this}).wrap(context, treemap, visual, sizing: sizing);
 }
 
 /// Standalone legend widget for compositions outside a chart.
 class TreemapLegendView<K> extends StatelessWidget {
-  const TreemapLegendView({
-    super.key,
-    required this.scale,
-    required this.config,
-    this.presentation,
-  });
+  const TreemapLegendView({super.key, required this.scale, required this.config, this.presentation});
 
   final TreemapColorScale scale;
   final TreemapLegendConfig config;
@@ -58,20 +42,12 @@ class TreemapLegendView<K> extends StatelessWidget {
     final state = presentation ?? TreemapPresentationScope.maybeOf<K>(context);
     if (state?.data.hasSevereIssues == true) return const SizedBox.shrink();
     if (state != null) {
-      return _build(
-        context,
-        state.resolveColorScale(scale),
-        state.hoveredColor,
-      );
+      return _build(context, state.resolveColorScale(scale), state.hoveredColor);
     }
     return _build(context, scale, null);
   }
 
-  Widget _build(
-    BuildContext context,
-    TreemapColorScale scale,
-    Object? hoveredColor,
-  ) {
+  Widget _build(BuildContext context, TreemapColorScale scale, Object? hoveredColor) {
     Widget legend = config.kind == TreemapLegendKind.discrete
         ? _buildDiscrete(context, scale)
         : _buildBar(context, scale, hoveredColor);
@@ -96,9 +72,7 @@ class TreemapLegendView<K> extends StatelessWidget {
             );
     }
     return Semantics(
-      label: config.title == null
-          ? config.semanticsLabel
-          : '${config.semanticsLabel}: ${config.title}',
+      label: config.title == null ? config.semanticsLabel : '${config.semanticsLabel}: ${config.title}',
       child: config.wrapperBuilder(context, legend),
     );
   }
@@ -108,20 +82,11 @@ class TreemapLegendView<K> extends StatelessWidget {
       for (final entry in scale.legendEntries)
         Padding(
           padding: EdgeInsetsDirectional.only(end: config.spacing),
-          child: config.itemBuilder(
-            context,
-            entry,
-            config.labelBuilder(context, entry),
-          ),
+          child: config.itemBuilder(context, entry, config.labelBuilder(context, entry)),
         ),
     ];
     if (config.overflow == TreemapOverflowMode.wrap) {
-      return Wrap(
-        direction: config.direction,
-        spacing: config.spacing,
-        runSpacing: config.runSpacing,
-        children: items,
-      );
+      return Wrap(direction: config.direction, spacing: config.spacing, runSpacing: config.runSpacing, children: items);
     }
     return SingleChildScrollView(
       scrollDirection: config.direction,
@@ -131,11 +96,7 @@ class TreemapLegendView<K> extends StatelessWidget {
     );
   }
 
-  Widget _buildBar(
-    BuildContext context,
-    TreemapColorScale scale,
-    Object? hoveredColor,
-  ) {
+  Widget _buildBar(BuildContext context, TreemapColorScale scale, Object? hoveredColor) {
     final entries = scale.legendEntries;
     final colors = <Color>[], stops = <double>[];
     void band(double start, double end, Color color) {
@@ -143,9 +104,7 @@ class TreemapLegendView<K> extends StatelessWidget {
       stops.addAll([start, end]);
     }
 
-    if (config.segmented &&
-        scale is TreemapNumericRangeColorScale &&
-        scale.maximum != scale.minimum) {
+    if (config.segmented && scale is TreemapNumericRangeColorScale && scale.maximum != scale.minimum) {
       var start = 0.0;
       for (final range in scale.ranges) {
         final low = treemapColorFraction(scale, range.minimum);
@@ -165,13 +124,9 @@ class TreemapLegendView<K> extends StatelessWidget {
         stops.add(i / (colors.length - 1));
       }
     }
-    final barSize = config.direction == Axis.horizontal
-        ? config.horizontalBarSize
-        : config.verticalBarSize;
+    final barSize = config.direction == Axis.horizontal ? config.horizontalBarSize : config.verticalBarSize;
     if (colors.isEmpty) {
-      return scale.isContinuous
-          ? SizedBox.fromSize(size: barSize)
-          : const SizedBox.shrink();
+      return scale.isContinuous ? SizedBox.fromSize(size: barSize) : const SizedBox.shrink();
     }
     final bar = config.barBuilder(
       context,
@@ -184,19 +139,12 @@ class TreemapLegendView<K> extends StatelessWidget {
     );
     Widget withPointer(Object? value) {
       var fraction = treemapColorFraction(scale, value);
-      if (config.segmented &&
-          scale.minimum == null &&
-          entries.isNotEmpty &&
-          value != null) {
+      if (config.segmented && scale.minimum == null && entries.isNotEmpty && value != null) {
         final index = entries.indexWhere((e) => e.value == value);
-        final byColor = index >= 0
-            ? index
-            : entries.indexWhere((e) => e.color == scale.colorFor(value));
+        final byColor = index >= 0 ? index : entries.indexWhere((e) => e.color == scale.colorFor(value));
         if (byColor >= 0) fraction = (byColor + .5) / entries.length;
       }
-      final pointer =
-          value == null ||
-              (scale.isContinuous && (value is! num || !value.isFinite))
+      final pointer = value == null || (scale.isContinuous && (value is! num || !value.isFinite))
           ? null
           : config.pointerBuilder(context, scale.colorFor(value), fraction);
       return Stack(
@@ -212,8 +160,7 @@ class TreemapLegendView<K> extends StatelessWidget {
                   )
                 : Positioned(
                     left: -config.verticalPointerOffset,
-                    bottom:
-                        fraction * barSize.height - config.pointerExtent / 2,
+                    bottom: fraction * barSize.height - config.pointerExtent / 2,
                     child: RotatedBox(quarterTurns: 1, child: pointer),
                   ),
         ],
@@ -226,11 +173,7 @@ class TreemapLegendView<K> extends StatelessWidget {
         ? Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SizedBox(
-                width: barSize.width,
-                height: barSize.height,
-                child: content,
-              ),
+              SizedBox(width: barSize.width, height: barSize.height, child: content),
               if (config.showLabels && labels.isNotEmpty)
                 SizedBox(
                   width: barSize.width,
@@ -238,8 +181,7 @@ class TreemapLegendView<K> extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       config.labelBuilder(context, labels.first),
-                      if (labels.length > 1)
-                        config.labelBuilder(context, labels.last),
+                      if (labels.length > 1) config.labelBuilder(context, labels.last),
                     ],
                   ),
                 ),
@@ -248,11 +190,7 @@ class TreemapLegendView<K> extends StatelessWidget {
         : Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SizedBox(
-                width: barSize.width,
-                height: barSize.height,
-                child: content,
-              ),
+              SizedBox(width: barSize.width, height: barSize.height, child: content),
               if (config.showLabels && labels.isNotEmpty)
                 SizedBox(
                   height: barSize.height,
@@ -260,8 +198,7 @@ class TreemapLegendView<K> extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       config.labelBuilder(context, labels.last),
-                      if (labels.length > 1)
-                        config.labelBuilder(context, labels.first),
+                      if (labels.length > 1) config.labelBuilder(context, labels.first),
                     ],
                   ),
                 ),

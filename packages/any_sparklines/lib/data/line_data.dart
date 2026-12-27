@@ -19,9 +19,9 @@ import '../renderers/lines/linear_line_renderer.dart';
 import '../renderers/lines/stepped_line_renderer.dart';
 import 'data_point.dart';
 
-
-class LineData with IterableMixin<DataPoint> implements ISparklinesData, IChartThickness, IChartDataPointStyle, IChartArea, ILineChartData {
-
+class LineData
+    with IterableMixin<DataPoint>
+    implements ISparklinesData, IChartThickness, IChartDataPointStyle, IChartArea, ILineChartData {
   static final LineChartRenderer defaultRenderer = LineChartRenderer();
 
   @override
@@ -203,9 +203,7 @@ class LineData with IterableMixin<DataPoint> implements ISparklinesData, IChartT
   }
 }
 
-
 class LinearLineData implements ILineTypeData {
-
   @override
   bool get drawLine => true;
 
@@ -226,7 +224,6 @@ class LinearLineData implements ILineTypeData {
 }
 
 class SteppedLineData implements ILineTypeData {
-
   @override
   bool get drawLine => true;
 
@@ -253,7 +250,6 @@ class SteppedLineData implements ILineTypeData {
 }
 
 class CurvedLineData implements ILineTypeData {
-
   @override
   bool get drawLine => true;
 
@@ -274,12 +270,10 @@ class CurvedLineData implements ILineTypeData {
 
   @override
   ILineTypeRenderer get renderer => _renderer;
-
 }
 
 /// Marker-only line type used by scatter plots.
 class ScatterLineData implements ILineTypeData {
-
   const ScatterLineData();
 
   @override
@@ -295,7 +289,5 @@ class ScatterLineData implements ILineTypeData {
   bool get isStrokeJoinRound => false;
 
   @override
-  ILineTypeRenderer get renderer =>
-      throw UnsupportedError('ScatterLineData does not draw line geometry.');
-
+  ILineTypeRenderer get renderer => throw UnsupportedError('ScatterLineData does not draw line geometry.');
 }

@@ -5,9 +5,7 @@ import 'package:any_borders/extras.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test(
-      'backtracking helpers preserve the closing side inside and outside offsets',
-      () {
+  test('backtracking helpers preserve the closing side inside and outside offsets', () {
     for (final outward in [true, false]) {
       for (final align in [-1.0, 0.0, 1.0]) {
         final decoration = TabDecoration(
@@ -15,25 +13,16 @@ void main() {
             enableCache: false,
             border: BoxBorder(
                 corners: const RoundedCorner(radius: 18),
-                sides: Side(
-                    width: 10, align: align, color: const Color(0xff000000))));
-        final c =
-            decoration.buildContour(const Size(100, 70), TextDirection.ltr);
+                sides: Side(width: 10, align: align, color: const Color(0xff000000))));
+        final c = decoration.buildContour(const Size(100, 70), TextDirection.ltr);
         final inside = 10 * (1 - align) / 2, outside = 10 * (1 + align) / 2;
-        final inner = c.pathFor(ShapeBase.innerBorder),
-            outer = c.pathFor(ShapeBase.outerBorder);
+        final inner = c.pathFor(ShapeBase.innerBorder), outer = c.pathFor(ShapeBase.outerBorder);
         expect(inner.contains(Offset(50, 70 - inside - 0.1)), isTrue);
         expect(inner.contains(Offset(50, 70 - inside + 0.1)), isFalse);
         expect(outer.contains(Offset(50, 70 + outside - 0.1)), isTrue);
         expect(outer.contains(Offset(50, 70 + outside + 0.1)), isFalse);
         final middle = Offset(50, 70 + (outside - inside) / 2);
-        expect(
-            c
-                .regions(backgroundMerge: false)
-                .regions
-                .where((r) => r.$2.contains(middle))
-                .length,
-            1);
+        expect(c.regions(backgroundMerge: false).regions.where((r) => r.$2.contains(middle)).length, 1);
       }
     }
   });
@@ -99,15 +88,13 @@ void main() {
     expect(points[5].point.dx, 120);
   });
 
-  test('oversized inset feet keep a visible body at finite and infinite radii',
-      () {
+  test('oversized inset feet keep a visible body at finite and infinite radii', () {
     const size = Size(100, 60);
     for (final radius in [50.0, 60.0, double.infinity]) {
       final tab = TabDecoration(
           offsetOutward: false,
-          border: BoxBorder(
-              corners: RoundedCorner(radius: radius),
-              sides: const Side(width: 4, color: Color(0xff224466))));
+          border:
+              BoxBorder(corners: RoundedCorner(radius: radius), sides: const Side(width: 4, color: Color(0xff224466))));
       final c = tab.buildContour(size, null);
       expect(c.count, 6);
       expect(c.segmentAt(2).length, 50);
@@ -116,15 +103,12 @@ void main() {
     }
   });
 
-  test('oversized asymmetric inset feet scale together inside fitted bounds',
-      () {
+  test('oversized asymmetric inset feet scale together inside fitted bounds', () {
     const size = Size(160, 100);
     const tab = TabDecoration(
         offsetOutward: false,
         border: BoxBorder(
-            ratio: 1,
-            bottomLeft: RoundedCorner.elliptical(p: 80),
-            bottomRight: RoundedCorner.elliptical(n: 20)));
+            ratio: 1, bottomLeft: RoundedCorner.elliptical(p: 80), bottomRight: RoundedCorner.elliptical(n: 20)));
     final points = tab.points(Offset.zero & size, null);
     expect(points[0].point.dx, 30);
     expect(points[1].point.dx, 70);

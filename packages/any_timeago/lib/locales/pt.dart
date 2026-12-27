@@ -67,16 +67,12 @@ const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels(
         current: 'agora',
-        past: TimeAgoPluralLabels(
-            one: 'há {0} segundo', other: 'há {0} segundos'),
-        future: TimeAgoPluralLabels(
-            one: 'em {0} segundo', other: 'em {0} segundos')),
+        past: TimeAgoPluralLabels(one: 'há {0} segundo', other: 'há {0} segundos'),
+        future: TimeAgoPluralLabels(one: 'em {0} segundo', other: 'em {0} segundos')),
     minute: TimeAgoRelativeUnitLabels(
         current: 'este minuto',
-        past:
-            TimeAgoPluralLabels(one: 'há {0} minuto', other: 'há {0} minutos'),
-        future:
-            TimeAgoPluralLabels(one: 'em {0} minuto', other: 'em {0} minutos')),
+        past: TimeAgoPluralLabels(one: 'há {0} minuto', other: 'há {0} minutos'),
+        future: TimeAgoPluralLabels(one: 'em {0} minuto', other: 'em {0} minutos')),
     hour: TimeAgoRelativeUnitLabels(
         current: 'esta hora',
         past: TimeAgoPluralLabels(one: 'há {0} hora', other: 'há {0} horas'),
@@ -87,20 +83,16 @@ const _long = TimeAgoFormatLabels(
         future: TimeAgoPluralLabels(one: 'em {0} dia', other: 'em {0} dias')),
     week: TimeAgoRelativeUnitLabels(
         current: 'esta semana',
-        past:
-            TimeAgoPluralLabels(one: 'há {0} semana', other: 'há {0} semanas'),
-        future:
-            TimeAgoPluralLabels(one: 'em {0} semana', other: 'em {0} semanas')),
+        past: TimeAgoPluralLabels(one: 'há {0} semana', other: 'há {0} semanas'),
+        future: TimeAgoPluralLabels(one: 'em {0} semana', other: 'em {0} semanas')),
     month: TimeAgoRelativeUnitLabels(
         current: 'este mês',
         past: TimeAgoPluralLabels(one: 'há {0} mês', other: 'há {0} meses'),
         future: TimeAgoPluralLabels(one: 'em {0} mês', other: 'em {0} meses')),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'este trimestre',
-        past: TimeAgoPluralLabels(
-            one: 'há {0} trimestre', other: 'há {0} trimestres'),
-        future: TimeAgoPluralLabels(
-            one: 'em {0} trimestre', other: 'em {0} trimestres')),
+        past: TimeAgoPluralLabels(one: 'há {0} trimestre', other: 'há {0} trimestres'),
+        future: TimeAgoPluralLabels(one: 'em {0} trimestre', other: 'em {0} trimestres')),
     year: TimeAgoRelativeUnitLabels(
         current: 'este ano',
         past: TimeAgoPluralLabels(one: 'há {0} ano', other: 'há {0} anos'),
@@ -130,26 +122,19 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'agora', past: 'há {0} seg.', future: 'em {0} seg.'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'este minuto', past: 'há {0} min.', future: 'em {0} min.'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'esta hora', past: 'há {0} h', future: 'em {0} h'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'agora', past: 'há {0} seg.', future: 'em {0} seg.'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'este minuto', past: 'há {0} min.', future: 'em {0} min.'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'esta hora', past: 'há {0} h', future: 'em {0} h'),
     day: TimeAgoRelativeUnitLabels(
         current: 'hoje',
         past: TimeAgoPluralLabels(one: 'há {0} dia', other: 'há {0} dias'),
         future: TimeAgoPluralLabels(one: 'em {0} dia', other: 'em {0} dias')),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'esta semana', past: 'há {0} sem.', future: 'em {0} sem.'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'esta semana', past: 'há {0} sem.', future: 'em {0} sem.'),
     month: TimeAgoRelativeUnitLabels(
         current: 'este mês',
         past: TimeAgoPluralLabels(one: 'há {0} mês', other: 'há {0} meses'),
         future: TimeAgoPluralLabels(one: 'em {0} mês', other: 'em {0} meses')),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'este trimestre',
-        past: 'há {0} trim.',
-        future: 'em {0} trim.'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'este trimestre', past: 'há {0} trim.', future: 'em {0} trim.'),
     year: TimeAgoRelativeUnitLabels(
         current: 'este ano',
         past: TimeAgoPluralLabels(one: 'há {0} ano', other: 'há {0} anos'),
@@ -180,29 +165,21 @@ const _short = TimeAgoFormatLabels(
 const _mini = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('há {0} s'),
-        future: TimeAgoPluralLabels.same('em {0} s')),
+        past: TimeAgoPluralLabels.same('há {0} s'), future: TimeAgoPluralLabels.same('em {0} s')),
     minute: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('há {0} m'),
-        future: TimeAgoPluralLabels.same('em {0} m')),
+        past: TimeAgoPluralLabels.same('há {0} m'), future: TimeAgoPluralLabels.same('em {0} m')),
     hour: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('há {0} h'),
-        future: TimeAgoPluralLabels.same('em {0} h')),
+        past: TimeAgoPluralLabels.same('há {0} h'), future: TimeAgoPluralLabels.same('em {0} h')),
     day: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('há {0} d'),
-        future: TimeAgoPluralLabels.same('em {0} d')),
+        past: TimeAgoPluralLabels.same('há {0} d'), future: TimeAgoPluralLabels.same('em {0} d')),
     week: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('há {0}sem.'),
-        future: TimeAgoPluralLabels.same('em {0}sem.')),
+        past: TimeAgoPluralLabels.same('há {0}sem.'), future: TimeAgoPluralLabels.same('em {0}sem.')),
     month: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('há {0}mes'),
-        future: TimeAgoPluralLabels.same('em {0}mes')),
+        past: TimeAgoPluralLabels.same('há {0}mes'), future: TimeAgoPluralLabels.same('em {0}mes')),
     quarter: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('há {0} trim.'),
-        future: TimeAgoPluralLabels.same('em {0} trim.')),
+        past: TimeAgoPluralLabels.same('há {0} trim.'), future: TimeAgoPluralLabels.same('em {0} trim.')),
     year: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('há {0}ano'),
-        future: TimeAgoPluralLabels.same('em {0}ano')),
+        past: TimeAgoPluralLabels.same('há {0}ano'), future: TimeAgoPluralLabels.same('em {0}ano')),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} s'),

@@ -79,19 +79,11 @@ final class TreemapCenteredTextLayer<K> implements TreemapTileLayer<K> {
 
   @override
   Widget build(BuildContext context, TreemapVisualContext<K> visual) =>
-      _CenteredText<K>(
-        layer: this,
-        visual: visual,
-        locale: Localizations.maybeLocaleOf(context),
-      );
+      _CenteredText<K>(layer: this, visual: visual, locale: Localizations.maybeLocaleOf(context));
 }
 
 class _CenteredText<K> extends StatefulWidget {
-  const _CenteredText({
-    required this.layer,
-    required this.visual,
-    required this.locale,
-  });
+  const _CenteredText({required this.layer, required this.visual, required this.locale});
   final TreemapCenteredTextLayer<K> layer;
   final TreemapVisualContext<K> visual;
   final Locale? locale;
@@ -156,17 +148,11 @@ class _CenteredTextState<K> extends State<_CenteredText<K>> {
     _locale = widget.locale;
     _reference = _createPainter(_template)..layout();
     _referenceSize = _reference!.size;
-    _paintOffset = Offset(
-      -_referenceSize.width / 2,
-      -_referenceSize.height / 2,
-    );
+    _paintOffset = Offset(-_referenceSize.width / 2, -_referenceSize.height / 2);
   }
 
   TextPainter _createPainter(String text) {
-    assert(
-      !text.contains(_lineBreaks),
-      'Centered fixed text and its template must be single-line.',
-    );
+    assert(!text.contains(_lineBreaks), 'Centered fixed text and its template must be single-line.');
     return TextPainter(
       text: TextSpan(text: text, style: _style),
       textAlign: TextAlign.center,
@@ -185,10 +171,7 @@ class _CenteredTextState<K> extends State<_CenteredText<K>> {
     final minimum = layer.minimumSize;
     assert(
       minimum == null ||
-          (minimum.width.isFinite &&
-              minimum.width >= 0 &&
-              minimum.height.isFinite &&
-              minimum.height >= 0),
+          (minimum.width.isFinite && minimum.width >= 0 && minimum.height.isFinite && minimum.height >= 0),
       'minimumSize dimensions must be finite and nonnegative.',
     );
     final visual = widget.visual;
@@ -203,10 +186,7 @@ class _CenteredTextState<K> extends State<_CenteredText<K>> {
         aspect: layer.aspect,
         minimumSize: layer.minimumSize,
       );
-      if (size == null ||
-          _referenceSize.isEmpty ||
-          !_referenceSize.width.isFinite ||
-          !_referenceSize.height.isFinite) {
+      if (size == null || _referenceSize.isEmpty || !_referenceSize.width.isFinite || !_referenceSize.height.isFinite) {
         continue;
       }
       final text = layer.textBuilder(
@@ -220,23 +200,12 @@ class _CenteredTextState<K> extends State<_CenteredText<K>> {
           ? _reference!
           : _painters.putIfAbsent(
               text,
-              () => _createPainter(text)
-                ..layout(
-                  minWidth: _referenceSize.width,
-                  maxWidth: _referenceSize.width,
-                ),
+              () => _createPainter(text)..layout(minWidth: _referenceSize.width, maxWidth: _referenceSize.width),
             );
       entries.add((
         key: node.key,
-        bounds: Rect.fromCenter(
-          center: bounds.center,
-          width: size.width,
-          height: size.height,
-        ),
-        scale: math.min(
-          size.width / _referenceSize.width,
-          size.height / _referenceSize.height,
-        ),
+        bounds: Rect.fromCenter(center: bounds.center, width: size.width, height: size.height),
+        scale: math.min(size.width / _referenceSize.width, size.height / _referenceSize.height),
         painter: painter,
       ));
     }

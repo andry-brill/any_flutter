@@ -4,7 +4,6 @@ import 'dart:ui';
 const _epsilon = 0.001;
 
 class CircleArcBuilder {
-
   final double innerRadius;
   final double outerRadius;
   final double startAngle;
@@ -32,7 +31,6 @@ class CircleArcBuilder {
   static const double _tau = 2 * math.pi;
 
   Path build() {
-
     final path = Path();
 
     double r0 = innerRadius;
@@ -54,7 +52,6 @@ class CircleArcBuilder {
     }
 
     if (da > _tau - _epsilon) {
-
       path.moveTo(r1 * math.cos(a0), r1 * math.sin(a0));
       _arcSegment(path, 0, 0, r1, a0, a0 + math.pi, !cw);
       _arcSegment(path, 0, 0, r1, a0 + math.pi, a0 + 2 * math.pi, !cw);
@@ -77,9 +74,7 @@ class CircleArcBuilder {
     double da1 = da;
 
     final ap = padAngle / 2.0;
-    final rp = (ap > _epsilon)
-        ? (padRadius ?? math.sqrt(r0 * r0 + r1 * r1))
-        : null;
+    final rp = (ap > _epsilon) ? (padRadius ?? math.sqrt(r0 * r0 + r1 * r1)) : null;
 
     final rc = math.min((r1 - r0).abs() / 2.0, cornerRadius.abs());
     double rc0 = rc;
@@ -140,9 +135,7 @@ class CircleArcBuilder {
           final bx = x11 - oc.dx;
           final by = y11 - oc.dy;
 
-          double dot = (ax * bx + ay * by) /
-              (math.sqrt(ax * ax + ay * ay) *
-                  math.sqrt(bx * bx + by * by));
+          double dot = (ax * bx + ay * by) / (math.sqrt(ax * ax + ay * ay) * math.sqrt(bx * bx + by * by));
 
           dot = dot.clamp(-1.0, 1.0);
 
@@ -184,14 +177,8 @@ class CircleArcBuilder {
         _arcSegment(path, t0['cx']!, t0['cy']!, rc1, t0Angle01, t1Angle01, !cw);
       } else {
         _arcSegment(path, t0['cx']!, t0['cy']!, rc1, t0Angle01, t0Angle11, !cw);
-        _arcSegment(
-            path,
-            0,
-            0,
-            r1,
-            math.atan2(t0['cy']! + t0['y11']!, t0['cx']! + t0['x11']!),
-            math.atan2(t1['cy']! + t1['y11']!, t1['cx']! + t1['x11']!),
-            !cw);
+        _arcSegment(path, 0, 0, r1, math.atan2(t0['cy']! + t0['y11']!, t0['cx']! + t0['x11']!),
+            math.atan2(t1['cy']! + t1['y11']!, t1['cx']! + t1['x11']!), !cw);
         _arcSegment(path, t1['cx']!, t1['cy']!, rc1, t1Angle11, t1Angle01, !cw);
       }
     } else {
@@ -221,14 +208,8 @@ class CircleArcBuilder {
         _arcSegment(path, t0['cx']!, t0['cy']!, rc0, t0Angle01, t1Angle01, !cw);
       } else {
         _arcSegment(path, t0['cx']!, t0['cy']!, rc0, t0Angle01, t0Angle11, !cw);
-        _arcSegment(
-            path,
-            0,
-            0,
-            r0,
-            math.atan2(t0['cy']! + t0['y11']!, t0['cx']! + t0['x11']!),
-            math.atan2(t1['cy']! + t1['y11']!, t1['cx']! + t1['x11']!),
-            cw);
+        _arcSegment(path, 0, 0, r0, math.atan2(t0['cy']! + t0['y11']!, t0['cx']! + t0['x11']!),
+            math.atan2(t1['cy']! + t1['y11']!, t1['cx']! + t1['x11']!), cw);
         _arcSegment(path, t1['cx']!, t1['cy']!, rc0, t1Angle11, t1Angle01, !cw);
       }
     } else {
@@ -239,15 +220,7 @@ class CircleArcBuilder {
     return path;
   }
 
-  static Offset? _intersect(
-      double x0,
-      double y0,
-      double x1,
-      double y1,
-      double x2,
-      double y2,
-      double x3,
-      double y3) {
+  static Offset? _intersect(double x0, double y0, double x1, double y1, double x2, double y2, double x3, double y3) {
     final x10 = x1 - x0;
     final y10 = y1 - y0;
     final x32 = x3 - x2;
@@ -259,13 +232,7 @@ class CircleArcBuilder {
   }
 
   static Map<String, double> _cornerTangents(
-      double x0,
-      double y0,
-      double x1,
-      double y1,
-      double r1,
-      double rc,
-      bool cw) {
+      double x0, double y0, double x1, double y1, double r1, double rc, bool cw) {
     final x01 = x0 - x1;
     final y01 = y0 - y1;
     final lo = (cw ? rc : -rc) / math.sqrt(x01 * x01 + y01 * y01);
@@ -282,8 +249,7 @@ class CircleArcBuilder {
     final d2 = dx * dx + dy * dy;
     final r = r1 - rc;
     final D = x11 * y10 - x10 * y11;
-    final d = (dy < 0 ? -1 : 1) *
-        math.sqrt(math.max(0, r * r * d2 - D * D));
+    final d = (dy < 0 ? -1 : 1) * math.sqrt(math.max(0, r * r * d2 - D * D));
     double cx0 = (D * dy - dx * d) / d2;
     double cy0 = (-D * dx - dy * d) / d2;
     final cx1 = (D * dy + dx * d) / d2;
@@ -293,8 +259,7 @@ class CircleArcBuilder {
     final dx1 = cx1 - x00;
     final dy1 = cy1 - y00;
 
-    if (dx0 * dx0 + dy0 * dy0 >
-        dx1 * dx1 + dy1 * dy1) {
+    if (dx0 * dx0 + dy0 * dy0 > dx1 * dx1 + dy1 * dy1) {
       cx0 = cx1;
       cy0 = cy1;
     }
@@ -310,14 +275,7 @@ class CircleArcBuilder {
     };
   }
 
-  static void _arcSegment(
-      Path path,
-      double cx,
-      double cy,
-      double r,
-      double a0,
-      double a1,
-      bool anticlockwise) {
+  static void _arcSegment(Path path, double cx, double cy, double r, double a0, double a1, bool anticlockwise) {
     if (r <= 0) return;
 
     double da = a1 - a0;

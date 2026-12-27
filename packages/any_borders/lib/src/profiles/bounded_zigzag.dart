@@ -4,33 +4,24 @@ part of '../../edge_profile.dart';
 // circular arcs and normal offsets use the existing corner-provider API.
 class _FittedZigZagCorner extends Corner {
   final double depth;
-  const _FittedZigZagCorner(
-      {required super.p, required super.n, required this.depth});
+  const _FittedZigZagCorner({required super.p, required super.n, required this.depth});
 
   @override
   CornerGeometry get geometry => const _FittedZigZagGeometry();
 
   @override
-  Corner copyWith({double? p, double? n}) =>
-      _FittedZigZagCorner(p: p ?? this.p, n: n ?? this.n, depth: depth);
+  Corner copyWith({double? p, double? n}) => _FittedZigZagCorner(p: p ?? this.p, n: n ?? this.n, depth: depth);
 
   @override
-  Corner operator *(double factor) =>
-      _FittedZigZagCorner(p: p * factor, n: n * factor, depth: depth * factor);
+  Corner operator *(double factor) => _FittedZigZagCorner(p: p * factor, n: n * factor, depth: depth * factor);
 
   @override
-  Corner lerpTo(covariant _FittedZigZagCorner other, double t) =>
-      _FittedZigZagCorner(
-          p: lerpDouble(p, other.p, t)!,
-          n: lerpDouble(n, other.n, t)!,
-          depth: lerpDouble(depth, other.depth, t)!);
+  Corner lerpTo(covariant _FittedZigZagCorner other, double t) => _FittedZigZagCorner(
+      p: lerpDouble(p, other.p, t)!, n: lerpDouble(n, other.n, t)!, depth: lerpDouble(depth, other.depth, t)!);
 
   @override
   bool operator ==(Object other) =>
-      other is _FittedZigZagCorner &&
-      p == other.p &&
-      n == other.n &&
-      depth == other.depth;
+      other is _FittedZigZagCorner && p == other.p && n == other.n && depth == other.depth;
 
   @override
   int get hashCode => Object.hash(p, n, depth);
@@ -40,8 +31,7 @@ class _FittedZigZagState {
   final _FittedZigZagCorner corner;
   final CornerFrame frame;
   final double previousDistance, nextDistance;
-  const _FittedZigZagState(this.corner, this.frame,
-      [this.previousDistance = 0, this.nextDistance = 0]);
+  const _FittedZigZagState(this.corner, this.frame, [this.previousDistance = 0, this.nextDistance = 0]);
 
   // Four alternating circular fillets form a fully rounded zigzag. Each pair
   // spans one half-repeat and meets the adjacent pair with the same tangent.
@@ -62,19 +52,15 @@ class _FittedZigZagState {
     }
     final circularDepth = math.min(depth, width);
     final theta = 2 * math.atan2(circularDepth, width);
-    final radius =
-        (width * width + circularDepth * circularDepth) / (4 * circularDepth);
+    final radius = (width * width + circularDepth * circularDepth) / (4 * circularDepth);
     final stretch = corner.depth / circularDepth;
     final forward = quarter.isEven;
     final angle = theta * (forward ? u : 1 - u);
     final sign = first ? 1.0 : -1.0;
     final heading = sign * angle;
-    final localX = forward
-        ? radius * math.sin(angle)
-        : width / 2 + radius * (math.sin(theta) - math.sin(angle));
-    final localY = forward
-        ? radius * (1 - math.cos(angle))
-        : circularDepth / 2 + radius * (math.cos(angle) - math.cos(theta));
+    final localX = forward ? radius * math.sin(angle) : width / 2 + radius * (math.sin(theta) - math.sin(angle));
+    final localY =
+        forward ? radius * (1 - math.cos(angle)) : circularDepth / 2 + radius * (math.cos(angle) - math.cos(theta));
     // Exact quarter endpoints keep the crest/depth contacts independent of
     // floating-point trigonometric roundoff.
     final x = (first ? -corner.p : 0.0) +
@@ -93,8 +79,7 @@ class _FittedZigZagState {
     final angularSpeed = sign * (forward ? 1 : -1) * theta * 4;
     return (
       frame.vertex + tangent * x + inward * y,
-      tangent * (speed * math.cos(heading)) +
-          inward * (speed * math.sin(heading) * stretch),
+      tangent * (speed * math.cos(heading)) + inward * (speed * math.sin(heading) * stretch),
       tangent * (-speed * angularSpeed * math.sin(heading)) +
           inward * (speed * angularSpeed * math.cos(heading) * stretch),
     );
@@ -102,19 +87,16 @@ class _FittedZigZagState {
 
   CornerCurve offsetCurve(int quarter) => CornerCurve((t) {
         final (point, velocity, _) = sample(t, quarter);
-        final normal = Offset(-velocity.dy, velocity.dx) *
-            (frame.winding / velocity.distance);
+        final normal = Offset(-velocity.dy, velocity.dx) * (frame.winding / velocity.distance);
         return point + normal * lerpDouble(previousDistance, nextDistance, t)!;
       }, (t) {
         final (_, velocity, acceleration) = sample(t, quarter);
         final speed = velocity.distance;
         final left = Offset(-velocity.dy, velocity.dx);
         final normal = left * (frame.winding / speed);
-        final dot =
-            velocity.dx * acceleration.dx + velocity.dy * acceleration.dy;
+        final dot = velocity.dx * acceleration.dx + velocity.dy * acceleration.dy;
         final normalDerivative =
-            (Offset(-acceleration.dy, acceleration.dx) / speed -
-                    left * (dot / (speed * speed * speed))) *
+            (Offset(-acceleration.dy, acceleration.dx) / speed - left * (dot / (speed * speed * speed))) *
                 frame.winding;
         return velocity +
             normal * (nextDistance - previousDistance) +
@@ -129,18 +111,14 @@ class _FittedZigZagGeometry extends CornerGeometry {
   ResolvedCorner resolve(Corner settings, CornerFrame frame) {
     final corner = settings as _FittedZigZagCorner;
     if (corner.p <= 0 || corner.n <= 0) {
-      return resolved(
-          corner, frame, [CornerSegment.line(frame.vertex, frame.vertex)],
-          parameters: corner);
+      return resolved(corner, frame, [CornerSegment.line(frame.vertex, frame.vertex)], parameters: corner);
     }
     final state = _FittedZigZagState(corner, frame);
     return resolved(
         corner,
         frame,
         [
-          for (var q = 0; q < 4; q++)
-            ...fitCurve(state.offsetCurve(q), .001,
-                from: q / 4, to: (q + 1) / 4),
+          for (var q = 0; q < 4; q++) ...fitCurve(state.offsetCurve(q), .001, from: q / 4, to: (q + 1) / 4),
         ],
         parameters: corner,
         geometryState: state);
@@ -154,30 +132,23 @@ class _FittedZigZagGeometry extends CornerGeometry {
     final state = source.geometryState as _FittedZigZagState?;
     if (state == null) return resolve(source.source, shifted);
     final next = _FittedZigZagState(
-        state.corner,
-        state.frame,
-        state.previousDistance + previousDistance,
-        state.nextDistance + nextDistance);
+        state.corner, state.frame, state.previousDistance + previousDistance, state.nextDistance + nextDistance);
     return resolved(
         source.source,
         shifted,
         [
-          for (var q = 0; q < 4; q++)
-            ...fitCurve(next.offsetCurve(q), .001,
-                from: q / 4, to: (q + 1) / 4),
+          for (var q = 0; q < 4; q++) ...fitCurve(next.offsetCurve(q), .001, from: q / 4, to: (q + 1) / 4),
         ],
         geometryState: next);
   }
 
   @override
-  ResolvedCorner buildBoundary(ResolvedCorner source, Corner parameters,
-          CornerFrame shifted, double previousDistance, double nextDistance) =>
-      resolveBoundary(source,
-          previousDistance: previousDistance, nextDistance: nextDistance);
+  ResolvedCorner buildBoundary(ResolvedCorner source, Corner parameters, CornerFrame shifted, double previousDistance,
+          double nextDistance) =>
+      resolveBoundary(source, previousDistance: previousDistance, nextDistance: nextDistance);
 
   @override
   ResolvedCorner resolveZeroBoundary(ResolvedCorner outer,
           {required double previousDistance, required double nextDistance}) =>
-      resolveBoundary(outer,
-          previousDistance: previousDistance, nextDistance: nextDistance);
+      resolveBoundary(outer, previousDistance: previousDistance, nextDistance: nextDistance);
 }

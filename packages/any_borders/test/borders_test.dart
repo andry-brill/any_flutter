@@ -15,10 +15,7 @@ void main() {
 
     expect(decoration.border, border);
     expect(
-      decoration
-          .getClipPath(Offset.zero & const Size(200, 200), TextDirection.ltr)
-          .getBounds()
-          .size,
+      decoration.getClipPath(Offset.zero & const Size(200, 200), TextDirection.ltr).getBounds().size,
       const Size(200, 100),
     );
   });
@@ -68,8 +65,7 @@ class _TestDecoration extends Decoration {
   const _TestDecoration({super.border});
 
   @override
-  List<Point> buildPoints(Rect bounds, TextDirection? textDirection,
-      Border border, List<double> sideOffsets) {
+  List<Point> buildPoints(Rect bounds, TextDirection? textDirection, Border border, List<double> sideOffsets) {
     if (bounds.isEmpty) return const [];
     final side = border.sides.copyWith(offset: sideOffsets.single);
     return [

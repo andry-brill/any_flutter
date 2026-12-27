@@ -11,11 +11,7 @@ TreemapNode<String> _manyNodes(int count) => TreemapNode(
   label: 'Root',
   children: [
     for (var index = 0; index < count; index++)
-      TreemapNode(
-        key: 'node-$index',
-        label: 'A long localized label $index',
-        weight: index + 1,
-      ),
+      TreemapNode(key: 'node-$index', label: 'A long localized label $index', weight: index + 1),
   ],
 );
 
@@ -44,67 +40,39 @@ Widget _testBreadcrumbItem(
   VoidCallback? onPressed,
 ) => TextButton(
   onPressed: onPressed,
-  child: Text(
-    '${entry.label}:${isCurrent ? 'current' : 'ancestor'}',
-    key: const ValueKey('custom-breadcrumb-item'),
-  ),
+  child: Text('${entry.label}:${isCurrent ? 'current' : 'ancestor'}', key: const ValueKey('custom-breadcrumb-item')),
 );
 
-Widget _testBreadcrumbSeparator(BuildContext context) =>
-    const Text('>', key: ValueKey('custom-breadcrumb-separator'));
+Widget _testBreadcrumbSeparator(BuildContext context) => const Text('>', key: ValueKey('custom-breadcrumb-separator'));
 
 Widget _testBreadcrumbOverflowIndicator(BuildContext context) =>
     const Text('more', key: ValueKey('custom-breadcrumb-overflow-indicator'));
 
-Widget _testBreadcrumbWrapper(BuildContext context, Widget child) => ColoredBox(
-  key: const ValueKey('custom-breadcrumb-wrapper'),
-  color: Colors.transparent,
-  child: child,
-);
+Widget _testBreadcrumbWrapper(BuildContext context, Widget child) =>
+    ColoredBox(key: const ValueKey('custom-breadcrumb-wrapper'), color: Colors.transparent, child: child);
 
 Widget _testLegendTitle(BuildContext context, String title) =>
     Text('T:$title', key: const ValueKey('custom-legend-title'));
 
-Widget _testLegendLabel(BuildContext context, TreemapLegendEntry entry) => Text(
-  'L:${entry.label}',
-  key: ValueKey('custom-legend-label-${entry.label}'),
-);
+Widget _testLegendLabel(BuildContext context, TreemapLegendEntry entry) =>
+    Text('L:${entry.label}', key: ValueKey('custom-legend-label-${entry.label}'));
 
-Widget _testLegendItem(
-  BuildContext context,
-  TreemapLegendEntry entry,
-  Widget label,
-) => ColoredBox(
-  key: ValueKey('custom-legend-item-${entry.label}'),
-  color: entry.color,
-  child: label,
-);
+Widget _testLegendItem(BuildContext context, TreemapLegendEntry entry, Widget label) =>
+    ColoredBox(key: ValueKey('custom-legend-item-${entry.label}'), color: entry.color, child: label);
 
 Widget _testLegendBar(BuildContext context, TreemapLegendBarData data) =>
-    ColoredBox(
-      key: const ValueKey('custom-legend-bar'),
-      color: data.colors.first,
-    );
+    ColoredBox(key: const ValueKey('custom-legend-bar'), color: data.colors.first);
 
 Widget _testLegendPointer(BuildContext context, Color color, double fraction) =>
-    Text(
-      '${(fraction * 100).round()}%',
-      key: const ValueKey('custom-legend-pointer'),
-    );
+    Text('${(fraction * 100).round()}%', key: const ValueKey('custom-legend-pointer'));
 
-Widget _testLegendWrapper(BuildContext context, Widget child) => ColoredBox(
-  key: const ValueKey('custom-legend-wrapper'),
-  color: Colors.transparent,
-  child: child,
-);
+Widget _testLegendWrapper(BuildContext context, Widget child) =>
+    ColoredBox(key: const ValueKey('custom-legend-wrapper'), color: Colors.transparent, child: child);
 
 Widget _bareTooltipContainer(BuildContext context, Widget child) => child;
 
-Widget _testTooltipContainer(BuildContext context, Widget child) => ColoredBox(
-  key: const ValueKey('custom-tooltip-container'),
-  color: Colors.black,
-  child: child,
-);
+Widget _testTooltipContainer(BuildContext context, Widget child) =>
+    ColoredBox(key: const ValueKey('custom-tooltip-container'), color: Colors.black, child: child);
 
 void main() {
   const target = TreemapBounds.fromLTWH(140, 100, 80, 60);
@@ -139,10 +107,7 @@ void main() {
 
     final customLines = changed.copyWith(
       linesBuilder: (details, appearance, locale, styles) => const [
-        TreemapCanvasLabelLine(
-          text: 'Custom line',
-          style: TextStyle(fontSize: 8),
-        ),
+        TreemapCanvasLabelLine(text: 'Custom line', style: TextStyle(fontSize: 8)),
       ],
     );
     expect(
@@ -151,10 +116,7 @@ void main() {
             _tooltipDetails(target),
             const TreemapAppearance(color: Colors.blue),
             null,
-            styles: TreemapLabelStyle(
-              titleStyle: changed.titleStyle,
-              valueStyle: changed.valueStyle,
-            ),
+            styles: TreemapLabelStyle(titleStyle: changed.titleStyle, valueStyle: changed.valueStyle),
           )
           .single
           .text,
@@ -176,10 +138,7 @@ void main() {
     expect(changedBreadcrumbs.separatorBuilder, same(_testBreadcrumbSeparator));
     expect(changedBreadcrumbs.wrapperBuilder, same(_testBreadcrumbWrapper));
     expect(changedBreadcrumbs.ellipsisMaximumChildren, 2);
-    expect(
-      changedBreadcrumbs.overflowIndicatorBuilder,
-      same(_testBreadcrumbOverflowIndicator),
-    );
+    expect(changedBreadcrumbs.overflowIndicatorBuilder, same(_testBreadcrumbOverflowIndicator));
 
     const discrete = TreemapLegendConfig.discrete(
       runSpacing: 9,
@@ -226,9 +185,7 @@ void main() {
     expect(bar.showLabels, isFalse);
   });
 
-  testWidgets('explicit builders compose configurable standard widgets', (
-    tester,
-  ) async {
+  testWidgets('explicit builders compose configurable standard widgets', (tester) async {
     final tree = TreemapNormalizer.normalize(
       TreemapNode<String>(
         key: 'root',
@@ -266,19 +223,12 @@ void main() {
       Column(
         children: [
           TreemapBreadcrumbsView<String>(
-            config: const TreemapBreadcrumbsConfig(
-              itemBuilder: testBreadcrumbItem,
-            ),
+            config: const TreemapBreadcrumbsConfig(itemBuilder: testBreadcrumbItem),
             presentation: presentation,
           ),
           TreemapLegendView<String>(
-            scale: TreemapColorScale.exact(const {
-              1: Colors.blue,
-            }, fallback: Colors.grey),
-            config: const TreemapLegendConfig.discrete(
-              titleBuilder: testLegendTitle,
-              labelBuilder: testLegendLabel,
-            ),
+            scale: TreemapColorScale.exact(const {1: Colors.blue}, fallback: Colors.grey),
+            config: const TreemapLegendConfig.discrete(titleBuilder: testLegendTitle, labelBuilder: testLegendLabel),
           ),
           TreemapLegendView<String>(
             scale: scale,
@@ -296,9 +246,7 @@ void main() {
             child: Stack(
               children: [
                 TreemapTooltipView<String>(
-                  details: _tooltipDetails(
-                    const TreemapBounds.fromLTWH(20, 20, 80, 60),
-                  ),
+                  details: _tooltipDetails(const TreemapBounds.fromLTWH(20, 20, 80, 60)),
                   config: const TreemapTooltipConfig(),
                   builder: (context, details) => const Text('tooltip'),
                 ),
@@ -319,9 +267,7 @@ void main() {
     expect(find.byType(TreemapOverlayContainer), findsNWidgets(3));
   });
 
-  testWidgets('overlay builders replace complete visual widgets', (
-    tester,
-  ) async {
+  testWidgets('overlay builders replace complete visual widgets', (tester) async {
     final tree = TreemapNormalizer.normalize(
       TreemapNode<String>(
         key: 'root',
@@ -370,11 +316,7 @@ void main() {
             ),
           ),
           TreemapLegendView<String>(
-            scale: TreemapColorScale.exact(
-              const {1: Colors.blue},
-              fallback: Colors.grey,
-              labels: const {1: 'one'},
-            ),
+            scale: TreemapColorScale.exact(const {1: Colors.blue}, fallback: Colors.grey, labels: const {1: 'one'}),
             config: const TreemapLegendConfig.discrete(
               titleBuilder: testLegendTitle,
 
@@ -401,12 +343,8 @@ void main() {
             child: Stack(
               children: [
                 TreemapTooltipView<String>(
-                  details: _tooltipDetails(
-                    const TreemapBounds.fromLTWH(20, 20, 80, 60),
-                  ),
-                  config: const TreemapTooltipConfig(
-                    containerBuilder: _testTooltipContainer,
-                  ),
+                  details: _tooltipDetails(const TreemapBounds.fromLTWH(20, 20, 80, 60)),
+                  config: const TreemapTooltipConfig(containerBuilder: _testTooltipContainer),
                   builder: (context, details) => const Text('tooltip'),
                 ),
               ],
@@ -417,43 +355,20 @@ void main() {
       surfaceSize: const Size(600, 500),
     );
 
-    expect(
-      find.byKey(const ValueKey('custom-breadcrumb-item')),
-      findsOneWidget,
-    );
-    expect(
-      find.byKey(const ValueKey('custom-breadcrumb-separator')),
-      findsOneWidget,
-    );
-    expect(
-      find.byKey(const ValueKey('custom-breadcrumb-overflow-indicator')),
-      findsOneWidget,
-    );
-    expect(
-      find.byKey(const ValueKey('custom-breadcrumb-wrapper')),
-      findsOneWidget,
-    );
+    expect(find.byKey(const ValueKey('custom-breadcrumb-item')), findsOneWidget);
+    expect(find.byKey(const ValueKey('custom-breadcrumb-separator')), findsOneWidget);
+    expect(find.byKey(const ValueKey('custom-breadcrumb-overflow-indicator')), findsOneWidget);
+    expect(find.byKey(const ValueKey('custom-breadcrumb-wrapper')), findsOneWidget);
     expect(find.byKey(const ValueKey('custom-legend-wrapper')), findsOneWidget);
     expect(find.byKey(const ValueKey('custom-legend-title')), findsOneWidget);
     expect(find.byKey(const ValueKey('custom-legend-bar')), findsOneWidget);
     expect(find.byKey(const ValueKey('custom-legend-pointer')), findsOneWidget);
-    expect(
-      find.byKey(const ValueKey('custom-legend-label-one')),
-      findsOneWidget,
-    );
-    expect(
-      find.byKey(const ValueKey('custom-legend-item-one')),
-      findsOneWidget,
-    );
-    expect(
-      find.byKey(const ValueKey('custom-tooltip-container')),
-      findsOneWidget,
-    );
+    expect(find.byKey(const ValueKey('custom-legend-label-one')), findsOneWidget);
+    expect(find.byKey(const ValueKey('custom-legend-item-one')), findsOneWidget);
+    expect(find.byKey(const ValueKey('custom-tooltip-container')), findsOneWidget);
   });
 
-  testWidgets('ordinary canvas labels do not require Localizations', (
-    tester,
-  ) async {
+  testWidgets('ordinary canvas labels do not require Localizations', (tester) async {
     await tester.pumpWidget(
       MediaQuery(
         data: const MediaQueryData(),
@@ -463,9 +378,7 @@ void main() {
             width: 300,
             height: 200,
             child: TreemapChart<String>(
-              data: TreemapData.fromTree(
-                TreemapNormalizer.normalize(_manyNodes(3)),
-              ),
+              data: TreemapData.fromTree(TreemapNormalizer.normalize(_manyNodes(3))),
               tiles: testTreemapTiles(),
               labels: testTreemapLabels(),
             ),
@@ -487,14 +400,11 @@ void main() {
             width: 300,
             height: 200,
             child: TreemapChart<String>(
-              data: TreemapData.fromTree(
-                TreemapNormalizer.normalize(_manyNodes(3)),
-              ),
+              data: TreemapData.fromTree(TreemapNormalizer.normalize(_manyNodes(3))),
               tiles: testTreemapTiles(),
               labels: testTreemapLabels(
                 config: TreemapLabelConfig(
-                  localizedValueFormatter: (details, locale) =>
-                      '${locale.languageCode}:${details.weight}',
+                  localizedValueFormatter: (details, locale) => '${locale.languageCode}:${details.weight}',
                 ),
               ),
             ),
@@ -505,101 +415,75 @@ void main() {
 
     expect(
       tester.takeException(),
-      isA<FlutterError>().having(
-        (error) => error.message,
-        'message',
-        contains('requires a Localizations ancestor'),
-      ),
+      isA<FlutterError>().having((error) => error.message, 'message', contains('requires a Localizations ancestor')),
     );
   });
 
   for (final textDirection in TextDirection.values) {
     for (final entry in expectedPositions.entries) {
-      testWidgets(
-        'tooltip ${entry.key.name} is sized and positioned from its target '
-        'in ${textDirection.name}',
-        (tester) async {
-          await tester.pumpTreemapApp(
-            Align(
-              alignment: Alignment.topLeft,
-              child: SizedBox(
-                key: const ValueKey('tooltip-area'),
-                width: 500,
-                height: 400,
-                child: Stack(
-                  children: [
-                    TreemapTooltipView<String>(
-                      details: _tooltipDetails(target),
-                      config: TreemapTooltipConfig(
-                        placement: entry.key,
-                        margin: 10,
-                        maxWidth: 100,
-                        containerBuilder: _bareTooltipContainer,
-                      ),
-                      builder: (context, details) => const SizedBox(
-                        key: ValueKey('tooltip-content'),
-                        width: 60,
-                        height: 30,
-                      ),
+      testWidgets('tooltip ${entry.key.name} is sized and positioned from its target '
+          'in ${textDirection.name}', (tester) async {
+        await tester.pumpTreemapApp(
+          Align(
+            alignment: Alignment.topLeft,
+            child: SizedBox(
+              key: const ValueKey('tooltip-area'),
+              width: 500,
+              height: 400,
+              child: Stack(
+                children: [
+                  TreemapTooltipView<String>(
+                    details: _tooltipDetails(target),
+                    config: TreemapTooltipConfig(
+                      placement: entry.key,
+                      margin: 10,
+                      maxWidth: 100,
+                      containerBuilder: _bareTooltipContainer,
                     ),
-                  ],
-                ),
+                    builder: (context, details) =>
+                        const SizedBox(key: ValueKey('tooltip-content'), width: 60, height: 30),
+                  ),
+                ],
               ),
             ),
-            surfaceSize: const Size(600, 500),
-            textDirection: textDirection,
-          );
+          ),
+          surfaceSize: const Size(600, 500),
+          textDirection: textDirection,
+        );
 
-          final areaOrigin = tester.getTopLeft(
-            find.byKey(const ValueKey('tooltip-area')),
-          );
-          final tooltip = find.byKey(const ValueKey('tooltip-content'));
-          final tooltipOffset = tester.getTopLeft(tooltip) - areaOrigin;
+        final areaOrigin = tester.getTopLeft(find.byKey(const ValueKey('tooltip-area')));
+        final tooltip = find.byKey(const ValueKey('tooltip-content'));
+        final tooltipOffset = tester.getTopLeft(tooltip) - areaOrigin;
 
-          expect(tester.getSize(tooltip), const Size(60, 30));
-          expect(tooltipOffset.dx, closeTo(entry.value.dx, .001));
-          expect(tooltipOffset.dy, closeTo(entry.value.dy, .001));
-        },
-      );
+        expect(tester.getSize(tooltip), const Size(60, 30));
+        expect(tooltipOffset.dx, closeTo(entry.value.dx, .001));
+        expect(tooltipOffset.dy, closeTo(entry.value.dy, .001));
+      });
     }
   }
 
-  testWidgets('widget labels use a bounded largest-node working set', (
-    tester,
-  ) async {
+  testWidgets('widget labels use a bounded largest-node working set', (tester) async {
     await tester.pumpTreemapApp(
       SizedBox(
         width: 500,
         height: 300,
         child: TreemapChart<String>(
-          data: TreemapData.fromTree(
-            TreemapNormalizer.normalize(_manyNodes(20)),
-          ),
+          data: TreemapData.fromTree(TreemapNormalizer.normalize(_manyNodes(20))),
           tiles: testTreemapTiles(),
           labels: TreemapWidgetLabels(
             maximumNodes: 3,
             ignorePointer: true,
-            builder: (context, details, states) => SizedBox(
-              key: ValueKey('overlay-${details.key}'),
-              child: Text(details.label ?? ''),
-            ),
+            builder: (context, details, states) =>
+                SizedBox(key: ValueKey('overlay-${details.key}'), child: Text(details.label ?? '')),
           ),
         ),
       ),
     );
-    expect(
-      find.byKey(const ValueKey('overlay-TreemapKey.source(node-19)')),
-      findsOneWidget,
-    );
-    expect(
-      find.byKey(const ValueKey('overlay-TreemapKey.source(node-0)')),
-      findsNothing,
-    );
+    expect(find.byKey(const ValueKey('overlay-TreemapKey.source(node-19)')), findsOneWidget);
+    expect(find.byKey(const ValueKey('overlay-TreemapKey.source(node-0)')), findsNothing);
     expect(
       find.byWidgetPredicate(
-        (widget) =>
-            widget.key is ValueKey<String> &&
-            (widget.key! as ValueKey<String>).value.startsWith('overlay-'),
+        (widget) => widget.key is ValueKey<String> && (widget.key! as ValueKey<String>).value.startsWith('overlay-'),
       ),
       findsNWidgets(3),
     );
@@ -612,22 +496,16 @@ void main() {
         width: 180,
         height: 80,
         child: TreemapChart<String>(
-          data: TreemapData.fromTree(
-            TreemapNormalizer.normalize(_manyNodes(12)),
-          ),
+          data: TreemapData.fromTree(TreemapNormalizer.normalize(_manyNodes(12))),
           tiles: testTreemapTiles(),
-          layout: TreemapLayoutConfig(
-            nodeStrategy: const TreemapNodeStrategy<String>.readable(),
-          ),
+          layout: TreemapLayoutConfig(nodeStrategy: const TreemapNodeStrategy<String>.readable()),
           labels: testTreemapLabels(
             config: TreemapLabelConfig(
               ellipsis: '...',
-              localizedValueFormatter: (details, locale) =>
-                  '${locale.languageCode}:${details.weight}',
+              localizedValueFormatter: (details, locale) => '${locale.languageCode}:${details.weight}',
             ),
           ),
-          onPresentationChanged: (presentation) =>
-              snapshot = presentation.targetSnapshot!,
+          onPresentationChanged: (presentation) => snapshot = presentation.targetSnapshot!,
         ),
       ),
       locale: const Locale('de'),
@@ -638,9 +516,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('breadcrumbs and legends support all eight positions', (
-    tester,
-  ) async {
+  testWidgets('breadcrumbs and legends support all eight positions', (tester) async {
     for (final position in TreemapOverlayPosition.values) {
       final scale = TreemapColorScale.interpolated(
         minimum: 1,
@@ -653,16 +529,11 @@ void main() {
           width: 720,
           height: 320,
           child: TreemapChart<String>(
-            data: TreemapData.fromTree(
-              TreemapNormalizer.normalize(_manyNodes(5)),
-            ),
+            data: TreemapData.fromTree(TreemapNormalizer.normalize(_manyNodes(5))),
             tiles: testTreemapTiles(colorScale: scale),
             labels: testTreemapLabels(),
             surrounding: TreemapBreadcrumbs(
-              config: TreemapBreadcrumbsConfig(
-                itemBuilder: testBreadcrumbItem,
-                position: position,
-              ),
+              config: TreemapBreadcrumbsConfig(itemBuilder: testBreadcrumbItem, position: position),
             ),
           ),
         ),
@@ -675,9 +546,7 @@ void main() {
           width: 720,
           height: 320,
           child: TreemapChart<String>(
-            data: TreemapData.fromTree(
-              TreemapNormalizer.normalize(_manyNodes(5)),
-            ),
+            data: TreemapData.fromTree(TreemapNormalizer.normalize(_manyNodes(5))),
             tiles: testTreemapTiles(colorScale: scale),
             labels: testTreemapLabels(),
             surrounding: TreemapLegend(

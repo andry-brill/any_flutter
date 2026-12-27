@@ -60,46 +60,39 @@ void main() {
     });
   });
 
-  test(
-    'flat records and an equivalent explicit tree normalize identically',
-    () {
-      final records = [
-        (id: 'a', group: 'g1', weight: 2.0),
-        (id: 'b', group: 'g1', weight: 3.0),
-        (id: 'c', group: 'g2', weight: 5.0),
-      ];
-      final fromRecords =
-          TreemapNode.fromRecords<
-            ({String id, String group, double weight}),
-            String
-          >(
-            rootKey: 'root',
-            records: records,
-            leafKey: (record) => record.id,
-            weight: (record) => record.weight,
-            levels: [TreemapRecordLevel(key: (record) => record.group)],
-          );
-      final explicit = TreemapNode<String>(
-        key: 'root',
-        children: [
-          TreemapNode(
-            key: 'g1',
-            children: [
-              TreemapNode(key: 'a', weight: 2),
-              TreemapNode(key: 'b', weight: 3),
-            ],
-          ),
-          TreemapNode(
-            key: 'g2',
-            children: [TreemapNode(key: 'c', weight: 5)],
-          ),
-        ],
-      );
+  test('flat records and an equivalent explicit tree normalize identically', () {
+    final records = [
+      (id: 'a', group: 'g1', weight: 2.0),
+      (id: 'b', group: 'g1', weight: 3.0),
+      (id: 'c', group: 'g2', weight: 5.0),
+    ];
+    final fromRecords = TreemapNode.fromRecords<({String id, String group, double weight}), String>(
+      rootKey: 'root',
+      records: records,
+      leafKey: (record) => record.id,
+      weight: (record) => record.weight,
+      levels: [TreemapRecordLevel(key: (record) => record.group)],
+    );
+    final explicit = TreemapNode<String>(
+      key: 'root',
+      children: [
+        TreemapNode(
+          key: 'g1',
+          children: [
+            TreemapNode(key: 'a', weight: 2),
+            TreemapNode(key: 'b', weight: 3),
+          ],
+        ),
+        TreemapNode(
+          key: 'g2',
+          children: [TreemapNode(key: 'c', weight: 5)],
+        ),
+      ],
+    );
 
-      final a = TreemapNormalizer.normalize(fromRecords);
-      final b = TreemapNormalizer.normalize(explicit);
-      expect(a.totals, b.totals);
-      expect(a.parents, b.parents);
-    },
-  );
+    final a = TreemapNormalizer.normalize(fromRecords);
+    final b = TreemapNormalizer.normalize(explicit);
+    expect(a.totals, b.totals);
+    expect(a.parents, b.parents);
+  });
 }

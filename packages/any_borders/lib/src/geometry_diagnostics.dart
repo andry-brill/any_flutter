@@ -1,18 +1,7 @@
 // Internal, assertion-only diagnostics. Deliberately not exported by the package.
 import 'dart:async';
 
-enum GeometryWork {
-  fit,
-  flatten,
-  boolean,
-  assembly,
-  layer,
-  curves,
-  curveFit,
-  distanceMap,
-  intervals,
-  marker
-}
+enum GeometryWork { fit, flatten, boolean, assembly, layer, curves, curveFit, distanceMap, intervals, marker }
 
 class GeometryDiagnostics {
   static final Object _key = Object();
@@ -20,8 +9,7 @@ class GeometryDiagnostics {
   final bool legacyPainter;
   final Map<GeometryWork, int> counts = {};
 
-  GeometryDiagnostics(
-      {this.forceGeneralRegions = false, this.legacyPainter = false});
+  GeometryDiagnostics({this.forceGeneralRegions = false, this.legacyPainter = false});
 
   int operator [](GeometryWork work) => counts[work] ?? 0;
 

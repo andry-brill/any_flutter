@@ -54,9 +54,7 @@ class TreemapChart<K> extends StatefulWidget {
   final TreemapTileLayer<K> tiles;
   final TreemapController<K>? controller;
   final TreemapLayoutConfig<K> _layout;
-  TreemapLayoutConfig<K> get layout => identical(_layout, _neutralTreemapLayout)
-      ? TreemapLayoutConfig<K>()
-      : _layout;
+  TreemapLayoutConfig<K> get layout => identical(_layout, _neutralTreemapLayout) ? TreemapLayoutConfig<K>() : _layout;
   final TreemapLabelLayer<K>? labels;
   final TreemapInteractionConfig<K> interaction;
   final TreemapSelectionConfig<K>? selection;
@@ -110,11 +108,7 @@ final class _TreemapChartState<K> extends State<TreemapChart<K>> {
         controller: _controller,
         layout: widget.layout,
         interaction: widget.interaction,
-        selection:
-            widget.selection ??
-            TreemapSelectionConfig<K>(
-              maximumSelections: _controller.maximumSelections,
-            ),
+        selection: widget.selection ?? TreemapSelectionConfig<K>(maximumSelections: _controller.maximumSelections),
         tooltip: widget.tooltip,
       )..onChanged = ((state) => widget.onPresentationChanged?.call(state));
       _coordinatorReady = true;
@@ -150,11 +144,7 @@ final class _TreemapChartState<K> extends State<TreemapChart<K>> {
       controller: _controller,
       layout: widget.layout,
       interaction: widget.interaction,
-      selection:
-          widget.selection ??
-          TreemapSelectionConfig<K>(
-            maximumSelections: _controller.maximumSelections,
-          ),
+      selection: widget.selection ?? TreemapSelectionConfig<K>(maximumSelections: _controller.maximumSelections),
       tooltip: widget.tooltip,
     );
   }
@@ -176,11 +166,7 @@ final class _TreemapChartState<K> extends State<TreemapChart<K>> {
     if (_coordinatorError case final error?) {
       Error.throwWithStackTrace(error, _coordinatorErrorStack!);
     }
-    final viewport = _TreemapViewport<K>(
-      key: _viewportKey,
-      chart: widget,
-      coordinator: _coordinator,
-    );
+    final viewport = _TreemapViewport<K>(key: _viewportKey, chart: widget, coordinator: _coordinator);
     final surrounding = widget.surrounding;
     return TreemapPresentationScope<K>(
       presentation: _coordinator,
@@ -199,12 +185,7 @@ final class _TreemapChartState<K> extends State<TreemapChart<K>> {
                     textScaler: MediaQuery.textScalerOf(context),
                     tileAppearance: widget.tiles.appearance,
                   );
-                  return surrounding.wrap(
-                    context,
-                    viewport,
-                    visual,
-                    sizing: widget.sizing,
-                  );
+                  return surrounding.wrap(context, viewport, visual, sizing: widget.sizing);
                 },
               ),
       ),
@@ -215,11 +196,7 @@ final class _TreemapChartState<K> extends State<TreemapChart<K>> {
 /// Flutter adapter: constraints and animation progress flow into the owner;
 /// pointer/key events enter its command boundary; output flows into layers.
 final class _TreemapViewport<K> extends StatefulWidget {
-  const _TreemapViewport({
-    super.key,
-    required this.chart,
-    required this.coordinator,
-  });
+  const _TreemapViewport({super.key, required this.chart, required this.coordinator});
   final TreemapChart<K> chart;
   final TreemapChartCoordinator<K> coordinator;
   @override
@@ -273,9 +250,7 @@ final class _TreemapViewportState<K> extends State<_TreemapViewport<K>> {
         if (!constraints.hasBoundedWidth || !constraints.hasBoundedHeight) {
           throw FlutterError.fromParts([
             ErrorSummary('TreemapChart requires finite width and height.'),
-            ErrorDescription(
-              'Place it in SizedBox, Expanded, or another widget with bounded constraints.',
-            ),
+            ErrorDescription('Place it in SizedBox, Expanded, or another widget with bounded constraints.'),
           ]);
         }
         final owner = widget.coordinator;
@@ -284,24 +259,16 @@ final class _TreemapViewportState<K> extends State<_TreemapViewport<K>> {
         }
         final labels = widget.chart.labels;
         final parentHeaderHeight = labels?.resolveParentHeaderHeight(context);
-        owner.resolveTarget(
-          constraints.biggest,
-          parentHeaderHeight: parentHeaderHeight,
-        );
+        owner.resolveTarget(constraints.biggest, parentHeaderHeight: parentHeaderHeight);
         final media = MediaQuery.of(context);
-        final reduceMotion =
-            media.disableAnimations || media.accessibleNavigation;
+        final reduceMotion = media.disableAnimations || media.accessibleNavigation;
         final plot = TweenAnimationBuilder<double>(
           key: ValueKey(owner.animationGeneration),
           tween: Tween(begin: 0, end: 1),
-          duration: reduceMotion
-              ? Duration.zero
-              : widget.chart.transition?.duration ?? Duration.zero,
+          duration: reduceMotion ? Duration.zero : widget.chart.transition?.duration ?? Duration.zero,
           curve: widget.chart.transition?.curve ?? Curves.linear,
-          builder: (context, progress, _) => KeyedSubtree(
-            key: _frameKey,
-            child: _buildFrame(context, owner.displayFrame(progress)),
-          ),
+          builder: (context, progress, _) =>
+              KeyedSubtree(key: _frameKey, child: _buildFrame(context, owner.displayFrame(progress))),
         );
         return plot;
       },
@@ -314,22 +281,13 @@ final class _TreemapViewportState<K> extends State<_TreemapViewport<K>> {
     if (state.data.hasSevereIssues) {
       return SizedBox.expand(
         child: Center(
-          child: (chart.severeIssueBuilder ?? defaultSevereIssueBuilder<K>)(
-            context,
-            state.data.severeIssues,
-          ),
+          child: (chart.severeIssueBuilder ?? defaultSevereIssueBuilder<K>)(context, state.data.severeIssues),
         ),
       );
     }
     if (state.issues.any((issue) => !issue.isSevere)) {
       return SizedBox.expand(
-        child: Center(
-          child:
-              (chart.nonSevereIssueBuilder ?? defaultNonSevereIssueBuilder<K>)(
-                context,
-                state.issues,
-              ),
-        ),
+        child: Center(child: (chart.nonSevereIssueBuilder ?? defaultNonSevereIssueBuilder<K>)(context, state.issues)),
       );
     }
     if (state.targetSnapshot!.nodes.isEmpty) return const SizedBox.shrink();
@@ -343,30 +301,17 @@ final class _TreemapViewportState<K> extends State<_TreemapViewport<K>> {
     );
     final labels = chart.labels;
     final placement = labels is TreemapLabelPlacementProvider<K>
-        ? (labels as TreemapLabelPlacementProvider<K>).preparePlacement(
-            context,
-            visual,
-          )
+        ? (labels as TreemapLabelPlacementProvider<K>).preparePlacement(context, visual)
         : null;
     if (placement != null) {
       visual = visual.withContentBounds(placement.contentBounds);
     }
     final tooltip = chart.tooltip;
     final details = state.tooltipDetails;
-    final tooltipWidget =
-        details != null &&
-            tooltip != null &&
-            !(state.isAnimating && tooltip.suppressDuringAnimation)
-        ? tooltip.build(
-            context,
-            TreemapTooltipContext(details: details, visual: visual),
-          )
+    final tooltipWidget = details != null && tooltip != null && !(state.isAnimating && tooltip.suppressDuringAnimation)
+        ? tooltip.build(context, TreemapTooltipContext(details: details, visual: visual))
         : null;
-    final cursor =
-        chart.interaction.cursorResolver?.call(
-          state.targetDetails[state.hoveredKey],
-        ) ??
-        MouseCursor.defer;
+    final cursor = chart.interaction.cursorResolver?.call(state.targetDetails[state.hoveredKey]) ?? MouseCursor.defer;
     return MouseRegion(
       cursor: cursor,
       onHover: (event) => owner.updatePointerHover(event.localPosition),
@@ -383,22 +328,15 @@ final class _TreemapViewportState<K> extends State<_TreemapViewport<K>> {
           pointer: event.pointer,
           hoverPointer: event.kind != PointerDeviceKind.mouse,
         ),
-        onPointerUp: (event) => owner.pointerUp(
-          event.localPosition,
-          pointer: event.pointer,
-          zoomOutRequested: _zoomOutModifier,
-        ),
+        onPointerUp: (event) =>
+            owner.pointerUp(event.localPosition, pointer: event.pointer, zoomOutRequested: _zoomOutModifier),
         onPointerCancel: (e) => owner.cancelPointer(pointer: e.pointer),
         child: Stack(
           clipBehavior: chart.clipBehavior,
           children: [
             Positioned.fill(child: chart.tiles.build(context, visual)),
-            if (labels != null)
-              Positioned.fill(
-                child: placement?.child ?? labels.build(context, visual),
-              ),
-            if (chart.semantics case final semantics?)
-              Positioned.fill(child: semantics.build(context, visual)),
+            if (labels != null) Positioned.fill(child: placement?.child ?? labels.build(context, visual)),
+            if (chart.semantics case final semantics?) Positioned.fill(child: semantics.build(context, visual)),
             ?tooltipWidget,
           ],
         ),
@@ -408,10 +346,7 @@ final class _TreemapViewportState<K> extends State<_TreemapViewport<K>> {
 
   bool get _zoomOutModifier {
     final keys = HardwareKeyboard.instance;
-    return keys.isControlPressed ||
-        keys.isMetaPressed ||
-        keys.isAltPressed ||
-        keys.isShiftPressed;
+    return keys.isControlPressed || keys.isMetaPressed || keys.isAltPressed || keys.isShiftPressed;
   }
 
   KeyEventResult _handleKey(KeyEvent event) {
@@ -419,14 +354,12 @@ final class _TreemapViewportState<K> extends State<_TreemapViewport<K>> {
       return KeyEventResult.ignored;
     }
     final owner = widget.coordinator;
-    if (event.logicalKey == LogicalKeyboardKey.escape ||
-        event.logicalKey == LogicalKeyboardKey.backspace) {
+    if (event.logicalKey == LogicalKeyboardKey.escape || event.logicalKey == LogicalKeyboardKey.backspace) {
       if (!owner.canZoomOut) return KeyEventResult.ignored;
       owner.zoomOut();
       return KeyEventResult.handled;
     }
-    if (event.logicalKey == LogicalKeyboardKey.enter ||
-        event.logicalKey == LogicalKeyboardKey.space) {
+    if (event.logicalKey == LogicalKeyboardKey.enter || event.logicalKey == LogicalKeyboardKey.space) {
       owner.activateFocused(zoomOutRequested: _zoomOutModifier);
       return KeyEventResult.handled;
     }

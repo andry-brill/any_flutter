@@ -8,10 +8,8 @@ import '../interfaces/data_point_style.dart';
 import '../interfaces/length_value.dart';
 import 'data_point_renderer.dart';
 
-
 /// Circle style for data points
 class CircleDataPointStyle extends ADataPointData<CircleDataPointStyle> implements IDataPointStyle {
-
   static IDataPointRenderer defaultRenderer = CircleDataPointRenderer();
 
   final ILengthValue radius;
@@ -34,14 +32,12 @@ class CircleDataPointStyle extends ADataPointData<CircleDataPointStyle> implemen
 
   @override
   IDataPointRenderer get renderer => defaultRenderer;
-
 }
 
 class CircleDataPointRenderer extends ADataPointRenderer<CircleDataPointStyle> {
-
   @override
-  void renderStyle(Canvas canvas, Paint paint, ChartTransform transform, CircleDataPointStyle style, DataPoint dataPoint) {
-
+  void renderStyle(
+      Canvas canvas, Paint paint, ChartTransform transform, CircleDataPointStyle style, DataPoint dataPoint) {
     paint.style = PaintingStyle.fill;
     paint.color = style.color;
     paint.shader = null;
@@ -49,5 +45,4 @@ class CircleDataPointRenderer extends ADataPointRenderer<CircleDataPointStyle> {
     final radius = transform.length(style.radius);
     canvas.drawCircle(transform.xy(dataPoint.x, dataPoint.fy), radius, paint);
   }
-
 }

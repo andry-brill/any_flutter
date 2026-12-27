@@ -27,32 +27,18 @@ const _localeName = 'wo';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'leegi', past: '{0} saa ci ginaaw', future: 'fileek {0} saa'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'leegi', past: '{0} saa ci ginaaw', future: 'fileek {0} saa'),
     minute: TimeAgoRelativeUnitLabels.same(
-        current: 'ci simili bii',
-        past: '{0} simili ci ginaaw',
-        future: 'fileek {0} simili'),
+        current: 'ci simili bii', past: '{0} simili ci ginaaw', future: 'fileek {0} simili'),
     hour: TimeAgoRelativeUnitLabels.same(
-        current: 'ci waxtu wii',
-        past: '{0} waxtu ci ginaaw',
-        future: 'fileek {0} waxtu'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'tay', past: '{0} fan ci ginaaw', future: 'fileek {0} fan'),
+        current: 'ci waxtu wii', past: '{0} waxtu ci ginaaw', future: 'fileek {0} waxtu'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'tay', past: '{0} fan ci ginaaw', future: 'fileek {0} fan'),
     week: TimeAgoRelativeUnitLabels.same(
-        current: 'ayu-bis bii',
-        past: '{0} ayi-bis ci ginaaw',
-        future: 'fileek {0} ayi-bis'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'weer wii',
-        past: '{0} weer ci ginaaw',
-        future: 'fileek {0} weer'),
+        current: 'ayu-bis bii', past: '{0} ayi-bis ci ginaaw', future: 'fileek {0} ayi-bis'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'weer wii', past: '{0} weer ci ginaaw', future: 'fileek {0} weer'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'trimestre bii',
-        past: '{0} trimestre ci ginaaw',
-        future: 'fileek {0} trimestre'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'ren', past: '{0} at ci ginaaw', future: 'fileek {0} at'),
+        current: 'trimestre bii', past: '{0} trimestre ci ginaaw', future: 'fileek {0} trimestre'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'ren', past: '{0} at ci ginaaw', future: 'fileek {0} at'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} saa'),
@@ -78,32 +64,18 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'leegi', past: '{0} saa ci ginaaw', future: 'fileek {0} saa'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'ci simili bii',
-        past: '{0} sim. ci ginaaw',
-        future: 'fileek {0} sim.'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'ci waxtu wii',
-        past: '{0} wax. ci ginaaw',
-        future: 'fileek {0} wax.'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'tay', past: '{0} fan ci ginaaw', future: 'fileek {0} fan'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'ayu-b bii',
-        past: '{0} ayi-b. ci ginaaw',
-        future: 'fileek {0} ayi-b.'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'we. wii',
-        past: '{0} we. ci ginaaw',
-        future: 'fileek {0} we.'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'leegi', past: '{0} saa ci ginaaw', future: 'fileek {0} saa'),
+    minute:
+        TimeAgoRelativeUnitLabels.same(current: 'ci simili bii', past: '{0} sim. ci ginaaw', future: 'fileek {0} sim.'),
+    hour:
+        TimeAgoRelativeUnitLabels.same(current: 'ci waxtu wii', past: '{0} wax. ci ginaaw', future: 'fileek {0} wax.'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'tay', past: '{0} fan ci ginaaw', future: 'fileek {0} fan'),
+    week:
+        TimeAgoRelativeUnitLabels.same(current: 'ayu-b bii', past: '{0} ayi-b. ci ginaaw', future: 'fileek {0} ayi-b.'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'we. wii', past: '{0} we. ci ginaaw', future: 'fileek {0} we.'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'trimestre bii',
-        past: '{0} trim. ci ginaaw',
-        future: 'fileek {0} trim.'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'ren', past: '{0} at ci ginaaw', future: 'fileek {0} at'),
+        current: 'trimestre bii', past: '{0} trim. ci ginaaw', future: 'fileek {0} trim.'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'ren', past: '{0} at ci ginaaw', future: 'fileek {0} at'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} saa'),

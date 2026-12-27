@@ -74,8 +74,7 @@ Duration _yearMonthDayMin(TimeAgoMinTimeContext context) {
   }
   if (context.isFuture) {
     final startOfYear = DateTime(time.year, 1);
-    return time
-        .difference(startOfYear.subtract(const Duration(microseconds: 1)));
+    return time.difference(startOfYear.subtract(const Duration(microseconds: 1)));
   }
   final startOfNextYear = DateTime(time.year + 1, 1);
   return startOfNextYear.difference(time);

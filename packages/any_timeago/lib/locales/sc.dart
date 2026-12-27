@@ -30,52 +30,36 @@ const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels(
         current: 'como',
-        past: TimeAgoPluralLabels(
-            one: '{0} segundu a como', other: '{0} segundos a como'),
-        future: TimeAgoPluralLabels(
-            one: 'intro de {0} segundu', other: 'intro de {0} segundos')),
+        past: TimeAgoPluralLabels(one: '{0} segundu a como', other: '{0} segundos a como'),
+        future: TimeAgoPluralLabels(one: 'intro de {0} segundu', other: 'intro de {0} segundos')),
     minute: TimeAgoRelativeUnitLabels(
         current: 'custu minutu',
-        past: TimeAgoPluralLabels(
-            one: '{0} minutu a como', other: '{0} minutos a como'),
-        future: TimeAgoPluralLabels(
-            one: 'intro de {0} minutu', other: 'intro de {0} minutos')),
+        past: TimeAgoPluralLabels(one: '{0} minutu a como', other: '{0} minutos a como'),
+        future: TimeAgoPluralLabels(one: 'intro de {0} minutu', other: 'intro de {0} minutos')),
     hour: TimeAgoRelativeUnitLabels(
         current: 'cust’ora',
-        past: TimeAgoPluralLabels(
-            one: '{0} ora a como', other: '{0} oras a como'),
-        future: TimeAgoPluralLabels(
-            one: 'intro de {0} ora', other: 'intro de {0} oras')),
+        past: TimeAgoPluralLabels(one: '{0} ora a como', other: '{0} oras a como'),
+        future: TimeAgoPluralLabels(one: 'intro de {0} ora', other: 'intro de {0} oras')),
     day: TimeAgoRelativeUnitLabels(
         current: 'oe',
-        past: TimeAgoPluralLabels(
-            one: '{0} die a como', other: '{0} dies a como'),
-        future: TimeAgoPluralLabels(
-            one: 'intro de {0} die', other: 'intro de {0} dies')),
+        past: TimeAgoPluralLabels(one: '{0} die a como', other: '{0} dies a como'),
+        future: TimeAgoPluralLabels(one: 'intro de {0} die', other: 'intro de {0} dies')),
     week: TimeAgoRelativeUnitLabels(
         current: 'custa chida',
-        past: TimeAgoPluralLabels(
-            one: '{0} chida a como', other: '{0} chidas a como'),
-        future: TimeAgoPluralLabels(
-            one: 'intro de {0} chida', other: 'intro de {0} chidas')),
+        past: TimeAgoPluralLabels(one: '{0} chida a como', other: '{0} chidas a como'),
+        future: TimeAgoPluralLabels(one: 'intro de {0} chida', other: 'intro de {0} chidas')),
     month: TimeAgoRelativeUnitLabels(
         current: 'custu mese',
-        past: TimeAgoPluralLabels(
-            one: '{0} mese a como', other: '{0} meses a como'),
-        future: TimeAgoPluralLabels(
-            one: 'intro de {0} mese', other: 'intro de {0} meses')),
+        past: TimeAgoPluralLabels(one: '{0} mese a como', other: '{0} meses a como'),
+        future: TimeAgoPluralLabels(one: 'intro de {0} mese', other: 'intro de {0} meses')),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'custu trimestre',
-        past: TimeAgoPluralLabels(
-            one: '{0} trimestre a como', other: '{0} trimestres a como'),
-        future: TimeAgoPluralLabels(
-            one: 'intro de {0} trimestre', other: 'intro de {0} trimestres')),
+        past: TimeAgoPluralLabels(one: '{0} trimestre a como', other: '{0} trimestres a como'),
+        future: TimeAgoPluralLabels(one: 'intro de {0} trimestre', other: 'intro de {0} trimestres')),
     year: TimeAgoRelativeUnitLabels(
         current: 'ocannu',
-        past: TimeAgoPluralLabels(
-            one: '{0} annu a como', other: '{0} annos a como'),
-        future: TimeAgoPluralLabels(
-            one: 'intro de {0} annu', other: 'intro de {0} annos')),
+        past: TimeAgoPluralLabels(one: '{0} annu a como', other: '{0} annos a como'),
+        future: TimeAgoPluralLabels(one: 'intro de {0} annu', other: 'intro de {0} annos')),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels(one: '{0} segundu', other: '{0} segundos'),
@@ -101,44 +85,28 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'como', past: '{0} seg. a como', future: 'intro de {0} seg.'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'custu minutu',
-        past: '{0} min. a como',
-        future: 'intro de {0} min.'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'como', past: '{0} seg. a como', future: 'intro de {0} seg.'),
+    minute:
+        TimeAgoRelativeUnitLabels.same(current: 'custu minutu', past: '{0} min. a como', future: 'intro de {0} min.'),
     hour: TimeAgoRelativeUnitLabels(
         current: 'cust’ora',
-        past: TimeAgoPluralLabels(
-            one: '{0} ora a como', other: '{0} oras a como'),
-        future: TimeAgoPluralLabels(
-            one: 'intro de {0} ora', other: 'intro de {0} oras')),
+        past: TimeAgoPluralLabels(one: '{0} ora a como', other: '{0} oras a como'),
+        future: TimeAgoPluralLabels(one: 'intro de {0} ora', other: 'intro de {0} oras')),
     day: TimeAgoRelativeUnitLabels(
         current: 'oe',
-        past: TimeAgoPluralLabels(
-            one: '{0} die a como', other: '{0} dies a como'),
-        future: TimeAgoPluralLabels(
-            one: 'intro de {0} die', other: 'intro de {0} dies')),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'custa chida',
-        past: '{0} ch. a como',
-        future: 'intro de {0} ch.'),
+        past: TimeAgoPluralLabels(one: '{0} die a como', other: '{0} dies a como'),
+        future: TimeAgoPluralLabels(one: 'intro de {0} die', other: 'intro de {0} dies')),
+    week: TimeAgoRelativeUnitLabels.same(current: 'custa chida', past: '{0} ch. a como', future: 'intro de {0} ch.'),
     month: TimeAgoRelativeUnitLabels(
         current: 'custu mese',
-        past: TimeAgoPluralLabels(
-            one: '{0} mese a como', other: '{0} meses a como'),
-        future: TimeAgoPluralLabels(
-            one: 'intro de {0} mese', other: 'intro de {0} meses')),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'custu trim.',
-        past: '{0} trim. a como',
-        future: 'intro de {0} trim.'),
+        past: TimeAgoPluralLabels(one: '{0} mese a como', other: '{0} meses a como'),
+        future: TimeAgoPluralLabels(one: 'intro de {0} mese', other: 'intro de {0} meses')),
+    quarter:
+        TimeAgoRelativeUnitLabels.same(current: 'custu trim.', past: '{0} trim. a como', future: 'intro de {0} trim.'),
     year: TimeAgoRelativeUnitLabels(
         current: 'ocannu',
-        past: TimeAgoPluralLabels(
-            one: '{0} annu a como', other: '{0} annos a como'),
-        future: TimeAgoPluralLabels(
-            one: 'intro de {0} annu', other: 'intro de {0} annos')),
+        past: TimeAgoPluralLabels(one: '{0} annu a como', other: '{0} annos a como'),
+        future: TimeAgoPluralLabels(one: 'intro de {0} annu', other: 'intro de {0} annos')),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} seg.'),
@@ -164,40 +132,24 @@ const _short = TimeAgoFormatLabels(
 
 const _narrow = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'como', past: '{0} s a como', future: 'intro de {0} s'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'custu minutu',
-        past: '{0} m a como',
-        future: 'intro de {0} m'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'cust’ora', past: '{0} o a como', future: 'intro de {0} o'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'como', past: '{0} s a como', future: 'intro de {0} s'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'custu minutu', past: '{0} m a como', future: 'intro de {0} m'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'cust’ora', past: '{0} o a como', future: 'intro de {0} o'),
     day: TimeAgoRelativeUnitLabels(
         current: 'oe',
-        past: TimeAgoPluralLabels(
-            one: '{0} die a como', other: '{0} dies a como'),
-        future: TimeAgoPluralLabels(
-            one: 'intro de {0} die', other: 'intro de {0} dies')),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'custa chida',
-        past: '{0} ch. a como',
-        future: 'intro de {0} ch.'),
+        past: TimeAgoPluralLabels(one: '{0} die a como', other: '{0} dies a como'),
+        future: TimeAgoPluralLabels(one: 'intro de {0} die', other: 'intro de {0} dies')),
+    week: TimeAgoRelativeUnitLabels.same(current: 'custa chida', past: '{0} ch. a como', future: 'intro de {0} ch.'),
     month: TimeAgoRelativeUnitLabels(
         current: 'custu mese',
-        past: TimeAgoPluralLabels(
-            one: '{0} mese a como', other: '{0} meses a como'),
-        future: TimeAgoPluralLabels(
-            one: 'intro de {0} mese', other: 'intro de {0} meses')),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'custu trim.',
-        past: '{0} trim. a como',
-        future: 'intro de {0} trim.'),
+        past: TimeAgoPluralLabels(one: '{0} mese a como', other: '{0} meses a como'),
+        future: TimeAgoPluralLabels(one: 'intro de {0} mese', other: 'intro de {0} meses')),
+    quarter:
+        TimeAgoRelativeUnitLabels.same(current: 'custu trim.', past: '{0} trim. a como', future: 'intro de {0} trim.'),
     year: TimeAgoRelativeUnitLabels(
         current: 'ocannu',
-        past: TimeAgoPluralLabels(
-            one: '{0} annu a como', other: '{0} annos a como'),
-        future: TimeAgoPluralLabels(
-            one: 'intro de {0} annu', other: 'intro de {0} annos')),
+        past: TimeAgoPluralLabels(one: '{0} annu a como', other: '{0} annos a como'),
+        future: TimeAgoPluralLabels(one: 'intro de {0} annu', other: 'intro de {0} annos')),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} s'),

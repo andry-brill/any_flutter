@@ -31,7 +31,10 @@ void main() {
       ],
     );
     for (final normalize in [true, false]) {
-      await pumpText(tester, text.Text(text.TextContent.rich(source), modifiers: [if (!normalize) text.WhitespaceModifier.preserve]));
+      await pumpText(
+        tester,
+        text.Text(text.TextContent.rich(source), modifiers: [if (!normalize) text.WhitespaceModifier.preserve]),
+      );
       final span = tester.widget<Text>(find.byType(Text)).textSpan! as TextSpan;
       expect(span.toPlainText(includeSemanticsLabels: false), normalize ? 'A B' : 'A\r \n  B');
       final nested = (span.children!.single as TextSpan).children!.single as TextSpan;
@@ -41,19 +44,22 @@ void main() {
     }
   });
 
-  testWidgets('whitespace policy follows line count, survives clearing user modifiers, and accepts explicit overrides', (tester) async {
-    const label = 'a \n b';
-    for (final (lines, modifiers, expected) in <(int?, List<text.TextModifier>, String)>[
-      (1, const [], 'a b'),
-      (1, const [text.WhitespaceModifier.preserve], label),
-      (2, const [], label),
-      (null, const [text.WhitespaceModifier.collapse], 'a b'),
-      (1, const [text.WhitespaceModifier.collapse, text.WhitespaceModifier.preserve], label),
-    ]) {
-      await pumpText(tester, text.Text(const text.TextContent.plain(label), modifiers: modifiers, maxLines: lines));
-      expect(tester.widget<Text>(find.byType(Text)).textSpan!.toPlainText(), expected);
-    }
-  });
+  testWidgets(
+    'whitespace policy follows line count, survives clearing user modifiers, and accepts explicit overrides',
+    (tester) async {
+      const label = 'a \n b';
+      for (final (lines, modifiers, expected) in <(int?, List<text.TextModifier>, String)>[
+        (1, const [], 'a b'),
+        (1, const [text.WhitespaceModifier.preserve], label),
+        (2, const [], label),
+        (null, const [text.WhitespaceModifier.collapse], 'a b'),
+        (1, const [text.WhitespaceModifier.collapse, text.WhitespaceModifier.preserve], label),
+      ]) {
+        await pumpText(tester, text.Text(const text.TextContent.plain(label), modifiers: modifiers, maxLines: lines));
+        expect(tester.widget<Text>(find.byType(Text)).textSpan!.toPlainText(), expected);
+      }
+    },
+  );
 
   testWidgets('collapse resets at protected glyphs and embedded widgets', (tester) async {
     const glyph = text.ProtectedTextSpan(text: 'i');
@@ -67,7 +73,10 @@ void main() {
         TextSpan(text: '\n C'),
       ],
     );
-    await pumpText(tester, const text.Text(text.TextContent.rich(source), modifiers: [text.LowercaseModifier(), text.UppercaseModifier()]));
+    await pumpText(
+      tester,
+      const text.Text(text.TextContent.rich(source), modifiers: [text.LowercaseModifier(), text.UppercaseModifier()]),
+    );
     final span = tester.widget<Text>(find.byType(Text)).textSpan! as TextSpan;
     expect(span.toPlainText(), 'A i B \uFFFC C');
     expect(span.children![1], same(glyph));
@@ -75,7 +84,10 @@ void main() {
   });
 
   testWidgets('each pair endpoint starts an independent normalization sequence', (tester) async {
-    await pumpText(tester, const text.Text(text.TextContent.stretched(text.TextContent.plain('A\n  B'), text.TextContent.plain('C\u2028D'))));
+    await pumpText(
+      tester,
+      const text.Text(text.TextContent.stretched(text.TextContent.plain('A\n  B'), text.TextContent.plain('C\u2028D'))),
+    );
     expect(find.semantics.byLabel('A B  C D'), findsOne);
   });
 }

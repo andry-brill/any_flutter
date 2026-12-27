@@ -12,7 +12,12 @@ void main() {
       columnGap: 8,
       rowGap: 4,
       children: [
-        layout.GridPlacement(rowStart: 2, columnSpan: 2, justifySelf: layout.AlignmentMode.center, child: tile('tail', 20)),
+        layout.GridPlacement(
+          rowStart: 2,
+          columnSpan: 2,
+          justifySelf: layout.AlignmentMode.center,
+          child: tile('tail', 20),
+        ),
         tile('first', 10),
       ],
     );
@@ -39,7 +44,9 @@ void main() {
     }
   });
 
-  testWidgets('definite fractional columns give nested layout builders their span width before measuring auto rows', (t) async {
+  testWidgets('definite fractional columns give nested layout builders their span width before measuring auto rows', (
+    t,
+  ) async {
     final offers = <double>[];
     final grid = layout.Grid(
       columns: List.filled(3, const layout.Track.minmax(layout.Track.px(0), layout.Track.fr(1))),
@@ -93,7 +100,15 @@ void main() {
   testWidgets('a loose Grid caps its title at half its own width and gives the bar the remaining space', (t) async {
     final grid = layout.Grid(
       expandWidth: false,
-      columns: const [layout.Track.auto(), layout.Track.minmax(layout.Track.px(0), layout.Track.minTrack(layout.Track.maxContent(), layout.Track.percent(.5))), layout.Track.fr(1), layout.Track.auto()],
+      columns: const [
+        layout.Track.auto(),
+        layout.Track.minmax(
+          layout.Track.px(0),
+          layout.Track.minTrack(layout.Track.maxContent(), layout.Track.percent(.5)),
+        ),
+        layout.Track.fr(1),
+        layout.Track.auto(),
+      ],
       rows: const [layout.Track.px(20)],
       columnGap: 10,
       children: [tile('prefix', 40), tile('title', 240), tile('bar', 0), tile('suffix', 40)],
@@ -133,7 +148,11 @@ void main() {
   });
   testWidgets('one and two fractions, title span, mirror and mounted text reflow', (t) async {
     final gridKey = GlobalKey(), textKey = GlobalKey();
-    final p = Text('one two three four five six seven eight nine ten', key: textKey, style: const TextStyle(fontSize: 10));
+    final p = Text(
+      'one two three four five six seven eight nine ten',
+      key: textKey,
+      style: const TextStyle(fontSize: 10),
+    );
     Widget grid(double width, TextDirection dir, double scale) => frame(
       layout.Grid(
         key: gridKey,
@@ -206,7 +225,12 @@ void main() {
   });
   testWidgets('dense placement, named spanning area, explicit overlap and moved hit target', (t) async {
     String? hit;
-    Widget target(String n) => GestureDetector(key: ValueKey(n), behavior: HitTestBehavior.opaque, onTap: () => hit = n, child: const SizedBox.expand());
+    Widget target(String n) => GestureDetector(
+      key: ValueKey(n),
+      behavior: HitTestBehavior.opaque,
+      onTap: () => hit = n,
+      child: const SizedBox.expand(),
+    );
     final overlay = GlobalKey();
     Widget grid(bool moved) => frame(
       layout.Grid(
@@ -239,7 +263,12 @@ void main() {
   });
   testWidgets('the front cell receives taps in a mirrored grid', (t) async {
     String? hit;
-    Widget target(String name) => GestureDetector(key: ValueKey(name), behavior: HitTestBehavior.opaque, onTap: () => hit = name, child: const SizedBox.expand());
+    Widget target(String name) => GestureDetector(
+      key: ValueKey(name),
+      behavior: HitTestBehavior.opaque,
+      onTap: () => hit = name,
+      child: const SizedBox.expand(),
+    );
     await t.pumpWidget(
       frame(
         layout.Grid(
@@ -266,7 +295,10 @@ void main() {
         layout.Row(
           children: [
             tile('icon', 12),
-            const layout.FlexItem(minMain: 0, child: Text('wrapping text inside nested flex', style: TextStyle(fontSize: 10))),
+            const layout.FlexItem(
+              minMain: 0,
+              child: Text('wrapping text inside nested flex', style: TextStyle(fontSize: 10)),
+            ),
           ],
         ),
       ],

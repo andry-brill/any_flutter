@@ -28,29 +28,20 @@ const _localeName = 'yi';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'now', past: '-{0} s', future: '+{0} s'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'this minute', past: '-{0} min', future: '+{0} min'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'this hour', past: '-{0} h', future: '+{0} h'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'now', past: '-{0} s', future: '+{0} s'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'this minute', past: '-{0} min', future: '+{0} min'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'this hour', past: '-{0} h', future: '+{0} h'),
     day: TimeAgoRelativeUnitLabels(
         current: 'היינט',
         past: TimeAgoPluralLabels.same('-{0} d'),
-        future: TimeAgoPluralLabels(
-            one: 'אין {0} טאָג אַרום', other: 'אין {0} טעג אַרום')),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'this week', past: '-{0} w', future: '+{0} w'),
+        future: TimeAgoPluralLabels(one: 'אין {0} טאָג אַרום', other: 'אין {0} טעג אַרום')),
+    week: TimeAgoRelativeUnitLabels.same(current: 'this week', past: '-{0} w', future: '+{0} w'),
     month: TimeAgoRelativeUnitLabels(
         current: 'דעם חודש',
-        past: TimeAgoPluralLabels(
-            one: 'פֿאַר {0} חודש', other: 'פֿאַר {0} חדשים'),
-        future: TimeAgoPluralLabels(
-            one: 'איבער {0} חודש', other: 'איבער {0} חדשים')),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'הײַ יאָר', past: 'פֿאַר {0} יאָר', future: 'איבער {0} יאָר'),
+        past: TimeAgoPluralLabels(one: 'פֿאַר {0} חודש', other: 'פֿאַר {0} חדשים'),
+        future: TimeAgoPluralLabels(one: 'איבער {0} חודש', other: 'איבער {0} חדשים')),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'הײַ יאָר', past: 'פֿאַר {0} יאָר', future: 'איבער {0} יאָר'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} s'),
@@ -76,32 +67,23 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'now', past: '-{0} s', future: '+{0} s'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'this minute', past: '-{0} min', future: '+{0} min'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'this hour', past: '-{0} h', future: '+{0} h'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'now', past: '-{0} s', future: '+{0} s'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'this minute', past: '-{0} min', future: '+{0} min'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'this hour', past: '-{0} h', future: '+{0} h'),
     day: TimeAgoRelativeUnitLabels(
         current: 'היינט',
         past: TimeAgoPluralLabels.same('-{0} d'),
-        future: TimeAgoPluralLabels(
-            one: 'אין {0} טאָג אַרום', other: 'אין {0} טעג אַרום')),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'this week', past: '-{0} w', future: '+{0} w'),
+        future: TimeAgoPluralLabels(one: 'אין {0} טאָג אַרום', other: 'אין {0} טעג אַרום')),
+    week: TimeAgoRelativeUnitLabels.same(current: 'this week', past: '-{0} w', future: '+{0} w'),
     month: TimeAgoRelativeUnitLabels(
         current: 'דעם חודש',
-        past: TimeAgoPluralLabels(
-            one: 'פֿאַר {0} חודש', other: 'פֿאַר {0} חדשים'),
-        future: TimeAgoPluralLabels(
-            one: 'איבער {0} חודש', other: 'איבער {0} חדשים')),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
+        past: TimeAgoPluralLabels(one: 'פֿאַר {0} חודש', other: 'פֿאַר {0} חדשים'),
+        future: TimeAgoPluralLabels(one: 'איבער {0} חודש', other: 'איבער {0} חדשים')),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
     year: TimeAgoRelativeUnitLabels(
         current: 'הײַ יאָר',
         past: TimeAgoPluralLabels.same('פֿאַר {0} יאָר'),
-        future:
-            TimeAgoPluralLabels(one: 'איבער א יאָר', other: 'איבער {0} יאָר')),
+        future: TimeAgoPluralLabels(one: 'איבער א יאָר', other: 'איבער {0} יאָר')),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} s'),
@@ -127,29 +109,20 @@ const _short = TimeAgoFormatLabels(
 
 const _narrow = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'now', past: '-{0} s', future: '+{0} s'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'this minute', past: '-{0} min', future: '+{0} min'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'this hour', past: '-{0} h', future: '+{0} h'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'now', past: '-{0} s', future: '+{0} s'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'this minute', past: '-{0} min', future: '+{0} min'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'this hour', past: '-{0} h', future: '+{0} h'),
     day: TimeAgoRelativeUnitLabels(
         current: 'היינט',
         past: TimeAgoPluralLabels.same('-{0} d'),
-        future: TimeAgoPluralLabels(
-            one: 'אין {0} טאָג אַרום', other: 'אין {0} טעג אַרום')),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'this week', past: '-{0} w', future: '+{0} w'),
+        future: TimeAgoPluralLabels(one: 'אין {0} טאָג אַרום', other: 'אין {0} טעג אַרום')),
+    week: TimeAgoRelativeUnitLabels.same(current: 'this week', past: '-{0} w', future: '+{0} w'),
     month: TimeAgoRelativeUnitLabels(
         current: 'דעם חודש',
-        past: TimeAgoPluralLabels(
-            one: 'פֿאַר {0} חודש', other: 'פֿאַר {0} חדשים'),
-        future: TimeAgoPluralLabels(
-            one: 'איבער {0} חודש', other: 'איבער {0} חדשים')),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'הײַ יאָר', past: 'פֿאַר {0} יאָר', future: 'איבער {0} יאָר'),
+        past: TimeAgoPluralLabels(one: 'פֿאַר {0} חודש', other: 'פֿאַר {0} חדשים'),
+        future: TimeAgoPluralLabels(one: 'איבער {0} חודש', other: 'איבער {0} חדשים')),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'הײַ יאָר', past: 'פֿאַר {0} יאָר', future: 'איבער {0} יאָר'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} s'),

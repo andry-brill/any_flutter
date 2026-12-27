@@ -26,8 +26,7 @@ const _neutralTreemapLabelConfig = TreemapLabelConfig<Never>();
 /// Opt-in [parentLabels] add reserved header regions above nested children.
 /// Background appearances come exclusively from the tile layer through
 /// [TreemapTileLayer.appearance], including when the tiles are invisible.
-final class TreemapCanvasLabels<K>
-    implements TreemapLabelLayer<K>, TreemapLabelPlacementProvider<K> {
+final class TreemapCanvasLabels<K> implements TreemapLabelLayer<K>, TreemapLabelPlacementProvider<K> {
   TreemapCanvasLabels({
     this._config = _neutralTreemapLabelConfig,
     this.parentLabels,
@@ -43,35 +42,26 @@ final class TreemapCanvasLabels<K>
 
   /// Canvas-label formatting and layout configuration.
   TreemapLabelConfig<K> get config =>
-      identical(_config, _neutralTreemapLabelConfig)
-      ? TreemapLabelConfig<K>()
-      : _config;
+      identical(_config, _neutralTreemapLabelConfig) ? TreemapLabelConfig<K>() : _config;
 
   @override
-  double? resolveParentHeaderHeight(BuildContext context) =>
-      resolveParentLabelHeight(
-        context,
-        parentLabels,
-        titleStyle: config.titleStyle,
-        valueStyle: config.valueStyle,
-        padding: config.padding,
-        spacing: config.spacing,
-        textDirection: config.textDirection,
-      );
+  double? resolveParentHeaderHeight(BuildContext context) => resolveParentLabelHeight(
+    context,
+    parentLabels,
+    titleStyle: config.titleStyle,
+    valueStyle: config.valueStyle,
+    padding: config.padding,
+    spacing: config.spacing,
+    textDirection: config.textDirection,
+  );
 
   @override
-  Widget build(BuildContext context, TreemapVisualContext<K> visual) =>
-      preparePlacement(context, visual).child;
+  Widget build(BuildContext context, TreemapVisualContext<K> visual) => preparePlacement(context, visual).child;
 
   @override
-  TreemapLabelPlacement<K> preparePlacement(
-    BuildContext context,
-    TreemapVisualContext<K> visual,
-  ) {
+  TreemapLabelPlacement<K> preparePlacement(BuildContext context, TreemapVisualContext<K> visual) {
     final locale = Localizations.maybeLocaleOf(context);
-    if (locale == null &&
-        config.linesBuilder == null &&
-        config.localizedValueFormatter != null) {
+    if (locale == null && config.linesBuilder == null && config.localizedValueFormatter != null) {
       throw FlutterError(
         'TreemapCanvasLabels requires a Localizations ancestor when '
         'TreemapLabelConfig.localizedValueFormatter is configured. Wrap the '
@@ -141,6 +131,5 @@ class _PreparedLabelsState<K> extends State<_PreparedLabels<K>> {
   }
 
   @override
-  Widget build(BuildContext context) =>
-      IgnorePointer(child: CustomPaint(painter: widget.painter));
+  Widget build(BuildContext context) => IgnorePointer(child: CustomPaint(painter: widget.painter));
 }

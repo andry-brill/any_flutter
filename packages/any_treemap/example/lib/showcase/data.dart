@@ -48,12 +48,8 @@ TreemapNode<String> screenshotSource() => TreemapNode(
                 TreemapNode(
                   key: 'screenshot-${name.toLowerCase()}-item-$i',
                   label: '$name ${i + 1}',
-                  weight: i < 8
-                      ? [28.0, 24.0, 20.0, 18.0, 16.0, 14.0, 12.0, 10.0][i]
-                      : .9,
-                  color: screenshotColors[group].withValues(
-                    alpha: 1 - (i % 8) * .8 / 7,
-                  ),
+                  weight: i < 8 ? [28.0, 24.0, 20.0, 18.0, 16.0, 14.0, 12.0, 10.0][i] : .9,
+                  color: screenshotColors[group].withValues(alpha: 1 - (i % 8) * .8 / 7),
                 ),
             ],
           ),
@@ -67,11 +63,7 @@ TreemapNode<String> spendingSource() {
     ('home', 'Home', ['housing', 'utilities', 'insurance']),
     ('food', 'Food', ['groceries', 'restaurants']),
     ('everyday', 'Everyday', ['transport', 'healthcare', 'shopping']),
-    (
-      'lifestyle',
-      'Lifestyle',
-      ['subscriptions', 'leisure', 'education', 'gifts'],
-    ),
+    ('lifestyle', 'Lifestyle', ['subscriptions', 'leisure', 'education', 'gifts']),
   ];
   const categories = [
     ('Housing', [('Rent', 1700), ('Maintenance', 100)]),
@@ -99,11 +91,7 @@ TreemapNode<String> spendingSource() {
               key: '${name.toLowerCase()}-$j',
               label: label,
               weight: amount.toDouble(),
-              color: Color.lerp(
-                categoryColors[i],
-                const Color(0xFFFFFFFF),
-                j * .2,
-              ),
+              color: Color.lerp(categoryColors[i], const Color(0xFFFFFFFF), j * .2),
             ),
         ],
       ),
@@ -125,14 +113,7 @@ TreemapNode<String> spendingSource() {
 
 TreemapNode<String> salesSource(int period) {
   const regions = ['North America', 'Europe', 'Asia Pacific', 'Latin America'];
-  const products = [
-    'Workspace',
-    'Analytics',
-    'Automation',
-    'Security',
-    'Support',
-    'Training',
-  ];
+  const products = ['Workspace', 'Analytics', 'Automation', 'Security', 'Support', 'Training'];
   const revenue = [420000, 295000, 190000, 142000, 85000, 38000];
   const growth = [18.0, 8.0, -14.0, 24.0, -6.0, 3.0];
   return TreemapNode(
@@ -149,12 +130,7 @@ TreemapNode<String> salesSource(int period) {
               TreemapNode(
                 key: 'region-$r-product-$p',
                 label: product,
-                weight:
-                    revenue[p] *
-                    (1 - r * .16) *
-                    (period == 0
-                        ? 1
-                        : 1 + growth[(p + r) % growth.length] / 100),
+                weight: revenue[p] * (1 - r * .16) * (period == 0 ? 1 : 1 + growth[(p + r) % growth.length] / 100),
                 color: growth[(p + r + period) % growth.length],
               ),
           ],
@@ -164,14 +140,7 @@ TreemapNode<String> salesSource(int period) {
 }
 
 TreemapNode<String> storageSource() {
-  const folders = [
-    'Projects',
-    'Video',
-    'Photos',
-    'Documents',
-    'Design',
-    'Archives',
-  ];
+  const folders = ['Projects', 'Video', 'Photos', 'Documents', 'Design', 'Archives'];
   const stems = ['Release', 'Interview', 'Summer', 'Report', 'Brand', 'Backup'];
   const extensions = ['zip', 'mov', 'raw', 'pdf', 'fig', 'tar'];
   return TreemapNode(
@@ -189,9 +158,7 @@ TreemapNode<String> storageSource() {
                 key: 'file-$f-$i',
                 label: '${stems[f]} ${i + 1}.${extensions[f]}',
                 // Three large files per folder and a genuinely tiny long tail.
-                weight: i < 3
-                    ? (3 - i) * (6 - f) * 120000000.0
-                    : (20 - i) * (6 - f) * 1200.0,
+                weight: i < 3 ? (3 - i) * (6 - f) * 120000000.0 : (20 - i) * (6 - f) * 1200.0,
                 color: categoryColors[f],
               ),
           ],
@@ -220,8 +187,7 @@ TreemapNode<String> applyDataCheck(TreemapNode<String> root, DataCheck check) {
       data: node.data,
       weight: check == DataCheck.allZero
           ? 0
-          : (check == DataCheck.invalid && index == 0) ||
-                (check == DataCheck.multipleIssues && index >= 0 && index < 3)
+          : (check == DataCheck.invalid && index == 0) || (check == DataCheck.multipleIssues && index >= 0 && index < 3)
           ? -1
           : node.weight,
       children: node.children.map(copy),
@@ -243,5 +209,4 @@ String bytes(double value) => value >= 1e9
     : value >= 1e3
     ? '${(value / 1e3).toStringAsFixed(1)} KB'
     : '${value.round()} B';
-String percent(double value) =>
-    '${value > 0 ? '+' : ''}${value.toStringAsFixed(0)}%';
+String percent(double value) => '${value > 0 ? '+' : ''}${value.toStringAsFixed(0)}%';

@@ -24,7 +24,13 @@ String compactFormat(Object value, {CompactFormatOptions? options}) {
   final special = _specialNumber(value, name, resolved);
   if (special != null) return special;
   final decimal = _DecimalDigits.from(value);
-  final context = CompactFormattingContext._(input: decimal.isZero ? 0 : value, exactInput: decimal, exactValue: decimal, locale: name, options: resolved);
+  final context = CompactFormattingContext._(
+    input: decimal.isZero ? 0 : value,
+    exactInput: decimal,
+    exactValue: decimal,
+    locale: name,
+    options: resolved,
+  );
   if (decimal.isZero && !resolved.format!.formatZero) return context._fallbackText;
   return resolved.format!._format(context);
 }
@@ -52,10 +58,31 @@ class CompactInterval {
   /// Inserted between each nonempty affix and the formatted number.
   final String separator;
   final CompactFormatter? formatter;
-  const CompactInterval({this.from, this.to, this.scale = CompactPower.one, this.notation = const CompactNotation.decimal(), this.prefix = '', this.suffix = '', this.prefixLabel, this.suffixLabel, this.separator = '', this.formatter});
+  const CompactInterval({
+    this.from,
+    this.to,
+    this.scale = CompactPower.one,
+    this.notation = const CompactNotation.decimal(),
+    this.prefix = '',
+    this.suffix = '',
+    this.prefixLabel,
+    this.suffixLabel,
+    this.separator = '',
+    this.formatter,
+  });
 
-  CompactInterval _withBounds(CompactPower from, CompactPower to) =>
-      CompactInterval(from: from, to: to, scale: scale, notation: notation, prefix: prefix, suffix: suffix, prefixLabel: prefixLabel, suffixLabel: suffixLabel, separator: separator, formatter: formatter);
+  CompactInterval _withBounds(CompactPower from, CompactPower to) => CompactInterval(
+    from: from,
+    to: to,
+    scale: scale,
+    notation: notation,
+    prefix: prefix,
+    suffix: suffix,
+    prefixLabel: prefixLabel,
+    suffixLabel: suffixLabel,
+    separator: separator,
+    formatter: formatter,
+  );
 
   @override
   bool operator ==(Object other) =>
@@ -71,7 +98,8 @@ class CompactInterval {
       separator == other.separator &&
       formatter == other.formatter;
   @override
-  int get hashCode => Object.hash(from, to, scale, notation, prefix, suffix, prefixLabel, suffixLabel, separator, formatter);
+  int get hashCode =>
+      Object.hash(from, to, scale, notation, prefix, suffix, prefixLabel, suffixLabel, separator, formatter);
 }
 
 /// One finite formatting request. Exact decimal values are always available.
@@ -85,7 +113,15 @@ class CompactFormattingContext {
   final CompactFormatOptions options;
   final CompactInterval? interval;
   final String? _numberText;
-  const CompactFormattingContext._({required this.input, required this._exactInput, required this._exactValue, required this.locale, required this.options, this.interval, this._numberText});
+  const CompactFormattingContext._({
+    required this.input,
+    required this._exactInput,
+    required this._exactValue,
+    required this.locale,
+    required this.options,
+    this.interval,
+    this._numberText,
+  });
 
   Decimal get decimalInput => _exactInput.decimal;
   Decimal get decimalValue => _exactValue.decimal;
@@ -103,16 +139,29 @@ class CompactFormattingContext {
   }
 
   String formatDecimal(Object number) =>
-      _specialNumber(number, locale, options) ?? _prepare(_DecimalDigits.from(number), const CompactNotation.decimal(), CompactPower.one, locale, options, defaultPrecision: interval == null ? const CompactPrecision.fraction(maximum: 3) : null).text;
-  String formatCompact(Object number) => _specialNumber(number, locale, options) ?? _formatLocaleCompact(_DecimalDigits.from(number), locale, options);
-  String formatSubscript(Object number) => formatNotation(number, const CompactNotation.zeroCount(sides: ZeroCountSides.leading));
-  String formatNotation(Object number, CompactNotation notation) => _specialNumber(number, locale, options) ?? _prepare(_DecimalDigits.from(number), notation, CompactPower.one, locale, options).text;
+      _specialNumber(number, locale, options) ??
+      _prepare(
+        _DecimalDigits.from(number),
+        const CompactNotation.decimal(),
+        CompactPower.one,
+        locale,
+        options,
+        defaultPrecision: interval == null ? const CompactPrecision.fraction(maximum: 3) : null,
+      ).text;
+  String formatCompact(Object number) =>
+      _specialNumber(number, locale, options) ?? _formatLocaleCompact(_DecimalDigits.from(number), locale, options);
+  String formatSubscript(Object number) =>
+      formatNotation(number, const CompactNotation.zeroCount(sides: ZeroCountSides.leading));
+  String formatNotation(Object number, CompactNotation notation) =>
+      _specialNumber(number, locale, options) ??
+      _prepare(_DecimalDigits.from(number), notation, CompactPower.one, locale, options).text;
   String get numberText => _numberText ?? formatDecimal(decimalValue);
   String get _fallbackText => options.fallbackFormatter(this) ?? defaultFallbackFormatter(this);
   String get defaultText {
     final selected = interval;
     if (selected == null) return numberText;
-    String label(CompactLabel? key, String fallback) => key == null ? fallback : options.locale!.resolve(key, fallback: fallback);
+    String label(CompactLabel? key, String fallback) =>
+        key == null ? fallback : options.locale!.resolve(key, fallback: fallback);
     final prefix = label(selected.prefixLabel, selected.prefix);
     final suffix = label(selected.suffixLabel, selected.suffix);
     return '${prefix.isEmpty ? '' : '$prefix${selected.separator}'}$numberText${suffix.isEmpty ? '' : '${selected.separator}$suffix'}';
@@ -133,12 +182,32 @@ class CompactFormatDefinition {
   final bool formatZero;
   final List<_ResolvedInterval> _resolved;
 
-  factory CompactFormatDefinition({CompactFormatDefinition? base, Iterable<CompactInterval> overrides = const [], CompactFormatter? formatter, CompactNotation? notation, bool? formatZero}) {
+  factory CompactFormatDefinition({
+    CompactFormatDefinition? base,
+    Iterable<CompactInterval> overrides = const [],
+    CompactFormatter? formatter,
+    CompactNotation? notation,
+    bool? formatZero,
+  }) {
     final values = List<CompactInterval>.unmodifiable(overrides);
     notation?.validate();
-    return CompactFormatDefinition._(base, values, formatter, notation, formatZero ?? base?.formatZero ?? false, _resolve(values));
+    return CompactFormatDefinition._(
+      base,
+      values,
+      formatter,
+      notation,
+      formatZero ?? base?.formatZero ?? false,
+      _resolve(values),
+    );
   }
-  const CompactFormatDefinition._(this.base, this.overrides, this.formatter, this.notation, this.formatZero, this._resolved);
+  const CompactFormatDefinition._(
+    this.base,
+    this.overrides,
+    this.formatter,
+    this.notation,
+    this.formatZero,
+    this._resolved,
+  );
 
   /// Merges overrides into this definition's local intervals, retaining its
   /// formatter, notation and base. Missing bounds use the nearest strictly earlier/later
@@ -180,7 +249,13 @@ class CompactFormatDefinition {
       next.sort((a, b) => a.from!.compareTo(b.from!));
       merged = _resolve(next);
     }
-    return CompactFormatDefinition(base: base, formatter: formatter, notation: notation, formatZero: formatZero, overrides: merged.map((range) => range.interval));
+    return CompactFormatDefinition(
+      base: base,
+      formatter: formatter,
+      notation: notation,
+      formatZero: formatZero,
+      overrides: merged.map((range) => range.interval),
+    );
   }
 
   String _format(CompactFormattingContext context) {
@@ -188,15 +263,34 @@ class CompactFormatDefinition {
     for (final range in _resolved) {
       if (range.lower != null && magnitude.compareMagnitude(range.lower!) < 0) break;
       if (range.upper != null && magnitude.compareMagnitude(range.upper!) >= 0) continue;
-      final prepared = _prepare(context._exactInput, range.interval.notation, range.interval.scale, context.locale, context.options);
+      final prepared = _prepare(
+        context._exactInput,
+        range.interval.notation,
+        range.interval.scale,
+        context.locale,
+        context.options,
+      );
       if (range.upper != null && prepared.magnitude.compareMagnitude(range.upper!) >= 0) {
         magnitude = prepared.magnitude;
         continue;
       }
-      final selected = CompactFormattingContext._(input: context.input, exactInput: context._exactInput, exactValue: prepared.rounded, locale: context.locale, options: context.options, interval: range.interval, numberText: prepared.text);
+      final selected = CompactFormattingContext._(
+        input: context.input,
+        exactInput: context._exactInput,
+        exactValue: prepared.rounded,
+        locale: context.locale,
+        options: context.options,
+        interval: range.interval,
+        numberText: prepared.text,
+      );
       return range.interval.formatter?.call(selected) ?? selected.defaultText;
     }
-    return formatter?.call(context) ?? (notation == null ? null : _prepare(context._exactInput, notation!, CompactPower.one, context.locale, context.options).text) ?? base?._format(context) ?? context._fallbackText;
+    return formatter?.call(context) ??
+        (notation == null
+            ? null
+            : _prepare(context._exactInput, notation!, CompactPower.one, context.locale, context.options).text) ??
+        base?._format(context) ??
+        context._fallbackText;
   }
 }
 
@@ -214,7 +308,9 @@ class _ResolvedInterval {
 void _validateBound(CompactPower? value, {required bool lower}) {
   if (value == null) return;
   value._factors();
-  if (!value.isFinite && value.power != (lower ? double.negativeInfinity : double.infinity)) throw ArgumentError('Infinite bound is at the wrong end of the interval.');
+  if (!value.isFinite && value.power != (lower ? double.negativeInfinity : double.infinity)) {
+    throw ArgumentError('Infinite bound is at the wrong end of the interval.');
+  }
 }
 
 List<_ResolvedInterval> _resolve(List<CompactInterval> intervals) {
@@ -223,14 +319,20 @@ List<_ResolvedInterval> _resolve(List<CompactInterval> intervals) {
     final interval = intervals[i];
     final from = interval.from ?? (i == 0 ? null : intervals[i - 1].to);
     final to = interval.to ?? (i == intervals.length - 1 ? null : intervals[i + 1].from);
-    if (i > 0 && from == null || i < intervals.length - 1 && to == null) throw ArgumentError('Adjacent intervals must declare at least one endpoint of their shared boundary.');
+    if (i > 0 && from == null || i < intervals.length - 1 && to == null) {
+      throw ArgumentError('Adjacent intervals must declare at least one endpoint of their shared boundary.');
+    }
     _validateBound(from, lower: true);
     _validateBound(to, lower: false);
     interval.notation.validate();
     interval.scale._decimal();
-    if (interval.notation.isExponential && interval.scale.compareTo(CompactPower.one) != 0) throw ArgumentError('Exponential notation owns its scale; scale must be one.');
+    if (interval.notation.isExponential && interval.scale.compareTo(CompactPower.one) != 0) {
+      throw ArgumentError('Exponential notation owns its scale; scale must be one.');
+    }
     final range = _ResolvedInterval(interval, from, to);
-    if (range.from >= range.to || resolved.isNotEmpty && range.from < resolved.last.to) throw ArgumentError('Intervals must be ordered, nonempty and nonoverlapping.');
+    if (range.from >= range.to || resolved.isNotEmpty && range.from < resolved.last.to) {
+      throw ArgumentError('Intervals must be ordered, nonempty and nonoverlapping.');
+    }
     resolved.add(range);
   }
   return List.unmodifiable(resolved);

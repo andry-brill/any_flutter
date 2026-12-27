@@ -29,8 +29,7 @@ class TimeAgoCustomUnitFormatter {
   final TimeAgoFormatSet<TimeAgoRelativeUnitLabels>? relative;
 
   /// Formats the selected custom-step [context].
-  String format(TimeAgoStepContext context) =>
-      _formatCustomUnit(context, units, relative);
+  String format(TimeAgoStepContext context) => _formatCustomUnit(context, units, relative);
 
   /// Callable shorthand for [format].
   String call(TimeAgoStepContext context) => format(context);
@@ -59,8 +58,7 @@ class TimeAgoCustomUnitFormatter {
 /// );
 /// const century = TimeAgoStep.customUnit(centuryUnit);
 /// ```
-final class TimeAgoCustomUnitTranslation extends TimeAgoCustomUnitFormatter
-    implements TimeAgoCustomUnit {
+final class TimeAgoCustomUnitTranslation extends TimeAgoCustomUnitFormatter implements TimeAgoCustomUnit {
   const TimeAgoCustomUnitTranslation({
     required this.unit,
     required this.unitMultiplier,

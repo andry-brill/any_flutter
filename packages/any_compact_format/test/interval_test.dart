@@ -5,7 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
 
 final en = CompactFormatOptions(locale: english.locale);
-String render(num value, CompactFormatDefinition definition, {CompactFormatOptions? options}) => compactFormat(value, options: en.copyWith(format: definition).merge(options));
+String render(num value, CompactFormatDefinition definition, {CompactFormatOptions? options}) =>
+    compactFormat(value, options: en.copyWith(format: definition).merge(options));
 
 void main() {
   test('single override promotes out of its half-open bounds to the base', () {
@@ -85,7 +86,13 @@ void main() {
     final definition = CompactFormatDefinition(
       base: narrowCompact,
       overrides: [
-        CompactInterval(from: CompactPower(power: 3), to: CompactPower(power: 6), scale: CompactPower(power: 3), suffix: 'k', formatter: (_) => throw StateError('Provisional callback must not run')),
+        CompactInterval(
+          from: CompactPower(power: 3),
+          to: CompactPower(power: 6),
+          scale: CompactPower(power: 3),
+          suffix: 'k',
+          formatter: (_) => throw StateError('Provisional callback must not run'),
+        ),
         CompactInterval(
           from: CompactPower(power: 6),
           to: CompactPower(power: 9),
@@ -126,8 +133,16 @@ void main() {
     final calls = <String>[];
     final definition = CompactFormatDefinition(
       overrides: [
-        CompactInterval(to: CompactPower(power: 3), scale: CompactPower(power: 0), formatter: (_) => throw StateError('provisional')),
-        CompactInterval(from: CompactPower(power: 6), scale: CompactPower(power: 6), formatter: (_) => throw StateError('must not jump gap')),
+        CompactInterval(
+          to: CompactPower(power: 3),
+          scale: CompactPower(power: 0),
+          formatter: (_) => throw StateError('provisional'),
+        ),
+        CompactInterval(
+          from: CompactPower(power: 6),
+          scale: CompactPower(power: 6),
+          formatter: (_) => throw StateError('must not jump gap'),
+        ),
       ],
       formatter: (context) {
         calls.add('definition');
@@ -144,13 +159,27 @@ void main() {
         },
       ),
     );
-    expect(render(999.6, definition, options: en.copyWith(precision: const CompactPrecision.fraction(maximum: 0))), 'original 999.6');
+    expect(
+      render(999.6, definition, options: en.copyWith(precision: const CompactPrecision.fraction(maximum: 0))),
+      'original 999.6',
+    );
     expect(calls, ['definition', 'base']);
   });
 
   test('promotion can be handled by the definition formatter or decimal fallback', () {
-    const intervals = [CompactInterval(from: CompactPower(power: 3), to: CompactPower(power: 6), scale: CompactPower(power: 3), suffix: 'k')];
-    final custom = CompactFormatDefinition(overrides: intervals, formatter: (context) => 'original ${context.input}', base: localizedCompact);
+    const intervals = [
+      CompactInterval(
+        from: CompactPower(power: 3),
+        to: CompactPower(power: 6),
+        scale: CompactPower(power: 3),
+        suffix: 'k',
+      ),
+    ];
+    final custom = CompactFormatDefinition(
+      overrides: intervals,
+      formatter: (context) => 'original ${context.input}',
+      base: localizedCompact,
+    );
     expect(render(999950, custom), 'original 999950');
     expect(render(999950, CompactFormatDefinition(overrides: intervals)), '999950');
     final derived = CompactFormatDefinition(overrides: intervals, base: narrowCompact);
@@ -159,7 +188,13 @@ void main() {
 
   test('an original gap falls back without probing or rounding a local interval', () {
     final definition = CompactFormatDefinition(
-      overrides: [CompactInterval(from: CompactPower(power: 3), scale: CompactPower(power: 3), formatter: (_) => throw StateError('not selected'))],
+      overrides: [
+        CompactInterval(
+          from: CompactPower(power: 3),
+          scale: CompactPower(power: 3),
+          formatter: (_) => throw StateError('not selected'),
+        ),
+      ],
       formatter: (context) => 'original ${context.input}',
     );
     expect(render(999.6, definition), 'original 999.6');
@@ -220,16 +255,32 @@ void main() {
     expect(render(1200, definition), '1.2k');
     expect(render(1e9, definition), '1000 million');
     final scaled = CompactFormatDefinition(
-      overrides: const [CompactInterval(from: CompactPower(power: 5), to: CompactPower(power: 6), scale: CompactPower(power: 3), suffix: ' thousand')],
+      overrides: const [
+        CompactInterval(
+          from: CompactPower(power: 5),
+          to: CompactPower(power: 6),
+          scale: CompactPower(power: 3),
+          suffix: ' thousand',
+        ),
+      ],
     );
     expect(render(123456, scaled), '123 thousand');
   });
 
   test('ambiguous, overlapping, reversed and invalid intervals fail construction', () {
     for (final intervals in <List<CompactInterval>>[
-      [const CompactInterval(from: CompactPower(power: 3), scale: CompactPower(power: 3)), const CompactInterval(to: CompactPower(power: 9), scale: CompactPower(power: 6))],
-      [const CompactInterval(from: CompactPower(power: 3), to: CompactPower(power: 7), scale: CompactPower(power: 3)), const CompactInterval(from: CompactPower(power: 6), to: CompactPower(power: 9), scale: CompactPower(power: 6))],
-      [const CompactInterval(from: CompactPower(power: 6), to: CompactPower(power: 9), scale: CompactPower(power: 6)), const CompactInterval(from: CompactPower(power: 3), to: CompactPower(power: 6), scale: CompactPower(power: 3))],
+      [
+        const CompactInterval(from: CompactPower(power: 3), scale: CompactPower(power: 3)),
+        const CompactInterval(to: CompactPower(power: 9), scale: CompactPower(power: 6)),
+      ],
+      [
+        const CompactInterval(from: CompactPower(power: 3), to: CompactPower(power: 7), scale: CompactPower(power: 3)),
+        const CompactInterval(from: CompactPower(power: 6), to: CompactPower(power: 9), scale: CompactPower(power: 6)),
+      ],
+      [
+        const CompactInterval(from: CompactPower(power: 6), to: CompactPower(power: 9), scale: CompactPower(power: 6)),
+        const CompactInterval(from: CompactPower(power: 3), to: CompactPower(power: 6), scale: CompactPower(power: 3)),
+      ],
       [const CompactInterval(from: CompactPower(power: 3), to: CompactPower(power: 3), scale: CompactPower(power: 3))],
       [const CompactInterval(scale: CompactPower(power: 100001))],
       [const CompactInterval(scale: CompactPower(power: -100001))],
@@ -243,20 +294,43 @@ void main() {
   });
 
   test('immutable definitions compose by direct reference', () {
-    final intervals = [const CompactInterval(from: CompactPower(power: 3), to: CompactPower(power: 6), scale: CompactPower(power: 3), suffix: 'k')];
-    final definition = CompactFormatDefinition(base: localizedCompact, overrides: intervals, formatter: (_) => 'custom');
+    final intervals = [
+      const CompactInterval(
+        from: CompactPower(power: 3),
+        to: CompactPower(power: 6),
+        scale: CompactPower(power: 3),
+        suffix: 'k',
+      ),
+    ];
+    final definition = CompactFormatDefinition(
+      base: localizedCompact,
+      overrides: intervals,
+      formatter: (_) => 'custom',
+    );
     intervals.clear();
     expect(definition.overrides, hasLength(1));
     expect(() => definition.overrides.clear(), throwsUnsupportedError);
     final derived = CompactFormatDefinition(
       base: definition,
-      overrides: const [CompactInterval(from: CompactPower(power: 6), to: CompactPower(power: 9), scale: CompactPower(power: 6), suffix: ' million')],
+      overrides: const [
+        CompactInterval(
+          from: CompactPower(power: 6),
+          to: CompactPower(power: 9),
+          scale: CompactPower(power: 6),
+          suffix: ' million',
+        ),
+      ],
     );
     expect(derived.base, same(definition));
     expect(render(1200, derived), '1.2k');
     expect(render(1234567, derived), '1.23 million');
     expect(render(42, derived), 'custom');
-    const equal = CompactInterval(from: CompactPower(power: 3), to: CompactPower(power: 6), scale: CompactPower(power: 3), suffix: 'k');
+    const equal = CompactInterval(
+      from: CompactPower(power: 3),
+      to: CompactPower(power: 6),
+      scale: CompactPower(power: 3),
+      suffix: 'k',
+    );
     expect(definition.overrides.single, equal);
     expect(definition.overrides.single.hashCode, equal.hashCode);
   });
@@ -269,24 +343,46 @@ void main() {
     expect(render(-1234, definition), 'about -1.23\u00a0thousand');
     final replacement = CompactFormatDefinition(
       base: localizedCompact,
-      overrides: [CompactInterval(scale: CompactPower(power: 3), prefix: 'unused', suffix: 'unused', formatter: (_) => '')],
+      overrides: [
+        CompactInterval(scale: CompactPower(power: 3), prefix: 'unused', suffix: 'unused', formatter: (_) => ''),
+      ],
     );
     expect(render(1234, replacement), '');
   });
 
   test('zero and nonfinite values bypass both callback locations', () {
     final definition = CompactFormatDefinition(
-      overrides: [CompactInterval(scale: CompactPower(power: 0), suffix: ' units', formatter: (_) => throw StateError('interval'))],
+      overrides: [
+        CompactInterval(
+          scale: CompactPower(power: 0),
+          suffix: ' units',
+          formatter: (_) => throw StateError('interval'),
+        ),
+      ],
       formatter: (_) => throw StateError('definition'),
     );
     for (final value in [0, -0.0, double.nan, double.infinity, double.negativeInfinity]) {
       expect(render(value, definition), NumberFormat.decimalPattern('en').format(value == 0 ? 0 : value));
     }
-    expect(render(-0.0, definition, options: en.copyWith(explicitSign: true, precision: const CompactPrecision.fraction(minimum: 2, maximum: 2))), '+0.00');
+    expect(
+      render(
+        -0.0,
+        definition,
+        options: en.copyWith(explicitSign: true, precision: const CompactPrecision.fraction(minimum: 2, maximum: 2)),
+      ),
+      '+0.00',
+    );
     final roundedZero = CompactFormatDefinition(
       overrides: const [CompactInterval(scale: CompactPower(power: 3), suffix: 'k')],
     );
-    expect(render(-0.01, roundedZero, options: en.copyWith(precision: const CompactPrecision.fraction(minimum: 2, maximum: 2))), '0.00k');
+    expect(
+      render(
+        -0.01,
+        roundedZero,
+        options: en.copyWith(precision: const CompactPrecision.fraction(minimum: 2, maximum: 2)),
+      ),
+      '0.00k',
+    );
   });
 
   test('callback exceptions propagate without fallback', () {
@@ -309,10 +405,24 @@ void main() {
     );
     expect(render(-double.minPositive, underflow), '-0.${'0' * 631}5x');
     final large = CompactFormatDefinition(
-      overrides: const [CompactInterval(from: CompactPower(power: 308), to: CompactPower(power: 309), scale: CompactPower(power: 308), suffix: 'x')],
+      overrides: const [
+        CompactInterval(
+          from: CompactPower(power: 308),
+          to: CompactPower(power: 309),
+          scale: CompactPower(power: 308),
+          suffix: 'x',
+        ),
+      ],
     );
     expect(render(1e308, large), '1x');
     final roundingOverflow = CompactFormatDefinition(overrides: const [CompactInterval(scale: CompactPower(power: 0))]);
-    expect(render(double.maxFinite, roundingOverflow, options: en.copyWith(precision: const CompactPrecision.significant(maximum: 1))), '2${'0' * 308}');
+    expect(
+      render(
+        double.maxFinite,
+        roundingOverflow,
+        options: en.copyWith(precision: const CompactPrecision.significant(maximum: 1)),
+      ),
+      '2${'0' * 308}',
+    );
   });
 }

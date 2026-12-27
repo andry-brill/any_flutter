@@ -51,27 +51,18 @@ class TabDecoration extends Decoration {
   BoxBorder get border => super.border as BoxBorder;
 
   @override
-  Rect adjustBounds(
-          Rect layoutBounds,
-          TextDirection? textDirection,
-          covariant BoxBorder border,
-          double offset,
+  Rect adjustBounds(Rect layoutBounds, TextDirection? textDirection, covariant BoxBorder border, double offset,
           List<double> sideOffsets) =>
       Utils.displaceBox(layoutBounds, offset,
-          top: sideOffsets[0],
-          right: sideOffsets[1],
-          bottom: sideOffsets[2],
-          left: sideOffsets[3]);
+          top: sideOffsets[0], right: sideOffsets[1], bottom: sideOffsets[2], left: sideOffsets[3]);
 
   @override
-  List<Point> buildPoints(Rect bounds, TextDirection? textDirection,
-      covariant BoxBorder border, List<double> sideOffsets) {
+  List<Point> buildPoints(
+      Rect bounds, TextDirection? textDirection, covariant BoxBorder border, List<double> sideOffsets) {
     final resolved = border.resolvedSides;
     final sides = [
       for (var i = 0; i < resolved.length; i++)
-        resolved[i].offset == sideOffsets[i]
-            ? resolved[i]
-            : resolved[i].copyWith(offset: sideOffsets[i]),
+        resolved[i].offset == sideOffsets[i] ? resolved[i] : resolved[i].copyWith(offset: sideOffsets[i]),
     ];
     // Rebuild helpers from fitted bounds and unchanged corner extents.
     if (bounds.isEmpty) return const [];
@@ -204,9 +195,7 @@ class TabDecoration extends Decoration {
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
 
-    return other is TabDecoration &&
-        other.offsetOutward == offsetOutward &&
-        super == other;
+    return other is TabDecoration && other.offsetOutward == offsetOutward && super == other;
   }
 
   @override

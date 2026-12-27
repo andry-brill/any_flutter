@@ -108,12 +108,7 @@ ShowcaseLocation decodeLocation(Uri uri) {
   }
 
   int integer(String key, int fallback, int min, int max) {
-    final value = number(
-      key,
-      fallback.toDouble(),
-      min.toDouble(),
-      max.toDouble(),
-    );
+    final value = number(key, fallback.toDouble(), min.toDouble(), max.toDouble());
     if (value == value.roundToDouble()) return value.toInt();
     invalid = true;
     return fallback;
@@ -137,11 +132,7 @@ ShowcaseLocation decodeLocation(Uri uri) {
     reducedMotion: flag('reducedMotion', false),
     narrow: flag('narrow', false),
   );
-  var settings = ShowcaseSettings(
-    demo: demo,
-    appearance: appearance,
-    checks: checks,
-  );
+  var settings = ShowcaseSettings(demo: demo, appearance: appearance, checks: checks);
   switch (demo) {
     case Demo.screenshot:
       break;
@@ -166,18 +157,10 @@ ShowcaseLocation decodeLocation(Uri uri) {
     case Demo.storage:
       settings = settings.copyWith(
         storage: StorageOptions(
-          algorithm: choice(
-            'algorithm',
-            LayoutAlgorithm.values,
-            LayoutAlgorithm.squarified,
-          ),
+          algorithm: choice('algorithm', LayoutAlgorithm.values, LayoutAlgorithm.squarified),
           sort: choice('sort', SortOrder.values, SortOrder.descending),
           vertical: flag('vertical', false),
-          smallItems: choice(
-            'smallItems',
-            SmallItems.values,
-            SmallItems.aggregate,
-          ),
+          smallItems: choice('smallItems', SmallItems.values, SmallItems.aggregate),
           minWidth: number('minWidth', 48, 0, 120),
           minHeight: number('minHeight', 32, 0, 80),
           sizing: choice('sizing', ChartSizing.values, ChartSizing.allocated),
@@ -191,8 +174,6 @@ ShowcaseLocation decodeLocation(Uri uri) {
   return ShowcaseLocation(
     settings,
     base,
-    notice: invalid
-        ? 'Some link settings were not recognized. Safe defaults have been applied.'
-        : null,
+    notice: invalid ? 'Some link settings were not recognized. Safe defaults have been applied.' : null,
   );
 }

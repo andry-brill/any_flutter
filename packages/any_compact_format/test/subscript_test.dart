@@ -7,7 +7,18 @@ void main() {
   final options = CompactFormatOptions(locale: english.locale, format: subscriptCompact);
 
   test('subscript counts leading zeros, including extreme finite doubles', () {
-    for (final entry in <double, String>{0.1: '0.1', 0.001234: '0.00123', 0.0001: '0.0001', 0.00001: '0.0₄1', 0.000001234: '0.0₅123', 1e-11: '0.0₁₀1', 1e-36: '0.0₃₅1', 1e-100: '0.0₉₉1', 1e-308: '0.0₃₀₇1', double.minPositive: '0.0₃₂₃5'}.entries) {
+    for (final entry in <double, String>{
+      0.1: '0.1',
+      0.001234: '0.00123',
+      0.0001: '0.0001',
+      0.00001: '0.0₄1',
+      0.000001234: '0.0₅123',
+      1e-11: '0.0₁₀1',
+      1e-36: '0.0₃₅1',
+      1e-100: '0.0₉₉1',
+      1e-308: '0.0₃₀₇1',
+      double.minPositive: '0.0₃₂₃5',
+    }.entries) {
       expect(compactFormat(entry.key, options: options), entry.value, reason: '${entry.key}');
       expect(compactFormat(-entry.key, options: options), '-${entry.value}', reason: '-${entry.key}');
     }
@@ -18,11 +29,38 @@ void main() {
     expect(compactFormat(0.00009999, options: options), '0.0001');
     expect(compactFormat(-0.00009999, options: options), '-0.0001');
     expect(compactFormat(0.9999, options: options), '1');
-    expect(compactFormat(0.000001234567, options: options.copyWith(precision: const CompactPrecision.significant(maximum: 4))), '0.0₅1235');
-    expect(compactFormat(1e-36, options: options.copyWith(precision: const CompactPrecision.significant(minimum: 4, maximum: 4))), '0.0₃₅1000');
-    expect(compactFormat(0.0000012, options: options.copyWith(precision: const CompactPrecision.fraction(minimum: 8, maximum: 8))), '0.0₅120');
-    expect(compactFormat(-1e-36, options: options.copyWith(precision: const CompactPrecision.fraction(minimum: 2, maximum: 2))), '0.00');
-    expect(() => compactFormat(1e-36, options: options.copyWith(precision: const CompactPrecision.significant(maximum: 0))), throwsArgumentError);
+    expect(
+      compactFormat(
+        0.000001234567,
+        options: options.copyWith(precision: const CompactPrecision.significant(maximum: 4)),
+      ),
+      '0.0₅1235',
+    );
+    expect(
+      compactFormat(
+        1e-36,
+        options: options.copyWith(precision: const CompactPrecision.significant(minimum: 4, maximum: 4)),
+      ),
+      '0.0₃₅1000',
+    );
+    expect(
+      compactFormat(
+        0.0000012,
+        options: options.copyWith(precision: const CompactPrecision.fraction(minimum: 8, maximum: 8)),
+      ),
+      '0.0₅120',
+    );
+    expect(
+      compactFormat(
+        -1e-36,
+        options: options.copyWith(precision: const CompactPrecision.fraction(minimum: 2, maximum: 2)),
+      ),
+      '0.00',
+    );
+    expect(
+      () => compactFormat(1e-36, options: options.copyWith(precision: const CompactPrecision.significant(maximum: 0))),
+      throwsArgumentError,
+    );
   });
 
   test('ordinary digits, decimal separators and signs stay localized', () {
@@ -70,7 +108,18 @@ void main() {
           locale: english.locale.copyWith(locale: locale),
           explicitSign: sign,
         );
-        for (final value in [0, -0.0, 1, -1, 1234, 1234567, -1234567, double.nan, double.infinity, double.negativeInfinity]) {
+        for (final value in [
+          0,
+          -0.0,
+          1,
+          -1,
+          1234,
+          1234567,
+          -1234567,
+          double.nan,
+          double.infinity,
+          double.negativeInfinity,
+        ]) {
           expect(
             compactFormat(value, options: localized),
             compactFormat(value, options: localized.copyWith(format: localizedCompact)),
@@ -113,7 +162,9 @@ void main() {
   test('subscript override composes with custom large units and all count digits', () {
     final custom = narrowCompact
         .copyWith(
-          overrides: [const CompactInterval(from: CompactPower(power: 6), scale: CompactPower(power: 6), suffix: ' million')],
+          overrides: [
+            const CompactInterval(from: CompactPower(power: 6), scale: CompactPower(power: 6), suffix: ' million'),
+          ],
         )
         .copyWith(overrides: subscriptOverrides);
     expect(compactFormat(1234567, options: options.copyWith(format: custom)), '1.23 million');

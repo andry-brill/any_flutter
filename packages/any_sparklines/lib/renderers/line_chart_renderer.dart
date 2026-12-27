@@ -4,14 +4,12 @@ import '../interfaces/chart_transform.dart';
 import 'chart_renderer.dart';
 
 class LineChartRenderer extends AChartRenderer<LineData> {
-
   @override
   void renderData(
     Canvas canvas,
     ChartTransform transform,
     LineData lineData,
   ) {
-
     if (lineData.line.isEmpty) return;
 
     final paint = Paint();
@@ -23,7 +21,6 @@ class LineChartRenderer extends AChartRenderer<LineData> {
       if (hasAreaFill) {
         final areaPath = _buildAreaPathBetweenFyAndY(lineData, transform);
         if (areaPath != null) {
-
           final tAreaPath = transform.path(areaPath);
 
           if (lineData.areaGradient != null) {
@@ -45,7 +42,6 @@ class LineChartRenderer extends AChartRenderer<LineData> {
   }
 
   Path? _buildAreaPathBetweenFyAndY(LineData lineData, ChartTransform transform) {
-
     final points = lineData.line;
     if (points.length < lineData.lineType.minPoints) return null;
 
@@ -55,7 +51,8 @@ class LineChartRenderer extends AChartRenderer<LineData> {
     final yPoints = points.map((p) => p.copyWith(dy: 0)).toList();
     renderer.toPath(lineData.lineType, yPoints, reverse: true, path: areaPath);
 
-    areaPath..fillType = lineData.areaFillType ?? PathFillType.evenOdd
+    areaPath
+      ..fillType = lineData.areaFillType ?? PathFillType.evenOdd
       ..close();
 
     return areaPath;

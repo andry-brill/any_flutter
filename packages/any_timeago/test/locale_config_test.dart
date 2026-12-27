@@ -93,9 +93,7 @@ void main() {
 
     test('relative and unit lookups reject the now pseudo-unit', () {
       final matcher = throwsA(
-        isA<ArgumentError>()
-            .having((error) => error.name, 'name', 'unit')
-            .having(
+        isA<ArgumentError>().having((error) => error.name, 'name', 'unit').having(
               (error) => error.message,
               'message',
               contains('now unit'),
@@ -133,8 +131,7 @@ void main() {
       expect(relativeMinute.past, same(customPlural));
       expect(
         relativeMinute.future.resolve(TimeAgoPluralCategory.other),
-        en.locale.long.relative.minute.future
-            .resolve(TimeAgoPluralCategory.other),
+        en.locale.long.relative.minute.future.resolve(TimeAgoPluralCategory.other),
       );
       expect(units.minute, same(customPlural));
       expect(units.hour, same(en.locale.long.units.hour));
@@ -197,8 +194,7 @@ void main() {
 
       final withoutNarrow = withoutMini.copyWith(clearNarrow: true);
       expect(withoutNarrow.exact(TimeAgoFormat.narrow), isNull);
-      expect(
-          withoutNarrow.resolve(TimeAgoFormat.narrow), same(en.locale.short));
+      expect(withoutNarrow.resolve(TimeAgoFormat.narrow), same(en.locale.short));
       expect(withoutNarrow.resolve(TimeAgoFormat.mini), same(en.locale.short));
       expect(withoutNarrow.supports(TimeAgoFormat.narrow), isFalse);
     });

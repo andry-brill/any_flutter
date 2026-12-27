@@ -1,8 +1,6 @@
 part of 'data_point_pipeline.dart';
 
-
 class _SortModifier implements DataPointModifier {
-
   final bool? x;
   final bool? y;
   final bool? fy;
@@ -12,9 +10,9 @@ class _SortModifier implements DataPointModifier {
 
   @override
   List<DataPoint> apply(
-      List<DataPoint> input,
-      DataPointPipelineContext context,
-      ) {
+    List<DataPoint> input,
+    DataPointPipelineContext context,
+  ) {
     if (input.isEmpty) return input;
 
     final allNull = x == null && y == null && fy == null && z == null;

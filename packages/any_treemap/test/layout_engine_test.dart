@@ -2,14 +2,12 @@ import 'dart:math' as math;
 
 import 'package:any_treemap/any_treemap.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import 'support/layout_strategies.dart';
 
 TreemapNode<String> _flat(List<double> weights) => TreemapNode(
   key: 'root',
-  children: [
-    for (final entry in weights.indexed)
-      TreemapNode(key: 'n${entry.$1}', weight: entry.$2),
-  ],
+  children: [for (final entry in weights.indexed) TreemapNode(key: 'n${entry.$1}', weight: entry.$2)],
 );
 
 TreemapLayoutConfig<String> _config(
@@ -21,11 +19,7 @@ TreemapLayoutConfig<String> _config(
 }) => TreemapLayoutConfig(
   innerSpacing: spacing,
   policy: TreemapLayoutPolicy(
-    rootRule: TreemapLayoutRule(
-      strategy: withLayoutAxis(algorithm, axis),
-      sort: sort,
-      direction: direction,
-    ),
+    rootRule: TreemapLayoutRule(strategy: withLayoutAxis(algorithm, axis), sort: sort, direction: direction),
   ),
 );
 
@@ -62,10 +56,7 @@ void main() {
       );
       _expectValid(snapshot);
       expect(snapshot.nodes, hasLength(6));
-      final area = snapshot.nodes.fold<double>(
-        0,
-        (sum, node) => sum + node.bounds.area,
-      );
+      final area = snapshot.nodes.fold<double>(0, (sum, node) => sum + node.bounds.area);
       expect(area, closeTo(snapshot.viewport.area, 1));
     });
   }
@@ -97,18 +88,14 @@ void main() {
   });
 
   test('all four origins mirror stable source geometry', () {
-    TreemapGeometrySnapshot<String> run(TreemapLayoutDirection direction) =>
-        TreemapLayoutEngine<String>().layout(
-          tree: TreemapNormalizer.normalize(_flat([1, 3])),
-          viewport: const TreemapBounds.fromLTWH(10, 20, 100, 80),
-          config: _config(const TreemapLayoutStrategy<String>.dice(), direction: direction),
-        );
+    TreemapGeometrySnapshot<String> run(TreemapLayoutDirection direction) => TreemapLayoutEngine<String>().layout(
+      tree: TreemapNormalizer.normalize(_flat([1, 3])),
+      viewport: const TreemapBounds.fromLTWH(10, 20, 100, 80),
+      config: _config(const TreemapLayoutStrategy<String>.dice(), direction: direction),
+    );
     final topLeft = run(TreemapLayoutDirection.topLeft).nodes.first.bounds;
     final topRight = run(TreemapLayoutDirection.topRight).nodes.first.bounds;
-    final bottomRight = run(TreemapLayoutDirection.bottomRight)
-        .nodes
-        .first
-        .bounds;
+    final bottomRight = run(TreemapLayoutDirection.bottomRight).nodes.first.bounds;
     expect(topLeft.left, 10);
     expect(topRight.right, 110);
     expect(bottomRight.right, 110);
@@ -116,12 +103,11 @@ void main() {
   });
 
   test('binary axis order chooses the first split for square bounds', () {
-    TreemapGeometrySnapshot<String> run(TreemapAxis axis) =>
-        TreemapLayoutEngine<String>().layout(
-          tree: TreemapNormalizer.normalize(_flat([5, 3, 2])),
-          viewport: const TreemapBounds.fromLTWH(0, 0, 100, 100),
-          config: _config(const TreemapLayoutStrategy<String>.binaryByWeight(), axis: axis),
-        );
+    TreemapGeometrySnapshot<String> run(TreemapAxis axis) => TreemapLayoutEngine<String>().layout(
+      tree: TreemapNormalizer.normalize(_flat([5, 3, 2])),
+      viewport: const TreemapBounds.fromLTWH(0, 0, 100, 100),
+      config: _config(const TreemapLayoutStrategy<String>.binaryByWeight(), axis: axis),
+    );
 
     final horizontal = run(TreemapAxis.horizontal).nodes.first.bounds;
     final vertical = run(TreemapAxis.vertical).nodes.first.bounds;
@@ -175,17 +161,9 @@ void main() {
       viewport: const TreemapBounds.fromLTWH(0, 0, 100, 100),
       config: TreemapLayoutConfig(
         policy: TreemapLayoutPolicy(
-          rootRule: const TreemapLayoutRule(
-            strategy: TreemapLayoutStrategy<String>.squarified(),
-          ),
-          byChildDepth: const {
-            2: TreemapLayoutRule(strategy: TreemapLayoutStrategy<String>.slice()),
-          },
-          byParentKey: const {
-            'special': TreemapLayoutRule(
-              strategy: TreemapLayoutStrategy<String>.dice(),
-            ),
-          },
+          rootRule: const TreemapLayoutRule(strategy: TreemapLayoutStrategy<String>.squarified()),
+          byChildDepth: const {2: TreemapLayoutRule(strategy: TreemapLayoutStrategy<String>.slice())},
+          byParentKey: const {'special': TreemapLayoutRule(strategy: TreemapLayoutStrategy<String>.dice())},
         ),
       ),
     );
@@ -201,10 +179,7 @@ void main() {
     TreemapGeometrySnapshot<String> run(double width) => engine.layout(
       tree: TreemapNormalizer.normalize(root),
       viewport: TreemapBounds.fromLTWH(0, 0, width, 100),
-      config: TreemapLayoutConfig(
-        minimumWidth: 20,
-        nodeStrategy: const TreemapNodeStrategy<String>.readable(),
-      ),
+      config: TreemapLayoutConfig(minimumWidth: 20, nodeStrategy: const TreemapNodeStrategy<String>.readable()),
     );
     final narrow = run(100);
     final aggregate = narrow.nodes.singleWhere((node) => node.isAggregate);
@@ -219,10 +194,7 @@ void main() {
     final snapshot = TreemapLayoutEngine<String>().layout(
       tree: TreemapNormalizer.normalize(_flat([1, 1, 1, 1])),
       viewport: const TreemapBounds.fromLTWH(0, 0, 100, 100),
-      config: TreemapLayoutConfig(
-        outerPadding: const TreemapInsets.fromLTRB(10, 5, 20, 15),
-        innerSpacing: 4,
-      ),
+      config: TreemapLayoutConfig(outerPadding: const TreemapInsets.fromLTRB(10, 5, 20, 15), innerSpacing: 4),
     );
     _expectValid(snapshot);
     expect(snapshot.nodes.every((node) => node.bounds.left >= 10), isTrue);
@@ -230,24 +202,7 @@ void main() {
   });
 
   test('spacing preserves mathematically collinear outer edges', () {
-    final root = _flat([
-      28,
-      24,
-      20,
-      18,
-      16,
-      14,
-      12,
-      10,
-      .45,
-      .45,
-      .45,
-      .45,
-      .45,
-      .45,
-      .45,
-      .45,
-    ]);
+    final root = _flat([28, 24, 20, 18, 16, 14, 12, 10, .45, .45, .45, .45, .45, .45, .45, .45]);
     final snapshot = TreemapLayoutEngine<String>().layout(
       tree: TreemapNormalizer.normalize(root),
       viewport: const TreemapBounds.fromLTWH(16, 16, 408, 488),
@@ -272,19 +227,11 @@ void main() {
   test('seeded randomized geometry remains finite and non-overlapping', () {
     final random = math.Random(4815162342);
     for (var iteration = 0; iteration < 50; iteration++) {
-      final weights = [
-        for (var i = 0; i < 1 + random.nextInt(40); i++)
-          random.nextDouble() * 1000,
-      ];
+      final weights = [for (var i = 0; i < 1 + random.nextInt(40); i++) random.nextDouble() * 1000];
       for (final algorithm in algorithms) {
         final snapshot = TreemapLayoutEngine<String>().layout(
           tree: TreemapNormalizer.normalize(_flat(weights)),
-          viewport: TreemapBounds.fromLTWH(
-            0,
-            0,
-            10 + random.nextDouble() * 1000,
-            10 + random.nextDouble() * 800,
-          ),
+          viewport: TreemapBounds.fromLTWH(0, 0, 10 + random.nextDouble() * 1000, 10 + random.nextDouble() * 800),
           config: _config(algorithm, spacing: random.nextDouble() * 3),
         );
         _expectValid(snapshot);

@@ -18,14 +18,10 @@ class _CustomRounded extends RoundedCorner {
 class _CustomRoundedGeometry extends RoundedCornerGeometry {
   const _CustomRoundedGeometry();
   @override
-  ResolvedCorner resolve(Corner corner, CornerFrame frame) => ResolvedCorner(
-          source: corner,
-          frame: frame,
-          parameters: corner,
-          segments: [
-            CornerSegment.line(frame.vertex + frame.previousRay * corner.p,
-                frame.vertex + frame.nextRay * corner.n)
-          ]);
+  ResolvedCorner resolve(Corner corner, CornerFrame frame) =>
+      ResolvedCorner(source: corner, frame: frame, parameters: corner, segments: [
+        CornerSegment.line(frame.vertex + frame.previousRay * corner.p, frame.vertex + frame.nextRay * corner.n)
+      ]);
 }
 
 void main() {
@@ -34,14 +30,11 @@ void main() {
     work.run(() {
       final c = const BoxDecoration(
               enableCache: false,
-              border: BoxBorder(
-                  corners: _CustomRounded(),
-                  sides: Side(width: 4, color: Color(0xff123456))))
+              border: BoxBorder(corners: _CustomRounded(), sides: Side(width: 4, color: Color(0xff123456))))
           .buildContour(const Size(200, 120), TextDirection.ltr);
       expect(c.shapeCorners.every((c) => c.segments.single.isLine), true);
       // (9,9) is inside a radius-20 fillet, outside this custom straight cut.
-      expect(
-          c.pathFor(ShapeBase.shapeBorder).contains(const Offset(9, 9)), false);
+      expect(c.pathFor(ShapeBase.shapeBorder).contains(const Offset(9, 9)), false);
       c.regions(backgroundMerge: false);
       expect(c.innerCorners.every((c) => c.segments.single.isLine), true);
     });
@@ -62,14 +55,8 @@ void main() {
               previousNormal: Offset(u.dy, -u.dx),
               nextNormal: const Offset(0, 1),
               winding: 1);
-          for (final radii in [
-            (20.0, 20.0),
-            (0.001, 1000.0),
-            (1000.0, 0.001)
-          ]) {
-            Offset affine(Offset p) =>
-                u * (p.dy / u.dy * radii.$1) +
-                v * ((p.dx - p.dy * u.dx / u.dy) * radii.$2);
+          for (final radii in [(20.0, 20.0), (0.001, 1000.0), (1000.0, 0.001)]) {
+            Offset affine(Offset p) => u * (p.dy / u.dy * radii.$1) + v * ((p.dx - p.dy * u.dx / u.dy) * radii.$2);
             for (final rounded in [false, true]) {
               final Corner descriptor = rounded
                   ? RoundedCorner.elliptical(p: radii.$1, n: radii.$2)
@@ -79,14 +66,11 @@ void main() {
               final a = rounded ? u * f.cotangentHalfAngle - center : u;
               final b = rounded ? v * f.cotangentHalfAngle - center : v;
               final start = math.atan2(a.dy, a.dx);
-              final sweep = math.atan2(
-                  a.dx * b.dy - a.dy * b.dx, a.dx * b.dx + a.dy * b.dy);
+              final sweep = math.atan2(a.dx * b.dy - a.dy * b.dx, a.dx * b.dx + a.dy * b.dy);
               for (var i = 0; i <= 100; i++) {
                 final phi = start + sweep * i / 100;
-                final expected = f.vertex +
-                    affine(center + Offset(math.cos(phi), math.sin(phi)));
-                expect((c.pointAt(i / 100) - expected).distance,
-                    lessThanOrEqualTo(c.tolerance * 0.25));
+                final expected = f.vertex + affine(center + Offset(math.cos(phi), math.sin(phi)));
+                expect((c.pointAt(i / 100) - expected).distance, lessThanOrEqualTo(c.tolerance * 0.25));
               }
               final n = c.segments.length;
               expect(n & (n - 1), 0, reason: 'power-of-two segment count');
@@ -101,54 +85,35 @@ void main() {
   test('multiple borders and an exhausted sharp inner use direct areas', () {
     final work = GeometryDiagnostics();
     work.run(() {
-      final contours = const BoxDecoration.multi(
-          enableCache: false,
-          primaryBorderIndex: 1,
-          borders: [
-            BoxBorder(
-                corners: RoundedCorner(radius: 24),
-                sides: Side(width: 4, color: Color(0xff123456))),
-            BoxBorder(
-                corners: BevelCorner(radius: 16),
-                sides: Side(width: 8, color: Color(0xff654321)))
-          ]).buildContours(const Size(200, 120), TextDirection.ltr);
+      final contours = const BoxDecoration.multi(enableCache: false, primaryBorderIndex: 1, borders: [
+        BoxBorder(corners: RoundedCorner(radius: 24), sides: Side(width: 4, color: Color(0xff123456))),
+        BoxBorder(corners: BevelCorner(radius: 16), sides: Side(width: 8, color: Color(0xff654321)))
+      ]).buildContours(const Size(200, 120), TextDirection.ltr);
       for (final c in contours) {
         expect(c.regions(backgroundMerge: false).regions, hasLength(1));
       }
-      final sharp = const BoxDecoration(
-              enableCache: false, border: BoxBorder(sides: Side(width: 70)))
+      final sharp = const BoxDecoration(enableCache: false, border: BoxBorder(sides: Side(width: 70)))
           .buildContour(const Size(100, 100), TextDirection.ltr);
-      expect(
-          sharp.pathFor(ShapeBase.innerBorder).contains(const Offset(50, 50)),
-          false);
+      expect(sharp.pathFor(ShapeBase.innerBorder).contains(const Offset(50, 50)), false);
     });
     expect(work[GeometryWork.boolean], 0);
     expect(work[GeometryWork.flatten], 0);
     expect(work[GeometryWork.assembly], 0);
   });
 
-  test('non-right direct inner curves match general area to analytic tolerance',
-      () {
-    for (final corner in [
-      const RoundedCorner.elliptical(p: 30, n: 20),
-      const BevelCorner.elliptical(p: 30, n: 20)
-    ]) {
+  test('non-right direct inner curves match general area to analytic tolerance', () {
+    for (final corner in [const RoundedCorner.elliptical(p: 30, n: 20), const BevelCorner.elliptical(p: 30, n: 20)]) {
       Contour build() => Contour(
               background: null,
               backgroundBase: ShapeBase.shapeBorder,
               clipBase: ShapeBase.shapeBorder,
               shadowBase: ShapeBase.shapeBorder,
               points: [
-                for (final p in const [
-                  Offset(0, 0),
-                  Offset(150, 0),
-                  Offset(75, 129.9038105676658)
-                ])
+                for (final p in const [Offset(0, 0), Offset(150, 0), Offset(75, 129.9038105676658)])
                   Point(point: p, shape: corner, side: const Side(width: 10))
               ]);
       final direct = build();
-      final general = GeometryDiagnostics(forceGeneralRegions: true)
-          .run(() => build().pathFor(ShapeBase.innerBorder));
+      final general = GeometryDiagnostics(forceGeneralRegions: true).run(() => build().pathFor(ShapeBase.innerBorder));
       for (final c in direct.innerCorners) {
         for (var i = 1; i < 100; i++) {
           final t = i / 100, p = c.pointAt(t), tangent = c.tangentAt(t);
@@ -159,28 +124,19 @@ void main() {
       }
     }
   });
-  test(
-      'seeded mixed corners, authored bands and polygons match general assembly',
-      () {
+  test('seeded mixed corners, authored bands and polygons match general assembly', () {
     final random = math.Random(20260917);
     for (var caseIndex = 0; caseIndex < 180; caseIndex++) {
       final count = caseIndex % 3 == 0 ? 4 : 5 + caseIndex % 4;
       final vertices = count == 4
-          ? const [
-              Offset(0, 0),
-              Offset(200, 0),
-              Offset(200, 120),
-              Offset(0, 120)
-            ]
+          ? const [Offset(0, 0), Offset(200, 0), Offset(200, 120), Offset(0, 120)]
           : List.generate(count, (i) {
               final angle = 2 * math.pi * i / count;
               final r = i.isEven ? 90.0 : 50 + random.nextDouble() * 40;
-              return Offset(
-                  100 + r * math.cos(angle), 100 + r * math.sin(angle));
+              return Offset(100 + r * math.cos(angle), 100 + r * math.sin(angle));
             });
       Corner corner() {
-        final p = random.nextDouble() * 45,
-            n = random.nextBool() ? p : random.nextDouble() * 45;
+        final p = random.nextDouble() * 45, n = random.nextBool() ? p : random.nextDouble() * 45;
         return switch (random.nextInt(3)) {
           0 => RoundedCorner.elliptical(p: p, n: n),
           1 => BevelCorner.elliptical(p: p, n: n),
@@ -200,8 +156,7 @@ void main() {
                   align: random.nextDouble() * 2 - 1,
                   color: Color(0xff224466 + i * 0x110011)))
       ];
-      List<Path> paths(bool general) =>
-          GeometryDiagnostics(forceGeneralRegions: general).run(() {
+      List<Path> paths(bool general) => GeometryDiagnostics(forceGeneralRegions: general).run(() {
             try {
               final c = Contour(
                   points: points,
@@ -215,8 +170,7 @@ void main() {
                 ...c.regions(backgroundMerge: false).regions.map((r) => r.$2)
               ];
             } catch (error, stack) {
-              String describe(Corner? c) =>
-                  c == null ? 'null' : '${c.runtimeType}(${c.p},${c.n})';
+              String describe(Corner? c) => c == null ? 'null' : '${c.runtimeType}(${c.p},${c.n})';
               fail('seed=20260917 case=$caseIndex general=$general inputs=${points.map((p) => '${p.point.dx},${p.point.dy}: shape=${describe(p.shape)} outer=${describe(p.outer)} '
                   'inner=${describe(p.inner)} width=${p.side.width} align=${p.side.align}').join('; ')}\n$error\n$stack');
             }
@@ -224,12 +178,12 @@ void main() {
       final a = paths(false), b = paths(true);
       expect(a.length, b.length);
       for (var i = 0; i < 250; i++) {
-        final p = Offset(
-            random.nextDouble() * 320 - 60, random.nextDouble() * 280 - 60);
+        final p = Offset(random.nextDouble() * 320 - 60, random.nextDouble() * 280 - 60);
         for (var j = 0; j < a.length; j++) {
           expect(a[j].contains(p), b[j].contains(p),
-              reason: 'seed=20260917 case=$caseIndex path=$j point=$p inputs=${points.map((p) => '${p.point} ${p.shape.runtimeType}(${p.shape.p},${p.shape.n}) '
-                  'outer=${p.outer} inner=${p.inner} width=${p.side.width} align=${p.side.align}')}');
+              reason:
+                  'seed=20260917 case=$caseIndex path=$j point=$p inputs=${points.map((p) => '${p.point} ${p.shape.runtimeType}(${p.shape.p},${p.shape.n}) '
+                      'outer=${p.outer} inner=${p.inner} width=${p.side.width} align=${p.side.align}')}');
         }
       }
     }
@@ -243,23 +197,18 @@ void main() {
       const InverseRoundedCorner(radius: 20)
     ]) {
       final tween = DecorationTween(
-          begin: BoxDecoration(
-              border: BoxBorder(
-                  corners: corner,
-                  sides: const Side(width: 0, color: Color(0xff112233)))),
+          begin:
+              BoxDecoration(border: BoxBorder(corners: corner, sides: const Side(width: 0, color: Color(0xff112233)))),
           end: BoxDecoration(
-              border: BoxBorder(
-                  corners: corner,
-                  sides: const Side(width: 100, color: Color(0xff112233)))));
+              border: BoxBorder(corners: corner, sides: const Side(width: 100, color: Color(0xff112233)))));
       for (final t in [0.199999, 0.2, 0.200001, 0.499999, 0.5, 0.500001, 0.9]) {
-        Path path(bool general) =>
-            GeometryDiagnostics(forceGeneralRegions: general).run(() => tween
-                .lerp(t)
-                .buildContour(const Size(100, 100), TextDirection.ltr)
-                .regions(backgroundMerge: false)
-                .regions
-                .single
-                .$2);
+        Path path(bool general) => GeometryDiagnostics(forceGeneralRegions: general).run(() => tween
+            .lerp(t)
+            .buildContour(const Size(100, 100), TextDirection.ltr)
+            .regions(backgroundMerge: false)
+            .regions
+            .single
+            .$2);
         final a = path(false), b = path(true);
         for (var x = 0.713; x < 100; x += 4) {
           for (var y = 0.317; y < 100; y += 4) {
@@ -273,27 +222,21 @@ void main() {
 
   for (final fixture in directGeometryFixtures()) {
     test('${fixture.name}: direct and general filled areas agree', () {
-      List<Path> paths(bool general) =>
-          GeometryDiagnostics(forceGeneralRegions: general).run(() {
+      List<Path> paths(bool general) => GeometryDiagnostics(forceGeneralRegions: general).run(() {
             final contour = fixture.build();
             return [
               contour.pathFor(ShapeBase.outerBorder),
               contour.pathFor(ShapeBase.innerBorder),
-              ...contour
-                  .regions(backgroundMerge: false)
-                  .regions
-                  .map((r) => r.$2)
+              ...contour.regions(backgroundMerge: false).regions.map((r) => r.$2)
             ];
           });
       final a = paths(false), b = paths(true);
       expect(a.length, b.length);
       final random = math.Random(20260916);
       for (var i = 0; i < 1200; i++) {
-        final p = Offset(
-            random.nextDouble() * 360 - 80, random.nextDouble() * 280 - 80);
+        final p = Offset(random.nextDouble() * 360 - 80, random.nextDouble() * 280 - 80);
         for (var j = 0; j < a.length; j++) {
-          expect(a[j].contains(p), b[j].contains(p),
-              reason: 'path=$j point=$p');
+          expect(a[j].contains(p), b[j].contains(p), reason: 'path=$j point=$p');
         }
       }
     });
@@ -312,8 +255,7 @@ void main() {
   }
 
   test('diagnostic scopes restore and isolate work counters', () {
-    final a = GeometryDiagnostics(),
-        b = GeometryDiagnostics(forceGeneralRegions: true);
+    final a = GeometryDiagnostics(), b = GeometryDiagnostics(forceGeneralRegions: true);
     a.run(() {
       expect(forceGeneralRegions, isFalse);
       b.run(() {

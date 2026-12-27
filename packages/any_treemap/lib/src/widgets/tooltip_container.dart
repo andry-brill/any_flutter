@@ -5,10 +5,7 @@ class TreemapTooltipContainer extends StatelessWidget {
   const TreemapTooltipContainer({
     super.key,
     required this.child,
-    this.decoration = const BoxDecoration(
-      color: Color(0xE6232323),
-      borderRadius: BorderRadius.all(Radius.circular(6)),
-    ),
+    this.decoration = const BoxDecoration(color: Color(0xE6232323), borderRadius: BorderRadius.all(Radius.circular(6))),
     this.padding = const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
   });
 

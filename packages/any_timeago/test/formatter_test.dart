@@ -736,9 +736,7 @@ void main() {
           directional: false,
           steps: <TimeAgoStep>[
             TimeAgoStep.custom(
-              formatter: (context) => context.isFuture && !context.directional
-                  ? 'future custom'
-                  : 'past custom',
+              formatter: (context) => context.isFuture && !context.directional ? 'future custom' : 'past custom',
             ),
           ],
         ),
@@ -1125,8 +1123,7 @@ void main() {
       expect(selectedContext!.unitMultiplier, 1);
     });
 
-    test('infers rounded decade and century thresholds from effective units',
-        () {
+    test('infers rounded decade and century thresholds from effective units', () {
       final year = TimeAgoUnit.year.microseconds;
       const steps = <TimeAgoStep>[
         TimeAgoStep.unit(TimeAgoUnit.year),
@@ -1325,8 +1322,7 @@ void main() {
       final implicitUnknown = formatWith(nextUpdate: null);
       expect(
         implicitUnknown.nextUpdate,
-        isA<TimeAgoUpdateUnknown>().having((update) => update.maximumDelay,
-            'maximumDelay', const Duration(seconds: 4)),
+        isA<TimeAgoUpdateUnknown>().having((update) => update.maximumDelay, 'maximumDelay', const Duration(seconds: 4)),
       );
 
       final boundedUnknown = formatWith(
@@ -1336,8 +1332,7 @@ void main() {
       );
       expect(
         boundedUnknown.nextUpdate,
-        isA<TimeAgoUpdateUnknown>().having((update) => update.maximumDelay,
-            'maximumDelay', const Duration(seconds: 2)),
+        isA<TimeAgoUpdateUnknown>().having((update) => update.maximumDelay, 'maximumDelay', const Duration(seconds: 2)),
       );
     });
   });
@@ -1608,9 +1603,7 @@ void main() {
             unit: TimeAgoUnit.hour,
             cutoffAmount: 2,
             formatter: (context) {
-              final cutoff = context.locale
-                  .labelsFor(context.format)
-                  .cutoffResolver(context.amount);
+              final cutoff = context.locale.labelsFor(context.format).cutoffResolver(context.amount);
               final number = cutoff.pattern.replaceAll(
                 '{0}',
                 context.resolvedFunctions.formatNumber(context.amount),
@@ -1627,8 +1620,7 @@ void main() {
       expect(
         durationAgo(
           Duration(
-            microseconds: threeYearBoundary.inMicroseconds +
-                const Duration(days: 20, hours: 3).inMicroseconds,
+            microseconds: threeYearBoundary.inMicroseconds + const Duration(days: 20, hours: 3).inMicroseconds,
           ),
           locale: en.locale,
           cutoffStep: threeYears,
@@ -1897,9 +1889,7 @@ void main() {
           steps: const <TimeAgoStep>[],
         ),
         throwsA(
-          isA<ArgumentError>()
-              .having((error) => error.name, 'name', 'steps')
-              .having(
+          isA<ArgumentError>().having((error) => error.name, 'name', 'steps').having(
                 (error) => error.message,
                 'message',
                 'At least one step is required.',
@@ -1913,9 +1903,7 @@ void main() {
           units: const <TimeAgoUnit>[],
         ),
         throwsA(
-          isA<ArgumentError>()
-              .having((error) => error.name, 'name', 'units')
-              .having(
+          isA<ArgumentError>().having((error) => error.name, 'name', 'units').having(
                 (error) => error.message,
                 'message',
                 'At least one unit is required.',

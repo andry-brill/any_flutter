@@ -15,21 +15,18 @@ Iterable<Set<DashResize>> get resizeSets sync* {
 
 // Each fixture has a known positive integer remainder. Measure the top edge
 // in device pixels, independently of the engine's interval and track data.
-Future<void> checkDashResize(
-    DashFlow flow, Set<DashResize> resizing, DashCap cap) async {
+Future<void> checkDashResize(DashFlow flow, Set<DashResize> resizing, DashCap cap) async {
   final solid = flow == DashFlow.solidCorners;
   final size = Size(solid ? 190 : 170, 120);
   final side = Side(
     width: 4,
     align: Side.alignCenter,
     color: const Color(0xff137d71),
-    dash:
-        Dash(pattern: const [18, 14], flow: flow, resizing: resizing, cap: cap),
+    dash: Dash(pattern: const [18, 14], flow: flow, resizing: resizing, cap: cap),
   );
   final decoration = BoxDecoration(
     enableCache: false,
-    border:
-        BoxBorder(sides: side, corners: RoundedCorner(radius: solid ? 20 : 0)),
+    border: BoxBorder(sides: side, corners: RoundedCorner(radius: solid ? 20 : 0)),
   );
   if (!flow.usesPhase && resizing.isEmpty) {
     try {
@@ -58,8 +55,7 @@ Future<void> checkDashResize(
   final share = total == 0 ? 0.0 : remaining / total;
   final dash = 18 * (d ? 1 + share : 1.0);
   final gap = 14 * (g ? 1 + share : 1.0);
-  final firstGap =
-      flow.usesPhase ? dash : (solid ? 20.0 : 9.0) + (c ? ends * share / 2 : 0);
+  final firstGap = flow.usesPhase ? dash : (solid ? 20.0 : 9.0) + (c ? ends * share / 2 : 0);
   final radius = cap == DashCap.round ? 2.0 : 0.0;
 
   const dpr = 4;
@@ -67,10 +63,8 @@ Future<void> checkDashResize(
   final canvas = Canvas(recorder)
     ..scale(dpr.toDouble())
     ..translate(0, 3);
-  final renderer = decoration.resolveRenderer(ImageConfiguration(
-      size: size,
-      textDirection: TextDirection.ltr,
-      devicePixelRatio: dpr.toDouble()));
+  final renderer = decoration.resolveRenderer(
+      ImageConfiguration(size: size, textDirection: TextDirection.ltr, devicePixelRatio: dpr.toDouble()));
   try {
     renderer.paint(canvas, Offset.zero);
   } finally {
@@ -85,14 +79,10 @@ Future<void> checkDashResize(
       final offset = distance % (dash + gap);
       // A restart on the next edge prevents its cap from extending back
       // into the final gap of this edge.
-      final lastGap = flow == DashFlow.restartPerSide &&
-          (d || g) &&
-          distance >= 4 * (dash + gap);
+      final lastGap = flow == DashFlow.restartPerSide && (d || g) && distance >= 4 * (dash + gap);
       final gapEnd = lastGap ? gap : gap - radius;
       // Ignore antialiasing within half a logical pixel of a cap.
-      if ((offset - radius).abs() < .5 ||
-          (offset - gapEnd).abs() < .5 ||
-          dash + gap - offset < .5) {
+      if ((offset - radius).abs() < .5 || (offset - gapEnd).abs() < .5 || dash + gap - offset < .5) {
         continue;
       }
       final painted = distance < 0 || offset < radius || offset > gapEnd;

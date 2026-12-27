@@ -17,9 +17,7 @@ double? resolveParentLabelHeight(
   final height = config.height;
   if (height != null) {
     if (!height.isFinite || height < 0) {
-      throw const TreemapLayoutException(
-        'Parent label height must be finite and non-negative.',
-      );
+      throw const TreemapLayoutException('Parent label height must be finite and non-negative.');
     }
     return height;
   }

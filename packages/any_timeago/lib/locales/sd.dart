@@ -36,14 +36,11 @@ const _long = TimeAgoFormatLabels(
         current: 'هن منٽ',
         past: TimeAgoPluralLabels.same('{0} منٽ پهرين'),
         future: TimeAgoPluralLabels(one: '{0} منٽن ۾', other: '+{0} min')),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'هن ڪلڪ', past: '{0} ڪلاڪ پهرين', future: '{0} ڪلاڪ ۾'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'اڄ', past: '{0} ڏينهن پهرين', future: '{0} ڏينهن ۾'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'هن ڪلڪ', past: '{0} ڪلاڪ پهرين', future: '{0} ڪلاڪ ۾'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'اڄ', past: '{0} ڏينهن پهرين', future: '{0} ڏينهن ۾'),
     week: TimeAgoRelativeUnitLabels(
         current: 'هن هفتي',
-        past:
-            TimeAgoPluralLabels(one: '{0} هفتو پهرين', other: '{0} هفتا پهرين'),
+        past: TimeAgoPluralLabels(one: '{0} هفتو پهرين', other: '{0} هفتا پهرين'),
         future: TimeAgoPluralLabels(one: '{0} هفتي ۾', other: '{0} هفتن ۾')),
     month: TimeAgoRelativeUnitLabels(
         current: 'هن مهيني',
@@ -86,16 +83,12 @@ const _short = TimeAgoFormatLabels(
         current: 'هاڻي',
         past: TimeAgoPluralLabels.same('{0} سيڪنڊ پهرين'),
         future: TimeAgoPluralLabels(one: '{0} سيڪنڊ ۾', other: '{0} سيڪنڊن ۾')),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'هن منٽ', past: '{0} منٽ پهرين', future: '{0} منٽن ۾'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'هن ڪلڪ', past: '{0} ڪلاڪ پهرين', future: '{0} ڪلاڪ ۾'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'اڄ', past: '{0} ڏينهن پهرين', future: '{0} ڏينهن ۾'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'هن منٽ', past: '{0} منٽ پهرين', future: '{0} منٽن ۾'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'هن ڪلڪ', past: '{0} ڪلاڪ پهرين', future: '{0} ڪلاڪ ۾'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'اڄ', past: '{0} ڏينهن پهرين', future: '{0} ڏينهن ۾'),
     week: TimeAgoRelativeUnitLabels(
         current: 'هن هفتي',
-        past:
-            TimeAgoPluralLabels(one: '{0} هفتو پهرين', other: '{0} هفتا پهرين'),
+        past: TimeAgoPluralLabels(one: '{0} هفتو پهرين', other: '{0} هفتا پهرين'),
         future: TimeAgoPluralLabels(one: '{0} هفتي ۾', other: '{0} هفتن ۾')),
     month: TimeAgoRelativeUnitLabels(
         current: 'هن مهيني',
@@ -142,14 +135,11 @@ const _narrow = TimeAgoFormatLabels(
         current: 'هن منٽ',
         past: TimeAgoPluralLabels.same('{0} منٽ پهرين'),
         future: TimeAgoPluralLabels(one: '{0} منٽ ۾', other: '{0} منٽن ۾')),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'هن ڪلڪ', past: '{0} ڪلاڪ پهرين', future: '{0} ڪلاڪ ۾'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'اڄ', past: '{0} ڏينهن پهرين', future: '{0} ڏينهن ۾'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'هن ڪلڪ', past: '{0} ڪلاڪ پهرين', future: '{0} ڪلاڪ ۾'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'اڄ', past: '{0} ڏينهن پهرين', future: '{0} ڏينهن ۾'),
     week: TimeAgoRelativeUnitLabels(
         current: 'هن هفتي',
-        past:
-            TimeAgoPluralLabels(one: '{0} هفتو پهرين', other: '{0} هفتا پهرين'),
+        past: TimeAgoPluralLabels(one: '{0} هفتو پهرين', other: '{0} هفتا پهرين'),
         future: TimeAgoPluralLabels(one: '{0}هفتي ۾', other: '{0}هفتن ۾')),
     month: TimeAgoRelativeUnitLabels(
         current: 'هن مهيني',

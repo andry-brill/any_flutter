@@ -29,16 +29,12 @@ const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels(
         current: 'agora',
-        past: TimeAgoPluralLabels(
-            one: 'hai {0} segundo', other: 'hai {0} segundos'),
-        future: TimeAgoPluralLabels(
-            one: 'en {0} segundo', other: 'en {0} segundos')),
+        past: TimeAgoPluralLabels(one: 'hai {0} segundo', other: 'hai {0} segundos'),
+        future: TimeAgoPluralLabels(one: 'en {0} segundo', other: 'en {0} segundos')),
     minute: TimeAgoRelativeUnitLabels(
         current: 'este minuto',
-        past: TimeAgoPluralLabels(
-            one: 'hai {0} minuto', other: 'hai {0} minutos'),
-        future:
-            TimeAgoPluralLabels(one: 'en {0} minuto', other: 'en {0} minutos')),
+        past: TimeAgoPluralLabels(one: 'hai {0} minuto', other: 'hai {0} minutos'),
+        future: TimeAgoPluralLabels(one: 'en {0} minuto', other: 'en {0} minutos')),
     hour: TimeAgoRelativeUnitLabels(
         current: 'esta hora',
         past: TimeAgoPluralLabels(one: 'hai {0} hora', other: 'hai {0} horas'),
@@ -49,20 +45,16 @@ const _long = TimeAgoFormatLabels(
         future: TimeAgoPluralLabels(one: 'en {0} día', other: 'en {0} días')),
     week: TimeAgoRelativeUnitLabels(
         current: 'esta semana',
-        past: TimeAgoPluralLabels(
-            one: 'hai {0} semana', other: 'hai {0} semanas'),
-        future:
-            TimeAgoPluralLabels(one: 'en {0} semana', other: 'en {0} semanas')),
+        past: TimeAgoPluralLabels(one: 'hai {0} semana', other: 'hai {0} semanas'),
+        future: TimeAgoPluralLabels(one: 'en {0} semana', other: 'en {0} semanas')),
     month: TimeAgoRelativeUnitLabels(
         current: 'este mes',
         past: TimeAgoPluralLabels(one: 'hai {0} mes', other: 'hai {0} meses'),
         future: TimeAgoPluralLabels(one: 'en {0} mes', other: 'en {0} meses')),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'este trimestre',
-        past: TimeAgoPluralLabels(
-            one: 'hai {0} trimestre', other: 'hai {0} trimestres'),
-        future: TimeAgoPluralLabels(
-            one: 'en {0} trimestre', other: 'en {0} trimestres')),
+        past: TimeAgoPluralLabels(one: 'hai {0} trimestre', other: 'hai {0} trimestres'),
+        future: TimeAgoPluralLabels(one: 'en {0} trimestre', other: 'en {0} trimestres')),
     year: TimeAgoRelativeUnitLabels(
         current: 'este ano',
         past: TimeAgoPluralLabels(one: 'hai {0} ano', other: 'hai {0} anos'),
@@ -92,24 +84,19 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'agora', past: 'hai {0} s', future: 'en {0} s'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'este minuto', past: 'hai {0} min', future: 'en {0} min'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'esta hora', past: 'hai {0} h', future: 'en {0} h'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'agora', past: 'hai {0} s', future: 'en {0} s'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'este minuto', past: 'hai {0} min', future: 'en {0} min'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'esta hora', past: 'hai {0} h', future: 'en {0} h'),
     day: TimeAgoRelativeUnitLabels(
         current: 'hoxe',
         past: TimeAgoPluralLabels(one: 'hai {0} día', other: 'hai {0} días'),
         future: TimeAgoPluralLabels(one: 'en {0} día', other: 'en {0} días')),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'esta sem.', past: 'hai {0} sem.', future: 'en {0} sem.'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'esta sem.', past: 'hai {0} sem.', future: 'en {0} sem.'),
     month: TimeAgoRelativeUnitLabels(
         current: 'este mes',
         past: TimeAgoPluralLabels(one: 'hai {0} mes', other: 'hai {0} meses'),
         future: TimeAgoPluralLabels(one: 'en {0} mes', other: 'en {0} meses')),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'este trim.', past: 'hai {0} trim.', future: 'en {0} trim.'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'este trim.', past: 'hai {0} trim.', future: 'en {0} trim.'),
     year: TimeAgoRelativeUnitLabels(
         current: 'este ano',
         past: TimeAgoPluralLabels(one: 'hai {0} ano', other: 'hai {0} anos'),

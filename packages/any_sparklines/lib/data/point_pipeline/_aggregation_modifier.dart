@@ -1,8 +1,6 @@
 part of 'data_point_pipeline.dart';
 
-
 class _AggregationModifier implements DataPointModifier {
-
   final DataAggregation function;
   final int? window;
 
@@ -10,9 +8,9 @@ class _AggregationModifier implements DataPointModifier {
 
   @override
   List<DataPoint> apply(
-      List<DataPoint> input,
-      DataPointPipelineContext context,
-      ) {
+    List<DataPoint> input,
+    DataPointPipelineContext context,
+  ) {
     if (input.isEmpty) return input;
 
     final result = <DataPoint>[];
@@ -40,8 +38,7 @@ class _AggregationModifier implements DataPointModifier {
       case DataAggregation.sum:
         return context.snap(values.reduce((a, b) => a + b));
       case DataAggregation.avg:
-        return context.snap(
-            values.reduce((a, b) => a + b) / values.length);
+        return context.snap(values.reduce((a, b) => a + b) / values.length);
       case DataAggregation.min:
         return context.snap(values.reduce(min));
       case DataAggregation.max:
@@ -57,10 +54,7 @@ class _AggregationModifier implements DataPointModifier {
       case DataAggregation.std:
         if (values.length < 2) return 0.0;
         final mean = values.reduce((a, b) => a + b) / values.length;
-        final variance = values
-            .map((v) => (v - mean) * (v - mean))
-            .reduce((a, b) => a + b) /
-            (values.length - 1);
+        final variance = values.map((v) => (v - mean) * (v - mean)).reduce((a, b) => a + b) / (values.length - 1);
         return context.snap(sqrt(variance));
     }
   }

@@ -10,13 +10,10 @@ Iterable<TreemapGeometryNode<K>> labelNodes<K>(
     if (node.headerBounds == null) yield node;
   }
   if (includeHeaders) {
-    for (final node
-        in presentation.displayedSnapshot?.visibleNodes ??
-            <TreemapGeometryNode<K>>[]) {
+    for (final node in presentation.displayedSnapshot?.visibleNodes ?? <TreemapGeometryNode<K>>[]) {
       if (node.headerBounds != null) yield node;
     }
   }
 }
 
-TreemapBounds labelBounds<K>(TreemapGeometryNode<K> node) =>
-    node.headerBounds ?? node.bounds;
+TreemapBounds labelBounds<K>(TreemapGeometryNode<K> node) => node.headerBounds ?? node.bounds;

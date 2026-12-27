@@ -38,17 +38,38 @@ sealed class TextContent implements TextSource {
   TextContent resolve(BuildContext context) => this;
 
   /// A string, optionally styled independently of the other alternatives.
-  const factory TextContent.plain(String text, {TextStyle? style, TextEllipsis? ellipsis, TextOverflow? overflow, List<TextModifier>? modifiers, List<TextModifier> requiredModifiers}) = PlainContent;
+  const factory TextContent.plain(
+    String text, {
+    TextStyle? style,
+    TextEllipsis? ellipsis,
+    TextOverflow? overflow,
+    List<TextModifier>? modifiers,
+    List<TextModifier> requiredModifiers,
+  }) = PlainContent;
 
   /// A native span tree. Custom truncation supports non-interactive text runs.
-  const factory TextContent.rich(TextSpan span, {TextStyle? style, TextEllipsis? ellipsis, TextOverflow? overflow, List<TextModifier>? modifiers, List<TextModifier> requiredModifiers}) = RichContent;
+  const factory TextContent.rich(
+    TextSpan span, {
+    TextStyle? style,
+    TextEllipsis? ellipsis,
+    TextOverflow? overflow,
+    List<TextModifier>? modifiers,
+    List<TextModifier> requiredModifiers,
+  }) = RichContent;
 
   /// Two independently styled labels that share the available width.
   ///
   /// Each endpoint must resolve to [TextContent.plain] or [TextContent.rich] with
   /// non-interactive text spans. Pairs cannot be nested. The pair controls
   /// truncation, ignoring each endpoint's own [ellipsis] and [overflow].
-  const factory TextContent.stretched(TextSource start, TextSource end, {TextStyle? style, TextEllipsis? ellipsis, List<TextModifier>? modifiers, List<TextModifier> requiredModifiers}) = StretchedContent;
+  const factory TextContent.stretched(
+    TextSource start,
+    TextSource end, {
+    TextStyle? style,
+    TextEllipsis? ellipsis,
+    List<TextModifier>? modifiers,
+    List<TextModifier> requiredModifiers,
+  }) = StretchedContent;
 
   /// Overrides the widget's base typography for this presentation.
   final TextStyle? style;
@@ -72,15 +93,18 @@ sealed class TextContent implements TextSource {
 
 final class PlainContent extends TextContent {
   final String text;
-  const PlainContent(this.text, {super.style, super.ellipsis, super.overflow, super.modifiers, super.requiredModifiers}) : super._();
+  const PlainContent(this.text, {super.style, super.ellipsis, super.overflow, super.modifiers, super.requiredModifiers})
+    : super._();
 }
 
 final class RichContent extends TextContent {
   final TextSpan span;
-  const RichContent(this.span, {super.style, super.ellipsis, super.overflow, super.modifiers, super.requiredModifiers}) : super._();
+  const RichContent(this.span, {super.style, super.ellipsis, super.overflow, super.modifiers, super.requiredModifiers})
+    : super._();
 }
 
 final class StretchedContent extends TextContent {
   final TextSource start, end;
-  const StretchedContent(this.start, this.end, {super.style, super.ellipsis, super.modifiers, super.requiredModifiers}) : super._();
+  const StretchedContent(this.start, this.end, {super.style, super.ellipsis, super.modifiers, super.requiredModifiers})
+    : super._();
 }

@@ -39,15 +39,10 @@ class ProductTreemap extends StatelessWidget {
         tiles: TreemapTiles(appearance: appearance),
         labels: TreemapCanvasLabels(),
         tooltip: TreemapTooltip(
-          builder: (context, details) => Text(
-            '${details.label}: ${details.weight}',
-            style: const TextStyle(color: Color(0xFFFFFFFF)),
-          ),
+          builder: (context, details) =>
+              Text('${details.label}: ${details.weight}', style: const TextStyle(color: Color(0xFFFFFFFF))),
         ),
-        layout: const TreemapLayoutConfig(
-          innerSpacing: 3,
-          outerPadding: TreemapInsets.all(8),
-        ),
+        layout: const TreemapLayoutConfig(innerSpacing: 3, outerPadding: TreemapInsets.all(8)),
       ),
     );
   }
@@ -55,51 +50,40 @@ class ProductTreemap extends StatelessWidget {
 // README example ends
 
 void main() {
-  testWidgets(
-    'the documented quick start compiles and reuses its prepared geometry',
-    (tester) async {
-      final readme = File('README.md')
-          .readAsStringSync()
-          .replaceAll('\r\n', '\n')
-          .split('## Quick start')
-          .last
-          .split('```dart\n')[1]
-          .split('\n```')
-          .first;
-      final compiled = File('test/quick_start_test.dart')
-          .readAsStringSync()
-          .replaceAll('\r\n', '\n')
-          .split('// README example begins\n')[1]
-          .split('\n// README example ends')[0];
-      expect(compiled.trim(), readme.trim());
-      Future<void> pump() async {
-        await tester.pumpWidget(
-          Directionality(
-            textDirection: TextDirection.ltr,
-            child: MediaQuery(
-              data: const MediaQueryData(),
-              child: ProductTreemap(),
-            ),
-          ),
-        );
-        await tester.pumpAndSettle();
-      }
-
-      TreemapTilePainter<String> painter() => tester
-          .widgetList<CustomPaint>(find.byType(CustomPaint))
-          .map((w) => w.painter)
-          .whereType<TreemapTilePainter<String>>()
-          .single;
-      await pump();
-      final first = painter().snapshot;
-      await pump();
-      expect(
-        tester
-            .widget<TreemapChart<String>>(find.byType(TreemapChart<String>))
-            .data,
-        same(data),
+  testWidgets('the documented quick start compiles and reuses its prepared geometry', (tester) async {
+    final readme = File('README.md')
+        .readAsStringSync()
+        .replaceAll('\r\n', '\n')
+        .split('## Quick start')
+        .last
+        .split('```dart\n')[1]
+        .split('\n```')
+        .first;
+    final compiled = File('test/quick_start_test.dart')
+        .readAsStringSync()
+        .replaceAll('\r\n', '\n')
+        .split('// README example begins\n')[1]
+        .split('\n// README example ends')[0];
+    expect(compiled.trim(), readme.trim());
+    Future<void> pump() async {
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: MediaQuery(data: const MediaQueryData(), child: ProductTreemap()),
+        ),
       );
-      expect(painter().snapshot, same(first));
-    },
-  );
+      await tester.pumpAndSettle();
+    }
+
+    TreemapTilePainter<String> painter() => tester
+        .widgetList<CustomPaint>(find.byType(CustomPaint))
+        .map((w) => w.painter)
+        .whereType<TreemapTilePainter<String>>()
+        .single;
+    await pump();
+    final first = painter().snapshot;
+    await pump();
+    expect(tester.widget<TreemapChart<String>>(find.byType(TreemapChart<String>)).data, same(data));
+    expect(painter().snapshot, same(first));
+  });
 }

@@ -27,22 +27,14 @@ const _localeName = 'yo_BJ';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'nísinsìyí', past: '-{0} s', future: '+{0} s'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'ìshɛ́jú yìí', past: '-{0} min', future: '+{0} min'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'wákàtí yìí', past: '-{0} h', future: '+{0} h'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'Òní', past: '-{0} d', future: '+{0} d'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'ɔ̀sɛ̀ yìí', past: '-{0} w', future: '+{0} w'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'oshù yìí', past: '-{0} m', future: '+{0} m'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'Ɔdún yìí', past: '{0} Ɔdún sɛ́yìn', future: 'ní {0} Ɔdún'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'nísinsìyí', past: '-{0} s', future: '+{0} s'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'ìshɛ́jú yìí', past: '-{0} min', future: '+{0} min'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'wákàtí yìí', past: '-{0} h', future: '+{0} h'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'Òní', past: '-{0} d', future: '+{0} d'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'ɔ̀sɛ̀ yìí', past: '-{0} w', future: '+{0} w'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'oshù yìí', past: '-{0} m', future: '+{0} m'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'Ɔdún yìí', past: '{0} Ɔdún sɛ́yìn', future: 'ní {0} Ɔdún'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} s'),
@@ -68,22 +60,14 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'nísinsìyí', past: '-{0} s', future: '+{0} s'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'ìshɛ́jú yìí', past: '-{0} min', future: '+{0} min'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'wákàtí yìí', past: '-{0} h', future: '+{0} h'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'Òní', past: '-{0} d', future: '+{0} d'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'ɔ̀sɛ̀ yìí', past: '-{0} w', future: '+{0} w'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'oshù yìí', past: '-{0} m', future: '+{0} m'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'Ɔdún yìí', past: 'Ɔdún {0} sɛ́yìn', future: 'ní {0} Ɔdún'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'nísinsìyí', past: '-{0} s', future: '+{0} s'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'ìshɛ́jú yìí', past: '-{0} min', future: '+{0} min'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'wákàtí yìí', past: '-{0} h', future: '+{0} h'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'Òní', past: '-{0} d', future: '+{0} d'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'ɔ̀sɛ̀ yìí', past: '-{0} w', future: '+{0} w'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'oshù yìí', past: '-{0} m', future: '+{0} m'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'Ɔdún yìí', past: 'Ɔdún {0} sɛ́yìn', future: 'ní {0} Ɔdún'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} s'),

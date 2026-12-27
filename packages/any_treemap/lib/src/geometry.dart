@@ -8,11 +8,7 @@ const _unspecifiedHeaderBounds = Object();
 /// Represents edge distances in the layout engine without Flutter dependencies.
 final class TreemapInsets {
   const TreemapInsets.fromLTRB(this.left, this.top, this.right, this.bottom);
-  const TreemapInsets.all(double value)
-    : left = value,
-      top = value,
-      right = value,
-      bottom = value;
+  const TreemapInsets.all(double value) : left = value, top = value, right = value, bottom = value;
   const TreemapInsets.symmetric({double horizontal = 0, double vertical = 0})
     : left = horizontal,
       right = horizontal,
@@ -28,8 +24,7 @@ final class TreemapInsets {
 
   double get horizontal => left + right;
   double get vertical => top + bottom;
-  bool get isFinite =>
-      left.isFinite && top.isFinite && right.isFinite && bottom.isFinite;
+  bool get isFinite => left.isFinite && top.isFinite && right.isFinite && bottom.isFinite;
   bool get isNonNegative => left >= 0 && top >= 0 && right >= 0 && bottom >= 0;
 
   @override
@@ -63,14 +58,10 @@ final class TreemapBounds {
   double get centerX => left + width / 2;
   double get centerY => top + height / 2;
   bool get isEmpty => width <= 0 || height <= 0;
-  bool get isFinite =>
-      left.isFinite && top.isFinite && width.isFinite && height.isFinite;
+  bool get isFinite => left.isFinite && top.isFinite && width.isFinite && height.isFinite;
 
   bool contains(double x, double y, {double padding = 0}) {
-    return x >= left - padding &&
-        x <= right + padding &&
-        y >= top - padding &&
-        y <= bottom + padding;
+    return x >= left - padding && x <= right + padding && y >= top - padding && y <= bottom + padding;
   }
 
   TreemapBounds inset(TreemapInsets insets) {
@@ -96,19 +87,12 @@ final class TreemapBounds {
     final nextTop = top.clamp(container.top, container.bottom).toDouble();
     final nextRight = right.clamp(nextLeft, container.right).toDouble();
     final nextBottom = bottom.clamp(nextTop, container.bottom).toDouble();
-    return TreemapBounds.fromLTWH(
-      nextLeft,
-      nextTop,
-      nextRight - nextLeft,
-      nextBottom - nextTop,
-    );
+    return TreemapBounds.fromLTWH(nextLeft, nextTop, nextRight - nextLeft, nextBottom - nextTop);
   }
 
   bool overlaps(TreemapBounds other, {double tolerance = 1e-9}) {
-    final overlapWidth =
-        math.min(right, other.right) - math.max(left, other.left);
-    final overlapHeight =
-        math.min(bottom, other.bottom) - math.max(top, other.top);
+    final overlapWidth = math.min(right, other.right) - math.max(left, other.left);
+    final overlapHeight = math.min(bottom, other.bottom) - math.max(top, other.top);
     return overlapWidth > tolerance && overlapHeight > tolerance;
   }
 
@@ -177,9 +161,7 @@ final class TreemapGeometryNode<K> {
   final List<TreemapNode<K>> aggregateMembers;
 
   bool get isAggregate => kind == TreemapGeometryKind.aggregate;
-  bool get hasChildren => isAggregate
-      ? aggregateMembers.isNotEmpty
-      : (node?.children.isNotEmpty ?? false);
+  bool get hasChildren => isAggregate ? aggregateMembers.isNotEmpty : (node?.children.isNotEmpty ?? false);
 
   TreemapGeometryNode<K> copyWith({
     TreemapBounds? bounds,
@@ -215,11 +197,8 @@ final class TreemapPathEntry<K> {
 /// A source item explicitly omitted from the plot by a node strategy.
 /// A hidden branch represents its descendants once; weights are source totals.
 final class TreemapHiddenItem<K> {
-  TreemapHiddenItem({
-    required this.node,
-    required this.weight,
-    required Iterable<TreemapPathEntry<K>> path,
-  }) : path = List.unmodifiable(path);
+  TreemapHiddenItem({required this.node, required this.weight, required Iterable<TreemapPathEntry<K>> path})
+    : path = List.unmodifiable(path);
   final TreemapNode<K> node;
   final double weight;
   final List<TreemapPathEntry<K>> path;
@@ -239,18 +218,11 @@ final class TreemapGeometrySnapshot<K> {
   }) : hiddenItems = List.unmodifiable(hiddenItems),
        nodes = List.unmodifiable(nodes),
        path = List.unmodifiable(path) {
-    index = UnmodifiableMapView({
-      for (final node in this.nodes) node.key: node,
-    });
+    index = UnmodifiableMapView({for (final node in this.nodes) node.key: node});
   }
 
   factory TreemapGeometrySnapshot.empty(TreemapBounds viewport) =>
-      TreemapGeometrySnapshot<K>(
-        viewport: viewport,
-        nodes: const [],
-        path: const [],
-        focusKey: null,
-      );
+      TreemapGeometrySnapshot<K>(viewport: viewport, nodes: const [], path: const [], focusKey: null);
 
   final TreemapBounds viewport;
   final List<TreemapGeometryNode<K>> nodes;
@@ -289,14 +261,12 @@ final class TreemapGeometrySnapshot<K> {
       'TreemapGeometrySnapshot(revision: $revision, nodes: ${nodes.length}, '
       'focus: $focusKey)';
 
-  Iterable<TreemapGeometryNode<K>> get visibleNodes =>
-      nodes.where((node) => node.opacity > 0 && !node.bounds.isEmpty);
+  Iterable<TreemapGeometryNode<K>> get visibleNodes => nodes.where((node) => node.opacity > 0 && !node.bounds.isEmpty);
 
   TreemapGeometryNode<K>? hitTest(double x, double y, {double padding = 0}) {
     TreemapGeometryNode<K>? match;
     for (final node in visibleNodes) {
-      if (node.bounds.contains(x, y, padding: padding) &&
-          (match == null || node.depth >= match.depth)) {
+      if (node.bounds.contains(x, y, padding: padding) && (match == null || node.depth >= match.depth)) {
         match = node;
       }
     }
@@ -335,22 +305,14 @@ final class TreemapGeometryIssue<K> {
 
 /// Validates snapshot containment, identity, dimensions, and sibling overlap.
 abstract final class TreemapGeometryDiagnostics {
-  static List<TreemapGeometryIssue<K>> validate<K>(
-    TreemapGeometrySnapshot<K> snapshot, {
-    double tolerance = 1e-7,
-  }) {
+  static List<TreemapGeometryIssue<K>> validate<K>(TreemapGeometrySnapshot<K> snapshot, {double tolerance = 1e-7}) {
     return List.unmodifiable(_issues(snapshot, tolerance));
   }
 
-  static TreemapGeometryIssue<K>? firstIssue<K>(
-    TreemapGeometrySnapshot<K> snapshot, {
-    double tolerance = 1e-7,
-  }) => _issues(snapshot, tolerance).firstOrNull;
+  static TreemapGeometryIssue<K>? firstIssue<K>(TreemapGeometrySnapshot<K> snapshot, {double tolerance = 1e-7}) =>
+      _issues(snapshot, tolerance).firstOrNull;
 
-  static Iterable<TreemapGeometryIssue<K>> _issues<K>(
-    TreemapGeometrySnapshot<K> snapshot,
-    double tolerance,
-  ) sync* {
+  static Iterable<TreemapGeometryIssue<K>> _issues<K>(TreemapGeometrySnapshot<K> snapshot, double tolerance) sync* {
     final keys = <TreemapKey<K>>{};
     final siblings = <TreemapKey<K>?, List<TreemapGeometryNode<K>>>{};
     for (final node in snapshot.nodes) {
@@ -375,9 +337,7 @@ abstract final class TreemapGeometryDiagnostics {
           key: node.key,
         );
       }
-      final parent = node.parentKey == null
-          ? null
-          : snapshot.index[node.parentKey];
+      final parent = node.parentKey == null ? null : snapshot.index[node.parentKey];
       final container = parent?.bounds ?? snapshot.viewport;
       final header = node.headerBounds;
       if (header != null) {
@@ -404,8 +364,7 @@ abstract final class TreemapGeometryDiagnostics {
           );
         }
       }
-      if (parent?.headerBounds?.overlaps(node.bounds, tolerance: tolerance) ??
-          false) {
+      if (parent?.headerBounds?.overlaps(node.bounds, tolerance: tolerance) ?? false) {
         yield TreemapGeometryIssue(
           TreemapGeometryIssueCode.overlap,
           'Child bounds overlap their parent header.',
@@ -442,33 +401,21 @@ abstract final class TreemapGeometryDiagnostics {
             entry.$1,
       ];
       if (eligible.length < 2) continue;
-      final byTop = List.of(eligible)
-        ..sort((a, b) => group[a].bounds.top.compareTo(group[b].bounds.top));
+      final byTop = List.of(eligible)..sort((a, b) => group[a].bounds.top.compareTo(group[b].bounds.top));
       final rank = {for (final entry in byTop.indexed) entry.$2: entry.$1};
-      final active = _ActiveIntervals([
-        for (final i in byTop) group[i].bounds.top,
-      ]);
-      final byRight = List.of(
-        eligible,
-      )..sort((a, b) => group[a].bounds.right.compareTo(group[b].bounds.right));
-      eligible.sort(
-        (a, b) => group[a].bounds.left.compareTo(group[b].bounds.left),
-      );
+      final active = _ActiveIntervals([for (final i in byTop) group[i].bounds.top]);
+      final byRight = List.of(eligible)..sort((a, b) => group[a].bounds.right.compareTo(group[b].bounds.right));
+      eligible.sort((a, b) => group[a].bounds.left.compareTo(group[b].bounds.left));
       var expired = 0;
       for (final i in eligible) {
         final bounds = group[i].bounds;
-        while (expired < byRight.length &&
-            group[byRight[expired]].bounds.right - bounds.left <= tolerance) {
+        while (expired < byRight.length && group[byRight[expired]].bounds.right - bounds.left <= tolerance) {
           active.update(rank[byRight[expired++]]!, double.negativeInfinity);
         }
         for (final r in active.overlapping(bounds, tolerance)) {
           final j = byTop[r];
           final a = group[math.min(i, j)], b = group[math.max(i, j)];
-          yield TreemapGeometryIssue(
-            TreemapGeometryIssueCode.overlap,
-            '${a.key} overlaps ${b.key}.',
-            key: a.key,
-          );
+          yield TreemapGeometryIssue(TreemapGeometryIssueCode.overlap, '${a.key} overlaps ${b.key}.', key: a.key);
         }
         active.update(rank[i]!, bounds.bottom);
       }
@@ -498,9 +445,7 @@ final class _ActiveIntervals {
     final work = [(1, 0, size)];
     while (work.isNotEmpty) {
       final (i, left, right) = work.removeLast();
-      if (left >= tops.length ||
-          maximum[i] - bounds.top <= tolerance ||
-          bounds.bottom - tops[left] <= tolerance) {
+      if (left >= tops.length || maximum[i] - bounds.top <= tolerance || bounds.bottom - tops[left] <= tolerance) {
         continue;
       }
       if (right - left == 1) {
@@ -516,11 +461,7 @@ final class _ActiveIntervals {
 
 /// Interpolates keyed nodes between two geometry snapshots.
 abstract final class TreemapGeometryTransition {
-  static TreemapGeometrySnapshot<K> lerp<K>(
-    TreemapGeometrySnapshot<K> from,
-    TreemapGeometrySnapshot<K> to,
-    double t,
-  ) {
+  static TreemapGeometrySnapshot<K> lerp<K>(TreemapGeometrySnapshot<K> from, TreemapGeometrySnapshot<K> to, double t) {
     if (identical(from, to) || t <= 0) return from;
     if (t >= 1) return to;
     final keys = <TreemapKey<K>>{...from.index.keys, ...to.index.keys};
@@ -541,9 +482,7 @@ abstract final class TreemapGeometryTransition {
         nodes.add(
           b.copyWith(
             bounds: TreemapBounds.lerp(_collapsed(anchor), b.bounds, t),
-            headerBounds: b.headerBounds == null
-                ? null
-                : TreemapBounds.lerp(_collapsed(anchor), b.headerBounds!, t),
+            headerBounds: b.headerBounds == null ? null : TreemapBounds.lerp(_collapsed(anchor), b.headerBounds!, t),
             opacity: b.opacity * t,
           ),
         );
@@ -552,9 +491,7 @@ abstract final class TreemapGeometryTransition {
         nodes.add(
           a.copyWith(
             bounds: TreemapBounds.lerp(a.bounds, _collapsed(anchor), t),
-            headerBounds: a.headerBounds == null
-                ? null
-                : TreemapBounds.lerp(a.headerBounds!, _collapsed(anchor), t),
+            headerBounds: a.headerBounds == null ? null : TreemapBounds.lerp(a.headerBounds!, _collapsed(anchor), t),
             opacity: a.opacity * (1 - t),
           ),
         );
@@ -596,33 +533,16 @@ abstract final class TreemapGeometryTransition {
     );
   }
 
-  static TreemapBounds? _lerpHeader<K>(
-    TreemapGeometryNode<K> a,
-    TreemapGeometryNode<K> b,
-    double t,
-  ) {
+  static TreemapBounds? _lerpHeader<K>(TreemapGeometryNode<K> a, TreemapGeometryNode<K> b, double t) {
     final from = a.headerBounds;
     final to = b.headerBounds;
     if (from == null && to == null) return null;
     return TreemapBounds.lerp(
-      from ??
-          TreemapBounds.fromLTWH(
-            a.bounds.left,
-            a.bounds.top,
-            a.bounds.width,
-            0,
-          ),
-      to ??
-          TreemapBounds.fromLTWH(
-            b.bounds.left,
-            b.bounds.top,
-            b.bounds.width,
-            0,
-          ),
+      from ?? TreemapBounds.fromLTWH(a.bounds.left, a.bounds.top, a.bounds.width, 0),
+      to ?? TreemapBounds.fromLTWH(b.bounds.left, b.bounds.top, b.bounds.width, 0),
       t,
     );
   }
 
-  static TreemapBounds _collapsed(TreemapBounds bounds) =>
-      TreemapBounds.fromLTWH(bounds.centerX, bounds.centerY, 0, 0);
+  static TreemapBounds _collapsed(TreemapBounds bounds) => TreemapBounds.fromLTWH(bounds.centerX, bounds.centerY, 0, 0);
 }

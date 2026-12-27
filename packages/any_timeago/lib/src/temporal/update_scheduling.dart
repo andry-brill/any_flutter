@@ -26,20 +26,15 @@ Duration? timeUntilAmountChange(
   final raw = absolute / denominator;
   final bucket = raw / granularity;
   if (!duration.isNegative) {
-    final boundaryBucket = step.rounding == TimeAgoRounding.floor
-        ? bucket.floor() + 1
-        : bucket.round() + 0.5;
+    final boundaryBucket = step.rounding == TimeAgoRounding.floor ? bucket.floor() + 1 : bucket.round() + 0.5;
     final boundary = (boundaryBucket * granularity * denominator).round();
     return Duration(microseconds: math.max(1, boundary - absolute));
   }
-  final currentBucket =
-      step.rounding == TimeAgoRounding.floor ? bucket.floor() : bucket.round();
+  final currentBucket = step.rounding == TimeAgoRounding.floor ? bucket.floor() : bucket.round();
   if (currentBucket <= 0) {
     return Duration(microseconds: absolute + 1);
   }
-  final boundaryBucket = step.rounding == TimeAgoRounding.floor
-      ? currentBucket.toDouble()
-      : currentBucket - 0.5;
+  final boundaryBucket = step.rounding == TimeAgoRounding.floor ? currentBucket.toDouble() : currentBucket - 0.5;
   final boundary = (boundaryBucket * granularity * denominator).round();
   return Duration(microseconds: math.max(1, absolute - boundary + 1));
 }
@@ -54,9 +49,7 @@ Duration? timeUntilStepBoundary(
     if (nextMin == null) {
       return null;
     }
-    return nextMin > absolute
-        ? nextMin - absolute
-        : const Duration(microseconds: 1);
+    return nextMin > absolute ? nextMin - absolute : const Duration(microseconds: 1);
   }
   if (absolute == Duration.zero) {
     return null;
@@ -89,9 +82,7 @@ TimeAgoUpdate withRequiredUpdate(
         duration < requiredUpdate ? duration : requiredUpdate,
       ),
     TimeAgoUpdateUnknown(:final maximumDelay) => TimeAgoUpdate.unknown(
-        maximumDelay: maximumDelay == null || requiredUpdate < maximumDelay
-            ? requiredUpdate
-            : maximumDelay,
+        maximumDelay: maximumDelay == null || requiredUpdate < maximumDelay ? requiredUpdate : maximumDelay,
       ),
     TimeAgoUpdateNever() => TimeAgoUpdate.after(requiredUpdate),
   };

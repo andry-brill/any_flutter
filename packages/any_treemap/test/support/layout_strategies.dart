@@ -20,10 +20,7 @@ const layoutStrategyNames = [
   'binaryByWeight',
   'binaryByCount',
 ];
-TreemapLayoutStrategy<String> withLayoutAxis(
-  TreemapLayoutStrategy<String> strategy,
-  TreemapAxis axis,
-) {
+TreemapLayoutStrategy<String> withLayoutAxis(TreemapLayoutStrategy<String> strategy, TreemapAxis axis) {
   if (strategy == const TreemapLayoutStrategy<String>.alternatingSliceDice()) {
     return TreemapLayoutStrategy.alternatingSliceDice(oddDepthAxis: axis);
   }

@@ -6,8 +6,7 @@ import 'package:flutter/painting.dart' hide BoxBorder, BoxDecoration;
 const _red = Color(0x80ff0000);
 const _blue = Color(0x800000ff);
 
-BoxDecoration _example(double phase, bool mixed,
-    {DashFlow flow = DashFlow.continuous}) {
+BoxDecoration _example(double phase, bool mixed, {DashFlow flow = DashFlow.continuous}) {
   const tangent = Offset(1, -1.75);
   final horizontal = Side(
     width: 10,
@@ -21,10 +20,7 @@ BoxDecoration _example(double phase, bool mixed,
         cap: DashCap.round,
         flow: flow),
   );
-  final vertical = mixed
-      ? horizontal.copyWith(
-          gradient: const LinearGradient(colors: [_blue, _blue]))
-      : horizontal;
+  final vertical = mixed ? horizontal.copyWith(gradient: const LinearGradient(colors: [_blue, _blue])) : horizontal;
   return BoxDecoration(
     enableCache: false,
     border: BoxBorder(
@@ -32,9 +28,7 @@ BoxDecoration _example(double phase, bool mixed,
       right: vertical,
       left: vertical,
       corners: const RoundedCorner(radius: 18),
-      profiles: const BoxBorderProfiles(
-          top: SegmentProfile(
-              Biarc(startTangent: tangent, endTangent: tangent))),
+      profiles: const BoxBorderProfiles(top: SegmentProfile(Biarc(startTangent: tangent, endTangent: tangent))),
       breaks: const [
         BoxBreak.horizontal(
           ends: ZigZagSideEnd(trim: 13.8, depth: 3),
@@ -76,11 +70,7 @@ Contour _neck() {
               width: 12,
               align: Side.alignInside,
               color: i.isEven ? _red : _blue,
-              dash: const Dash(
-                  pattern: [18, 14],
-                  resizing: {},
-                  phase: 27,
-                  cap: DashCap.round)),
+              dash: const Dash(pattern: [18, 14], resizing: {}, phase: 27, cap: DashCap.round)),
         ),
     ],
   );
@@ -91,11 +81,9 @@ Contour _neck() {
 Future<int> checkRoundDashRegressions() async {
   const size = Size(340, 188);
   const origin = Offset(12, 72);
-  const config = ImageConfiguration(
-      size: size, textDirection: TextDirection.ltr, devicePixelRatio: 3);
+  const config = ImageConfiguration(size: size, textDirection: TextDirection.ltr, devicePixelRatio: 3);
   var checks = 0;
-  Future<void> verify(String label, void Function(Canvas) paint,
-      Map<Offset, Color?> samples) async {
+  Future<void> verify(String label, void Function(Canvas) paint, Map<Offset, Color?> samples) async {
     final recorder = ui.PictureRecorder();
     final canvas = Canvas(recorder)
       ..scale(3)
@@ -108,15 +96,12 @@ Future<int> checkRoundDashRegressions() async {
       for (final e in samples.entries) {
         final q = (e.key + origin) * 3;
         final at = (q.dy.floor() * image.width + q.dx.floor()) * 4;
-        final red = bytes.getUint8(at),
-            blue = bytes.getUint8(at + 2),
-            alpha = bytes.getUint8(at + 3);
+        final red = bytes.getUint8(at), blue = bytes.getUint8(at + 2), alpha = bytes.getUint8(at + 3);
         final expected = e.value;
         if ((alpha - (expected == null ? 0 : 128)).abs() > 8 ||
             (red - (expected == _red ? 128 : 0)).abs() > 8 ||
             (blue - (expected == _blue ? 128 : 0)).abs() > 8) {
-          throw StateError(
-              '$label at ${e.key} expected $expected, got R=$red B=$blue A=$alpha');
+          throw StateError('$label at ${e.key} expected $expected, got R=$red B=$blue A=$alpha');
         }
         checks++;
       }
@@ -133,8 +118,7 @@ Future<int> checkRoundDashRegressions() async {
       final renderer = d.resolveRenderer(config);
       try {
         final vertical = mixed ? _blue : _red;
-        await verify('biarc phase=$phase mixed=$mixed',
-            (canvas) => renderer.paint(canvas, Offset.zero), {
+        await verify('biarc phase=$phase mixed=$mixed', (canvas) => renderer.paint(canvas, Offset.zero), {
           if (phase != 28.6) ...{
             // The end of a top dash extends across the top-right split.
             const Offset(328.4, 29.2): _red,
@@ -161,8 +145,7 @@ Future<int> checkRoundDashRegressions() async {
     final corners = d.buildContour(size, TextDirection.ltr).shapeCorners;
     final solid = flow == DashFlow.solidCorners;
     try {
-      await verify(
-          'biarc $flow', (canvas) => renderer.paint(canvas, Offset.zero), {
+      await verify('biarc $flow', (canvas) => renderer.paint(canvas, Offset.zero), {
         for (int i = 0; i < corners.length; i++) ...{
           corners[i].pointAt(.4): i.isOdd ? _red : _blue,
           corners[i].pointAt(.6): i.isOdd ? _blue : _red,
@@ -186,25 +169,17 @@ Future<int> checkRoundDashRegressions() async {
         width: 10,
         align: 0,
         color: _red,
-        dash: Dash(
-            pattern: const [18, 14],
-            resizing: const {},
-            phase: phase,
-            cap: DashCap.round));
+        dash: Dash(pattern: const [18, 14], resizing: const {}, phase: phase, cap: DashCap.round));
     final zigzag = BoxDecoration(
         border: BoxBorder(
       sides: tooth,
       corners: const RoundedCorner(radius: 18),
-      profiles:
-          const BoxBorderProfiles(top: ZigZagProfile(count: 6, depth: 10)),
+      profiles: const BoxBorderProfiles(top: ZigZagProfile(count: 6, depth: 10)),
     ));
-    final renderer = zigzag.resolveRenderer(const ImageConfiguration(
-        size: Size(120, 78),
-        textDirection: TextDirection.ltr,
-        devicePixelRatio: 3));
+    final renderer = zigzag.resolveRenderer(
+        const ImageConfiguration(size: Size(120, 78), textDirection: TextDirection.ltr, devicePixelRatio: 3));
     try {
-      await verify('zigzag phase=$phase',
-          (canvas) => renderer.paint(canvas, Offset.zero), {
+      await verify('zigzag phase=$phase', (canvas) => renderer.paint(canvas, Offset.zero), {
         Offset(x, 5): _red,
         const Offset(60, 40): null,
       });

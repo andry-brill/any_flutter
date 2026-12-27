@@ -13,8 +13,7 @@ String renderLocalizedPattern({
 }) {
   final style = context.locale.labelsFor(context.format);
   final cutoff = context.isCutoff ? style.cutoffResolver(context.amount) : null;
-  final plural =
-      cutoff?.plural ?? context.resolvedFunctions.resolvePlural(context.amount);
+  final plural = cutoff?.plural ?? context.resolvedFunctions.resolvePlural(context.amount);
   final unitPattern = resolveUnitLabels(style).resolve(plural);
   String pattern;
   if (!context.directional) {
@@ -27,9 +26,7 @@ String renderLocalizedPattern({
             ? relative.resolvePast(plural)
             : relative.resolveFuture(plural);
   }
-  final localizedNumber =
-      context.resolvedFunctions.formatNumber(context.amount);
-  final number =
-      cutoff?.pattern.replaceAll('{0}', localizedNumber) ?? localizedNumber;
+  final localizedNumber = context.resolvedFunctions.formatNumber(context.amount);
+  final number = cutoff?.pattern.replaceAll('{0}', localizedNumber) ?? localizedNumber;
   return pattern.replaceAll('{0}', number);
 }

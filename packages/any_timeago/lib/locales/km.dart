@@ -27,28 +27,14 @@ const _localeName = 'km';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'ឥឡូវ', past: '{0} វិនាទី​មុន', future: '{0} វិនាទីទៀត'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'នាទីនេះ', past: '{0} នាទី​មុន', future: '{0} នាទីទៀត'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'ម៉ោងនេះ',
-        past: '{0} ម៉ោង​មុន',
-        future: 'ក្នុង​រយៈ​ពេល {0} ម៉ោង'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'ថ្ងៃ​នេះ', past: '{0} ថ្ងៃ​មុន', future: '{0} ថ្ងៃទៀត'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'សប្ដាហ៍​នេះ',
-        past: '{0} សប្ដាហ៍​មុន',
-        future: '{0} សប្ដាហ៍ទៀត'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'ខែ​នេះ', past: '{0} ខែមុន', future: '{0} ខែទៀត'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'ត្រីមាស​នេះ',
-        past: '{0} ត្រីមាស​មុន',
-        future: '{0} ត្រីមាសទៀត'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'ឆ្នាំ​នេះ', past: '{0} ឆ្នាំ​មុន', future: '{0} ឆ្នាំទៀត'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'ឥឡូវ', past: '{0} វិនាទី​មុន', future: '{0} វិនាទីទៀត'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'នាទីនេះ', past: '{0} នាទី​មុន', future: '{0} នាទីទៀត'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'ម៉ោងនេះ', past: '{0} ម៉ោង​មុន', future: 'ក្នុង​រយៈ​ពេល {0} ម៉ោង'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'ថ្ងៃ​នេះ', past: '{0} ថ្ងៃ​មុន', future: '{0} ថ្ងៃទៀត'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'សប្ដាហ៍​នេះ', past: '{0} សប្ដាហ៍​មុន', future: '{0} សប្ដាហ៍ទៀត'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'ខែ​នេះ', past: '{0} ខែមុន', future: '{0} ខែទៀត'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'ត្រីមាស​នេះ', past: '{0} ត្រីមាស​មុន', future: '{0} ត្រីមាសទៀត'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'ឆ្នាំ​នេះ', past: '{0} ឆ្នាំ​មុន', future: '{0} ឆ្នាំទៀត'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} វិនាទី'),
@@ -74,26 +60,14 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'ឥឡូវ', past: '{0} វិនាទី​មុន', future: '{0} វិនាទីទៀត'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'នាទីនេះ', past: '{0} នាទី​​មុន', future: '{0} នាទីទៀត'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'ម៉ោងនេះ', past: '{0} ម៉ោង​មុន', future: '{0} ម៉ោងទៀត'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'ថ្ងៃ​នេះ', past: '{0} ថ្ងៃ​​មុន', future: '{0} ថ្ងៃទៀត'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'សប្ដាហ៍​នេះ',
-        past: '{0} សប្ដាហ៍​មុន',
-        future: '{0} សប្ដាហ៍ទៀត'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'ខែ​នេះ', past: '{0} ខែមុន', future: '{0} ខែទៀត'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'ត្រីមាស​នេះ',
-        past: '{0} ត្រីមាស​មុន',
-        future: '{0} ត្រីមាសទៀត'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'ឆ្នាំ​នេះ', past: '{0} ឆ្នាំ​មុន', future: '{0} ឆ្នាំទៀត'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'ឥឡូវ', past: '{0} វិនាទី​មុន', future: '{0} វិនាទីទៀត'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'នាទីនេះ', past: '{0} នាទី​​មុន', future: '{0} នាទីទៀត'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'ម៉ោងនេះ', past: '{0} ម៉ោង​មុន', future: '{0} ម៉ោងទៀត'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'ថ្ងៃ​នេះ', past: '{0} ថ្ងៃ​​មុន', future: '{0} ថ្ងៃទៀត'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'សប្ដាហ៍​នេះ', past: '{0} សប្ដាហ៍​មុន', future: '{0} សប្ដាហ៍ទៀត'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'ខែ​នេះ', past: '{0} ខែមុន', future: '{0} ខែទៀត'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'ត្រីមាស​នេះ', past: '{0} ត្រីមាស​មុន', future: '{0} ត្រីមាសទៀត'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'ឆ្នាំ​នេះ', past: '{0} ឆ្នាំ​មុន', future: '{0} ឆ្នាំទៀត'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} វិនាទី'),

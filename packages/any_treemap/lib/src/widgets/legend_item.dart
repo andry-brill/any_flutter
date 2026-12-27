@@ -36,11 +36,7 @@ class TreemapLegendItem extends StatelessWidget {
     mainAxisSize: MainAxisSize.min,
     children: [
       DecoratedBox(
-        decoration: BoxDecoration(
-          color: color,
-          border: swatchBorder,
-          borderRadius: swatchBorderRadius,
-        ),
+        decoration: BoxDecoration(color: color, border: swatchBorder, borderRadius: swatchBorderRadius),
         child: SizedBox.square(dimension: swatchSize),
       ),
       SizedBox(width: spacing),

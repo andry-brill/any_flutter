@@ -27,34 +27,15 @@ const _localeName = 'kk';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'қазір',
-        past: '{0} секунд бұрын',
-        future: '{0} секундтан кейін'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'осы минут',
-        past: '{0} минут бұрын',
-        future: '{0} минуттан кейін'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'осы сағат',
-        past: '{0} сағат бұрын',
-        future: '{0} сағаттан кейін'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'бүгін', past: '{0} күн бұрын', future: '{0} күннен кейін'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'осы апта',
-        past: '{0} апта бұрын',
-        future: '{0} аптадан кейін'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'осы ай', past: '{0} ай бұрын', future: '{0} айдан кейін'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'осы тоқсан',
-        past: '{0} тоқсан бұрын',
-        future: '{0} тоқсаннан кейін'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'биылғы жыл',
-        past: '{0} жыл бұрын',
-        future: '{0} жылдан кейін'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'қазір', past: '{0} секунд бұрын', future: '{0} секундтан кейін'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'осы минут', past: '{0} минут бұрын', future: '{0} минуттан кейін'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'осы сағат', past: '{0} сағат бұрын', future: '{0} сағаттан кейін'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'бүгін', past: '{0} күн бұрын', future: '{0} күннен кейін'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'осы апта', past: '{0} апта бұрын', future: '{0} аптадан кейін'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'осы ай', past: '{0} ай бұрын', future: '{0} айдан кейін'),
+    quarter:
+        TimeAgoRelativeUnitLabels.same(current: 'осы тоқсан', past: '{0} тоқсан бұрын', future: '{0} тоқсаннан кейін'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'биылғы жыл', past: '{0} жыл бұрын', future: '{0} жылдан кейін'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} секунд'),
@@ -80,24 +61,14 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'қазір', past: '{0} сек. бұрын', future: '{0} сек. кейін'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'осы минут', past: '{0} мин. бұрын', future: '{0} мин. кейін'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'осы сағат', past: '{0} сағ. бұрын', future: '{0} сағ. кейін'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'бүгін', past: '{0} күн бұрын', future: '{0} күннен кейін'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'осы апта', past: '{0} ап. бұрын', future: '{0} ап. кейін'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'осы ай', past: '{0} ай бұрын', future: '{0} айдан кейін'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'осы тоқсан',
-        past: '{0} тқс. бұрын',
-        future: '{0} тқс. кейін'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'биылғы жыл', past: '{0} ж. бұрын', future: '{0} ж. кейін'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'қазір', past: '{0} сек. бұрын', future: '{0} сек. кейін'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'осы минут', past: '{0} мин. бұрын', future: '{0} мин. кейін'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'осы сағат', past: '{0} сағ. бұрын', future: '{0} сағ. кейін'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'бүгін', past: '{0} күн бұрын', future: '{0} күннен кейін'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'осы апта', past: '{0} ап. бұрын', future: '{0} ап. кейін'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'осы ай', past: '{0} ай бұрын', future: '{0} айдан кейін'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'осы тоқсан', past: '{0} тқс. бұрын', future: '{0} тқс. кейін'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'биылғы жыл', past: '{0} ж. бұрын', future: '{0} ж. кейін'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} сек.'),

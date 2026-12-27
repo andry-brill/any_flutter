@@ -41,15 +41,13 @@ void main() {
         final path = _mask(_box(flow, phase: phase));
         for (double x = .25; x < 170; x += .5) {
           final inside = x < 9 || x > 161 || (x - 9) % 34.5 >= 14;
-          expect(path.contains(Offset(x, 0)), inside,
-              reason: 'x=$x phase=$phase');
+          expect(path.contains(Offset(x, 0)), inside, reason: 'x=$x phase=$phase');
         }
       }
     });
 
     test('$flow keeps the alternating order of odd patterns', () {
-      final path = _mask(
-          _box(flow, size: const Size(132, 88), pattern: const [12, 6, 4]));
+      final path = _mask(_box(flow, size: const Size(132, 88), pattern: const [12, 6, 4]));
       for (double x = .5; x < 132; x++) {
         final s = (x + 6) % 44;
         final on = s < 12 || s >= 18 && s < 22 || s >= 34 && s < 40;
@@ -71,8 +69,7 @@ void main() {
         expect(edge.length, closeTo(25, 1e-9));
         for (double s = .5; s < 25; s++) {
           final expected = (25 * i + s + 4) % 20 < 8;
-          expect(path.contains(edge.pointAtDistance(s)), expected,
-              reason: 'slope $i, s=$s');
+          expect(path.contains(edge.pointAtDistance(s)), expected, reason: 'slope $i, s=$s');
         }
       }
     });
@@ -80,9 +77,7 @@ void main() {
     test('$flow handles short edges and preserves intentional breaks', () {
       for (final cap in DashCap.values) {
         final c = _box(flow,
-            size: const Size(26, 90),
-            cap: cap,
-            breaks: const [BoxBreak.vertical(ends: StraightSideEnd(trim: 3))]);
+            size: const Size(26, 90), cap: cap, breaks: const [BoxBreak.vertical(ends: StraightSideEnd(trim: 3))]);
         final path = _mask(c);
         for (final y in [0.0, 90.0]) {
           for (double x = .5; x < 26; x++) {
@@ -95,17 +90,12 @@ void main() {
     });
 
     test('$flow handles overlapping round caps on short sides', () {
-      final path = _mask(_box(flow,
-          size: const Size(26, 90),
-          width: 10,
-          cap: DashCap.round,
-          pattern: const [18, 6]));
+      final path = _mask(_box(flow, size: const Size(26, 90), width: 10, cap: DashCap.round, pattern: const [18, 6]));
       // The two caps would meet only near the center of the stroke.
       expect(path.contains(const Offset(13, -4.5)), isTrue);
     });
 
-    test('$flow cuts a break out of a corner dash without moving later dashes',
-        () {
+    test('$flow cuts a break out of a corner dash without moving later dashes', () {
       final uncut = _box(flow, cap: DashCap.round);
       final cut = _box(flow, cap: DashCap.round, breaks: const [
         BoxBreak.vertical(position: .03, ends: StraightSideEnd(trim: 2)),
@@ -119,13 +109,11 @@ void main() {
     });
 
     test('$flow rejects patterns below the supported resolution', () {
-      expect(() => _mask(_box(flow, pattern: const [1e-9, 1e-9])),
-          throwsArgumentError);
+      expect(() => _mask(_box(flow, pattern: const [1e-9, 1e-9])), throwsArgumentError);
     });
   }
 
-  test('solid corners cover the fitted turn, including noncircular corners',
-      () {
+  test('solid corners cover the fitted turn, including noncircular corners', () {
     for (final corners in const <Corner>[
       RoundedCorner(radius: 24),
       BevelCorner(radius: 24),
@@ -136,8 +124,7 @@ void main() {
       for (final corner in solid.shapeCorners) {
         for (final t in [.1, .4, .6, .9]) {
           final at = corner.pointAt(t);
-          expect(short.contains(at), t == .4 || t == .6,
-              reason: '$corners, t=$t');
+          expect(short.contains(at), t == .4 || t == .6, reason: '$corners, t=$t');
           expect(full.contains(at), isTrue, reason: '$corners, t=$t');
         }
       }

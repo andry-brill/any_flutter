@@ -31,12 +31,10 @@ const _long = TimeAgoFormatLabels(
     second: TimeAgoRelativeUnitLabels(
         current: 'atam',
         past: TimeAgoPluralLabels.same('{0} sekond adim'),
-        future:
-            TimeAgoPluralLabels(one: '{0} sekondan', other: '{0} sekondanim')),
+        future: TimeAgoPluralLabels(one: '{0} sekondan', other: '{0} sekondanim')),
     minute: TimeAgoRelativeUnitLabels(
         current: 'ho minut',
-        past: TimeAgoPluralLabels(
-            one: '{0} minut adim', other: '{0} mintam adim'),
+        past: TimeAgoPluralLabels(one: '{0} minut adim', other: '{0} mintam adim'),
         future: TimeAgoPluralLabels(one: '{0} mintan', other: '{0} mintanim')),
     hour: TimeAgoRelativeUnitLabels(
         current: 'hem vor',
@@ -49,24 +47,18 @@ const _long = TimeAgoFormatLabels(
     week: TimeAgoRelativeUnitLabels(
         current: 'ho suman',
         past: TimeAgoPluralLabels.same('{0} suman adim'),
-        future:
-            TimeAgoPluralLabels(one: '{0} sumanan', other: '{0} sumananim')),
+        future: TimeAgoPluralLabels(one: '{0} sumanan', other: '{0} sumananim')),
     month: TimeAgoRelativeUnitLabels(
         current: 'ho mhoino',
-        past: TimeAgoPluralLabels(
-            one: '{0} mhoino adim', other: '{0} mhoine adim'),
-        future:
-            TimeAgoPluralLabels(one: '{0} mhoinean', other: '{0} mhoineanim')),
+        past: TimeAgoPluralLabels(one: '{0} mhoino adim', other: '{0} mhoine adim'),
+        future: TimeAgoPluralLabels(one: '{0} mhoinean', other: '{0} mhoineanim')),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'hem timhoinallem',
-        past: TimeAgoPluralLabels(
-            one: '{0} timhoinallem adim', other: '{0} timhoinalle adim'),
-        future: TimeAgoPluralLabels(
-            one: '{0} timhoinallean', other: '{0} timhoinalleanim')),
+        past: TimeAgoPluralLabels(one: '{0} timhoinallem adim', other: '{0} timhoinalle adim'),
+        future: TimeAgoPluralLabels(one: '{0} timhoinallean', other: '{0} timhoinalleanim')),
     year: TimeAgoRelativeUnitLabels(
         current: 'ondum',
-        past: TimeAgoPluralLabels(
-            one: '{0} voros adim', other: '{0} vorsam adim'),
+        past: TimeAgoPluralLabels(one: '{0} voros adim', other: '{0} vorsam adim'),
         future: TimeAgoPluralLabels(one: '{0} vorsan', other: '{0} vorsanim')),
   ),
   units: TimeAgoUnitLabels(
@@ -76,8 +68,7 @@ const _long = TimeAgoFormatLabels(
     day: TimeAgoPluralLabels(one: '{0} dis', other: '{0} dis'),
     week: TimeAgoPluralLabels(one: '{0} suman', other: '{0} suman'),
     month: TimeAgoPluralLabels(one: '{0} mhoin', other: '{0} mhoine'),
-    quarter:
-        TimeAgoPluralLabels(one: '{0} timhoinalle', other: '{0} timhoinalle'),
+    quarter: TimeAgoPluralLabels(one: '{0} timhoinalle', other: '{0} timhoinalle'),
     year: TimeAgoPluralLabels(one: '{0} vor', other: '{0} vorsa'),
   ),
   list: TimeAgoListPatterns(
@@ -97,8 +88,7 @@ const _short = TimeAgoFormatLabels(
     second: TimeAgoRelativeUnitLabels(
         current: 'atam',
         past: TimeAgoPluralLabels.same('{0} sek. adim'),
-        future:
-            TimeAgoPluralLabels(one: '{0} sekondan', other: '{0} sekondanim')),
+        future: TimeAgoPluralLabels(one: '{0} sekondan', other: '{0} sekondanim')),
     minute: TimeAgoRelativeUnitLabels(
         current: 'ho min.',
         past: TimeAgoPluralLabels.same('{0} min. adim'),
@@ -114,22 +104,18 @@ const _short = TimeAgoFormatLabels(
     week: TimeAgoRelativeUnitLabels(
         current: 'ho suman',
         past: TimeAgoPluralLabels.same('{0} suman adim'),
-        future:
-            TimeAgoPluralLabels(one: '{0} sumanan', other: '{0} sumananim')),
+        future: TimeAgoPluralLabels(one: '{0} sumanan', other: '{0} sumananim')),
     month: TimeAgoRelativeUnitLabels(
         current: 'ho mho.',
         past: TimeAgoPluralLabels.same('{0} mho. adim'),
-        future:
-            TimeAgoPluralLabels(one: '{0} mhoinean', other: '{0} mhoineanim')),
+        future: TimeAgoPluralLabels(one: '{0} mhoinean', other: '{0} mhoineanim')),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'hem timho.',
         past: TimeAgoPluralLabels.same('{0} timho. adim'),
-        future: TimeAgoPluralLabels(
-            one: '{0} timhoinallean', other: '{0} timhoinalleanim')),
+        future: TimeAgoPluralLabels(one: '{0} timhoinallean', other: '{0} timhoinalleanim')),
     year: TimeAgoRelativeUnitLabels(
         current: 'ondum',
-        past: TimeAgoPluralLabels(
-            one: '{0} voros adim', other: '{0} vorsam adim'),
+        past: TimeAgoPluralLabels(one: '{0} voros adim', other: '{0} vorsam adim'),
         future: TimeAgoPluralLabels(one: '{0} vorsan', other: '{0} vorsanim')),
   ),
   units: TimeAgoUnitLabels(
@@ -159,8 +145,7 @@ const _narrow = TimeAgoFormatLabels(
     second: TimeAgoRelativeUnitLabels(
         current: 'atam',
         past: TimeAgoPluralLabels.same('{0}sek adim'),
-        future:
-            TimeAgoPluralLabels(one: '{0}sekondan', other: '{0}sekondanim')),
+        future: TimeAgoPluralLabels(one: '{0}sekondan', other: '{0}sekondanim')),
     minute: TimeAgoRelativeUnitLabels(
         current: 'ho min',
         past: TimeAgoPluralLabels.same('{0}min adim'),
@@ -180,17 +165,14 @@ const _narrow = TimeAgoFormatLabels(
     month: TimeAgoRelativeUnitLabels(
         current: 'ho mh',
         past: TimeAgoPluralLabels.same('{0}mh adim'),
-        future:
-            TimeAgoPluralLabels(one: '{0}mhoinean', other: '{0}mhoineanim')),
+        future: TimeAgoPluralLabels(one: '{0}mhoinean', other: '{0}mhoineanim')),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'hem timh',
         past: TimeAgoPluralLabels.same('{0}timh adim'),
-        future: TimeAgoPluralLabels(
-            one: '{0}timhoinallean', other: '{0}timhoinalleanim')),
+        future: TimeAgoPluralLabels(one: '{0}timhoinallean', other: '{0}timhoinalleanim')),
     year: TimeAgoRelativeUnitLabels(
         current: 'ondum',
-        past:
-            TimeAgoPluralLabels(one: '{0}voros adim', other: '{0}vorsam adim'),
+        past: TimeAgoPluralLabels(one: '{0}voros adim', other: '{0}vorsam adim'),
         future: TimeAgoPluralLabels(one: '{0}vorsan', other: '{0}vorsanim')),
   ),
   units: TimeAgoUnitLabels(

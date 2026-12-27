@@ -30,48 +30,36 @@ const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels(
         current: 'اوس',
-        past:
-            TimeAgoPluralLabels(one: '{0} ثانيه مخکې', other: '{0} ثانيې مخکې'),
-        future: TimeAgoPluralLabels(
-            one: 'په {0} ثانيه کې', other: 'په {0} ثانيو کې')),
+        past: TimeAgoPluralLabels(one: '{0} ثانيه مخکې', other: '{0} ثانيې مخکې'),
+        future: TimeAgoPluralLabels(one: 'په {0} ثانيه کې', other: 'په {0} ثانيو کې')),
     minute: TimeAgoRelativeUnitLabels(
         current: 'دا دقيقه',
-        past:
-            TimeAgoPluralLabels(one: '{0} دقيقه مخکې', other: '{0} دقيقې مخکې'),
-        future: TimeAgoPluralLabels(
-            one: 'په {0} دقيقه کې', other: 'په {0} دقيقو کې')),
+        past: TimeAgoPluralLabels(one: '{0} دقيقه مخکې', other: '{0} دقيقې مخکې'),
+        future: TimeAgoPluralLabels(one: 'په {0} دقيقه کې', other: 'په {0} دقيقو کې')),
     hour: TimeAgoRelativeUnitLabels(
         current: 'دا ساعت',
-        past: TimeAgoPluralLabels(
-            one: '{0} ساعت مخکې', other: '{0} ساعتونه مخکې'),
-        future: TimeAgoPluralLabels(
-            one: 'په {0} ساعت کې', other: 'په {0} ساعتو کې')),
+        past: TimeAgoPluralLabels(one: '{0} ساعت مخکې', other: '{0} ساعتونه مخکې'),
+        future: TimeAgoPluralLabels(one: 'په {0} ساعت کې', other: 'په {0} ساعتو کې')),
     day: TimeAgoRelativeUnitLabels(
         current: 'نن',
         past: TimeAgoPluralLabels(one: '{0} ورځ مخکې', other: '{0} ورځې مخکې'),
-        future:
-            TimeAgoPluralLabels(one: 'په {0} ورځ کې', other: 'په {0} ورځو کې')),
+        future: TimeAgoPluralLabels(one: 'په {0} ورځ کې', other: 'په {0} ورځو کې')),
     week: TimeAgoRelativeUnitLabels(
         current: 'دا اونۍ',
         past: TimeAgoPluralLabels.same('{0} اونۍ مخکې'),
-        future: TimeAgoPluralLabels(
-            one: 'په {0} اونۍ کې', other: 'په {0} اونيو کې')),
+        future: TimeAgoPluralLabels(one: 'په {0} اونۍ کې', other: 'په {0} اونيو کې')),
     month: TimeAgoRelativeUnitLabels(
         current: 'دا مياشت',
-        past: TimeAgoPluralLabels(
-            one: '{0} مياشت مخکې', other: '{0} مياشتې مخکې'),
-        future: TimeAgoPluralLabels(
-            one: 'په {0} مياشت کې', other: 'په {0} مياشتو کې')),
+        past: TimeAgoPluralLabels(one: '{0} مياشت مخکې', other: '{0} مياشتې مخکې'),
+        future: TimeAgoPluralLabels(one: 'په {0} مياشت کې', other: 'په {0} مياشتو کې')),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'دا ربع',
         past: TimeAgoPluralLabels(one: '{0} ربع مخکې', other: '{0} ربعې مخکې'),
-        future:
-            TimeAgoPluralLabels(one: 'په {0} ربع کې', other: 'په {0} ربعو کې')),
+        future: TimeAgoPluralLabels(one: 'په {0} ربع کې', other: 'په {0} ربعو کې')),
     year: TimeAgoRelativeUnitLabels(
         current: 'سږکال',
         past: TimeAgoPluralLabels(one: '{0} کال مخکې', other: '{0} کاله مخکې'),
-        future: TimeAgoPluralLabels(
-            one: 'په {0} کال کې', other: 'په {0} کالونو کې')),
+        future: TimeAgoPluralLabels(one: 'په {0} کال کې', other: 'په {0} کالونو کې')),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels(one: '{0} ثانيه', other: '{0} ثاني'),
@@ -97,31 +85,23 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'اوس', past: '{0} ثانيه مخکې', future: 'په {0} ثانيه کې'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'دا دقيقه', past: '{0} دقيقه مخکې', future: 'په {0} دقيقه کې'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'دا ساعت', past: '{0} ساعت مخکې', future: 'په {0} ساعت کې'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'اوس', past: '{0} ثانيه مخکې', future: 'په {0} ثانيه کې'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'دا دقيقه', past: '{0} دقيقه مخکې', future: 'په {0} دقيقه کې'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'دا ساعت', past: '{0} ساعت مخکې', future: 'په {0} ساعت کې'),
     day: TimeAgoRelativeUnitLabels(
         current: 'نن',
         past: TimeAgoPluralLabels(one: '{0} ورځ مخکې', other: '{0} ورځې مخکې'),
-        future:
-            TimeAgoPluralLabels(one: 'په {0} ورځ کې', other: 'په {0} ورځو کې')),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'دا اونۍ', past: '{0} اونۍ مخکې', future: 'په {0} اونۍ کې'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'دا مياشت', past: '{0} مياشت مخکې', future: 'په {0} مياشت کې'),
+        future: TimeAgoPluralLabels(one: 'په {0} ورځ کې', other: 'په {0} ورځو کې')),
+    week: TimeAgoRelativeUnitLabels.same(current: 'دا اونۍ', past: '{0} اونۍ مخکې', future: 'په {0} اونۍ کې'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'دا مياشت', past: '{0} مياشت مخکې', future: 'په {0} مياشت کې'),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'دا ربع',
         past: TimeAgoPluralLabels(one: '{0} ربع مخکې', other: '{0} ربعې مخکې'),
-        future:
-            TimeAgoPluralLabels(one: 'په {0} ربع کې', other: 'په {0} ربعو کې')),
+        future: TimeAgoPluralLabels(one: 'په {0} ربع کې', other: 'په {0} ربعو کې')),
     year: TimeAgoRelativeUnitLabels(
         current: 'سږ کال',
         past: TimeAgoPluralLabels(one: '{0} کال مخکې', other: '{0} کاله مخکې'),
-        future: TimeAgoPluralLabels(
-            one: 'په {0} کال کې', other: 'په {0} کالونو کې')),
+        future: TimeAgoPluralLabels(one: 'په {0} کال کې', other: 'په {0} کالونو کې')),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} ثانيه'),
@@ -147,31 +127,23 @@ const _short = TimeAgoFormatLabels(
 
 const _narrow = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'اوس', past: '{0} ثانيه کې', future: 'په {0} ثانيه کې'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'دا دقيقه', past: '{0} دقيقه مخکې', future: 'په {0} دقيقه کې'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'دا ساعت', past: '{0} ساعت مخکې', future: 'په {0} ساعت کې'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'اوس', past: '{0} ثانيه کې', future: 'په {0} ثانيه کې'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'دا دقيقه', past: '{0} دقيقه مخکې', future: 'په {0} دقيقه کې'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'دا ساعت', past: '{0} ساعت مخکې', future: 'په {0} ساعت کې'),
     day: TimeAgoRelativeUnitLabels(
         current: 'نن',
         past: TimeAgoPluralLabels(one: '{0} ورځ مخکې', other: '{0} ورځې مخکې'),
-        future:
-            TimeAgoPluralLabels(one: 'په {0} ورځ کې', other: 'په {0} ورځو کې')),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'دا اونۍ', past: '{0} اونۍ مخکې', future: 'په {0} اونۍ کې'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'دا مياشت', past: '{0} مياشت مخکې', future: 'په {0} مياشت کې'),
+        future: TimeAgoPluralLabels(one: 'په {0} ورځ کې', other: 'په {0} ورځو کې')),
+    week: TimeAgoRelativeUnitLabels.same(current: 'دا اونۍ', past: '{0} اونۍ مخکې', future: 'په {0} اونۍ کې'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'دا مياشت', past: '{0} مياشت مخکې', future: 'په {0} مياشت کې'),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'دا ربع',
         past: TimeAgoPluralLabels(one: '{0} ربع مخکې', other: '{0} ربعې مخکې'),
-        future:
-            TimeAgoPluralLabels(one: 'په {0} ربع کې', other: 'په {0} ربعو کې')),
+        future: TimeAgoPluralLabels(one: 'په {0} ربع کې', other: 'په {0} ربعو کې')),
     year: TimeAgoRelativeUnitLabels(
         current: 'سږ کال',
         past: TimeAgoPluralLabels(one: '{0} کال مخکې', other: '{0} کاله مخکې'),
-        future: TimeAgoPluralLabels(
-            one: 'په {0} کال کې', other: 'په {0} کالونو کې')),
+        future: TimeAgoPluralLabels(one: 'په {0} کال کې', other: 'په {0} کالونو کې')),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} ثانيه کې'),

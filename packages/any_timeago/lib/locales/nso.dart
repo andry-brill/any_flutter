@@ -27,22 +27,14 @@ const _localeName = 'nso';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'now', past: '-{0} s', future: '+{0} s'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'this minute', past: '-{0} min', future: '+{0} min'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'this hour', past: '-{0} h', future: '+{0} h'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'lehono', past: '-{0} d', future: '+{0} d'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'beke ye', past: '-{0} w', future: '+{0} w'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'kgwedi ye', past: '-{0} m', future: '+{0} m'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'ngwaga wo', past: '-{0} y', future: '+{0} y'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'now', past: '-{0} s', future: '+{0} s'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'this minute', past: '-{0} min', future: '+{0} min'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'this hour', past: '-{0} h', future: '+{0} h'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'lehono', past: '-{0} d', future: '+{0} d'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'beke ye', past: '-{0} w', future: '+{0} w'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'kgwedi ye', past: '-{0} m', future: '+{0} m'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'ngwaga wo', past: '-{0} y', future: '+{0} y'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} s'),
@@ -68,22 +60,14 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'now', past: '-{0} s', future: '+{0} s'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'this minute', past: '-{0} min', future: '+{0} min'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'this hour', past: '-{0} h', future: '+{0} h'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'lehono', past: '-{0} d', future: '+{0} d'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'beke ye', past: '-{0} w', future: '+{0} w'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'kgwedi ye', past: '-{0} m', future: '+{0} m'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'ngwaga wo', past: '-{0} y', future: '+{0} y'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'now', past: '-{0} s', future: '+{0} s'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'this minute', past: '-{0} min', future: '+{0} min'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'this hour', past: '-{0} h', future: '+{0} h'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'lehono', past: '-{0} d', future: '+{0} d'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'beke ye', past: '-{0} w', future: '+{0} w'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'kgwedi ye', past: '-{0} m', future: '+{0} m'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'ngwaga wo', past: '-{0} y', future: '+{0} y'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} s'),

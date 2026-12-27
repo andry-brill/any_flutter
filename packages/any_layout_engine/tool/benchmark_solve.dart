@@ -36,7 +36,8 @@ const _samples = 5;
 
   NodeStyle style() => switch (shape) {
     _Shape.hugeNested => const NodeStyle(width: Dimension.px(10), height: Dimension.px(10), flex: FlexChild(grow: 1)),
-    _Shape.deepAuto || _Shape.superDeep => const NodeStyle(margin: Edges.all(Dimension.px(10)), flex: FlexChild(grow: 1)),
+    _Shape.deepAuto ||
+    _Shape.superDeep => const NodeStyle(margin: Edges.all(Dimension.px(10)), flex: FlexChild(grow: 1)),
     _Shape.wide || _Shape.deepRandom => NodeStyle(width: dimension(), height: dimension()),
     _Shape.grid => const NodeStyle(width: Dimension.px(20), height: Dimension.px(20)),
   };
@@ -75,7 +76,10 @@ const _samples = 5;
         < .8 => const Track.px(40),
         _ => const Track.percent(.3),
       };
-      final layout = GridStyle(columns: List.generate(target, (_) => track()), rows: List.generate(target, (_) => track()));
+      final layout = GridStyle(
+        columns: List.generate(target, (_) => track()),
+        rows: List.generate(target, (_) => track()),
+      );
       final root = tree.grid(layout: layout, children: List.generate(target * target, (_) => leaf()));
       return (tree: tree, root: root, input: LayoutInput.tight(width: 12000, height: 12000));
   }
@@ -102,7 +106,9 @@ int _timeSolve(LayoutTree tree, Object root, LayoutInput input, int nodes, {void
   final result = computeLayout(tree, root, input, round: true);
   watch.stop();
   final rect = result[root].rect;
-  if (result.nodes.length != nodes || !rect.width.isFinite || !rect.height.isFinite) throw StateError('Incomplete or nonfinite layout.');
+  if (result.nodes.length != nodes || !rect.width.isFinite || !rect.height.isFinite) {
+    throw StateError('Incomplete or nonfinite layout.');
+  }
   verify?.call(result);
   return watch.elapsedMicroseconds;
 }
@@ -151,7 +157,8 @@ class _ToolbarTree extends LayoutTree {
   }
 
   static const rowHeight = 20.0;
-  static Measurement _measureButton(LayoutInput input) => Measurement(input.x.constrain(input.x.max < 90 ? 24 : 120), input.y.constrain(rowHeight));
+  static Measurement _measureButton(LayoutInput input) =>
+      Measurement(input.x.constrain(input.x.max < 90 ? 24 : 120), input.y.constrain(rowHeight));
 
   final buttonFlex = _ButtonFlex();
   late final Object root;
@@ -162,8 +169,14 @@ class _ToolbarTree extends LayoutTree {
     for (final row in children(root)) {
       final pair = children(row);
       final title = result[pair.first], button = result[pair.last];
-      if (title.rect.width != titleWidth || button.rect.x != titleWidth || button.rect.width != buttonWidth || button.offer.x.min != 0 || button.offer.x.max != (compact ? 40 : 120)) {
-        throw StateError('Unexpected toolbar allocation: title ${title.rect}, button ${button.rect}, offer ${button.offer.x.min}..${button.offer.x.max}.');
+      if (title.rect.width != titleWidth ||
+          button.rect.x != titleWidth ||
+          button.rect.width != buttonWidth ||
+          button.offer.x.min != 0 ||
+          button.offer.x.max != (compact ? 40 : 120)) {
+        throw StateError(
+          'Unexpected toolbar allocation: title ${title.rect}, button ${button.rect}, offer ${button.offer.x.min}..${button.offer.x.max}.',
+        );
       }
     }
   }
@@ -173,7 +186,10 @@ void _measureToolbars(SendPort port, int rows) {
   final tree = _ToolbarTree(rows);
   final size = _dimensions(tree, tree.root);
   port.send(size);
-  final inputs = [for (final width in _toolbarWidths) LayoutInput.tight(width: width.toDouble(), height: rows * _ToolbarTree.rowHeight)];
+  final inputs = [
+    for (final width in _toolbarWidths)
+      LayoutInput.tight(width: width.toDouble(), height: rows * _ToolbarTree.rowHeight),
+  ];
   for (var sample = 0; sample <= _samples; sample++) {
     // Alternate which policy goes first. Both see the expanded and compact offers.
     final order = sample.isEven ? const [1.0, FlexShrink.auto] : const [FlexShrink.auto, 1.0];
@@ -181,7 +197,13 @@ void _measureToolbars(SendPort port, int rows) {
       tree.buttonFlex.factor = shrink;
       for (final (index, input) in inputs.indexed) {
         final series = index * 2 + (shrink == FlexShrink.auto ? 1 : 0);
-        final elapsed = _timeSolve(tree, tree.root, input, size.nodes, verify: (result) => tree.verify(result, compact: _toolbarWidths[index] == 100));
+        final elapsed = _timeSolve(
+          tree,
+          tree.root,
+          input,
+          size.nodes,
+          verify: (result) => tree.verify(result, compact: _toolbarWidths[index] == 100),
+        );
         port.send((series, elapsed));
       }
     }
@@ -199,10 +221,17 @@ class _Samples {
     return measured[_samples ~/ 2] / 1000;
   }
 
-  String display(Duration limit) => medianMs?.toStringAsFixed(3) ?? 'timeout (${limit.inSeconds}s, ${micros.isEmpty ? 'warm-up' : 'sample ${micros.length}'})';
+  String display(Duration limit) =>
+      medianMs?.toStringAsFixed(3) ??
+      'timeout (${limit.inSeconds}s, ${micros.isEmpty ? 'warm-up' : 'sample ${micros.length}'})';
 }
 
-Future<({int nodes, int depth, List<_Samples> samples})> _collect(String name, void Function(SendPort) run, Duration limit, {int seriesCount = 1}) async {
+Future<({int nodes, int depth, List<_Samples> samples})> _collect(
+  String name,
+  void Function(SendPort) run,
+  Duration limit, {
+  int seriesCount = 1,
+}) async {
   final events = ReceivePort(), exited = ReceivePort();
   final worker = await Isolate.spawn(run, events.sendPort, onError: events.sendPort, onExit: exited.sendPort);
   final samples = List.generate(seriesCount, (_) => _Samples());
@@ -231,20 +260,34 @@ Future<({int nodes, int depth, List<_Samples> samples})> _collect(String name, v
   return (nodes: nodes, depth: depth, samples: samples);
 }
 
-String _ratio(double? timeMs, double? referenceMs) => timeMs == null || referenceMs == null || referenceMs == 0 ? '—' : '${(timeMs / referenceMs).toStringAsFixed(2)}×';
+String _ratio(double? timeMs, double? referenceMs) =>
+    timeMs == null || referenceMs == null || referenceMs == 0 ? '—' : '${(timeMs / referenceMs).toStringAsFixed(2)}×';
 
 Future<void> _report(_Shape shape, int target, double? referenceMs, Duration limit) async {
-  final (:nodes, :depth, :samples) = await _collect('${shape.name} $target', (port) => _measure(port, shape, target), limit);
+  final (:nodes, :depth, :samples) = await _collect(
+    '${shape.name} $target',
+    (port) => _measure(port, shape, target),
+    limit,
+  );
   final size = shape == _Shape.grid ? '$target × $target' : _count(target);
   final time = samples.single;
-  stdout.writeln('| ${shape.label} | $size | ${_count(nodes)} | $depth | ${time.display(limit)} | ${referenceMs ?? '—'} | ${_ratio(time.medianMs, referenceMs)} |');
+  stdout.writeln(
+    '| ${shape.label} | $size | ${_count(nodes)} | $depth | ${time.display(limit)} | ${referenceMs ?? '—'} | ${_ratio(time.medianMs, referenceMs)} |',
+  );
 }
 
 Future<void> _reportToolbars(int rows, Duration limit) async {
-  final result = await _collect('$rows toolbars', (port) => _measureToolbars(port, rows), limit, seriesCount: _toolbarWidths.length * 2);
+  final result = await _collect(
+    '$rows toolbars',
+    (port) => _measureToolbars(port, rows),
+    limit,
+    seriesCount: _toolbarWidths.length * 2,
+  );
   for (final (index, width) in _toolbarWidths.indexed) {
     final numeric = result.samples[index * 2], autoShrink = result.samples[index * 2 + 1];
-    stdout.writeln('| ${_count(rows)} | ${_count(result.nodes)} | $width | ${numeric.display(limit)} | ${autoShrink.display(limit)} | ${_ratio(autoShrink.medianMs, numeric.medianMs)} |');
+    stdout.writeln(
+      '| ${_count(rows)} | ${_count(result.nodes)} | $width | ${numeric.display(limit)} | ${autoShrink.display(limit)} | ${_ratio(autoShrink.medianMs, numeric.medianMs)} |',
+    );
   }
 }
 
@@ -270,7 +313,9 @@ Future<void> main(List<String> args) async {
     }
   }
   stdout.writeln();
-  stdout.writeln('| Toolbar rows | Nodes | Row width (px) | `shrink: 1` (ms) | `FlexShrink.auto` (ms) | Auto / numeric |');
+  stdout.writeln(
+    '| Toolbar rows | Nodes | Row width (px) | `shrink: 1` (ms) | `FlexShrink.auto` (ms) | Auto / numeric |',
+  );
   stdout.writeln('| ---: | ---: | ---: | ---: | ---: | ---: |');
   for (final rows in [333, 3333, 33333]) {
     await _reportToolbars(rows, limit);

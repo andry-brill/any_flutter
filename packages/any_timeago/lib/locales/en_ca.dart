@@ -37,16 +37,12 @@ const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels(
         current: 'now',
-        past: TimeAgoPluralLabels(
-            one: '{0} second ago', other: '{0} seconds ago'),
-        future:
-            TimeAgoPluralLabels(one: 'in {0} second', other: 'in {0} seconds')),
+        past: TimeAgoPluralLabels(one: '{0} second ago', other: '{0} seconds ago'),
+        future: TimeAgoPluralLabels(one: 'in {0} second', other: 'in {0} seconds')),
     minute: TimeAgoRelativeUnitLabels(
         current: 'this minute',
-        past: TimeAgoPluralLabels(
-            one: '{0} minute ago', other: '{0} minutes ago'),
-        future:
-            TimeAgoPluralLabels(one: 'in {0} minute', other: 'in {0} minutes')),
+        past: TimeAgoPluralLabels(one: '{0} minute ago', other: '{0} minutes ago'),
+        future: TimeAgoPluralLabels(one: 'in {0} minute', other: 'in {0} minutes')),
     hour: TimeAgoRelativeUnitLabels(
         current: 'this hour',
         past: TimeAgoPluralLabels(one: '{0} hour ago', other: '{0} hours ago'),
@@ -61,16 +57,12 @@ const _long = TimeAgoFormatLabels(
         future: TimeAgoPluralLabels(one: 'in {0} week', other: 'in {0} weeks')),
     month: TimeAgoRelativeUnitLabels(
         current: 'this month',
-        past:
-            TimeAgoPluralLabels(one: '{0} month ago', other: '{0} months ago'),
-        future:
-            TimeAgoPluralLabels(one: 'in {0} month', other: 'in {0} months')),
+        past: TimeAgoPluralLabels(one: '{0} month ago', other: '{0} months ago'),
+        future: TimeAgoPluralLabels(one: 'in {0} month', other: 'in {0} months')),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'this quarter',
-        past: TimeAgoPluralLabels(
-            one: '{0} quarter ago', other: '{0} quarters ago'),
-        future: TimeAgoPluralLabels(
-            one: 'in {0} quarter', other: 'in {0} quarters')),
+        past: TimeAgoPluralLabels(one: '{0} quarter ago', other: '{0} quarters ago'),
+        future: TimeAgoPluralLabels(one: 'in {0} quarter', other: 'in {0} quarters')),
     year: TimeAgoRelativeUnitLabels(
         current: 'this year',
         past: TimeAgoPluralLabels(one: '{0} year ago', other: '{0} years ago'),
@@ -169,8 +161,7 @@ const _narrow = TimeAgoFormatLabels(
         current: 'this hour',
         past: TimeAgoPluralLabels(one: '{0} hr ago', other: '{0} hrs ago'),
         future: TimeAgoPluralLabels(one: 'in {0} hr', other: 'in {0} hrs')),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'today', past: '{0}d ago', future: 'in {0}d'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'today', past: '{0}d ago', future: 'in {0}d'),
     week: TimeAgoRelativeUnitLabels(
         current: 'this wk',
         past: TimeAgoPluralLabels(one: '{0} wk ago', other: '{0} wks ago'),

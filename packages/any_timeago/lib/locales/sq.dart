@@ -29,48 +29,36 @@ const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels(
         current: 'tani',
-        past: TimeAgoPluralLabels(
-            one: '{0} sekondë më parë', other: '{0} sekonda më parë'),
-        future: TimeAgoPluralLabels(
-            one: 'pas {0} sekonde', other: 'pas {0} sekondash')),
+        past: TimeAgoPluralLabels(one: '{0} sekondë më parë', other: '{0} sekonda më parë'),
+        future: TimeAgoPluralLabels(one: 'pas {0} sekonde', other: 'pas {0} sekondash')),
     minute: TimeAgoRelativeUnitLabels(
         current: 'këtë minutë',
-        past: TimeAgoPluralLabels(
-            one: '{0} minutë më parë', other: '{0} minuta më parë'),
-        future: TimeAgoPluralLabels(
-            one: 'pas {0} minute', other: 'pas {0} minutash')),
+        past: TimeAgoPluralLabels(one: '{0} minutë më parë', other: '{0} minuta më parë'),
+        future: TimeAgoPluralLabels(one: 'pas {0} minute', other: 'pas {0} minutash')),
     hour: TimeAgoRelativeUnitLabels(
         current: 'këtë orë',
         past: TimeAgoPluralLabels.same('{0} orë më parë'),
-        future:
-            TimeAgoPluralLabels(one: 'pas {0} ore', other: 'pas {0} orësh')),
+        future: TimeAgoPluralLabels(one: 'pas {0} ore', other: 'pas {0} orësh')),
     day: TimeAgoRelativeUnitLabels(
         current: 'sot',
         past: TimeAgoPluralLabels.same('{0} ditë më parë'),
-        future:
-            TimeAgoPluralLabels(one: 'pas {0} dite', other: 'pas {0} ditësh')),
+        future: TimeAgoPluralLabels(one: 'pas {0} dite', other: 'pas {0} ditësh')),
     week: TimeAgoRelativeUnitLabels(
         current: 'këtë javë',
         past: TimeAgoPluralLabels.same('{0} javë më parë'),
-        future:
-            TimeAgoPluralLabels(one: 'pas {0} jave', other: 'pas {0} javësh')),
+        future: TimeAgoPluralLabels(one: 'pas {0} jave', other: 'pas {0} javësh')),
     month: TimeAgoRelativeUnitLabels(
         current: 'këtë muaj',
         past: TimeAgoPluralLabels.same('{0} muaj më parë'),
-        future:
-            TimeAgoPluralLabels(one: 'pas {0} muaji', other: 'pas {0} muajsh')),
+        future: TimeAgoPluralLabels(one: 'pas {0} muaji', other: 'pas {0} muajsh')),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'këtë tremujor',
-        past: TimeAgoPluralLabels(
-            one: '{0} tremujor më parë', other: '{0} tremujorë më parë'),
-        future: TimeAgoPluralLabels(
-            one: 'pas {0} tremujori', other: 'pas {0} tremujorësh')),
+        past: TimeAgoPluralLabels(one: '{0} tremujor më parë', other: '{0} tremujorë më parë'),
+        future: TimeAgoPluralLabels(one: 'pas {0} tremujori', other: 'pas {0} tremujorësh')),
     year: TimeAgoRelativeUnitLabels(
         current: 'sivjet',
-        past: TimeAgoPluralLabels(
-            one: '{0} vit më parë', other: '{0} vjet më parë'),
-        future:
-            TimeAgoPluralLabels(one: 'pas {0} viti', other: 'pas {0} vjetësh')),
+        past: TimeAgoPluralLabels(one: '{0} vit më parë', other: '{0} vjet më parë'),
+        future: TimeAgoPluralLabels(one: 'pas {0} viti', other: 'pas {0} vjetësh')),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels(one: '{0} sekond', other: '{0} sekonda'),
@@ -96,42 +84,32 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'tani', past: '{0} sek më parë', future: 'pas {0} sek'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'këtë minutë', past: '{0} min më parë', future: 'pas {0} min'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'tani', past: '{0} sek më parë', future: 'pas {0} sek'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'këtë minutë', past: '{0} min më parë', future: 'pas {0} min'),
     hour: TimeAgoRelativeUnitLabels(
         current: 'këtë orë',
         past: TimeAgoPluralLabels.same('{0} orë më parë'),
-        future:
-            TimeAgoPluralLabels(one: 'pas {0} ore', other: 'pas {0} orësh')),
+        future: TimeAgoPluralLabels(one: 'pas {0} ore', other: 'pas {0} orësh')),
     day: TimeAgoRelativeUnitLabels(
         current: 'sot',
         past: TimeAgoPluralLabels.same('{0} ditë më parë'),
-        future:
-            TimeAgoPluralLabels(one: 'pas {0} dite', other: 'pas {0} ditësh')),
+        future: TimeAgoPluralLabels(one: 'pas {0} dite', other: 'pas {0} ditësh')),
     week: TimeAgoRelativeUnitLabels(
         current: 'këtë javë',
         past: TimeAgoPluralLabels.same('{0} javë më parë'),
-        future:
-            TimeAgoPluralLabels(one: 'pas {0} jave', other: 'pas {0} javësh')),
+        future: TimeAgoPluralLabels(one: 'pas {0} jave', other: 'pas {0} javësh')),
     month: TimeAgoRelativeUnitLabels(
         current: 'këtë muaj',
         past: TimeAgoPluralLabels.same('{0} muaj më parë'),
-        future:
-            TimeAgoPluralLabels(one: 'pas {0} muaji', other: 'pas {0} muajsh')),
+        future: TimeAgoPluralLabels(one: 'pas {0} muaji', other: 'pas {0} muajsh')),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'këtë tremujor',
-        past: TimeAgoPluralLabels(
-            one: '{0} tremujor më parë', other: '{0} tremujorë më parë'),
-        future: TimeAgoPluralLabels(
-            one: 'pas {0} tremujori', other: 'pas {0} tremujorësh')),
+        past: TimeAgoPluralLabels(one: '{0} tremujor më parë', other: '{0} tremujorë më parë'),
+        future: TimeAgoPluralLabels(one: 'pas {0} tremujori', other: 'pas {0} tremujorësh')),
     year: TimeAgoRelativeUnitLabels(
         current: 'këtë vit',
-        past: TimeAgoPluralLabels(
-            one: '{0} vit më parë', other: '{0} vjet më parë'),
-        future:
-            TimeAgoPluralLabels(one: 'pas {0} viti', other: 'pas {0} vjetësh')),
+        past: TimeAgoPluralLabels(one: '{0} vit më parë', other: '{0} vjet më parë'),
+        future: TimeAgoPluralLabels(one: 'pas {0} viti', other: 'pas {0} vjetësh')),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} sek'),

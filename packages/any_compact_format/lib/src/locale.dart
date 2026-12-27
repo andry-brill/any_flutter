@@ -15,7 +15,8 @@ final class CompactLocale {
   /// Override selected labels within this configuration; omitted keys stay as
   /// they are. An empty string hides a label. Locale changes are explicit and
   /// retain the existing labels, e.g. for a regional numeric convention.
-  CompactLocale copyWith({Locale? locale, Map<CompactLabel, String>? labels}) => CompactLocale(locale: locale ?? this.locale, labels: {...this.labels, ...?labels});
+  CompactLocale copyWith({Locale? locale, Map<CompactLabel, String>? labels}) =>
+      CompactLocale(locale: locale ?? this.locale, labels: {...this.labels, ...?labels});
 
   /// Missing keys use only the interval's literal fallback, never another locale.
   String resolve(CompactLabel label, {String fallback = ''}) => labels[label] ?? fallback;
@@ -23,5 +24,6 @@ final class CompactLocale {
   @override
   bool operator ==(Object other) => other is CompactLocale && locale == other.locale && mapEquals(labels, other.labels);
   @override
-  int get hashCode => Object.hash(locale, Object.hashAllUnordered(labels.entries.map((entry) => Object.hash(entry.key, entry.value))));
+  int get hashCode =>
+      Object.hash(locale, Object.hashAllUnordered(labels.entries.map((entry) => Object.hash(entry.key, entry.value))));
 }

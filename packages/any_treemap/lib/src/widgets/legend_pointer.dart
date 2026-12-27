@@ -2,13 +2,8 @@ import 'package:flutter/widgets.dart';
 
 /// Standard marker used to indicate the current value on a legend bar.
 class TreemapLegendPointer extends StatelessWidget {
-  const TreemapLegendPointer({
-    super.key,
-    this.symbol = '▼',
-    this.dimension = 18,
-    required this.color,
-    this.textStyle,
-  }) : assert(dimension >= 0);
+  const TreemapLegendPointer({super.key, this.symbol = '▼', this.dimension = 18, required this.color, this.textStyle})
+    : assert(dimension >= 0);
 
   /// Text glyph used as the marker.
   final String symbol;
@@ -24,10 +19,7 @@ class TreemapLegendPointer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = const TextStyle(
-      fontSize: 14,
-      height: 1,
-    ).merge(textStyle).copyWith(color: textStyle?.color ?? color);
+    final style = const TextStyle(fontSize: 14, height: 1).merge(textStyle).copyWith(color: textStyle?.color ?? color);
     return SizedBox.square(
       dimension: dimension,
       child: Center(child: Text(symbol, style: style)),

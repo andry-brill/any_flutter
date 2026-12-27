@@ -51,7 +51,10 @@ void main() {
       cell: Cell(columnStart: 2),
       wrap: WrapChild(span: 2),
     );
-    final leaf = tree.leaf(style: style), row = tree.flex(style: style, children: []), grid = tree.grid(style: style, children: []), wrap = tree.wrap(style: style, children: []);
+    final leaf = tree.leaf(style: style),
+        row = tree.flex(style: style, children: []),
+        grid = tree.grid(style: style, children: []),
+        wrap = tree.wrap(style: style, children: []);
     expect(tree.containerStyle(leaf), isNull);
     expect(tree.containerStyle(row), isA<FlexStyle>());
     expect(tree.containerStyle(grid), isA<GridStyle>());
@@ -82,7 +85,8 @@ void main() {
 
   test('external host keeps live geometry and state across other widths and unsupported queries', () {
     final host = ExternalHost();
-    LayoutResult solve(double w, QueryKind q) => computeLayout(host, 'root', LayoutInput(x: AxisOffer.tight(w), query: q, baseline: BaselineKind.ideographic));
+    LayoutResult solve(double w, QueryKind q) =>
+        computeLayout(host, 'root', LayoutInput(x: AxisOffer.tight(w), query: q, baseline: BaselineKind.ideographic));
     for (final w in [160.0, 80.0, 160.0]) {
       host.live.clear();
       final live = solve(w, QueryKind.live);
@@ -195,7 +199,10 @@ void main() {
     expect(() => layoutFlex(flex: FlexChild(grow: -1)), invalid);
     expect(() => layoutFlex(flex: FlexChild(shrink: double.nan)), invalid);
     expect(() => layoutFlex(flex: FlexChild(gapBefore: double.infinity)), invalid);
-    expect(() => layoutFlex(flex: FlexChild(adaptive: AdaptiveSize(expanded: 100, threshold: 20, compact: 30))), invalid);
+    expect(
+      () => layoutFlex(flex: FlexChild(adaptive: AdaptiveSize(expanded: 100, threshold: 20, compact: 30))),
+      invalid,
+    );
     expect(() => layoutFlex(style: FlexStyle(gap: double.negativeInfinity)), invalid);
     expect(() => layoutFlex(style: FlexStyle(lineGap: double.nan)), invalid);
     expect(() => layoutFlex(flex: FlexChild(shrink: double.negativeInfinity)), invalid);

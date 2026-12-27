@@ -27,32 +27,16 @@ const _localeName = 'jgo';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'now', past: '-{0} s', future: '+{0} s'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'this minute',
-        past: 'ɛ́ gɛ́ mɔ́ minút {0}',
-        future: 'nǔu {0} minút'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'this hour',
-        past: 'ɛ́ gɛ mɔ́ {0} háwa',
-        future: 'nǔu háwa {0}'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'lɔꞋɔ', past: 'Ɛ́ gɛ́ mɔ́ lɛ́Ꞌ {0}', future: 'Nǔu lɛ́Ꞌ {0}'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'now', past: '-{0} s', future: '+{0} s'),
+    minute:
+        TimeAgoRelativeUnitLabels.same(current: 'this minute', past: 'ɛ́ gɛ́ mɔ́ minút {0}', future: 'nǔu {0} minút'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'this hour', past: 'ɛ́ gɛ mɔ́ {0} háwa', future: 'nǔu háwa {0}'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'lɔꞋɔ', past: 'Ɛ́ gɛ́ mɔ́ lɛ́Ꞌ {0}', future: 'Nǔu lɛ́Ꞌ {0}'),
     week: TimeAgoRelativeUnitLabels.same(
-        current: 'this week',
-        past: 'Ɛ́ gɛ́ mɔ {0} ŋgap-mbi',
-        future: 'Nǔu ŋgap-mbi {0}'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'this month',
-        past: 'ɛ́ gɛ́ mɔ́ pɛsaŋ {0}',
-        future: 'Nǔu {0} saŋ'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'this year',
-        past: 'Ɛ́gɛ́ mɔ́ ŋguꞋ {0}',
-        future: 'Nǔu ŋguꞋ {0}'),
+        current: 'this week', past: 'Ɛ́ gɛ́ mɔ {0} ŋgap-mbi', future: 'Nǔu ŋgap-mbi {0}'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'this month', past: 'ɛ́ gɛ́ mɔ́ pɛsaŋ {0}', future: 'Nǔu {0} saŋ'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'this year', past: 'Ɛ́gɛ́ mɔ́ ŋguꞋ {0}', future: 'Nǔu ŋguꞋ {0}'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} s'),
@@ -78,32 +62,16 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'now', past: '-{0} s', future: '+{0} s'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'this minute',
-        past: 'ɛ́ gɛ́ mɔ́ minút {0}',
-        future: 'nǔu {0} minút'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'this hour',
-        past: 'ɛ́ gɛ mɔ́ {0} háwa',
-        future: 'nǔu háwa {0}'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'lɔꞋɔ', past: 'Ɛ́ gɛ́ mɔ́ lɛ́Ꞌ {0}', future: 'Nǔu lɛ́Ꞌ {0}'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'now', past: '-{0} s', future: '+{0} s'),
+    minute:
+        TimeAgoRelativeUnitLabels.same(current: 'this minute', past: 'ɛ́ gɛ́ mɔ́ minút {0}', future: 'nǔu {0} minút'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'this hour', past: 'ɛ́ gɛ mɔ́ {0} háwa', future: 'nǔu háwa {0}'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'lɔꞋɔ', past: 'Ɛ́ gɛ́ mɔ́ lɛ́Ꞌ {0}', future: 'Nǔu lɛ́Ꞌ {0}'),
     week: TimeAgoRelativeUnitLabels.same(
-        current: 'this week',
-        past: 'Ɛ́ gɛ́ mɔ {0} ŋgap-mbi',
-        future: 'Nǔu ŋgap-mbi {0}'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'this month',
-        past: 'ɛ́ gɛ́ mɔ́ pɛsaŋ {0}',
-        future: 'Nǔu {0} saŋ'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'this year',
-        past: 'Ɛ́gɛ́ mɔ́ ŋguꞋ {0}',
-        future: 'Nǔu ŋguꞋ {0}'),
+        current: 'this week', past: 'Ɛ́ gɛ́ mɔ {0} ŋgap-mbi', future: 'Nǔu ŋgap-mbi {0}'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'this month', past: 'ɛ́ gɛ́ mɔ́ pɛsaŋ {0}', future: 'Nǔu {0} saŋ'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'this year', past: 'Ɛ́gɛ́ mɔ́ ŋguꞋ {0}', future: 'Nǔu ŋguꞋ {0}'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} s'),

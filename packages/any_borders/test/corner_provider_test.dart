@@ -13,26 +13,22 @@ class _ConservativeNotch extends NotchCorner {
   CornerGeometry get geometry => const _ConservativeGeometry();
   @override
   _ConservativeNotch copyWith({double? p, double? n, double? bend}) =>
-      _ConservativeNotch(
-          p: p ?? this.p, n: n ?? this.n, bend: bend ?? this.bend);
+      _ConservativeNotch(p: p ?? this.p, n: n ?? this.n, bend: bend ?? this.bend);
 }
 
 class _ConservativeGeometry extends NotchCornerGeometry {
   const _ConservativeGeometry();
   @override
-  CornerTraits traitsFor(Corner source, Corner? parameters, double? radius) =>
-      CornerTraits.none;
+  CornerTraits traitsFor(Corner source, Corner? parameters, double? radius) => CornerTraits.none;
 }
 
 class _ObservedCorner extends RoundedCorner {
   final List<int> classifications;
-  _ObservedCorner(this.classifications, {super.p = 20, super.n = 20})
-      : super.elliptical();
+  _ObservedCorner(this.classifications, {super.p = 20, super.n = 20}) : super.elliptical();
   @override
   CornerGeometry get geometry => const _ObservedGeometry();
   @override
-  _ObservedCorner copyWith(
-          {double? p, double? n, CornerConverter? converter}) =>
+  _ObservedCorner copyWith({double? p, double? n, CornerConverter? converter}) =>
       _ObservedCorner(classifications, p: p ?? this.p, n: n ?? this.n);
 }
 
@@ -68,8 +64,7 @@ void main() {
     for (final bend in [.25, .5]) {
       final settings = NotchCorner(bend: bend);
       final source = settings.geometry.resolve(settings, frame);
-      final cap = settings.geometry
-          .resolveBoundary(source, previousDistance: 2, nextDistance: 6);
+      final cap = settings.geometry.resolveBoundary(source, previousDistance: 2, nextDistance: 6);
       expect(cap.segments, hasLength(2));
       expect(cap.start, const Offset(-2, 0));
       expect(cap.end, const Offset(6, 0));
@@ -82,9 +77,7 @@ void main() {
     final calls = <int>[];
     final c = BoxDecoration(
             enableCache: false,
-            border: BoxBorder(
-                corners: _ObservedCorner(calls),
-                sides: const Side(width: 4, align: 0)))
+            border: BoxBorder(corners: _ObservedCorner(calls), sides: const Side(width: 4, align: 0)))
         .buildContour(const Size(180, 120), TextDirection.ltr);
     final prepared = calls.length;
     final outer = c.outerCorners;
@@ -96,9 +89,7 @@ void main() {
     expect(outer.first.traits, same(CornerTraits.none));
     expect(calls, hasLength(prepared + 1));
   });
-  test(
-      'core dependency closure excludes concrete corners, ends, markers and composition',
-      () {
+  test('core dependency closure excludes concrete corners, ends, markers and composition', () {
     final visited = <String>{};
     final root = Directory.current.uri;
     void inspect(Uri uri) {
@@ -107,22 +98,17 @@ void main() {
       final text = file.readAsStringSync();
       expect(
           text,
-          isNot(matches(RegExp(
-              r'\b(?:(?:RoundedCorner|BevelCorner|InverseRoundedCorner)(?:Geometry)?|'
+          isNot(matches(RegExp(r'\b(?:(?:RoundedCorner|BevelCorner|InverseRoundedCorner)(?:Geometry)?|'
               r'(?:Rounded|Straight|Slanted|ZigZag)SideEnd|(?:Slash|ZigZag)Marker)\b'))),
           reason: file.path);
-      for (final match
-          in RegExp(r'''(?:import|export|part)\s+['"]([^'"]+)['"]''')
-              .allMatches(text)) {
+      for (final match in RegExp(r'''(?:import|export|part)\s+['"]([^'"]+)['"]''').allMatches(text)) {
         final target = match[1]!;
         if (target.startsWith('dart:')) continue;
-        if (target.startsWith('package:') &&
-            !target.startsWith('package:any_borders/')) {
+        if (target.startsWith('package:') && !target.startsWith('package:any_borders/')) {
           continue;
         }
         final next = target.startsWith('package:any_borders/')
-            ? root.resolve(
-                'lib/${target.substring('package:any_borders/'.length)}')
+            ? root.resolve('lib/${target.substring('package:any_borders/'.length)}')
             : uri.resolve(target);
         expect(next.path, isNot(contains('/corners/')));
         expect(next.path, isNot(endsWith('/contour.dart')));
@@ -140,29 +126,18 @@ void main() {
     expect(c.segments, hasLength(2));
     expect(c.start, const Offset(0, 20));
     expect(c.end, const Offset(20, 0));
-    expect((c.pointAt(0.5) - const Offset(20 / 3, 20 / 3)).distance,
-        lessThan(1e-12));
+    expect((c.pointAt(0.5) - const Offset(20 / 3, 20 / 3)).distance, lessThan(1e-12));
     expect(c.source, isA<NotchCorner>());
     expect(c.traits.directCandidate, true);
     expect(c.traits.rectangularBand, false);
-    final rebuilt = ResolvedCorner(
-        source: c.source,
-        frame: c.frame,
-        segments: c.segments,
-        parameters: c.parameters);
+    final rebuilt = ResolvedCorner(source: c.source, frame: c.frame, segments: c.segments, parameters: c.parameters);
     expect(rebuilt.traits, same(CornerTraits.none));
   });
 
-  test(
-      'mixed custom geometry uses existing certification or conservative fallback',
-      () {
-    final directWork = GeometryDiagnostics(),
-        fallbackWork = GeometryDiagnostics();
-    final direct = directWork.run(() =>
-        mixedContour(const NotchCorner()).regions(backgroundMerge: false));
-    final fallback = fallbackWork.run(() =>
-        mixedContour(const _ConservativeNotch())
-            .regions(backgroundMerge: false));
+  test('mixed custom geometry uses existing certification or conservative fallback', () {
+    final directWork = GeometryDiagnostics(), fallbackWork = GeometryDiagnostics();
+    final direct = directWork.run(() => mixedContour(const NotchCorner()).regions(backgroundMerge: false));
+    final fallback = fallbackWork.run(() => mixedContour(const _ConservativeNotch()).regions(backgroundMerge: false));
     expect(directWork[GeometryWork.boolean], 0);
     expect(directWork[GeometryWork.flatten], 0);
     expect(fallbackWork[GeometryWork.assembly], greaterThan(0));
@@ -171,39 +146,27 @@ void main() {
       for (var x = -2.0; x < 182; x += 1.17) {
         final p = Offset(x, y);
         for (var i = 0; i < direct.regions.length; i++) {
-          expect(direct.regions[i].$2.contains(p),
-              fallback.regions[i].$2.contains(p),
-              reason: '$p side $i');
+          expect(direct.regions[i].$2.contains(p), fallback.regions[i].$2.contains(p), reason: '$p side $i');
         }
       }
     }
   });
 
-  test('custom fields survive normalization, interpolation and cache identity',
-      () {
+  test('custom fields survive normalization, interpolation and cache identity', () {
     const a = NotchCorner(p: 300, n: 200, bend: .25);
     const b = NotchCorner(p: 150, n: 100, bend: .5);
     expect((a * .5).geometry, same(a.geometry));
     expect((a * .5 as NotchCorner).bend, .25);
     expect((a.lerpTo(b, .5)).bend, .375);
     expect(a.copyWith(bend: .4), isNot(a));
-    BoxDecoration decoration(NotchCorner corner) =>
-        BoxDecoration(border: BoxBorder(corners: corner));
-    final first =
-        decoration(a).buildContour(const Size(100, 80), TextDirection.ltr);
+    BoxDecoration decoration(NotchCorner corner) => BoxDecoration(border: BoxBorder(corners: corner));
+    final first = decoration(a).buildContour(const Size(100, 80), TextDirection.ltr);
     expect(first.shapeCorners.first.source, isA<NotchCorner>());
     expect((first.shapeCorners.first.source as NotchCorner).bend, a.bend);
-    expect(
-        first,
-        same(decoration(a)
-            .buildContour(const Size(100, 80), TextDirection.ltr)));
-    expect(
-        first,
-        isNot(same(decoration(b)
-            .buildContour(const Size(100, 80), TextDirection.ltr))));
+    expect(first, same(decoration(a).buildContour(const Size(100, 80), TextDirection.ltr)));
+    expect(first, isNot(same(decoration(b).buildContour(const Size(100, 80), TextDirection.ltr))));
     final tween = DecorationTween(begin: decoration(a), end: decoration(b));
-    final mid =
-        tween.lerp(.5).buildContour(const Size(100, 80), TextDirection.ltr);
+    final mid = tween.lerp(.5).buildContour(const Size(100, 80), TextDirection.ltr);
     expect((mid.shapeCorners.first.source as NotchCorner).bend, .375);
   });
 }

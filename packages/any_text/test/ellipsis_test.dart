@@ -39,12 +39,20 @@ void main() {
   });
 
   testWidgets('custom overflow respects the ellipsis width and inherits alignment', (tester) async {
-    const sample = text.Text(text.TextContent.plain('Very long label'), ellipsis: text.TextEllipsis.start, textAlign: TextAlign.end);
+    const sample = text.Text(
+      text.TextContent.plain('Very long label'),
+      ellipsis: text.TextEllipsis.start,
+      textAlign: TextAlign.end,
+    );
     for (final (limit, expected) in [(41.0, 0.0), (42.0, 42.0), (57.0, 56.0)]) {
       await pumpText(tester, sample, width: limit, loose: true);
       expect(tester.getSize(find.byType(text.Text)).width, expected);
     }
-    await pumpText(tester, const text.Text(text.TextContent.plain(''), ellipsis: text.TextEllipsis.middle), loose: true);
+    await pumpText(
+      tester,
+      const text.Text(text.TextContent.plain(''), ellipsis: text.TextEllipsis.middle),
+      loose: true,
+    );
     expect(tester.getSize(find.byType(text.Text)).width, 0);
   });
 

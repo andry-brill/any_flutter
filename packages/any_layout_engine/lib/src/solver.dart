@@ -10,7 +10,13 @@ part 'wrap.dart';
 
 /// Solves [root] synchronously. Only hypothetical measurements are memoized.
 /// Rounding snaps absolute border edges to device pixels at [pixelRatio].
-LayoutResult computeLayout(LayoutHost host, Object root, LayoutInput input, {bool round = false, double pixelRatio = 1}) {
+LayoutResult computeLayout(
+  LayoutHost host,
+  Object root,
+  LayoutInput input, {
+  bool round = false,
+  double pixelRatio = 1,
+}) {
   if (!pixelRatio.isFinite || pixelRatio <= 0) throw ArgumentError.value(pixelRatio, 'pixelRatio');
   final frame = _Solver(host).solve(root, input, FlowDirection.ltr);
   final nodes = <Object, NodeLayout>{};
@@ -38,7 +44,12 @@ LayoutResult computeLayout(LayoutHost host, Object root, LayoutInput input, {boo
         rowSpan: slot.rows,
         columnSpan: slot.cols,
         bounds: nodes[slot.id]!.rect,
-        cellBounds: LayoutRect(snap(x) - left, snap(y) - top, snap(x + slot.width) - snap(x), snap(y + slot.height) - snap(y)),
+        cellBounds: LayoutRect(
+          snap(x) - left,
+          snap(y) - top,
+          snap(x + slot.width) - snap(x),
+          snap(y + slot.height) - snap(y),
+        ),
       );
     }
 
@@ -65,7 +76,21 @@ LayoutResult computeLayout(LayoutHost host, Object root, LayoutInput input, {boo
 }
 
 class _Frame {
-  _Frame(this.id, this.w, this.h, this.offer, {this.baseline, this.baselineChild, this.children = const [], this.columns = const [], this.rows = const [], this.slots = const [], this.runs = const [], this.visibleCount = 0, this.collapsible = false});
+  _Frame(
+    this.id,
+    this.w,
+    this.h,
+    this.offer, {
+    this.baseline,
+    this.baselineChild,
+    this.children = const [],
+    this.columns = const [],
+    this.rows = const [],
+    this.slots = const [],
+    this.runs = const [],
+    this.visibleCount = 0,
+    this.collapsible = false,
+  });
   final Object? baselineChild;
   final Object id;
   final LayoutInput offer;
@@ -84,7 +109,12 @@ typedef _Sides = ({double left, double right, double top, double bottom});
 _Sides _sides(Edges e, double? basis, FlowDirection dir) {
   if (identical(e, const Edges())) return (left: 0, right: 0, top: 0, bottom: 0);
   double v(Dimension d) => d.resolve(basis) ?? 0;
-  return (left: v(dir == FlowDirection.ltr ? e.start : e.end), right: v(dir == FlowDirection.ltr ? e.end : e.start), top: v(e.top), bottom: v(e.bottom));
+  return (
+    left: v(dir == FlowDirection.ltr ? e.start : e.end),
+    right: v(dir == FlowDirection.ltr ? e.end : e.start),
+    top: v(e.top),
+    bottom: v(e.bottom),
+  );
 }
 
 double _sum(Iterable<double> values) => values.fold(0.0, (a, b) => a + b);
@@ -102,8 +132,18 @@ double _nonneg(double n) => math.max(0.0, n);
   };
 }
 
-AxisOffer _inner(AxisOffer outer, Dimension preferred, Dimension minimum, Dimension maximum, double inset, BoxSizing sizing) {
-  if (inset == 0 && (outer.exact != null || preferred.value == null && minimum.value == null && maximum.value == null)) return outer;
+AxisOffer _inner(
+  AxisOffer outer,
+  Dimension preferred,
+  Dimension minimum,
+  Dimension maximum,
+  double inset,
+  BoxSizing sizing,
+) {
+  if (inset == 0 &&
+      (outer.exact != null || preferred.value == null && minimum.value == null && maximum.value == null)) {
+    return outer;
+  }
   double? content(Dimension d) {
     final n = d.resolve(outer.basis);
     return n == null ? null : _nonneg(n - (sizing == BoxSizing.borderBox ? inset : 0));
@@ -144,15 +184,35 @@ class _Solver {
     return _extents[key] = axis == LayoutAxis.horizontal ? f.w : f.h;
   }
 
-  _Frame solve(Object node, LayoutInput input, FlowDirection inherited, {LayoutAxis? requestedAxis, LayoutAxis? ignorePreferredAxis}) {
+  _Frame solve(
+    Object node,
+    LayoutInput input,
+    FlowDirection inherited, {
+    LayoutAxis? requestedAxis,
+    LayoutAxis? ignorePreferredAxis,
+  }) {
     final style = host.style(node);
     final container = host.containerStyle(node);
     final dir = container?.direction ?? inherited;
     final p = _sides(style.padding, input.x.basis, dir), b = _sides(style.border, input.x.basis, dir);
     final left = p.left + b.left, top = p.top + b.top;
     final dx = left + p.right + b.right, dy = top + p.bottom + b.bottom;
-    var x = _inner(input.x, ignorePreferredAxis == LayoutAxis.horizontal ? auto : style.width, style.minWidth, style.maxWidth, dx, style.sizing);
-    var y = _inner(input.y, ignorePreferredAxis == LayoutAxis.vertical ? auto : style.height, style.minHeight, style.maxHeight, dy, style.sizing);
+    var x = _inner(
+      input.x,
+      ignorePreferredAxis == LayoutAxis.horizontal ? auto : style.width,
+      style.minWidth,
+      style.maxWidth,
+      dx,
+      style.sizing,
+    );
+    var y = _inner(
+      input.y,
+      ignorePreferredAxis == LayoutAxis.vertical ? auto : style.height,
+      style.minHeight,
+      style.maxHeight,
+      dy,
+      style.sizing,
+    );
     final ratio = style.aspectRatio;
     if (ratio != null && ratio > 0) {
       if (x.exact != null && y.exact == null) {

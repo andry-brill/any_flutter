@@ -17,9 +17,9 @@ const _dimensions = LayoutData(
 );
 
 ChartTransform _transform() => ChartTransform(
-  dimensions: _dimensions,
-  pathTransform: const RelativeLayout.normalized().transform(_dimensions),
-);
+      dimensions: _dimensions,
+      pathTransform: const RelativeLayout.normalized().transform(_dimensions),
+    );
 
 Canvas _canvas() => Canvas(PictureRecorder());
 
@@ -35,10 +35,13 @@ class _RecordingChartRenderer implements IChartRenderer {
 }
 
 class _RecordingChartData with IterableMixin<DataPoint> implements ISparklinesData {
-  @override final IChartRenderer renderer;
-  @override final ChartInsets padding;
+  @override
+  final IChartRenderer renderer;
+  @override
+  final ChartInsets padding;
   final Iterable<DataPoint> points;
-  @override final bool supportsPointExtents;
+  @override
+  final bool supportsPointExtents;
 
   const _RecordingChartData(
     this.renderer, {
@@ -47,19 +50,32 @@ class _RecordingChartData with IterableMixin<DataPoint> implements ISparklinesDa
     this.supportsPointExtents = true,
   });
 
-  @override Iterator<DataPoint> get iterator => points.iterator;
-  @override bool get visible => true;
-  @override IChartLayout? get layout => null;
-  @override ChartRotation get rotation => ChartRotation.d0;
-  @override ChartFlip get flip => ChartFlip.none;
-  @override Offset get origin => Offset.zero;
-  @override bool? get crop => null;
-  @override double get minX => 0;
-  @override double get maxX => 1;
-  @override double get minY => 0;
-  @override double get maxY => 1;
-  @override bool shouldRepaint(ISparklinesData other) => other != this;
-  @override ISparklinesData lerpTo(ISparklinesData next, double t) => next;
+  @override
+  Iterator<DataPoint> get iterator => points.iterator;
+  @override
+  bool get visible => true;
+  @override
+  IChartLayout? get layout => null;
+  @override
+  ChartRotation get rotation => ChartRotation.d0;
+  @override
+  ChartFlip get flip => ChartFlip.none;
+  @override
+  Offset get origin => Offset.zero;
+  @override
+  bool? get crop => null;
+  @override
+  double get minX => 0;
+  @override
+  double get maxX => 1;
+  @override
+  double get minY => 0;
+  @override
+  double get maxY => 1;
+  @override
+  bool shouldRepaint(ISparklinesData other) => other != this;
+  @override
+  ISparklinesData lerpTo(ISparklinesData next, double t) => next;
 }
 
 SparklinesPainter _painter(
@@ -71,14 +87,17 @@ SparklinesPainter _painter(
   double width = 100,
   double height = 80,
   bool supportsPointExtents = true,
-}) => SparklinesPainter(
-  charts: [_RecordingChartData(renderer, padding: localPadding, points: points, supportsPointExtents: supportsPointExtents)],
-  defaultLayout: layout,
-  defaultCrop: false,
-  padding: padding,
-  width: width,
-  height: height,
-);
+}) =>
+    SparklinesPainter(
+      charts: [
+        _RecordingChartData(renderer, padding: localPadding, points: points, supportsPointExtents: supportsPointExtents)
+      ],
+      defaultLayout: layout,
+      defaultCrop: false,
+      padding: padding,
+      width: width,
+      height: height,
+    );
 
 void main() {
   group('ChartInsets value', () {
@@ -95,7 +114,8 @@ void main() {
     });
 
     test('named constructors map values to all, horizontal, or vertical sides', () {
-      expect(const ChartInsets.all(Px(10)), const ChartInsets(left: Px(10), top: Px(10), right: Px(10), bottom: Px(10)));
+      expect(
+          const ChartInsets.all(Px(10)), const ChartInsets(left: Px(10), top: Px(10), right: Px(10), bottom: Px(10)));
       expect(const ChartInsets.horizontal(Px(10)), const ChartInsets(left: Px(10), right: Px(10)));
       expect(const ChartInsets.vertical(Px(10)), const ChartInsets(top: Px(10), bottom: Px(10)));
     });
@@ -292,7 +312,9 @@ void main() {
       final painter = _painter(
         renderer,
         supportsPointExtents: false,
-        points: const [DataPoint(x: 0, dy: 0, data: {IDataPointExtent: ChartInsets(left: Px(20))})],
+        points: const [
+          DataPoint(x: 0, dy: 0, data: {IDataPointExtent: ChartInsets(left: Px(20))})
+        ],
       );
 
       painter.paint(_canvas(), const Size(100, 80));
@@ -309,12 +331,16 @@ void main() {
           _RecordingChartData(
             first,
             padding: const ChartInsets(left: Px(4)),
-            points: const [DataPoint(x: 0, dy: 0, data: {IDataPointExtent: ChartInsets(left: Px(3))})],
+            points: const [
+              DataPoint(x: 0, dy: 0, data: {IDataPointExtent: ChartInsets(left: Px(3))})
+            ],
           ),
           _RecordingChartData(
             second,
             padding: const ChartInsets(right: Px(5)),
-            points: const [DataPoint(x: 1, dy: 0, data: {IDataPointExtent: ChartInsets(right: Px(7))})],
+            points: const [
+              DataPoint(x: 1, dy: 0, data: {IDataPointExtent: ChartInsets(right: Px(7))})
+            ],
           ),
         ],
         defaultLayout: const RelativeLayout.normalized(),

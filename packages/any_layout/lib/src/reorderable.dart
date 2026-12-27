@@ -44,7 +44,12 @@ class ReorderableDragStartListener extends StatelessWidget {
       onPointerCancel: (event) => owner._finish(event.pointer, cancelled: true),
       child: RawGestureDetector(
         behavior: HitTestBehavior.opaque,
-        gestures: {EagerGestureRecognizer: GestureRecognizerFactoryWithHandlers<EagerGestureRecognizer>(() => EagerGestureRecognizer(allowedButtonsFilter: _primary), (_) {})},
+        gestures: {
+          EagerGestureRecognizer: GestureRecognizerFactoryWithHandlers<EagerGestureRecognizer>(
+            () => EagerGestureRecognizer(allowedButtonsFilter: _primary),
+            (_) {},
+          ),
+        },
         child: child,
       ),
     );
@@ -110,8 +115,28 @@ class ReorderableWrap extends _ReorderableCollection {
 
   @override
   Widget _layout(Key key, List<Widget> entries) => columns == null
-      ? layout.Wrap(key: key, spacing: spacing, runSpacing: runSpacing, gapBetween: gapBetween, crossAxisAlignment: crossAxisAlignment, textDirection: textDirection, textBaseline: textBaseline, clipBehavior: clipBehavior, children: entries)
-      : layout.Wrap.columns(key: key, columns: columns!, spacing: spacing, runSpacing: runSpacing, crossAxisAlignment: crossAxisAlignment, textDirection: textDirection, textBaseline: textBaseline, clipBehavior: clipBehavior, children: entries);
+      ? layout.Wrap(
+          key: key,
+          spacing: spacing,
+          runSpacing: runSpacing,
+          gapBetween: gapBetween,
+          crossAxisAlignment: crossAxisAlignment,
+          textDirection: textDirection,
+          textBaseline: textBaseline,
+          clipBehavior: clipBehavior,
+          children: entries,
+        )
+      : layout.Wrap.columns(
+          key: key,
+          columns: columns!,
+          spacing: spacing,
+          runSpacing: runSpacing,
+          crossAxisAlignment: crossAxisAlignment,
+          textDirection: textDirection,
+          textBaseline: textBaseline,
+          clipBehavior: clipBehavior,
+          children: entries,
+        );
 
   @override
   Widget _place(Widget slot, Widget source, Key key, Widget content) {
@@ -167,7 +192,11 @@ class ReorderableGrid extends _ReorderableCollection {
 
   @override
   Widget _layout(Key key, List<Widget> entries) {
-    if (flow != GridFlow.row) throw FlutterError('ReorderableGrid requires GridFlow.row. Dense and column flows can change the visual insertion order.');
+    if (flow != GridFlow.row) {
+      throw FlutterError(
+        'ReorderableGrid requires GridFlow.row. Dense and column flows can change the visual insertion order.',
+      );
+    }
     return layout.Grid(
       key: key,
       columns: columns,
@@ -262,7 +291,17 @@ class _ItemKey extends ValueKey<Key> {
 typedef _Target = ({int slot, LayoutRect bounds, LayoutRect cell, EdgeInsets padding});
 
 class _Drag {
-  _Drag(this.pointer, this.source, this.start, this.size, this.padding, this.overlayBox, Offset topLeft, Offset position) : origin = ValueNotifier(overlayBox.globalToLocal(topLeft)), anchor = position - topLeft;
+  _Drag(
+    this.pointer,
+    this.source,
+    this.start,
+    this.size,
+    this.padding,
+    this.overlayBox,
+    Offset topLeft,
+    Offset position,
+  ) : origin = ValueNotifier(overlayBox.globalToLocal(topLeft)),
+      anchor = position - topLeft;
   final int pointer, source, start;
   final Size size;
   final EdgeInsets padding;
@@ -311,8 +350,13 @@ class _CollectionState extends State<_ReorderableCollection> {
         ReorderableWrap(columns: final count?) => count > 0 && (slot is layout.Expanded || slot is layout.WrapItem),
         _ => false,
       };
-      if (slot != item && !valid || item.child is layout.GridPlacement || item.child is layout.WrapItem || item.child is layout.Expanded) {
-        throw FlutterError('Use GridPlacement around a ReorderableItem in ReorderableGrid, or WrapItem or Expanded in ReorderableWrap.columns.');
+      if (slot != item && !valid ||
+          item.child is layout.GridPlacement ||
+          item.child is layout.WrapItem ||
+          item.child is layout.Expanded) {
+        throw FlutterError(
+          'Use GridPlacement around a ReorderableItem in ReorderableGrid, or WrapItem or Expanded in ReorderableWrap.columns.',
+        );
       }
       _positions[i] = _order.length;
       _order.add(i);
@@ -320,7 +364,9 @@ class _CollectionState extends State<_ReorderableCollection> {
   }
 
   bool _sameSlots(_ReorderableCollection previous) {
-    if (previous.children.length != widget.children.length || !listEquals(_membership, widget.dragMembership)) return false;
+    if (previous.children.length != widget.children.length || !listEquals(_membership, widget.dragMembership)) {
+      return false;
+    }
     for (final (i, before) in previous.children.indexed) {
       final after = widget.children[i];
       if (_item(before)?.key != _item(after)?.key || before.key != after.key) return false;
@@ -371,11 +417,15 @@ class _CollectionState extends State<_ReorderableCollection> {
     for (final cell in placements) {
       if (!_positions.containsKey(cell.index)) continue;
       if (previous != null && (cell.row < previous.row || cell.row == previous.row && cell.column < previous.column)) {
-        throw FlutterError('ReorderableGrid requires movable cells in source order. Check the placement of child ${cell.index}.');
+        throw FlutterError(
+          'ReorderableGrid requires movable cells in source order. Check the placement of child ${cell.index}.',
+        );
       }
       for (var column = cell.column; column < cell.column + cell.columnSpan; column++) {
         if ((occupiedUntil[column] ?? 0) > cell.row) {
-          throw FlutterError('ReorderableGrid movable cells cannot overlap. Check the placement of child ${cell.index}.');
+          throw FlutterError(
+            'ReorderableGrid movable cells cannot overlap. Check the placement of child ${cell.index}.',
+          );
         }
         occupiedUntil[column] = cell.row + cell.rowSpan;
       }
@@ -387,16 +437,36 @@ class _CollectionState extends State<_ReorderableCollection> {
   Iterable<_Target> _targets(RenderLayoutBox box) sync* {
     final rtl = _direction == TextDirection.rtl;
     final p = widget.padding.resolve(_direction);
-    EdgeInsets edges(bool first, bool last, bool top, bool bottom) => EdgeInsets.only(left: (rtl ? last : first) ? p.left : 0, right: (rtl ? first : last) ? p.right : 0, top: top ? p.top : 0, bottom: bottom ? p.bottom : 0);
+    EdgeInsets edges(bool first, bool last, bool top, bool bottom) => EdgeInsets.only(
+      left: (rtl ? last : first) ? p.left : 0,
+      right: (rtl ? first : last) ? p.right : 0,
+      top: top ? p.top : 0,
+      bottom: bottom ? p.bottom : 0,
+    );
     if (widget is ReorderableGrid) {
       for (final cell in box.resolvedPlacements) {
-        yield (slot: cell.index, bounds: cell.bounds, cell: cell.cellBounds, padding: edges(cell.column == 1, cell.column + cell.columnSpan - 1 == box.resolvedColumns.length, cell.row == 1, cell.row + cell.rowSpan - 1 == box.resolvedRows.length));
+        yield (
+          slot: cell.index,
+          bounds: cell.bounds,
+          cell: cell.cellBounds,
+          padding: edges(
+            cell.column == 1,
+            cell.column + cell.columnSpan - 1 == box.resolvedColumns.length,
+            cell.row == 1,
+            cell.row + cell.rowSpan - 1 == box.resolvedRows.length,
+          ),
+        );
       }
     } else {
       final runs = box.resolvedRuns;
       for (final run in runs) {
         for (final item in run.children) {
-          yield (slot: item.index, bounds: item.bounds, cell: LayoutRect(item.bounds.x, run.bounds.y, item.bounds.width, run.bounds.height), padding: edges(item == run.children.first, item == run.children.last, run == runs.first, run == runs.last));
+          yield (
+            slot: item.index,
+            bounds: item.bounds,
+            cell: LayoutRect(item.bounds.x, run.bounds.y, item.bounds.width, run.bounds.height),
+            padding: edges(item == run.children.first, item == run.children.last, run == runs.first, run == runs.last),
+          );
         }
       }
     }
@@ -412,7 +482,16 @@ class _CollectionState extends State<_ReorderableCollection> {
     final rect = target.bounds;
     final origin = box.localToGlobal(Offset(rect.x, rect.y)) - target.padding.topLeft;
     final overlayBox = overlay.context.findRenderObject()! as RenderBox;
-    final drag = _Drag(event.pointer, slot, start, Size(rect.width, rect.height), target.padding, overlayBox, origin, event.position);
+    final drag = _Drag(
+      event.pointer,
+      slot,
+      start,
+      Size(rect.width, rect.height),
+      target.padding,
+      overlayBox,
+      origin,
+      event.position,
+    );
     drag.overlay = OverlayEntry(builder: (_) => _proxy(drag));
     overlay.insert(drag.overlay);
     setState(() => _drag = drag);
@@ -530,7 +609,10 @@ class _CollectionState extends State<_ReorderableCollection> {
   Widget build(BuildContext context) {
     final entries = [for (final (i, slot) in widget.children.indexed) _entry(i, slot)];
     return _HandleScope(
-      child: Padding(padding: entries.isEmpty ? EdgeInsets.zero : widget.padding.resolve(_direction), child: widget._layout(_layoutKey, entries)),
+      child: Padding(
+        padding: entries.isEmpty ? EdgeInsets.zero : widget.padding.resolve(_direction),
+        child: widget._layout(_layoutKey, entries),
+      ),
     );
   }
 }

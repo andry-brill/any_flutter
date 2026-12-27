@@ -41,15 +41,11 @@ class ShowcasePage extends StatelessWidget {
                                 children: [
                                   Text(
                                     'Treemap',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .headlineSmall
+                                    style: Theme.of(context).textTheme.headlineSmall
                                         ?.copyWith(fontWeight: FontWeight.w700),
                                   ),
                                   const SizedBox(height: 4),
-                                  const Text(
-                                    'Make room for the bigger picture.',
-                                  ),
+                                  const Text('Make room for the bigger picture.'),
                                 ],
                               ),
                               Wrap(
@@ -57,19 +53,11 @@ class ShowcasePage extends StatelessWidget {
                                 children: [
                                   TextButton.icon(
                                     onPressed: () async {
-                                      final uri = Uri.base.resolveUri(
-                                        store.location.uri,
-                                      );
-                                      await Clipboard.setData(
-                                        ClipboardData(text: '$uri'),
-                                      );
+                                      final uri = Uri.base.resolveUri(store.location.uri);
+                                      await Clipboard.setData(ClipboardData(text: '$uri'));
                                       if (context.mounted) {
                                         ScaffoldMessenger.of(context)
-                                            .showSnackBar(
-                                              const SnackBar(
-                                                content: Text('Link copied'),
-                                              ),
-                                            );
+                                            .showSnackBar(const SnackBar(content: Text('Link copied')));
                                       }
                                     },
                                     icon: const Icon(Icons.link, size: 18),
@@ -78,16 +66,12 @@ class ShowcasePage extends StatelessWidget {
                                   TextButton.icon(
                                     onPressed: () => showDialog<void>(
                                       context: context,
-                                      builder: (_) =>
-                                          SourceDialog(demo: s.demo),
+                                      builder: (_) => SourceDialog(demo: s.demo),
                                     ),
                                     icon: const Icon(Icons.code, size: 18),
                                     label: const Text('View code'),
                                   ),
-                                  TextButton(
-                                    onPressed: store.reset,
-                                    child: const Text('Reset all'),
-                                  ),
+                                  TextButton(onPressed: store.reset, child: const Text('Reset all')),
                                 ],
                               ),
                             ],
@@ -135,9 +119,7 @@ class ShowcasePage extends StatelessWidget {
                                 children: [
                                   const Text('Checks active'),
                                   TextButton(
-                                    onPressed: () => store.update(
-                                      s.copyWith(checks: const Checks()),
-                                    ),
+                                    onPressed: () => store.update(s.copyWith(checks: const Checks())),
                                     child: const Text('Clear checks'),
                                   ),
                                 ],
@@ -149,10 +131,7 @@ class ShowcasePage extends StatelessWidget {
                               children: [
                                 Expanded(child: _preview(s)),
                                 const SizedBox(width: 24),
-                                SizedBox(
-                                  width: 300,
-                                  child: DemoControls(store: store),
-                                ),
+                                SizedBox(width: 300, child: DemoControls(store: store)),
                               ],
                             )
                           else ...[
@@ -164,10 +143,7 @@ class ShowcasePage extends StatelessWidget {
                             ),
                           ],
                           const SizedBox(height: 20),
-                          Text(
-                            'any_treemap · Flutter',
-                            style: Theme.of(context).textTheme.labelSmall,
-                          ),
+                          Text('any_treemap · Flutter', style: Theme.of(context).textTheme.labelSmall),
                         ],
                       ),
                     ),
@@ -184,9 +160,7 @@ class ShowcasePage extends StatelessWidget {
     builder: (context, bounds) => Align(
       alignment: Alignment.topCenter,
       child: SizedBox(
-        width: settings.checks.narrow
-            ? math.min(320, bounds.maxWidth)
-            : bounds.maxWidth,
+        width: settings.checks.narrow ? math.min(320, bounds.maxWidth) : bounds.maxWidth,
         child: RepaintBoundary(
           key: const ValueKey('demo-image'),
           child: DemoCard(
@@ -220,12 +194,7 @@ class _SourceDialogState extends State<SourceDialog> {
           children: [
             Row(
               children: [
-                Expanded(
-                  child: Text(
-                    'Demo source',
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                ),
+                Expanded(child: Text('Demo source', style: Theme.of(context).textTheme.titleLarge)),
                 IconButton(
                   onPressed: () => Navigator.pop(context),
                   tooltip: 'Close source',
@@ -236,9 +205,7 @@ class _SourceDialogState extends State<SourceDialog> {
             const SizedBox(height: 8),
             const Align(
               alignment: AlignmentDirectional.centerStart,
-              child: Text(
-                'The actual composition and its helpers. Use Copy link to share your current settings.',
-              ),
+              child: Text('The actual composition and its helpers. Use Copy link to share your current settings.'),
             ),
             const SizedBox(height: 12),
             DropdownButton<String>(
@@ -271,9 +238,7 @@ class _SourceDialogState extends State<SourceDialog> {
                 future: _source,
                 builder: (context, snapshot) {
                   if (snapshot.hasError) {
-                    return const Text(
-                      'Source could not be loaded. See example/lib/showcase in the repository.',
-                    );
+                    return const Text('Source could not be loaded. See example/lib/showcase in the repository.');
                   }
                   if (!snapshot.hasData) {
                     return const Center(child: CircularProgressIndicator());
@@ -281,11 +246,7 @@ class _SourceDialogState extends State<SourceDialog> {
                   return SingleChildScrollView(
                     child: SelectableText(
                       snapshot.data!,
-                      style: const TextStyle(
-                        fontFamily: 'monospace',
-                        fontSize: 12,
-                        height: 1.6,
-                      ),
+                      style: const TextStyle(fontFamily: 'monospace', fontSize: 12, height: 1.6),
                     ),
                   );
                 },

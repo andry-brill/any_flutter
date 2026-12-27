@@ -29,7 +29,10 @@ void main() {
     expect(CompactFormatOptions.defaults.fallbackFormatter, same(defaultFallbackFormatter));
     const reset = CompactFormatOptions(fallbackFormatter: defaultFallbackFormatter);
     expect(reset.fallbackFormatter, same(defaultFallbackFormatter));
-    var options = CompactFormatOptions(format: CompactFormatDefinition(), fallbackFormatter: (context) => context.formatDecimal(context.input));
+    var options = CompactFormatOptions(
+      format: CompactFormatDefinition(),
+      fallbackFormatter: (context) => context.formatDecimal(context.input),
+    );
     expect(compactFormat(1234.56789, options: options), '1234.568');
     expect(compactFormat(1e-36, options: options.copyWith(fallbackFormatter: (_) => null)), '0');
     expect(compactFormat(1, options: options.copyWith(fallbackFormatter: (_) => '')), '');

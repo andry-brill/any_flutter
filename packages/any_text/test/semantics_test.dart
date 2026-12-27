@@ -33,7 +33,11 @@ void main() {
   });
 
   testWidgets('an accessible override survives changes of renderer', (tester) async {
-    const sample = text.Text(text.TextContent.plain('Payments received'), semanticsLabel: 'Paid', compacts: [text.TextContent.stretched(text.TextContent.plain('Total'), text.TextContent.plain('12'))]);
+    const sample = text.Text(
+      text.TextContent.plain('Payments received'),
+      semanticsLabel: 'Paid',
+      compacts: [text.TextContent.stretched(text.TextContent.plain('Total'), text.TextContent.plain('12'))],
+    );
     for (final width in [350.0, 90.0]) {
       await pumpText(tester, sample, width: width);
       expect(find.semantics.byLabel('Paid'), findsOne);

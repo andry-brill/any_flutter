@@ -62,8 +62,7 @@ final class TreemapPresentationState<K> {
   );
 
   /// Explicit omissions from the destination layout, never outgoing frames.
-  List<TreemapHiddenItem<K>> get hiddenItems =>
-      targetSnapshot?.hiddenItems ?? const [];
+  List<TreemapHiddenItem<K>> get hiddenItems => targetSnapshot?.hiddenItems ?? const [];
 
   final TreemapData<K> data;
   final List<TreemapValidationIssue<K>> issues;
@@ -87,15 +86,12 @@ final class TreemapPresentationState<K> {
   final Map<TreemapKey<K>, Set<TreemapVisualState>> states;
   final List<TreemapGeometryNode<K>> visibleLeafNodes;
 
-  Set<TreemapVisualState> statesFor(TreemapKey<K> key) =>
-      states[key] ?? const {};
-  TreemapNodeDetails<K>? get tooltipDetails =>
-      details[tooltipKey] ?? targetDetails[tooltipKey];
+  Set<TreemapVisualState> statesFor(TreemapKey<K> key) => states[key] ?? const {};
+  TreemapNodeDetails<K>? get tooltipDetails => details[tooltipKey] ?? targetDetails[tooltipKey];
 
   /// Resolves from cached source/target extrema. Memoization lives outside this
   /// immutable value and is shared across frames with the same domains.
-  TreemapColorScale resolveColorScale(TreemapColorScale scale) =>
-      _scaleResolutions[this]!.resolve(scale);
+  TreemapColorScale resolveColorScale(TreemapColorScale scale) => _scaleResolutions[this]!.resolve(scale);
 }
 
 /// Immutable interaction states available to presentation implementations.
@@ -103,8 +99,7 @@ enum TreemapVisualState { hovered, selected, focused, disabled }
 
 /// Supplies chart output and its command boundary to descendants. Publication
 /// changes this scope after the frame without notifying the controller.
-class TreemapPresentationScope<K>
-    extends InheritedNotifier<ValueListenable<TreemapPresentationState<K>>> {
+class TreemapPresentationScope<K> extends InheritedNotifier<ValueListenable<TreemapPresentationState<K>>> {
   const TreemapPresentationScope({
     super.key,
     required ValueListenable<TreemapPresentationState<K>> presentation,
@@ -115,24 +110,18 @@ class TreemapPresentationScope<K>
   final TreemapActions<K>? actions;
 
   static TreemapPresentationState<T>? maybeOf<T>(BuildContext context) =>
-      context
-          .dependOnInheritedWidgetOfExactType<TreemapPresentationScope<T>>()
-          ?.notifier
-          ?.value;
+      context.dependOnInheritedWidgetOfExactType<TreemapPresentationScope<T>>()?.notifier?.value;
 
   static TreemapPresentationState<T> of<T>(BuildContext context) {
     final state = maybeOf<T>(context);
     if (state == null) {
-      throw FlutterError(
-        'No TreemapPresentationScope<$T> found in this context.',
-      );
+      throw FlutterError('No TreemapPresentationScope<$T> found in this context.');
     }
     return state;
   }
 
-  static TreemapActions<T>? maybeActionsOf<T>(BuildContext context) => context
-      .dependOnInheritedWidgetOfExactType<TreemapPresentationScope<T>>()
-      ?.actions;
+  static TreemapActions<T>? maybeActionsOf<T>(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<TreemapPresentationScope<T>>()?.actions;
 
   static TreemapActions<T> actionsOf<T>(BuildContext context) {
     final actions = maybeActionsOf<T>(context);
@@ -152,9 +141,8 @@ final class TreemapPresentationProjector<K> {
   TreemapGeometrySnapshot<K>? _target;
   _ScaleResolution? _scales;
 
-  Map<TreemapKey<K>, TreemapNodeDetails<K>> detailsFor(
-    TreemapGeometrySnapshot<K> snapshot,
-  ) => _geometryFor(snapshot).details;
+  Map<TreemapKey<K>, TreemapNodeDetails<K>> detailsFor(TreemapGeometrySnapshot<K> snapshot) =>
+      _geometryFor(snapshot).details;
 
   TreemapPresentationState<K> project({
     required TreemapData<K> data,
@@ -187,22 +175,12 @@ final class TreemapPresentationProjector<K> {
     keyboardFocusedKey = visible(keyboardFocusedKey);
     tooltipKey = visible(tooltipKey);
     final selection = Set<TreemapKey<K>>.unmodifiable(
-      selectedEntries.where(
-        (key) =>
-            !key.isSource || (tree?.nodes.containsKey(key.sourceKey) ?? false),
-      ),
+      selectedEntries.where((key) => !key.isSource || (tree?.nodes.containsKey(key.sourceKey) ?? false)),
     );
-    if (_scales == null ||
-        !identical(tree, _tree) ||
-        !identical(target, _target)) {
+    if (_scales == null || !identical(tree, _tree) || !identical(target, _target)) {
       final global = tree?.globalColorDomain;
-      final visible = _extents(
-        target?.visibleNodes.map((node) => node.node?.color ?? node.weight) ??
-            const [],
-      );
-      if (_scales == null ||
-          _scales!.global != global ||
-          _scales!.visible != visible) {
+      final visible = _extents(target?.visibleNodes.map((node) => node.node?.color ?? node.weight) ?? const []);
+      if (_scales == null || _scales!.global != global || _scales!.visible != visible) {
         _scales = _ScaleResolution(global, visible);
       }
       _tree = tree;
@@ -214,21 +192,12 @@ final class TreemapPresentationProjector<K> {
             ? target!.path
             : [
                 if (tree != null)
-                  TreemapPathEntry(
-                    key: TreemapKey<K>.source(tree.root.key),
-                    label: tree.root.label,
-                    depth: 0,
-                  ),
+                  TreemapPathEntry(key: TreemapKey<K>.source(tree.root.key), label: tree.root.label, depth: 0),
               ]);
     final hover = targetView.details[hoveredKey];
-    final effectiveFocus =
-        focusKey ??
-        target?.focusKey ??
-        (tree == null ? null : TreemapKey<K>.source(tree.root.key));
+    final effectiveFocus = focusKey ?? target?.focusKey ?? (tree == null ? null : TreemapKey<K>.source(tree.root.key));
     final issues = [
-      ...effectiveFocus?.isAggregate == true
-          ? data.issues
-          : data.issuesAt(effectiveFocus?.sourceKey),
+      ...effectiveFocus?.isAggregate == true ? data.issues : data.issuesAt(effectiveFocus?.sourceKey),
       if (!data.hasSevereIssues &&
           target != null &&
           !target.viewport.isEmpty &&
@@ -243,12 +212,8 @@ final class TreemapPresentationProjector<K> {
               'change the node strategy, or navigate to another view.',
         ),
     ];
-    final defaultStates = interactionEnabled
-        ? const <TreemapVisualState>{}
-        : const {TreemapVisualState.disabled};
-    final states = {
-      for (final key in frameView.details.keys) key: defaultStates,
-    };
+    final defaultStates = interactionEnabled ? const <TreemapVisualState>{} : const {TreemapVisualState.disabled};
+    final states = {for (final key in frameView.details.keys) key: defaultStates};
     for (final key in {...selection, ?hoveredKey, ?keyboardFocusedKey}) {
       if (!states.containsKey(key)) continue;
       states[key] = Set.unmodifiable({
@@ -283,29 +248,19 @@ final class TreemapPresentationProjector<K> {
 
   _GeometryView<K> _geometryFor(TreemapGeometrySnapshot<K>? snapshot) {
     if (snapshot == null) return _GeometryView<K>.empty();
-    return (_geometryViews[snapshot] ??= _GeometryView<K>(snapshot))
-        as _GeometryView<K>;
+    return (_geometryViews[snapshot] ??= _GeometryView<K>(snapshot)) as _GeometryView<K>;
   }
 }
 
 final class _GeometryView<K> {
-  _GeometryView.empty()
-    : details = const {},
-      leaves = const [],
-      visibleKeys = const {};
+  _GeometryView.empty() : details = const {}, leaves = const [], visibleKeys = const {};
 
   _GeometryView(TreemapGeometrySnapshot<K> snapshot) {
     List<TreemapPathEntry<K>> pathFor(TreemapGeometryNode<K> node) {
       final suffix = <TreemapPathEntry<K>>[];
       TreemapGeometryNode<K>? cursor = node;
       while (cursor != null) {
-        suffix.add(
-          TreemapPathEntry(
-            key: cursor.key,
-            label: cursor.label,
-            depth: cursor.depth,
-          ),
-        );
+        suffix.add(TreemapPathEntry(key: cursor.key, label: cursor.label, depth: cursor.depth));
         cursor = snapshot.index[cursor.parentKey];
       }
       final result = <TreemapPathEntry<K>>[...snapshot.path];
@@ -318,17 +273,12 @@ final class _GeometryView<K> {
 
     details = Map.unmodifiable({
       for (final node in snapshot.nodes)
-        node.key: TreemapNodeDetails.withLazyPath(
-          geometry: node,
-          resolvePath: () => pathFor(node),
-        ),
+        node.key: TreemapNodeDetails.withLazyPath(geometry: node, resolvePath: () => pathFor(node)),
     });
     final visible = snapshot.visibleNodes.toList(growable: false);
     visibleKeys = Set.unmodifiable(visible.map((node) => node.key));
     final parents = visible.map((node) => node.parentKey).toSet();
-    leaves = List.unmodifiable(
-      visible.where((node) => !parents.contains(node.key)),
-    );
+    leaves = List.unmodifiable(visible.where((node) => !parents.contains(node.key)));
   }
 
   late final Map<TreemapKey<K>, TreemapNodeDetails<K>> details;
@@ -342,20 +292,15 @@ final class _ScaleResolution {
   final (double, double)? visible;
   final Map<TreemapColorScale, TreemapColorScale> _cache = HashMap.identity();
 
-  TreemapColorScale resolve(TreemapColorScale scale) => _cache.putIfAbsent(
-    scale,
-    () {
-      final scope = switch (scale) {
-        TreemapInterpolatedColorScale(:final domainScope) => domainScope,
-        TreemapSaturationColorScale(:final domainScope) => domainScope,
-        _ => TreemapColorDomainScope.global,
-      };
-      final domain = scope == TreemapColorDomainScope.global ? global : visible;
-      return scale.resolveDomain(
-        domain == null ? const [] : [domain.$1, domain.$2],
-      );
-    },
-  );
+  TreemapColorScale resolve(TreemapColorScale scale) => _cache.putIfAbsent(scale, () {
+    final scope = switch (scale) {
+      TreemapInterpolatedColorScale(:final domainScope) => domainScope,
+      TreemapSaturationColorScale(:final domainScope) => domainScope,
+      _ => TreemapColorDomainScope.global,
+    };
+    final domain = scope == TreemapColorDomainScope.global ? global : visible;
+    return scale.resolveDomain(domain == null ? const [] : [domain.$1, domain.$2]);
+  });
 }
 
 (double, double)? _extents(Iterable<Object?> values) {

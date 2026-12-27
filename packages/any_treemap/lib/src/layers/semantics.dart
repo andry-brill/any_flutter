@@ -11,24 +11,19 @@ import '../presentation/contracts.dart';
 /// hierarchy hint, interaction state, and activation actions. The resolvers
 /// allow applications to customize or localize the spoken text.
 final class TreemapSemantics<K> implements TreemapSemanticsLayer<K> {
-  const TreemapSemantics({
-    this.labelResolver,
-    this.valueResolver,
-    this.hintResolver,
-  });
+  const TreemapSemantics({this.labelResolver, this.valueResolver, this.hintResolver});
 
   final String Function(TreemapNodeDetails<K> details)? labelResolver;
   final String Function(TreemapNodeDetails<K> details)? valueResolver;
   final String Function(TreemapNodeDetails<K> details)? hintResolver;
 
   @override
-  Widget build(BuildContext context, TreemapVisualContext<K> visual) =>
-      CustomPaint(
-        painter: TreemapSemanticsPainter<K>(
-          visual: visual,
-          labelResolver: labelResolver,
-          valueResolver: valueResolver,
-          hintResolver: hintResolver,
-        ),
-      );
+  Widget build(BuildContext context, TreemapVisualContext<K> visual) => CustomPaint(
+    painter: TreemapSemanticsPainter<K>(
+      visual: visual,
+      labelResolver: labelResolver,
+      valueResolver: valueResolver,
+      hintResolver: hintResolver,
+    ),
+  );
 }

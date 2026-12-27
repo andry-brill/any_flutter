@@ -14,22 +14,25 @@ class _Edit extends text.TextModifier {
 }
 
 void main() {
-  test('higher priorities run first and ties keep declaration order without deduplicating or sorting the caller list', () {
-    final events = <String>[];
-    final repeated = _Edit((v) => events.add('repeat'));
-    final modifiers = List<text.TextModifier>.unmodifiable([
-      _Edit((v) => events.add('style'), priority: text.ModifierPriority.styling),
-      _Edit((v) => events.add('font'), priority: text.ModifierPriority.typography),
-      repeated,
-      _Edit((v) => events.add(v.text), priority: 1),
-      _Edit((v) => events.add('middle')),
-      repeated,
-      _Edit((v) => events.add('last'), priority: -1),
-      text.WhitespaceModifier.collapse,
-    ]);
-    text.ModifierText.run(['a\n  b'], modifiers);
-    expect(events, ['a b', 'repeat', 'middle', 'repeat', 'last', 'font', 'style']);
-  });
+  test(
+    'higher priorities run first and ties keep declaration order without deduplicating or sorting the caller list',
+    () {
+      final events = <String>[];
+      final repeated = _Edit((v) => events.add('repeat'));
+      final modifiers = List<text.TextModifier>.unmodifiable([
+        _Edit((v) => events.add('style'), priority: text.ModifierPriority.styling),
+        _Edit((v) => events.add('font'), priority: text.ModifierPriority.typography),
+        repeated,
+        _Edit((v) => events.add(v.text), priority: 1),
+        _Edit((v) => events.add('middle')),
+        repeated,
+        _Edit((v) => events.add('last'), priority: -1),
+        text.WhitespaceModifier.collapse,
+      ]);
+      text.ModifierText.run(['a\n  b'], modifiers);
+      expect(events, ['a b', 'repeat', 'middle', 'repeat', 'last', 'font', 'style']);
+    },
+  );
 
   test('the final explicit whitespace choice runs once at its declared priority and position', () {
     final seen = <String>[];
@@ -149,9 +152,12 @@ void main() {
     expect(calls, ['AB', 'c']);
   });
 
-  testWidgets('required modifiers compose from widget through pair to label even with a local empty list', (tester) async {
+  testWidgets('required modifiers compose from widget through pair to label even with a local empty list', (
+    tester,
+  ) async {
     final events = <String>[];
-    _Edit record(String source) => _Edit((value) => events.add('$source ${value.text}'), priority: text.ModifierPriority.styling);
+    _Edit record(String source) =>
+        _Edit((value) => events.add('$source ${value.text}'), priority: text.ModifierPriority.styling);
     await pumpText(
       tester,
       text.Text(
@@ -167,7 +173,9 @@ void main() {
     expect(events, ['widget a', 'pair a', 'plain a', 'widget b', 'pair b', 'rich b', 'user b']);
   });
 
-  testWidgets('a preserved endpoint keeps its whitespace, protected glyph and speech when the other changes late', (tester) async {
+  testWidgets('a preserved endpoint keeps its whitespace, protected glyph and speech when the other changes late', (
+    tester,
+  ) async {
     await pumpText(
       tester,
       const text.Text(

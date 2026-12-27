@@ -31,36 +31,25 @@ const _long = TimeAgoFormatLabels(
     second: TimeAgoRelativeUnitLabels(
         current: 'no',
         past: TimeAgoPluralLabels.same('for {0} sekund sidan'),
-        future:
-            TimeAgoPluralLabels(one: 'om {0} sekund', other: 'om {0} sekund')),
+        future: TimeAgoPluralLabels(one: 'om {0} sekund', other: 'om {0} sekund')),
     minute: TimeAgoRelativeUnitLabels.same(
-        current: 'dette minuttet',
-        past: 'for {0} minutt sidan',
-        future: 'om {0} minutt'),
+        current: 'dette minuttet', past: 'for {0} minutt sidan', future: 'om {0} minutt'),
     hour: TimeAgoRelativeUnitLabels(
         current: 'denne timen',
-        past: TimeAgoPluralLabels(
-            one: 'for {0} time sidan', other: 'for {0} timar sidan'),
+        past: TimeAgoPluralLabels(one: 'for {0} time sidan', other: 'for {0} timar sidan'),
         future: TimeAgoPluralLabels(one: 'om {0} time', other: 'om {0} timar')),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'i dag', past: 'for {0} døgn sidan', future: 'om {0} døgn'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'i dag', past: 'for {0} døgn sidan', future: 'om {0} døgn'),
     week: TimeAgoRelativeUnitLabels(
         current: 'denne veka',
-        past: TimeAgoPluralLabels(
-            one: 'for {0} veke sidan', other: 'for {0} veker sidan'),
+        past: TimeAgoPluralLabels(one: 'for {0} veke sidan', other: 'for {0} veker sidan'),
         future: TimeAgoPluralLabels(one: 'om {0} veke', other: 'om {0} veker')),
     month: TimeAgoRelativeUnitLabels(
         current: 'denne månaden',
-        past: TimeAgoPluralLabels(
-            one: 'for {0} månad sidan', other: 'for {0} månadar sidan'),
-        future:
-            TimeAgoPluralLabels(one: 'om {0} månad', other: 'om {0} månadar')),
+        past: TimeAgoPluralLabels(one: 'for {0} månad sidan', other: 'for {0} månadar sidan'),
+        future: TimeAgoPluralLabels(one: 'om {0} månad', other: 'om {0} månadar')),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'dette kvartalet',
-        past: 'for {0} kvartal sidan',
-        future: 'om {0} kvartal'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'i år', past: 'for {0} år sidan', future: 'om {0} år'),
+        current: 'dette kvartalet', past: 'for {0} kvartal sidan', future: 'om {0} kvartal'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'i år', past: 'for {0} år sidan', future: 'om {0} år'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels(one: '{0} sekund', other: '{0} sekund'),
@@ -86,24 +75,14 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'no', past: 'for {0} sek sidan', future: 'om {0} sek'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'dette minuttet',
-        past: 'for {0} min sidan',
-        future: 'om {0} min'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'denne timen', past: 'for {0} t sidan', future: 'om {0} t'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'i dag', past: 'for {0} d. sidan', future: 'om {0} d.'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'denne veka', past: 'for {0} v. sidan', future: 'om {0} v.'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'denne md.', past: 'for {0} md. sidan', future: 'om {0} md.'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'dette kv.', past: 'for {0} kv. sidan', future: 'om {0} kv.'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'i år', past: 'for {0} år sidan', future: 'om {0} år'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'no', past: 'for {0} sek sidan', future: 'om {0} sek'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'dette minuttet', past: 'for {0} min sidan', future: 'om {0} min'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'denne timen', past: 'for {0} t sidan', future: 'om {0} t'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'i dag', past: 'for {0} d. sidan', future: 'om {0} d.'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'denne veka', past: 'for {0} v. sidan', future: 'om {0} v.'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'denne md.', past: 'for {0} md. sidan', future: 'om {0} md.'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'dette kv.', past: 'for {0} kv. sidan', future: 'om {0} kv.'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'i år', past: 'for {0} år sidan', future: 'om {0} år'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} sek'),
@@ -133,20 +112,13 @@ const _narrow = TimeAgoFormatLabels(
         current: 'no',
         past: TimeAgoPluralLabels(one: '–{0} s', other: '–{0} s'),
         future: TimeAgoPluralLabels.same('+{0} s')),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'dette minuttet', past: '–{0} min', future: '+{0} min'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'denne timen', past: '–{0} t', future: '+{0} t'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'i dag', past: '–{0} d.', future: '+{0} d.'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'denne veka', past: 'for {0} v. sidan', future: 'om {0} v.'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'denne md.', past: '–{0} md.', future: '+{0} md.'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'dette kv.', past: '–{0} kv.', future: '+{0} kv.'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'i år', past: 'for {0} år sidan', future: 'om {0} år'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'dette minuttet', past: '–{0} min', future: '+{0} min'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'denne timen', past: '–{0} t', future: '+{0} t'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'i dag', past: '–{0} d.', future: '+{0} d.'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'denne veka', past: 'for {0} v. sidan', future: 'om {0} v.'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'denne md.', past: '–{0} md.', future: '+{0} md.'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'dette kv.', past: '–{0} kv.', future: '+{0} kv.'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'i år', past: 'for {0} år sidan', future: 'om {0} år'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels(one: '{0} s', other: '{0} s'),

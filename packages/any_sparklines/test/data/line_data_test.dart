@@ -6,8 +6,7 @@ void main() {
   const points = [DataPoint(x: 1.0, y: 2.0, dy: 0.0)];
 
   group('LineData scatter mode', () {
-    test('given: built-in connected line types, should: require two points',
-        () {
+    test('given: built-in connected line types, should: require two points', () {
       const lineTypes = <ILineTypeData>[
         LinearLineData(),
         SteppedLineData(),
@@ -20,9 +19,7 @@ void main() {
       }
     });
 
-    test(
-        'given: regular and scatter constructors, should: select their line type',
-        () {
+    test('given: regular and scatter constructors, should: select their line type', () {
       const line = LineData(line: points);
       const scatter = LineData.scatter(points: points);
 
@@ -39,9 +36,7 @@ void main() {
       expect(scatter.line, same(points));
     });
 
-    test(
-        'given: scatter data, should: preserve its type and dormant line styles through copyWith',
-        () {
+    test('given: scatter data, should: preserve its type and dormant line styles through copyWith', () {
       const scatter = LineData.scatter(points: points);
       final copied = scatter.copyWith(
         thickness: const ThicknessData(size: Px(4.0), color: Color(0xFFF44336)),
@@ -50,14 +45,11 @@ void main() {
 
       expect(copied.lineType, isA<ScatterLineData>());
       expect(copied.lineType.drawLine, isFalse);
-      expect(copied.thickness,
-          equals(const ThicknessData(size: Px(4.0), color: Color(0xFFF44336))));
+      expect(copied.thickness, equals(const ThicknessData(size: Px(4.0), color: Color(0xFFF44336))));
       expect(copied.areaColor, equals(const Color(0xFF2196F3)));
     });
 
-    test(
-        'given: scatter data copied with a connected line type, should: become a line',
-        () {
+    test('given: scatter data copied with a connected line type, should: become a line', () {
       const scatter = LineData.scatter(points: points);
       final copied = scatter.copyWith(lineType: const CurvedLineData());
 
@@ -66,9 +58,7 @@ void main() {
       expect(copied.lineType.minPoints, equals(2));
     });
 
-    test(
-        'given: matching line and scatter data, should: repaint when mode changes',
-        () {
+    test('given: matching line and scatter data, should: repaint when mode changes', () {
       const line = LineData(line: points);
       const scatter = LineData.scatter(points: points);
 
@@ -76,9 +66,7 @@ void main() {
       expect(scatter.shouldRepaint(line), isTrue);
     });
 
-    test(
-        'given: interpolation between line and scatter data, should: adopt destination type',
-        () {
+    test('given: interpolation between line and scatter data, should: adopt destination type', () {
       const line = LineData(line: points);
       const scatter = LineData.scatter(points: points);
 

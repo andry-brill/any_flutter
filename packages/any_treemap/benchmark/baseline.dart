@@ -11,10 +11,7 @@ TreemapNormalizedTree<int> benchmarkTree(int size, {int revision = 0}) =>
 
 TreemapNode<int> flatFixture(int size, {int revision = 0}) => TreemapNode(
   key: -1,
-  children: [
-    for (var i = 0; i < size; i++)
-      TreemapNode(key: i, weight: ((i * 17 + revision) % 97 + 1).toDouble()),
-  ],
+  children: [for (var i = 0; i < size; i++) TreemapNode(key: i, weight: ((i * 17 + revision) % 97 + 1).toDouble())],
 );
 
 T percentile<T extends num>(List<T> samples, double fraction) {
@@ -49,12 +46,7 @@ Workload workload(String stage) {
   }
   if (stage == 'readable-500') {
     final tree = TreemapNormalizer.normalize(
-      TreemapNode<int>(
-        key: -1,
-        children: [
-          for (var i = 0; i < 500; i++) TreemapNode(key: i, weight: 1),
-        ],
-      ),
+      TreemapNode<int>(key: -1, children: [for (var i = 0; i < 500; i++) TreemapNode(key: i, weight: 1)]),
     );
     return (_) {
       engine.layout(
@@ -63,27 +55,16 @@ Workload workload(String stage) {
         config: const TreemapLayoutConfig<int>(
           minimumWidth: 12,
           nodeStrategy: TreemapNodeStrategy.readable(),
-          policy: TreemapLayoutPolicy(
-            rootRule: TreemapLayoutRule(strategy: TreemapLayoutStrategy.dice()),
-          ),
+          policy: TreemapLayoutPolicy(rootRule: TreemapLayoutRule(strategy: TreemapLayoutStrategy.dice())),
         ),
       );
     };
   }
   if (stage == 'raw-layout-10000') {
     final items = flatFixture(10000).children.indexed.map(
-      (e) => TreemapLayoutItem(
-        key: TreemapKey.source(e.$2.key),
-        node: e.$2,
-        weight: e.$2.weight,
-        sourceIndex: e.$1,
-      ),
+      (e) => TreemapLayoutItem(key: TreemapKey.source(e.$2.key), node: e.$2, weight: e.$2.weight, sourceIndex: e.$1),
     );
-    final input = TreemapStrategyInput(
-      items: items,
-      bounds: viewport,
-      childDepth: 1,
-    );
+    final input = TreemapStrategyInput(items: items, bounds: viewport, childDepth: 1);
     const strategy = TreemapLayoutStrategy<int>.squarified();
     return (_) {
       strategy.layout(input);
@@ -100,11 +81,7 @@ Workload workload(String stage) {
   }
   if (stage == 'interpolation-1000x30') {
     final from = engine.layout(tree: benchmarkTree(1000), viewport: viewport);
-    final to = engine.layout(
-      tree: benchmarkTree(1000, revision: 1),
-      viewport: viewport,
-      previous: from,
-    );
+    final to = engine.layout(tree: benchmarkTree(1000, revision: 1), viewport: viewport, previous: from);
     return (_) {
       for (var frame = 0; frame < 30; frame++) {
         TreemapGeometryTransition.lerp(from, to, frame / 29);
@@ -134,23 +111,11 @@ Map<String, Object> quality({bool perItem = false}) {
         final engine = TreemapLayoutEngine<int>();
         final config = TreemapLayoutConfig<int>(
           policy: TreemapLayoutPolicy(
-            rootRule: TreemapLayoutRule(
-              strategy: algorithm.value,
-              direction: TreemapLayoutDirection.topRight,
-            ),
+            rootRule: TreemapLayoutRule(strategy: algorithm.value, direction: TreemapLayoutDirection.topRight),
           ),
         );
-        final first = engine.layout(
-          tree: tree,
-          viewport: viewport,
-          config: config,
-        );
-        final next = engine.layout(
-          tree: tree,
-          viewport: viewport,
-          config: config,
-          previous: first,
-        );
+        final first = engine.layout(tree: tree, viewport: viewport, config: config);
+        final next = engine.layout(tree: tree, viewport: viewport, config: config, previous: first);
         final updated = engine.layout(
           tree: benchmarkTree(256, revision: 1),
           viewport: viewport,
@@ -162,16 +127,10 @@ Map<String, Object> quality({bool perItem = false}) {
         double error = 0, movement = 0;
         for (final item in next.nodes) {
           final b = item.bounds, a = first.index[item.key]!.bounds;
-          error = math.max(
-            error,
-            (b.area / viewport.area - item.weight / tree.totals[-1]!).abs(),
-          );
+          error = math.max(error, (b.area / viewport.area - item.weight / tree.totals[-1]!).abs());
           movement = math.max(
             movement,
-            math.sqrt(
-              math.pow(b.centerX - a.centerX, 2) +
-                  math.pow(b.centerY - a.centerY, 2),
-            ),
+            math.sqrt(math.pow(b.centerX - a.centerX, 2) + math.pow(b.centerY - a.centerY, 2)),
           );
           if (perItem) {
             final changed = updated.index[item.key]!.bounds;
@@ -179,14 +138,8 @@ Map<String, Object> quality({bool perItem = false}) {
               item.key.sourceKey!,
               (b.area / viewport.area - item.weight / tree.totals[-1]!).abs(),
               b.isEmpty ? 0 : math.max(b.width / b.height, b.height / b.width),
-              math.sqrt(
-                math.pow(b.centerX - a.centerX, 2) +
-                    math.pow(b.centerY - a.centerY, 2),
-              ),
-              math.sqrt(
-                math.pow(b.centerX - changed.centerX, 2) +
-                    math.pow(b.centerY - changed.centerY, 2),
-              ),
+              math.sqrt(math.pow(b.centerX - a.centerX, 2) + math.pow(b.centerY - a.centerY, 2)),
+              math.sqrt(math.pow(b.centerX - changed.centerX, 2) + math.pow(b.centerY - changed.centerY, 2)),
             ]);
           }
           if (!b.isEmpty) {
@@ -208,13 +161,7 @@ Future<void> runBaseline(List<String> args) async {
   if (args.contains('--quality')) {
     stdout.writeln(
       jsonEncode({
-        'columns': [
-          'key',
-          'absolute_area_share_error',
-          'aspect_ratio',
-          'unchanged_movement_px',
-          'updated_movement_px',
-        ],
+        'columns': ['key', 'absolute_area_share_error', 'aspect_ratio', 'unchanged_movement_px', 'updated_movement_px'],
         'strategies': quality(perItem: true),
       }),
     );
@@ -262,19 +209,14 @@ Future<void> runBaseline(List<String> args) async {
     const JsonEncoder.withIndent('  ').convert({
       'dart': Platform.version,
       'os': Platform.operatingSystemVersion,
-      'hardware':
-          Platform.environment['PROCESSOR_IDENTIFIER'] ??
-          Platform.localHostname,
+      'hardware': Platform.environment['PROCESSOR_IDENTIFIER'] ?? Platform.localHostname,
       'cpus': Platform.numberOfProcessors,
       'mode': compiled ? 'AOT' : 'JIT',
       'viewport': [1600, 900],
       'fixtures': {
-        'flat':
-            'Source-order leaves with weights (index * 17 + revision) % 97 + 1',
-        'readable-500':
-            '500 equal siblings, Dice, 400 by 200, minimum width 12',
-        'interpolation-1000x30':
-            '30 frames between two revisions of 1000 stable keys',
+        'flat': 'Source-order leaves with weights (index * 17 + revision) % 97 + 1',
+        'readable-500': '500 equal siblings, Dice, 400 by 200, minimum width 12',
+        'interpolation-1000x30': '30 frames between two revisions of 1000 stable keys',
       },
       'warmups': 10,
       'runs': 50,

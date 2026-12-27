@@ -11,7 +11,9 @@ void checkFields(XmlElement e, Set<String> fields) {
 }
 
 void compare(String node, String axis, double actual, double expected) {
-  if (!actual.isFinite || (actual - expected).abs() > 1e-5) throw StateError('$node $axis expected $expected, actual $actual');
+  if (!actual.isFinite || (actual - expected).abs() > 1e-5) {
+    throw StateError('$node $axis expected $expected, actual $actual');
+  }
 }
 
 List<Track> tracks(String? text) {
@@ -28,14 +30,18 @@ List<Track> tracks(String? text) {
       };
     }
     if (s == 'auto') return const Track.auto();
-    return s.endsWith('fr') ? Track.fr(double.parse(s.substring(0, s.length - 2))) : Track.px(double.parse(s.replaceAll('px', '')));
+    return s.endsWith('fr')
+        ? Track.fr(double.parse(s.substring(0, s.length - 2)))
+        : Track.px(double.parse(s.replaceAll('px', '')));
   }).toList();
 }
 
 void runCase(XmlElement test) {
   checkFields(test, {'name', 'use-rounding'});
   final viewport = test.getElement('viewport')!;
-  if (viewport.getAttribute('width') != 'max-content' || viewport.getAttribute('height') != 'max-content') throw UnsupportedError('Viewport');
+  if (viewport.getAttribute('width') != 'max-content' || viewport.getAttribute('height') != 'max-content') {
+    throw UnsupportedError('Viewport');
+  }
   final tree = LayoutTree();
   Object read(XmlElement e, bool root) {
     checkFields(e, {
@@ -86,9 +92,18 @@ void runCase(XmlElement test) {
     final column = a('flex-direction')?.startsWith('column') ?? false;
     final rowGap = dim('row-gap').resolve(null) ?? 0.0, colGap = dim('column-gap').resolve(null) ?? 0.0;
     final dir = a('direction') == 'rtl' ? FlowDirection.rtl : FlowDirection.ltr;
-    Edges edges(String key) => Edges(start: dim('$key-${dir == FlowDirection.ltr ? 'left' : 'right'}'), end: dim('$key-${dir == FlowDirection.ltr ? 'right' : 'left'}'), top: dim('$key-top'), bottom: dim('$key-bottom'));
+    Edges edges(String key) => Edges(
+      start: dim('$key-${dir == FlowDirection.ltr ? 'left' : 'right'}'),
+      end: dim('$key-${dir == FlowDirection.ltr ? 'right' : 'left'}'),
+      top: dim('$key-top'),
+      bottom: dim('$key-bottom'),
+    );
     final style = NodeStyle(
-      flex: FlexChild(basis: dim('flex-basis'), grow: double.parse(a('flex-grow') ?? '0'), shrink: double.parse(a('flex-shrink') ?? '1')),
+      flex: FlexChild(
+        basis: dim('flex-basis'),
+        grow: double.parse(a('flex-grow') ?? '0'),
+        shrink: double.parse(a('flex-shrink') ?? '1'),
+      ),
       width: dim('width'),
       height: dim('height'),
       minWidth: dim('min-width'),
@@ -175,7 +190,10 @@ void runCase(XmlElement test) {
 
 void main() {
   test('mismatch identifies node, axis and both numbers', () {
-    expect(() => compare('root/2', 'x', 1.25, 2.5), throwsA(predicate((e) => e.toString().contains('root/2 x expected 2.5, actual 1.25'))));
+    expect(
+      () => compare('root/2', 'x', 1.25, 2.5),
+      throwsA(predicate((e) => e.toString().contains('root/2 x expected 2.5, actual 1.25'))),
+    );
   });
   for (final source in fixtures) {
     final xml = XmlDocument.parse(source).rootElement;

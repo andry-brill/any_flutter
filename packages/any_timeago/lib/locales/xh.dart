@@ -27,22 +27,14 @@ const _localeName = 'xh';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'ngoku', past: '-{0} s', future: '+{0} s'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'ngalo mzuzu', past: '-{0} min', future: '+{0} min'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'ngale yure', past: '-{0} h', future: '+{0} h'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'namhlanje', past: '-{0} d', future: '+{0} d'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'ku;e veki', past: '-{0} w', future: '+{0} w'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'kule nyanga', past: '-{0} m', future: '+{0} m'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'ikota esikuyo', past: '-{0} Q', future: '+{0} Q'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'kulo nyaka', past: '-{0} y', future: '+{0} y'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'ngoku', past: '-{0} s', future: '+{0} s'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'ngalo mzuzu', past: '-{0} min', future: '+{0} min'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'ngale yure', past: '-{0} h', future: '+{0} h'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'namhlanje', past: '-{0} d', future: '+{0} d'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'ku;e veki', past: '-{0} w', future: '+{0} w'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'kule nyanga', past: '-{0} m', future: '+{0} m'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'ikota esikuyo', past: '-{0} Q', future: '+{0} Q'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'kulo nyaka', past: '-{0} y', future: '+{0} y'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} s'),
@@ -68,22 +60,14 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'ngoku', past: '-{0} s', future: '+{0} s'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'ngalo mzuzu', past: '-{0} min', future: '+{0} min'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'ngale yure', past: '-{0} h', future: '+{0} h'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'namhlanje', past: '-{0} d', future: '+{0} d'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'kule vek.', past: '-{0} w', future: '+{0} w'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'kule nya.', past: '-{0} m', future: '+{0} m'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'ikota esikuyo', past: '-{0} Q', future: '+{0} Q'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'kulo nyak.', past: '-{0} y', future: '+{0} y'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'ngoku', past: '-{0} s', future: '+{0} s'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'ngalo mzuzu', past: '-{0} min', future: '+{0} min'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'ngale yure', past: '-{0} h', future: '+{0} h'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'namhlanje', past: '-{0} d', future: '+{0} d'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'kule vek.', past: '-{0} w', future: '+{0} w'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'kule nya.', past: '-{0} m', future: '+{0} m'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'ikota esikuyo', past: '-{0} Q', future: '+{0} Q'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'kulo nyak.', past: '-{0} y', future: '+{0} y'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} s'),

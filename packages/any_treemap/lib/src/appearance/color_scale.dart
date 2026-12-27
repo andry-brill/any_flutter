@@ -14,13 +14,7 @@ enum TreemapColorDomainScope {
 
 /// Describes one discrete value, range, or stop exposed by a color scale.
 final class TreemapLegendEntry {
-  const TreemapLegendEntry({
-    required this.label,
-    required this.color,
-    this.value,
-    this.minimum,
-    this.maximum,
-  });
+  const TreemapLegendEntry({required this.label, required this.color, this.value, this.minimum, this.maximum});
 
   final String label;
   final Color color;
@@ -43,13 +37,10 @@ abstract class TreemapColorScale {
     List<Color> colors, {
     List<String> labels = const [],
     required Color fallback,
-  }) =>
-      TreemapCategoricalColorScale(colors, labels: labels, fallback: fallback);
+  }) => TreemapCategoricalColorScale(colors, labels: labels, fallback: fallback);
 
-  factory TreemapColorScale.numericRange(
-    List<TreemapNumericColorRange> ranges, {
-    required Color fallback,
-  }) => TreemapNumericRangeColorScale(ranges, fallback: fallback);
+  factory TreemapColorScale.numericRange(List<TreemapNumericColorRange> ranges, {required Color fallback}) =>
+      TreemapNumericRangeColorScale(ranges, fallback: fallback);
 
   factory TreemapColorScale.interpolated({
     double minimum = double.negativeInfinity,
@@ -57,8 +48,7 @@ abstract class TreemapColorScale {
     TreemapColorDomainScope domainScope = TreemapColorDomainScope.global,
     required List<Color> colors,
     required Color fallback,
-    TreemapContinuousLegendLabelFormatter labelFormatter =
-        _oneFractionLegendLabel,
+    TreemapContinuousLegendLabelFormatter labelFormatter = _oneFractionLegendLabel,
   }) => TreemapInterpolatedColorScale(
     minimum: minimum,
     maximum: maximum,
@@ -104,12 +94,9 @@ String _plainLegendLabel(double value) => value.toString();
 
 /// Resolves values through an exact value-to-color map.
 final class TreemapExactColorScale extends TreemapColorScale {
-  TreemapExactColorScale(
-    Map<Object?, Color> colors, {
-    Map<Object?, String> labels = const {},
-    required this.fallback,
-  }) : colors = UnmodifiableMapView(Map.of(colors)),
-       labels = UnmodifiableMapView(Map.of(labels));
+  TreemapExactColorScale(Map<Object?, Color> colors, {Map<Object?, String> labels = const {}, required this.fallback})
+    : colors = UnmodifiableMapView(Map.of(colors)),
+      labels = UnmodifiableMapView(Map.of(labels));
 
   final Map<Object?, Color> colors;
   final Map<Object?, String> labels;
@@ -121,23 +108,17 @@ final class TreemapExactColorScale extends TreemapColorScale {
   @override
   List<TreemapLegendEntry> get legendEntries => List.unmodifiable(
     colors.entries.map(
-      (entry) => TreemapLegendEntry(
-        label: labels[entry.key] ?? entry.key.toString(),
-        color: entry.value,
-        value: entry.key,
-      ),
+      (entry) =>
+          TreemapLegendEntry(label: labels[entry.key] ?? entry.key.toString(), color: entry.value, value: entry.key),
     ),
   );
 }
 
 /// Deterministically distributes non-null values across a color palette.
 final class TreemapCategoricalColorScale extends TreemapColorScale {
-  TreemapCategoricalColorScale(
-    List<Color> colors, {
-    List<String> labels = const [],
-    required this.fallback,
-  }) : colors = List.unmodifiable(colors),
-       labels = List.unmodifiable(labels) {
+  TreemapCategoricalColorScale(List<Color> colors, {List<String> labels = const [], required this.fallback})
+    : colors = List.unmodifiable(colors),
+      labels = List.unmodifiable(labels) {
     if (colors.isEmpty) {
       throw ArgumentError.value(colors, 'colors', 'must not be empty');
     }
@@ -157,9 +138,7 @@ final class TreemapCategoricalColorScale extends TreemapColorScale {
   List<TreemapLegendEntry> get legendEntries => List.unmodifiable([
     for (final entry in colors.indexed)
       TreemapLegendEntry(
-        label: entry.$1 < labels.length
-            ? labels[entry.$1]
-            : 'Category ${entry.$1 + 1}',
+        label: entry.$1 < labels.length ? labels[entry.$1] : 'Category ${entry.$1 + 1}',
         color: entry.$2,
         value: entry.$1,
       ),
@@ -168,12 +147,7 @@ final class TreemapCategoricalColorScale extends TreemapColorScale {
 
 /// Defines one numeric interval and its corresponding legend appearance.
 final class TreemapNumericColorRange {
-  const TreemapNumericColorRange({
-    required this.minimum,
-    required this.maximum,
-    required this.color,
-    this.label,
-  });
+  const TreemapNumericColorRange({required this.minimum, required this.maximum, required this.color, this.label});
 
   final double minimum;
   final double maximum;
@@ -183,18 +157,13 @@ final class TreemapNumericColorRange {
 
 /// Assigns colors from ordered, non-overlapping numeric intervals.
 final class TreemapNumericRangeColorScale extends TreemapColorScale {
-  TreemapNumericRangeColorScale(
-    List<TreemapNumericColorRange> ranges, {
-    required this.fallback,
-  }) : ranges = List.unmodifiable(
-         List<TreemapNumericColorRange>.of(ranges)
-           ..sort((a, b) => a.minimum.compareTo(b.minimum)),
-       ) {
+  TreemapNumericRangeColorScale(List<TreemapNumericColorRange> ranges, {required this.fallback})
+    : ranges = List.unmodifiable(
+        List<TreemapNumericColorRange>.of(ranges)..sort((a, b) => a.minimum.compareTo(b.minimum)),
+      ) {
     for (final entry in this.ranges.indexed) {
       final range = entry.$2;
-      if (!range.minimum.isFinite ||
-          !range.maximum.isFinite ||
-          range.maximum < range.minimum) {
+      if (!range.minimum.isFinite || !range.maximum.isFinite || range.maximum < range.minimum) {
         throw ArgumentError('Numeric color ranges must be finite and ordered.');
       }
       if (entry.$1 > 0 && this.ranges[entry.$1 - 1].maximum > range.minimum) {
@@ -212,8 +181,7 @@ final class TreemapNumericRangeColorScale extends TreemapColorScale {
     for (final entry in ranges.indexed) {
       final range = entry.$2;
       final last = entry.$1 == ranges.length - 1;
-      if (value >= range.minimum &&
-          (value < range.maximum || (last && value <= range.maximum))) {
+      if (value >= range.minimum && (value < range.maximum || (last && value <= range.maximum))) {
         return range.color;
       }
     }
@@ -288,9 +256,7 @@ final class TreemapInterpolatedColorScale extends TreemapColorScale {
     return List.unmodifiable([
       for (final entry in colors.indexed)
         TreemapLegendEntry(
-          label: labelFormatter(
-            _domainValue(minimum, maximum, entry.$1 / (colors.length - 1)),
-          ),
+          label: labelFormatter(_domainValue(minimum, maximum, entry.$1 / (colors.length - 1))),
           color: entry.$2,
           value: _domainValue(minimum, maximum, entry.$1 / (colors.length - 1)),
         ),
@@ -313,9 +279,7 @@ final class TreemapSaturationColorScale extends TreemapColorScale {
     this.labelFormatter = _plainLegendLabel,
   }) {
     _validateDomain(minimum, maximum);
-    if (minimumSaturation < 0 ||
-        maximumSaturation > 1 ||
-        minimumSaturation > maximumSaturation) {
+    if (minimumSaturation < 0 || maximumSaturation > 1 || minimumSaturation > maximumSaturation) {
       throw ArgumentError('Saturation values must form an ordered 0–1 range.');
     }
   }
@@ -343,27 +307,15 @@ final class TreemapSaturationColorScale extends TreemapColorScale {
 
   Color _colorAt(double t) {
     final hsl = HSLColor.fromColor(color);
-    return hsl
-        .withSaturation(
-          minimumSaturation + (maximumSaturation - minimumSaturation) * t,
-        )
-        .toColor();
+    return hsl.withSaturation(minimumSaturation + (maximumSaturation - minimumSaturation) * t).toColor();
   }
 
   @override
   List<TreemapLegendEntry> get legendEntries {
     _requireResolved(this);
     return [
-      TreemapLegendEntry(
-        label: labelFormatter(minimum),
-        color: colorFor(minimum),
-        value: minimum,
-      ),
-      TreemapLegendEntry(
-        label: labelFormatter(maximum),
-        color: colorFor(maximum),
-        value: maximum,
-      ),
+      TreemapLegendEntry(label: labelFormatter(minimum), color: colorFor(minimum), value: minimum),
+      TreemapLegendEntry(label: labelFormatter(maximum), color: colorFor(maximum), value: maximum),
     ];
   }
 }
@@ -452,9 +404,7 @@ final class _ResolvedContinuousColorScale extends TreemapColorScale {
 
   @override
   Color colorFor(Object? value) =>
-      minimum == null || value is! num || !value.isFinite
-      ? fallback
-      : colorAt(_fraction(value, minimum!, maximum!));
+      minimum == null || value is! num || !value.isFinite ? fallback : colorAt(_fraction(value, minimum!, maximum!));
 
   @override
   List<TreemapLegendEntry> get legendEntries {
@@ -465,9 +415,7 @@ final class _ResolvedContinuousColorScale extends TreemapColorScale {
     return List.unmodifiable([
       for (var index = 0; index < count; index++)
         TreemapLegendEntry(
-          label: formatter(
-            _domainValue(low, high, count == 1 ? .5 : index / (count - 1)),
-          ),
+          label: formatter(_domainValue(low, high, count == 1 ? .5 : index / (count - 1))),
           color: colorAt(count == 1 ? .5 : index / (count - 1)),
           value: _domainValue(low, high, count == 1 ? .5 : index / (count - 1)),
         ),
@@ -489,10 +437,8 @@ void _validateDomain(double minimum, double maximum) {
 }
 
 void _requireResolved(TreemapColorScale scale) {
-  if ((scale is TreemapInterpolatedColorScale ||
-          scale is TreemapSaturationColorScale) &&
-      (scale.minimum == double.negativeInfinity ||
-          scale.maximum == double.infinity)) {
+  if ((scale is TreemapInterpolatedColorScale || scale is TreemapSaturationColorScale) &&
+      (scale.minimum == double.negativeInfinity || scale.maximum == double.infinity)) {
     throw StateError(
       'Automatic color bounds need data. Use presentation.resolveColorScale(scale) '
       'in a chart or scale.resolveDomain(values) before reading colors or legends.',
@@ -507,10 +453,7 @@ double _fraction(num value, double minimum, double maximum) {
   final span = maximum - minimum;
   return span.isFinite
       ? ((value - minimum) / span).clamp(0.0, 1.0)
-      : ((value / 2 - minimum / 2) / (maximum / 2 - minimum / 2)).clamp(
-          0.0,
-          1.0,
-        );
+      : ((value / 2 - minimum / 2) / (maximum / 2 - minimum / 2)).clamp(0.0, 1.0);
 }
 
 double _domainValue(double minimum, double maximum, double t) {
@@ -521,9 +464,7 @@ double _domainValue(double minimum, double maximum, double t) {
 }
 
 Color treemapContrastingTextColor(Color color, {Color? background}) {
-  final luminance =
-      (background == null ? color : Color.alphaBlend(color, background))
-          .computeLuminance();
+  final luminance = (background == null ? color : Color.alphaBlend(color, background)).computeLuminance();
   final black = (luminance + .05) / .05;
   final white = 1.05 / (luminance + .05);
   return black >= white ? const Color(0xFF000000) : const Color(0xFFFFFFFF);
@@ -531,10 +472,7 @@ Color treemapContrastingTextColor(Color color, {Color? background}) {
 
 double treemapColorFraction(TreemapColorScale scale, Object? value) {
   _requireResolved(scale);
-  if (value is! num ||
-      !value.isFinite ||
-      scale.minimum == null ||
-      scale.maximum == null) {
+  if (value is! num || !value.isFinite || scale.minimum == null || scale.maximum == null) {
     return 0;
   }
   return _fraction(value, scale.minimum!, scale.maximum!);
@@ -549,7 +487,6 @@ List<Color> treemapSampleScale(TreemapColorScale scale, {int count = 32}) {
   }
   final samples = math.max(2, count);
   return [
-    for (var index = 0; index < samples; index++)
-      scale.colorFor(_domainValue(minimum, maximum, index / (samples - 1))),
+    for (var index = 0; index < samples; index++) scale.colorFor(_domainValue(minimum, maximum, index / (samples - 1))),
   ];
 }

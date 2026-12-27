@@ -28,24 +28,12 @@ final class TreemapSurroundingLayout extends StatelessWidget {
     this.rowGap = 0,
     this.columnGap = 0,
     this.clipBehavior = Clip.none,
-  }) : assert(
-         top == null ||
-             (topStart == null && topCenter == null && topEnd == null),
-       ),
-       assert(
-         bottom == null ||
-             (bottomStart == null && bottomCenter == null && bottomEnd == null),
-       ),
+  }) : assert(top == null || (topStart == null && topCenter == null && topEnd == null)),
+       assert(bottom == null || (bottomStart == null && bottomCenter == null && bottomEnd == null)),
        assert(rowGap >= 0 && rowGap < double.infinity),
        assert(columnGap >= 0 && columnGap < double.infinity),
-       assert(
-         middleStartExtent == null ||
-             (middleStartExtent >= 0 && middleStartExtent < double.infinity),
-       ),
-       assert(
-         middleEndExtent == null ||
-             (middleEndExtent >= 0 && middleEndExtent < double.infinity),
-       );
+       assert(middleStartExtent == null || (middleStartExtent >= 0 && middleStartExtent < double.infinity)),
+       assert(middleEndExtent == null || (middleEndExtent >= 0 && middleEndExtent < double.infinity));
   final Widget treemap;
   final TreemapSizing sizing;
   final Widget? top;
@@ -133,12 +121,10 @@ final class TreemapSurroundingLayout extends StatelessWidget {
     );
   }
 
-  Widget _side(Widget child, double? extent) =>
-      extent == null ? child : SizedBox(width: extent, child: child);
+  Widget _side(Widget child, double? extent) => extent == null ? child : SizedBox(width: extent, child: child);
 
   Widget _viewportLayout(BuildContext context, Widget? header, Widget? footer) {
-    if ((middleStart != null && middleStartExtent == null) ||
-        (middleEnd != null && middleEndExtent == null)) {
+    if ((middleStart != null && middleStartExtent == null) || (middleEnd != null && middleEndExtent == null)) {
       throw FlutterError(
         'Viewport sizing requires middleStartExtent / '
         'middleEndExtent for occupied side slots.',
@@ -154,10 +140,7 @@ final class TreemapSurroundingLayout extends StatelessWidget {
             sizing.width ??
             (sizing.height != null && sizing.aspectRatio != null
                 ? sizing.height! * sizing.aspectRatio!
-                : math.max(
-                    0.0,
-                    constraints.maxWidth - insets.horizontal - sides,
-                  ));
+                : math.max(0.0, constraints.maxWidth - insets.horizontal - sides));
         if (!width.isFinite) {
           throw FlutterError(
             'Viewport sizing needs a finite available width, '
@@ -166,9 +149,7 @@ final class TreemapSurroundingLayout extends StatelessWidget {
         }
         final height = sizing.height ?? width / sizing.aspectRatio!;
         if (!height.isFinite || !(width + sides + insets.horizontal).isFinite) {
-          throw FlutterError(
-            'Viewport dimensions must resolve to finite sizes.',
-          );
+          throw FlutterError('Viewport dimensions must resolve to finite sizes.');
         }
         final totalWidth = width + sides + insets.horizontal;
         Widget result = _NaturalComposition(
@@ -187,11 +168,9 @@ final class TreemapSurroundingLayout extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     spacing: columnGap,
                     children: [
-                      if (middleStart != null)
-                        SizedBox(width: middleStartExtent, child: middleStart),
+                      if (middleStart != null) SizedBox(width: middleStartExtent, child: middleStart),
                       SizedBox(width: width, height: height, child: treemap),
-                      if (middleEnd != null)
-                        SizedBox(width: middleEndExtent, child: middleEnd),
+                      if (middleEnd != null) SizedBox(width: middleEndExtent, child: middleEnd),
                     ],
                   ),
                 ),
@@ -239,10 +218,7 @@ final class _SurroundingOuterRow extends StatelessWidget {
       spacing: columnGap,
       children: [
         Expanded(
-          child: Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: start,
-          ),
+          child: Align(alignment: AlignmentDirectional.centerStart, child: start),
         ),
         Expanded(
           child: Align(alignment: Alignment.center, child: center),
@@ -262,8 +238,7 @@ final class _SurroundingMiddleCell extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) =>
-      Align(widthFactor: 1, alignment: alignment, child: child);
+  Widget build(BuildContext context) => Align(widthFactor: 1, alignment: alignment, child: child);
 }
 
 /// The child gets natural height; only the reported size is parent-constrained.
@@ -271,13 +246,9 @@ class _NaturalComposition extends SingleChildRenderObjectWidget {
   const _NaturalComposition({required this.width, required super.child});
   final double width;
   @override
-  RenderObject createRenderObject(BuildContext context) =>
-      _RenderNaturalComposition(width);
+  RenderObject createRenderObject(BuildContext context) => _RenderNaturalComposition(width);
   @override
-  void updateRenderObject(
-    BuildContext context,
-    _RenderNaturalComposition renderObject,
-  ) {
+  void updateRenderObject(BuildContext context, _RenderNaturalComposition renderObject) {
     renderObject.width = width;
   }
 }

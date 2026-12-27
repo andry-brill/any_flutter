@@ -23,20 +23,17 @@ class InverseRoundedCorner extends Corner {
   InverseRoundedCorner lerpTo(covariant InverseRoundedCorner other, double t) =>
       copyWith(p: lerpDouble(p, other.p, t), n: lerpDouble(n, other.n, t));
   @override
-  bool operator ==(Object other) =>
-      other is InverseRoundedCorner && p == other.p && n == other.n;
+  bool operator ==(Object other) => other is InverseRoundedCorner && p == other.p && n == other.n;
   @override
   int get hashCode => Object.hash(runtimeType, p, n);
 }
 
 /// Geometry implementation for [InverseRoundedCorner].
-class InverseRoundedCornerGeometry extends CornerGeometry
-    implements CurvedCornerGeometry {
+class InverseRoundedCornerGeometry extends CornerGeometry implements CurvedCornerGeometry {
   const InverseRoundedCornerGeometry();
 
   @override
-  ResolvedCorner buildReversal(Corner corner, CornerFrame frame, Offset start,
-          Offset end, double sweep) =>
+  ResolvedCorner buildReversal(Corner corner, CornerFrame frame, Offset start, Offset end, double sweep) =>
       circularReversal(corner, frame, start, end, -sweep);
 
   @override
@@ -73,10 +70,7 @@ class InverseRoundedCornerGeometry extends CornerGeometry
     final corner = settings as InverseRoundedCorner;
     final sharp = resolveDegenerate(corner, frame);
     if (sharp != null) return sharp;
-    final u = frame.previousRay,
-        v = frame.nextRay,
-        p = math.max(0.0, corner.p),
-        n = math.max(0.0, corner.n);
+    final u = frame.previousRay, v = frame.nextRay, p = math.max(0.0, corner.p), n = math.max(0.0, corner.n);
     const centerUnit = Offset.zero;
     final startUnit = u;
     final endUnit = v;
@@ -91,16 +85,14 @@ class InverseRoundedCornerGeometry extends CornerGeometry
       return center + frame.affine(Offset(math.cos(a), math.sin(a)), p, n);
     }, (t) {
       final a = startAngle + sweep * t;
-      final derivative =
-          frame.affine(Offset(-math.sin(a), math.cos(a)), p, n) * sweep;
+      final derivative = frame.affine(Offset(-math.sin(a), math.cos(a)), p, n) * sweep;
       if (t == 0) return frame.affine(geometryLeft(u), p, n) * sweep;
       if (t == 1) return frame.affine(geometryLeft(v), p, n) * sweep;
       return derivative;
     });
     final extent = math.max(p, n) * math.max(1, frame.cotangentHalfAngle);
     final tolerance = math.max(0.001, 1e-7 * extent);
-    return resolved(corner, frame,
-        directArc(curve, sweep, frame.affineStretch(p, n), tolerance),
+    return resolved(corner, frame, directArc(curve, sweep, frame.affineStretch(p, n), tolerance),
         parameters: corner,
         center: center,
         circleRadius: p == n ? p : null,
@@ -112,39 +104,33 @@ class InverseRoundedCornerGeometry extends CornerGeometry
   ResolvedCorner resolveZeroBoundary(ResolvedCorner outer,
       {required double previousDistance, required double nextDistance}) {
     if (outer.geometryState is _ScoopOffset) {
-      return outer.source.geometry.resolveBoundary(outer,
-          previousDistance: previousDistance, nextDistance: nextDistance);
+      return outer.source.geometry
+          .resolveBoundary(outer, previousDistance: previousDistance, nextDistance: nextDistance);
     }
-    return super.resolveZeroBoundary(outer,
-        previousDistance: previousDistance, nextDistance: nextDistance);
+    return super.resolveZeroBoundary(outer, previousDistance: previousDistance, nextDistance: nextDistance);
   }
 
   @override
-  ResolvedCorner buildBoundary(ResolvedCorner source, Corner settings,
-          CornerFrame shifted, double dp, double dn) =>
+  ResolvedCorner buildBoundary(ResolvedCorner source, Corner settings, CornerFrame shifted, double dp, double dn) =>
       _resolveScoopBoundary(source, dp, dn);
 
-  ResolvedCorner _resolveScoopBoundary(
-      ResolvedCorner source, double dp, double dn) {
+  ResolvedCorner _resolveScoopBoundary(ResolvedCorner source, double dp, double dn) {
     final corner = source.source as InverseRoundedCorner;
     final shifted = source.frame.shifted(dp, dn);
     if (corner.p <= 0 || corner.n <= 0) {
       return corner.geometry.resolve(corner, shifted);
     }
-    final previous = (source.geometryState as _ScoopOffset?) ??
-        _ScoopOffset(corner, source.frame, 0, 0);
-    final offset = _ScoopOffset(previous.corner, previous.frame,
-        previous.previousDistance + dp, previous.nextDistance + dn);
+    final previous = (source.geometryState as _ScoopOffset?) ?? _ScoopOffset(corner, source.frame, 0, 0);
+    final offset =
+        _ScoopOffset(previous.corner, previous.frame, previous.previousDistance + dp, previous.nextDistance + dn);
     if (offset.previousDistance == 0 && offset.nextDistance == 0) {
       return offset.corner.geometry.resolve(offset.corner, offset.frame);
     }
     final f = offset.frame;
-    final circle = offset.corner.p == offset.corner.n &&
-        offset.previousDistance == offset.nextDistance;
-    final radius =
-        circle ? offset.corner.p + f.convexity * offset.previousDistance : null;
-    final extent = math.max(offset.corner.p, offset.corner.n) +
-        math.max(offset.previousDistance.abs(), offset.nextDistance.abs());
+    final circle = offset.corner.p == offset.corner.n && offset.previousDistance == offset.nextDistance;
+    final radius = circle ? offset.corner.p + f.convexity * offset.previousDistance : null;
+    final extent =
+        math.max(offset.corner.p, offset.corner.n) + math.max(offset.previousDistance.abs(), offset.nextDistance.abs());
     final tolerance = math.max(0.001, 1e-7 * extent);
 
     // Restrict the arc to the shifted side wedge and to forward-moving portions
@@ -153,13 +139,8 @@ class InverseRoundedCornerGeometry extends CornerGeometry
       final (point, _, forward) = offset.at(t);
       return math.min(
           forward,
-          math.min(
-              f.convexity *
-                  geometryDot(point - shifted.vertex, f.previousNormal) /
-                  extent,
-              f.convexity *
-                  geometryDot(point - shifted.vertex, f.nextNormal) /
-                  extent));
+          math.min(f.convexity * geometryDot(point - shifted.vertex, f.previousNormal) / extent,
+              f.convexity * geometryDot(point - shifted.vertex, f.nextNormal) / extent));
     }
 
     final intervals = <(double, double)>[];
@@ -181,8 +162,7 @@ class InverseRoundedCornerGeometry extends CornerGeometry
       // Near inward disappearance the surviving interval surrounds the point
       // equidistant from the shifted sides, which need not be on the sample grid.
       // Locate that point explicitly so a thin valid arc is not discarded.
-      double balance(double t) => geometryDot(
-          offset.at(t).$1 - shifted.vertex, f.previousNormal - f.nextNormal);
+      double balance(double t) => geometryDot(offset.at(t).$1 - shifted.vertex, f.previousNormal - f.nextNormal);
       var previousBalance = balance(0);
       for (var i = 1; i <= samples; i++) {
         final nextBalance = balance(i / samples);
@@ -230,8 +210,7 @@ class InverseRoundedCornerGeometry extends CornerGeometry
     final pieces = <CornerSegment>[];
     for (final (a, b) in intervals) {
       if (b - a <= 1e-10) continue;
-      final curve = CornerCurve((t) => offset.at(a + (b - a) * t).$1,
-          (t) => offset.at(a + (b - a) * t).$2 * (b - a));
+      final curve = CornerCurve((t) => offset.at(a + (b - a) * t).$1, (t) => offset.at(a + (b - a) * t).$2 * (b - a));
       final arc = radius == null
           ? fitCurve(curve, tolerance)
           : directArc(curve, offset.sweep * (b - a), radius.abs(), tolerance);
@@ -244,18 +223,15 @@ class InverseRoundedCornerGeometry extends CornerGeometry
       final a = pieces.first.start, b = pieces.last.end;
       final aTangent = offset.sourceAt(intervals.first.$1).$2;
       final bTangent = offset.sourceAt(intervals.last.$2).$2;
-      final first =
-          geometryLineMeeting(shifted.vertex, f.previousRay, a, aTangent, a);
-      final last =
-          geometryLineMeeting(shifted.vertex, f.nextRay, b, bTangent, b);
+      final first = geometryLineMeeting(shifted.vertex, f.previousRay, a, aTangent, a);
+      final last = geometryLineMeeting(shifted.vertex, f.nextRay, b, bTangent, b);
       if ((first - a).distance > tolerance * 0.001) {
         pieces.insert(0, CornerSegment.line(first, a));
       }
       if ((last - b).distance > tolerance * 0.001) {
         pieces.add(CornerSegment.line(b, last));
       }
-    } else if (f.convexity * offset.previousDistance > 0 &&
-        f.convexity * offset.nextDistance > 0) {
+    } else if (f.convexity * offset.previousDistance > 0 && f.convexity * offset.nextDistance > 0) {
       // The shifted sides already lie beyond the entire scoop cutout.
       pieces.add(CornerSegment.line(shifted.vertex, shifted.vertex));
     } else {
@@ -264,14 +240,9 @@ class InverseRoundedCornerGeometry extends CornerGeometry
       final a = offset.at(0).$1, b = offset.at(1).$1;
       final u = offset.sourceAt(0).$2, v = offset.sourceAt(1).$2;
       final meeting = geometryLineMeeting(a, u, b, v, shifted.vertex);
-      final first =
-          geometryLineMeeting(shifted.vertex, f.previousRay, a, u, meeting);
-      final last =
-          geometryLineMeeting(shifted.vertex, f.nextRay, b, v, meeting);
-      pieces.addAll([
-        CornerSegment.line(first, meeting),
-        CornerSegment.line(meeting, last)
-      ]);
+      final first = geometryLineMeeting(shifted.vertex, f.previousRay, a, u, meeting);
+      final last = geometryLineMeeting(shifted.vertex, f.nextRay, b, v, meeting);
+      pieces.addAll([CornerSegment.line(first, meeting), CornerSegment.line(meeting, last)]);
     }
     return resolved(offset.corner, shifted, _packScoop(pieces, shifted.vertex),
         center: f.vertex,
@@ -281,8 +252,7 @@ class InverseRoundedCornerGeometry extends CornerGeometry
   }
 
   @override
-  bool usesCurvedReference(ResolvedCorner reference) =>
-      reference.geometryState is _Sector;
+  bool usesCurvedReference(ResolvedCorner reference) => reference.geometryState is _Sector;
 
   @override
   CornerFit? fitCurved(CornerFitContext c) {
@@ -291,11 +261,10 @@ class InverseRoundedCornerGeometry extends CornerGeometry
     late final _Sector ref;
     double p = 0, n = 0;
     if (old is _Sector) {
-      ref = _Sector(old.frame, old.descriptor, old.start, old.sweep,
-          old.dp + c.previousDistance, old.dn + c.nextDistance);
+      ref = _Sector(
+          old.frame, old.descriptor, old.start, old.sweep, old.dp + c.previousDistance, old.dn + c.nextDistance);
     } else {
-      Offset local(Offset pt) =>
-          f.affine(pt - f.vertex, 1 / corner.p, 1 / corner.n);
+      Offset local(Offset pt) => f.affine(pt - f.vertex, 1 / corner.p, 1 / corner.n);
       double? contact(SegmentChain chain, bool prev) {
         if (corner.p == corner.n) {
           return chain.circleContact(f.vertex, corner.p, fromEnd: prev);
@@ -303,8 +272,7 @@ class InverseRoundedCornerGeometry extends CornerGeometry
         double? nearest;
         for (int i = 0; i < chain.pieceCount; i++) {
           final s = chain.pieceAt(i);
-          for (final t in geometryRoots(
-              (t) => local(s.pointAt(t)).distanceSquared - 1)) {
+          for (final t in geometryRoots((t) => local(s.pointAt(t)).distanceSquared - 1)) {
             final distance = chain.pieceStart(i) + t * s.length;
             final d = prev ? chain.length - distance : distance;
             if (nearest == null || d < nearest) nearest = d;
@@ -327,8 +295,7 @@ class InverseRoundedCornerGeometry extends CornerGeometry
     final r = ref.radius;
     final tolerance = math.max(.001, 1e-7 * math.max(corner.p, corner.n));
     CornerFit result(List<CornerSegment> pieces) {
-      final total =
-          pieces.fold<double>(0, (s, e) => s + (e.end - e.start).distance);
+      final total = pieces.fold<double>(0, (s, e) => s + (e.end - e.start).distance);
       var position = 0.0;
       final segments = <CornerSegment>[];
       for (final e in pieces) {
@@ -405,9 +372,7 @@ class InverseRoundedCornerGeometry extends CornerGeometry
     }
     final cuts = <double>[
       lo,
-      if (r == null && old is _Sector)
-        ...geometryRoots((t) => ref.sample(t).$3)
-            .where((t) => t > lo && t < hi),
+      if (r == null && old is _Sector) ...geometryRoots((t) => ref.sample(t).$3).where((t) => t > lo && t < hi),
       hi
     ]..sort();
     final pieces = <CornerSegment>[];
@@ -422,12 +387,9 @@ class InverseRoundedCornerGeometry extends CornerGeometry
     for (int i = 1; i < cuts.length; i++) {
       final a = cuts[i - 1], b = cuts[i], w = b - a;
       if (w < 1e-10 || ref.sample((a + b) / 2).$3 <= 0) continue;
-      final curve = CornerCurve(
-          (t) => ref.sample(a + w * t).$1, (t) => ref.sample(a + w * t).$2 * w);
+      final curve = CornerCurve((t) => ref.sample(a + w * t).$1, (t) => ref.sample(a + w * t).$2 * w);
       line(curve.at(0));
-      pieces.addAll(r == null
-          ? fitCurve(curve, tolerance)
-          : directArc(curve, ref.sweep * w, r, tolerance));
+      pieces.addAll(r == null ? fitCurve(curve, tolerance) : directArc(curve, ref.sweep * w, r, tolerance));
       pen = curve.at(1);
     }
     line(c.nextPoint(n));
@@ -441,29 +403,20 @@ class _Sector {
   final CornerFrame frame;
   final Corner descriptor;
   final double start, sweep, dp, dn;
-  const _Sector(
-      this.frame, this.descriptor, this.start, this.sweep, this.dp, this.dn);
+  const _Sector(this.frame, this.descriptor, this.start, this.sweep, this.dp, this.dn);
   (Offset, Offset, double) sample(double t) {
     final radial = Offset.fromDirection(start + sweep * t);
     final delta = frame.affine(radial, descriptor.p, descriptor.n);
-    final v =
-        frame.affine(geometryLeft(radial), descriptor.p, descriptor.n) * sweep;
+    final v = frame.affine(geometryLeft(radial), descriptor.p, descriptor.n) * sweep;
     final a = -delta * (sweep * sweep), speed = v.distance;
     final norm = geometryLeft(v) * (frame.winding / speed);
-    final dnDt = geometryLeft(a) * (frame.winding / speed) -
-        norm * (geometryDot(v, a) / (speed * speed));
+    final dnDt = geometryLeft(a) * (frame.winding / speed) - norm * (geometryDot(v, a) / (speed * speed));
     final d = dp + (dn - dp) * t;
     final velocity = v + dnDt * d + norm * (dn - dp);
-    return (
-      frame.vertex + delta + norm * d,
-      velocity,
-      geometryDot(velocity, v) / (speed * speed)
-    );
+    return (frame.vertex + delta + norm * d, velocity, geometryDot(velocity, v) / (speed * speed));
   }
 
-  double? get radius => descriptor.p == descriptor.n && dp == dn
-      ? descriptor.p + frame.convexity * dp
-      : null;
+  double? get radius => descriptor.p == descriptor.n && dp == dn ? descriptor.p + frame.convexity * dp : null;
 }
 
 /// Normal offsets of the source sector, anchored to its original center.
@@ -472,18 +425,15 @@ class _ScoopOffset {
   final InverseRoundedCorner corner;
   final CornerFrame frame;
   final double previousDistance, nextDistance;
-  late final double startAngle =
-      math.atan2(frame.previousRay.dy, frame.previousRay.dx);
+  late final double startAngle = math.atan2(frame.previousRay.dy, frame.previousRay.dx);
   late final double sweep = geometryAngle(frame.previousRay, frame.nextRay);
-  _ScoopOffset(
-      this.corner, this.frame, this.previousDistance, this.nextDistance);
+  _ScoopOffset(this.corner, this.frame, this.previousDistance, this.nextDistance);
 
   (Offset, Offset, Offset) sourceAt(double t) {
     final angle = startAngle + sweep * t;
     final radial = Offset(math.cos(angle), math.sin(angle));
     final point = frame.affine(radial, corner.p, corner.n);
-    final velocity =
-        frame.affine(geometryLeft(radial), corner.p, corner.n) * sweep;
+    final velocity = frame.affine(geometryLeft(radial), corner.p, corner.n) * sweep;
     final acceleration = -point * (sweep * sweep);
     return (frame.vertex + point, velocity, acceleration);
   }
@@ -493,27 +443,16 @@ class _ScoopOffset {
       final angle = startAngle + sweep * t;
       final radial = Offset(math.cos(angle), math.sin(angle));
       final radius = corner.p + frame.convexity * previousDistance;
-      return (
-        frame.vertex + radial * radius,
-        geometryLeft(radial) * (radius * sweep),
-        radius / corner.p
-      );
+      return (frame.vertex + radial * radius, geometryLeft(radial) * (radius * sweep), radius / corner.p);
     }
     final (point, velocity, acceleration) = sourceAt(t);
     final speed = velocity.distance;
     final normal = geometryLeft(velocity) * (frame.winding / speed);
-    final normalDerivative =
-        geometryLeft(acceleration) * (frame.winding / speed) -
-            normal * (geometryDot(velocity, acceleration) / (speed * speed));
+    final normalDerivative = geometryLeft(acceleration) * (frame.winding / speed) -
+        normal * (geometryDot(velocity, acceleration) / (speed * speed));
     final distance = previousDistance * (1 - t) + nextDistance * t;
-    final derivative = velocity +
-        normalDerivative * distance +
-        normal * (nextDistance - previousDistance);
-    return (
-      point + normal * distance,
-      derivative,
-      geometryDot(derivative, velocity) / (speed * speed)
-    );
+    final derivative = velocity + normalDerivative * distance + normal * (nextDistance - previousDistance);
+    return (point + normal * distance, derivative, geometryDot(derivative, velocity) / (speed * speed));
   }
 }
 
@@ -536,12 +475,11 @@ List<CornerSegment> _packScoop(List<CornerSegment> pieces, Offset fallback) {
   for (var i = 0; i < pieces.length; i++) {
     if (lengths[i] <= 0) continue;
     final s = pieces[i], end = position + lengths[i] / total;
-    result.add(CornerSegment(s.start, s.control1, s.control2, s.end,
-        from: position, to: end, isLine: s.isLine));
+    result.add(CornerSegment(s.start, s.control1, s.control2, s.end, from: position, to: end, isLine: s.isLine));
     position = end;
   }
   final last = result.removeLast();
-  result.add(CornerSegment(last.start, last.control1, last.control2, last.end,
-      from: last.from, to: 1, isLine: last.isLine));
+  result.add(
+      CornerSegment(last.start, last.control1, last.control2, last.end, from: last.from, to: 1, isLine: last.isLine));
   return result;
 }

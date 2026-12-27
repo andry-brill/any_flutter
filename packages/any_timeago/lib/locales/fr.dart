@@ -62,48 +62,32 @@ const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels(
         current: 'maintenant',
-        past: TimeAgoPluralLabels(
-            one: 'il y a {0} seconde', other: 'il y a {0} secondes'),
-        future: TimeAgoPluralLabels(
-            one: 'dans {0} seconde', other: 'dans {0} secondes')),
+        past: TimeAgoPluralLabels(one: 'il y a {0} seconde', other: 'il y a {0} secondes'),
+        future: TimeAgoPluralLabels(one: 'dans {0} seconde', other: 'dans {0} secondes')),
     minute: TimeAgoRelativeUnitLabels(
         current: 'cette minute-ci',
-        past: TimeAgoPluralLabels(
-            one: 'il y a {0} minute', other: 'il y a {0} minutes'),
-        future: TimeAgoPluralLabels(
-            one: 'dans {0} minute', other: 'dans {0} minutes')),
+        past: TimeAgoPluralLabels(one: 'il y a {0} minute', other: 'il y a {0} minutes'),
+        future: TimeAgoPluralLabels(one: 'dans {0} minute', other: 'dans {0} minutes')),
     hour: TimeAgoRelativeUnitLabels(
         current: 'cette heure-ci',
-        past: TimeAgoPluralLabels(
-            one: 'il y a {0} heure', other: 'il y a {0} heures'),
-        future: TimeAgoPluralLabels(
-            one: 'dans {0} heure', other: 'dans {0} heures')),
+        past: TimeAgoPluralLabels(one: 'il y a {0} heure', other: 'il y a {0} heures'),
+        future: TimeAgoPluralLabels(one: 'dans {0} heure', other: 'dans {0} heures')),
     day: TimeAgoRelativeUnitLabels(
         current: 'aujourd’hui',
-        past: TimeAgoPluralLabels(
-            one: 'il y a {0} jour', other: 'il y a {0} jours'),
-        future:
-            TimeAgoPluralLabels(one: 'dans {0} jour', other: 'dans {0} jours')),
+        past: TimeAgoPluralLabels(one: 'il y a {0} jour', other: 'il y a {0} jours'),
+        future: TimeAgoPluralLabels(one: 'dans {0} jour', other: 'dans {0} jours')),
     week: TimeAgoRelativeUnitLabels(
         current: 'cette semaine',
-        past: TimeAgoPluralLabels(
-            one: 'il y a {0} semaine', other: 'il y a {0} semaines'),
-        future: TimeAgoPluralLabels(
-            one: 'dans {0} semaine', other: 'dans {0} semaines')),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'ce mois-ci',
-        past: 'il y a {0} mois',
-        future: 'dans {0} mois'),
+        past: TimeAgoPluralLabels(one: 'il y a {0} semaine', other: 'il y a {0} semaines'),
+        future: TimeAgoPluralLabels(one: 'dans {0} semaine', other: 'dans {0} semaines')),
+    month: TimeAgoRelativeUnitLabels.same(current: 'ce mois-ci', past: 'il y a {0} mois', future: 'dans {0} mois'),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'ce trimestre',
-        past: TimeAgoPluralLabels(
-            one: 'il y a {0} trimestre', other: 'il y a {0} trimestres'),
-        future: TimeAgoPluralLabels(
-            one: 'dans {0} trimestre', other: 'dans {0} trimestres')),
+        past: TimeAgoPluralLabels(one: 'il y a {0} trimestre', other: 'il y a {0} trimestres'),
+        future: TimeAgoPluralLabels(one: 'dans {0} trimestre', other: 'dans {0} trimestres')),
     year: TimeAgoRelativeUnitLabels(
         current: 'cette année',
-        past:
-            TimeAgoPluralLabels(one: 'il y a {0} an', other: 'il y a {0} ans'),
+        past: TimeAgoPluralLabels(one: 'il y a {0} an', other: 'il y a {0} ans'),
         future: TimeAgoPluralLabels(one: 'dans {0} an', other: 'dans {0} ans')),
   ),
   units: TimeAgoUnitLabels(
@@ -130,28 +114,15 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'maintenant', past: 'il y a {0} s', future: 'dans {0} s'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'cette minute-ci',
-        past: 'il y a {0} min',
-        future: 'dans {0} min'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'cette heure-ci', past: 'il y a {0} h', future: 'dans {0} h'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'aujourd’hui', past: 'il y a {0} j', future: 'dans {0} j'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'cette semaine',
-        past: 'il y a {0} sem.',
-        future: 'dans {0} sem.'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'ce mois-ci', past: 'il y a {0} m.', future: 'dans {0} m.'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'ce trimestre',
-        past: 'il y a {0} trim.',
-        future: 'dans {0} trim.'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'cette année', past: 'il y a {0} a', future: 'dans {0} a'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'maintenant', past: 'il y a {0} s', future: 'dans {0} s'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'cette minute-ci', past: 'il y a {0} min', future: 'dans {0} min'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'cette heure-ci', past: 'il y a {0} h', future: 'dans {0} h'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'aujourd’hui', past: 'il y a {0} j', future: 'dans {0} j'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'cette semaine', past: 'il y a {0} sem.', future: 'dans {0} sem.'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'ce mois-ci', past: 'il y a {0} m.', future: 'dans {0} m.'),
+    quarter:
+        TimeAgoRelativeUnitLabels.same(current: 'ce trimestre', past: 'il y a {0} trim.', future: 'dans {0} trim.'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'cette année', past: 'il y a {0} a', future: 'dans {0} a'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} s'),
@@ -188,22 +159,14 @@ const _narrowUnits = TimeAgoUnitLabels(
 
 const _narrow = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'maintenant', past: '-{0} s', future: '+{0} s'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'cette minute-ci', past: '-{0} min', future: '+{0} min'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'cette heure-ci', past: '-{0} h', future: '+{0} h'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'aujourd’hui', past: '-{0} j', future: '+{0} j'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'cette semaine', past: '-{0} sem.', future: '+{0} sem.'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'ce mois-ci', past: '-{0} m.', future: '+{0} m.'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'ce trimestre', past: '-{0} trim.', future: '+{0} trim.'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'cette année', past: '-{0} a', future: '+{0} a'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'maintenant', past: '-{0} s', future: '+{0} s'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'cette minute-ci', past: '-{0} min', future: '+{0} min'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'cette heure-ci', past: '-{0} h', future: '+{0} h'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'aujourd’hui', past: '-{0} j', future: '+{0} j'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'cette semaine', past: '-{0} sem.', future: '+{0} sem.'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'ce mois-ci', past: '-{0} m.', future: '+{0} m.'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'ce trimestre', past: '-{0} trim.', future: '+{0} trim.'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'cette année', past: '-{0} a', future: '+{0} a'),
   ),
   units: _narrowUnits,
   list: TimeAgoListPatterns(
@@ -221,26 +184,20 @@ const _narrow = TimeAgoFormatLabels(
 const _mini = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('-{0} sec.'),
-        future: TimeAgoPluralLabels.same('+{0} sec.')),
+        past: TimeAgoPluralLabels.same('-{0} sec.'), future: TimeAgoPluralLabels.same('+{0} sec.')),
     minute: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('-{0} min.'),
-        future: TimeAgoPluralLabels.same('+{0} min.')),
-    hour: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('-{0} h'),
-        future: TimeAgoPluralLabels.same('+{0} h')),
+        past: TimeAgoPluralLabels.same('-{0} min.'), future: TimeAgoPluralLabels.same('+{0} min.')),
+    hour:
+        TimeAgoRelativeUnitLabels(past: TimeAgoPluralLabels.same('-{0} h'), future: TimeAgoPluralLabels.same('+{0} h')),
     day: TimeAgoRelativeUnitLabels(
         past: TimeAgoPluralLabels(one: '-{0} jour', other: '-{0} jours'),
         future: TimeAgoPluralLabels(one: '+{0} jour', other: '+{0} jours')),
     week: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('-{0} sem.'),
-        future: TimeAgoPluralLabels.same('+{0} sem.')),
+        past: TimeAgoPluralLabels.same('-{0} sem.'), future: TimeAgoPluralLabels.same('+{0} sem.')),
     month: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('-{0} mois'),
-        future: TimeAgoPluralLabels.same('+{0} mois')),
+        past: TimeAgoPluralLabels.same('-{0} mois'), future: TimeAgoPluralLabels.same('+{0} mois')),
     quarter: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('-{0} trim.'),
-        future: TimeAgoPluralLabels.same('+{0} trim.')),
+        past: TimeAgoPluralLabels.same('-{0} trim.'), future: TimeAgoPluralLabels.same('+{0} trim.')),
     year: TimeAgoRelativeUnitLabels(
         past: TimeAgoPluralLabels(one: '-{0} an', other: '-{0} ans'),
         future: TimeAgoPluralLabels(one: '+{0} an', other: '+{0} ans')),

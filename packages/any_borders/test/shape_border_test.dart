@@ -5,18 +5,14 @@ import 'package:flutter_test/flutter_test.dart';
 
 const _size = Size(200, 120);
 
-Contour _contour(BoxBorder border,
-        {ShapeBase base = ShapeBase.shapeBorder, Size size = _size}) =>
-    BoxDecoration(border: border, clipBase: base, enableCache: false)
-        .buildContour(size, TextDirection.ltr);
+Contour _contour(BoxBorder border, {ShapeBase base = ShapeBase.shapeBorder, Size size = _size}) =>
+    BoxDecoration(border: border, clipBase: base, enableCache: false).buildContour(size, TextDirection.ltr);
 
 void _samePath(Path a, Path b) {
   expect(Path.combine(PathOperation.xor, a, b).computeMetrics(), isEmpty);
 }
 
-BoxBorder _rounded(double width, double align,
-        {Corner? outer, Corner? inner}) =>
-    BoxBorder(
+BoxBorder _rounded(double width, double align, {Corner? outer, Corner? inner}) => BoxBorder(
       corners: const RoundedCorner(radius: 20),
       outerCorners: outer,
       innerCorners: inner,
@@ -25,10 +21,7 @@ BoxBorder _rounded(double width, double align,
 
 void main() {
   test('shape is required on points; inner and outer are optional', () {
-    const point = Point(
-        shape: RoundedCorner(radius: 20),
-        point: Offset.zero,
-        side: Side(width: 4));
+    const point = Point(shape: RoundedCorner(radius: 20), point: Offset.zero, side: Side(width: 4));
     expect(point.outer, isNull);
     expect(point.inner, isNull);
     expect(const Background().shapeBase, ShapeBase.shapeBorder);
@@ -40,10 +33,8 @@ void main() {
     test('rounded bands derive independently at alignment $align', () {
       final contour = _contour(_rounded(8, align));
       expect(contour.shapeCorners.first.parameters!.p, 20);
-      expect(
-          contour.outerCorners.first.parameters!.p, 20 + 8 * (1 + align) / 2);
-      expect(
-          contour.innerCorners.first.parameters!.p, 20 - 8 * (1 - align) / 2);
+      expect(contour.outerCorners.first.parameters!.p, 20 + 8 * (1 + align) / 2);
+      expect(contour.innerCorners.first.parameters!.p, 20 - 8 * (1 - align) / 2);
       _samePath(contour.clipPath, _contour(_rounded(0, 0)).clipPath);
     });
   }
@@ -52,30 +43,22 @@ void main() {
     for (final outer in [null, const BevelCorner(radius: 35)]) {
       for (final inner in [null, const RoundedCorner(radius: 3)]) {
         final contour = _contour(_rounded(8, 0, outer: outer, inner: inner));
-        expect(contour.outerCorners.first.parameters!,
-            outer ?? const RoundedCorner(radius: 24));
-        expect(contour.innerCorners.first.parameters!,
-            inner ?? const RoundedCorner(radius: 16));
-        expect(contour.shapeCorners.first.parameters!,
-            const RoundedCorner(radius: 20));
+        expect(contour.outerCorners.first.parameters!, outer ?? const RoundedCorner(radius: 24));
+        expect(contour.innerCorners.first.parameters!, inner ?? const RoundedCorner(radius: 16));
+        expect(contour.shapeCorners.first.parameters!, const RoundedCorner(radius: 20));
         _samePath(contour.clipPath, _contour(_rounded(0, 0)).clipPath);
       }
     }
   });
 
-  test('shape path does not inherit explicit outer corners; legacy zero does',
-      () {
+  test('shape path does not inherit explicit outer corners; legacy zero does', () {
     final border = _rounded(8, 1, outer: const BevelCorner(radius: 40));
     final shape = _contour(border);
     final zero = _contour(border, base: ShapeBase.zeroBorder);
     expect(shape.shapeCorners.first.parameters!, isA<RoundedCorner>());
     expect(zero.zeroCorners.first.parameters!, isA<BevelCorner>());
-    expect(
-        Path.combine(PathOperation.xor, shape.clipPath, zero.clipPath)
-            .computeMetrics(),
-        isNotEmpty);
-    expect(
-        shape.innerCorners.first.parameters!, const RoundedCorner(radius: 20));
+    expect(Path.combine(PathOperation.xor, shape.clipPath, zero.clipPath).computeMetrics(), isNotEmpty);
+    expect(shape.innerCorners.first.parameters!, const RoundedCorner(radius: 20));
   });
 
   test('point, per-corner, and global defaults resolve independently', () {
@@ -118,46 +101,32 @@ void main() {
     }
   });
 
-  test('asymmetric bevel inner is derived from shape without round-trip drift',
-      () {
+  test('asymmetric bevel inner is derived from shape without round-trip drift', () {
     const shape = BevelCorner.elliptical(p: 30, n: 10);
     final contour = _contour(const BoxBorder(
       corners: shape,
       left: Side(width: 4, align: Side.alignOutside),
       top: Side(width: 8, align: Side.alignOutside),
     ));
-    expect(
-        contour.outerCorners.first.parameters!.p, closeTo(37.3508893593, 1e-8));
-    expect(
-        contour.outerCorners.first.parameters!.n, closeTo(8.2339262396, 1e-8));
+    expect(contour.outerCorners.first.parameters!.p, closeTo(37.3508893593, 1e-8));
+    expect(contour.outerCorners.first.parameters!.n, closeTo(8.2339262396, 1e-8));
     expect(contour.innerCorners.first.parameters!, shape);
   });
 
   test('infinite and oversized corners normalize on shape before offsets', () {
-    for (final corner in [
-      const RoundedCorner.infinity(),
-      const RoundedCorner(radius: 1000)
-    ]) {
-      final contour = _contour(
-          BoxBorder(
-              corners: corner,
-              sides: const Side(width: 4, align: Side.alignOutside)),
+    for (final corner in [const RoundedCorner.infinity(), const RoundedCorner(radius: 1000)]) {
+      final contour = _contour(BoxBorder(corners: corner, sides: const Side(width: 4, align: Side.alignOutside)),
           size: const Size(200, 100));
-      expect(
-          contour.shapeCorners.map((c) => c.parameters!.p), everyElement(50));
-      expect(
-          contour.outerCorners.map((c) => c.parameters!.p), everyElement(54));
-      expect(
-          contour.innerCorners.map((c) => c.parameters!.p), everyElement(50));
+      expect(contour.shapeCorners.map((c) => c.parameters!.p), everyElement(50));
+      expect(contour.outerCorners.map((c) => c.parameters!.p), everyElement(54));
+      expect(contour.innerCorners.map((c) => c.parameters!.p), everyElement(50));
     }
   });
 
   test('circle and pill fit source corners, and zero sides remain valid', () {
-    final circle = _contour(const BoxBorder(shape: BoxShape.circle),
-        size: const Size(200, 100));
+    final circle = _contour(const BoxBorder(shape: BoxShape.circle), size: const Size(200, 100));
     expect(circle.clipPath.getBounds(), const Rect.fromLTWH(50, 0, 100, 100));
-    final pill = _contour(const BoxBorder(shape: BoxShape.pill),
-        size: const Size(200, 100));
+    final pill = _contour(const BoxBorder(shape: BoxShape.pill), size: const Size(200, 100));
     expect(pill.shapeCorners.first.parameters!.p, 50);
     expect(pill.regions(backgroundMerge: false).regions, isEmpty);
     expect(pill.clipPath.getBounds(), Offset.zero & const Size(200, 100));
@@ -169,13 +138,9 @@ void main() {
         sides: Side(width: 4, align: Side.alignOutside)));
     expect(equal.outerCorners.first.parameters!.p, 20);
     final ratio = _contour(const BoxBorder(
-        corners: RoundedCorner.elliptical(
-            p: 30, n: 10, converter: CornerConverter.preserveRatio),
+        corners: RoundedCorner.elliptical(p: 30, n: 10, converter: CornerConverter.preserveRatio),
         sides: Side(width: 4, align: Side.alignOutside)));
-    expect(
-        ratio.outerCorners.first.parameters!.p /
-            ratio.outerCorners.first.parameters!.n,
-        closeTo(3, 1e-9));
+    expect(ratio.outerCorners.first.parameters!.p / ratio.outerCorners.first.parameters!.n, closeTo(3, 1e-9));
   });
 
   test('full arcs and arbitrary subdivisions use identical geometry', () {
@@ -184,13 +149,8 @@ void main() {
       const InverseRoundedCorner(radius: 20),
       const BevelCorner.elliptical(p: 30, n: 12),
     ]) {
-      final contour = _contour(BoxBorder(
-          corners: corner,
-          sides: const Side(width: 4, align: Side.alignOutside)));
-      for (final resolved in [
-        contour.shapeCorners.first,
-        contour.outerCorners.first
-      ]) {
+      final contour = _contour(BoxBorder(corners: corner, sides: const Side(width: 4, align: Side.alignOutside)));
+      for (final resolved in [contour.shapeCorners.first, contour.outerCorners.first]) {
         for (final reverse in [false, true]) {
           final from = reverse ? 1.0 : 0.0, to = reverse ? 0.0 : 1.0;
           final a = Path();

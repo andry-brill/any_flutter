@@ -27,24 +27,14 @@ const _localeName = 'ms_Arab';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'now', past: '{0} ساعت لالو', future: 'دالم {0} ساعت'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'this minute',
-        past: '{0} مينيت لالو',
-        future: 'دالم {0} مينيت'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'this hour', past: '{0} جم لالو', future: 'دالم {0} جم'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'today', past: '{0} هاري لالو', future: 'دالم {0} هاري'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'this week', past: '{0} ميڠݢو لالو', future: 'دالم {0} ميڠݢو'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'this month', past: '{0} بولن لالو', future: 'دالم {0} بولن'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'this year', past: '{0} تاهون لالو', future: 'دالم {0} تاهون'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'now', past: '{0} ساعت لالو', future: 'دالم {0} ساعت'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'this minute', past: '{0} مينيت لالو', future: 'دالم {0} مينيت'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'this hour', past: '{0} جم لالو', future: 'دالم {0} جم'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'today', past: '{0} هاري لالو', future: 'دالم {0} هاري'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'this week', past: '{0} ميڠݢو لالو', future: 'دالم {0} ميڠݢو'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'this month', past: '{0} بولن لالو', future: 'دالم {0} بولن'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'this year', past: '{0} تاهون لالو', future: 'دالم {0} تاهون'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} ساعت'),
@@ -70,24 +60,14 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'now', past: '{0} ساعت لالو', future: 'دالم {0} ساعت'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'this minute',
-        past: '{0} مينيت لالو',
-        future: 'دالم {0} مينيت'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'this hour', past: '{0} جم لالو', future: 'دالم {0} جم'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'today', past: '{0} هاري لالو', future: 'دالم {0} هاري'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'this week', past: '{0} ميڠݢو لالو', future: 'دالم {0} ميڠݢو'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'this month', past: '{0} بولن لالو', future: 'دالم {0} بولن'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'this year', past: '{0} تاهون لالو', future: 'دالم {0} تاهون'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'now', past: '{0} ساعت لالو', future: 'دالم {0} ساعت'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'this minute', past: '{0} مينيت لالو', future: 'دالم {0} مينيت'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'this hour', past: '{0} جم لالو', future: 'دالم {0} جم'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'today', past: '{0} هاري لالو', future: 'دالم {0} هاري'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'this week', past: '{0} ميڠݢو لالو', future: 'دالم {0} ميڠݢو'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'this month', past: '{0} بولن لالو', future: 'دالم {0} بولن'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'this year', past: '{0} تاهون لالو', future: 'دالم {0} تاهون'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} ساعت'),

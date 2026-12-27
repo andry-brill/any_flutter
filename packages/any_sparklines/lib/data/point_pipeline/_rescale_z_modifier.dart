@@ -1,8 +1,6 @@
 part of 'data_point_pipeline.dart';
 
-
 class _RescaleZModifier implements DataPointModifier {
-
   final double currentMin;
   final double currentMax;
   final double targetMin;
@@ -19,9 +17,9 @@ class _RescaleZModifier implements DataPointModifier {
 
   @override
   List<DataPoint> apply(
-      List<DataPoint> input,
-      DataPointPipelineContext context,
-      ) {
+    List<DataPoint> input,
+    DataPointPipelineContext context,
+  ) {
     if (input.isEmpty) return input;
 
     final curMin = currentMin.isFinite ? currentMin : context.rescaleMinZ;

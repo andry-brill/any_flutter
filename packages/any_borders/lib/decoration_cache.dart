@@ -18,10 +18,7 @@ class DecorationCache {
   static List<Contour>? _value;
   static List<Contour>? get(DecorationCacheKey key) {
     final recent = _recent;
-    if (recent != null &&
-        identical(recent.$1, key.$1) &&
-        recent.$2 == key.$2 &&
-        recent.$3 == key.$3) {
+    if (recent != null && identical(recent.$1, key.$1) && recent.$2 == key.$2 && recent.$3 == key.$3) {
       return _value;
     }
     final contour = _contours[key];

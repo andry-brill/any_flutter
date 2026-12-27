@@ -96,9 +96,16 @@ class Text extends StatelessWidget {
       final input = switch (label) {
         PlainContent() => TextSpan(text: label.text),
         RichContent() => label.span,
-        StretchedContent() => throw UnsupportedError('Stretched pairs cannot be nested. Use plain or rich text for each endpoint.'),
+        StretchedContent() => throw UnsupportedError(
+          'Stretched pairs cannot be nested. Use plain or rich text for each endpoint.',
+        ),
       };
-      return applySpanModifiers(input, label.modifiers ?? inherited, _combine(adapters, label.requiredModifiers), singleLine: maxLines == 1);
+      return applySpanModifiers(
+        input,
+        label.modifiers ?? inherited,
+        _combine(adapters, label.requiredModifiers),
+        singleLine: maxLines == 1,
+      );
     }
 
     final first = pair?.start.resolve(context) ?? value;
@@ -205,7 +212,8 @@ class _RenderCompactText extends RenderBox with ContainerRenderObjectMixin<Rende
   Size computeDryLayout(BoxConstraints constraints) => _choose(constraints.maxWidth).getDryLayout(constraints);
 
   @override
-  double? computeDryBaseline(BoxConstraints constraints, TextBaseline baseline) => _choose(constraints.maxWidth).getDryBaseline(constraints, baseline);
+  double? computeDryBaseline(BoxConstraints constraints, TextBaseline baseline) =>
+      _choose(constraints.maxWidth).getDryBaseline(constraints, baseline);
 
   @override
   double? computeDistanceToActualBaseline(TextBaseline baseline) => _selected?.getDistanceToActualBaseline(baseline);
@@ -225,7 +233,8 @@ class _RenderCompactText extends RenderBox with ContainerRenderObjectMixin<Rende
   void paint(PaintingContext context, Offset offset) => context.paintChild(_selected!, offset);
 
   @override
-  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) => _selected!.hitTest(result, position: position);
+  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) =>
+      _selected!.hitTest(result, position: position);
 
   @override
   void visitChildrenForSemantics(RenderObjectVisitor visitor) {
@@ -237,7 +246,17 @@ const _ellipsis = '...';
 const _stretchedSeparator = '  ';
 
 class _EllipsizedText extends LeafRenderObjectWidget {
-  const _EllipsizedText({required this.start, required this.end, required this.style, required this.type, required this.direction, required this.scaler, required this.locale, required this.textAlign, required this.semanticsLabel});
+  const _EllipsizedText({
+    required this.start,
+    required this.end,
+    required this.style,
+    required this.type,
+    required this.direction,
+    required this.scaler,
+    required this.locale,
+    required this.textAlign,
+    required this.semanticsLabel,
+  });
 
   final TextSpan start;
   final TextSpan? end;
@@ -264,10 +283,20 @@ class _RenderEllipsizedText extends RenderBox {
   void update(_EllipsizedText widget) {
     final old = _widget;
     _widget = widget;
-    if (old.start != widget.start || old.end != widget.end || old.style != widget.style || old.type != widget.type || old.textAlign != widget.textAlign || old.scaler != widget.scaler || old.direction != widget.direction || old.locale != widget.locale) {
+    if (old.start != widget.start ||
+        old.end != widget.end ||
+        old.style != widget.style ||
+        old.type != widget.type ||
+        old.textAlign != widget.textAlign ||
+        old.scaler != widget.scaler ||
+        old.direction != widget.direction ||
+        old.locale != widget.locale) {
       markNeedsLayout();
     }
-    if (old.start != widget.start || old.end != widget.end || old.direction != widget.direction || old.semanticsLabel != widget.semanticsLabel) {
+    if (old.start != widget.start ||
+        old.end != widget.end ||
+        old.direction != widget.direction ||
+        old.semanticsLabel != widget.semanticsLabel) {
       markNeedsSemanticsUpdate();
     }
   }
@@ -320,7 +349,9 @@ class _RenderEllipsizedText extends RenderBox {
     super.describeSemanticsConfiguration(config);
     config.isSemanticBoundary = true;
     final end = _widget.end;
-    config.label = _widget.semanticsLabel ?? (_widget.start.toPlainText() + (end == null ? '' : _stretchedSeparator + end.toPlainText()));
+    config.label =
+        _widget.semanticsLabel ??
+        (_widget.start.toPlainText() + (end == null ? '' : _stretchedSeparator + end.toPlainText()));
     config.textDirection = _widget.direction;
   }
 
@@ -340,7 +371,13 @@ class _EllipsizedLayout {
 
   _EllipsizedLayout(this.widget) : _text = _painter(widget, widget.textAlign);
 
-  static TextPainter _painter(_EllipsizedText widget, TextAlign align) => TextPainter(textDirection: widget.direction, textScaler: widget.scaler, locale: widget.locale, maxLines: 1, textAlign: align);
+  static TextPainter _painter(_EllipsizedText widget, TextAlign align) => TextPainter(
+    textDirection: widget.direction,
+    textScaler: widget.scaler,
+    locale: widget.locale,
+    maxLines: 1,
+    textAlign: align,
+  );
 
   double _measure(TextSpan span) {
     _text.text = span;
@@ -364,7 +401,12 @@ class _EllipsizedLayout {
     final end = widget.end;
     if (end != null && naturalWidth <= constraints.maxWidth) {
       _stretched = true;
-      return constraints.constrain(Size(constraints.hasBoundedWidth ? constraints.maxWidth : _start!.width + _text.width + _end!.width, math.max(_start!.height, _end!.height)));
+      return constraints.constrain(
+        Size(
+          constraints.hasBoundedWidth ? constraints.maxWidth : _start!.width + _text.width + _end!.width,
+          math.max(_start!.height, _end!.height),
+        ),
+      );
     }
     final source = end == null
         ? widget.start

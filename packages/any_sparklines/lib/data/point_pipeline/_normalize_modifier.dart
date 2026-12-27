@@ -1,8 +1,6 @@
 part of 'data_point_pipeline.dart';
 
-
 class _NormalizeModifier implements DataPointModifier {
-
   /// Sum of abs(dy) must be equal to total
   final double total;
 
@@ -24,21 +22,18 @@ class _NormalizeModifier implements DataPointModifier {
     this.thresholdPoint,
     double? spacing,
     bool? trailingSpacing,
-  }) :
-        assert(total >= 0.0),
+  })  : assert(total >= 0.0),
         assert(spacing == null || spacing >= 0.0),
         assert(threshold == null || threshold >= 0.0),
-    spacing = spacing ?? 0.0,
-    threshold = threshold ?? 0.0,
-    trailingSpacing = trailingSpacing == true
-  ;
+        spacing = spacing ?? 0.0,
+        threshold = threshold ?? 0.0,
+        trailingSpacing = trailingSpacing == true;
 
   @override
   List<DataPoint> apply(
-      List<DataPoint> input,
-      DataPointPipelineContext context,
-      ) {
-
+    List<DataPoint> input,
+    DataPointPipelineContext context,
+  ) {
     if (input.isEmpty) return input;
 
     var working = DataPoints.from(input);
@@ -46,7 +41,6 @@ class _NormalizeModifier implements DataPointModifier {
     final thresholdPoint = this.thresholdPoint;
 
     while (true) {
-
       DataPoints current = working;
 
       int? thresholdIndex;
@@ -54,10 +48,10 @@ class _NormalizeModifier implements DataPointModifier {
         final sum = context.snap(removed.sumDY);
         if (sum != 0.0) {
           thresholdIndex = current.length;
-          current = [...current, thresholdPoint.copyWith(
-              dy: sum,
-              data: { IThresholdPoints: ThresholdPoints(removed) }
-          )];
+          current = [
+            ...current,
+            thresholdPoint.copyWith(dy: sum, data: {IThresholdPoints: ThresholdPoints(removed)})
+          ];
         }
       }
 
@@ -99,7 +93,6 @@ class _NormalizeModifier implements DataPointModifier {
   }
 
   List<DataPoint> _normalizeOnce(List<DataPoint> input, DataPointPipelineContext context) {
-
     double sum = 0.0;
     for (var p in input) {
       sum += p.dy.abs();
@@ -132,5 +125,4 @@ class _NormalizeModifier implements DataPointModifier {
 
     return result;
   }
-
 }

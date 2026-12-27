@@ -30,41 +30,32 @@ const _long = TimeAgoFormatLabels(
     second: TimeAgoRelativeUnitLabels(
         current: 'annun',
         past: TimeAgoPluralLabels.same('{0} sekendhá pésar'),
-        future:
-            TimeAgoPluralLabels(one: 'sekendhá', other: '{0} sekendhá rand')),
+        future: TimeAgoPluralLabels(one: 'sekendhá', other: '{0} sekendhá rand')),
     minute: TimeAgoRelativeUnitLabels(
         current: 'é damán',
         past: TimeAgoPluralLabels.same('{0} meletthá pésar'),
-        future:
-            TimeAgoPluralLabels(one: 'meletthéá', other: '{0} meletthá rand')),
+        future: TimeAgoPluralLabels(one: 'meletthéá', other: '{0} meletthá rand')),
     hour: TimeAgoRelativeUnitLabels(
         current: 'É sáhat',
         past: TimeAgoPluralLabels.same('{0} ganthahá pésar'),
-        future:
-            TimeAgoPluralLabels(one: 'Ganthahéá', other: '{0} ganthahá rand')),
+        future: TimeAgoPluralLabels(one: 'Ganthahéá', other: '{0} ganthahá rand')),
     day: TimeAgoRelativeUnitLabels(
         current: 'maróchi',
         past: TimeAgoPluralLabels.same('{0} róchá pésar'),
         future: TimeAgoPluralLabels(one: '{0} róchá', other: '{0} róchá rand')),
     week: TimeAgoRelativeUnitLabels(
         current: 'é haptag',
-        past: TimeAgoPluralLabels(
-            one: 'gwastagén haptag', other: 'gwastagén {0} haptag'),
-        future: TimeAgoPluralLabels(
-            one: 'démay haptag', other: 'démay {0} haptag')),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'É máh', past: '{0} máhá pésar', future: '{0} máhá'),
+        past: TimeAgoPluralLabels(one: 'gwastagén haptag', other: 'gwastagén {0} haptag'),
+        future: TimeAgoPluralLabels(one: 'démay haptag', other: 'démay {0} haptag')),
+    month: TimeAgoRelativeUnitLabels.same(current: 'É máh', past: '{0} máhá pésar', future: '{0} máhá'),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'Sálay é chárek',
-        past: TimeAgoPluralLabels(
-            one: 'Sálay {0} cháreká pésar', other: 'Sálay {0} chárká pésar'),
+        past: TimeAgoPluralLabels(one: 'Sálay {0} cháreká pésar', other: 'Sálay {0} chárká pésar'),
         future: TimeAgoPluralLabels.same('Áókén {0} chárek')),
     year: TimeAgoRelativeUnitLabels(
         current: 'Embarán',
-        past: TimeAgoPluralLabels(
-            one: 'Gwastagén {0} sál', other: '{0} sálá pésar'),
-        future:
-            TimeAgoPluralLabels(one: 'Áókén {0} sál', other: 'Áókén {0} sálá')),
+        past: TimeAgoPluralLabels(one: 'Gwastagén {0} sál', other: '{0} sálá pésar'),
+        future: TimeAgoPluralLabels(one: 'Áókén {0} sál', other: 'Áókén {0} sálá')),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels(one: '{0} sekendhá', other: '{0} sekendhá'),
@@ -93,41 +84,32 @@ const _short = TimeAgoFormatLabels(
     second: TimeAgoRelativeUnitLabels(
         current: 'annun',
         past: TimeAgoPluralLabels.same('{0} sekendhá pésar'),
-        future:
-            TimeAgoPluralLabels(one: 'sekendhá', other: '{0} sekendhá rand')),
+        future: TimeAgoPluralLabels(one: 'sekendhá', other: '{0} sekendhá rand')),
     minute: TimeAgoRelativeUnitLabels(
         current: 'é damán',
         past: TimeAgoPluralLabels.same('{0} meletthá pésar'),
-        future:
-            TimeAgoPluralLabels(one: 'meletthéá', other: '{0} meletthá rand')),
+        future: TimeAgoPluralLabels(one: 'meletthéá', other: '{0} meletthá rand')),
     hour: TimeAgoRelativeUnitLabels(
         current: 'É sáhat',
         past: TimeAgoPluralLabels.same('{0} ganthahá pésar'),
-        future:
-            TimeAgoPluralLabels(one: 'Ganthahéá', other: '{0} ganthahá rand')),
+        future: TimeAgoPluralLabels(one: 'Ganthahéá', other: '{0} ganthahá rand')),
     day: TimeAgoRelativeUnitLabels(
         current: 'maróchi',
         past: TimeAgoPluralLabels.same('{0} róchá pésar'),
         future: TimeAgoPluralLabels(one: '{0} róchá', other: '{0} róchá rand')),
     week: TimeAgoRelativeUnitLabels(
         current: 'é haptag',
-        past: TimeAgoPluralLabels(
-            one: 'gwastagén haptag', other: 'gwastagén {0} haptag'),
-        future: TimeAgoPluralLabels(
-            one: 'démay haptag', other: 'démay {0} haptag')),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'É máh', past: '{0} máhá pésar', future: '{0} máhá'),
+        past: TimeAgoPluralLabels(one: 'gwastagén haptag', other: 'gwastagén {0} haptag'),
+        future: TimeAgoPluralLabels(one: 'démay haptag', other: 'démay {0} haptag')),
+    month: TimeAgoRelativeUnitLabels.same(current: 'É máh', past: '{0} máhá pésar', future: '{0} máhá'),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'Sálay é chárek',
-        past: TimeAgoPluralLabels(
-            one: 'Sálay {0} cháreká pésar', other: 'Sálay {0} chárká pésar'),
+        past: TimeAgoPluralLabels(one: 'Sálay {0} cháreká pésar', other: 'Sálay {0} chárká pésar'),
         future: TimeAgoPluralLabels.same('Áókén {0} chárek')),
     year: TimeAgoRelativeUnitLabels(
         current: 'Embarán',
-        past: TimeAgoPluralLabels(
-            one: 'Gwastagén {0} sál', other: '{0} sálá pésar'),
-        future:
-            TimeAgoPluralLabels(one: 'Áókén {0} sál', other: 'Áókén {0} sálá')),
+        past: TimeAgoPluralLabels(one: 'Gwastagén {0} sál', other: '{0} sálá pésar'),
+        future: TimeAgoPluralLabels(one: 'Áókén {0} sál', other: 'Áókén {0} sálá')),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels(one: '{0} sekendhá', other: '{0} sekendhá'),

@@ -28,29 +28,20 @@ const _localeName = 'csw';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'ᒣᐠᐚᐨ', past: '-{0} s', future: '+{0} s'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'ᐆᒪ ᑎᐸᐦᐃᑲᓂᐢ',
-        past: '{0} ᑎᐸᐦᐃᑲᓂᓯᐦᑯᕽ',
-        future: 'ᑕᐦᑐ {0} ᑎᐸᐦᐃᑲᓂᓴ'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'ᐆᒪ ᐘᐢᑳᐸᓄᐤ', past: '{0} ᐘᐢᑳᐸᓂᑯᕽ', future: 'ᑕᐦᑐ {0} ᐘᐢᑳᐸᓂᑭ'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'ᐊᓄᐦᐨ', past: '{0} ᑳᑮ ᑕᐦᑐ ᑮᓯᑳᐠ', future: 'ᑕᐦᑐ {0} ᑮᓯᑳᑭ'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'ᐊᓄᐦᐨ ᑳᐃᐢᐸᓂᐠ', past: 'ᑳᑮ {0} ᐃᐢᐸᓂᐠ', future: 'ᓃᑳᐣ {0} ᐃᐢᐸᓂᑭ'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'ᒣᐠᐚᐨ', past: '-{0} s', future: '+{0} s'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'ᐆᒪ ᑎᐸᐦᐃᑲᓂᐢ', past: '{0} ᑎᐸᐦᐃᑲᓂᓯᐦᑯᕽ', future: 'ᑕᐦᑐ {0} ᑎᐸᐦᐃᑲᓂᓴ'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'ᐆᒪ ᐘᐢᑳᐸᓄᐤ', past: '{0} ᐘᐢᑳᐸᓂᑯᕽ', future: 'ᑕᐦᑐ {0} ᐘᐢᑳᐸᓂᑭ'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'ᐊᓄᐦᐨ', past: '{0} ᑳᑮ ᑕᐦᑐ ᑮᓯᑳᐠ', future: 'ᑕᐦᑐ {0} ᑮᓯᑳᑭ'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'ᐊᓄᐦᐨ ᑳᐃᐢᐸᓂᐠ', past: 'ᑳᑮ {0} ᐃᐢᐸᓂᐠ', future: 'ᓃᑳᐣ {0} ᐃᐢᐸᓂᑭ'),
     month: TimeAgoRelativeUnitLabels(
         current: 'ᐊᓄᐦᐨ ᐲᓯᒼ',
         past: TimeAgoPluralLabels(one: '{0} ᐃᐢᐠᐚᐨ ᐲᓯᒼ', other: '{0} ᑕᐦᑐ ᐲᓯᒼ'),
         future: TimeAgoPluralLabels.same('ᓃᑳᐣ {0} ᐲᓯᒧᐤᐊᐧᐦᑭ')),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
     year: TimeAgoRelativeUnitLabels(
         current: 'ᐆᒪ ᐊᐢᑫᕀ',
         past: TimeAgoPluralLabels.same('{0} ᑲᔮᐢ ᐊᐢᑭᕀ'),
-        future: TimeAgoPluralLabels(
-            one: 'ᓃᑳᐣ {0} ᐊᐢᑮᐊᐧᐦᑭᕀ', other: 'ᓃᑳᐣ {0} ᐊᐢᑮᐊᐧᐦᑭ')),
+        future: TimeAgoPluralLabels(one: 'ᓃᑳᐣ {0} ᐊᐢᑮᐊᐧᐦᑭᕀ', other: 'ᓃᑳᐣ {0} ᐊᐢᑮᐊᐧᐦᑭ')),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} s'),
@@ -76,26 +67,17 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'ᒣᐠᐚᐨ', past: '-{0} s', future: '+{0} s'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'ᐆᒪ ᑎᐸᐦᐃᑲᓂᐢ',
-        past: '{0} ᑎᐸᐦᐃᑲᓂᓯᐦᑯᕽ',
-        future: 'ᑕᐦᑐ {0} ᑎᐸᐦᐃᑲᓂᓴ'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'ᐆᒪ ᐘᐢᑳᐸᓄᐤ', past: '{0} ᐘᐢᑳᐸᓂᑯᕽ', future: 'ᑕᐦᑐ {0} ᐘᐢᑳᐸᓂᑭ'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'ᐊᓄᐦᐨ', past: '{0} ᑳᑮ ᑕᐦᑐ ᑮᓯᑳᐠ', future: 'ᑕᐦᑐ {0} ᑮᓯᑳᑭ'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'ᐊᓄᐦᐨ ᑳᐃᐢᐸᓂᐠ', past: 'ᑳᑮ {0} ᐃᐢᐸᓂᐠ', future: 'ᓃᑳᐣ {0} ᐃᐢᐸᓂᑭ'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'ᒣᐠᐚᐨ', past: '-{0} s', future: '+{0} s'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'ᐆᒪ ᑎᐸᐦᐃᑲᓂᐢ', past: '{0} ᑎᐸᐦᐃᑲᓂᓯᐦᑯᕽ', future: 'ᑕᐦᑐ {0} ᑎᐸᐦᐃᑲᓂᓴ'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'ᐆᒪ ᐘᐢᑳᐸᓄᐤ', past: '{0} ᐘᐢᑳᐸᓂᑯᕽ', future: 'ᑕᐦᑐ {0} ᐘᐢᑳᐸᓂᑭ'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'ᐊᓄᐦᐨ', past: '{0} ᑳᑮ ᑕᐦᑐ ᑮᓯᑳᐠ', future: 'ᑕᐦᑐ {0} ᑮᓯᑳᑭ'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'ᐊᓄᐦᐨ ᑳᐃᐢᐸᓂᐠ', past: 'ᑳᑮ {0} ᐃᐢᐸᓂᐠ', future: 'ᓃᑳᐣ {0} ᐃᐢᐸᓂᑭ'),
     month: TimeAgoRelativeUnitLabels(
         current: 'ᐊᓄᐦᐨ ᐲᓯᒼ',
         past: TimeAgoPluralLabels(one: '{0} ᐃᐢᐠᐚᐨ ᐲᓯᒼ', other: '{0} ᑕᐦᑐ ᐲᓯᒼ'),
         future: TimeAgoPluralLabels.same('ᓃᑳᐣ {0} ᐲᓯᒧᐤᐊᐧᐦᑭ')),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'ᐆᒪ ᐊᐢᑫᕀ', past: '{0} ᑲᔮᐢ ᐊᐢᑭᕀ', future: 'ᓃᑳᐣ {0} ᐊᐢᑮᐊᐧᐦᑭ'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'ᐆᒪ ᐊᐢᑫᕀ', past: '{0} ᑲᔮᐢ ᐊᐢᑭᕀ', future: 'ᓃᑳᐣ {0} ᐊᐢᑮᐊᐧᐦᑭ'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} s'),
@@ -121,12 +103,8 @@ const _short = TimeAgoFormatLabels(
 
 const _narrow = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'ᒣᐠᐚᐨ', past: '-{0} s', future: '+{0} s'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'ᐆᒪ ᑎᐸᐦᐃᑲᓂᐢ',
-        past: '{0} ᑎᐸᐦᐃᑲᓂᓯᐦᑯᕽ',
-        future: 'ᑕᐦᑐ {0} ᑎᐸᐦᐃᑲᓂᓴ'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'ᒣᐠᐚᐨ', past: '-{0} s', future: '+{0} s'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'ᐆᒪ ᑎᐸᐦᐃᑲᓂᐢ', past: '{0} ᑎᐸᐦᐃᑲᓂᓯᐦᑯᕽ', future: 'ᑕᐦᑐ {0} ᑎᐸᐦᐃᑲᓂᓴ'),
     hour: TimeAgoRelativeUnitLabels(
         current: 'ᐆᒪ ᐘᐢᑳᐸᓄᐤ',
         past: TimeAgoPluralLabels(one: '{0} ᑕᐦᑐ ᐘᐢᑳᐸᓂᑭ', other: '{0} ᐘᐢᑳᐸᓂᑯᕽ'),
@@ -143,10 +121,8 @@ const _narrow = TimeAgoFormatLabels(
         current: 'ᐊᓄᐦᐨ ᐲᓯᒼ',
         past: TimeAgoPluralLabels(one: '{0} ᐃᐢᐠᐚᐨ ᐲᓯᒼ', other: '{0} ᑕᐦᑐ ᐲᓯᒼ'),
         future: TimeAgoPluralLabels.same('ᓃᑳᐣ {0} ᐲᓯᒧᐤᐊᐧᐦᑭ')),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'ᐆᒪ ᐊᐢᑫᕀ', past: '{0} ᑲᔮᐢ ᐊᐢᑭᕀ', future: 'ᓃᑳᐣ {0}ᐊᐢᑮᐊᐧᐦᑭ'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'ᐆᒪ ᐊᐢᑫᕀ', past: '{0} ᑲᔮᐢ ᐊᐢᑭᕀ', future: 'ᓃᑳᐣ {0}ᐊᐢᑮᐊᐧᐦᑭ'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} s'),

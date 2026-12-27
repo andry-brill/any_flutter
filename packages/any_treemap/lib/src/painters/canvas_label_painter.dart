@@ -57,31 +57,14 @@ final class TreemapCanvasLabelPainter<K> extends CustomPainter {
     final ordered = nodes.toList()..sort((a, b) => a.depth.compareTo(b.depth));
     for (final node in ordered) {
       final bounds = node.headerBounds ?? node.bounds;
-      final rect = Rect.fromLTWH(
-        bounds.left,
-        bounds.top,
-        bounds.width,
-        bounds.height,
-      );
+      final rect = Rect.fromLTWH(bounds.left, bounds.top, bounds.width, bounds.height);
       if (rect.isEmpty) continue;
-      _prepareLabel(
-        rect,
-        details[node.key]!,
-        appearances[node.key]!,
-        entries,
-        contentBounds,
-      );
+      _prepareLabel(rect, details[node.key]!, appearances[node.key]!, entries, contentBounds);
     }
-    return TreemapCanvasLabelLayout(
-      List.unmodifiable(entries),
-      Map.unmodifiable(contentBounds),
-    );
+    return TreemapCanvasLabelLayout(List.unmodifiable(entries), Map.unmodifiable(contentBounds));
   }
 
-  Color? _backgroundFor(
-    TreemapNodeDetails<K> details,
-    TreemapAppearance tileAppearance,
-  ) {
+  Color? _backgroundFor(TreemapNodeDetails<K> details, TreemapAppearance tileAppearance) {
     final solid = tileAppearance.color;
     if (solid != null &&
         solid.a == 1 &&
@@ -97,9 +80,7 @@ final class TreemapCanvasLabelPainter<K> extends CustomPainter {
       if (appearance.gradient != null) return null;
       final base = appearance.color;
       if (base != null) {
-        final color = base.withValues(
-          alpha: base.a * appearance.opacity * current.geometry.opacity,
-        );
+        final color = base.withValues(alpha: base.a * appearance.opacity * current.geometry.opacity);
         colors.add(color);
         if (color.a == 1) break;
       }
@@ -128,18 +109,12 @@ final class TreemapCanvasLabelPainter<K> extends CustomPainter {
             maxLines: parent.height == null ? 1 : config.maxLines,
           );
     final isHeader = nodeDetails.headerBounds != null;
-    final alignment = isHeader
-        ? config.alignment
-        : reservationAlignment(reservation, config.alignment);
+    final alignment = isHeader ? config.alignment : reservationAlignment(reservation, config.alignment);
     Rect? reserved;
     if (!isHeader && reservation.height != null) {
       reserved = labelReservationBounds(rect, reservation, alignment, 0);
       if (reserved != null) {
-        contentBounds[nodeDetails.key] = remainingLabelBounds(
-          rect,
-          reserved,
-          alignment,
-        );
+        contentBounds[nodeDetails.key] = remainingLabelBounds(rect, reserved, alignment);
       }
     }
     final labelRect = reserved ?? rect;
@@ -171,9 +146,7 @@ final class TreemapCanvasLabelPainter<K> extends CustomPainter {
         direction: config.textDirection ?? textDirection,
         scaler: textScaler,
         locale: locale,
-        ellipsis: config.overflow == TextOverflow.ellipsis
-            ? config.ellipsis
-            : null,
+        ellipsis: config.overflow == TextOverflow.ellipsis ? config.ellipsis : null,
       );
       if (_retained.add(painter)) textCache.retain(painter);
       painters.add(painter);
@@ -183,38 +156,19 @@ final class TreemapCanvasLabelPainter<K> extends CustomPainter {
     // bits even when an automatic header reserved exactly this text height.
     if (totalHeight - available.height > 1e-7) return;
     if (!isHeader && reserved == null) {
-      reserved = labelReservationBounds(
-        rect,
-        reservation,
-        alignment,
-        totalHeight + padding.vertical,
-      );
+      reserved = labelReservationBounds(rect, reservation, alignment, totalHeight + padding.vertical);
       if (reserved != null) {
-        contentBounds[nodeDetails.key] = remainingLabelBounds(
-          rect,
-          reserved,
-          alignment,
-        );
+        contentBounds[nodeDetails.key] = remainingLabelBounds(rect, reserved, alignment);
       }
     }
     final blockSize = Size(
-      painters.fold<double>(
-        0,
-        (width, painter) => width > painter.width ? width : painter.width,
-      ),
+      painters.fold<double>(0, (width, painter) => width > painter.width ? width : painter.width),
       totalHeight,
     );
     final origin = alignment.inscribe(blockSize, available).topLeft;
     var y = origin.dy;
     for (final painter in painters) {
-      entries.add(
-        TreemapCanvasLabelEntry(
-          nodeDetails.key,
-          labelRect,
-          painter,
-          Offset(origin.dx, y),
-        ),
-      );
+      entries.add(TreemapCanvasLabelEntry(nodeDetails.key, labelRect, painter, Offset(origin.dx, y)));
       y += painter.height + spacing;
     }
   }
@@ -250,12 +204,7 @@ final class TreemapCanvasLabelLayout<K> {
 }
 
 final class TreemapCanvasLabelEntry {
-  const TreemapCanvasLabelEntry(
-    this.key,
-    this.bounds,
-    this.painter,
-    this.offset,
-  );
+  const TreemapCanvasLabelEntry(this.key, this.bounds, this.painter, this.offset);
   final TreemapKey key;
   final Rect bounds;
   final TextPainter painter;

@@ -65,16 +65,7 @@ final class TreemapTextLayoutCache {
     required Locale? locale,
     required String? ellipsis,
   }) {
-    final key = _TextCacheKey(
-      text,
-      style,
-      maxWidth,
-      maxLines,
-      direction,
-      scaler,
-      locale,
-      ellipsis,
-    );
+    final key = _TextCacheKey(text, style, maxWidth, maxLines, direction, scaler, locale, ellipsis);
     final cached = _entries[key];
     if (cached != null) {
       if (!_leases.containsKey(cached)) {
@@ -134,14 +125,5 @@ final class _TextCacheKey {
       ellipsis == other.ellipsis;
 
   @override
-  late final int hashCode = Object.hash(
-    text,
-    style,
-    width,
-    maxLines,
-    direction,
-    scaler,
-    locale,
-    ellipsis,
-  );
+  late final int hashCode = Object.hash(text, style, width, maxLines, direction, scaler, locale, ellipsis);
 }

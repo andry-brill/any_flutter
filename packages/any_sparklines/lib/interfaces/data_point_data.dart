@@ -1,5 +1,3 @@
-
-
 import '../data/data_point.dart';
 import 'lerp.dart';
 
@@ -8,7 +6,6 @@ typedef DataPointDataMap = Map<Type, IDataPointData?>;
 abstract class IDataPointData implements ILerpTo<IDataPointData> {}
 
 abstract class ADataPointData<E> implements IDataPointData {
-
   const ADataPointData();
 
   @override
@@ -18,11 +15,9 @@ abstract class ADataPointData<E> implements IDataPointData {
   }
 
   E lerp(E next, double t);
-
 }
 
 class ADataPointPlainData<E> extends ADataPointData<E> {
-
   const ADataPointPlainData();
 
   @override
@@ -33,11 +28,9 @@ class ADataPointPlainData<E> extends ADataPointData<E> {
 }
 
 extension DataPointDataMapExtension on DataPointDataMap {
-
   DataPointDataMap copyWith(DataPointDataMap other) => {...this, ...other};
 
   DataPointDataMap lerpTo(DataPointDataMap nextMap, double t) {
-
     if (isEmpty || nextMap.isEmpty) return nextMap;
 
     DataPointDataMap result = {};
@@ -49,12 +42,9 @@ extension DataPointDataMapExtension on DataPointDataMap {
 
     return result;
   }
-
 }
 
-
 class DataPointKey {
-
   final int? id;
   final String? key;
   final String? label;
@@ -62,11 +52,11 @@ class DataPointKey {
   const DataPointKey({this.id, this.key, this.label});
 
   @override
-  bool operator ==(Object other) => identical(this, other) || other is DataPointKey && id == other.id && key == other.key && label == other.label;
+  bool operator ==(Object other) =>
+      identical(this, other) || other is DataPointKey && id == other.id && key == other.key && label == other.label;
 
   @override
   int get hashCode => Object.hash(id, key, label);
-
 }
 
 abstract class IThresholdPoints {
@@ -74,9 +64,8 @@ abstract class IThresholdPoints {
 }
 
 class ThresholdPoints extends ADataPointPlainData<ThresholdPoints> implements IThresholdPoints {
-
-  @override final DataPoints thresholdPoints;
+  @override
+  final DataPoints thresholdPoints;
 
   const ThresholdPoints(this.thresholdPoints);
-
 }

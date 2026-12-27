@@ -28,32 +28,14 @@ const _localeName = 'mi';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'ināianei', past: '-{0} hēkona i mua', future: '+{0} hēkona'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'i tēnei meneti',
-        past: '-{0} meneti i mua',
-        future: '+{0} meneti'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'i tēnei haora',
-        past: '-{0} haora i mua',
-        future: '+{0} haora'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'i tēnei rā', past: '-{0} rā i mua', future: '+{0} rā'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'i tēnei wiki', past: '-{0} wiki i mua', future: '+{0} wiki'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'i tēnei marama',
-        past: '-{0} marama i mua',
-        future: '+{0} marama'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'tēnei hauwhā',
-        past: '-{0} hauwhā i mua',
-        future: '+{0} hauwhā'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'i tēnei tau',
-        past: 'i te {0} tau i mua',
-        future: 'ā te {0} tau'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'ināianei', past: '-{0} hēkona i mua', future: '+{0} hēkona'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'i tēnei meneti', past: '-{0} meneti i mua', future: '+{0} meneti'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'i tēnei haora', past: '-{0} haora i mua', future: '+{0} haora'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'i tēnei rā', past: '-{0} rā i mua', future: '+{0} rā'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'i tēnei wiki', past: '-{0} wiki i mua', future: '+{0} wiki'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'i tēnei marama', past: '-{0} marama i mua', future: '+{0} marama'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'tēnei hauwhā', past: '-{0} hauwhā i mua', future: '+{0} hauwhā'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'i tēnei tau', past: 'i te {0} tau i mua', future: 'ā te {0} tau'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} hēkona'),
@@ -79,22 +61,14 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'ināianei', past: '-{0} h.', future: '+{0} h.'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'i tēnei meneti', past: '-{0} men.', future: '+{0} men.'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'i tēnei haora', past: '-{0} h.', future: '+{0} h.'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'i tēnei rā', past: '-{0} rā', future: '+{0} rā'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'i tēnei w.', past: '-{0} w', future: '+{0} w'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'i tēnei m.', past: '-{0} m.', future: '+{0} m.'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'tēnei hauwhā', past: '-{0} hwh', future: '+{0} hwh'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'i tēnei tau', past: 'i te {0} tau', future: 'ā te {0} tau'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'ināianei', past: '-{0} h.', future: '+{0} h.'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'i tēnei meneti', past: '-{0} men.', future: '+{0} men.'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'i tēnei haora', past: '-{0} h.', future: '+{0} h.'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'i tēnei rā', past: '-{0} rā', future: '+{0} rā'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'i tēnei w.', past: '-{0} w', future: '+{0} w'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'i tēnei m.', past: '-{0} m.', future: '+{0} m.'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'tēnei hauwhā', past: '-{0} hwh', future: '+{0} hwh'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'i tēnei tau', past: 'i te {0} tau', future: 'ā te {0} tau'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} h.'),
@@ -120,22 +94,14 @@ const _short = TimeAgoFormatLabels(
 
 const _narrow = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'ināianei', past: '-{0} h', future: '+{0} h'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'i tēnei meneti', past: '-{0} men', future: '+{0} men'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'i tēnei haora', past: '-{0} h', future: '+{0} h'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'i tēnei rā', past: '-{0} r', future: '+{0} r'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'i tēnei w.', past: '-{0} w', future: '+{0} w'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'i tēnei m.', past: '-{0} m.', future: '+{0} m.'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'tēnei hauwhā', past: '-{0} hwh', future: '+{0} Hwh'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'i tēnei tau', past: 'i te {0} tau', future: 'ā te {0} tau'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'ināianei', past: '-{0} h', future: '+{0} h'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'i tēnei meneti', past: '-{0} men', future: '+{0} men'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'i tēnei haora', past: '-{0} h', future: '+{0} h'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'i tēnei rā', past: '-{0} r', future: '+{0} r'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'i tēnei w.', past: '-{0} w', future: '+{0} w'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'i tēnei m.', past: '-{0} m.', future: '+{0} m.'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'tēnei hauwhā', past: '-{0} hwh', future: '+{0} Hwh'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'i tēnei tau', past: 'i te {0} tau', future: 'ā te {0} tau'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} h'),

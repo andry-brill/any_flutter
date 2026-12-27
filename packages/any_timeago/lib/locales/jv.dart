@@ -28,34 +28,15 @@ const _localeName = 'jv';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'saiki', past: '{0} detik kepungkur', future: 'ing {0} detik'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'menit iki',
-        past: '{0} menit kepungkur',
-        future: 'ing {0} menit'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'jam iki', past: '{0} jam kepungkur', future: 'ing {0} jam'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'dino iki',
-        past: '{0} dina kepungkur',
-        future: 'ing {0} dina'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'pekan iki',
-        past: '{0} pekan kepungkur',
-        future: 'ing {0} pekan'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'sasi iki',
-        past: '{0} sasi kepungkur',
-        future: 'ing {0} sasi'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'saiki', past: '{0} detik kepungkur', future: 'ing {0} detik'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'menit iki', past: '{0} menit kepungkur', future: 'ing {0} menit'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'jam iki', past: '{0} jam kepungkur', future: 'ing {0} jam'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'dino iki', past: '{0} dina kepungkur', future: 'ing {0} dina'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'pekan iki', past: '{0} pekan kepungkur', future: 'ing {0} pekan'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'sasi iki', past: '{0} sasi kepungkur', future: 'ing {0} sasi'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'triwulan iki',
-        past: '{0} triwulan kepungkur',
-        future: 'ing {0} triwulan'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'taun iki',
-        past: '{0} taun kepungkur',
-        future: 'ing {0} taun'),
+        current: 'triwulan iki', past: '{0} triwulan kepungkur', future: 'ing {0} triwulan'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'taun iki', past: '{0} taun kepungkur', future: 'ing {0} taun'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} detik'),
@@ -81,34 +62,15 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'saiki', past: '{0} detik kepungkur', future: 'ing {0} detik'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'menit iki',
-        past: '{0} menit kepungkur',
-        future: 'ing {0} menit'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'jam iki', past: '{0} jam kepungkur', future: 'ing {0} jam'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'dino iki',
-        past: '{0} dina kepungkur',
-        future: 'ing {0} dina'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'pkn iki',
-        past: '{0} pekan kepungkur',
-        future: 'ing {0} pekan'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'sasi iki',
-        past: '{0} sasi kepungkur',
-        future: 'ing {0} sasi'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'saiki', past: '{0} detik kepungkur', future: 'ing {0} detik'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'menit iki', past: '{0} menit kepungkur', future: 'ing {0} menit'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'jam iki', past: '{0} jam kepungkur', future: 'ing {0} jam'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'dino iki', past: '{0} dina kepungkur', future: 'ing {0} dina'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'pkn iki', past: '{0} pekan kepungkur', future: 'ing {0} pekan'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'sasi iki', past: '{0} sasi kepungkur', future: 'ing {0} sasi'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'triwulan iki',
-        past: '{0} triwulan kepungkur',
-        future: 'ing {0} triwulan'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'taun iki',
-        past: '{0} taun kepungkur',
-        future: 'ing {0} taun'),
+        current: 'triwulan iki', past: '{0} triwulan kepungkur', future: 'ing {0} triwulan'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'taun iki', past: '{0} taun kepungkur', future: 'ing {0} taun'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} detik'),
@@ -134,34 +96,15 @@ const _short = TimeAgoFormatLabels(
 
 const _narrow = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'saiki', past: '{0} detik kepungkur', future: 'ing {0} detik'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'menit iki',
-        past: '{0} menit kepungkur',
-        future: 'ing {0} menit'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'jam iki', past: '{0} jam kepungkur', future: 'ing {0} jam'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'dino iki',
-        past: '{0} dino kepungkur',
-        future: 'ing {0} dina'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'pkn iki',
-        past: '{0} pekan kepungkur',
-        future: 'ing {0} pekan'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'sasi iki',
-        past: '{0} sasi kepungkur',
-        future: 'ing {0} sasi'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'saiki', past: '{0} detik kepungkur', future: 'ing {0} detik'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'menit iki', past: '{0} menit kepungkur', future: 'ing {0} menit'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'jam iki', past: '{0} jam kepungkur', future: 'ing {0} jam'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'dino iki', past: '{0} dino kepungkur', future: 'ing {0} dina'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'pkn iki', past: '{0} pekan kepungkur', future: 'ing {0} pekan'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'sasi iki', past: '{0} sasi kepungkur', future: 'ing {0} sasi'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'triwulan iki',
-        past: '{0} triwulan kepungkur',
-        future: 'ing {0} triwulan'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'taun iki',
-        past: '{0} taun kepungkur',
-        future: 'ing {0} taun'),
+        current: 'triwulan iki', past: '{0} triwulan kepungkur', future: 'ing {0} triwulan'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'taun iki', past: '{0} taun kepungkur', future: 'ing {0} taun'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} detik'),

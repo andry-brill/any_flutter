@@ -1,8 +1,6 @@
 part of 'data_point_pipeline.dart';
 
-
 class _RescaleModifier implements DataPointModifier {
-
   /// Source bounds.
   /// If either bound is not finite, they are computed from input interval bounds.
   final double currentMin;
@@ -21,17 +19,13 @@ class _RescaleModifier implements DataPointModifier {
 
   @override
   List<DataPoint> apply(
-      List<DataPoint> input,
-      DataPointPipelineContext context,
-      ) {
+    List<DataPoint> input,
+    DataPointPipelineContext context,
+  ) {
     if (input.isEmpty) return input;
 
-    final curMin = currentMin.isFinite
-        ? currentMin
-        : context.rescaleMinY;
-    final curMax = currentMax.isFinite
-        ? currentMax
-        : context.rescaleMaxY;
+    final curMin = currentMin.isFinite ? currentMin : context.rescaleMinY;
+    final curMax = currentMax.isFinite ? currentMax : context.rescaleMaxY;
 
     assert(curMin != curMax, 'current min/max must differ');
     assert(targetMin != targetMax, 'target min/max must differ');

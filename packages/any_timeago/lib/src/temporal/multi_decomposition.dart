@@ -70,9 +70,7 @@ MultiDecomposition decomposeMultiDateTime(
     final count = remaining ~/ denominator;
     if (!duration.isNegative) {
       pastBoundaries.add(
-        unitStart
-            .add(Duration(microseconds: (count + 1) * denominator))
-            .difference(later),
+        unitStart.add(Duration(microseconds: (count + 1) * denominator)).difference(later),
       );
     }
     if (count > 0) {
@@ -111,10 +109,7 @@ Duration _nextFutureMultiDateTimeUpdate(
   final time = basis.time;
   final to = basis.to;
   final untilCurrent = basis.absoluteDuration;
-  if (promoted ||
-      (components.length == 1 &&
-          components.single.unit == units.last &&
-          components.single.amount == 1)) {
+  if (promoted || (components.length == 1 && components.single.unit == units.last && components.single.amount == 1)) {
     // Dropping from one smallest unit to zero is still displayed as one until
     // the interval reaches the localized current label.
     return untilCurrent;

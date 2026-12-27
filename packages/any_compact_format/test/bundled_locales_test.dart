@@ -44,7 +44,11 @@ void main() {
       final values = [1000, 1000000, 1000000000, 1000000000000];
       for (final (locale, labels) in [(standard, expected), (narrow, short)]) {
         final options = CompactFormatOptions(locale: locale, format: narrowCompact);
-        expect(values.map((v) => compactFormat(v, options: options)), labels.split(' ').map((s) => '1$s'), reason: locale.locale.toString());
+        expect(
+          values.map((v) => compactFormat(v, options: options)),
+          labels.split(' ').map((s) => '1$s'),
+          reason: locale.locale.toString(),
+        );
       }
       expect(
         compactFormat(
@@ -61,7 +65,11 @@ void main() {
       (ja.locale, narrowNatural.copyWith(overrides: ja.narrowOverrides), {4: '万', 8: '億', 12: '兆', 16: '京'}),
       (zh.locale, narrowNatural.copyWith(overrides: zh.narrowOverrides), {4: '万', 8: '亿', 12: '万亿'}),
       (ko.locale, narrowNatural.copyWith(overrides: ko.narrowOverrides), {3: '천', 4: '만', 8: '억', 12: '조'}),
-      (hi.locale, narrowNatural.copyWith(overrides: hi.narrowOverrides), {3: 'हज़ार', 5: 'लाख', 7: 'क॰', 9: 'अ॰', 11: 'ख॰', 13: 'नील'}),
+      (
+        hi.locale,
+        narrowNatural.copyWith(overrides: hi.narrowOverrides),
+        {3: 'हज़ार', 5: 'लाख', 7: 'क॰', 9: 'अ॰', 11: 'ख॰', 13: 'नील'},
+      ),
     ]) {
       final options = CompactFormatOptions(locale: locale, format: format);
       for (final entry in boundaries.entries) {
@@ -94,7 +102,12 @@ void main() {
   });
 
   test('native overrides preserve smaller base values and replace the full upper range', () {
-    for (final (locale, overrides, lastPower, lastLabel) in [(ja.locale, ja.narrowOverrides, 16, '京'), (zh.locale, zh.narrowOverrides, 12, '万亿'), (ko.locale, ko.narrowOverrides, 12, '조'), (hi.locale, hi.narrowOverrides, 13, 'नील')]) {
+    for (final (locale, overrides, lastPower, lastLabel) in [
+      (ja.locale, ja.narrowOverrides, 16, '京'),
+      (zh.locale, zh.narrowOverrides, 12, '万亿'),
+      (ko.locale, ko.narrowOverrides, 12, '조'),
+      (hi.locale, hi.narrowOverrides, 13, 'नील'),
+    ]) {
       final merged = CompactFormatOptions(
         locale: locale,
         format: narrowNatural.copyWith(overrides: overrides),

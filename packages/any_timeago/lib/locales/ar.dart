@@ -31,47 +31,25 @@ const _long = TimeAgoFormatLabels(
     second: TimeAgoRelativeUnitLabels(
         current: 'الآن',
         past: TimeAgoPluralLabels(
-            one: 'قبل ثانية واحدة',
-            two: 'قبل ثانيتين',
-            few: 'قبل {0} ثوانِ',
-            other: 'قبل {0} ثانية'),
+            one: 'قبل ثانية واحدة', two: 'قبل ثانيتين', few: 'قبل {0} ثوانِ', other: 'قبل {0} ثانية'),
         future: TimeAgoPluralLabels(
-            one: 'خلال ثانية واحدة',
-            two: 'خلال ثانيتين',
-            few: 'خلال {0} ثوانٍ',
-            other: 'خلال {0} ثانية')),
+            one: 'خلال ثانية واحدة', two: 'خلال ثانيتين', few: 'خلال {0} ثوانٍ', other: 'خلال {0} ثانية')),
     minute: TimeAgoRelativeUnitLabels(
         current: 'هذه الدقيقة',
         past: TimeAgoPluralLabels(
-            one: 'قبل دقيقة واحدة',
-            two: 'قبل دقيقتين',
-            few: 'قبل {0} دقائق',
-            other: 'قبل {0} دقيقة'),
+            one: 'قبل دقيقة واحدة', two: 'قبل دقيقتين', few: 'قبل {0} دقائق', other: 'قبل {0} دقيقة'),
         future: TimeAgoPluralLabels(
-            one: 'خلال دقيقة واحدة',
-            two: 'خلال دقيقتين',
-            few: 'خلال {0} دقائق',
-            other: 'خلال {0} دقيقة')),
+            one: 'خلال دقيقة واحدة', two: 'خلال دقيقتين', few: 'خلال {0} دقائق', other: 'خلال {0} دقيقة')),
     hour: TimeAgoRelativeUnitLabels(
         current: 'الساعة الحالية',
-        past: TimeAgoPluralLabels(
-            one: 'قبل ساعة واحدة',
-            two: 'قبل ساعتين',
-            few: 'قبل {0} ساعات',
-            other: 'قبل {0} ساعة'),
+        past:
+            TimeAgoPluralLabels(one: 'قبل ساعة واحدة', two: 'قبل ساعتين', few: 'قبل {0} ساعات', other: 'قبل {0} ساعة'),
         future: TimeAgoPluralLabels(
-            one: 'خلال ساعة واحدة',
-            two: 'خلال ساعتين',
-            few: 'خلال {0} ساعات',
-            other: 'خلال {0} ساعة')),
+            one: 'خلال ساعة واحدة', two: 'خلال ساعتين', few: 'خلال {0} ساعات', other: 'خلال {0} ساعة')),
     day: TimeAgoRelativeUnitLabels(
         current: 'اليوم',
         past: TimeAgoPluralLabels(
-            one: 'قبل يوم واحد',
-            two: 'قبل يومين',
-            few: 'قبل {0} أيام',
-            many: 'قبل {0} يومًا',
-            other: 'قبل {0} يوم'),
+            one: 'قبل يوم واحد', two: 'قبل يومين', few: 'قبل {0} أيام', many: 'قبل {0} يومًا', other: 'قبل {0} يوم'),
         future: TimeAgoPluralLabels(
             one: 'خلال يوم واحد',
             two: 'خلال يومين',
@@ -95,11 +73,7 @@ const _long = TimeAgoFormatLabels(
     month: TimeAgoRelativeUnitLabels(
         current: 'هذا الشهر',
         past: TimeAgoPluralLabels(
-            one: 'قبل شهر واحد',
-            two: 'قبل شهرين',
-            few: 'قبل {0} أشهر',
-            many: 'قبل {0} شهرًا',
-            other: 'قبل {0} شهر'),
+            one: 'قبل شهر واحد', two: 'قبل شهرين', few: 'قبل {0} أشهر', many: 'قبل {0} شهرًا', other: 'قبل {0} شهر'),
         future: TimeAgoPluralLabels(
             one: 'خلال شهر واحد',
             two: 'خلال شهرين',
@@ -109,66 +83,25 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoRelativeUnitLabels(
         current: 'هذا الربع',
         past: TimeAgoPluralLabels(
-            one: 'قبل ربع سنة واحد',
-            two: 'قبل ربعي سنة',
-            few: 'قبل {0} أرباع سنة',
-            other: 'قبل {0} ربع سنة'),
+            one: 'قبل ربع سنة واحد', two: 'قبل ربعي سنة', few: 'قبل {0} أرباع سنة', other: 'قبل {0} ربع سنة'),
         future: TimeAgoPluralLabels(
-            one: 'خلال ربع سنة واحد',
-            two: 'خلال ربعي سنة',
-            few: 'خلال {0} أرباع سنة',
-            other: 'خلال {0} ربع سنة')),
+            one: 'خلال ربع سنة واحد', two: 'خلال ربعي سنة', few: 'خلال {0} أرباع سنة', other: 'خلال {0} ربع سنة')),
     year: TimeAgoRelativeUnitLabels(
         current: 'السنة الحالية',
-        past: TimeAgoPluralLabels(
-            one: 'قبل سنة واحدة',
-            two: 'قبل سنتين',
-            few: 'قبل {0} سنوات',
-            other: 'قبل {0} سنة'),
+        past: TimeAgoPluralLabels(one: 'قبل سنة واحدة', two: 'قبل سنتين', few: 'قبل {0} سنوات', other: 'قبل {0} سنة'),
         future: TimeAgoPluralLabels(
-            one: 'خلال سنة واحدة',
-            two: 'خلال سنتين',
-            few: 'خلال {0} سنوات',
-            other: 'خلال {0} سنة')),
+            one: 'خلال سنة واحدة', two: 'خلال سنتين', few: 'خلال {0} سنوات', other: 'خلال {0} سنة')),
   ),
   units: TimeAgoUnitLabels(
-    second: TimeAgoPluralLabels(
-        one: 'ثانية واحدة',
-        two: 'ثانيتين',
-        few: '{0} ثوان',
-        other: '{0} ثانية'),
-    minute: TimeAgoPluralLabels(
-        one: 'دقيقة واحدة',
-        two: 'دقيقتين',
-        few: '{0} دقائق',
-        other: '{0} دقيقة'),
-    hour: TimeAgoPluralLabels(
-        one: 'ساعة واحدة', two: 'ساعتين', few: '{0} ساعات', other: '{0} ساعة'),
-    day: TimeAgoPluralLabels(
-        one: 'يوم واحد',
-        two: 'يومين',
-        few: '{0} أيام',
-        many: '{0} يومًا',
-        other: '{0} يوم'),
+    second: TimeAgoPluralLabels(one: 'ثانية واحدة', two: 'ثانيتين', few: '{0} ثوان', other: '{0} ثانية'),
+    minute: TimeAgoPluralLabels(one: 'دقيقة واحدة', two: 'دقيقتين', few: '{0} دقائق', other: '{0} دقيقة'),
+    hour: TimeAgoPluralLabels(one: 'ساعة واحدة', two: 'ساعتين', few: '{0} ساعات', other: '{0} ساعة'),
+    day: TimeAgoPluralLabels(one: 'يوم واحد', two: 'يومين', few: '{0} أيام', many: '{0} يومًا', other: '{0} يوم'),
     week: TimeAgoPluralLabels(
-        one: 'أسبوع واحد',
-        two: 'أسبوعين',
-        few: '{0} أسابيع',
-        many: '{0} أسبوعًا',
-        other: '{0} أسبوع'),
-    month: TimeAgoPluralLabels(
-        one: 'شهر واحد',
-        two: 'شهرين',
-        few: '{0} أشهر',
-        many: '{0} شهرًا',
-        other: '{0} شهر'),
-    quarter: TimeAgoPluralLabels(
-        one: 'ربع سنة واحد',
-        two: 'ربعي سنة',
-        few: '{0} أرباع سنة',
-        other: '{0} ربع سنة'),
-    year: TimeAgoPluralLabels(
-        one: 'سنة واحدة', two: 'سنتين', few: '{0} سنوات', other: '{0} سنة'),
+        one: 'أسبوع واحد', two: 'أسبوعين', few: '{0} أسابيع', many: '{0} أسبوعًا', other: '{0} أسبوع'),
+    month: TimeAgoPluralLabels(one: 'شهر واحد', two: 'شهرين', few: '{0} أشهر', many: '{0} شهرًا', other: '{0} شهر'),
+    quarter: TimeAgoPluralLabels(one: 'ربع سنة واحد', two: 'ربعي سنة', few: '{0} أرباع سنة', other: '{0} ربع سنة'),
+    year: TimeAgoPluralLabels(one: 'سنة واحدة', two: 'سنتين', few: '{0} سنوات', other: '{0} سنة'),
   ),
   list: TimeAgoListPatterns(
     pair: '{0}, {1}',
@@ -183,37 +116,15 @@ const _long = TimeAgoFormatLabels(
 );
 
 const _shortNarrowUnits = TimeAgoUnitLabels(
-  second: TimeAgoPluralLabels(
-      one: 'ثانية واحدة', two: 'ثانيتين', few: '{0} ثوانٍ', other: '{0} ثانية'),
-  minute: TimeAgoPluralLabels(
-      one: 'دقيقة واحدة', two: 'دقيقتين', few: '{0} دقائق', other: '{0} دقيقة'),
-  hour: TimeAgoPluralLabels(
-      one: 'ساعة واحدة', two: 'ساعتين', few: '{0} ساعات', other: '{0} ساعة'),
-  day: TimeAgoPluralLabels(
-      one: 'يوم واحد',
-      two: 'يومين',
-      few: '{0} أيام',
-      many: '{0} يومًا',
-      other: '{0} يوم'),
+  second: TimeAgoPluralLabels(one: 'ثانية واحدة', two: 'ثانيتين', few: '{0} ثوانٍ', other: '{0} ثانية'),
+  minute: TimeAgoPluralLabels(one: 'دقيقة واحدة', two: 'دقيقتين', few: '{0} دقائق', other: '{0} دقيقة'),
+  hour: TimeAgoPluralLabels(one: 'ساعة واحدة', two: 'ساعتين', few: '{0} ساعات', other: '{0} ساعة'),
+  day: TimeAgoPluralLabels(one: 'يوم واحد', two: 'يومين', few: '{0} أيام', many: '{0} يومًا', other: '{0} يوم'),
   week: TimeAgoPluralLabels(
-      one: 'أسبوع واحد',
-      two: 'أسبوعين',
-      few: '{0} أسابيع',
-      many: '{0} أسبوعًا',
-      other: '{0} أسبوع'),
-  month: TimeAgoPluralLabels(
-      one: 'شهر واحد',
-      two: 'شهرين',
-      few: '{0} أشهر',
-      many: '{0} شهرًا',
-      other: '{0} شهر'),
-  quarter: TimeAgoPluralLabels(
-      one: 'ربع سنة واحد',
-      two: 'ربعي سنة',
-      few: '{0} أرباع سنة',
-      other: '{0} ربع سنة'),
-  year: TimeAgoPluralLabels(
-      one: 'سنة واحدة', two: 'سنتين', few: '{0} سنوات', other: '{0} سنة'),
+      one: 'أسبوع واحد', two: 'أسبوعين', few: '{0} أسابيع', many: '{0} أسبوعًا', other: '{0} أسبوع'),
+  month: TimeAgoPluralLabels(one: 'شهر واحد', two: 'شهرين', few: '{0} أشهر', many: '{0} شهرًا', other: '{0} شهر'),
+  quarter: TimeAgoPluralLabels(one: 'ربع سنة واحد', two: 'ربعي سنة', few: '{0} أرباع سنة', other: '{0} ربع سنة'),
+  year: TimeAgoPluralLabels(one: 'سنة واحدة', two: 'سنتين', few: '{0} سنوات', other: '{0} سنة'),
 );
 
 const _short = TimeAgoFormatLabels(
@@ -221,47 +132,25 @@ const _short = TimeAgoFormatLabels(
     second: TimeAgoRelativeUnitLabels(
         current: 'الآن',
         past: TimeAgoPluralLabels(
-            one: 'قبل ثانية واحدة',
-            two: 'قبل ثانيتين',
-            few: 'قبل {0} ثوانٍ',
-            other: 'قبل {0} ثانية'),
+            one: 'قبل ثانية واحدة', two: 'قبل ثانيتين', few: 'قبل {0} ثوانٍ', other: 'قبل {0} ثانية'),
         future: TimeAgoPluralLabels(
-            one: 'خلال ثانية واحدة',
-            two: 'خلال ثانيتين',
-            few: 'خلال {0} ثوانٍ',
-            other: 'خلال {0} ثانية')),
+            one: 'خلال ثانية واحدة', two: 'خلال ثانيتين', few: 'خلال {0} ثوانٍ', other: 'خلال {0} ثانية')),
     minute: TimeAgoRelativeUnitLabels(
         current: 'هذه الدقيقة',
         past: TimeAgoPluralLabels(
-            one: 'قبل دقيقة واحدة',
-            two: 'قبل دقيقتين',
-            few: 'قبل {0} دقائق',
-            other: 'قبل {0} دقيقة'),
+            one: 'قبل دقيقة واحدة', two: 'قبل دقيقتين', few: 'قبل {0} دقائق', other: 'قبل {0} دقيقة'),
         future: TimeAgoPluralLabels(
-            one: 'خلال دقيقة واحدة',
-            two: 'خلال دقيقتين',
-            few: 'خلال {0} دقائق',
-            other: 'خلال {0} دقيقة')),
+            one: 'خلال دقيقة واحدة', two: 'خلال دقيقتين', few: 'خلال {0} دقائق', other: 'خلال {0} دقيقة')),
     hour: TimeAgoRelativeUnitLabels(
         current: 'الساعة الحالية',
-        past: TimeAgoPluralLabels(
-            one: 'قبل ساعة واحدة',
-            two: 'قبل ساعتين',
-            few: 'قبل {0} ساعات',
-            other: 'قبل {0} ساعة'),
+        past:
+            TimeAgoPluralLabels(one: 'قبل ساعة واحدة', two: 'قبل ساعتين', few: 'قبل {0} ساعات', other: 'قبل {0} ساعة'),
         future: TimeAgoPluralLabels(
-            one: 'خلال ساعة واحدة',
-            two: 'خلال ساعتين',
-            few: 'خلال {0} ساعات',
-            other: 'خلال {0} ساعة')),
+            one: 'خلال ساعة واحدة', two: 'خلال ساعتين', few: 'خلال {0} ساعات', other: 'خلال {0} ساعة')),
     day: TimeAgoRelativeUnitLabels(
         current: 'اليوم',
         past: TimeAgoPluralLabels(
-            one: 'قبل يوم واحد',
-            two: 'قبل يومين',
-            few: 'قبل {0} أيام',
-            many: 'قبل {0} يومًا',
-            other: 'قبل {0} يوم'),
+            one: 'قبل يوم واحد', two: 'قبل يومين', few: 'قبل {0} أيام', many: 'قبل {0} يومًا', other: 'قبل {0} يوم'),
         future: TimeAgoPluralLabels(
             one: 'خلال يوم واحد',
             two: 'خلال يومين',
@@ -285,11 +174,7 @@ const _short = TimeAgoFormatLabels(
     month: TimeAgoRelativeUnitLabels(
         current: 'هذا الشهر',
         past: TimeAgoPluralLabels(
-            one: 'قبل شهر واحد',
-            two: 'قبل شهرين',
-            few: 'خلال {0} أشهر',
-            many: 'قبل {0} شهرًا',
-            other: 'قبل {0} شهر'),
+            one: 'قبل شهر واحد', two: 'قبل شهرين', few: 'خلال {0} أشهر', many: 'قبل {0} شهرًا', other: 'قبل {0} شهر'),
         future: TimeAgoPluralLabels(
             one: 'خلال شهر واحد',
             two: 'خلال شهرين',
@@ -299,27 +184,14 @@ const _short = TimeAgoFormatLabels(
     quarter: TimeAgoRelativeUnitLabels(
         current: 'هذا الربع',
         past: TimeAgoPluralLabels(
-            one: 'قبل ربع سنة واحد',
-            two: 'قبل ربعي سنة',
-            few: 'قبل {0} أرباع سنة',
-            other: 'قبل {0} ربع سنة'),
+            one: 'قبل ربع سنة واحد', two: 'قبل ربعي سنة', few: 'قبل {0} أرباع سنة', other: 'قبل {0} ربع سنة'),
         future: TimeAgoPluralLabels(
-            one: 'خلال ربع سنة واحد',
-            two: 'خلال ربعي سنة',
-            few: 'خلال {0} أرباع سنة',
-            other: 'خلال {0} ربع سنة')),
+            one: 'خلال ربع سنة واحد', two: 'خلال ربعي سنة', few: 'خلال {0} أرباع سنة', other: 'خلال {0} ربع سنة')),
     year: TimeAgoRelativeUnitLabels(
         current: 'السنة الحالية',
-        past: TimeAgoPluralLabels(
-            one: 'قبل سنة واحدة',
-            two: 'قبل سنتين',
-            few: 'قبل {0} سنوات',
-            other: 'قبل {0} سنة'),
+        past: TimeAgoPluralLabels(one: 'قبل سنة واحدة', two: 'قبل سنتين', few: 'قبل {0} سنوات', other: 'قبل {0} سنة'),
         future: TimeAgoPluralLabels(
-            one: 'خلال سنة واحدة',
-            two: 'خلال سنتين',
-            few: 'خلال {0} سنوات',
-            other: 'خلال {0} سنة')),
+            one: 'خلال سنة واحدة', two: 'خلال سنتين', few: 'خلال {0} سنوات', other: 'خلال {0} سنة')),
   ),
   units: _shortNarrowUnits,
   list: TimeAgoListPatterns(
@@ -339,47 +211,25 @@ const _narrow = TimeAgoFormatLabels(
     second: TimeAgoRelativeUnitLabels(
         current: 'الآن',
         past: TimeAgoPluralLabels(
-            one: 'قبل ثانية واحدة',
-            two: 'قبل ثانيتين',
-            few: 'قبل {0} ثوانٍ',
-            other: 'قبل {0} ثانية'),
+            one: 'قبل ثانية واحدة', two: 'قبل ثانيتين', few: 'قبل {0} ثوانٍ', other: 'قبل {0} ثانية'),
         future: TimeAgoPluralLabels(
-            one: 'خلال ثانية واحدة',
-            two: 'خلال ثانيتين',
-            few: 'خلال {0} ثوانٍ',
-            other: 'خلال {0} ثانية')),
+            one: 'خلال ثانية واحدة', two: 'خلال ثانيتين', few: 'خلال {0} ثوانٍ', other: 'خلال {0} ثانية')),
     minute: TimeAgoRelativeUnitLabels(
         current: 'هذه الدقيقة',
         past: TimeAgoPluralLabels(
-            one: 'قبل دقيقة واحدة',
-            two: 'قبل دقيقتين',
-            few: 'قبل {0} دقائق',
-            other: 'قبل {0} دقيقة'),
+            one: 'قبل دقيقة واحدة', two: 'قبل دقيقتين', few: 'قبل {0} دقائق', other: 'قبل {0} دقيقة'),
         future: TimeAgoPluralLabels(
-            one: 'خلال دقيقة واحدة',
-            two: 'خلال دقيقتين',
-            few: 'خلال {0} دقائق',
-            other: 'خلال {0} دقيقة')),
+            one: 'خلال دقيقة واحدة', two: 'خلال دقيقتين', few: 'خلال {0} دقائق', other: 'خلال {0} دقيقة')),
     hour: TimeAgoRelativeUnitLabels(
         current: 'الساعة الحالية',
-        past: TimeAgoPluralLabels(
-            one: 'قبل ساعة واحدة',
-            two: 'قبل ساعتين',
-            few: 'قبل {0} ساعات',
-            other: 'قبل {0} ساعة'),
+        past:
+            TimeAgoPluralLabels(one: 'قبل ساعة واحدة', two: 'قبل ساعتين', few: 'قبل {0} ساعات', other: 'قبل {0} ساعة'),
         future: TimeAgoPluralLabels(
-            one: 'خلال ساعة واحدة',
-            two: 'خلال ساعتين',
-            few: 'خلال {0} ساعات',
-            other: 'خلال {0} ساعة')),
+            one: 'خلال ساعة واحدة', two: 'خلال ساعتين', few: 'خلال {0} ساعات', other: 'خلال {0} ساعة')),
     day: TimeAgoRelativeUnitLabels(
         current: 'اليوم',
         past: TimeAgoPluralLabels(
-            one: 'قبل يوم واحد',
-            two: 'قبل يومين',
-            few: 'قبل {0} أيام',
-            many: 'قبل {0} يومًا',
-            other: 'قبل {0} يوم'),
+            one: 'قبل يوم واحد', two: 'قبل يومين', few: 'قبل {0} أيام', many: 'قبل {0} يومًا', other: 'قبل {0} يوم'),
         future: TimeAgoPluralLabels(
             one: 'خلال يوم واحد',
             two: 'خلال يومين',
@@ -403,11 +253,7 @@ const _narrow = TimeAgoFormatLabels(
     month: TimeAgoRelativeUnitLabels(
         current: 'هذا الشهر',
         past: TimeAgoPluralLabels(
-            one: 'قبل شهر واحد',
-            two: 'قبل شهرين',
-            few: 'قبل {0} أشهر',
-            many: 'قبل {0} شهرًا',
-            other: 'قبل {0} شهر'),
+            one: 'قبل شهر واحد', two: 'قبل شهرين', few: 'قبل {0} أشهر', many: 'قبل {0} شهرًا', other: 'قبل {0} شهر'),
         future: TimeAgoPluralLabels(
             one: 'خلال شهر واحد',
             two: 'خلال شهرين',
@@ -417,27 +263,14 @@ const _narrow = TimeAgoFormatLabels(
     quarter: TimeAgoRelativeUnitLabels(
         current: 'هذا الربع',
         past: TimeAgoPluralLabels(
-            one: 'قبل ربع سنة واحد',
-            two: 'قبل ربعي سنة',
-            few: 'قبل {0} أرباع سنة',
-            other: 'قبل {0} ربع سنة'),
+            one: 'قبل ربع سنة واحد', two: 'قبل ربعي سنة', few: 'قبل {0} أرباع سنة', other: 'قبل {0} ربع سنة'),
         future: TimeAgoPluralLabels(
-            one: 'خلال ربع سنة واحد',
-            two: 'خلال ربعي سنة',
-            few: 'خلال {0} أرباع سنة',
-            other: 'خلال {0} ربع سنة')),
+            one: 'خلال ربع سنة واحد', two: 'خلال ربعي سنة', few: 'خلال {0} أرباع سنة', other: 'خلال {0} ربع سنة')),
     year: TimeAgoRelativeUnitLabels(
         current: 'السنة الحالية',
-        past: TimeAgoPluralLabels(
-            one: 'قبل سنة واحدة',
-            two: 'قبل سنتين',
-            few: 'قبل {0} سنوات',
-            other: 'قبل {0} سنة'),
+        past: TimeAgoPluralLabels(one: 'قبل سنة واحدة', two: 'قبل سنتين', few: 'قبل {0} سنوات', other: 'قبل {0} سنة'),
         future: TimeAgoPluralLabels(
-            one: 'خلال سنة واحدة',
-            two: 'خلال سنتين',
-            few: 'خلال {0} سنوات',
-            other: 'خلال {0} سنة')),
+            one: 'خلال سنة واحدة', two: 'خلال سنتين', few: 'خلال {0} سنوات', other: 'خلال {0} سنة')),
   ),
   units: _shortNarrowUnits,
   list: TimeAgoListPatterns(

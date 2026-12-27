@@ -14,11 +14,14 @@ abstract class IThicknessOverride {
 }
 
 class ThicknessOverride extends ADataPointData<ThicknessOverride> implements IThicknessOverride {
-
-  @override final ILengthValue? size;
-  @override final Gradient? gradient;
-  @override final double? align;
-  @override final Color? color;
+  @override
+  final ILengthValue? size;
+  @override
+  final Gradient? gradient;
+  @override
+  final double? align;
+  @override
+  final Color? color;
 
   const ThicknessOverride({
     this.size,
@@ -41,19 +44,14 @@ class ThicknessOverride extends ADataPointData<ThicknessOverride> implements ITh
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! ThicknessOverride) return false;
-    return size == other.size &&
-        color == other.color &&
-        gradient == other.gradient &&
-        align == other.align;
+    return size == other.size && color == other.color && gradient == other.gradient && align == other.align;
   }
 
   @override
   int get hashCode => Object.hash(size, gradient, align, color);
-
 }
 
 class ThicknessData implements ILerpTo<ThicknessData> {
-
   final ILengthValue size;
 
   /// Gradient has higher priority if set then color
@@ -100,15 +98,11 @@ class ThicknessData implements ILerpTo<ThicknessData> {
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
     if (other is! ThicknessData) return false;
-    return size == other.size &&
-        color == other.color &&
-        gradient == other.gradient &&
-        align == other.align;
+    return size == other.size && color == other.color && gradient == other.gradient && align == other.align;
   }
 
   @override
   int get hashCode => Object.hash(size, gradient, align, color);
-
 }
 
 abstract class IChartThickness {

@@ -7,12 +7,10 @@ const _size = Size(100, 60);
 
 class _ShapeBorder extends Border {
   final double shift;
-  const _ShapeBorder(
-      {this.shift = 0, super.offset, super.sides, super.corners});
+  const _ShapeBorder({this.shift = 0, super.offset, super.sides, super.corners});
 
   @override
-  bool operator ==(Object other) =>
-      other is _ShapeBorder && other.shift == shift && super == other;
+  bool operator ==(Object other) => other is _ShapeBorder && other.shift == shift && super == other;
 
   @override
   int get hashCode => Object.hash(super.hashCode, shift);
@@ -28,32 +26,26 @@ class _ShapeDecoration extends Decoration {
   }) : super.multi(borders: borders);
 
   @override
-  List<double> sideOffsetsForBorder(
-      Rect bounds, TextDirection? direction, Border border) {
+  List<double> sideOffsetsForBorder(Rect bounds, TextDirection? direction, Border border) {
     discovered.add(border);
     return super.sideOffsetsForBorder(bounds, direction, border);
   }
 
   @override
-  Rect adjustBounds(Rect bounds, TextDirection? direction,
-      covariant _ShapeBorder border, double offset, List<double> sideOffsets) {
+  Rect adjustBounds(
+      Rect bounds, TextDirection? direction, covariant _ShapeBorder border, double offset, List<double> sideOffsets) {
     built.add((border, offset, List.unmodifiable(sideOffsets)));
     return super.adjustBounds(bounds, direction, border, offset, sideOffsets);
   }
 
   @override
-  List<Point> buildPoints(Rect bounds, TextDirection? direction,
-      covariant _ShapeBorder border, List<double> sideOffsets) {
+  List<Point> buildPoints(
+      Rect bounds, TextDirection? direction, covariant _ShapeBorder border, List<double> sideOffsets) {
     if (bounds.isEmpty) return const [];
     bounds = bounds.shift(Offset(border.shift, 0));
     final side = border.sides.copyWith(offset: sideOffsets.single);
     return [
-      for (final vertex in [
-        bounds.topLeft,
-        bounds.topRight,
-        bounds.bottomRight,
-        bounds.bottomLeft
-      ])
+      for (final vertex in [bounds.topLeft, bounds.topRight, bounds.bottomRight, bounds.bottomLeft])
         point(vertex, border: border, side: side),
     ];
   }
@@ -66,13 +58,10 @@ void main() {
     _ShapeDecoration.built.clear();
   });
 
-  test('builders and discovery receive the selected custom border instance',
-      () {
+  test('builders and discovery receive the selected custom border instance', () {
     const a = _ShapeBorder(shift: 7, sides: Side(offset: 2));
-    const b = _ShapeBorder(
-        shift: 11, sides: Side(offset: -3), corners: BevelCorner(radius: 4));
-    const decoration =
-        _ShapeDecoration.multi(borders: [a, b], primaryBorderIndex: 1);
+    const b = _ShapeBorder(shift: 11, sides: Side(offset: -3), corners: BevelCorner(radius: 4));
+    const decoration = _ShapeDecoration.multi(borders: [a, b], primaryBorderIndex: 1);
     final primary = decoration.points(Offset.zero & _size, null);
     final first = decoration.points(Offset.zero & _size, null, borderIndex: 0);
     expect(_ShapeDecoration.discovered[0], same(b));
@@ -101,14 +90,11 @@ void main() {
     expect(p.side, same(selected.sides));
   });
 
-  test('animation passes original custom borders alongside current offsets',
-      () {
+  test('animation passes original custom borders alongside current offsets', () {
     const a = _ShapeBorder(offset: 1, sides: Side(offset: 2, width: 4));
-    const b =
-        _ShapeBorder(shift: 10, offset: 3, sides: Side(offset: 6, width: 8));
+    const b = _ShapeBorder(shift: 10, offset: 3, sides: Side(offset: 6, width: 8));
     final tween = DecorationTween(
-        begin: const _ShapeDecoration.multi(borders: [a]),
-        end: const _ShapeDecoration.multi(borders: [b]));
+        begin: const _ShapeDecoration.multi(borders: [a]), end: const _ShapeDecoration.multi(borders: [b]));
     final middle = tween.lerp(.5);
     final contour = middle.buildContour(_size, null);
     expect(contour.clipPath.getBounds(), const Rect.fromLTRB(-1, -6, 111, 66));
@@ -119,59 +105,39 @@ void main() {
       expect(call.$2, 2);
       expect(call.$3, [4]);
     }
-    expect(
-        _ShapeDecoration.discovered
-            .every((border) => identical(border, a) || identical(border, b)),
-        isTrue);
+    expect(_ShapeDecoration.discovered.every((border) => identical(border, a) || identical(border, b)), isTrue);
     final points = middle.points(Offset.zero & _size, null);
     expect(points.first.side.offset, 4);
     expect(points.first.side.width, 6);
     expect(_ShapeDecoration.built, hasLength(4)); // Bounds are prepared again.
   });
 
-  test('equal and shared borders keep separate tween layers and saved samples',
-      () {
+  test('equal and shared borders keep separate tween layers and saved samples', () {
     for (final sharedInstance in [false, true]) {
       final first = BoxBorder(sides: const Side(offset: 2, width: 4));
-      final second = sharedInstance
-          ? first
-          : BoxBorder(sides: const Side(offset: 2, width: 4));
+      final second = sharedInstance ? first : BoxBorder(sides: const Side(offset: 2, width: 4));
       expect(first, second);
       expect(identical(first, second), sharedInstance);
-      final begin =
-          BoxDecoration.multi(borders: [first, second], primaryBorderIndex: 1);
+      final begin = BoxDecoration.multi(borders: [first, second], primaryBorderIndex: 1);
       const end = BoxDecoration.multi(borders: [
         BoxBorder(sides: Side(offset: 6, width: 8)),
         BoxBorder(sides: Side(offset: -8, width: 12)),
       ], primaryBorderIndex: 1);
       final tween = DecorationTween(begin: begin, end: end);
       final saved = tween.lerp(.5);
-      const expected = [
-        Rect.fromLTRB(-4, -4, 104, 64),
-        Rect.fromLTRB(3, 3, 97, 57)
-      ];
+      const expected = [Rect.fromLTRB(-4, -4, 104, 64), Rect.fromLTRB(3, 3, 97, 57)];
       final contours = saved.buildContours(_size, null);
       expect(contours.map((c) => c.clipPath.getBounds()), expected);
       expect(saved.buildContour(_size, null).clipPath.getBounds(), expected[1]);
       expect(saved.points(Offset.zero & _size, null).first.side.width, 8);
-      expect(
-          saved
-              .points(Offset.zero & _size, null, borderIndex: 0)
-              .first
-              .side
-              .width,
-          6);
+      expect(saved.points(Offset.zero & _size, null, borderIndex: 0).first.side.width, 6);
 
       tween.begin = saved;
       tween.end = begin;
       final retargeted = tween.lerp(.5).buildContours(_size, null);
-      expect(retargeted.map((c) => c.clipPath.getBounds()), const [
-        Rect.fromLTRB(-3, -3, 103, 63),
-        Rect.fromLTRB(.5, .5, 99.5, 59.5)
-      ]);
-      expect(
-          saved.buildContours(_size, null).map((c) => c.clipPath.getBounds()),
-          expected);
+      expect(retargeted.map((c) => c.clipPath.getBounds()),
+          const [Rect.fromLTRB(-3, -3, 103, 63), Rect.fromLTRB(.5, .5, 99.5, 59.5)]);
+      expect(saved.buildContours(_size, null).map((c) => c.clipPath.getBounds()), expected);
     }
   });
 }

@@ -9,12 +9,8 @@ import 'corner_matrix_test.dart' show closePoint, contour;
 
 const size = Size(200, 100);
 const teal = Color(0xff2e685f), blue = Color(0xff57b7cf);
-TabDecoration tabWithBorder(double alignment,
-        {Corner corner = const RoundedCorner(radius: 30)}) =>
-    TabDecoration(
-        border: BoxBorder(
-            corners: corner,
-            sides: Side(width: 8, align: alignment, color: teal)));
+TabDecoration tabWithBorder(double alignment, {Corner corner = const RoundedCorner(radius: 30)}) =>
+    TabDecoration(border: BoxBorder(corners: corner, sides: Side(width: 8, align: alignment, color: teal)));
 
 // A slit in a rectangle leaves two straight rails on either side of its tip.
 // The outer outline encloses the slit; the inset opens it into a visible cut.
@@ -32,16 +28,11 @@ class _Slit extends Decoration {
   const _Slit(Border border) : super(border: border);
 
   @override
-  List<Point> buildPoints(Rect bounds, TextDirection? direction, Border border,
-          List<double> sideOffsets) =>
-      [
+  List<Point> buildPoints(Rect bounds, TextDirection? direction, Border border, List<double> sideOffsets) => [
         for (final (i, vertex) in slitVertices.indexed)
           i == 2
               ? point(vertex, border: border, side: border.sides)
-              : Point(
-                  point: vertex,
-                  shape: const RoundedCorner(),
-                  side: border.sides)
+              : Point(point: vertex, shape: const RoundedCorner(), side: border.sides)
       ];
 }
 
@@ -58,8 +49,7 @@ void main() {
     const inset = Side(width: 12, color: teal);
     const outset = Side(width: 20, align: Side.alignOutside, color: blue);
     const sides = [inset, outset, outset, inset, outset, outset];
-    Offset rotate(Offset p) =>
-        Offset(.8 * p.dx - .6 * p.dy, .6 * p.dx + .8 * p.dy);
+    Offset rotate(Offset p) => Offset(.8 * p.dx - .6 * p.dy, .6 * p.dx + .8 * p.dy);
     for (final reversed in [false, true]) {
       final c = contour([
         for (final i in reversed ? [0, 5, 4, 3, 2, 1] : [0, 1, 2, 3, 4, 5])
@@ -69,10 +59,7 @@ void main() {
               side: sides[reversed ? (i - 1) % vertices.length : i])
       ]);
       final paints = c.regions(backgroundMerge: false).regions;
-      for (final (band, y) in [
-        (c.outerCorners, -10.0),
-        (c.innerCorners, 6.0)
-      ]) {
+      for (final (band, y) in [(c.outerCorners, -10.0), (c.innerCorners, 6.0)]) {
         final join = band.first;
         closePoint(join.frame.vertex, rotate(Offset(30, y)));
         expect(join.circleRadius, 12);
@@ -83,8 +70,7 @@ void main() {
       }
       for (var x = 26.23; x < 34; x += .73) {
         for (var y = -8.4; y < 4; y += 1.7) {
-          expect(paints.where((r) => r.$2.contains(rotate(Offset(x, y)))),
-              hasLength(1));
+          expect(paints.where((r) => r.$2.contains(rotate(Offset(x, y)))), hasLength(1));
         }
       }
     }
@@ -95,12 +81,9 @@ void main() {
     (const BevelCorner(), 0.0),
     (const InverseRoundedCorner(), -1.0),
   ]) {
-    test(
-        '${style.runtimeType} handles unequal and one-sided offsets on a rotated reversal',
-        () {
+    test('${style.runtimeType} handles unequal and one-sided offsets on a rotated reversal', () {
       final tab = tabWithBorder(0).points(Offset.zero & size, null);
-      Offset rotate(Offset p) =>
-          Offset(.8 * p.dx - .6 * p.dy + 17, .6 * p.dx + .8 * p.dy - 11);
+      Offset rotate(Offset p) => Offset(.8 * p.dx - .6 * p.dy + 17, .6 * p.dx + .8 * p.dy - 11);
       for (final width in [0.0, 6.0]) {
         final sides = [for (final p in tab) p.side];
         sides[0] = sides[0].copyWith(width: width);
@@ -130,18 +113,14 @@ void main() {
           closePoint(c.zeroCorners.first.end, rotate(tab.first.point));
           final border = c.regions(backgroundMerge: false).regions.single.$2;
           expect(border.contains(rotate(middle + const Offset(.2, 0))), isTrue);
-          expect(
-              border.contains(rotate(middle - const Offset(.2, 0))), isFalse);
+          expect(border.contains(rotate(middle - const Offset(.2, 0))), isFalse);
         }
       }
     });
 
-    test(
-        '${style.runtimeType} shapes the painted end of a slit in either winding',
-        () {
+    test('${style.runtimeType} shapes the painted end of a slit in either winding', () {
       const side = Side(width: 10, align: Side.alignCenter, color: teal);
-      final points = _Slit(Border(corners: style, sides: side))
-          .points(Offset.zero & size, null);
+      final points = _Slit(Border(corners: style, sides: side)).points(Offset.zero & size, null);
       for (final reversed in [false, true]) {
         final c = contour(reversed ? points.reversed.toList() : points);
         final i = reversed ? points.length - 1 - 2 : 2;
@@ -154,8 +133,7 @@ void main() {
         expect(cap.segments.every((s) => s.isLine), depth == 0);
         for (final dx in [-4.0, -2.0, 2.0, 4.0]) {
           final y = 60 + depth * math.sqrt(25 - dx * dx);
-          final above = Offset(100 + dx, y - .15),
-              below = Offset(100 + dx, y + .15);
+          final above = Offset(100 + dx, y - .15), below = Offset(100 + dx, y + .15);
           expect(inner.contains(above), isFalse);
           expect(inner.contains(below), isTrue);
           expect(border.contains(above), isTrue);
@@ -166,11 +144,8 @@ void main() {
     });
   }
 
-  test(
-      'tab feet inherit their own bottom corner and independent boundary overrides',
-      () {
-    const bevel = BevelCorner(radius: 30),
-        inverse = InverseRoundedCorner(radius: 30);
+  test('tab feet inherit their own bottom corner and independent boundary overrides', () {
+    const bevel = BevelCorner(radius: 30), inverse = InverseRoundedCorner(radius: 30);
     const rounded = RoundedCorner(radius: 30);
     const tab = TabDecoration(
         border: BoxBorder(
@@ -184,32 +159,21 @@ void main() {
             sides: Side(width: 8, align: Side.alignCenter)));
     final c = tab.buildContour(size, null);
     final points = tab.points(Offset.zero & size, null);
-    for (final (i, shape, outer, inner) in [
-      (0, bevel, inverse, rounded),
-      (5, inverse, bevel, bevel)
-    ]) {
-      expect((points[i].shape, points[i].outer, points[i].inner),
-          (shape, outer, inner));
+    for (final (i, shape, outer, inner) in [(0, bevel, inverse, rounded), (5, inverse, bevel, bevel)]) {
+      expect((points[i].shape, points[i].outer, points[i].inner), (shape, outer, inner));
       expect(c.outerCorners[i].source.runtimeType, outer.runtimeType);
       expect(c.innerCorners[i].source.runtimeType, inner.runtimeType);
-      expect(c.outerCorners[i].segments.every((s) => s.isLine),
-          outer is BevelCorner);
-      expect(c.innerCorners[i].segments.every((s) => s.isLine),
-          inner is BevelCorner);
+      expect(c.outerCorners[i].segments.every((s) => s.isLine), outer is BevelCorner);
+      expect(c.innerCorners[i].segments.every((s) => s.isLine), inner is BevelCorner);
       closePoint(c.zeroCorners[i].start, c.frames[i].vertex);
       closePoint(c.zeroCorners[i].end, c.frames[i].vertex);
     }
   });
 
-  test('outside caps meet the displaced flank when it consumes the return rail',
-      () {
+  test('outside caps meet the displaced flank when it consumes the return rail', () {
     const tip = Offset(-30, 100), start = Offset(-30, 108);
-    for (final corner in [
-      const BevelCorner(radius: 30),
-      const InverseRoundedCorner(radius: 30)
-    ]) {
-      final c = tabWithBorder(Side.alignOutside, corner: corner)
-          .buildContour(size, null);
+    for (final corner in [const BevelCorner(radius: 30), const InverseRoundedCorner(radius: 30)]) {
+      final c = tabWithBorder(Side.alignOutside, corner: corner).buildContour(size, null);
       final cap = c.outerCorners.first;
       final border = c.regions(backgroundMerge: false).regions.single.$2;
       closePoint(cap.start, start);
@@ -221,8 +185,7 @@ void main() {
         closePoint(cap.end, const Offset(-38, 100));
         closePoint(cap.center!, const Offset(-38, 108));
         expect(cap.circleRadius, closeTo(8, .001));
-        closePoint(cap.pointAt(.5),
-            const Offset(-38, 108) + Offset(8 / math.sqrt2, -8 / math.sqrt2));
+        closePoint(cap.pointAt(.5), const Offset(-38, 108) + Offset(8 / math.sqrt2, -8 / math.sqrt2));
       }
       final p = cap.pointAt(.5);
       expect(border.contains(p + const Offset(.2, 0)), isTrue);
@@ -231,12 +194,9 @@ void main() {
   });
 
   for (final explicit in [false, true]) {
-    test(
-        'a reversal morphs between live offset contacts (explicit end: $explicit)',
-        () {
+    test('a reversal morphs between live offset contacts (explicit end: $explicit)', () {
       const bevel = BevelCorner(), inverse = InverseRoundedCorner();
-      const a =
-          _Slit(Border(corners: bevel, sides: Side(width: 8, align: -.5)));
+      const a = _Slit(Border(corners: bevel, sides: Side(width: 8, align: -.5)));
       final b = _Slit(Border(
           corners: explicit ? bevel : inverse,
           innerCorners: explicit ? inverse : null,
@@ -250,14 +210,12 @@ void main() {
         closePoint(cap.end, Offset(100 + d, 60));
         closePoint(cap.pointAt(.5), Offset(100, 60 - d * t));
       }
-      const end = _Slit(
-          Border(corners: RoundedCorner(), sides: Side(width: 10, align: 0)));
+      const end = _Slit(Border(corners: RoundedCorner(), sides: Side(width: 10, align: 0)));
       final retarget = DecorationTween(begin: tween.lerp(.3), end: end);
       const u = .4;
       final c = retarget.lerp(u).buildContour(size, null);
       final d = c.sideInsideOffset[2];
-      closePoint(c.innerCorners[2].pointAt(.5),
-          Offset(100, 60 + d * (u - .3 * (1 - u))));
+      closePoint(c.innerCorners[2].pointAt(.5), Offset(100, 60 + d * (u - .3 * (1 - u))));
     });
   }
 
@@ -272,8 +230,7 @@ void main() {
       final inner = c.pathFor(ShapeBase.innerBorder);
       final border = c.regions(backgroundMerge: false).regions.single.$2;
       final inset = 4 * (1 - alignment), outset = 4 * (1 + alignment);
-      expect(outer.getBounds(),
-          Rect.fromLTRB(-30 - outset, -outset, 230 + outset, 100 + outset));
+      expect(outer.getBounds(), Rect.fromLTRB(-30 - outset, -outset, 230 + outset, 100 + outset));
       expect(inner.getBounds().top, closeTo(inset, .001));
       expect(inner.getBounds().bottom, closeTo(100 - inset, .001));
       for (final (i, tip, sign) in [(0, -30.0, -1.0), (5, 230.0, 1.0)]) {
@@ -305,9 +262,7 @@ void main() {
     const BevelCorner(radius: 30),
     const InverseRoundedCorner(radius: 30)
   ]) {
-    test(
-        '${style.runtimeType} reversing feet partition side paints and discard folded inner loops',
-        () {
+    test('${style.runtimeType} reversing feet partition side paints and discard folded inner loops', () {
       for (final align in [-1.0, 0.0, 1.0]) {
         for (final explicit in [false, true]) {
           final side = Side(width: 8, align: align, color: teal);
@@ -323,13 +278,11 @@ void main() {
               outer = c.pathFor(ShapeBase.outerBorder),
               inner = c.pathFor(ShapeBase.innerBorder),
               paints = c.regions(backgroundMerge: false).regions;
-          expect(
-              inner.getBounds().bottom, closeTo(100 - 4 * (1 - align), .001));
+          expect(inner.getBounds().bottom, closeTo(100 - 4 * (1 - align), .001));
           for (var x = -39.3143; x < 240; x += 2.37) {
             for (var y = 62.27; y < 110; y += 1.53) {
               final p = Offset(x, y);
-              expect(paints.where((r) => r.$2.contains(p)).length,
-                  outer.contains(p) && !inner.contains(p) ? 1 : 0,
+              expect(paints.where((r) => r.$2.contains(p)).length, outer.contains(p) && !inner.contains(p) ? 1 : 0,
                   reason: 'align=$align explicit=$explicit point=$p');
             }
           }

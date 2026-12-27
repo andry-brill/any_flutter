@@ -28,22 +28,14 @@ const _localeName = 'tk';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'häzir', past: '{0} sekunt öň', future: '{0} sekuntdan'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'şu minut', past: '{0} minut öň', future: '{0} minutdan'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'şu sagat', past: '{0} sagat öň', future: '{0} sagatdan'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'şu gün', past: '{0} gün öň', future: '{0} günden'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'şu hepde', past: '{0} hepde öň', future: '{0} hepdeden'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'şu aý', past: '{0} aý öň', future: '{0} aýdan'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'şu çärýek', past: '{0} çärýek öň', future: '{0} çärýekden'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'şu ýyl', past: '{0} ýyl öň', future: '{0} ýyldan'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'häzir', past: '{0} sekunt öň', future: '{0} sekuntdan'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'şu minut', past: '{0} minut öň', future: '{0} minutdan'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'şu sagat', past: '{0} sagat öň', future: '{0} sagatdan'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'şu gün', past: '{0} gün öň', future: '{0} günden'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'şu hepde', past: '{0} hepde öň', future: '{0} hepdeden'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'şu aý', past: '{0} aý öň', future: '{0} aýdan'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'şu çärýek', past: '{0} çärýek öň', future: '{0} çärýekden'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'şu ýyl', past: '{0} ýyl öň', future: '{0} ýyldan'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} sekunt'),
@@ -69,22 +61,14 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'häzir', past: '{0} sek. öň', future: '{0} sek-dan'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'şu minut', past: '{0} min. öň', future: '{0} min-dan'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'şu sagat', past: '{0} sag. öň', future: '{0} sag-dan'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'şu gün', past: '{0} g. öň', future: '{0} g-den'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'şu hepde', past: '{0} hep. öň', future: '{0} hep-den'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'şu aý', past: '{0} aý öň', future: '{0} aýdan'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'şu çärýek', past: '{0} çär. öň', future: '{0} çär-den'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'şu ýyl', past: '{0} ý. öň', future: '{0} ý-dan'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'häzir', past: '{0} sek. öň', future: '{0} sek-dan'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'şu minut', past: '{0} min. öň', future: '{0} min-dan'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'şu sagat', past: '{0} sag. öň', future: '{0} sag-dan'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'şu gün', past: '{0} g. öň', future: '{0} g-den'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'şu hepde', past: '{0} hep. öň', future: '{0} hep-den'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'şu aý', past: '{0} aý öň', future: '{0} aýdan'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'şu çärýek', past: '{0} çär. öň', future: '{0} çär-den'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'şu ýyl', past: '{0} ý. öň', future: '{0} ý-dan'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} sek'),
@@ -110,22 +94,14 @@ const _short = TimeAgoFormatLabels(
 
 const _narrow = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'häzir', past: '{0} sek. öň', future: '{0} sek-dan'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'şu minut', past: '{0} min. öň', future: '{0} min-dan'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'şu sagat', past: '{0} sag. öň', future: '{0} sag-dan'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'şu gün', past: '{0} g. öň', future: '{0} g-den'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'şu hepde', past: '{0} h. öň', future: '{0} h-den'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'şu aý', past: '{0} aý öň', future: '{0} aýdan'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'şu çärýek', past: '{0} ç. öň', future: '{0} ç-den'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'şu ýyl', past: '{0} ý. öň', future: '{0} ý-dan'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'häzir', past: '{0} sek. öň', future: '{0} sek-dan'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'şu minut', past: '{0} min. öň', future: '{0} min-dan'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'şu sagat', past: '{0} sag. öň', future: '{0} sag-dan'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'şu gün', past: '{0} g. öň', future: '{0} g-den'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'şu hepde', past: '{0} h. öň', future: '{0} h-den'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'şu aý', past: '{0} aý öň', future: '{0} aýdan'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'şu çärýek', past: '{0} ç. öň', future: '{0} ç-den'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'şu ýyl', past: '{0} ý. öň', future: '{0} ý-dan'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} sek'),

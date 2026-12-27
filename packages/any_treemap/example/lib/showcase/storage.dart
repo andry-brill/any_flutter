@@ -12,16 +12,10 @@ TreemapLayoutStrategy<String> storageStrategy(StorageOptions o) {
     LayoutAlgorithm.resquarified => const TreemapLayoutStrategy.resquarified(),
     LayoutAlgorithm.slice => const TreemapLayoutStrategy.slice(),
     LayoutAlgorithm.dice => const TreemapLayoutStrategy.dice(),
-    LayoutAlgorithm.alternating => TreemapLayoutStrategy.alternatingSliceDice(
-      oddDepthAxis: axis,
-    ),
+    LayoutAlgorithm.alternating => TreemapLayoutStrategy.alternatingSliceDice(oddDepthAxis: axis),
     LayoutAlgorithm.strip => TreemapLayoutStrategy.strip(flowAxis: axis),
-    LayoutAlgorithm.binaryWeight => TreemapLayoutStrategy.binaryByWeight(
-      squareSplitAxis: axis,
-    ),
-    LayoutAlgorithm.binaryCount => TreemapLayoutStrategy.binaryByCount(
-      squareSplitAxis: axis,
-    ),
+    LayoutAlgorithm.binaryWeight => TreemapLayoutStrategy.binaryByWeight(squareSplitAxis: axis),
+    LayoutAlgorithm.binaryCount => TreemapLayoutStrategy.binaryByCount(squareSplitAxis: axis),
   };
 }
 
@@ -76,9 +70,8 @@ Widget storageChart(
           ? null
           : TreemapSurroundingContent.hiddenItems(
               allocatedExtent: 64,
-              builder: (context, state) => allocated
-                  ? SingleChildScrollView(child: hiddenFiles(context, state))
-                  : hiddenFiles(context, state),
+              builder: (context, state) =>
+                  allocated ? SingleChildScrollView(child: hiddenFiles(context, state)) : hiddenFiles(context, state),
             ),
     ),
   );
@@ -95,10 +88,7 @@ Widget storageChart(
               const Divider(height: 1),
               Padding(
                 padding: const EdgeInsets.only(top: 16),
-                child: Text(
-                  'Files outside the chart',
-                  style: Theme.of(context).textTheme.titleSmall,
-                ),
+                child: Text('Files outside the chart', style: Theme.of(context).textTheme.titleSmall),
               ),
               hiddenFiles(context, state),
             ],

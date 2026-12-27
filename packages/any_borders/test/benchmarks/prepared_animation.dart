@@ -10,12 +10,9 @@ import '../../example/lib/main.dart' as gallery;
 void main() {
   test('persistent animation transitions', () {
     final examples = gallery.examples().whereType<gallery.E>().toList();
-    final tweens = [
-      for (final e in examples) DecorationTween(begin: e.begin, end: e.end)
-    ];
+    final tweens = [for (final e in examples) DecorationTween(begin: e.begin, end: e.end)];
     void frame(DecorationTween tween, double t) {
-      final contours =
-          tween.lerp(t).buildContours(const Size(200, 100), TextDirection.ltr);
+      final contours = tween.lerp(t).buildContours(const Size(200, 100), TextDirection.ltr);
       for (final c in contours) {
         c.regions(backgroundMerge: contours.length == 1);
       }
@@ -41,15 +38,8 @@ void main() {
       }
       final elapsed = watch.elapsedMicroseconds;
       total += elapsed;
-      rows.add({
-        'index': i,
-        'title': examples[i].title,
-        'microsecondsPerFrame': elapsed / 300
-      });
+      rows.add({'index': i, 'title': examples[i].title, 'microsecondsPerFrame': elapsed / 300});
     }
-    print('TRANSITION_BENCHMARK ${jsonEncode({
-          'rows': rows,
-          'galleryMicrosecondsPerFrame': total / 300
-        })}');
+    print('TRANSITION_BENCHMARK ${jsonEncode({'rows': rows, 'galleryMicrosecondsPerFrame': total / 300})}');
   }, timeout: const Timeout(Duration(minutes: 5)));
 }

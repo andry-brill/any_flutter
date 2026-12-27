@@ -9,19 +9,15 @@ import 'chart_renderer.dart';
 /// Bar axis (x, y)–(x, fy) is transformed to screen space; thickness is applied
 /// in screen space and drawn with [Canvas.drawRect]/[Canvas.drawRRect] so it stays uniform.
 class BarChartRenderer extends AChartRenderer<BarData> {
-
   @override
   void renderData(
     Canvas canvas,
     ChartTransform transform,
     BarData barData,
   ) {
-
     final paint = Paint();
 
-
     for (final bar in barData.bars) {
-
       final overrides = bar.thickness;
       final thicknessSize = overrides?.size ?? barData.thickness.size;
       final thicknessAlign = overrides?.align ?? barData.thickness.align;
@@ -58,7 +54,6 @@ class BarChartRenderer extends AChartRenderer<BarData> {
 
       final border = barData.border;
       if (border != null) {
-
         final borderSize = transform.length(border.size);
         final borderRect = rect.inflate(borderSize * border.align);
 
@@ -120,5 +115,4 @@ class BarChartRenderer extends AChartRenderer<BarData> {
     final maxY = math.max(math.max(c0.dy, c1.dy), math.max(c2.dy, c3.dy));
     return Rect.fromLTRB(minX, minY, maxX, maxY);
   }
-
 }

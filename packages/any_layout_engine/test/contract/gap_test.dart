@@ -43,7 +43,12 @@ void main() {
       final tree = LayoutTree();
       final last = tree.leaf(style: const NodeStyle(cell: Cell(rowStart: 2, columnStart: 2)));
       final grid = tree.grid(
-        layout: GridStyle(columns: [Track.px(16), Track.px(16)], rows: [Track.px(10), Track.px(10)], columnGap: gap, rowGap: gap),
+        layout: GridStyle(
+          columns: [Track.px(16), Track.px(16)],
+          rows: [Track.px(10), Track.px(10)],
+          columnGap: gap,
+          rowGap: gap,
+        ),
         children: [last],
       );
       for (final query in QueryKind.values) {

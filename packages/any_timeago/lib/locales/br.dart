@@ -31,52 +31,31 @@ const _long = TimeAgoFormatLabels(
     second: TimeAgoRelativeUnitLabels(
         current: 'bremañ',
         past: TimeAgoPluralLabels.same('{0} eilenn zo'),
-        future: TimeAgoPluralLabels(
-            many: 'a-benn {0} a eilennoù', other: 'a-benn {0} eilenn')),
+        future: TimeAgoPluralLabels(many: 'a-benn {0} a eilennoù', other: 'a-benn {0} eilenn')),
     minute: TimeAgoRelativeUnitLabels(
         current: 'ar munut-mañ',
-        past: TimeAgoPluralLabels(
-            two: '{0} vunut zo',
-            many: '{0} a vunutoù zo',
-            other: '{0} munut zo'),
-        future: TimeAgoPluralLabels(
-            two: 'a-benn {0} vunut',
-            many: 'a-benn {0} a vunutoù',
-            other: 'a-benn {0} munut')),
+        past: TimeAgoPluralLabels(two: '{0} vunut zo', many: '{0} a vunutoù zo', other: '{0} munut zo'),
+        future: TimeAgoPluralLabels(two: 'a-benn {0} vunut', many: 'a-benn {0} a vunutoù', other: 'a-benn {0} munut')),
     hour: TimeAgoRelativeUnitLabels(
         current: 'dʼan eur-mañ',
         past: TimeAgoPluralLabels(many: '{0} a eurioù zo', other: '{0} eur zo'),
-        future: TimeAgoPluralLabels(
-            many: 'a-benn {0} a eurioù', other: 'a-benn {0} eur')),
+        future: TimeAgoPluralLabels(many: 'a-benn {0} a eurioù', other: 'a-benn {0} eur')),
     day: TimeAgoRelativeUnitLabels(
         current: 'hiziv',
-        past: TimeAgoPluralLabels(
-            two: '{0} zeiz zo', many: '{0} a zeizioù zo', other: '{0} deiz zo'),
-        future: TimeAgoPluralLabels(
-            two: 'a-benn {0} zeiz',
-            many: 'a-benn {0} a zeizioù',
-            other: 'a-benn {0} deiz')),
+        past: TimeAgoPluralLabels(two: '{0} zeiz zo', many: '{0} a zeizioù zo', other: '{0} deiz zo'),
+        future: TimeAgoPluralLabels(two: 'a-benn {0} zeiz', many: 'a-benn {0} a zeizioù', other: 'a-benn {0} deiz')),
     week: TimeAgoRelativeUnitLabels(
         current: 'ar sizhun-mañ',
-        past: TimeAgoPluralLabels(
-            many: '{0} a sizhunioù zo', other: '{0} sizhun zo'),
-        future: TimeAgoPluralLabels(
-            many: 'a-benn {0} a sizhunioù', other: 'a-benn {0} sizhun')),
+        past: TimeAgoPluralLabels(many: '{0} a sizhunioù zo', other: '{0} sizhun zo'),
+        future: TimeAgoPluralLabels(many: 'a-benn {0} a sizhunioù', other: 'a-benn {0} sizhun')),
     month: TimeAgoRelativeUnitLabels(
         current: 'ar miz-mañ',
-        past: TimeAgoPluralLabels(
-            two: '{0} viz zo', many: '{0} a vizioù zo', other: '{0} miz zo'),
-        future: TimeAgoPluralLabels(
-            two: 'a-benn {0} viz',
-            many: 'a-benn {0} a vizioù',
-            other: 'a-benn {0} miz')),
+        past: TimeAgoPluralLabels(two: '{0} viz zo', many: '{0} a vizioù zo', other: '{0} miz zo'),
+        future: TimeAgoPluralLabels(two: 'a-benn {0} viz', many: 'a-benn {0} a vizioù', other: 'a-benn {0} miz')),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'an trimiziad-mañ',
         past: TimeAgoPluralLabels(
-            two: '{0} drimiziad zo',
-            few: '{0} zrimiziad zo',
-            many: '{0} a zrimiziadoù zo',
-            other: '{0} trimiziad zo'),
+            two: '{0} drimiziad zo', few: '{0} zrimiziad zo', many: '{0} a zrimiziadoù zo', other: '{0} trimiziad zo'),
         future: TimeAgoPluralLabels(
             two: 'a-benn {0} drimiziad',
             few: 'a-benn {0} zrimiziad',
@@ -85,10 +64,7 @@ const _long = TimeAgoFormatLabels(
     year: TimeAgoRelativeUnitLabels(
         current: 'hevlene',
         past: TimeAgoPluralLabels(
-            one: '{0} bloaz zo',
-            few: '{0} bloaz zo',
-            many: '{0} a vloazioù zo',
-            other: '{0} vloaz zo'),
+            one: '{0} bloaz zo', few: '{0} bloaz zo', many: '{0} a vloazioù zo', other: '{0} vloaz zo'),
         future: TimeAgoPluralLabels(
             one: 'a-benn {0} bloaz',
             few: 'a-benn {0} bloaz',
@@ -97,24 +73,13 @@ const _long = TimeAgoFormatLabels(
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels(many: '{0} eilenn', other: '{0} eilenn'),
-    minute: TimeAgoPluralLabels(
-        two: '{0} vunut', many: '{0} a vunutoù', other: '{0} munut'),
+    minute: TimeAgoPluralLabels(two: '{0} vunut', many: '{0} a vunutoù', other: '{0} munut'),
     hour: TimeAgoPluralLabels(many: '{0} a eurioù', other: '{0} eur'),
-    day: TimeAgoPluralLabels(
-        two: '{0} zeiz', many: '{0} a zeizioù', other: '{0} deiz'),
+    day: TimeAgoPluralLabels(two: '{0} zeiz', many: '{0} a zeizioù', other: '{0} deiz'),
     week: TimeAgoPluralLabels(many: '{0} a sizhunioù', other: '{0} sizhun'),
-    month: TimeAgoPluralLabels(
-        two: '{0} viz', many: '{0} a vizioù', other: '{0} miz'),
-    quarter: TimeAgoPluralLabels(
-        two: '{0} drimiziad',
-        few: '{0} zrimiziad',
-        many: '{0} a',
-        other: '{0} trimiziad'),
-    year: TimeAgoPluralLabels(
-        one: '{0} bloaz',
-        few: '{0} bloaz',
-        many: '{0} a vloazioù',
-        other: '{0} vloaz'),
+    month: TimeAgoPluralLabels(two: '{0} viz', many: '{0} a vizioù', other: '{0} miz'),
+    quarter: TimeAgoPluralLabels(two: '{0} drimiziad', few: '{0} zrimiziad', many: '{0} a', other: '{0} trimiziad'),
+    year: TimeAgoPluralLabels(one: '{0} bloaz', few: '{0} bloaz', many: '{0} a vloazioù', other: '{0} vloaz'),
   ),
   list: TimeAgoListPatterns(
     pair: '{0}, {1}',
@@ -130,32 +95,17 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'brem.', past: '{0} s zo', future: 'a-benn {0} s'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'ar munut-mañ', past: '{0} min zo', future: 'a-benn {0} min'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'dʼan eur-mañ', past: '{0} e zo', future: 'a-benn {0} e'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'hiziv', past: '{0} d zo', future: 'a-benn {0} d'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'ar sizh.-mañ',
-        past: '{0} sizh. zo',
-        future: 'a-benn {0} sizh.'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'brem.', past: '{0} s zo', future: 'a-benn {0} s'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'ar munut-mañ', past: '{0} min zo', future: 'a-benn {0} min'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'dʼan eur-mañ', past: '{0} e zo', future: 'a-benn {0} e'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'hiziv', past: '{0} d zo', future: 'a-benn {0} d'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'ar sizh.-mañ', past: '{0} sizh. zo', future: 'a-benn {0} sizh.'),
     month: TimeAgoRelativeUnitLabels(
         current: 'ar miz-mañ',
-        past: TimeAgoPluralLabels(
-            two: '{0} viz zo', many: '{0} a vizioù zo', other: '{0} miz zo'),
-        future: TimeAgoPluralLabels(
-            two: 'a-benn {0} viz',
-            many: 'a-benn {0} a vizioù',
-            other: 'a-benn {0} miz')),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'an trim.-mañ',
-        past: '{0} trim. zo',
-        future: 'a-benn {0} trim.'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'hevlene', past: '{0} bl. zo', future: 'a-benn {0} bl.'),
+        past: TimeAgoPluralLabels(two: '{0} viz zo', many: '{0} a vizioù zo', other: '{0} miz zo'),
+        future: TimeAgoPluralLabels(two: 'a-benn {0} viz', many: 'a-benn {0} a vizioù', other: 'a-benn {0} miz')),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'an trim.-mañ', past: '{0} trim. zo', future: 'a-benn {0} trim.'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'hevlene', past: '{0} bl. zo', future: 'a-benn {0} bl.'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} s'),
@@ -163,8 +113,7 @@ const _short = TimeAgoFormatLabels(
     hour: TimeAgoPluralLabels.same('{0} e'),
     day: TimeAgoPluralLabels.same('{0} d'),
     week: TimeAgoPluralLabels.same('{0} sizh.'),
-    month: TimeAgoPluralLabels(
-        two: '{0} viz', many: '{0} a vizioù', other: '{0} miz'),
+    month: TimeAgoPluralLabels(two: '{0} viz', many: '{0} a vizioù', other: '{0} miz'),
     quarter: TimeAgoPluralLabels.same('{0} trim.'),
     year: TimeAgoPluralLabels.same('{0} bl.'),
   ),
@@ -182,24 +131,14 @@ const _short = TimeAgoFormatLabels(
 
 const _narrow = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'brem.', past: '-{0} s', future: '+{0} s'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'ar munut-mañ', past: '-{0} min', future: '+{0} min'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'dʼan eur-mañ', past: '-{0} h', future: '+{0} h'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'hiziv', past: '-{0} d', future: '+{0} d'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'ar sizh.-mañ',
-        past: '{0} sizh. zo',
-        future: 'a-benn {0} sizh.'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'ar m.-mañ', past: '-{0} miz', future: '+{0} miz'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'an trim.-mañ', past: '-{0} trim.', future: '+{0} trim.'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'hevlene', past: '-{0} bl.', future: '+{0} bl.'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'brem.', past: '-{0} s', future: '+{0} s'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'ar munut-mañ', past: '-{0} min', future: '+{0} min'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'dʼan eur-mañ', past: '-{0} h', future: '+{0} h'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'hiziv', past: '-{0} d', future: '+{0} d'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'ar sizh.-mañ', past: '{0} sizh. zo', future: 'a-benn {0} sizh.'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'ar m.-mañ', past: '-{0} miz', future: '+{0} miz'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'an trim.-mañ', past: '-{0} trim.', future: '+{0} trim.'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'hevlene', past: '-{0} bl.', future: '+{0} bl.'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} s'),

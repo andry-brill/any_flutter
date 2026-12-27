@@ -220,8 +220,7 @@ void main() {
         if (unit == TimeAgoUnit.now) {
           continue;
         }
-        final narrowLabels =
-            locale.labelsFor(TimeAgoFormat.narrow).units.forUnit(unit);
+        final narrowLabels = locale.labelsFor(TimeAgoFormat.narrow).units.forUnit(unit);
         final miniLabels = mini.units.forUnit(unit);
         for (final category in TimeAgoPluralCategory.values) {
           final narrowPattern = narrowLabels.resolve(category);
@@ -286,8 +285,7 @@ void main() {
     }
   });
 
-  test('narrow preserves signs directionally and strips them directionlessly',
-      () {
+  test('narrow preserves signs directionally and strips them directionlessly', () {
     expect(
       durationAgo(
         const Duration(minutes: 2),

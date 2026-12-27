@@ -6,8 +6,16 @@ import 'support.dart';
 
 void main() {
   testWidgets('silent padding counts graphemes after normalization', (tester) async {
-    for (final (label, expected) in [('e\u0301👍🏽', '  e\u0301👍🏽  '), ('A\n B', ' A B '), ('', ''), ('Ready', 'Ready')]) {
-      await pumpText(tester, text.Text(text.TextContent.plain(label), modifiers: const [text.PadModifier(minCharacters: 4)]));
+    for (final (label, expected) in [
+      ('e\u0301👍🏽', '  e\u0301👍🏽  '),
+      ('A\n B', ' A B '),
+      ('', ''),
+      ('Ready', 'Ready'),
+    ]) {
+      await pumpText(
+        tester,
+        text.Text(text.TextContent.plain(label), modifiers: const [text.PadModifier(minCharacters: 4)]),
+      );
       final span = tester.widget<Text>(find.byType(Text)).textSpan!;
       expect(span.toPlainText(includeSemanticsLabels: false), expected);
       expect(span.toPlainText(), expected.trim());

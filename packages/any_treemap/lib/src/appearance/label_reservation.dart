@@ -10,9 +10,7 @@ enum _Edge { automatic, top, bottom, none }
 /// Widget labels require an explicit height because their content is arbitrary.
 final class TreemapLabelReservation {
   /// Reserve for top/bottom aligned canvas labels; middle labels stay overlays.
-  const TreemapLabelReservation.automatic()
-    : _edge = _Edge.automatic,
-      height = null;
+  const TreemapLabelReservation.automatic() : _edge = _Edge.automatic, height = null;
 
   /// Dock at the top. Null [height] measures canvas labels automatically.
   const TreemapLabelReservation.top({this.height})
@@ -32,10 +30,7 @@ final class TreemapLabelReservation {
 }
 
 /// Internal helpers shared by canvas and widget label preparation.
-Alignment reservationAlignment(
-  TreemapLabelReservation reservation,
-  Alignment alignment,
-) => switch (reservation._edge) {
+Alignment reservationAlignment(TreemapLabelReservation reservation, Alignment alignment) => switch (reservation._edge) {
   _Edge.top => Alignment(alignment.x, -1),
   _Edge.bottom => Alignment(alignment.x, 1),
   _ => alignment,
@@ -49,31 +44,13 @@ Rect? labelReservationBounds(
 ) {
   final resolved = reservationAlignment(reservation, alignment);
   if (!hasLabelReservation(reservation, alignment)) return null;
-  final height = (reservation.height ?? measuredHeight).clamp(
-    0.0,
-    bounds.height,
-  );
-  return Rect.fromLTWH(
-    bounds.left,
-    resolved.y == -1 ? bounds.top : bounds.bottom - height,
-    bounds.width,
-    height,
-  );
+  final height = (reservation.height ?? measuredHeight).clamp(0.0, bounds.height);
+  return Rect.fromLTWH(bounds.left, resolved.y == -1 ? bounds.top : bounds.bottom - height, bounds.width, height);
 }
 
-bool hasLabelReservation(
-  TreemapLabelReservation reservation,
-  Alignment alignment,
-) =>
-    reservation._edge != _Edge.none &&
-    reservationAlignment(reservation, alignment).y.abs() == 1;
+bool hasLabelReservation(TreemapLabelReservation reservation, Alignment alignment) =>
+    reservation._edge != _Edge.none && reservationAlignment(reservation, alignment).y.abs() == 1;
 
-Rect remainingLabelBounds(Rect bounds, Rect reservation, Alignment alignment) =>
-    alignment.y == -1
-    ? Rect.fromLTRB(
-        bounds.left,
-        reservation.bottom,
-        bounds.right,
-        bounds.bottom,
-      )
+Rect remainingLabelBounds(Rect bounds, Rect reservation, Alignment alignment) => alignment.y == -1
+    ? Rect.fromLTRB(bounds.left, reservation.bottom, bounds.right, bounds.bottom)
     : Rect.fromLTRB(bounds.left, bounds.top, bounds.right, reservation.top);

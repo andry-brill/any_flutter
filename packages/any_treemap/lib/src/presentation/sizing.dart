@@ -4,11 +4,7 @@ import 'package:flutter/foundation.dart';
 @immutable
 final class TreemapSizing {
   /// Surroundings and tiles share the finite space assigned by the parent.
-  const TreemapSizing.allocated()
-    : isViewport = false,
-      width = null,
-      height = null,
-      aspectRatio = null;
+  const TreemapSizing.allocated() : isViewport = false, width = null, height = null, aspectRatio = null;
 
   /// Surroundings add to the requested viewport's natural dimensions.
   ///
@@ -18,10 +14,7 @@ final class TreemapSizing {
     : isViewport = true,
       assert(width == null || (width > 0 && width < double.infinity)),
       assert(height == null || (height > 0 && height < double.infinity)),
-      assert(
-        aspectRatio == null ||
-            (aspectRatio > 0 && aspectRatio < double.infinity),
-      ),
+      assert(aspectRatio == null || (aspectRatio > 0 && aspectRatio < double.infinity)),
       assert(height != null || aspectRatio != null),
       assert(width == null || height == null || aspectRatio == null);
 

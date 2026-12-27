@@ -28,24 +28,15 @@ const _localeName = 'ka';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'ახლა', past: '{0} წამის წინ', future: '{0} წამში'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'ამ წუთში', past: '{0} წუთის წინ', future: '{0} წუთში'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'ამ საათში', past: '{0} საათის წინ', future: '{0} საათში'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'დღეს', past: '{0} დღის წინ', future: '{0} დღეში'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'ამ კვირაში', past: '{0} კვირის წინ', future: '{0} კვირაში'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'ამ თვეში', past: '{0} თვის წინ', future: '{0} თვეში'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'ამ კვარტალში',
-        past: '{0} კვარტალის წინ',
-        future: '{0} კვარტალში'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'ამ წელს', past: '{0} წლის წინ', future: '{0} წელიწადში'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'ახლა', past: '{0} წამის წინ', future: '{0} წამში'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'ამ წუთში', past: '{0} წუთის წინ', future: '{0} წუთში'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'ამ საათში', past: '{0} საათის წინ', future: '{0} საათში'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'დღეს', past: '{0} დღის წინ', future: '{0} დღეში'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'ამ კვირაში', past: '{0} კვირის წინ', future: '{0} კვირაში'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'ამ თვეში', past: '{0} თვის წინ', future: '{0} თვეში'),
+    quarter:
+        TimeAgoRelativeUnitLabels.same(current: 'ამ კვარტალში', past: '{0} კვარტალის წინ', future: '{0} კვარტალში'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'ამ წელს', past: '{0} წლის წინ', future: '{0} წელიწადში'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} წამ'),
@@ -71,24 +62,14 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'ახლა', past: '{0} წმ წინ', future: '{0} წამში'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'ამ წუთში', past: '{0} წთ წინ', future: '{0} წუთში'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'ამ საათში', past: '{0} სთ წინ', future: '{0} საათში'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'დღეს', past: '{0} დღის წინ', future: '{0} დღეში'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'ამ კვირაში', past: '{0} კვ. წინ', future: '{0} კვირაში'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'ამ თვეში', past: '{0} თვის წინ', future: '{0} თვეში'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'ამ კვარტალში',
-        past: '{0} კვარტ. წინ',
-        future: '{0} კვარტალში'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'ამ წელს', past: '{0} წლის წინ', future: '{0} წელში'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'ახლა', past: '{0} წმ წინ', future: '{0} წამში'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'ამ წუთში', past: '{0} წთ წინ', future: '{0} წუთში'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'ამ საათში', past: '{0} სთ წინ', future: '{0} საათში'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'დღეს', past: '{0} დღის წინ', future: '{0} დღეში'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'ამ კვირაში', past: '{0} კვ. წინ', future: '{0} კვირაში'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'ამ თვეში', past: '{0} თვის წინ', future: '{0} თვეში'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'ამ კვარტალში', past: '{0} კვარტ. წინ', future: '{0} კვარტალში'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'ამ წელს', past: '{0} წლის წინ', future: '{0} წელში'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} წ'),
@@ -114,24 +95,14 @@ const _short = TimeAgoFormatLabels(
 
 const _narrow = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'ახლა', past: '{0} წმ წინ', future: '{0} წამში'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'ამ წუთში', past: '{0} წთ წინ', future: '{0} წუთში'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'ამ საათში', past: '{0} სთ წინ', future: '{0} საათში'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'დღეს', past: '{0} დღის წინ', future: '{0} დღეში'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'ამ კვირაში', past: '{0} კვირის წინ', future: '{0} კვირაში'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'ამ თვეში', past: '{0} თვის წინ', future: '{0} თვეში'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'ამ კვარტალში',
-        past: '{0} კვარტ. წინ',
-        future: '{0} კვარტალში'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'ამ წელს', past: '{0} წლის წინ', future: '{0} წელში'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'ახლა', past: '{0} წმ წინ', future: '{0} წამში'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'ამ წუთში', past: '{0} წთ წინ', future: '{0} წუთში'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'ამ საათში', past: '{0} სთ წინ', future: '{0} საათში'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'დღეს', past: '{0} დღის წინ', future: '{0} დღეში'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'ამ კვირაში', past: '{0} კვირის წინ', future: '{0} კვირაში'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'ამ თვეში', past: '{0} თვის წინ', future: '{0} თვეში'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'ამ კვარტალში', past: '{0} კვარტ. წინ', future: '{0} კვარტალში'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'ამ წელს', past: '{0} წლის წინ', future: '{0} წელში'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} წ'),

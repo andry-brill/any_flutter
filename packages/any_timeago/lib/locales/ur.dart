@@ -28,14 +28,11 @@ const _localeName = 'ur';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'اب', past: '{0} سیکنڈ پہلے', future: '{0} سیکنڈ میں'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'اس منٹ', past: '{0} منٹ پہلے', future: '{0} منٹ میں'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'اب', past: '{0} سیکنڈ پہلے', future: '{0} سیکنڈ میں'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'اس منٹ', past: '{0} منٹ پہلے', future: '{0} منٹ میں'),
     hour: TimeAgoRelativeUnitLabels(
         current: 'اس گھنٹے',
-        past:
-            TimeAgoPluralLabels(one: '{0} گھنٹہ پہلے', other: '{0} گھنٹے پہلے'),
+        past: TimeAgoPluralLabels(one: '{0} گھنٹہ پہلے', other: '{0} گھنٹے پہلے'),
         future: TimeAgoPluralLabels.same('{0} گھنٹے میں')),
     day: TimeAgoRelativeUnitLabels(
         current: 'آج',
@@ -44,20 +41,13 @@ const _long = TimeAgoFormatLabels(
     week: TimeAgoRelativeUnitLabels(
         current: 'اس ہفتہ',
         past: TimeAgoPluralLabels(one: '{0} ہفتہ پہلے', other: '{0} ہفتے پہلے'),
-        future:
-            TimeAgoPluralLabels(one: '{0} ہفتہ میں', other: '{0} ہفتے میں')),
+        future: TimeAgoPluralLabels(one: '{0} ہفتہ میں', other: '{0} ہفتے میں')),
     month: TimeAgoRelativeUnitLabels(
         current: 'اس ماہ',
-        past:
-            TimeAgoPluralLabels(one: '{0} مہینہ پہلے', other: '{0} مہینے پہلے'),
-        future:
-            TimeAgoPluralLabels(one: '{0} مہینہ میں', other: '{0} مہینے میں')),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'اس سہ ماہی',
-        past: '{0} سہ ماہی پہلے',
-        future: '{0} سہ ماہی میں'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'اس سال', past: '{0} سال پہلے', future: '{0} سال میں'),
+        past: TimeAgoPluralLabels(one: '{0} مہینہ پہلے', other: '{0} مہینے پہلے'),
+        future: TimeAgoPluralLabels(one: '{0} مہینہ میں', other: '{0} مہینے میں')),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'اس سہ ماہی', past: '{0} سہ ماہی پہلے', future: '{0} سہ ماہی میں'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'اس سال', past: '{0} سال پہلے', future: '{0} سال میں'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} سیکنڈ'),
@@ -83,26 +73,17 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'اب', past: '{0} سیکنڈ پہلے', future: '{0} سیکنڈ میں'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'اس منٹ', past: '{0} منٹ پہلے', future: '{0} منٹ میں'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'اس گھنٹے', past: '{0} گھنٹے پہلے', future: '{0} گھنٹے میں'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'اب', past: '{0} سیکنڈ پہلے', future: '{0} سیکنڈ میں'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'اس منٹ', past: '{0} منٹ پہلے', future: '{0} منٹ میں'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'اس گھنٹے', past: '{0} گھنٹے پہلے', future: '{0} گھنٹے میں'),
     day: TimeAgoRelativeUnitLabels(
         current: 'آج',
         past: TimeAgoPluralLabels.same('{0} دن پہلے'),
         future: TimeAgoPluralLabels(one: '{0} دن میں', other: '{0} دنوں میں')),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'اس ہفتہ', past: '{0} ہفتے پہلے', future: '{0} ہفتے میں'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'اس مہینہ', past: '{0} ماہ قبل', future: '{0} ماہ میں'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'اس سہ ماہی',
-        past: '{0} سہ ماہی قبل',
-        future: '{0} سہ ماہی میں'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'اس سال', past: '{0} سال پہلے', future: '{0} سال میں'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'اس ہفتہ', past: '{0} ہفتے پہلے', future: '{0} ہفتے میں'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'اس مہینہ', past: '{0} ماہ قبل', future: '{0} ماہ میں'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'اس سہ ماہی', past: '{0} سہ ماہی قبل', future: '{0} سہ ماہی میں'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'اس سال', past: '{0} سال پہلے', future: '{0} سال میں'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} سیکنڈ'),
@@ -128,16 +109,12 @@ const _short = TimeAgoFormatLabels(
 
 const _narrow = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'اب', past: '{0} سیکنڈ پہلے', future: '{0} سیکنڈ میں'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'اس منٹ', past: '{0} منٹ پہلے', future: '{0} منٹ میں'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'اب', past: '{0} سیکنڈ پہلے', future: '{0} سیکنڈ میں'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'اس منٹ', past: '{0} منٹ پہلے', future: '{0} منٹ میں'),
     hour: TimeAgoRelativeUnitLabels(
         current: 'اس گھنٹے',
-        past:
-            TimeAgoPluralLabels(one: '{0} گھنٹہ پہلے', other: '{0} گھنٹے پہلے'),
-        future:
-            TimeAgoPluralLabels(one: '{0} گھنٹے میں', other: '{0} گھنٹوں میں')),
+        past: TimeAgoPluralLabels(one: '{0} گھنٹہ پہلے', other: '{0} گھنٹے پہلے'),
+        future: TimeAgoPluralLabels(one: '{0} گھنٹے میں', other: '{0} گھنٹوں میں')),
     day: TimeAgoRelativeUnitLabels(
         current: 'آج',
         past: TimeAgoPluralLabels.same('{0} دن پہلے'),
@@ -145,16 +122,10 @@ const _narrow = TimeAgoFormatLabels(
     week: TimeAgoRelativeUnitLabels(
         current: 'اس ہفتہ',
         past: TimeAgoPluralLabels(one: '{0} ہفتہ پہلے', other: '{0} ہفتے پہلے'),
-        future:
-            TimeAgoPluralLabels(one: '{0} ہفتہ میں', other: '{0} ہفتے میں')),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'اس ماہ', past: '{0} ماہ پہلے', future: '{0} ماہ میں'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'اس سہ ماہی',
-        past: '{0} سہ ماہی پہلے',
-        future: '{0} سہ ماہی میں'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'اس سال', past: '{0} سال پہلے', future: '{0} سال میں'),
+        future: TimeAgoPluralLabels(one: '{0} ہفتہ میں', other: '{0} ہفتے میں')),
+    month: TimeAgoRelativeUnitLabels.same(current: 'اس ماہ', past: '{0} ماہ پہلے', future: '{0} ماہ میں'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'اس سہ ماہی', past: '{0} سہ ماہی پہلے', future: '{0} سہ ماہی میں'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'اس سال', past: '{0} سال پہلے', future: '{0} سال میں'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} سیکنڈ'),

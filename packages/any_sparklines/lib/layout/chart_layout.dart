@@ -14,9 +14,7 @@ class AbsoluteLayout implements IChartLayout {
 
   @override
   Matrix4 transform(ILayoutData dimensions) {
-    return Matrix4.identity()
-      ..translateByVector3(Vector3(0.0, dimensions.height, 0.0))
-      ..scaleByVector3(Vector3(1.0, -1.0, 0.0));
+    return Matrix4.diagonal3Values(1, -1, 0)..setTranslationRaw(0, dimensions.height, 0);
   }
 }
 
@@ -70,14 +68,10 @@ class RelativeLayout implements IChartLayout {
     final resolvedMinY = minY.isFinite ? minY : effectiveMinY;
     final resolvedMaxY = maxY.isFinite ? maxY : effectiveMaxY;
 
-    final finalMinX =
-        resolvedMinX == resolvedMaxX ? resolvedMinX - 1.0 : resolvedMinX;
-    final finalMaxX =
-        resolvedMinX == resolvedMaxX ? resolvedMaxX + 1.0 : resolvedMaxX;
-    final finalMinY =
-        resolvedMinY == resolvedMaxY ? resolvedMinY - 1.0 : resolvedMinY;
-    final finalMaxY =
-        resolvedMinY == resolvedMaxY ? resolvedMaxY + 1.0 : resolvedMaxY;
+    final finalMinX = resolvedMinX == resolvedMaxX ? resolvedMinX - 1.0 : resolvedMinX;
+    final finalMaxX = resolvedMinX == resolvedMaxX ? resolvedMaxX + 1.0 : resolvedMaxX;
+    final finalMinY = resolvedMinY == resolvedMaxY ? resolvedMinY - 1.0 : resolvedMinY;
+    final finalMaxY = resolvedMinY == resolvedMaxY ? resolvedMaxY + 1.0 : resolvedMaxY;
 
     return RelativeLayout(
       minX: finalMinX,
@@ -89,11 +83,9 @@ class RelativeLayout implements IChartLayout {
 
   @override
   Matrix4 transform(ILayoutData dimensions) {
-    return Matrix4.identity()
-      ..translateByVector3(Vector3(0.0, dimensions.height, 0.0))
-      ..scaleByVector3(Vector3(1.0, -1.0, 1.0))
-      ..scaleByVector3(Vector3(dimensions.width / (maxX - minX),
-          dimensions.height / (maxY - minY), 1.0))
-      ..translateByVector3(Vector3(-minX, -minY, 0.0));
+    final sx = dimensions.width / (maxX - minX);
+    final sy = dimensions.height / (maxY - minY);
+    // Map the lower data bound to the bottom-left of the canvas.
+    return Matrix4.diagonal3Values(sx, -sy, 1)..setTranslationRaw(-minX * sx, dimensions.height + minY * sy, 0);
   }
 }

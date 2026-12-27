@@ -12,27 +12,10 @@ import 'package:material_ui/material_ui.dart' as material;
 
 enum _Design { material, cupertino, custom }
 
-Widget _item(
-  _Design design,
-  String label,
-  bool current,
-  VoidCallback? action,
-) => switch (design) {
-  _Design.material => MaterialTreemapBreadcrumbItem(
-    label: label,
-    isCurrent: current,
-    onPressed: action,
-  ),
-  _Design.cupertino => CupertinoTreemapBreadcrumbItem(
-    label: label,
-    isCurrent: current,
-    onPressed: action,
-  ),
-  _Design.custom => CustomTreemapBreadcrumbItem(
-    label: label,
-    isCurrent: current,
-    onPressed: action,
-  ),
+Widget _item(_Design design, String label, bool current, VoidCallback? action) => switch (design) {
+  _Design.material => MaterialTreemapBreadcrumbItem(label: label, isCurrent: current, onPressed: action),
+  _Design.cupertino => CupertinoTreemapBreadcrumbItem(label: label, isCurrent: current, onPressed: action),
+  _Design.custom => CustomTreemapBreadcrumbItem(label: label, isCurrent: current, onPressed: action),
 };
 
 Widget _host(
@@ -45,10 +28,7 @@ Widget _host(
 }) {
   final content = Builder(
     builder: (context) => MediaQuery(
-      data: MediaQuery.of(context).copyWith(
-        disableAnimations: reducedMotion,
-        textScaler: TextScaler.linear(textScale),
-      ),
+      data: MediaQuery.of(context).copyWith(disableAnimations: reducedMotion, textScaler: TextScaler.linear(textScale)),
       child: Directionality(textDirection: direction, child: child),
     ),
   );
@@ -66,9 +46,7 @@ Widget _host(
       builder: (context, child) => DefaultTextStyle(
         style: TextStyle(
           fontSize: 14,
-          color: brightness == Brightness.dark
-              ? const Color(0xFFFFFFFF)
-              : const Color(0xFF202020),
+          color: brightness == Brightness.dark ? const Color(0xFFFFFFFF) : const Color(0xFF202020),
         ),
         child: FocusScope(autofocus: true, child: content),
       ),
@@ -99,9 +77,7 @@ TreemapTooltipContainerBuilder _tooltip(_Design design) => switch (design) {
 
 void main() {
   for (final design in _Design.values) {
-    testWidgets('${design.name} pointer, keyboard and accessible breadcrumbs', (
-      tester,
-    ) async {
+    testWidgets('${design.name} pointer, keyboard and accessible breadcrumbs', (tester) async {
       final semantics = tester.ensureSemantics();
       try {
         var activations = 0;
@@ -121,22 +97,11 @@ void main() {
         expect(find.bySemanticsLabel('Ancestor'), findsOneWidget);
         expect(find.bySemanticsLabel('Current'), findsOneWidget);
         expect(
-          tester
-              .getSemantics(find.text('Current'))
-              .getSemanticsData()
-              .flagsCollection
-              .isSelected,
+          tester.getSemantics(find.text('Current')).getSemanticsData().flagsCollection.isSelected,
           Tristate.isTrue,
         );
         for (final label in ['Current', 'Disabled']) {
-          expect(
-            tester
-                .getSemantics(find.text(label))
-                .getSemanticsData()
-                .flagsCollection
-                .isEnabled,
-            Tristate.isFalse,
-          );
+          expect(tester.getSemantics(find.text(label)).getSemanticsData().flagsCollection.isEnabled, Tristate.isFalse);
         }
         await tester.tap(find.text('Ancestor'));
         await tester.pumpAndSettle();
@@ -161,69 +126,46 @@ void main() {
       }
     });
 
-    testWidgets(
-      '${design.name} updates theme and supports RTL, text scaling and reduced motion',
-      (tester) async {
-        Widget content() => Builder(
-          builder: (context) => Column(
-            children: [
-              _item(design, 'Current', true, null),
-              _title(design)(context, 'Scale'),
-              _label(design)(
-                context,
-                const TreemapLegendEntry(
-                  label: 'Value',
-                  color: Color(0xFF123456),
-                ),
-              ),
-              _pointer(design)(context, const Color(0xFF123456), .5),
-              _tooltip(design)(context, const Text('Details')),
-            ],
-          ),
-        );
-        await tester.pumpWidget(_host(design, content()));
-        await tester.pumpAndSettle();
-        final light = tester
-            .widget<TreemapLegendPointer>(find.byType(TreemapLegendPointer))
-            .color;
-        await tester.pumpWidget(
-          _host(
-            design,
-            content(),
-            brightness: Brightness.dark,
-            reducedMotion: true,
-            direction: TextDirection.rtl,
-            textScale: 1.8,
-          ),
-        );
-        await tester.pumpAndSettle();
-        final dark = tester
-            .widget<TreemapLegendPointer>(find.byType(TreemapLegendPointer))
-            .color;
-        expect(dark, isNot(light));
-        expect(
-          Directionality.of(tester.element(find.text('Scale'))),
-          TextDirection.rtl,
-        );
-        expect(
-          MediaQuery.textScalerOf(tester.element(find.text('Value'))).scale(10),
-          18,
-        );
-        for (final indicator in tester.widgetList<AnimatedContainer>(
-          find.byType(AnimatedContainer),
-        )) {
-          expect(indicator.duration, Duration.zero);
-        }
-        final details = tester.element(find.text('Details'));
-        expect(DefaultTextStyle.of(details).style.color, isNotNull);
-        expect(tester.takeException(), isNull);
-      },
-    );
+    testWidgets('${design.name} updates theme and supports RTL, text scaling and reduced motion', (tester) async {
+      Widget content() => Builder(
+        builder: (context) => Column(
+          children: [
+            _item(design, 'Current', true, null),
+            _title(design)(context, 'Scale'),
+            _label(design)(context, const TreemapLegendEntry(label: 'Value', color: Color(0xFF123456))),
+            _pointer(design)(context, const Color(0xFF123456), .5),
+            _tooltip(design)(context, const Text('Details')),
+          ],
+        ),
+      );
+      await tester.pumpWidget(_host(design, content()));
+      await tester.pumpAndSettle();
+      final light = tester.widget<TreemapLegendPointer>(find.byType(TreemapLegendPointer)).color;
+      await tester.pumpWidget(
+        _host(
+          design,
+          content(),
+          brightness: Brightness.dark,
+          reducedMotion: true,
+          direction: TextDirection.rtl,
+          textScale: 1.8,
+        ),
+      );
+      await tester.pumpAndSettle();
+      final dark = tester.widget<TreemapLegendPointer>(find.byType(TreemapLegendPointer)).color;
+      expect(dark, isNot(light));
+      expect(Directionality.of(tester.element(find.text('Scale'))), TextDirection.rtl);
+      expect(MediaQuery.textScalerOf(tester.element(find.text('Value'))).scale(10), 18);
+      for (final indicator in tester.widgetList<AnimatedContainer>(find.byType(AnimatedContainer))) {
+        expect(indicator.duration, Duration.zero);
+      }
+      final details = tester.element(find.text('Details'));
+      expect(DefaultTextStyle.of(details).style.color, isNotNull);
+      expect(tester.takeException(), isNull);
+    });
 
     for (final brightness in Brightness.values) {
-      testWidgets('${design.name} ${brightness.name} recipe visual contract', (
-        tester,
-      ) async {
+      testWidgets('${design.name} ${brightness.name} recipe visual contract', (tester) async {
         await tester.binding.setSurfaceSize(const Size(600, 300));
         addTearDown(() => tester.binding.setSurfaceSize(null));
         await tester.pumpWidget(
@@ -232,9 +174,7 @@ void main() {
             RepaintBoundary(
               key: const ValueKey('recipe-golden'),
               child: ColoredBox(
-                color: brightness == Brightness.light
-                    ? const Color(0xFFFFFFFF)
-                    : const Color(0xFF202020),
+                color: brightness == Brightness.light ? const Color(0xFFFFFFFF) : const Color(0xFF202020),
                 child: Builder(
                   builder: (context) => Column(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -255,26 +195,16 @@ void main() {
                             color: const Color(0xFF4466AA),
                             label: _label(design)(
                               context,
-                              const TreemapLegendEntry(
-                                label: 'A',
-                                color: Color(0xFF4466AA),
-                              ),
+                              const TreemapLegendEntry(label: 'A', color: Color(0xFF4466AA)),
                             ),
                           ),
-                          _pointer(design)(
-                            context,
-                            const Color(0xFF4466AA),
-                            .5,
-                          ),
+                          _pointer(design)(context, const Color(0xFF4466AA), .5),
                           SizedBox(
                             width: 160,
                             height: 16,
                             child: TreemapLegendBar(
                               direction: Axis.horizontal,
-                              colors: const [
-                                Color(0xFF4466AA),
-                                Color(0xFFAACCEE),
-                              ],
+                              colors: const [Color(0xFF4466AA), Color(0xFFAACCEE)],
                             ),
                           ),
                         ],
@@ -291,9 +221,7 @@ void main() {
         await tester.pumpAndSettle();
         await expectLater(
           find.byKey(const ValueKey('recipe-golden')),
-          matchesGoldenFile(
-            'goldens/recipe-${design.name}-${brightness.name}.png',
-          ),
+          matchesGoldenFile('goldens/recipe-${design.name}-${brightness.name}.png'),
         );
       });
     }

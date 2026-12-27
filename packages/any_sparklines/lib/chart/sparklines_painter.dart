@@ -1,4 +1,3 @@
-
 import 'package:flutter/rendering.dart';
 import 'chart_insets.dart';
 import '../data/layout_data.dart';
@@ -46,7 +45,6 @@ class SparklinesPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-
     final Map<IChartLayout, List<LayoutData>> layouts = {};
 
     for (final chart in charts) {
@@ -68,13 +66,15 @@ class SparklinesPainter extends CustomPainter {
         pathTransform: chartLayout.transform(dimensions),
       );
       final chartInsets = resolveChartInsets(preliminaryTransform, padding)
-        .add(resolveChartInsets(preliminaryTransform, chart.padding))
-        .add(chart.supportsPointExtents ? resolveDataPointOverflow(preliminaryTransform, dimensions, chart) : const ResolvedChartInsets());
-      resolvedInsets[originalLayout] = (resolvedInsets[originalLayout] ?? const ResolvedChartInsets()).maxWith(chartInsets);
+          .add(resolveChartInsets(preliminaryTransform, chart.padding))
+          .add(chart.supportsPointExtents
+              ? resolveDataPointOverflow(preliminaryTransform, dimensions, chart)
+              : const ResolvedChartInsets());
+      resolvedInsets[originalLayout] =
+          (resolvedInsets[originalLayout] ?? const ResolvedChartInsets()).maxWith(chartInsets);
     }
 
     for (final chart in charts) {
-
       if (!chart.visible) continue;
 
       final originalLayout = chart.layout ?? defaultLayout;
@@ -91,10 +91,11 @@ class SparklinesPainter extends CustomPainter {
       }
 
       final preliminaryMatrix = chartLayout.transform(dimensions);
-      final pathTransform = insetChartMatrix(preliminaryMatrix, dimensions, resolvedInsets[originalLayout] ?? const ResolvedChartInsets());
+      final pathTransform = insetChartMatrix(
+          preliminaryMatrix, dimensions, resolvedInsets[originalLayout] ?? const ResolvedChartInsets());
       final transform = ChartTransform(
-          dimensions: dimensions,
-          pathTransform: pathTransform,
+        dimensions: dimensions,
+        pathTransform: pathTransform,
       );
 
       final p0 = transform.xy(0, 0);
@@ -117,7 +118,7 @@ class SparklinesPainter extends CustomPainter {
         if (chart.rotation == ChartRotation.d90 || chart.rotation == ChartRotation.d270) {
           // NB! Coordinates is rotated
           // NB! Fixing blank alignment in case of rotated charts as width and height is swapped
-          canvas.translate(-(height - width)/2, -(width - height)/2);
+          canvas.translate(-(height - width) / 2, -(width - height) / 2);
         }
       }
 
@@ -134,14 +135,11 @@ class SparklinesPainter extends CustomPainter {
       chart.renderer.render(canvas, transform, chart);
 
       canvas.restore();
-
     }
-
   }
 
   @override
   bool shouldRepaint(SparklinesPainter oldDelegate) {
-
     if (oldDelegate.width != width || oldDelegate.height != height) {
       return true;
     }

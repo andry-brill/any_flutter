@@ -22,7 +22,10 @@ void main() {
         },
       );
       final row = tree.flex(children: [title, button]);
-      for (final (width, offer, titleWidth) in [(150.0, 75.0, release ? 120.0 : 75.0), (100.0, 40.0, release ? 76.0 : 60.0)]) {
+      for (final (width, offer, titleWidth) in [
+        (150.0, 75.0, release ? 120.0 : 75.0),
+        (100.0, 40.0, release ? 76.0 : 60.0),
+      ]) {
         offers.clear();
         final r = computeLayout(tree, row, LayoutInput.tight(width: width, height: 10));
         expect(offers, [offer]);

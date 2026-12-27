@@ -9,11 +9,12 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  cupertino_icons: ^1.0.8
   any_borders:
     path: ..
 
 dev_dependencies:
+  flutter_test:
+    sdk: flutter
   lints: ^6.0.0
 
 flutter:

@@ -20,8 +20,7 @@ TreemapNode<String> _tree() => TreemapNode(
         TreemapNode(
           key: 'other',
           children: [
-            for (final key in ['rent', 'utilities', 'pharmacy', 'games'])
-              TreemapNode(key: key, weight: 2),
+            for (final key in ['rent', 'utilities', 'pharmacy', 'games']) TreemapNode(key: key, weight: 2),
           ],
         ),
       ],
@@ -60,9 +59,7 @@ void main() {
     test('$algorithm limits traversal without changing retained geometry', () {
       final root = _tree();
       final config = TreemapLayoutConfig<String>(
-        policy: TreemapLayoutPolicy(
-          rootRule: TreemapLayoutRule(strategy: algorithm),
-        ),
+        policy: TreemapLayoutPolicy(rootRule: TreemapLayoutRule(strategy: algorithm)),
         levelPadding: const TreemapInsets.all(4),
         innerSpacing: 2,
       );
@@ -76,16 +73,7 @@ void main() {
       final one = run(1);
       final two = run(2);
       expect(_keys(one), unorderedEquals(['expenses', 'unassigned']));
-      expect(
-        _keys(two),
-        unorderedEquals([
-          'expenses',
-          'unassigned',
-          'food',
-          'transport',
-          'other',
-        ]),
-      );
+      expect(_keys(two), unorderedEquals(['expenses', 'unassigned', 'food', 'transport', 'other']));
       expect(_keys(run(100)), _keys(unlimited));
       for (final snapshot in [one, two]) {
         expect(TreemapGeometryDiagnostics.validate(snapshot), isEmpty);
@@ -102,10 +90,7 @@ void main() {
       expect(expenses.hasChildren, isTrue);
       expect(expenses.isAggregate, isFalse);
       expect(one.nodes.fold<double>(0, (sum, node) => sum + node.weight), 20);
-      expect(
-        one.hitTest(expenses.bounds.centerX, expenses.bounds.centerY),
-        same(expenses),
-      );
+      expect(one.hitTest(expenses.bounds.centerX, expenses.bounds.centerY), same(expenses));
     });
   }
 
@@ -118,11 +103,7 @@ void main() {
       config: TreemapLayoutConfig(
         maxVisibleDepth: 1,
         policy: TreemapLayoutPolicy(
-          byChildDepth: const {
-            2: TreemapLayoutRule(
-              strategy: TreemapLayoutStrategy<String>.dice(),
-            ),
-          },
+          byChildDepth: const {2: TreemapLayoutRule(strategy: TreemapLayoutStrategy<String>.dice())},
           resolver: (context) {
             visited.add((context.parent.key, context.childDepth));
             return null;
@@ -163,26 +144,14 @@ void main() {
       maxVisibleDepth: 1,
       minimumWidth: 20,
       nodeStrategy: TreemapNodeStrategy<String>.readable(),
-      policy: TreemapLayoutPolicy(
-        rootRule: TreemapLayoutRule(
-          strategy: TreemapLayoutStrategy<String>.dice(),
-        ),
-      ),
+      policy: TreemapLayoutPolicy(rootRule: TreemapLayoutRule(strategy: TreemapLayoutStrategy<String>.dice())),
     );
     final engine = TreemapLayoutEngine<String>();
-    final snapshot = engine.layout(
-      tree: TreemapNormalizer.normalize(root),
-      viewport: _viewport,
-      config: config,
-    );
+    final snapshot = engine.layout(tree: TreemapNormalizer.normalize(root), viewport: _viewport, config: config);
     final aggregate = snapshot.nodes.singleWhere((node) => node.isAggregate);
     expect(aggregate.weight, 3);
-    expect(aggregate.aggregateMembers.map((node) => node.key), [
-      'small-branch',
-      'small-leaf',
-    ]);
-    final controller = TreemapController<String>()
-      ..synchronize(TreemapNormalizer.normalize(root));
+    expect(aggregate.aggregateMembers.map((node) => node.key), ['small-branch', 'small-leaf']);
+    final controller = TreemapController<String>()..synchronize(TreemapNormalizer.normalize(root));
     addTearDown(controller.dispose);
     controller.revealAggregate(aggregate.key);
     final revealed = engine.layout(
@@ -224,9 +193,6 @@ void main() {
     );
     expect(async.revision, sync.revision + 1);
     expect(async.path.map((e) => e.key), sync.path.map((e) => e.key));
-    expect(
-      async.nodes.map((n) => (n.key, n.bounds, n.depth)),
-      sync.nodes.map((n) => (n.key, n.bounds, n.depth)),
-    );
+    expect(async.nodes.map((n) => (n.key, n.bounds, n.depth)), sync.nodes.map((n) => (n.key, n.bounds, n.depth)));
   });
 }

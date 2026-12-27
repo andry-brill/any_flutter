@@ -13,15 +13,9 @@ const _biarc = Biarc(startTangent: Offset(1, 1), endTangent: Offset(1, 1));
 const _arc = Arc(bulge: .2);
 const _profile = BoxBorderProfiles(top: SegmentProfile(_biarc));
 
-BoxDecoration _box(BoxBorderProfiles profiles,
-        {Side side = _side, List<BoxBreak> breaks = const []}) =>
-    BoxDecoration(
-        enableCache: false,
-        border: BoxBorder(
-            sides: side,
-            corners: const RoundedCorner(radius: 12),
-            profiles: profiles,
-            breaks: breaks));
+BoxDecoration _box(BoxBorderProfiles profiles, {Side side = _side, List<BoxBreak> breaks = const []}) => BoxDecoration(
+    enableCache: false,
+    border: BoxBorder(sides: side, corners: const RoundedCorner(radius: 12), profiles: profiles, breaks: breaks));
 
 Contour _disk(int count) {
   final angle = 2 * math.pi / count;
@@ -77,26 +71,17 @@ void main() {
     for (final (name, box) in [
       ('arc', _box(const BoxBorderProfiles(top: SegmentProfile(_arc)))),
       ('biarc', _box(_profile)),
-      (
-        'dense dashes',
-        _box(_profile, side: _side.copyWith(dash: const Dash(pattern: [3, 2])))
-      ),
+      ('dense dashes', _box(_profile, side: _side.copyWith(dash: const Dash(pattern: [3, 2])))),
       (
         'linked gaps',
         _box(_profile, breaks: const [
-          BoxBreak.horizontal(
-              ends: ZigZagSideEnd(trim: 15), marker: SlashMarker.doubleSlash()),
+          BoxBreak.horizontal(ends: ZigZagSideEnd(trim: 15), marker: SlashMarker.doubleSlash()),
         ])
       ),
     ]) {
       report(name, (_) => box.buildContour(_size, TextDirection.ltr));
     }
-    final tween = DecorationTween(
-        begin: _box(_profile),
-        end: _box(_profile, side: _side.copyWith(width: 20)));
-    report(
-        'width tween',
-        (i) =>
-            tween.lerp((i + .5) / 60).buildContour(_size, TextDirection.ltr));
+    final tween = DecorationTween(begin: _box(_profile), end: _box(_profile, side: _side.copyWith(width: 20)));
+    report('width tween', (i) => tween.lerp((i + .5) / 60).buildContour(_size, TextDirection.ltr));
   }, timeout: const Timeout(Duration(minutes: 5)));
 }

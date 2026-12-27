@@ -28,42 +28,29 @@ const _localeName = 'scn';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'ora', past: '-{0} s', future: '+{0} s'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'this minute', past: '-{0} min', future: '+{0} min'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'this hour', past: '-{0} h', future: '+{0} h'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'ora', past: '-{0} s', future: '+{0} s'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'this minute', past: '-{0} min', future: '+{0} min'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'this hour', past: '-{0} h', future: '+{0} h'),
     day: TimeAgoRelativeUnitLabels(
         current: 'oji',
-        past: TimeAgoPluralLabels(
-            one: 'un jornu nnarrè', other: '{0} jorna nnarrè'),
-        future:
-            TimeAgoPluralLabels(one: 'ntra un jornu', other: 'ntra {0} jorna')),
+        past: TimeAgoPluralLabels(one: 'un jornu nnarrè', other: '{0} jorna nnarrè'),
+        future: TimeAgoPluralLabels(one: 'ntra un jornu', other: 'ntra {0} jorna')),
     week: TimeAgoRelativeUnitLabels(
         current: 'sta simana',
-        past: TimeAgoPluralLabels(
-            one: 'na simana nnarrè', other: '{0} simani nnarrè'),
-        future: TimeAgoPluralLabels(
-            one: 'ntra na simana', other: 'ntra {0} simani')),
+        past: TimeAgoPluralLabels(one: 'na simana nnarrè', other: '{0} simani nnarrè'),
+        future: TimeAgoPluralLabels(one: 'ntra na simana', other: 'ntra {0} simani')),
     month: TimeAgoRelativeUnitLabels(
         current: 'stu misi',
-        past: TimeAgoPluralLabels(
-            one: 'un misi nnarrè', other: '{0} misi nnarrè'),
-        future:
-            TimeAgoPluralLabels(one: 'ntra un misi', other: 'ntra {0} misi')),
+        past: TimeAgoPluralLabels(one: 'un misi nnarrè', other: '{0} misi nnarrè'),
+        future: TimeAgoPluralLabels(one: 'ntra un misi', other: 'ntra {0} misi')),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'stu trimestri',
-        past: TimeAgoPluralLabels(
-            one: 'un trimestri nnarrè', other: '{0} trimestri nnarrè'),
-        future: TimeAgoPluralLabels(
-            one: 'ntra un trimestri', other: 'ntra {0} trimestri')),
+        past: TimeAgoPluralLabels(one: 'un trimestri nnarrè', other: '{0} trimestri nnarrè'),
+        future: TimeAgoPluralLabels(one: 'ntra un trimestri', other: 'ntra {0} trimestri')),
     year: TimeAgoRelativeUnitLabels(
         current: 'st’annu',
-        past:
-            TimeAgoPluralLabels(one: 'n’annu nnarrè', other: '{0} anni nnarrè'),
-        future:
-            TimeAgoPluralLabels(one: 'ntra n’annu', other: 'ntra {0} anni')),
+        past: TimeAgoPluralLabels(one: 'n’annu nnarrè', other: '{0} anni nnarrè'),
+        future: TimeAgoPluralLabels(one: 'ntra n’annu', other: 'ntra {0} anni')),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} s'),
@@ -89,40 +76,29 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'ora', past: '-{0} s', future: '+{0} s'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'this minute', past: '-{0} min', future: '+{0} min'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'this hour', past: '-{0} h', future: '+{0} h'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'ora', past: '-{0} s', future: '+{0} s'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'this minute', past: '-{0} min', future: '+{0} min'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'this hour', past: '-{0} h', future: '+{0} h'),
     day: TimeAgoRelativeUnitLabels(
         current: 'oji',
-        past: TimeAgoPluralLabels(
-            one: 'un jornu nnarrè', other: '{0} jorna nnarrè'),
-        future:
-            TimeAgoPluralLabels(one: 'ntra un jornu', other: 'ntra {0} jorna')),
+        past: TimeAgoPluralLabels(one: 'un jornu nnarrè', other: '{0} jorna nnarrè'),
+        future: TimeAgoPluralLabels(one: 'ntra un jornu', other: 'ntra {0} jorna')),
     week: TimeAgoRelativeUnitLabels(
         current: 'sta smn.',
-        past: TimeAgoPluralLabels(
-            one: 'na simana nnarrè', other: '{0} simani nnarrè'),
-        future: TimeAgoPluralLabels(
-            one: 'ntra na simana', other: 'ntra {0} simani')),
+        past: TimeAgoPluralLabels(one: 'na simana nnarrè', other: '{0} simani nnarrè'),
+        future: TimeAgoPluralLabels(one: 'ntra na simana', other: 'ntra {0} simani')),
     month: TimeAgoRelativeUnitLabels(
         current: 'stu m.',
         past: TimeAgoPluralLabels(one: 'un m. nnarrè', other: '{0} m. nnarrè'),
         future: TimeAgoPluralLabels(one: 'ntra un m.', other: 'ntra {0} m.')),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'stu trimestri',
-        past: TimeAgoPluralLabels(
-            one: 'un tri. nnarrè', other: '{0} tri. nnarrè'),
-        future:
-            TimeAgoPluralLabels(one: 'ntra un tri.', other: 'ntra {0} tri.')),
+        past: TimeAgoPluralLabels(one: 'un tri. nnarrè', other: '{0} tri. nnarrè'),
+        future: TimeAgoPluralLabels(one: 'ntra un tri.', other: 'ntra {0} tri.')),
     year: TimeAgoRelativeUnitLabels(
         current: 'st’a.',
-        past:
-            TimeAgoPluralLabels(one: 'n’annu nnarrè', other: '{0} anni nnarrè'),
-        future:
-            TimeAgoPluralLabels(one: 'ntra n’annu', other: 'ntra {0} anni')),
+        past: TimeAgoPluralLabels(one: 'n’annu nnarrè', other: '{0} anni nnarrè'),
+        future: TimeAgoPluralLabels(one: 'ntra n’annu', other: 'ntra {0} anni')),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} s'),
@@ -148,24 +124,17 @@ const _short = TimeAgoFormatLabels(
 
 const _narrow = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'ora', past: '-{0} s', future: '+{0} s'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'this minute', past: '-{0} min', future: '+{0} min'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'this hour', past: '-{0} h', future: '+{0} h'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'ora', past: '-{0} s', future: '+{0} s'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'this minute', past: '-{0} min', future: '+{0} min'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'this hour', past: '-{0} h', future: '+{0} h'),
     day: TimeAgoRelativeUnitLabels(
         current: 'oji',
-        past: TimeAgoPluralLabels(
-            one: 'un jornu nnarrè', other: '{0} jorna nnarrè'),
-        future:
-            TimeAgoPluralLabels(one: 'ntra un jornu', other: 'ntra {0} jorna')),
+        past: TimeAgoPluralLabels(one: 'un jornu nnarrè', other: '{0} jorna nnarrè'),
+        future: TimeAgoPluralLabels(one: 'ntra un jornu', other: 'ntra {0} jorna')),
     week: TimeAgoRelativeUnitLabels(
         current: 'sta smn.',
-        past: TimeAgoPluralLabels(
-            one: 'na simana nnarrè', other: '{0} simani nnarrè'),
-        future: TimeAgoPluralLabels(
-            one: 'ntra na simana', other: 'ntra {0} simani')),
+        past: TimeAgoPluralLabels(one: 'na simana nnarrè', other: '{0} simani nnarrè'),
+        future: TimeAgoPluralLabels(one: 'ntra na simana', other: 'ntra {0} simani')),
     month: TimeAgoRelativeUnitLabels(
         current: 'stu m.',
         past: TimeAgoPluralLabels(one: 'un m. nnarrè', other: '{0} m. nnarrè'),
@@ -176,10 +145,8 @@ const _narrow = TimeAgoFormatLabels(
         future: TimeAgoPluralLabels(one: 'ntra un t.', other: 'ntra {0} t.')),
     year: TimeAgoRelativeUnitLabels(
         current: 'st’.a',
-        past:
-            TimeAgoPluralLabels(one: 'n’annu nnarrè', other: '{0} anni nnarrè'),
-        future:
-            TimeAgoPluralLabels(one: 'ntra n’annu', other: 'ntra {0} anni')),
+        past: TimeAgoPluralLabels(one: 'n’annu nnarrè', other: '{0} anni nnarrè'),
+        future: TimeAgoPluralLabels(one: 'ntra n’annu', other: 'ntra {0} anni')),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} s'),

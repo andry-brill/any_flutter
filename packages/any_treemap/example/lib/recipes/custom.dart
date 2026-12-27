@@ -17,36 +17,22 @@ Widget customTreemapBreadcrumb(
 Widget customTreemapLegendTitle(BuildContext context, String title) =>
     Text(title, style: const TextStyle(fontWeight: FontWeight.bold));
 
-Widget customTreemapLegendLabel(
-  BuildContext context,
-  TreemapLegendEntry entry,
-) => Text(entry.label);
+Widget customTreemapLegendLabel(BuildContext context, TreemapLegendEntry entry) => Text(entry.label);
 
-Widget customTreemapLegendPointer(
-  BuildContext context,
-  Color color,
-  double fraction,
-) => TreemapLegendPointer(
-  color: DefaultTextStyle.of(context).style.color ?? const Color(0xFF202020),
+Widget customTreemapLegendPointer(BuildContext context, Color color, double fraction) =>
+    TreemapLegendPointer(color: DefaultTextStyle.of(context).style.color ?? const Color(0xFF202020));
+
+Widget customTreemapTooltip(BuildContext context, Widget child) => TreemapTooltipContainer(
+  child: DefaultTextStyle(
+    style: const TextStyle(color: Color(0xFFFFFFFF), fontSize: 14),
+    child: child,
+  ),
 );
-
-Widget customTreemapTooltip(BuildContext context, Widget child) =>
-    TreemapTooltipContainer(
-      child: DefaultTextStyle(
-        style: const TextStyle(color: Color(0xFFFFFFFF), fontSize: 14),
-        child: child,
-      ),
-    );
 
 /// Explicit pointer, keyboard, focus, and accessibility behavior without buttons
 /// from a design-system package. Copy and adapt the decoration to your app.
 class CustomTreemapBreadcrumbItem extends StatefulWidget {
-  const CustomTreemapBreadcrumbItem({
-    super.key,
-    required this.label,
-    required this.isCurrent,
-    this.onPressed,
-  });
+  const CustomTreemapBreadcrumbItem({super.key, required this.label, required this.isCurrent, this.onPressed});
   final String label;
   final bool isCurrent;
   final VoidCallback? onPressed;
@@ -68,14 +54,11 @@ class _CustomBreadcrumbState extends State<CustomTreemapBreadcrumbItem> {
   @override
   Widget build(BuildContext context) {
     final enabled = !widget.isCurrent && widget.onPressed != null;
-    final color =
-        DefaultTextStyle.of(context).style.color ?? const Color(0xFF202020);
+    final color = DefaultTextStyle.of(context).style.color ?? const Color(0xFF202020);
     return FocusableActionDetector(
       focusNode: _focusNode,
       enabled: enabled,
-      mouseCursor: enabled
-          ? SystemMouseCursors.click
-          : SystemMouseCursors.basic,
+      mouseCursor: enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
       onShowFocusHighlight: (value) => setState(() => _focused = value),
       shortcuts: const {
         SingleActivator(LogicalKeyboardKey.enter): ActivateIntent(),
@@ -106,10 +89,7 @@ class _CustomBreadcrumbState extends State<CustomTreemapBreadcrumbItem> {
               : null,
           child: DecoratedBox(
             decoration: BoxDecoration(
-              border: Border.all(
-                color: _focused && enabled ? color : const Color(0x00000000),
-                width: 2,
-              ),
+              border: Border.all(color: _focused && enabled ? color : const Color(0x00000000), width: 2),
             ),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
@@ -117,12 +97,8 @@ class _CustomBreadcrumbState extends State<CustomTreemapBreadcrumbItem> {
                 child: Text(
                   widget.label,
                   style: TextStyle(
-                    fontWeight: widget.isCurrent
-                        ? FontWeight.bold
-                        : FontWeight.normal,
-                    decoration: widget.isCurrent
-                        ? TextDecoration.underline
-                        : null,
+                    fontWeight: widget.isCurrent ? FontWeight.bold : FontWeight.normal,
+                    decoration: widget.isCurrent ? TextDecoration.underline : null,
                   ),
                 ),
               ),

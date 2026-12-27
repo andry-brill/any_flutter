@@ -61,11 +61,18 @@ void main() {
   testWidgets('gapBetween asserts on a negative result for a content pair', (t) async {
     final row = layout.Row(gapBetween: (_, _) => -10, children: [tile('a', 10), const layout.Spacer(), tile('b', 10)]);
     await t.pumpWidget(frame(Offstage(child: row), width: 40, height: 10));
-    expect(t.takeException(), isA<AssertionError>().having((error) => error.toString(), 'gap assertion', contains('gapBefore')));
+    expect(
+      t.takeException(),
+      isA<AssertionError>().having((error) => error.toString(), 'gap assertion', contains('gapBefore')),
+    );
   });
 
   testWidgets('gapBetween can override positive spacing with zero for one pair', (t) async {
-    final row = layout.Row(spacing: 7, gapBetween: (previous, next) => previous == 0 ? 0 : 4, children: [tile('a', 10), tile('b', 10), tile('c', 10)]);
+    final row = layout.Row(
+      spacing: 7,
+      gapBetween: (previous, next) => previous == 0 ? 0 : 4,
+      children: [tile('a', 10), tile('b', 10), tile('c', 10)],
+    );
     await t.pumpWidget(frame(row, width: 40));
     expect(t.getTopLeft(key('b')).dx, 10);
     expect(t.getTopLeft(key('c')).dx, 24);
@@ -76,7 +83,13 @@ void main() {
       for (final useAuto in [false, true]) {
         final axis = row ? Axis.horizontal : Axis.vertical;
         final children = [
-          for (final (name, extent) in [('a', 100.0), ('b', 50.0)]) layout.FlexItem(basis: layout.Dimension.px(extent), shrink: useAuto ? layout.FlexShrink.auto : 1, minMain: 0, child: tile(name, extent, extent)),
+          for (final (name, extent) in [('a', 100.0), ('b', 50.0)])
+            layout.FlexItem(
+              basis: layout.Dimension.px(extent),
+              shrink: useAuto ? layout.FlexShrink.auto : 1,
+              minMain: 0,
+              child: tile(name, extent, extent),
+            ),
         ];
         await t.pumpWidget(
           frame(
@@ -141,7 +154,9 @@ void main() {
   for (final axis in Axis.values) {
     final row = axis == Axis.horizontal;
     final name = row ? 'Row' : 'Column';
-    Widget parent(List<Widget> children, {CrossAxisAlignment alignment = CrossAxisAlignment.stretch}) => row ? layout.Row(crossAxisAlignment: alignment, children: children) : layout.Column(crossAxisAlignment: alignment, children: children);
+    Widget parent(List<Widget> children, {CrossAxisAlignment alignment = CrossAxisAlignment.stretch}) => row
+        ? layout.Row(crossAxisAlignment: alignment, children: children)
+        : layout.Column(crossAxisAlignment: alignment, children: children);
 
     Future<void> expectRange(WidgetTester t, Widget Function(Widget) wrap, Size minimum, Size maximum) async {
       final small = wrap(tile('small', 1, 2)), large = wrap(tile('large', 150, 150));
@@ -151,24 +166,58 @@ void main() {
     }
 
     testWidgets('$name keeps physical width and height bounds on both flex widgets', (t) async {
-      for (final wrap in <Widget Function(Widget)>[(child) => layout.FlexItem(minWidth: 24, maxWidth: 70, minHeight: 18, maxHeight: 42, child: child), (child) => layout.Shrinkable(minWidth: 24, maxWidth: 70, minHeight: 18, maxHeight: 42, child: child)]) {
+      for (final wrap in <Widget Function(Widget)>[
+        (child) => layout.FlexItem(minWidth: 24, maxWidth: 70, minHeight: 18, maxHeight: 42, child: child),
+        (child) => layout.Shrinkable(minWidth: 24, maxWidth: 70, minHeight: 18, maxHeight: 42, child: child),
+      ]) {
         await expectRange(t, wrap, const Size(24, 18), const Size(70, 42));
       }
     });
 
     testWidgets('$name intersects main and cross bounds with physical bounds', (t) async {
       for (final wrap in <Widget Function(Widget)>[
-        (child) => layout.FlexItem(minMain: 32, maxMain: 70, minCross: 24, maxCross: 36, minWidth: 28, maxWidth: 50, minHeight: 20, maxHeight: 90, child: child),
-        (child) => layout.Shrinkable(minMain: 32, maxMain: 70, minCross: 24, maxCross: 36, minWidth: 28, maxWidth: 50, minHeight: 20, maxHeight: 90, child: child),
+        (child) => layout.FlexItem(
+          minMain: 32,
+          maxMain: 70,
+          minCross: 24,
+          maxCross: 36,
+          minWidth: 28,
+          maxWidth: 50,
+          minHeight: 20,
+          maxHeight: 90,
+          child: child,
+        ),
+        (child) => layout.Shrinkable(
+          minMain: 32,
+          maxMain: 70,
+          minCross: 24,
+          maxCross: 36,
+          minWidth: 28,
+          maxWidth: 50,
+          minHeight: 20,
+          maxHeight: 90,
+          child: child,
+        ),
       ]) {
-        await expectRange(t, wrap, row ? const Size(32, 24) : const Size(28, 32), row ? const Size(50, 36) : const Size(36, 70));
+        await expectRange(
+          t,
+          wrap,
+          row ? const Size(32, 24) : const Size(28, 32),
+          row ? const Size(50, 36) : const Size(36, 70),
+        );
       }
     });
 
     testWidgets('$name stretch clamps the cross offer for each bounded child', (t) async {
       final children = [
         layout.FlexItem(minCross: 24, maxCross: 32, child: tile('logical', 10)),
-        layout.Shrinkable(minWidth: row ? null : 24, maxWidth: row ? null : 32, minHeight: row ? 24 : null, maxHeight: row ? 32 : null, child: tile('physical', 10)),
+        layout.Shrinkable(
+          minWidth: row ? null : 24,
+          maxWidth: row ? null : 32,
+          minHeight: row ? 24 : null,
+          maxHeight: row ? 32 : null,
+          child: tile('physical', 10),
+        ),
         tile('peer', 10),
       ];
       for (final (available, expected) in [(16.0, 24.0), (28.0, 28.0), (48.0, 32.0)]) {
@@ -188,10 +237,21 @@ void main() {
       final item = ValueListenableBuilder<(double?, double?)>(
         valueListenable: bounds,
         child: tile('changing', 10),
-        builder: (_, value, child) => layout.Shrinkable(minHeight: row ? value.$1 : null, minWidth: row ? null : value.$1, maxCross: value.$2, child: child!),
+        builder: (_, value, child) => layout.Shrinkable(
+          minHeight: row ? value.$1 : null,
+          minWidth: row ? null : value.$1,
+          maxCross: value.$2,
+          child: child!,
+        ),
       );
       await t.pumpWidget(frame(parent([item]), width: row ? 120 : 48, height: row ? 48 : 120));
-      for (final (min, max, extent) in <(double?, double?, double)>[(null, 32, 32), (null, 20, 20), (28, 20, 28), (null, 20, 20), (null, null, 48)]) {
+      for (final (min, max, extent) in <(double?, double?, double)>[
+        (null, 32, 32),
+        (null, 20, 20),
+        (28, 20, 28),
+        (null, 20, 20),
+        (null, null, 48),
+      ]) {
         bounds.value = (min, max);
         await t.pump();
         final size = t.getSize(key('changing'));
@@ -201,9 +261,23 @@ void main() {
 
     testWidgets('$name gives unused space to Expanded when a growing child hits its maximum', (t) async {
       for (final bounded in [
-        layout.Expanded(maxMain: 50, maxWidth: row ? 30 : null, maxHeight: row ? null : 30, maxCross: 16, child: tile('bounded', 10)),
+        layout.Expanded(
+          maxMain: 50,
+          maxWidth: row ? 30 : null,
+          maxHeight: row ? null : 30,
+          maxCross: 16,
+          child: tile('bounded', 10),
+        ),
         layout.Flexible(fit: FlexFit.tight, maxMain: 30, maxCross: 16, child: tile('bounded', 10)),
-        layout.FlexItem(basis: const layout.Dimension.px(0), grow: 1, minMain: 0, maxWidth: row ? 30 : null, maxHeight: row ? null : 30, maxCross: 16, child: tile('bounded', 10)),
+        layout.FlexItem(
+          basis: const layout.Dimension.px(0),
+          grow: 1,
+          minMain: 0,
+          maxWidth: row ? 30 : null,
+          maxHeight: row ? null : 30,
+          maxCross: 16,
+          child: tile('bounded', 10),
+        ),
         layout.Shrinkable(fit: FlexFit.tight, maxMain: 30, maxCross: 16, child: tile('bounded', 10)),
       ]) {
         await t.pumpWidget(
@@ -243,7 +317,11 @@ void main() {
     });
 
     testWidgets('$name keeps zero-flex children at their natural size within bounds', (t) async {
-      final children = [layout.Flexible(flex: 0, child: tile('natural', 35, 35)), layout.Expanded(flex: 0, maxMain: 20, child: tile('bounded', 35, 35)), layout.Expanded(child: tile('fill', 10))];
+      final children = [
+        layout.Flexible(flex: 0, child: tile('natural', 35, 35)),
+        layout.Expanded(flex: 0, maxMain: 20, child: tile('bounded', 35, 35)),
+        layout.Expanded(child: tile('fill', 10)),
+      ];
       await t.pumpWidget(frame(parent(children), width: row ? 100 : 24, height: row ? 24 : 100));
       for (final (id, extent) in [('natural', 35.0), ('bounded', 20.0), ('fill', 45.0)]) {
         final size = t.getSize(key(id));
@@ -254,7 +332,10 @@ void main() {
   testWidgets('Flutter flex children require migration to their package counterparts', (t) async {
     for (final child in [const Expanded(child: SizedBox()), const Flexible(child: SizedBox()), const Spacer()]) {
       await t.pumpWidget(frame(layout.Row(children: [child]), width: 100, height: 20));
-      expect(t.takeException(), isA<FlutterError>().having((e) => e.toString(), 'incompatible parent data', contains('FlexParentData')));
+      expect(
+        t.takeException(),
+        isA<FlutterError>().having((e) => e.toString(), 'incompatible parent data', contains('FlexParentData')),
+      );
     }
   });
 
@@ -272,7 +353,19 @@ void main() {
       ),
     );
     expect(t.getSize(key('fill')).width, 96);
-    await t.pumpWidget(frame(layout.Row(wrap: layout.Wrapping.reverse, reverse: true, spacing: 4, runSpacing: 2, children: [tile('a', 40), tile('b', 40), tile('c', 40)]), width: 88, height: 40));
+    await t.pumpWidget(
+      frame(
+        layout.Row(
+          wrap: layout.Wrapping.reverse,
+          reverse: true,
+          spacing: 4,
+          runSpacing: 2,
+          children: [tile('a', 40), tile('b', 40), tile('c', 40)],
+        ),
+        width: 88,
+        height: 40,
+      ),
+    );
     expect(t.getTopLeft(key('a')).dx, 48);
     expect(t.getTopLeft(key('c')).dy, 0);
   });

@@ -35,24 +35,15 @@ class BrowserRoutes extends RouteInformationProvider with ChangeNotifier {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(loadShowcaseFont);
-  Future<void> app(
-    WidgetTester tester,
-    ShowcaseStore store, {
-    double width = 1200,
-    BrowserRoutes? routes,
-  }) async {
+  Future<void> app(WidgetTester tester, ShowcaseStore store, {double width = 1200, BrowserRoutes? routes}) async {
     await tester.binding.setSurfaceSize(Size(width, 1100));
     addTearDown(() => tester.binding.setSurfaceSize(null));
-    await tester.pumpWidget(
-      TreemapExampleApp(store: store, routeProvider: routes),
-    );
+    await tester.pumpWidget(TreemapExampleApp(store: store, routeProvider: routes));
     await tester.pumpAndSettle();
   }
 
   for (final demo in Demo.values) {
-    testWidgets('${demo.name} animation toggles without resetting navigation', (
-      tester,
-    ) async {
+    testWidgets('${demo.name} animation toggles without resetting navigation', (tester) async {
       final store = ShowcaseStore()..update(ShowcaseSettings(demo: demo));
       addTearDown(store.dispose);
       await app(tester, store);
@@ -82,9 +73,7 @@ void main() {
   }
   for (final design in Design.values) {
     for (final width in [800.0, 320.0]) {
-      testWidgets('Screenshot Other reveals members at $width with $design', (
-        tester,
-      ) async {
+      testWidgets('Screenshot Other reveals members at $width with $design', (tester) async {
         for (final animate in [false, true]) {
           await pumpDemo(
             tester,
@@ -100,12 +89,9 @@ void main() {
           controller.zoomTo('screenshot-blue');
           await tester.pumpAndSettle();
           final tilePainter = tilesOf(tester);
-          final aggregate = tilePainter.snapshot.visibleNodes.singleWhere(
-            (node) => node.isAggregate,
-          );
+          final aggregate = tilePainter.snapshot.visibleNodes.singleWhere((node) => node.isAggregate);
           final paint = find.byWidgetPredicate(
-            (widget) =>
-                widget is CustomPaint && identical(widget.painter, tilePainter),
+            (widget) => widget is CustomPaint && identical(widget.painter, tilePainter),
           );
           await tester.tapAt(
             tester.getTopLeft(paint) +
@@ -117,9 +103,7 @@ void main() {
           await tester.pumpAndSettle();
           expect(controller.focusKey?.isAggregate, isTrue);
           expect(
-            tilesOf(tester).snapshot.visibleNodes
-                .map((node) => node.key.sourceKey)
-                .toSet(),
+            tilesOf(tester).snapshot.visibleNodes.map((node) => node.key.sourceKey).toSet(),
             aggregate.aggregateMembers.map((node) => node.key).toSet(),
           );
           expect(controller.hiddenItems.value.items, isEmpty);
@@ -131,9 +115,7 @@ void main() {
       });
     }
   }
-  testWidgets('expanded groups have distinct fills even with labels disabled', (
-    tester,
-  ) async {
+  testWidgets('expanded groups have distinct fills even with labels disabled', (tester) async {
     for (final demo in Demo.values) {
       for (final dark in [false, true]) {
         for (final labels in [false, true]) {
@@ -164,146 +146,112 @@ void main() {
       }
     }
   });
-  testWidgets(
-    'Screenshot preserves opacity, readable aggregates and navigation',
-    (tester) async {
-      await pumpDemo(tester, const ShowcaseSettings(demo: Demo.screenshot));
-      final chart = chartOf(tester);
-      expect(chart.controller!.focusKey?.sourceKey, 'screenshot-level-2');
-      expect(chart.layout.outerPadding, TreemapInsets.zero);
+  testWidgets('Screenshot preserves opacity, readable aggregates and navigation', (tester) async {
+    await pumpDemo(tester, const ShowcaseSettings(demo: Demo.screenshot));
+    final chart = chartOf(tester);
+    expect(chart.controller!.focusKey?.sourceKey, 'screenshot-level-2');
+    expect(chart.layout.outerPadding, TreemapInsets.zero);
+    final painter = tilesOf(tester);
+    final aggregates = painter.snapshot.visibleNodes.where((n) => n.isAggregate);
+    expect(aggregates, hasLength(2));
+    for (final node in aggregates) {
+      expect(painter.appearances[node.key]!.opacity, closeTo(.2, .001));
+      expect(node.bounds.width, greaterThanOrEqualTo(108));
+      expect(node.bounds.height, greaterThanOrEqualTo(48));
+      expect(node.aggregateMembers.length, greaterThan(1));
+    }
+    for (final group in ['blue', 'pink']) {
+      final first = painter.appearances[TreemapKey.source('screenshot-$group-item-0')]!;
+      final second = painter.appearances[TreemapKey.source('screenshot-$group-item-1')]!;
+      expect(first.opacity, 1);
+      expect(second.opacity, 1);
+      expect(first.color!.a, 1);
+      expect(second.color!.a, lessThan(first.color!.a));
+    }
+    expect(find.text('100%'), findsNWidgets(2));
+    expect(find.text('20%'), findsNWidgets(2));
+    expect(find.byType(FittedBox), findsNothing);
+    await tester.tap(find.text('Level 1'));
+    await tester.pumpAndSettle();
+    expect(chart.controller!.focusKey?.sourceKey, 'screenshot-root');
+    chart.controller!.zoomTo('screenshot-blue');
+    await tester.pumpAndSettle();
+    expect(find.text('Level 1'), findsOneWidget);
+    expect(find.text('Level 2'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await pumpDemo(
+      tester,
+      const ShowcaseSettings(demo: Demo.screenshot),
+      width: 320,
+      cardKey: const ValueKey('screenshot-narrow'),
+    );
+    final narrow = tilesOf(tester);
+    for (final group in ['blue', 'pink']) {
+      expect(
+        narrow.snapshot.visibleNodes.where((node) => node.parentKey?.sourceKey == 'screenshot-$group').length,
+        greaterThan(1),
+      );
+    }
+    expect(tester.takeException(), isNull);
+  });
+  testWidgets('Spending supports one, two and all levels without rebuilding data', (tester) async {
+    final store = ShowcaseStore();
+    addTearDown(store.dispose);
+    await app(tester, store);
+    final data = store.data;
+    final controller = chartOf(tester).controller!;
+    for (final level in SpendingLevels.values) {
+      store.update(store.settings.copyWith(spending: store.settings.spending.copyWith(levels: level)));
+      await tester.pumpAndSettle();
       final painter = tilesOf(tester);
-      final aggregates = painter.snapshot.visibleNodes.where(
-        (n) => n.isAggregate,
+      expect(
+        painter.snapshot.visibleNodes,
+        hasLength(switch (level) {
+          SpendingLevels.one => 4,
+          SpendingLevels.two => 16,
+          SpendingLevels.all => greaterThan(16),
+        }),
       );
-      expect(aggregates, hasLength(2));
-      for (final node in aggregates) {
-        expect(painter.appearances[node.key]!.opacity, closeTo(.2, .001));
-        expect(node.bounds.width, greaterThanOrEqualTo(108));
-        expect(node.bounds.height, greaterThanOrEqualTo(48));
-        expect(node.aggregateMembers.length, greaterThan(1));
-      }
-      for (final group in ['blue', 'pink']) {
-        final first =
-            painter.appearances[TreemapKey.source('screenshot-$group-item-0')]!;
-        final second =
-            painter.appearances[TreemapKey.source('screenshot-$group-item-1')]!;
-        expect(first.opacity, 1);
-        expect(second.opacity, 1);
-        expect(first.color!.a, 1);
-        expect(second.color!.a, lessThan(first.color!.a));
-      }
-      expect(find.text('100%'), findsNWidgets(2));
-      expect(find.text('20%'), findsNWidgets(2));
-      expect(find.byType(FittedBox), findsNothing);
-      await tester.tap(find.text('Level 1'));
-      await tester.pumpAndSettle();
-      expect(chart.controller!.focusKey?.sourceKey, 'screenshot-root');
-      chart.controller!.zoomTo('screenshot-blue');
-      await tester.pumpAndSettle();
-      expect(find.text('Level 1'), findsOneWidget);
-      expect(find.text('Level 2'), findsOneWidget);
+      expect(store.data, same(data));
+      expect(chartOf(tester).controller, same(controller));
       expect(tester.takeException(), isNull);
-      await pumpDemo(
-        tester,
-        const ShowcaseSettings(demo: Demo.screenshot),
-        width: 320,
-        cardKey: const ValueKey('screenshot-narrow'),
-      );
-      final narrow = tilesOf(tester);
-      for (final group in ['blue', 'pink']) {
-        expect(
-          narrow.snapshot.visibleNodes
-              .where((node) => node.parentKey?.sourceKey == 'screenshot-$group')
-              .length,
-          greaterThan(1),
-        );
-      }
-      expect(tester.takeException(), isNull);
-    },
-  );
-  testWidgets(
-    'Spending supports one, two and all levels without rebuilding data',
-    (tester) async {
-      final store = ShowcaseStore();
-      addTearDown(store.dispose);
-      await app(tester, store);
-      final data = store.data;
-      final controller = chartOf(tester).controller!;
-      for (final level in SpendingLevels.values) {
-        store.update(
-          store.settings.copyWith(
-            spending: store.settings.spending.copyWith(levels: level),
-          ),
-        );
-        await tester.pumpAndSettle();
-        final painter = tilesOf(tester);
-        expect(
-          painter.snapshot.visibleNodes,
-          hasLength(switch (level) {
-            SpendingLevels.one => 4,
-            SpendingLevels.two => 16,
-            SpendingLevels.all => greaterThan(16),
-          }),
-        );
-        expect(store.data, same(data));
-        expect(chartOf(tester).controller, same(controller));
-        expect(tester.takeException(), isNull);
-      }
-    },
-  );
-  testWidgets(
-    'Spending taps drill down and breadcrumbs return to the overview',
-    (tester) async {
-      await pumpDemo(
-        tester,
-        const ShowcaseSettings(
-          spending: SpendingOptions(levels: SpendingLevels.one),
-        ),
-      );
-      final controller = chartOf(tester).controller!;
-      await tester.tap(find.text('Home'));
-      await tester.pumpAndSettle();
-      expect(controller.focusKey, const TreemapKey.source('spending-home'));
-      expect(tilesOf(tester).snapshot.visibleNodes, hasLength(3));
-      await tester.tap(find.text('Housing'));
-      await tester.pumpAndSettle();
-      expect(controller.focusKey, const TreemapKey.source('housing'));
-      expect(find.text('Rent'), findsOneWidget);
-      await tester.tap(find.text('Rent'));
-      await tester.pumpAndSettle();
-      expect(controller.focusKey, const TreemapKey.source('housing'));
-      expect(controller.selectedKeys, contains('housing-0'));
-      expect(find.textContaining('Rent  ·'), findsOneWidget);
-      await tester.tap(find.text('All spending'));
-      await tester.pumpAndSettle();
-      expect(controller.focusKey, const TreemapKey.source('spending'));
-      expect(tilesOf(tester).snapshot.visibleNodes, hasLength(4));
-      expect(tester.takeException(), isNull);
-    },
-  );
+    }
+  });
+  testWidgets('Spending taps drill down and breadcrumbs return to the overview', (tester) async {
+    await pumpDemo(tester, const ShowcaseSettings(spending: SpendingOptions(levels: SpendingLevels.one)));
+    final controller = chartOf(tester).controller!;
+    await tester.tap(find.text('Home'));
+    await tester.pumpAndSettle();
+    expect(controller.focusKey, const TreemapKey.source('spending-home'));
+    expect(tilesOf(tester).snapshot.visibleNodes, hasLength(3));
+    await tester.tap(find.text('Housing'));
+    await tester.pumpAndSettle();
+    expect(controller.focusKey, const TreemapKey.source('housing'));
+    expect(find.text('Rent'), findsOneWidget);
+    await tester.tap(find.text('Rent'));
+    await tester.pumpAndSettle();
+    expect(controller.focusKey, const TreemapKey.source('housing'));
+    expect(controller.selectedKeys, contains('housing-0'));
+    expect(find.textContaining('Rent  ·'), findsOneWidget);
+    await tester.tap(find.text('All spending'));
+    await tester.pumpAndSettle();
+    expect(controller.focusKey, const TreemapKey.source('spending'));
+    expect(tilesOf(tester).snapshot.visibleNodes, hasLength(4));
+    expect(tester.takeException(), isNull);
+  });
   for (final demo in Demo.values) {
     for (final check in DataCheck.values) {
-      testWidgets('${demo.name} ${check.name} at 320 RTL 150% reduced motion', (
-        tester,
-      ) async {
+      testWidgets('${demo.name} ${check.name} at 320 RTL 150% reduced motion', (tester) async {
         await pumpDemo(
           tester,
           ShowcaseSettings(
             demo: demo,
-            checks: Checks(
-              data: check,
-              rtl: true,
-              largeText: true,
-              reducedMotion: true,
-            ),
+            checks: Checks(data: check, rtl: true, largeText: true, reducedMotion: true),
           ),
           width: 320,
         );
         expect(tester.takeException(), isNull);
-        expect(
-          chartOf(tester).data.hasSevereIssues,
-          check == DataCheck.invalid || check == DataCheck.multipleIssues,
-        );
+        expect(chartOf(tester).data.hasSevereIssues, check == DataCheck.invalid || check == DataCheck.multipleIssues);
         if (check == DataCheck.empty) {
           expect(find.text('No data to display'), findsOneWidget);
         }
@@ -317,9 +265,7 @@ void main() {
     }
   }
   for (final algorithm in LayoutAlgorithm.values) {
-    testWidgets('Storage ${algorithm.name} both axes produce valid geometry', (
-      tester,
-    ) async {
+    testWidgets('Storage ${algorithm.name} both axes produce valid geometry', (tester) async {
       for (final vertical in [false, true]) {
         await pumpDemo(
           tester,
@@ -333,11 +279,7 @@ void main() {
         expect(snapshot.visibleNodes, isNotEmpty);
         expect(
           snapshot.visibleNodes.every(
-            (n) =>
-                n.bounds.width.isFinite &&
-                n.bounds.height.isFinite &&
-                n.bounds.width >= 0 &&
-                n.bounds.height >= 0,
+            (n) => n.bounds.width.isFinite && n.bounds.height.isFinite && n.bounds.width >= 0 && n.bounds.height >= 0,
           ),
           isTrue,
         );
@@ -345,20 +287,14 @@ void main() {
       }
     });
   }
-  testWidgets('Storage sizing and hidden files use unified surroundings', (
-    tester,
-  ) async {
+  testWidgets('Storage sizing and hidden files use unified surroundings', (tester) async {
     for (final sizing in ChartSizing.values) {
       for (final separate in [false, true]) {
         await pumpDemo(
           tester,
           ShowcaseSettings(
             demo: Demo.storage,
-            storage: StorageOptions(
-              sizing: sizing,
-              smallItems: SmallItems.hide,
-              separateHidden: separate,
-            ),
+            storage: StorageOptions(sizing: sizing, smallItems: SmallItems.hide, separateHidden: separate),
           ),
           width: 600,
           cardKey: ValueKey('$sizing-$separate'),
@@ -370,23 +306,14 @@ void main() {
           ChartSizing.fixedHeight => 420,
           ChartSizing.allocated => lessThan(420),
         });
-        expect(
-          find.textContaining('files below the minimum tile size'),
-          findsOneWidget,
-        );
-        expect(
-          find.byType(TreemapHiddenItems<String>),
-          separate ? findsOneWidget : findsNothing,
-        );
+        expect(find.textContaining('files below the minimum tile size'), findsOneWidget);
+        expect(find.byType(TreemapHiddenItems<String>), separate ? findsOneWidget : findsNothing);
         expect(tester.takeException(), isNull);
       }
     }
   });
-  testWidgets('Storage changes sizing without remounting its controller', (
-    tester,
-  ) async {
-    final store = ShowcaseStore()
-      ..update(const ShowcaseSettings(demo: Demo.storage));
+  testWidgets('Storage changes sizing without remounting its controller', (tester) async {
+    final store = ShowcaseStore()..update(const ShowcaseSettings(demo: Demo.storage));
     addTearDown(store.dispose);
     await app(tester, store);
     final controller = chartOf(tester).controller!;
@@ -395,10 +322,7 @@ void main() {
     for (final sizing in ChartSizing.values) {
       store.update(
         store.settings.copyWith(
-          storage: store.settings.storage.copyWith(
-            sizing: sizing,
-            separateHidden: sizing != ChartSizing.allocated,
-          ),
+          storage: store.settings.storage.copyWith(sizing: sizing, separateHidden: sizing != ChartSizing.allocated),
         ),
       );
       await tester.pumpAndSettle();
@@ -426,138 +350,104 @@ void main() {
       if (handling == SmallItems.hide) expect(snapshot.hiddenItems, isNotEmpty);
       if (handling == SmallItems.show) expect(snapshot.hiddenItems, isEmpty);
     }
-    expect(
-      counts[SmallItems.show]!,
-      greaterThan(counts[SmallItems.aggregate]!),
-    );
+    expect(counts[SmallItems.show]!, greaterThan(counts[SmallItems.aggregate]!));
   });
-  testWidgets(
-    'Storage shows allItemsHidden and recovers when space increases',
-    (tester) async {
-      const settings = ShowcaseSettings(
-        demo: Demo.storage,
-        storage: StorageOptions(
-          algorithm: LayoutAlgorithm.dice,
-          smallItems: SmallItems.hide,
-          minWidth: 120,
-          minHeight: 80,
-        ),
-      );
-      await pumpDemo(tester, settings, width: 320);
-      expect(find.text('allItemsHidden'), findsOneWidget);
-      expect(find.text('All values are zero'), findsNothing);
-      final controller = chartOf(tester).controller!;
-      expect(controller.hiddenItems.value.items, isNotEmpty);
-      expect(chartOf(tester).data.issues, isEmpty);
-      await pumpDemo(tester, settings, width: 1000);
-      expect(find.text('allItemsHidden'), findsNothing);
-      expect(tilesOf(tester).snapshot.visibleNodes, isNotEmpty);
-      expect(tester.takeException(), isNull);
-    },
-  );
-  testWidgets(
-    'Sales navigation survives quarter updates and legends use active domains',
-    (tester) async {
-      final store = ShowcaseStore()
-        ..update(const ShowcaseSettings(demo: Demo.sales));
-      addTearDown(store.dispose);
-      await app(tester, store);
-      final controller = chartOf(tester).controller!;
-      controller.zoomTo('region-1');
-      await tester.pumpAndSettle();
-      store.update(
-        store.settings.copyWith(sales: const SalesOptions(period: 1)),
-      );
-      await tester.pumpAndSettle();
-      expect(chartOf(tester).controller, same(controller));
-      expect(controller.focusKey, const TreemapKey.source('region-1'));
-      for (final banded in [false, true]) {
-        store.update(
-          store.settings.copyWith(
-            sales: SalesOptions(
-              period: 1,
-              banded: banded,
-              domain: GrowthDomain.visible,
-            ),
-          ),
-        );
-        await tester.pumpAndSettle();
-        expect(find.byType(TreemapLegendView<String>), findsOneWidget);
-        final scale = salesScale(store.data, controller, store.settings.sales);
-        expect(scale.isContinuous, !banded);
-        if (banded) expect(scale.legendEntries, hasLength(5));
-      }
-      await tester.tap(find.text('All regions'));
-      await tester.pumpAndSettle();
-      expect(controller.focusKey, const TreemapKey.source('sales'));
-      expect(tester.takeException(), isNull);
-    },
-  );
-  testWidgets(
-    'appearance preserves selection; switches/checks/reset manage interaction',
-    (tester) async {
-      final store = ShowcaseStore();
-      addTearDown(store.dispose);
-      await app(tester, store);
-      final controller = chartOf(tester).controller!;
-      controller.select('housing');
-      await tester.pumpAndSettle();
-      expect(find.textContaining('Housing  ·'), findsOneWidget);
+  testWidgets('Storage shows allItemsHidden and recovers when space increases', (tester) async {
+    const settings = ShowcaseSettings(
+      demo: Demo.storage,
+      storage: StorageOptions(
+        algorithm: LayoutAlgorithm.dice,
+        smallItems: SmallItems.hide,
+        minWidth: 120,
+        minHeight: 80,
+      ),
+    );
+    await pumpDemo(tester, settings, width: 320);
+    expect(find.text('allItemsHidden'), findsOneWidget);
+    expect(find.text('All values are zero'), findsNothing);
+    final controller = chartOf(tester).controller!;
+    expect(controller.hiddenItems.value.items, isNotEmpty);
+    expect(chartOf(tester).data.issues, isEmpty);
+    await pumpDemo(tester, settings, width: 1000);
+    expect(find.text('allItemsHidden'), findsNothing);
+    expect(tilesOf(tester).snapshot.visibleNodes, isNotEmpty);
+    expect(tester.takeException(), isNull);
+  });
+  testWidgets('Sales navigation survives quarter updates and legends use active domains', (tester) async {
+    final store = ShowcaseStore()..update(const ShowcaseSettings(demo: Demo.sales));
+    addTearDown(store.dispose);
+    await app(tester, store);
+    final controller = chartOf(tester).controller!;
+    controller.zoomTo('region-1');
+    await tester.pumpAndSettle();
+    store.update(store.settings.copyWith(sales: const SalesOptions(period: 1)));
+    await tester.pumpAndSettle();
+    expect(chartOf(tester).controller, same(controller));
+    expect(controller.focusKey, const TreemapKey.source('region-1'));
+    for (final banded in [false, true]) {
       store.update(
         store.settings.copyWith(
-          appearance: const Appearance(design: Design.cupertino, gap: 12),
+          sales: SalesOptions(period: 1, banded: banded, domain: GrowthDomain.visible),
         ),
       );
       await tester.pumpAndSettle();
-      expect(chartOf(tester).controller, same(controller));
-      expect(controller.selectedKeys, contains('housing'));
-      store.update(
-        store.settings.copyWith(checks: const Checks(data: DataCheck.invalid)),
-      );
-      await tester.pumpAndSettle();
-      expect(chartOf(tester).controller!.selectedKeys, isEmpty);
-      store.update(store.settings.copyWith(checks: const Checks()));
-      await tester.pumpAndSettle();
-      expect(chartOf(tester).data.issues, isEmpty);
-      expect(
-        chartOf(tester).controller!.focusKey,
-        const TreemapKey.source('spending'),
-      );
-      await tester.tap(find.widgetWithText(ChoiceChip, 'Storage'));
-      await tester.pumpAndSettle();
-      expect(store.settings.appearance.gap, 12);
-      await tester.tap(find.text('Reset all'));
-      await tester.pumpAndSettle();
-      expect(store.settings.demo, Demo.storage);
-      expect(store.settings.appearance.gap, 8);
-      expect(tester.takeException(), isNull);
-    },
-  );
+      expect(find.byType(TreemapLegendView<String>), findsOneWidget);
+      final scale = salesScale(store.data, controller, store.settings.sales);
+      expect(scale.isContinuous, !banded);
+      if (banded) expect(scale.legendEntries, hasLength(5));
+    }
+    await tester.tap(find.text('All regions'));
+    await tester.pumpAndSettle();
+    expect(controller.focusKey, const TreemapKey.source('sales'));
+    expect(tester.takeException(), isNull);
+  });
+  testWidgets('appearance preserves selection; switches/checks/reset manage interaction', (tester) async {
+    final store = ShowcaseStore();
+    addTearDown(store.dispose);
+    await app(tester, store);
+    final controller = chartOf(tester).controller!;
+    controller.select('housing');
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Housing  ·'), findsOneWidget);
+    store.update(store.settings.copyWith(appearance: const Appearance(design: Design.cupertino, gap: 12)));
+    await tester.pumpAndSettle();
+    expect(chartOf(tester).controller, same(controller));
+    expect(controller.selectedKeys, contains('housing'));
+    store.update(store.settings.copyWith(checks: const Checks(data: DataCheck.invalid)));
+    await tester.pumpAndSettle();
+    expect(chartOf(tester).controller!.selectedKeys, isEmpty);
+    store.update(store.settings.copyWith(checks: const Checks()));
+    await tester.pumpAndSettle();
+    expect(chartOf(tester).data.issues, isEmpty);
+    expect(chartOf(tester).controller!.focusKey, const TreemapKey.source('spending'));
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Storage'));
+    await tester.pumpAndSettle();
+    expect(store.settings.appearance.gap, 12);
+    await tester.tap(find.text('Reset all'));
+    await tester.pumpAndSettle();
+    expect(store.settings.demo, Demo.storage);
+    expect(store.settings.appearance.gap, 8);
+    expect(tester.takeException(), isNull);
+  });
   for (final width in [320.0, 768.0, 1200.0]) {
-    testWidgets(
-      'app shell at $width is chart-first with four persistent tabs',
-      (tester) async {
-        final store = ShowcaseStore();
-        addTearDown(store.dispose);
-        await app(tester, store, width: width);
-        expect(find.byType(ChoiceChip), findsNWidgets(4));
-        final chart = tester.getRect(find.byType(DemoCard));
-        if (width >= 1000) {
-          expect(
-            tester.getRect(find.byType(DemoControls)).left,
-            greaterThan(chart.right),
-          );
-        } else {
-          expect(find.text('Customize this demo'), findsOneWidget);
-          expect(find.byType(DemoControls), findsNothing);
-          await tester.ensureVisible(find.text('Customize this demo'));
-          await tester.tap(find.text('Customize this demo'));
-          await tester.pumpAndSettle();
-          expect(find.byType(DemoControls), findsOneWidget);
-        }
-        expect(tester.takeException(), isNull);
-      },
-    );
+    testWidgets('app shell at $width is chart-first with four persistent tabs', (tester) async {
+      final store = ShowcaseStore();
+      addTearDown(store.dispose);
+      await app(tester, store, width: width);
+      expect(find.byType(ChoiceChip), findsNWidgets(4));
+      final chart = tester.getRect(find.byType(DemoCard));
+      if (width >= 1000) {
+        expect(tester.getRect(find.byType(DemoControls)).left, greaterThan(chart.right));
+      } else {
+        expect(find.text('Customize this demo'), findsOneWidget);
+        expect(find.byType(DemoControls), findsNothing);
+        await tester.ensureVisible(find.text('Customize this demo'));
+        await tester.tap(find.text('Customize this demo'));
+        await tester.pumpAndSettle();
+        expect(find.byType(DemoControls), findsOneWidget);
+      }
+      expect(tester.takeException(), isNull);
+    });
   }
   testWidgets('source viewer loads actual bundled files', (tester) async {
     final store = ShowcaseStore();
@@ -576,40 +466,35 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(SourceDialog), findsNothing);
   });
-  testWidgets('Copy link includes active options and deployment path', (
-    tester,
-  ) async {
-    final routes = BrowserRoutes(
-      Uri.parse('/nested/?demo=storage&smallItems=hide'),
-    );
+  testWidgets('Copy link includes active options and deployment path', (tester) async {
+    final routes = BrowserRoutes(Uri.parse('/nested/?demo=storage&smallItems=hide'));
     final store = ShowcaseStore();
     addTearDown(routes.dispose);
     addTearDown(store.dispose);
     String? copied;
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(SystemChannels.platform, (call) async {
-          if (call.method == 'Clipboard.setData') {
-            copied = call.arguments['text'] as String;
-          }
-          return null;
-        });
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'Clipboard.setData') {
+          copied = call.arguments['text'] as String;
+        }
+        return null;
+      },
+    );
     addTearDown(
-      () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(SystemChannels.platform, null),
+      () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      ),
     );
     await app(tester, store, routes: routes);
     await tester.tap(find.text('Copy link'));
     await tester.pumpAndSettle();
     expect(Uri.parse(copied!).path, '/nested/');
-    expect(Uri.parse(copied!).queryParameters, {
-      'demo': 'storage',
-      'smallItems': 'hide',
-    });
+    expect(Uri.parse(copied!).queryParameters, {'demo': 'storage', 'smallItems': 'hide'});
     expect(find.text('Link copied'), findsOneWidget);
   });
-  testWidgets('browser back/forward restores routes and resets interaction', (
-    tester,
-  ) async {
+  testWidgets('browser back/forward restores routes and resets interaction', (tester) async {
     final routes = BrowserRoutes(Uri.parse('/nested/?demo=sales&period=1'));
     final store = ShowcaseStore();
     addTearDown(routes.dispose);
@@ -624,15 +509,10 @@ void main() {
     expect(store.settings.appearance.gap, 12);
     routes.go(Uri.parse('/nested/?demo=sales&period=1'));
     await tester.pumpAndSettle();
-    expect(
-      chartOf(tester).controller!.focusKey,
-      const TreemapKey.source('sales'),
-    );
+    expect(chartOf(tester).controller!.focusKey, const TreemapKey.source('sales'));
     expect(store.location.uri.path, '/nested/');
   });
-  testWidgets('slider commits one completed value and history push', (
-    tester,
-  ) async {
+  testWidgets('slider commits one completed value and history push', (tester) async {
     var commits = 0;
     await tester.pumpWidget(
       MaterialApp(
@@ -640,12 +520,7 @@ void main() {
           body: Center(
             child: SizedBox(
               width: 300,
-              child: NumberControl(
-                label: 'Gap',
-                value: 8,
-                max: 16,
-                onChanged: (_) => commits++,
-              ),
+              child: NumberControl(label: 'Gap', value: 8, max: 16, onChanged: (_) => commits++),
             ),
           ),
         ),
@@ -660,9 +535,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(commits, 1);
   });
-  testWidgets('keyboard navigation and category semantics are available', (
-    tester,
-  ) async {
+  testWidgets('keyboard navigation and category semantics are available', (tester) async {
     final semantics = tester.ensureSemantics();
     try {
       await pumpDemo(tester, const ShowcaseSettings());
@@ -679,37 +552,34 @@ void main() {
       semantics.dispose();
     }
   });
-  test(
-    'route provider pushes completed edits and replaces canonicalization',
-    () async {
-      final messages = <MethodCall>[];
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(SystemChannels.navigation, (call) async {
-            messages.add(call);
-            return null;
-          });
-      addTearDown(
-        () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-            .setMockMethodCallHandler(SystemChannels.navigation, null),
-      );
-      final store = ShowcaseStore();
-      addTearDown(store.dispose);
-      final provider = ShowcaseRouteProvider(
-        store: store,
-        initialRouteInformation: RouteInformation(uri: Uri(path: '/')),
-      );
-      addTearDown(provider.dispose);
-      store.update(const ShowcaseSettings(demo: Demo.sales));
-      provider.routerReportsNewRouteInformation(
-        RouteInformation(uri: store.location.uri),
-      );
-      await Future<void>.delayed(Duration.zero);
-      expect(messages.last.arguments['replace'], isFalse);
-      provider.routerReportsNewRouteInformation(
-        RouteInformation(uri: Uri.parse('/?demo=sales&period=1')),
-      );
-      await Future<void>.delayed(Duration.zero);
-      expect(messages.last.arguments['replace'], isTrue);
-    },
-  );
+  test('route provider pushes completed edits and replaces canonicalization', () async {
+    final messages = <MethodCall>[];
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.navigation,
+      (call) async {
+        messages.add(call);
+        return null;
+      },
+    );
+    addTearDown(
+      () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.navigation,
+        null,
+      ),
+    );
+    final store = ShowcaseStore();
+    addTearDown(store.dispose);
+    final provider = ShowcaseRouteProvider(
+      store: store,
+      initialRouteInformation: RouteInformation(uri: Uri(path: '/')),
+    );
+    addTearDown(provider.dispose);
+    store.update(const ShowcaseSettings(demo: Demo.sales));
+    provider.routerReportsNewRouteInformation(RouteInformation(uri: store.location.uri));
+    await Future<void>.delayed(Duration.zero);
+    expect(messages.last.arguments['replace'], isFalse);
+    provider.routerReportsNewRouteInformation(RouteInformation(uri: Uri.parse('/?demo=sales&period=1')));
+    await Future<void>.delayed(Duration.zero);
+    expect(messages.last.arguments['replace'], isTrue);
+  });
 }

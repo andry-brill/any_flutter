@@ -24,7 +24,11 @@ void main() {
   test('constant tracks compose and grid styles snapshot caller-owned lists', () {
     const fraction = Track.fr(1);
     const limit = Track.fitContentPercent(.2);
-    const tracks = [Track.px(10), Track.percent(.25), Track.minmax(Track.maxTrack(Track.px(0), Track.minTrack(Track.px(2), Track.px(4))), fraction)];
+    const tracks = [
+      Track.px(10),
+      Track.percent(.25),
+      Track.minmax(Track.maxTrack(Track.px(0), Track.minTrack(Track.px(2), Track.px(4))), fraction),
+    ];
     final pattern = tracks.toList();
     final columns = [Track.repeat(1, pattern)];
     final style = GridStyle(columns: columns);
@@ -67,7 +71,8 @@ void main() {
   test('grid baseline group reserves ascent and descent with a fixed neighbour', () {
     final tree = LayoutTree();
     final empty = tree.leaf();
-    Object item(double height, double baseline) => tree.leaf(measure: (_) => Measurement(8, height, baseline: baseline));
+    Object item(double height, double baseline) =>
+        tree.leaf(measure: (_) => Measurement(8, height, baseline: baseline));
     final a = item(12, 10), b = item(18, 7);
     final root = tree.grid(
       layout: GridStyle(
@@ -98,7 +103,14 @@ void main() {
       ),
     ];
     final root = t.grid(
-      layout: GridStyle(columns: [const Track.auto(), Track.minmax(Track.px(0), Track.minTrack(const Track.maxContent(), Track.percent(.66))), Track.minmax(Track.px(0), Track.fr(1)), const Track.auto()]),
+      layout: GridStyle(
+        columns: [
+          const Track.auto(),
+          Track.minmax(Track.px(0), Track.minTrack(const Track.maxContent(), Track.percent(.66))),
+          Track.minmax(Track.px(0), Track.fr(1)),
+          const Track.auto(),
+        ],
+      ),
       children: children,
     );
     expect(computeLayout(t, root, LayoutInput.tight(width: 232, height: 40))[root].columns, [30, 80, 82, 40]);
@@ -172,7 +184,16 @@ void main() {
     final t = LayoutTree();
     Object leaf() => t.leaf(measure: (i) => Measurement(i.x.intrinsic == IntrinsicSize.minContent ? 12 : 80, 10));
     final root = t.grid(
-      layout: GridStyle(columns: [const Track.minContent(), const Track.maxContent(), Track.fitContent(30), Track.minTrack(const Track.maxContent(), Track.percent(.1)), Track.maxTrack(Track.px(15), const Track.minContent()), Track.fitContentPercent(.1)]),
+      layout: GridStyle(
+        columns: [
+          const Track.minContent(),
+          const Track.maxContent(),
+          Track.fitContent(30),
+          Track.minTrack(const Track.maxContent(), Track.percent(.1)),
+          Track.maxTrack(Track.px(15), const Track.minContent()),
+          Track.fitContentPercent(.1),
+        ],
+      ),
       children: List.generate(6, (_) => leaf()),
     );
     final r = computeLayout(t, root, LayoutInput(x: const AxisOffer.tight(400)));
@@ -194,7 +215,15 @@ void main() {
     Object item(double width) => tree.leaf(measure: (input) => Measurement(input.x.constrain(width), 20));
     final title = item(240), bar = item(0);
     final grid = tree.grid(
-      layout: GridStyle(columns: const [Track.auto(), Track.minmax(Track.px(0), Track.minTrack(Track.maxContent(), Track.percent(.5))), Track.fr(1), Track.auto()], columnGap: 10),
+      layout: GridStyle(
+        columns: const [
+          Track.auto(),
+          Track.minmax(Track.px(0), Track.minTrack(Track.maxContent(), Track.percent(.5))),
+          Track.fr(1),
+          Track.auto(),
+        ],
+        columnGap: 10,
+      ),
       children: [item(40), title, bar, item(40)],
     );
     for (final query in QueryKind.values) {
@@ -208,9 +237,14 @@ void main() {
     }
   });
   test('percentage minima and fit-content limits use the resolved height on a loose axis', () {
-    for (final track in const [Track.minmax(Track.maxTrack(Track.percent(.5), Track.px(10)), Track.px(20)), Track.fitContentPercent(.5)]) {
+    for (final track in const [
+      Track.minmax(Track.maxTrack(Track.percent(.5), Track.px(10)), Track.px(20)),
+      Track.fitContentPercent(.5),
+    ]) {
       final tree = LayoutTree();
-      final child = tree.leaf(measure: (input) => Measurement(20, input.y.intrinsic == IntrinsicSize.minContent ? 10 : 120));
+      final child = tree.leaf(
+        measure: (input) => Measurement(20, input.y.intrinsic == IntrinsicSize.minContent ? 10 : 120),
+      );
       final grid = tree.grid(
         layout: GridStyle(columns: const [Track.px(20)], rows: [track]),
         children: [child],

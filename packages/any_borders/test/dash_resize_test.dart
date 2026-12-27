@@ -37,22 +37,19 @@ void main() {
   test('the default fits exactly ten repeats around a two-arc circle', () {
     const dash = Dash(pattern: [18, 14]);
     expect(dash.resizing, {DashResize.dashes});
-    final mask =
-        _circle(dash).regions(backgroundMerge: false).regions.single.$2;
+    final mask = _circle(dash).regions(backgroundMerge: false).regions.single.$2;
     const period = 10 * math.pi;
     for (int i = 0; i < 10; i++) {
       for (final s in [.5, period - 14.5, period - 13.5, period - .5]) {
         final point = Offset.fromDirection(math.pi + (i * period + s) / 50, 50);
-        expect(mask.contains(point), s < period - 14,
-            reason: 'repeat $i, s=$s');
+        expect(mask.contains(point), s < period - 14, reason: 'repeat $i, s=$s');
       }
     }
   });
 
   test('phase wraps at the requested cycle even after resizing', () {
     for (final targets in resizeSets) {
-      Path path(double phase) => _circle(
-              Dash(pattern: const [18, 14], phase: phase, resizing: targets))
+      Path path(double phase) => _circle(Dash(pattern: const [18, 14], phase: phase, resizing: targets))
           .regions(backgroundMerge: false)
           .regions
           .single
@@ -71,9 +68,7 @@ void main() {
     final main = _side.copyWith(dash: style);
     final right = _side.copyWith(
         color: const Color(0xff003377),
-        dash: const Dash(
-            pattern: [18, 14],
-            resizing: {DashResize.dashes, DashResize.corners}));
+        dash: const Dash(pattern: [18, 14], resizing: {DashResize.dashes, DashResize.corners}));
     final box = BoxDecoration(border: BoxBorder(sides: main, right: right))
         .buildContour(const Size(170, 120), TextDirection.ltr);
     final regions = box.regions(backgroundMerge: false).regions;
@@ -92,33 +87,22 @@ void main() {
 
   test('odd patterns scale entries according to their alternating role', () {
     final side = _side.copyWith(
-        dash: const Dash(
-            pattern: [12, 6, 4],
-            flow: DashFlow.restartPerSide,
-            resizing: {DashResize.gaps}));
-    final c = BoxDecoration(border: BoxBorder(sides: side))
-        .buildContour(const Size(138, 90), TextDirection.ltr);
+        dash: const Dash(pattern: [12, 6, 4], flow: DashFlow.restartPerSide, resizing: {DashResize.gaps}));
+    final c = BoxDecoration(border: BoxBorder(sides: side)).buildContour(const Size(138, 90), TextDirection.ltr);
     final path = c.regions(backgroundMerge: false).regions.single.$2;
     // Three 46 px cycles. Keep painted 12, 4, 6 and resize the gaps by 24/22.
     for (double x = .25; x < 138; x += .5) {
       final s = x % 46;
       final second = 12 + 6 * 24 / 22, third = 16 + 18 * 24 / 22;
-      final ink = s < 12 ||
-          s >= second && s < second + 4 ||
-          s >= third && s < third + 6;
+      final ink = s < 12 || s >= second && s < second + 4 || s >= third && s < third + 6;
       expect(path.contains(Offset(x, 0)), ink, reason: 'x=$x');
     }
   });
 
   test('corner-only resizing shares excess equally across unequal turns', () {
     final side = _side.copyWith(
-        dash: const Dash(
-            pattern: [18, 14],
-            flow: DashFlow.solidCorners,
-            resizing: {DashResize.corners}));
-    final c = BoxDecoration(
-            border: BoxBorder(
-                sides: side, topLeft: const RoundedCorner(radius: 30)))
+        dash: const Dash(pattern: [18, 14], flow: DashFlow.solidCorners, resizing: {DashResize.corners}));
+    final c = BoxDecoration(border: BoxBorder(sides: side, topLeft: const RoundedCorner(radius: 30)))
         .buildContour(const Size(190, 120), TextDirection.ltr);
     final path = c.regions(backgroundMerge: false).regions.single.$2;
     // 160 straight pixels minus the right 9 px reservation leaves
@@ -134,12 +118,8 @@ void main() {
       final side = _side.copyWith(
           width: 10,
           dash: Dash(
-              pattern: const [18, 14],
-              flow: DashFlow.restartPerSide,
-              cap: cap,
-              resizing: const {DashResize.gaps}));
-      final c = BoxDecoration(border: BoxBorder(sides: side))
-          .buildContour(const Size(54, 80), TextDirection.ltr);
+              pattern: const [18, 14], flow: DashFlow.restartPerSide, cap: cap, resizing: const {DashResize.gaps}));
+      final c = BoxDecoration(border: BoxBorder(sides: side)).buildContour(const Size(54, 80), TextDirection.ltr);
       // Two repeats would reduce the gap to 9 px. Round caps need more.
       final path = c.regions(backgroundMerge: false).regions.single.$2;
       expect(path.contains(const Offset(34, 0)), cap == DashCap.flat);
@@ -147,15 +127,9 @@ void main() {
   });
 
   test('shortening a pattern never reduces reserved corner coverage', () {
-    for (final targets
-        in resizeSets.where((s) => s.contains(DashResize.corners))) {
-      final side = _side.copyWith(
-          dash: Dash(
-              pattern: const [18, 14],
-              flow: DashFlow.fitCorners,
-              resizing: targets));
-      final c = BoxDecoration(border: BoxBorder(sides: side))
-          .buildContour(const Size(156, 100), TextDirection.ltr);
+    for (final targets in resizeSets.where((s) => s.contains(DashResize.corners))) {
+      final side = _side.copyWith(dash: Dash(pattern: const [18, 14], flow: DashFlow.fitCorners, resizing: targets));
+      final c = BoxDecoration(border: BoxBorder(sides: side)).buildContour(const Size(156, 100), TextDirection.ltr);
       final path = c.regions(backgroundMerge: false).regions.single.$2;
       expect(path.contains(const Offset(8.8, 0)), isTrue);
       expect(path.contains(const Offset(147.2, 0)), isTrue);
@@ -166,19 +140,13 @@ void main() {
   });
 
   test('resize order is immaterial and tween targets switch at halfway', () {
-    const a =
-        Dash(pattern: [18, 14], resizing: {DashResize.dashes, DashResize.gaps});
-    const b =
-        Dash(pattern: [18, 14], resizing: {DashResize.gaps, DashResize.dashes});
-    const c = Dash(
-        pattern: [20, 14],
-        flow: DashFlow.fitCorners,
-        resizing: {DashResize.corners});
+    const a = Dash(pattern: [18, 14], resizing: {DashResize.dashes, DashResize.gaps});
+    const b = Dash(pattern: [18, 14], resizing: {DashResize.gaps, DashResize.dashes});
+    const c = Dash(pattern: [20, 14], flow: DashFlow.fitCorners, resizing: {DashResize.corners});
     expect(a, b);
     expect(a.hashCode, b.hashCode);
     expect(a, isNot(const Dash(pattern: [18, 14])));
-    Dash step(double t) =>
-        Side.lerp(_side.copyWith(dash: a), _side.copyWith(dash: c), t).dash!;
+    Dash step(double t) => Side.lerp(_side.copyWith(dash: a), _side.copyWith(dash: c), t).dash!;
     expect(step(.49).resizing, a.resizing);
     expect(step(.5).resizing, c.resizing);
     expect(step(.5).pattern, [19, 14]);

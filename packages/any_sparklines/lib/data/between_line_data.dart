@@ -14,7 +14,6 @@ import '../renderers/between_line_renderer.dart';
 
 /// Between line chart data (fills area between two lines)
 class BetweenLineData with IterableMixin<DataPoint> implements ISparklinesData, IChartArea {
-
   static final IChartRenderer defaultRenderer = BetweenLineRenderer();
 
   @override
@@ -133,18 +132,17 @@ class BetweenLineData with IterableMixin<DataPoint> implements ISparklinesData, 
     if (visible != next.visible) return next;
 
     return BetweenLineData(
-      visible: next.visible,
-      rotation: next.rotation,
-      flip: next.flip,
-      origin: Offset.lerp(origin, next.origin, t) ?? next.origin,
-      layout: next.layout,
-      crop: next.crop,
-      padding: padding.lerp(next.padding, t),
-      from: from.lerpTo(next.from, t) as LineData,
-      to: to.lerpTo(next.to, t) as LineData,
-      areaColor: Color.lerp(areaColor, next.areaColor, t)!,
-      areaGradient: Gradient.lerp(areaGradient, next.areaGradient, t),
-      areaFillType: next.areaFillType
-    );
+        visible: next.visible,
+        rotation: next.rotation,
+        flip: next.flip,
+        origin: Offset.lerp(origin, next.origin, t) ?? next.origin,
+        layout: next.layout,
+        crop: next.crop,
+        padding: padding.lerp(next.padding, t),
+        from: from.lerpTo(next.from, t) as LineData,
+        to: to.lerpTo(next.to, t) as LineData,
+        areaColor: Color.lerp(areaColor, next.areaColor, t)!,
+        areaGradient: Gradient.lerp(areaGradient, next.areaGradient, t),
+        areaFillType: next.areaFillType);
   }
 }

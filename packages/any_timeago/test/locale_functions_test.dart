@@ -43,8 +43,7 @@ void main() {
     );
   });
 
-  test('US English exposes its regional locale and fallback date formatting',
-      () {
+  test('US English exposes its regional locale and fallback date formatting', () {
     final date = DateTime(2001);
 
     expect(en_us.locale.locale.languageCode, 'en');
@@ -208,8 +207,7 @@ void main() {
     );
   });
 
-  test('plural failure falls back without replacing number or date functions',
-      () {
+  test('plural failure falls back without replacing number or date functions', () {
     final locale = en.locale.copyWith(
       functions: const _PluralFailingTimeAgoLocaleFunctions(),
     );
@@ -291,9 +289,7 @@ final class _TestEnTimeAgoLocaleFunctions extends EnTimeAgoLocaleFunctions {
 
   @override
   String formatNumber(num value) {
-    return numberPrefix == null
-        ? super.formatNumber(value)
-        : '$numberPrefix$value';
+    return numberPrefix == null ? super.formatNumber(value) : '$numberPrefix$value';
   }
 
   @override
@@ -315,8 +311,7 @@ final class _TestEnTimeAgoLocaleFunctions extends EnTimeAgoLocaleFunctions {
   }
 }
 
-final class _FailingNumberTimeAgoLocaleFunctions
-    extends EnTimeAgoLocaleFunctions {
+final class _FailingNumberTimeAgoLocaleFunctions extends EnTimeAgoLocaleFunctions {
   const _FailingNumberTimeAgoLocaleFunctions();
 
   @override
@@ -325,8 +320,7 @@ final class _FailingNumberTimeAgoLocaleFunctions
   }
 }
 
-final class _PluralFailingTimeAgoLocaleFunctions
-    extends TimeAgoLocaleFunctions {
+final class _PluralFailingTimeAgoLocaleFunctions extends TimeAgoLocaleFunctions {
   const _PluralFailingTimeAgoLocaleFunctions();
 
   @override
@@ -348,8 +342,7 @@ final class _PluralFailingTimeAgoLocaleFunctions
   String formatYearMonthDay(DateTime value) => 'primary full date';
 }
 
-final class _PluralFallbackTimeAgoLocaleFunctions
-    extends TimeAgoLocaleFunctions {
+final class _PluralFallbackTimeAgoLocaleFunctions extends TimeAgoLocaleFunctions {
   const _PluralFallbackTimeAgoLocaleFunctions();
 
   @override

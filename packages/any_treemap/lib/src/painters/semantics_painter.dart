@@ -40,12 +40,7 @@ final class TreemapSemanticsPainter<K> extends CustomPainter {
         for (final node in visual.presentation.displayedSnapshot!.visibleNodes)
           CustomPainterSemantics(
             key: ValueKey(node.key),
-            rect: Rect.fromLTWH(
-              node.bounds.left,
-              node.bounds.top,
-              node.bounds.width,
-              node.bounds.height,
-            ),
+            rect: Rect.fromLTWH(node.bounds.left, node.bounds.top, node.bounds.width, node.bounds.height),
             properties: _properties(visual.presentation.details[node.key]!),
           ),
       ];
@@ -54,41 +49,22 @@ final class TreemapSemanticsPainter<K> extends CustomPainter {
     final fallbackLabel = details.key.sourceKey?.toString() ?? 'Other';
     final state = visual.presentation;
     final target = state.targetDetails[details.key]?.geometry;
-    final enabled =
-        state.interactionEnabled &&
-        target != null &&
-        target.opacity > 0 &&
-        !target.bounds.isEmpty;
+    final enabled = state.interactionEnabled && target != null && target.opacity > 0 && !target.bounds.isEmpty;
     final actions = visual.actions;
-    final policy = actions is TreemapActionEligibility<K>
-        ? actions as TreemapActionEligibility<K>
-        : null;
+    final policy = actions is TreemapActionEligibility<K> ? actions as TreemapActionEligibility<K> : null;
     final tap = enabled && (policy?.canActivate(details.key) ?? true);
-    final expand =
-        enabled && (policy?.canExpand(details.key) ?? target.hasChildren);
+    final expand = enabled && (policy?.canExpand(details.key) ?? target.hasChildren);
     return SemanticsProperties(
-      label:
-          labelResolver?.call(details) ??
-          details.node?.semanticLabel ??
-          details.label ??
-          fallbackLabel,
+      label: labelResolver?.call(details) ?? details.node?.semanticLabel ?? details.label ?? fallbackLabel,
       value: valueResolver?.call(details) ?? details.weight.toString(),
       textDirection: visual.textDirection,
       hint:
           hintResolver?.call(details) ??
-          (expand
-              ? 'Level ${details.depth + 1}. Activate to drill down.'
-              : 'Level ${details.depth + 1}.'),
+          (expand ? 'Level ${details.depth + 1}. Activate to drill down.' : 'Level ${details.depth + 1}.'),
       button: tap,
       selected: visual.presentation.selectedEntries.contains(details.key),
-      focused: enabled
-          ? visual.presentation
-                .statesFor(details.key)
-                .contains(TreemapVisualState.focused)
-          : null,
-      headingLevel: details.hasChildren
-          ? (details.depth + 1).clamp(1, 6)
-          : null,
+      focused: enabled ? visual.presentation.statesFor(details.key).contains(TreemapVisualState.focused) : null,
+      headingLevel: details.hasChildren ? (details.depth + 1).clamp(1, 6) : null,
       expanded: expand ? false : null,
       onTap: tap ? () => visual.actions.activate(details.key) : null,
       onFocus: enabled ? () => visual.actions.focus(details.key) : null,
@@ -100,14 +76,9 @@ final class TreemapSemanticsPainter<K> extends CustomPainter {
   bool shouldRepaint(covariant TreemapSemanticsPainter<K> oldDelegate) => false;
 
   @override
-  bool shouldRebuildSemantics(
-    covariant TreemapSemanticsPainter<K> oldDelegate,
-  ) {
+  bool shouldRebuildSemantics(covariant TreemapSemanticsPainter<K> oldDelegate) {
     final state = visual.presentation, old = oldDelegate.visual.presentation;
-    if (state != old &&
-        (labelResolver != null ||
-            valueResolver != null ||
-            hintResolver != null)) {
+    if (state != old && (labelResolver != null || valueResolver != null || hintResolver != null)) {
       return true;
     }
     return !identical(visual.actions, oldDelegate.visual.actions) ||

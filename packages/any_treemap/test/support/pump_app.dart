@@ -25,26 +25,17 @@ TreemapAppearance _stableKeyAppearance<K>(
   TreemapNodeDetails<K> details,
   Set<TreemapVisualState> states,
 ) {
-  final value = details.key.isSource
-      ? details.key.sourceKey.toString()
-      : details.key.aggregateParent.toString();
+  final value = details.key.isSource ? details.key.sourceKey.toString() : details.key.aggregateParent.toString();
   var stableHash = 0;
   for (final rune in value.runes) {
     stableHash = ((stableHash * 31) + rune) & 0x7fffffff;
   }
-  return TreemapAppearance(
-    color: _testPalette[stableHash % _testPalette.length],
-  );
+  return TreemapAppearance(color: _testPalette[stableHash % _testPalette.length]);
 }
 
-TreemapNodeStyleResolver<K> _testStyleResolver<K>(
-  TreemapNodeStyleResolver<K>? resolver,
-) =>
-    (context, details, states) => _stableKeyAppearance(
-      context,
-      details,
-      states,
-    ).merge(resolver?.call(context, details, states));
+TreemapNodeStyleResolver<K> _testStyleResolver<K>(TreemapNodeStyleResolver<K>? resolver) =>
+    (context, details, states) =>
+        _stableKeyAppearance(context, details, states).merge(resolver?.call(context, details, states));
 
 TreemapAppearanceResolver<K> testTreemapAppearance<K>({
   TreemapColorScale? colorScale,
@@ -53,9 +44,7 @@ TreemapAppearanceResolver<K> testTreemapAppearance<K>({
 }) => TreemapAppearanceResolver<K>(
   colorScale: colorScale ?? testTreemapColorScale,
   style: style,
-  nodeStyleResolver: colorScale == null
-      ? _testStyleResolver(nodeStyleResolver)
-      : nodeStyleResolver,
+  nodeStyleResolver: colorScale == null ? _testStyleResolver(nodeStyleResolver) : nodeStyleResolver,
 );
 
 TreemapTiles<K> testTreemapTiles<K>({
@@ -63,16 +52,11 @@ TreemapTiles<K> testTreemapTiles<K>({
   TreemapStyle? style,
   TreemapNodeStyleResolver<K>? nodeStyleResolver,
 }) => TreemapTiles(
-  appearance: testTreemapAppearance(
-    colorScale: colorScale,
-    style: style,
-    nodeStyleResolver: nodeStyleResolver,
-  ),
+  appearance: testTreemapAppearance(colorScale: colorScale, style: style, nodeStyleResolver: nodeStyleResolver),
 );
 
-TreemapCanvasLabels<K> testTreemapLabels<K>({
-  TreemapLabelConfig<K> config = const TreemapLabelConfig(),
-}) => TreemapCanvasLabels(config: config);
+TreemapCanvasLabels<K> testTreemapLabels<K>({TreemapLabelConfig<K> config = const TreemapLabelConfig()}) =>
+    TreemapCanvasLabels(config: config);
 
 extension TreemapWidgetTester on WidgetTester {
   Future<void> pumpTreemapApp(

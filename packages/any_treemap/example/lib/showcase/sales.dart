@@ -9,27 +9,15 @@ import 'chart_parts.dart';
 import 'data.dart';
 import 'settings.dart';
 
-const growthColors = [
-  Color(0xFFB44751),
-  Color(0xFFDCA49D),
-  Color(0xFFE8EAE5),
-  Color(0xFF8BC3AC),
-  Color(0xFF217D68),
-];
+const growthColors = [Color(0xFFB44751), Color(0xFFDCA49D), Color(0xFFE8EAE5), Color(0xFF8BC3AC), Color(0xFF217D68)];
 
-TreemapColorScale salesScale(
-  TreemapData<String> data,
-  TreemapController<String> controller,
-  SalesOptions o,
-) {
+TreemapColorScale salesScale(TreemapData<String> data, TreemapController<String> controller, SalesOptions o) {
   final fixed = o.domain == GrowthDomain.fixed;
   if (!o.banded) {
     return TreemapColorScale.interpolated(
       minimum: fixed ? -25 : double.negativeInfinity,
       maximum: fixed ? 25 : double.infinity,
-      domainScope: o.domain == GrowthDomain.visible
-          ? TreemapColorDomainScope.visible
-          : TreemapColorDomainScope.global,
+      domainScope: o.domain == GrowthDomain.visible ? TreemapColorDomainScope.visible : TreemapColorDomainScope.global,
       colors: growthColors,
       fallback: growthColors[2],
       labelFormatter: percent,
@@ -90,25 +78,15 @@ Widget salesChart(
       config: options.banded
           ? TreemapLegendConfig.discrete(
               wrapperBuilder: (context, child) => child,
-              titleBuilder: material
-                  ? materialTreemapLegendTitle
-                  : cupertinoTreemapLegendTitle,
-              labelBuilder: material
-                  ? materialTreemapLegendLabel
-                  : cupertinoTreemapLegendLabel,
+              titleBuilder: material ? materialTreemapLegendTitle : cupertinoTreemapLegendTitle,
+              labelBuilder: material ? materialTreemapLegendLabel : cupertinoTreemapLegendLabel,
             )
           : TreemapLegendConfig.bar(
               wrapperBuilder: (context, child) => child,
               horizontalBarSize: const Size(180, 8),
-              titleBuilder: material
-                  ? materialTreemapLegendTitle
-                  : cupertinoTreemapLegendTitle,
-              labelBuilder: material
-                  ? materialTreemapLegendLabel
-                  : cupertinoTreemapLegendLabel,
-              pointerBuilder: material
-                  ? materialTreemapLegendPointer
-                  : cupertinoTreemapLegendPointer,
+              titleBuilder: material ? materialTreemapLegendTitle : cupertinoTreemapLegendTitle,
+              labelBuilder: material ? materialTreemapLegendLabel : cupertinoTreemapLegendLabel,
+              pointerBuilder: material ? materialTreemapLegendPointer : cupertinoTreemapLegendPointer,
             ),
     );
     return demoChart(
@@ -143,14 +121,8 @@ Widget salesChart(
                   child: Align(
                     alignment: AlignmentDirectional.centerStart,
                     child: material
-                        ? MaterialTreemapScaleLegend(
-                            title: 'Revenue growth',
-                            child: child,
-                          )
-                        : CupertinoTreemapScaleLegend(
-                            title: 'Revenue growth',
-                            child: child,
-                          ),
+                        ? MaterialTreemapScaleLegend(title: 'Revenue growth', child: child)
+                        : CupertinoTreemapScaleLegend(title: 'Revenue growth', child: child),
                   ),
                 );
               },

@@ -6,13 +6,11 @@ class _DashFit {
   final int count;
   final double dashScale, gapScale, cornerScale, error;
 
-  const _DashFit(
-      this.count, this.dashScale, this.gapScale, this.cornerScale, this.error);
+  const _DashFit(this.count, this.dashScale, this.gapScale, this.cornerScale, this.error);
 }
 
 typedef _DashSink = void Function(double start, double end);
-typedef _DashCandidate = void Function(
-    int count, double painted, double gaps, double shortest);
+typedef _DashCandidate = void Function(int count, double painted, double gaps, double shortest);
 
 /// One continuous run, an authored side, or the span between two corner
 /// reservations. Odd patterns repeat twice so each entry plays both roles.
@@ -24,8 +22,7 @@ sealed class _DashLayout {
   late final int pairs;
   late final double ink, space, cycle, minGap;
 
-  _DashLayout(this.dash, this.length, double width,
-      {this.resizeCorners = false})
+  _DashLayout(this.dash, this.length, double width, {this.resizeCorners = false})
       : pattern = dash.pattern,
         capWidth = dash.cap == DashCap.round ? width : 0,
         resizeDashes = dash.resizing.contains(DashResize.dashes),
@@ -65,20 +62,15 @@ sealed class _DashLayout {
       // when corners are the only flexible part.
       final delta = difference.abs() < length * 1e-12 ? 0.0 : difference;
       final growEnds = resizeCorners && delta > 0;
-      final adjustable = (resizeDashes ? painted : 0.0) +
-          (resizeGaps ? gaps : 0.0) +
-          (growEnds ? corners : 0.0);
+      final adjustable = (resizeDashes ? painted : 0.0) + (resizeGaps ? gaps : 0.0) + (growEnds ? corners : 0.0);
       if (adjustable == 0 && delta != 0) return;
       final change = delta == 0 ? 0.0 : delta / adjustable;
       final scale = 1 + change;
-      if (!scale.isFinite ||
-          scale <= 0 ||
-          (best != null && change.abs() >= best!.error)) {
+      if (!scale.isFinite || scale <= 0 || (best != null && change.abs() >= best!.error)) {
         return;
       }
       if (resizeGaps && scale < 1 && shortest * scale <= capWidth) return;
-      best = _DashFit(count, resizeDashes ? scale : 1, resizeGaps ? scale : 1,
-          growEnds ? scale : 1, change.abs());
+      best = _DashFit(count, resizeDashes ? scale : 1, resizeGaps ? scale : 1, growEnds ? scale : 1, change.abs());
     }
 
     _candidates(room, consider);
@@ -126,8 +118,7 @@ final class _PeriodicDashLayout extends _DashLayout {
       for (int i = 0; i < pairs; i++) {
         final end = pos + _dash(i) * dashScale;
         if (end <= pos) {
-          throw ArgumentError(
-              'Dash resolution is below floating-point precision.');
+          throw ArgumentError('Dash resolution is below floating-point precision.');
         }
         if (end > 0) paint(math.max(0.0, pos), math.min(length, end));
         pos = end + _gap(i) * gapScale;
@@ -140,8 +131,7 @@ final class _PeriodicDashLayout extends _DashLayout {
 /// Each end contributes a reserved portion of the corner dash.
 final class _CornerDashLayout extends _DashLayout {
   _CornerDashLayout(Dash dash, double length, double width)
-      : super(dash, length, width,
-            resizeCorners: dash.resizing.contains(DashResize.corners));
+      : super(dash, length, width, resizeCorners: dash.resizing.contains(DashResize.corners));
 
   @override
   void _candidates(double room, _DashCandidate consider) {
@@ -157,8 +147,7 @@ final class _CornerDashLayout extends _DashLayout {
       final gap = _gap(count + 1);
       final nextGaps = gaps + gap;
       if (nextPaint + nextGaps <= painted + gaps) {
-        throw ArgumentError(
-            'Dash resolution is below floating-point precision.');
+        throw ArgumentError('Dash resolution is below floating-point precision.');
       }
       if (nextPaint + nextGaps >= room) {
         consider(count, painted, gaps, shortest);

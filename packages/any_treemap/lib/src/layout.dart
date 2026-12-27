@@ -41,32 +41,20 @@ enum TreemapLayoutDirection {
   bottomRight,
 }
 
-typedef TreemapNodeComparator<K> = int Function(
-  TreemapNode<K> a,
-  TreemapNode<K> b,
-);
+typedef TreemapNodeComparator<K> = int Function(TreemapNode<K> a, TreemapNode<K> b);
 
-typedef TreemapLayoutRuleResolver<K> = TreemapLayoutRule<K>? Function(
-  TreemapLayoutContext<K> context,
-);
+typedef TreemapLayoutRuleResolver<K> = TreemapLayoutRule<K>? Function(TreemapLayoutContext<K> context);
 
 /// Describes optional layout choices that can inherit from another rule.
 final class TreemapLayoutRule<K> {
-  const TreemapLayoutRule({
-    this.sort,
-    this.comparator,
-    this.direction,
-    this.strategy,
-  });
+  const TreemapLayoutRule({this.sort, this.comparator, this.direction, this.strategy});
 
   final TreemapSortPolicy? sort;
   final TreemapNodeComparator<K>? comparator;
   final TreemapLayoutDirection? direction;
   final TreemapLayoutStrategy<K>? strategy;
 
-  TreemapResolvedLayoutRule<K> resolve([
-    TreemapResolvedLayoutRule<K>? fallback,
-  ]) {
+  TreemapResolvedLayoutRule<K> resolve([TreemapResolvedLayoutRule<K>? fallback]) {
     final base = fallback ?? TreemapResolvedLayoutRule<K>.defaults();
     return TreemapResolvedLayoutRule<K>(
       sort: sort ?? base.sort,
@@ -145,16 +133,10 @@ final class TreemapLayoutPolicy<K> {
   final bool inheritResolvedRule;
 
   TreemapResolvedLayoutRule<K> resolve(TreemapLayoutContext<K> context) {
-    var resolved = inheritResolvedRule
-        ? context.inheritedRule
-        : rootRule.resolve();
-    resolved = (byChildDepth[context.childDepth] ?? TreemapLayoutRule<K>())
-        .resolve(resolved);
-    resolved = (byParentKey[context.parent.key] ?? TreemapLayoutRule<K>())
-        .resolve(resolved);
-    resolved = (resolver?.call(context) ?? TreemapLayoutRule<K>()).resolve(
-      resolved,
-    );
+    var resolved = inheritResolvedRule ? context.inheritedRule : rootRule.resolve();
+    resolved = (byChildDepth[context.childDepth] ?? TreemapLayoutRule<K>()).resolve(resolved);
+    resolved = (byParentKey[context.parent.key] ?? TreemapLayoutRule<K>()).resolve(resolved);
+    resolved = (resolver?.call(context) ?? TreemapLayoutRule<K>()).resolve(resolved);
     return resolved;
   }
 
@@ -169,12 +151,8 @@ final class TreemapLayoutPolicy<K> {
   @override
   int get hashCode => Object.hash(
     rootRule,
-    Object.hashAllUnordered(
-      byChildDepth.entries.map((e) => Object.hash(e.key, e.value)),
-    ),
-    Object.hashAllUnordered(
-      byParentKey.entries.map((e) => Object.hash(e.key, e.value)),
-    ),
+    Object.hashAllUnordered(byChildDepth.entries.map((e) => Object.hash(e.key, e.value))),
+    Object.hashAllUnordered(byParentKey.entries.map((e) => Object.hash(e.key, e.value))),
     resolver,
     inheritResolvedRule,
   );
@@ -219,8 +197,7 @@ final class TreemapLayoutConfig<K> {
   final TreemapNodeStrategy<K>? _nodeStrategy;
 
   /// Decides which siblings are individual, aggregated, or hidden.
-  TreemapNodeStrategy<K> get nodeStrategy =>
-      _nodeStrategy ?? TreemapNodeStrategy<K>.showAll();
+  TreemapNodeStrategy<K> get nodeStrategy => _nodeStrategy ?? TreemapNodeStrategy<K>.showAll();
 
   /// Copies this configuration, preserving omitted values.
   ///
@@ -254,9 +231,7 @@ final class TreemapLayoutConfig<K> {
 
   void validate() {
     if (maxVisibleDepth != null && maxVisibleDepth! < 1) {
-      throw const TreemapLayoutException(
-        'maxVisibleDepth must be null or greater than zero.',
-      );
+      throw const TreemapLayoutException('maxVisibleDepth must be null or greater than zero.');
     }
     final values = {
       'innerSpacing': innerSpacing,
@@ -266,18 +241,14 @@ final class TreemapLayoutConfig<K> {
     };
     for (final entry in values.entries) {
       if (!entry.value.isFinite || entry.value < 0) {
-        throw TreemapLayoutException(
-          '${entry.key} must be finite and greater than or equal to zero.',
-        );
+        throw TreemapLayoutException('${entry.key} must be finite and greater than or equal to zero.');
       }
     }
     if (!outerPadding.isFinite ||
         !outerPadding.isNonNegative ||
         !levelPadding.isFinite ||
         !levelPadding.isNonNegative) {
-      throw const TreemapLayoutException(
-        'Padding must contain finite, non-negative values.',
-      );
+      throw const TreemapLayoutException('Padding must contain finite, non-negative values.');
     }
   }
 
@@ -324,10 +295,7 @@ final class TreemapLayoutException implements Exception {
 
 /// Identifies the source or generated aggregate branch to lay out as the root.
 final class TreemapFocus<K> {
-  TreemapFocus.source(K key)
-    : key = TreemapKey<K>.source(key),
-      aggregateMembers = const [],
-      path = const [];
+  TreemapFocus.source(K key) : key = TreemapKey<K>.source(key), aggregateMembers = const [], path = const [];
 
   TreemapFocus.aggregate({
     required this.key,
@@ -343,12 +311,7 @@ final class TreemapFocus<K> {
 
 /// Adapts a source or generated node for an immediate-children strategy.
 final class TreemapLayoutItem<K> {
-  const TreemapLayoutItem({
-    required this.key,
-    required this.weight,
-    required this.sourceIndex,
-    this.node,
-  });
+  const TreemapLayoutItem({required this.key, required this.weight, required this.sourceIndex, this.node});
 
   final TreemapKey<K> key;
   final TreemapNode<K>? node;
@@ -394,30 +357,15 @@ final class TreemapLayoutEngine<K> {
     previous: previous,
   ).execute(this);
 
-  TreemapGeometrySnapshot<K> _layout(
-    TreemapLayoutRequest<K> request,
-    int revision,
-  ) {
-    final TreemapLayoutRequest<K>(
-      :tree,
-      :viewport,
-      :config,
-      :focus,
-      :previous,
-      :parentHeaderHeight,
-    ) = request;
-    if (parentHeaderHeight != null &&
-        (!parentHeaderHeight.isFinite || parentHeaderHeight < 0)) {
-      throw const TreemapLayoutException(
-        'Resolved parent header height must be finite and non-negative.',
-      );
+  TreemapGeometrySnapshot<K> _layout(TreemapLayoutRequest<K> request, int revision) {
+    final TreemapLayoutRequest<K>(:tree, :viewport, :config, :focus, :previous, :parentHeaderHeight) = request;
+    if (parentHeaderHeight != null && (!parentHeaderHeight.isFinite || parentHeaderHeight < 0)) {
+      throw const TreemapLayoutException('Resolved parent header height must be finite and non-negative.');
     }
     final effectiveConfig = config ?? TreemapLayoutConfig<K>();
     effectiveConfig.validate();
     if (!viewport.isFinite || viewport.width < 0 || viewport.height < 0) {
-      throw const TreemapLayoutException(
-        'Viewport coordinates and dimensions must be finite and non-negative.',
-      );
+      throw const TreemapLayoutException('Viewport coordinates and dimensions must be finite and non-negative.');
     }
     final resolvedFocus = _resolveFocus(tree, focus);
     final contentBounds = viewport.inset(effectiveConfig.outerPadding);
@@ -458,8 +406,7 @@ final class TreemapLayoutEngine<K> {
         previous: previous,
         parentGeometryKey: work.parentGeometryKey,
         focusKey: resolvedFocus.key,
-        isAggregateFocus:
-            work.parentGeometryKey == null && resolvedFocus.key.isAggregate,
+        isAggregateFocus: work.parentGeometryKey == null && resolvedFocus.key.isAggregate,
       );
 
       for (final node in partition.hidden) {
@@ -481,9 +428,7 @@ final class TreemapLayoutEngine<K> {
       }
 
       final visibleDepth = work.childDepth - resolvedFocus.childDepth + 1;
-      final canExpand =
-          effectiveConfig.maxVisibleDepth == null ||
-          visibleDepth < effectiveConfig.maxVisibleDepth!;
+      final canExpand = effectiveConfig.maxVisibleDepth == null || visibleDepth < effectiveConfig.maxVisibleDepth!;
       final childBounds = <TreemapKey<K>, TreemapBounds>{};
       for (final item in partition.items) {
         final bounds = partition.bounds[item.key] ?? TreemapBounds.zero();
@@ -494,12 +439,7 @@ final class TreemapLayoutEngine<K> {
           final requestedHeight = parentHeaderHeight;
           if (requestedHeight != null) {
             final height = math.min(requestedHeight, content.height);
-            headerBounds = TreemapBounds.fromLTWH(
-              content.left,
-              content.top,
-              content.width,
-              height,
-            );
+            headerBounds = TreemapBounds.fromLTWH(content.left, content.top, content.width, height);
             content = TreemapBounds.fromLTWH(
               content.left,
               content.top + height,
@@ -516,9 +456,7 @@ final class TreemapLayoutEngine<K> {
           headerBounds: headerBounds,
           weight: item.weight,
           depth: work.childDepth,
-          kind: aggregate == null
-              ? TreemapGeometryKind.source
-              : TreemapGeometryKind.aggregate,
+          kind: aggregate == null ? TreemapGeometryKind.source : TreemapGeometryKind.aggregate,
           label: aggregate == null ? item.node?.label : null,
           parentKey: work.parentGeometryKey,
           opacity: bounds.isEmpty ? 0 : 1,
@@ -547,12 +485,8 @@ final class TreemapLayoutEngine<K> {
 
     // Normalize reporting order independently of geometry sorting.
     if (hidden.length > 1) {
-      final sourceOrder = {
-        for (final entry in tree.nodes.keys.indexed) entry.$2: entry.$1,
-      };
-      hidden.sort(
-        (a, b) => sourceOrder[a.node.key]!.compareTo(sourceOrder[b.node.key]!),
-      );
+      final sourceOrder = {for (final entry in tree.nodes.keys.indexed) entry.$2: entry.$1};
+      hidden.sort((a, b) => sourceOrder[a.node.key]!.compareTo(sourceOrder[b.node.key]!));
     }
     final snapshot = TreemapGeometrySnapshot<K>(
       viewport: viewport,
@@ -565,9 +499,7 @@ final class TreemapLayoutEngine<K> {
     );
     final issue = TreemapGeometryDiagnostics.firstIssue(snapshot);
     if (issue != null) {
-      throw TreemapLayoutException(
-        'Generated invalid geometry: ${issue.message}',
-      );
+      throw TreemapLayoutException('Generated invalid geometry: ${issue.message}');
     }
     return snapshot;
   }
@@ -587,18 +519,11 @@ final class TreemapLayoutEngine<K> {
     previous: previous,
   ).executeAsync(this, fallbackToSynchronous: fallbackToSynchronous);
 
-  _ResolvedFocus<K> _resolveFocus(
-    TreemapNormalizedTree<K> tree,
-    TreemapFocus<K>? focus,
-  ) {
+  _ResolvedFocus<K> _resolveFocus(TreemapNormalizedTree<K> tree, TreemapFocus<K>? focus) {
     if (focus?.key.isAggregate == true && focus!.aggregateMembers.isNotEmpty) {
       final path = focus.path.isEmpty
           ? [
-              TreemapPathEntry<K>(
-                key: TreemapKey.source(tree.root.key),
-                label: tree.root.label,
-                depth: 0,
-              ),
+              TreemapPathEntry<K>(key: TreemapKey.source(tree.root.key), label: tree.root.label, depth: 0),
               TreemapPathEntry<K>(key: focus.key, depth: 1),
             ]
           : focus.path;
@@ -607,9 +532,7 @@ final class TreemapLayoutEngine<K> {
         // The generated focus contains a subset of source siblings. Preserve
         // their real parent so parent-key rules and strategy callbacks keep
         // the same branch context when opening Other.
-        parent:
-            tree.nodes[tree.parents[focus.aggregateMembers.first.key]] ??
-            tree.root,
+        parent: tree.nodes[tree.parents[focus.aggregateMembers.first.key]] ?? tree.root,
         children: focus.aggregateMembers,
         childDepth: path.last.depth + 1,
         path: path,
@@ -617,17 +540,11 @@ final class TreemapLayoutEngine<K> {
     }
 
     final requested = focus?.key.sourceKey;
-    final node = requested == null
-        ? tree.root
-        : tree.nodes[requested] ?? tree.root;
+    final node = requested == null ? tree.root : tree.nodes[requested] ?? tree.root;
     final sourcePath = tree.pathTo(node.key);
     final path = List<TreemapPathEntry<K>>.unmodifiable(
       sourcePath.indexed.map(
-        (entry) => TreemapPathEntry(
-          key: TreemapKey.source(entry.$2.key),
-          label: entry.$2.label,
-          depth: entry.$1,
-        ),
+        (entry) => TreemapPathEntry(key: TreemapKey.source(entry.$2.key), label: entry.$2.label, depth: entry.$1),
       ),
     );
     return _ResolvedFocus(
@@ -677,42 +594,25 @@ final class TreemapLayoutEngine<K> {
       if (ordered.length != sources.length ||
           ordered.map((item) => item.key).toSet().length != sources.length ||
           ordered.any((item) => !identical(originals[item.key], item))) {
-        throw const TreemapLayoutException(
-          'Layout ordering must return a permutation of the original item instances.',
-        );
+        throw const TreemapLayoutException('Layout ordering must return a permutation of the original item instances.');
       }
       sources = List.of(ordered);
     }
     var previewCount = 0;
     (String, TreemapNodePreview<K>)? initial, latest;
-    TreemapNodePreview<K> preview(
-      Map<TreemapKey<K>, TreemapNodeDisposition> decisions,
-    ) {
-      if (decisions.length != sources.length ||
-          sources.any((item) => !decisions.containsKey(item.key))) {
-        throw const TreemapLayoutException(
-          'Node decisions must cover exactly the source siblings.',
-        );
+    TreemapNodePreview<K> preview(Map<TreemapKey<K>, TreemapNodeDisposition> decisions) {
+      if (decisions.length != sources.length || sources.any((item) => !decisions.containsKey(item.key))) {
+        throw const TreemapLayoutException('Node decisions must cover exactly the source siblings.');
       }
-      final signature = sources
-          .map((item) => decisions[item.key]!.index)
-          .join();
+      final signature = sources.map((item) => decisions[item.key]!.index).join();
       if (initial?.$1 == signature) return initial!.$2;
       if (latest?.$1 == signature) return latest!.$2;
       previewCount++;
-      final grouped = sources
-          .where(
-            (item) => decisions[item.key] == TreemapNodeDisposition.aggregate,
-          )
-          .toList();
+      final grouped = sources.where((item) => decisions[item.key] == TreemapNodeDisposition.aggregate).toList();
       if (grouped.length == 1) {
-        throw const TreemapLayoutException(
-          'An aggregate requires at least two source siblings.',
-        );
+        throw const TreemapLayoutException('An aggregate requires at least two source siblings.');
       }
-      final items = sources
-          .where((item) => decisions[item.key] == TreemapNodeDisposition.show)
-          .toList();
+      final items = sources.where((item) => decisions[item.key] == TreemapNodeDisposition.show).toList();
       final aggregates = <TreemapKey<K>, List<TreemapNode<K>>>{};
       if (grouped.isNotEmpty) {
         // Membership identity is independent of placement order.
@@ -732,28 +632,13 @@ final class TreemapLayoutEngine<K> {
         aggregates[key] = members;
       }
       final raw = bounds.isEmpty
-          ? {
-              for (final item in items)
-                item.key: TreemapBounds.fromLTWH(bounds.left, bounds.top, 0, 0),
-            }
-          : _layoutItems(
-              items,
-              bounds,
-              depth,
-              rule,
-              previous,
-              TreemapKey.source(parent.key),
-            );
-      if (raw.length != items.length ||
-          items.any((item) => !raw.containsKey(item.key))) {
-        throw const TreemapLayoutException(
-          'A layout strategy must return exactly the candidate keys.',
-        );
+          ? {for (final item in items) item.key: TreemapBounds.fromLTWH(bounds.left, bounds.top, 0, 0)}
+          : _layoutItems(items, bounds, depth, rule, previous, TreemapKey.source(parent.key));
+      if (raw.length != items.length || items.any((item) => !raw.containsKey(item.key))) {
+        throw const TreemapLayoutException('A layout strategy must return exactly the candidate keys.');
       }
       // Validate before clamping so invalid custom geometry is not concealed.
-      List<TreemapGeometryNode<K>> geometry(
-        Map<TreemapKey<K>, TreemapBounds> rectangles,
-      ) => [
+      List<TreemapGeometryNode<K>> geometry(Map<TreemapKey<K>, TreemapBounds> rectangles) => [
         for (final item in items)
           TreemapGeometryNode<K>(
             key: item.key,
@@ -761,9 +646,7 @@ final class TreemapLayoutEngine<K> {
             bounds: rectangles[item.key]!,
             weight: item.weight,
             depth: depth,
-            kind: item.node == null
-                ? TreemapGeometryKind.aggregate
-                : TreemapGeometryKind.source,
+            kind: item.node == null ? TreemapGeometryKind.aggregate : TreemapGeometryKind.source,
             label: item.node?.label,
             parentKey: null,
             opacity: rectangles[item.key]!.isEmpty ? 0 : 1,
@@ -772,26 +655,15 @@ final class TreemapLayoutEngine<K> {
       ];
       if (rule.strategy is! _BuiltinLayout<K>) {
         final issue = TreemapGeometryDiagnostics.firstIssue(
-          TreemapGeometrySnapshot<K>(
-            viewport: bounds,
-            nodes: geometry(raw),
-            path: const [],
-            focusKey: null,
-          ),
+          TreemapGeometrySnapshot<K>(viewport: bounds, nodes: geometry(raw), path: const [], focusKey: null),
         );
         if (issue != null) {
-          throw TreemapLayoutException(
-            'Generated invalid preview geometry: ${issue.message}',
-          );
+          throw TreemapLayoutException('Generated invalid preview geometry: ${issue.message}');
         }
       }
       final adjusted = {
         for (final entry in raw.entries)
-          entry.key: _applySpacing(
-            entry.value,
-            bounds,
-            config.innerSpacing,
-          ).clampTo(bounds),
+          entry.key: _applySpacing(entry.value, bounds, config.innerSpacing).clampTo(bounds),
       };
       final hidden = sources
           .where((item) => decisions[item.key] == TreemapNodeDisposition.hide)
@@ -807,8 +679,7 @@ final class TreemapLayoutEngine<K> {
       return result;
     }
 
-    if (config.nodeStrategy is _ShowAllNodes<K> &&
-        (bounds.isEmpty || sources.every((item) => item.weight <= 0))) {
+    if (config.nodeStrategy is _ShowAllNodes<K> && (bounds.isEmpty || sources.every((item) => item.weight <= 0))) {
       return _PartitionResult(const [], const {}, const {}, const []);
     }
     final context = TreemapNodeStrategyContext<K>._(
@@ -823,8 +694,7 @@ final class TreemapLayoutEngine<K> {
       splitVertically: switch (strategy) {
         _SliceLayout<K>() => true,
         _DiceLayout<K>() => false,
-        _AlternatingLayout<K>() =>
-          depth.isEven == (strategy.axis == TreemapAxis.horizontal),
+        _AlternatingLayout<K>() => depth.isEven == (strategy.axis == TreemapAxis.horizontal),
         _ => null,
       },
       proportional: rule.strategy is TreemapProportionalLayoutStrategy<K>,
@@ -833,17 +703,12 @@ final class TreemapLayoutEngine<K> {
     );
     final result = preview(config.nodeStrategy.resolve(context));
     if (!result.makesNavigationProgress) {
-      throw const TreemapLayoutException(
-        'A revealed aggregate cannot recreate its complete membership.',
-      );
+      throw const TreemapLayoutException('A revealed aggregate cannot recreate its complete membership.');
     }
     return result._partition;
   }
 
-  List<TreemapLayoutItem<K>> _sort(
-    List<TreemapLayoutItem<K>> source,
-    TreemapResolvedLayoutRule<K> rule,
-  ) {
+  List<TreemapLayoutItem<K>> _sort(List<TreemapLayoutItem<K>> source, TreemapResolvedLayoutRule<K> rule) {
     final result = List<TreemapLayoutItem<K>>.of(source);
     int compare(TreemapLayoutItem<K> a, TreemapLayoutItem<K> b) {
       var value = switch (rule.sort) {
@@ -857,9 +722,7 @@ final class TreemapLayoutEngine<K> {
     }
 
     if (rule.sort == TreemapSortPolicy.custom && rule.comparator == null) {
-      throw const TreemapLayoutException(
-        'TreemapSortPolicy.custom requires a comparator.',
-      );
+      throw const TreemapLayoutException('TreemapSortPolicy.custom requires a comparator.');
     }
     result.sort(compare);
     return result;
@@ -884,23 +747,12 @@ final class TreemapLayoutEngine<K> {
         direction: rule.direction,
       ),
     );
-    return {
-      for (final entry in output.entries)
-        entry.key: _mirror(entry.value, bounds, rule.direction),
-    };
+    return {for (final entry in output.entries) entry.key: _mirror(entry.value, bounds, rule.direction)};
   }
 
-  TreemapBounds _mirror(
-    TreemapBounds value,
-    TreemapBounds parent,
-    TreemapLayoutDirection direction,
-  ) {
-    final mirrorX =
-        direction == TreemapLayoutDirection.topRight ||
-        direction == TreemapLayoutDirection.bottomRight;
-    final mirrorY =
-        direction == TreemapLayoutDirection.bottomLeft ||
-        direction == TreemapLayoutDirection.bottomRight;
+  TreemapBounds _mirror(TreemapBounds value, TreemapBounds parent, TreemapLayoutDirection direction) {
+    final mirrorX = direction == TreemapLayoutDirection.topRight || direction == TreemapLayoutDirection.bottomRight;
+    final mirrorY = direction == TreemapLayoutDirection.bottomLeft || direction == TreemapLayoutDirection.bottomRight;
     return TreemapBounds.fromLTWH(
       mirrorX ? parent.right - (value.right - parent.left) : value.left,
       mirrorY ? parent.bottom - (value.bottom - parent.top) : value.top,
@@ -909,35 +761,17 @@ final class TreemapLayoutEngine<K> {
     );
   }
 
-  TreemapBounds _applySpacing(
-    TreemapBounds value,
-    TreemapBounds parent,
-    double spacing,
-  ) {
+  TreemapBounds _applySpacing(TreemapBounds value, TreemapBounds parent, double spacing) {
     if (spacing <= 0 || value.isEmpty) return value;
     final half = spacing / 2;
     // Squarified arithmetic can leave an edge infinitesimally inside its
     // parent. Treating that edge as internal would create a visible half-gap.
-    final edgeTolerance =
-        math.max(1.0, math.max(parent.width, parent.height)) * 1e-9;
-    final left = value.left <= parent.left + edgeTolerance
-        ? parent.left
-        : value.left + half;
-    final top = value.top <= parent.top + edgeTolerance
-        ? parent.top
-        : value.top + half;
-    final right = value.right >= parent.right - edgeTolerance
-        ? parent.right
-        : value.right - half;
-    final bottom = value.bottom >= parent.bottom - edgeTolerance
-        ? parent.bottom
-        : value.bottom - half;
-    return TreemapBounds.fromLTWH(
-      left,
-      top,
-      math.max(0, right - left),
-      math.max(0, bottom - top),
-    );
+    final edgeTolerance = math.max(1.0, math.max(parent.width, parent.height)) * 1e-9;
+    final left = value.left <= parent.left + edgeTolerance ? parent.left : value.left + half;
+    final top = value.top <= parent.top + edgeTolerance ? parent.top : value.top + half;
+    final right = value.right >= parent.right - edgeTolerance ? parent.right : value.right - half;
+    final bottom = value.bottom >= parent.bottom - edgeTolerance ? parent.bottom : value.bottom - half;
+    return TreemapBounds.fromLTWH(left, top, math.max(0, right - left), math.max(0, bottom - top));
   }
 }
 
@@ -986,7 +820,4 @@ final class _ResolvedFocus<K> {
 }
 
 bool _mapsEqual<K, V>(Map<K, V> a, Map<K, V> b) =>
-    a.length == b.length &&
-    a.entries.every(
-      (entry) => b.containsKey(entry.key) && b[entry.key] == entry.value,
-    );
+    a.length == b.length && a.entries.every((entry) => b.containsKey(entry.key) && b[entry.key] == entry.value);

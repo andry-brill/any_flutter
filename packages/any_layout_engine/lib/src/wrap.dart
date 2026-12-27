@@ -40,7 +40,9 @@ _Frame _wrap(_Solver solver, Object id, WrapStyle style, LayoutInput input) {
   final gap = resolveGap(style.gap, 'gap'), runGap = resolveGap(style.runGap, 'runGap');
   final columns = style.columns, limit = style.maxRuns;
   if (columns != null && columns <= 0) throw ArgumentError.value(columns, 'columns');
-  if (limit != null && (limit <= 0 || columns != null)) throw ArgumentError('maxRuns requires a positive limit on a natural Wrap.');
+  if (limit != null && (limit <= 0 || columns != null)) {
+    throw ArgumentError('maxRuns requires a positive limit on a natural Wrap.');
+  }
   final children = solver.host.children(id);
   final items = <_WrapItem>[];
   _WrapItem? action;
@@ -50,9 +52,16 @@ _Frame _wrap(_Solver solver, Object id, WrapStyle style, LayoutInput input) {
     checkExtent(config.flex, 'flex', positive: true);
     if (columns == null && config.flex != 1) throw ArgumentError('Wrap weights require fixed columns.');
     if (columns != null && config.gapBefore != null) throw ArgumentError('Fixed columns require uniform spacing.');
-    final item = _WrapItem(child, index, config, config.gapBefore == null ? gap : resolveGap(config.gapBefore!, 'gapBefore'));
+    final item = _WrapItem(
+      child,
+      index,
+      config,
+      config.gapBefore == null ? gap : resolveGap(config.gapBefore!, 'gapBefore'),
+    );
     if (config.isOverflow) {
-      if (limit == null || index != children.length - 1) throw ArgumentError('The overflow action must be the last child of a Wrap with maxRuns.');
+      if (limit == null || index != children.length - 1) {
+        throw ArgumentError('The overflow action must be the last child of a Wrap with maxRuns.');
+      }
       action = item;
     } else {
       items.add(item);
@@ -64,7 +73,9 @@ _Frame _wrap(_Solver solver, Object id, WrapStyle style, LayoutInput input) {
   final runs = <_WrapRun>[];
   if (columns != null) {
     for (final item in items) {
-      if (runs.isEmpty || runs.last.columns + item.style.span > columns) runs.add(_WrapRun()..weight = columns.toDouble());
+      if (runs.isEmpty || runs.last.columns + item.style.span > columns) {
+        runs.add(_WrapRun()..weight = columns.toDouble());
+      }
       final run = runs.last;
       run.columns += item.style.span;
       run.weight += item.style.flex - 1;
@@ -113,7 +124,8 @@ _Frame _wrap(_Solver solver, Object id, WrapStyle style, LayoutInput input) {
     return solver.solve(item.id, LayoutInput(x: x, y: y, query: input.query, baseline: baseline), style.direction);
   }
 
-  bool fits(_WrapRun run, _WrapItem item) => run.items.isEmpty || run.width + item.gap + item.frame.w <= available + _wrapTolerance;
+  bool fits(_WrapRun run, _WrapItem item) =>
+      run.items.isEmpty || run.width + item.gap + item.frame.w <= available + _wrapTolerance;
   void append(_WrapItem item) {
     if (runs.isEmpty || !fits(runs.last, item)) runs.add(_WrapRun());
     runs.last.add(item);
@@ -187,7 +199,11 @@ _Frame _wrap(_Solver solver, Object id, WrapStyle style, LayoutInput input) {
       }
       final frame = item.frame;
       frame.x = style.direction == FlowDirection.ltr ? item.start : width - item.start - frame.w;
-      frame.y = top + (style.align == AlignmentMode.baseline ? ascent - (frame.baseline ?? frame.h) : _spacing(style.align, height - frame.h, 1).lead);
+      frame.y =
+          top +
+          (style.align == AlignmentMode.baseline
+              ? ascent - (frame.baseline ?? frame.h)
+              : _spacing(style.align, height - frame.h, 1).lead);
       if (source == null && frame.baseline != null) {
         source = item.id;
         distance = frame.y + frame.baseline!;
@@ -195,5 +211,16 @@ _Frame _wrap(_Solver solver, Object id, WrapStyle style, LayoutInput input) {
     }
     top += height;
   }
-  return _Frame(id, width, input.y.constrain(top), input, children: [for (final item in items) item.frame, if (action != null) action.frame], runs: runs, visibleCount: visibleCount, collapsible: collapsible, baseline: distance, baselineChild: source);
+  return _Frame(
+    id,
+    width,
+    input.y.constrain(top),
+    input,
+    children: [for (final item in items) item.frame, if (action != null) action.frame],
+    runs: runs,
+    visibleCount: visibleCount,
+    collapsible: collapsible,
+    baseline: distance,
+    baselineChild: source,
+  );
 }

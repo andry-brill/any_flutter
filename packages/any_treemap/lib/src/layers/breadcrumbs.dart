@@ -10,43 +10,30 @@ import 'surrounding_grid.dart';
 import '../presentation/sizing.dart';
 
 /// Places presentation-driven breadcrumbs around a chart viewport.
-final class TreemapBreadcrumbs<K>
-    implements TreemapSurroundingContent<K>, TreemapSurroundingLayer<K> {
+final class TreemapBreadcrumbs<K> implements TreemapSurroundingContent<K>, TreemapSurroundingLayer<K> {
   const TreemapBreadcrumbs({required this.config});
 
   final TreemapBreadcrumbsConfig<K> config;
 
   @override
-  Widget build(BuildContext context, TreemapVisualContext<K> visual) =>
-      TreemapBreadcrumbsView<K>(
-        config: config,
-        presentation: visual.presentation,
-        onNavigate: (entry) {
-          if (entry.key.isSource) {
-            visual.actions.zoomTo(entry.key.sourceKey as K);
-          }
-        },
-      );
+  Widget build(BuildContext context, TreemapVisualContext<K> visual) => TreemapBreadcrumbsView<K>(
+    config: config,
+    presentation: visual.presentation,
+    onNavigate: (entry) {
+      if (entry.key.isSource) {
+        visual.actions.zoomTo(entry.key.sourceKey as K);
+      }
+    },
+  );
 
   @override
-  Widget wrap(
-    BuildContext context,
-    Widget treemap,
-    TreemapVisualContext<K> visual, {
-    required TreemapSizing sizing,
-  }) =>
-      TreemapSurroundingGrid<K>.fromMap({config.position: this})
-          .wrap(context, treemap, visual, sizing: sizing);
+  Widget wrap(BuildContext context, Widget treemap, TreemapVisualContext<K> visual, {required TreemapSizing sizing}) =>
+      TreemapSurroundingGrid<K>.fromMap({config.position: this}).wrap(context, treemap, visual, sizing: sizing);
 }
 
 /// Standalone breadcrumb widget for compositions outside a chart.
 class TreemapBreadcrumbsView<K> extends StatelessWidget {
-  const TreemapBreadcrumbsView({
-    super.key,
-    this.presentation,
-    this.onNavigate,
-    required this.config,
-  });
+  const TreemapBreadcrumbsView({super.key, this.presentation, this.onNavigate, required this.config});
 
   final TreemapPresentationState<K>? presentation;
   final ValueChanged<TreemapPathEntry<K>>? onNavigate;
@@ -71,22 +58,16 @@ class TreemapBreadcrumbsView<K> extends StatelessWidget {
       if (!isCurrent) children.add(config.separatorBuilder(context));
     }
     final content = switch (config.overflow) {
-      TreemapOverflowMode.wrap => Wrap(
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: children,
-      ),
+      TreemapOverflowMode.wrap => Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: children),
       TreemapOverflowMode.scroll => SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         child: Row(mainAxisSize: MainAxisSize.min, children: children),
       ),
       TreemapOverflowMode.ellipsis => Row(
         children: [
-          if (children.length > config.ellipsisMaximumChildren)
-            config.overflowIndicatorBuilder(context),
+          if (children.length > config.ellipsisMaximumChildren) config.overflowIndicatorBuilder(context),
           ...children.skip(
-            children.length > config.ellipsisMaximumChildren
-                ? children.length - config.ellipsisMaximumChildren
-                : 0,
+            children.length > config.ellipsisMaximumChildren ? children.length - config.ellipsisMaximumChildren : 0,
           ),
         ],
       ),

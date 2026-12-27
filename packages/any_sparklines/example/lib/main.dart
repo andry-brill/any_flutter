@@ -3,8 +3,6 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:any_sparklines/any_sparklines.dart';
 
-
-
 final bigPie = PieData(
   pies: [
     DataPoint(x: 100.0, y: 0, dy: pi / 6.0),
@@ -18,30 +16,21 @@ final bigPie = PieData(
           align: ThicknessData.alignOutside,
           color: chartSecondaryColor,
         ),
-      }
+      },
     ),
     DataPoint(
       x: 100.0,
       y: pi / 3.0,
       dy: pi / 6.0,
       data: {
-        IThicknessOverride: ThicknessOverride(
-          size: Dx(40),
-          align: ThicknessData.alignOutside,
-          color: chartDarkColor,
-        ),
+        IThicknessOverride: ThicknessOverride(size: Dx(40), align: ThicknessData.alignOutside, color: chartDarkColor),
       },
     ),
   ],
   borderRadius: Dx(4.0),
   pieOffset: 12,
-  thickness: ThicknessData(
-    size: Dx(20),
-    color: chartLightColor,
-    align: ThicknessData.alignOutside,
-  ),
+  thickness: ThicknessData(size: Dx(20), color: chartLightColor, align: ThicknessData.alignOutside),
 );
-
 
 final bigPieT = PieData(
   pies: [
@@ -63,23 +52,14 @@ final bigPieT = PieData(
       y: 2 * pi / 3.0,
       dy: pi / 3.0,
       data: {
-        IThicknessOverride: ThicknessOverride(
-          size: Dx(40),
-          align: ThicknessData.alignOutside,
-          color: chartDarkColor,
-        ),
+        IThicknessOverride: ThicknessOverride(size: Dx(40), align: ThicknessData.alignOutside, color: chartDarkColor),
       },
     ),
   ],
   borderRadius: Dx(4.0),
   pieOffset: 12,
-  thickness: ThicknessData(
-    size: Dx(20),
-    color: chartLightColor,
-    align: ThicknessData.alignOutside,
-  ),
+  thickness: ThicknessData(size: Dx(20), color: chartLightColor, align: ThicknessData.alignOutside),
 );
-
 
 final smallPie = PieData(
   pies: [
@@ -87,61 +67,37 @@ final smallPie = PieData(
       x: 40.0,
       y: 0,
       dy: 2 * pi,
-      data: {
-        IThicknessOverride: ThicknessOverride(
-          color: chartPaleColor,
-        ),
-      },
+      data: {IThicknessOverride: ThicknessOverride(color: chartPaleColor)},
     ),
     DataPoint(
       x: 60.0,
       y: 0,
       dy: pi,
-      data: {
-        IThicknessOverride: ThicknessOverride(
-          color: chartPaleColor,
-        ),
-      },
+      data: {IThicknessOverride: ThicknessOverride(color: chartPaleColor)},
     ),
     DataPoint(
       x: 80.0,
       y: 0,
       dy: pi,
-      data: {
-        IThicknessOverride: ThicknessOverride(
-          color: chartPaleColor,
-        ),
-      },
+      data: {IThicknessOverride: ThicknessOverride(color: chartPaleColor)},
     ),
     DataPoint(x: 40.0, y: pi - pi / 2.0, dy: pi / 2.0),
     DataPoint(
       x: 60.0,
       y: pi - pi / 3.0,
       dy: pi / 3.0,
-      data: {
-        IThicknessOverride: ThicknessOverride(
-          color: chartSecondaryColor,
-        ),
-      },
+      data: {IThicknessOverride: ThicknessOverride(color: chartSecondaryColor)},
     ),
     DataPoint(
       x: 80.0,
       y: pi - pi / 3.0,
       dy: pi / 3.0,
-      data: {
-        IThicknessOverride: ThicknessOverride(
-          color: chartDarkColor,
-        ),
-      },
+      data: {IThicknessOverride: ThicknessOverride(color: chartDarkColor)},
     ),
   ],
   borderRadius: Dx(6.0),
-  thickness: ThicknessData(
-    size: Dx(12),
-    color: chartLightColor,
-  ),
+  thickness: ThicknessData(size: Dx(12), color: chartLightColor),
 );
-
 
 final smallPieT = PieData(
   pies: [
@@ -149,61 +105,37 @@ final smallPieT = PieData(
       x: 40.0,
       y: 0,
       dy: 2 * pi,
-      data: {
-        IThicknessOverride: ThicknessOverride(
-          color: chartPaleColor
-        ),
-      },
+      data: {IThicknessOverride: ThicknessOverride(color: chartPaleColor)},
     ),
     DataPoint(
       x: 60.0,
       y: 0,
       dy: pi,
-      data: {
-        IThicknessOverride: ThicknessOverride(
-          color: chartPaleColor,
-        ),
-      },
+      data: {IThicknessOverride: ThicknessOverride(color: chartPaleColor)},
     ),
     DataPoint(
       x: 80.0,
       y: 0,
       dy: pi,
-      data: {
-        IThicknessOverride: ThicknessOverride(
-          color: chartPaleColor,
-        ),
-      },
+      data: {IThicknessOverride: ThicknessOverride(color: chartPaleColor)},
     ),
-    DataPoint(x: 40.0, y:pi / 4.0, dy:  pi - pi / 4.0),
+    DataPoint(x: 40.0, y: pi / 4.0, dy: pi - pi / 4.0),
     DataPoint(
       x: 60.0,
       y: pi / 3.0,
       dy: pi - pi / 3.0,
-      data: {
-        IThicknessOverride: ThicknessOverride(
-          color: chartSecondaryColor,
-        ),
-      },
+      data: {IThicknessOverride: ThicknessOverride(color: chartSecondaryColor)},
     ),
     DataPoint(
       x: 80.0,
       y: pi / 6.0,
       dy: pi - pi / 6.0,
-      data: {
-        IThicknessOverride: ThicknessOverride(
-          color: chartDarkColor,
-        ),
-      },
+      data: {IThicknessOverride: ThicknessOverride(color: chartDarkColor)},
     ),
   ],
   borderRadius: Dx(6.0),
-  thickness: ThicknessData(
-    size: Dx(12),
-    color: chartLightColor,
-  ),
+  thickness: ThicknessData(size: Dx(12), color: chartLightColor),
 );
-
 
 final dxPie = PieData(
   origin: Offset(115, 130),
@@ -212,32 +144,26 @@ final dxPie = PieData(
   pies: [
     DataPoint(
       x: 7.0,
-      y: pi/2 - pi/6,
-      dy: 2 * pi - (pi/2 - pi/6),
+      y: pi / 2 - pi / 6,
+      dy: 2 * pi - (pi / 2 - pi / 6),
       data: {
-        IThicknessOverride: ThicknessOverride(
-          color: chartPaleColor,
-        ),
+        IThicknessOverride: ThicknessOverride(color: chartPaleColor),
         IPieOffset: PieOffset(0.0),
       },
     ),
     DataPoint(
       x: 7.0,
       y: 0,
-      dy: pi/2 - pi/6,
+      dy: pi / 2 - pi / 6,
       data: {
         IPieOffset: PieOffset(4.0),
-        IDataPointBorder: DataPointBorder(borderRadius: Dx(4.0))
-      }
+        IDataPointBorder: DataPointBorder(borderRadius: Dx(4.0)),
+      },
     ),
   ],
   borderRadius: Dx(2.0),
-  thickness: ThicknessData(
-    size: Dx(26),
-    color: chartMainColor,
-  ),
+  thickness: ThicknessData(size: Dx(26), color: chartMainColor),
 );
-
 
 final dxPieT = PieData(
   origin: Offset(115, 130),
@@ -246,107 +172,80 @@ final dxPieT = PieData(
   pies: [
     DataPoint(
       x: 7.0,
-      y: pi + pi/2,
-      dy: pi/2,
+      y: pi + pi / 2,
+      dy: pi / 2,
       data: {
         IPieOffset: PieOffset(4.0),
-        IThicknessOverride: ThicknessOverride(
-          color: chartPaleColor,
-        )
-      }
+        IThicknessOverride: ThicknessOverride(color: chartPaleColor),
+      },
     ),
-    DataPoint(
-      x: 7.0,
-      y: 0,
-      dy: pi + pi/2,
-      data: {
-        IPieOffset: PieOffset(0.0),
-      }
-    ),
+    DataPoint(x: 7.0, y: 0, dy: pi + pi / 2, data: {IPieOffset: PieOffset(0.0)}),
   ],
   borderRadius: Dx(3.0),
-  thickness: ThicknessData(
-    size: Dx(26),
-    color: chartMainColor,
-  ),
+  thickness: ThicknessData(size: Dx(26), color: chartMainColor),
 );
-
 
 final padPie = PieData(
   pies: [
     DataPoint(
       x: 18.0,
-      y: pi/2,
-      dy: pi + pi/3,
-      data: {
-        IThicknessOverride: ThicknessOverride(
-          color: chartPaleColor,
-        ),
-      },
+      y: pi / 2,
+      dy: pi + pi / 3,
+      data: {IThicknessOverride: ThicknessOverride(color: chartPaleColor)},
     ),
-    DataPoint(
-      x: 18.0,
-      y: -pi/6,
-      dy: pi - pi/3,
-    ),
+    DataPoint(x: 18.0, y: -pi / 6, dy: pi - pi / 3),
   ],
   borderRadius: Dx(3.0),
   padAngle: pi / 30,
-  thickness: ThicknessData(
-    size: Dx(16),
-    color: chartMainColor,
-  ),
+  thickness: ThicknessData(size: Dx(16), color: chartMainColor),
 );
-
 
 final padPieT = PieData(
   pies: [
     DataPoint(
       x: 18.0,
-      y: pi/2,
-      dy: pi/2,
-      data: {
-        IThicknessOverride: ThicknessOverride(
-          color: chartPaleColor,
-        ),
-      },
+      y: pi / 2,
+      dy: pi / 2,
+      data: {IThicknessOverride: ThicknessOverride(color: chartPaleColor)},
     ),
-    DataPoint(
-      x: 18.0,
-      y: -pi,
-      dy: pi + pi/2,
-    ),
+    DataPoint(x: 18.0, y: -pi, dy: pi + pi / 2),
   ],
   borderRadius: Dx(3.0),
   padAngle: pi / 30,
-  thickness: ThicknessData(
-    size: Dx(16),
-    color: chartMainColor,
-  ),
+  thickness: ThicknessData(size: Dx(16), color: chartMainColor),
 );
 
 final steppedLine = LineData(
-    origin: const Offset(0, -140),
-    lineType: SteppedLineData.middle(isStrokeCapRound: true, isStrokeJoinRound: true),
-    pointStyle: CircleDataPointStyle(radius: Dx(5), color: chartDarkColor),
-    thickness: ThicknessData(size: Dx(5), color: chartMainColor),
-    areaGradient: LinearGradient(colors: [chartSoftColor, chartSoftColor.withValues(alpha: 0)], begin: AlignmentGeometry.topCenter, end: AlignmentGeometry.bottomCenter),
-    line: [
-  DataPoint(x: -150, dy: 0),
-  DataPoint(x: -130, dy: 120),
-  DataPoint(x: -100, dy: 40),
-  DataPoint(x: -70, dy: 95),
-  DataPoint(x: -45, dy: 80),
-  DataPoint(x: -20, dy: 20),
+  origin: const Offset(0, -140),
+  lineType: SteppedLineData.middle(isStrokeCapRound: true, isStrokeJoinRound: true),
+  pointStyle: CircleDataPointStyle(radius: Dx(5), color: chartDarkColor),
+  thickness: ThicknessData(size: Dx(5), color: chartMainColor),
+  areaGradient: LinearGradient(
+    colors: [chartSoftColor, chartSoftColor.withValues(alpha: 0)],
+    begin: AlignmentGeometry.topCenter,
+    end: AlignmentGeometry.bottomCenter,
+  ),
+  line: [
+    DataPoint(x: -150, dy: 0),
+    DataPoint(x: -130, dy: 120),
+    DataPoint(x: -100, dy: 40),
+    DataPoint(x: -70, dy: 95),
+    DataPoint(x: -45, dy: 80),
+    DataPoint(x: -20, dy: 20),
     DataPoint(x: 0, dy: 0),
-]);
+  ],
+);
 
 final steppedLineT = LineData(
   origin: const Offset(0, -140),
   lineType: SteppedLineData.middle(isStrokeCapRound: true, isStrokeJoinRound: true),
   pointStyle: CircleDataPointStyle(radius: Dx(5), color: chartMainColor),
   thickness: ThicknessData(size: Dx(5), color: chartMainColor),
-  areaGradient: LinearGradient(colors: [chartSoftColor, chartSoftColor.withValues(alpha: 0)], begin: AlignmentGeometry.topCenter, end: AlignmentGeometry.bottomCenter),
+  areaGradient: LinearGradient(
+    colors: [chartSoftColor, chartSoftColor.withValues(alpha: 0)],
+    begin: AlignmentGeometry.topCenter,
+    end: AlignmentGeometry.bottomCenter,
+  ),
   line: [
     DataPoint(x: -150, dy: 0),
     DataPoint(x: -130, dy: 20),
@@ -355,122 +254,94 @@ final steppedLineT = LineData(
     DataPoint(x: -45, dy: 50),
     DataPoint(x: -20, dy: 70),
     DataPoint(x: 0, dy: 0),
-]);
-
+  ],
+);
 
 final lineTop = LineData(
-    origin: const Offset(150, -150),
-    lineType: CurvedLineData(isStrokeCapRound: true, isStrokeJoinRound: true, smoothness: 1.0),
-    thickness: ThicknessData(size: Dx(5), color: chartMainColor),
-    line: [
-      DataPoint(x: -140, dy: 90),
-      DataPoint(x: -100, dy: 20),
-      DataPoint(x: -50, dy: 100),
-      DataPoint(x: -10, dy: 20),
-    ]);
+  origin: const Offset(150, -150),
+  lineType: CurvedLineData(isStrokeCapRound: true, isStrokeJoinRound: true, smoothness: 1.0),
+  thickness: ThicknessData(size: Dx(5), color: chartMainColor),
+  line: [DataPoint(x: -140, dy: 90), DataPoint(x: -100, dy: 20), DataPoint(x: -50, dy: 100), DataPoint(x: -10, dy: 20)],
+);
 
 final lineBottom = LineData(
-    origin: const Offset(150, -150),
-    lineType: CurvedLineData(isStrokeCapRound: true, isStrokeJoinRound: true, smoothness: 1.0),
-    thickness: ThicknessData(size: Dx(5), color: chartDarkColor),
-    line: [
-      DataPoint(x: -140, dy: 20),
-      DataPoint(x: -100, dy: 80),
-      DataPoint(x: -50, dy: 40),
-      DataPoint(x: -10, dy: 90),
-    ]);
+  origin: const Offset(150, -150),
+  lineType: CurvedLineData(isStrokeCapRound: true, isStrokeJoinRound: true, smoothness: 1.0),
+  thickness: ThicknessData(size: Dx(5), color: chartDarkColor),
+  line: [DataPoint(x: -140, dy: 20), DataPoint(x: -100, dy: 80), DataPoint(x: -50, dy: 40), DataPoint(x: -10, dy: 90)],
+);
 
 final between = BetweenLineData(
-    origin: const Offset(150, -150),
-    from: lineTop,
-    to: lineBottom,
-  areaColor: chartPaleColor
+  origin: const Offset(150, -150),
+  from: lineTop,
+  to: lineBottom,
+  areaColor: chartPaleColor,
 );
 
 final lineTopT = LineData(
-    origin: const Offset(150, -150),
-    lineType: CurvedLineData(isStrokeCapRound: true, isStrokeJoinRound: true, smoothness: 1.0),
-    thickness: ThicknessData(size: Dx(5), color: chartMainColor),
-    line: [
-      DataPoint(x: -140, dy: 20),
-      DataPoint(x: -100, dy: 80),
-      DataPoint(x: -50, dy: 40),
-      DataPoint(x: -10, dy: 90),
-    ]);
+  origin: const Offset(150, -150),
+  lineType: CurvedLineData(isStrokeCapRound: true, isStrokeJoinRound: true, smoothness: 1.0),
+  thickness: ThicknessData(size: Dx(5), color: chartMainColor),
+  line: [DataPoint(x: -140, dy: 20), DataPoint(x: -100, dy: 80), DataPoint(x: -50, dy: 40), DataPoint(x: -10, dy: 90)],
+);
 
 final lineBottomT = LineData(
-    origin: const Offset(150, -150),
-    lineType: CurvedLineData(isStrokeCapRound: true, isStrokeJoinRound: true, smoothness: 1.0),
-    thickness: ThicknessData(size: Dx(5), color: chartDarkColor),
-    line: [
-      DataPoint(x: -140, dy: 90),
-      DataPoint(x: -100, dy: 20),
-      DataPoint(x: -50, dy: 100),
-      DataPoint(x: -10, dy: 20),
-    ]);
+  origin: const Offset(150, -150),
+  lineType: CurvedLineData(isStrokeCapRound: true, isStrokeJoinRound: true, smoothness: 1.0),
+  thickness: ThicknessData(size: Dx(5), color: chartDarkColor),
+  line: [DataPoint(x: -140, dy: 90), DataPoint(x: -100, dy: 20), DataPoint(x: -50, dy: 100), DataPoint(x: -10, dy: 20)],
+);
 
 final betweenT = BetweenLineData(
-    origin: const Offset(150, -150),
-    from: lineTopT,
-    to: lineBottomT,
-    areaColor: chartPaleColor
+  origin: const Offset(150, -150),
+  from: lineTopT,
+  to: lineBottomT,
+  areaColor: chartPaleColor,
 );
 
-const DataPointDataMap barsData = {
-  IThicknessOverride: ThicknessOverride(color: chartMainColor)
-};
+const DataPointDataMap barsData = {IThicknessOverride: ThicknessOverride(color: chartMainColor)};
 
 final bars = BarData(
-    origin: const Offset(-150, 100),
-    thickness: ThicknessData(size: Dx(12), color: chartDarkColor),
-    borderRadius: Dx(4),
-    bars: [
+  origin: const Offset(-150, 100),
+  thickness: ThicknessData(size: Dx(12), color: chartDarkColor),
+  borderRadius: Dx(4),
+  bars: [
+    DataPoint(x: 10, dy: 50),
+    DataPoint(x: 30, y: 10, dy: 40),
+    DataPoint(x: 50, y: 20, dy: 30),
+    DataPoint(x: 70, y: 30, dy: 20),
+    DataPoint(x: 90, y: 40, dy: 10),
 
-      DataPoint(x: 10, dy: 50),
-      DataPoint(x: 30, y: 10, dy: 40),
-      DataPoint(x: 50, y: 20, dy: 30),
-      DataPoint(x: 70, y: 30, dy: 20),
-      DataPoint(x: 90, y: 40, dy: 10),
-
-      DataPoint(x: 10, y: -80, dy: 70, data: barsData),
-      DataPoint(x: 30, y: -50, dy: 50, data: barsData),
-      DataPoint(x: 50, y: -20, dy: 30, data: barsData),
-      DataPoint(x: 70, y: 0, dy: 20, data: barsData),
-      DataPoint(x: 90, y: 20, dy: 10, data: barsData),
-    ]);
-
+    DataPoint(x: 10, y: -80, dy: 70, data: barsData),
+    DataPoint(x: 30, y: -50, dy: 50, data: barsData),
+    DataPoint(x: 50, y: -20, dy: 30, data: barsData),
+    DataPoint(x: 70, y: 0, dy: 20, data: barsData),
+    DataPoint(x: 90, y: 20, dy: 10, data: barsData),
+  ],
+);
 
 final barsT = BarData(
-    origin: const Offset(-150, 100),
-    thickness: ThicknessData(size: Dx(12), color: chartDarkColor),
-    borderRadius: Dx(4),
-    bars: [
+  origin: const Offset(-150, 100),
+  thickness: ThicknessData(size: Dx(12), color: chartDarkColor),
+  borderRadius: Dx(4),
+  bars: [
+    DataPoint(x: 10, y: 40, dy: 10),
+    DataPoint(x: 30, y: 42, dy: 8),
+    DataPoint(x: 50, y: 44, dy: 6),
+    DataPoint(x: 70, y: 46, dy: 4),
+    DataPoint(x: 90, y: 48, dy: 2),
 
-      DataPoint(x: 10, y: 40, dy: 10),
-      DataPoint(x: 30, y: 42, dy: 8),
-      DataPoint(x: 50, y: 44, dy: 6),
-      DataPoint(x: 70, y: 46, dy: 4),
-      DataPoint(x: 90, y: 48, dy: 2),
-
-      DataPoint(x: 10, y: 40-16, dy: 14, data: barsData),
-      DataPoint(x: 30, y: 40-10, dy: 10, data: barsData),
-      DataPoint(x: 50, y: 40-4, dy: 6, data: barsData),
-      DataPoint(x: 70, y: 40, dy: 4, data: barsData),
-      DataPoint(x: 90, y: 44, dy: 2, data: barsData),
-    ]);
-
-
-const chairAvailableStyle = ChairDataPointStyle(
-  size: Dx(0.72),
-  backColor: chartDarkColor,
-  baseColor: chartLightColor,
+    DataPoint(x: 10, y: 40 - 16, dy: 14, data: barsData),
+    DataPoint(x: 30, y: 40 - 10, dy: 10, data: barsData),
+    DataPoint(x: 50, y: 40 - 4, dy: 6, data: barsData),
+    DataPoint(x: 70, y: 40, dy: 4, data: barsData),
+    DataPoint(x: 90, y: 44, dy: 2, data: barsData),
+  ],
 );
 
-const chairBookedStyle = ChairDataPointStyle(
-  size: Dx(0.72),
-  backColor: bookedDarkColor,
-  baseColor: bookedLightColor,
-);
+const chairAvailableStyle = ChairDataPointStyle(size: Dx(0.72), backColor: chartDarkColor, baseColor: chartLightColor);
+
+const chairBookedStyle = ChairDataPointStyle(size: Dx(0.72), backColor: bookedDarkColor, baseColor: bookedLightColor);
 
 const chairExtent = ChartInsets.all(Dx(0.36));
 
@@ -481,12 +352,7 @@ final chairSeats = DataPointPipeline()
       style: chairBookedStyle,
     )
     .build(
-      SeatsBuilder(
-        seatDx: 1.0,
-        rowDy: 1.0,
-        gapDx: 0.12,
-        gapDy: 0.12,
-      )
+      SeatsBuilder(seatDx: 1.0, rowDy: 1.0, gapDx: 0.12, gapDy: 0.12)
           .record()
           .seats(2)
           .skip()
@@ -503,38 +369,27 @@ final chairSeats = DataPointPipeline()
 
 final chairSeatChart = LineData.scatter(points: chairSeats);
 
-const circleFirstBlockStyle = CircleDataPointStyle(
-  radius: Dx(0.28),
-  color: chartDarkColor,
-);
+const circleFirstBlockStyle = CircleDataPointStyle(radius: Dx(0.28), color: chartDarkColor);
 
-const circleSecondBlockStyle = CircleDataPointStyle(
-  radius: Dx(0.28),
-  color: chartMainColor,
-);
+const circleSecondBlockStyle = CircleDataPointStyle(radius: Dx(0.28), color: chartMainColor);
 
-const circleThirdBlockStyle = CircleDataPointStyle(
-  radius: Dx(0.28),
-  color: chartLightColor,
-);
+const circleThirdBlockStyle = CircleDataPointStyle(radius: Dx(0.28), color: chartLightColor);
 
-const circleBookedStyle = CircleDataPointStyle(
-  radius: Dx(0.28),
-  color: bookedColor,
-);
+const circleBookedStyle = CircleDataPointStyle(radius: Dx(0.28), color: bookedColor);
 
 final circleSeats = DataPointPipeline()
     .seats(style: circleFirstBlockStyle, extent: circleFirstBlockStyle.extent)
-    .seats(selector: SeatSelector(rows: {4, 5, 6, 7}), style: circleSecondBlockStyle)
-    .seats(selector: SeatSelector(rows: {9, 10, 11}), style: circleThirdBlockStyle)
+    .seats(
+      selector: SeatSelector(rows: {4, 5, 6, 7}),
+      style: circleSecondBlockStyle,
+    )
+    .seats(
+      selector: SeatSelector(rows: {9, 10, 11}),
+      style: circleThirdBlockStyle,
+    )
     .seats(predicate: (_, key) => (key.row + key.column) % 5 == 0, style: circleBookedStyle)
     .build(
-      SeatsBuilder(
-        seatDx: 1.0,
-        rowDy: 1.0,
-        gapDx: 0.12,
-        gapDy: 0.12,
-      )
+      SeatsBuilder(seatDx: 1.0, rowDy: 1.0, gapDx: 0.12, gapDy: 0.12)
           .record()
           .seats(8)
           .nextRow()
@@ -556,41 +411,23 @@ final circleSeats = DataPointPipeline()
 
 final circleSeatChart = LineData.scatter(points: circleSeats);
 
-const userDarkStyle = UserDataPointStyle(
-  height: Dx(0.78),
-  color: chartDarkColor,
-);
+const userDarkStyle = UserDataPointStyle(height: Dx(0.78), color: chartDarkColor);
 
-const userLightStyle = UserDataPointStyle(
-  height: Dx(0.78),
-  color: chartLightColor,
-);
+const userLightStyle = UserDataPointStyle(height: Dx(0.78), color: chartLightColor);
 
 const userRows = 5;
 const userColumns = 8;
 const userDarkSeats = 19;
 
-const userSeatExtent = ChartInsets(
-  left: Dx(0.19),
-  top: Dx(0.39),
-  right: Dx(0.19),
-  bottom: Dx(0.39),
-);
+const userSeatExtent = ChartInsets(left: Dx(0.19), top: Dx(0.39), right: Dx(0.19), bottom: Dx(0.39));
 
 final userSeats = DataPointPipeline()
     .seats(style: userLightStyle, extent: userSeatExtent)
-    .seats(predicate: (_, key) => (userRows - key.row) * userColumns + key.column <= userDarkSeats, style: userDarkStyle)
-    .build(
-      SeatsBuilder(
-        seatDx: 0.6,
-        rowDy: 1.0,
-      )
-          .record()
-          .seats(userColumns)
-          .nextRow()
-          .repeat(userRows)
-          .build(),
-    );
+    .seats(
+      predicate: (_, key) => (userRows - key.row) * userColumns + key.column <= userDarkSeats,
+      style: userDarkStyle,
+    )
+    .build(SeatsBuilder(seatDx: 0.6, rowDy: 1.0).record().seats(userColumns).nextRow().repeat(userRows).build());
 
 final userSeatChart = LineData.scatter(points: userSeats);
 
@@ -618,41 +455,36 @@ const weightedScatterMaxStyle = CircleDataPointStyle(radius: Vmin(8.0), color: c
 final weightedScatter = DataPointPipeline()
     .rescaleZ()
     .scatterZ(
-      style: (
-        min: weightedScatterMinStyle,
-        max: weightedScatterMaxStyle,
-      ),
-      extent: (
-        min: weightedScatterMinStyle.extent,
-        max: weightedScatterMaxStyle.extent,
-      ),
+      style: (min: weightedScatterMinStyle, max: weightedScatterMaxStyle),
+      extent: (min: weightedScatterMinStyle.extent, max: weightedScatterMaxStyle.extent),
     )
     .build(weightedScatterSource);
 
 final weightedScatterChart = LineData.scatter(points: weightedScatter);
 
 class _ExamplePageState extends State<_ExamplePage> {
-
   bool _toggled = false;
 
-  static final _initialCharts = [
-    bigPie, steppedLine, smallPie, between, lineTop, lineBottom, dxPie, padPie, bars
-  ];
+  static final _initialCharts = [bigPie, steppedLine, smallPie, between, lineTop, lineBottom, dxPie, padPie, bars];
 
   static final _toggleCharts = [
-    bigPieT, steppedLineT, smallPieT, betweenT, lineTopT, lineBottomT, dxPieT, padPieT, barsT
+    bigPieT,
+    steppedLineT,
+    smallPieT,
+    betweenT,
+    lineTopT,
+    lineBottomT,
+    dxPieT,
+    padPieT,
+    barsT,
   ];
 
   Widget _panel(Widget chart) {
-    return Padding(
-      padding: const EdgeInsets.all(20.0),
-      child: chart,
-    );
+    return Padding(padding: const EdgeInsets.all(20.0), child: chart);
   }
 
   @override
   Widget build(BuildContext context) {
-
     final charts = _toggled ? _toggleCharts : _initialCharts;
 
     return Scaffold(
@@ -675,26 +507,25 @@ class _ExamplePageState extends State<_ExamplePage> {
                     children: [
                       Expanded(
                         flex: 3,
-                        child: _panel(SparklinesChart(
-                          aspectRatio: 1.0,
-                          animate: true,
-                          layout: const RelativeLayout(
-                            minX: -150.0,
-                            maxX: 150.0,
-                            minY: -150.0,
-                            maxY: 150.0,
+                        child: _panel(
+                          SparklinesChart(
+                            aspectRatio: 1.0,
+                            animate: true,
+                            layout: const RelativeLayout(minX: -150.0, maxX: 150.0, minY: -150.0, maxY: 150.0),
+                            charts: charts,
                           ),
-                          charts: charts,
-                        )),
+                        ),
                       ),
                       Expanded(
-                        child: _panel(SparklinesChart(
-                          animate: false,
-                          crop: true,
-                          padding: ChartInsets.all(Px(20.0)),
-                          layout: const RelativeLayout.full(),
-                          charts: [weightedScatterChart],
-                        )),
+                        child: _panel(
+                          SparklinesChart(
+                            animate: false,
+                            crop: true,
+                            padding: ChartInsets.all(Px(20.0)),
+                            layout: const RelativeLayout.full(),
+                            charts: [weightedScatterChart],
+                          ),
+                        ),
                       ),
                     ],
                   ),
@@ -703,30 +534,36 @@ class _ExamplePageState extends State<_ExamplePage> {
                   child: Column(
                     children: [
                       Expanded(
-                        child: _panel(SparklinesChart(
-                          aspectRatio: 0.6,
-                          animate: false,
-                          crop: true,
-                          layout: const RelativeLayout.full(),
-                          charts: [chairSeatChart],
-                        )),
+                        child: _panel(
+                          SparklinesChart(
+                            aspectRatio: 0.6,
+                            animate: false,
+                            crop: true,
+                            layout: const RelativeLayout.full(),
+                            charts: [chairSeatChart],
+                          ),
+                        ),
                       ),
                       Expanded(
-                        child: _panel(SparklinesChart(
-                          animate: false,
-                          crop: true,
-                          layout: const RelativeLayout.full(),
-                          charts: [circleSeatChart],
-                        )),
+                        child: _panel(
+                          SparklinesChart(
+                            animate: false,
+                            crop: true,
+                            layout: const RelativeLayout.full(),
+                            charts: [circleSeatChart],
+                          ),
+                        ),
                       ),
                       Expanded(
-                        child: _panel(SparklinesChart(
-                          animate: false,
-                          crop: true,
-                          layout: const RelativeLayout.full(),
-                          padding: ChartInsets.vertical(Dy(0.6)),
-                          charts: [userSeatChart],
-                        )),
+                        child: _panel(
+                          SparklinesChart(
+                            animate: false,
+                            crop: true,
+                            layout: const RelativeLayout.full(),
+                            padding: ChartInsets.vertical(Dy(0.6)),
+                            charts: [userSeatChart],
+                          ),
+                        ),
                       ),
                     ],
                   ),
@@ -752,10 +589,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Sparklines Example',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: chartMainColor),
-        useMaterial3: true,
-      ),
+      theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: chartMainColor), useMaterial3: true),
       home: const _ExamplePage(),
     );
   }
@@ -780,18 +614,13 @@ const bookedLightColor = Color(0xffbdbdbd);
 const frameColor = Color(0xffe0e0e0);
 
 class ChairDataPointStyle extends ADataPointData<ChairDataPointStyle> implements IDataPointStyle {
-
   static const IDataPointRenderer defaultRenderer = ChairDataPointRenderer();
 
   final ILengthValue size;
   final Color backColor;
   final Color baseColor;
 
-  const ChairDataPointStyle({
-    required this.size,
-    required this.backColor,
-    required this.baseColor,
-  });
+  const ChairDataPointStyle({required this.size, required this.backColor, required this.baseColor});
 
   @override
   ChairDataPointStyle lerp(ChairDataPointStyle next, double t) {
@@ -804,11 +633,9 @@ class ChairDataPointStyle extends ADataPointData<ChairDataPointStyle> implements
 
   @override
   IDataPointRenderer get renderer => defaultRenderer;
-
 }
 
 class ChairDataPointRenderer implements IDataPointRenderer {
-
   const ChairDataPointRenderer();
 
   @override
@@ -844,12 +671,10 @@ class ChairDataPointRenderer implements IDataPointRenderer {
     paint.color = chairStyle.baseColor;
     canvas.drawRRect(base, paint);
   }
-
 }
 
 @immutable
 class UserProportions {
-
   final double headOffset;
   final double headSize;
   final double bodyOffset;
@@ -872,9 +697,8 @@ class UserProportions {
     this.legsHeight = 0.42,
     this.legsWidth = 0.18,
     this.legsRadius = 0.05,
-  }) :
-        bodyOffset = bodyOffset ?? headOffset + headSize + 0.04,
-        legsOffset = legsOffset ?? (bodyOffset ?? headOffset + headSize + 0.04) + bodyHeight + 0.04;
+  }) : bodyOffset = bodyOffset ?? headOffset + headSize + 0.04,
+       legsOffset = legsOffset ?? (bodyOffset ?? headOffset + headSize + 0.04) + bodyHeight + 0.04;
 
   const UserProportions.solid({
     this.headOffset = 0.0,
@@ -886,9 +710,8 @@ class UserProportions {
     this.legsHeight = 0.42,
     this.legsWidth = 0.18,
     this.legsRadius = 0.05,
-  }) :
-        bodyOffset = bodyOffset ?? headOffset + headSize + 0.04,
-        legsOffset = (bodyOffset ?? headOffset + headSize + 0.04) + bodyHeight / 2.0;
+  }) : bodyOffset = bodyOffset ?? headOffset + headSize + 0.04,
+       legsOffset = (bodyOffset ?? headOffset + headSize + 0.04) + bodyHeight / 2.0;
 
   UserProportions lerp(UserProportions next, double t) {
     double value(double from, double to) => from + (to - from) * t;
@@ -905,22 +728,16 @@ class UserProportions {
       legsRadius: value(legsRadius, next.legsRadius),
     );
   }
-
 }
 
 class UserDataPointStyle extends ADataPointData<UserDataPointStyle> implements IDataPointStyle {
-
   static const IDataPointRenderer defaultRenderer = UserDataPointRenderer();
 
   final ILengthValue height;
   final Color color;
   final UserProportions proportions;
 
-  const UserDataPointStyle({
-    required this.height,
-    required this.color,
-    this.proportions = const UserProportions(),
-  });
+  const UserDataPointStyle({required this.height, required this.color, this.proportions = const UserProportions()});
 
   @override
   UserDataPointStyle lerp(UserDataPointStyle next, double t) {
@@ -933,11 +750,9 @@ class UserDataPointStyle extends ADataPointData<UserDataPointStyle> implements I
 
   @override
   IDataPointRenderer get renderer => defaultRenderer;
-
 }
 
 class UserDataPointRenderer implements IDataPointRenderer {
-
   const UserDataPointRenderer();
 
   @override
@@ -952,11 +767,21 @@ class UserDataPointRenderer implements IDataPointRenderer {
     final top = center.dy - height / 2.0;
     final headSize = height * proportions.headSize;
     final body = RRect.fromRectAndRadius(
-      Rect.fromLTWH(center.dx - height * proportions.bodyWidth / 2.0, top + height * proportions.bodyOffset, height * proportions.bodyWidth, height * proportions.bodyHeight),
+      Rect.fromLTWH(
+        center.dx - height * proportions.bodyWidth / 2.0,
+        top + height * proportions.bodyOffset,
+        height * proportions.bodyWidth,
+        height * proportions.bodyHeight,
+      ),
       Radius.circular(height * proportions.bodyRadius),
     );
     final legs = RRect.fromRectAndRadius(
-      Rect.fromLTWH(center.dx - height * proportions.legsWidth / 2.0, top + height * proportions.legsOffset, height * proportions.legsWidth, height * proportions.legsHeight),
+      Rect.fromLTWH(
+        center.dx - height * proportions.legsWidth / 2.0,
+        top + height * proportions.legsOffset,
+        height * proportions.legsWidth,
+        height * proportions.legsHeight,
+      ),
       Radius.circular(height * proportions.legsRadius),
     );
 
@@ -968,5 +793,4 @@ class UserDataPointRenderer implements IDataPointRenderer {
     canvas.drawRRect(body, paint);
     canvas.drawRRect(legs, paint);
   }
-
 }

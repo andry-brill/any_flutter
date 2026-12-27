@@ -31,45 +31,35 @@ const _long = TimeAgoFormatLabels(
     second: TimeAgoRelativeUnitLabels(
         current: 'ara',
         past: TimeAgoPluralLabels(one: 'fa {0} segon', other: 'fa {0} segons'),
-        future: TimeAgoPluralLabels(
-            one: 'd’aquí a {0} segon', other: 'd’aquí a {0} segons')),
+        future: TimeAgoPluralLabels(one: 'd’aquí a {0} segon', other: 'd’aquí a {0} segons')),
     minute: TimeAgoRelativeUnitLabels(
         current: 'aquest minut',
         past: TimeAgoPluralLabels(one: 'fa {0} minut', other: 'fa {0} minuts'),
-        future: TimeAgoPluralLabels(
-            one: 'd’aquí a {0} minut', other: 'd’aquí a {0} minuts')),
+        future: TimeAgoPluralLabels(one: 'd’aquí a {0} minut', other: 'd’aquí a {0} minuts')),
     hour: TimeAgoRelativeUnitLabels(
         current: 'aquesta hora',
         past: TimeAgoPluralLabels(one: 'fa {0} hora', other: 'fa {0} hores'),
-        future: TimeAgoPluralLabels(
-            one: 'd’aquí a {0} hora', other: 'd’aquí a {0} hores')),
+        future: TimeAgoPluralLabels(one: 'd’aquí a {0} hora', other: 'd’aquí a {0} hores')),
     day: TimeAgoRelativeUnitLabels(
         current: 'avui',
         past: TimeAgoPluralLabels(one: 'fa {0} dia', other: 'fa {0} dies'),
-        future: TimeAgoPluralLabels(
-            one: 'd’aquí a {0} dia', other: 'd’aquí a {0} dies')),
+        future: TimeAgoPluralLabels(one: 'd’aquí a {0} dia', other: 'd’aquí a {0} dies')),
     week: TimeAgoRelativeUnitLabels(
         current: 'aquesta setmana',
-        past: TimeAgoPluralLabels(
-            one: 'fa {0} setmana', other: 'fa {0} setmanes'),
-        future: TimeAgoPluralLabels(
-            one: 'd’aquí a {0} setmana', other: 'd’aquí a {0} setmanes')),
+        past: TimeAgoPluralLabels(one: 'fa {0} setmana', other: 'fa {0} setmanes'),
+        future: TimeAgoPluralLabels(one: 'd’aquí a {0} setmana', other: 'd’aquí a {0} setmanes')),
     month: TimeAgoRelativeUnitLabels(
         current: 'aquest mes',
         past: TimeAgoPluralLabels(one: 'fa {0} mes', other: 'fa {0} mesos'),
-        future: TimeAgoPluralLabels(
-            one: 'd’aquí a {0} mes', other: 'd’aquí a {0} mesos')),
+        future: TimeAgoPluralLabels(one: 'd’aquí a {0} mes', other: 'd’aquí a {0} mesos')),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'aquest trimestre',
-        past: TimeAgoPluralLabels(
-            one: 'fa {0} trimestre', other: 'fa {0} trimestres'),
-        future: TimeAgoPluralLabels(
-            one: 'd’aquí a {0} trimestre', other: 'd’aquí a {0} trimestres')),
+        past: TimeAgoPluralLabels(one: 'fa {0} trimestre', other: 'fa {0} trimestres'),
+        future: TimeAgoPluralLabels(one: 'd’aquí a {0} trimestre', other: 'd’aquí a {0} trimestres')),
     year: TimeAgoRelativeUnitLabels(
         current: 'enguany',
         past: TimeAgoPluralLabels(one: 'fa {0} any', other: 'fa {0} anys'),
-        future: TimeAgoPluralLabels(
-            one: 'd’aquí a {0} any', other: 'd’aquí a {0} anys')),
+        future: TimeAgoPluralLabels(one: 'd’aquí a {0} any', other: 'd’aquí a {0} anys')),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels(one: '{0} segon', other: '{0} segons'),
@@ -106,37 +96,24 @@ const _shortNarrowUnits = TimeAgoUnitLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'ara', past: 'fa {0} s', future: 'd’aquí a {0} s'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'aquest minut',
-        past: 'fa {0} min',
-        future: 'd’aquí a {0} min'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'aquesta hora', past: 'fa {0} h', future: 'd’aquí a {0} h'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'ara', past: 'fa {0} s', future: 'd’aquí a {0} s'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'aquest minut', past: 'fa {0} min', future: 'd’aquí a {0} min'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'aquesta hora', past: 'fa {0} h', future: 'd’aquí a {0} h'),
     day: TimeAgoRelativeUnitLabels(
         current: 'avui',
         past: TimeAgoPluralLabels(one: 'fa {0} dia', other: 'fa {0} dies'),
-        future: TimeAgoPluralLabels(
-            one: 'd’aquí a {0} dia', other: 'd’aquí a {0} dies')),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'aquesta setm.',
-        past: 'fa {0} setm.',
-        future: 'd’aquí a {0} setm.'),
+        future: TimeAgoPluralLabels(one: 'd’aquí a {0} dia', other: 'd’aquí a {0} dies')),
+    week: TimeAgoRelativeUnitLabels.same(current: 'aquesta setm.', past: 'fa {0} setm.', future: 'd’aquí a {0} setm.'),
     month: TimeAgoRelativeUnitLabels(
         current: 'aquest mes',
         past: TimeAgoPluralLabels(one: 'fa {0} mes', other: 'fa {0} mesos'),
-        future: TimeAgoPluralLabels(
-            one: 'd’aquí a {0} mes', other: 'd’aquí a {0} mesos')),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'aquest trim.',
-        past: 'fa {0} trim.',
-        future: 'd’aquí a {0} trim.'),
+        future: TimeAgoPluralLabels(one: 'd’aquí a {0} mes', other: 'd’aquí a {0} mesos')),
+    quarter:
+        TimeAgoRelativeUnitLabels.same(current: 'aquest trim.', past: 'fa {0} trim.', future: 'd’aquí a {0} trim.'),
     year: TimeAgoRelativeUnitLabels(
         current: 'enguany',
         past: TimeAgoPluralLabels(one: 'fa {0} any', other: 'fa {0} anys'),
-        future: TimeAgoPluralLabels(
-            one: 'd’aquí a {0} any', other: 'd’aquí a {0} anys')),
+        future: TimeAgoPluralLabels(one: 'd’aquí a {0} any', other: 'd’aquí a {0} anys')),
   ),
   units: _shortNarrowUnits,
   list: TimeAgoListPatterns(
@@ -153,37 +130,24 @@ const _short = TimeAgoFormatLabels(
 
 const _narrow = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'ara', past: 'fa {0} s', future: 'd’aquí a {0} s'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'aquest minut',
-        past: 'fa {0} min',
-        future: 'd’aquí a {0} min'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'aquesta hora', past: 'fa {0} h', future: 'd‘aquí a {0} h'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'ara', past: 'fa {0} s', future: 'd’aquí a {0} s'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'aquest minut', past: 'fa {0} min', future: 'd’aquí a {0} min'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'aquesta hora', past: 'fa {0} h', future: 'd‘aquí a {0} h'),
     day: TimeAgoRelativeUnitLabels(
         current: 'avui',
         past: TimeAgoPluralLabels(one: 'fa {0} dia', other: 'fa {0} dies'),
-        future: TimeAgoPluralLabels(
-            one: 'd’aquí a {0} dia', other: 'd’aquí a {0} dies')),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'aquesta setm.',
-        past: 'fa {0} setm.',
-        future: 'd’aquí a {0} setm.'),
+        future: TimeAgoPluralLabels(one: 'd’aquí a {0} dia', other: 'd’aquí a {0} dies')),
+    week: TimeAgoRelativeUnitLabels.same(current: 'aquesta setm.', past: 'fa {0} setm.', future: 'd’aquí a {0} setm.'),
     month: TimeAgoRelativeUnitLabels(
         current: 'aquest mes',
         past: TimeAgoPluralLabels(one: 'fa {0} mes', other: 'fa {0} mesos'),
-        future: TimeAgoPluralLabels(
-            one: 'd’aquí a {0} mes', other: 'd’aquí a {0} mesos')),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'aquest trim.',
-        past: 'fa {0} trim.',
-        future: 'd’aquí a {0} trim.'),
+        future: TimeAgoPluralLabels(one: 'd’aquí a {0} mes', other: 'd’aquí a {0} mesos')),
+    quarter:
+        TimeAgoRelativeUnitLabels.same(current: 'aquest trim.', past: 'fa {0} trim.', future: 'd’aquí a {0} trim.'),
     year: TimeAgoRelativeUnitLabels(
         current: 'enguany',
         past: TimeAgoPluralLabels(one: 'fa {0} any', other: 'fa {0} anys'),
-        future: TimeAgoPluralLabels(
-            one: 'd’aquí a {0} any', other: 'd’aquí a {0} anys')),
+        future: TimeAgoPluralLabels(one: 'd’aquí a {0} any', other: 'd’aquí a {0} anys')),
   ),
   units: _shortNarrowUnits,
   list: TimeAgoListPatterns(

@@ -1,4 +1,3 @@
-
 import 'package:flutter/painting.dart';
 import '../../data/data_point.dart';
 import '../../interfaces/chart_transform.dart';
@@ -7,12 +6,10 @@ import '../../interfaces/thickness.dart';
 
 /// Base renderer with shared moveToStart logic
 abstract class BaseLineTypeRenderer<LD extends ILineTypeData> implements ILineTypeRenderer {
-
   const BaseLineTypeRenderer();
 
   @override
   Path toPath(ILineTypeData lineType, List<DataPoint> points, {bool reverse = false, Path? path}) {
-
     final pathOut = path ?? Path();
     if (points.isEmpty) return pathOut;
 
@@ -54,7 +51,6 @@ abstract class BaseLineTypeRenderer<LD extends ILineTypeData> implements ILineTy
   }
 
   GradientStops toGradientGlobalStops(ThicknessData thickness) {
-
     Object paint = thickness.gradient ?? thickness.color;
 
     late List<Color> colors;
@@ -68,7 +64,6 @@ abstract class BaseLineTypeRenderer<LD extends ILineTypeData> implements ILineTy
     }
 
     return GradientStops(colors, stops ?? defaultStops(colors));
-
   }
 
   List<Color> prepareColors(List<Color> colors) {
@@ -78,7 +73,6 @@ abstract class BaseLineTypeRenderer<LD extends ILineTypeData> implements ILineTy
   }
 
   List<double> defaultStops(List<Color> colors) {
-
     final n = colors.length;
     if (n == 0) return [];
     if (n == 1) return [0.0];
@@ -96,10 +90,8 @@ abstract class BaseLineTypeRenderer<LD extends ILineTypeData> implements ILineTy
   }
 
   Gradient globalMixedGradient(ThicknessData global, List<DataPoint> points) {
-
     if (points.isEmpty) {
-      return global.gradient ??
-          LinearGradient(colors: [global.color, global.color]);
+      return global.gradient ?? LinearGradient(colors: [global.color, global.color]);
     }
 
     final globalStops = toGradientGlobalStops(global);
@@ -121,7 +113,6 @@ abstract class BaseLineTypeRenderer<LD extends ILineTypeData> implements ILineTy
     final List<Color> colors = [];
 
     for (int i = 0; i < points.length; i++) {
-
       final point = points[i];
 
       Object? localPaint = point.thickness?.gradient ?? point.thickness?.color;
@@ -131,9 +122,7 @@ abstract class BaseLineTypeRenderer<LD extends ILineTypeData> implements ILineTy
         stops.add(tGlobal);
         colors.add(globalStops.sample(tGlobal));
       } else {
-
         if (localPaint is Gradient) {
-
           final prevX = i > 0 ? points[i - 1].x : double.nan;
           final nextX = i < points.length - 1 ? points[i + 1].x : double.nan;
 
@@ -179,16 +168,13 @@ abstract class BaseLineTypeRenderer<LD extends ILineTypeData> implements ILineTy
         stops.add(tGlobal);
         colors.add(localColor);
       }
-
     }
 
     return LinearGradient(colors: colors, stops: stops);
   }
 
-
   @override
   void render(Canvas canvas, ChartTransform transform, ILineChartData lineData) {
-
     final points = lineData.line;
     if (!lineData.lineType.drawLine || points.length < lineData.lineType.minPoints) return;
 
@@ -211,12 +197,10 @@ abstract class BaseLineTypeRenderer<LD extends ILineTypeData> implements ILineTy
   }
 
   Paint buildFillPaint(ChartTransform transform, ILineChartData lineData) {
-    return Paint()
-      ..style = PaintingStyle.fill;
+    return Paint()..style = PaintingStyle.fill;
   }
 
   void paintThickness(Paint paint, Rect bounds, ThicknessData thickness, [IThicknessOverride? override]) {
-
     final gradient = override?.gradient ?? thickness.gradient;
 
     if (gradient != null) {
@@ -228,7 +212,6 @@ abstract class BaseLineTypeRenderer<LD extends ILineTypeData> implements ILineTy
   }
 
   void renderSimplePath(Canvas canvas, ChartTransform transform, ILineChartData lineData) {
-
     final stroke = lineData.thickness;
 
     final path = toPath(lineData.lineType, lineData.line);
@@ -239,8 +222,8 @@ abstract class BaseLineTypeRenderer<LD extends ILineTypeData> implements ILineTy
     canvas.drawPath(tPath, paint);
   }
 
-  bool renderDynamicPaint(Canvas canvas, ChartTransform transform, ILineChartData lineData, bool isDynamicStroke, bool isDynamicPaint) {
-
+  bool renderDynamicPaint(
+      Canvas canvas, ChartTransform transform, ILineChartData lineData, bool isDynamicStroke, bool isDynamicPaint) {
     if (isDynamicStroke || !isDynamicPaint) return false;
 
     final path = toPath(lineData.lineType, lineData.line);
@@ -254,9 +237,9 @@ abstract class BaseLineTypeRenderer<LD extends ILineTypeData> implements ILineTy
     return true;
   }
 
-  void renderComplexPath(Canvas canvas, ChartTransform transform, ILineChartData lineData, bool isDynamicStroke, bool isDynamicPaint);
+  void renderComplexPath(
+      Canvas canvas, ChartTransform transform, ILineChartData lineData, bool isDynamicStroke, bool isDynamicPaint);
 }
-
 
 class GradientStops {
   final List<Color> colors;

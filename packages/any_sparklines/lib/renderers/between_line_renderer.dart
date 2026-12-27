@@ -5,7 +5,6 @@ import 'chart_renderer.dart';
 
 /// Renders area between two lines
 class BetweenLineRenderer extends AChartRenderer<BetweenLineData> {
-
   @override
   void renderData(
     Canvas canvas,
@@ -44,5 +43,4 @@ class BetweenLineRenderer extends AChartRenderer<BetweenLineData> {
 
     canvas.drawPath(tPath, paint);
   }
-
 }

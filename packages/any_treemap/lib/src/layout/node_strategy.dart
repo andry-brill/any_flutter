@@ -13,18 +13,13 @@ abstract interface class TreemapNodeStrategy<K> {
 
   /// Return exactly one decision per [context.items] key. All aggregate
   /// decisions form one group of at least two siblings. Exceptions propagate.
-  Map<TreemapKey<K>, TreemapNodeDisposition> resolve(
-    TreemapNodeStrategyContext<K> context,
-  );
+  Map<TreemapKey<K>, TreemapNodeDisposition> resolve(TreemapNodeStrategyContext<K> context);
 }
 
 /// An immutable tentative sibling layout. It has no rendering side effects.
 final class TreemapNodePreview<K> {
-  TreemapNodePreview._(
-    Iterable<TreemapGeometryNode<K>> tiles,
-    this.makesNavigationProgress,
-    this._partition,
-  ) : tiles = List.unmodifiable(tiles);
+  TreemapNodePreview._(Iterable<TreemapGeometryNode<K>> tiles, this.makesNavigationProgress, this._partition)
+    : tiles = List.unmodifiable(tiles);
   final List<TreemapGeometryNode<K>> tiles;
   final bool makesNavigationProgress;
   final _PartitionResult<K> _partition;
@@ -63,14 +58,10 @@ final class TreemapNodeStrategyContext<K> {
   int get previewCount => _countPreviews();
   final bool _proportional;
   final bool? _splitVertically;
-  final TreemapNodePreview<K> Function(
-    Map<TreemapKey<K>, TreemapNodeDisposition>,
-  )
-  _preview;
+  final TreemapNodePreview<K> Function(Map<TreemapKey<K>, TreemapNodeDisposition>) _preview;
 
-  TreemapNodePreview<K> preview(
-    Map<TreemapKey<K>, TreemapNodeDisposition> decisions,
-  ) => _preview(Map.unmodifiable(decisions));
+  TreemapNodePreview<K> preview(Map<TreemapKey<K>, TreemapNodeDisposition> decisions) =>
+      _preview(Map.unmodifiable(decisions));
 
   /// Empty rectangles are never readable. Equality passes; only rounding
   /// noise at a positive minimum boundary is tolerated.
@@ -83,18 +74,12 @@ final class TreemapNodeStrategyContext<K> {
 
   /// A necessary area bound, not a guarantee of a usable rectangle. Custom
   /// layouts and uncertain arithmetic always pass through to exact preview.
-  bool aggregatePassesAreaBound(
-    Set<TreemapKey<K>> members, {
-    Set<TreemapKey<K>> hiddenKeys = const {},
-  }) {
+  bool aggregatePassesAreaBound(Set<TreemapKey<K>> members, {Set<TreemapKey<K>> hiddenKeys = const {}}) {
     if (!_proportional) return true;
-    if (bounds.width + 1e-9 < minimumWidth ||
-        bounds.height + 1e-9 < minimumHeight) {
+    if (bounds.width + 1e-9 < minimumWidth || bounds.height + 1e-9 < minimumHeight) {
       return false;
     }
-    final active = items
-        .where((item) => !hiddenKeys.contains(item.key))
-        .toList();
+    final active = items.where((item) => !hiddenKeys.contains(item.key)).toList();
     final scale = active.fold<double>(0, (v, item) => math.max(v, item.weight));
     if (!scale.isFinite || scale <= 0) return true;
     double total = 0, grouped = 0;
@@ -109,27 +94,19 @@ final class TreemapNodeStrategyContext<K> {
   bool _shareCanFit(double share) {
     if (!_proportional) return true;
     bool sufficient(double actual, double required) =>
-        !actual.isFinite ||
-        actual + math.max(1.0, math.max(actual, required)) * 1e-9 >= required;
-    if (!sufficient(bounds.width, minimumWidth) ||
-        !sufficient(bounds.height, minimumHeight)) {
+        !actual.isFinite || actual + math.max(1.0, math.max(actual, required)) * 1e-9 >= required;
+    if (!sufficient(bounds.width, minimumWidth) || !sufficient(bounds.height, minimumHeight)) {
       return false;
     }
-    if (_splitVertically == true &&
-        !sufficient(bounds.height * share, minimumHeight)) {
+    if (_splitVertically == true && !sufficient(bounds.height * share, minimumHeight)) {
       return false;
     }
-    if (_splitVertically == false &&
-        !sufficient(bounds.width * share, minimumWidth)) {
+    if (_splitVertically == false && !sufficient(bounds.width * share, minimumWidth)) {
       return false;
     }
     return sufficient(
       bounds.area * share,
-      math.max(
-        math.max(0.0, minimumWidth - 1e-9) *
-            math.max(0.0, minimumHeight - 1e-9),
-        minimumArea,
-      ),
+      math.max(math.max(0.0, minimumWidth - 1e-9) * math.max(0.0, minimumHeight - 1e-9), minimumArea),
     );
   }
 }
@@ -137,9 +114,7 @@ final class TreemapNodeStrategyContext<K> {
 final class _ShowAllNodes<K> implements TreemapNodeStrategy<K> {
   const _ShowAllNodes();
   @override
-  Map<TreemapKey<K>, TreemapNodeDisposition> resolve(
-    TreemapNodeStrategyContext<K> context,
-  ) => {
+  Map<TreemapKey<K>, TreemapNodeDisposition> resolve(TreemapNodeStrategyContext<K> context) => {
     for (final item in context.items) item.key: TreemapNodeDisposition.show,
   };
   @override
@@ -153,13 +128,9 @@ final class _ShowAllNodes<K> implements TreemapNodeStrategy<K> {
 final class _HideSmallNodes<K> implements TreemapNodeStrategy<K> {
   const _HideSmallNodes();
   @override
-  Map<TreemapKey<K>, TreemapNodeDisposition> resolve(
-    TreemapNodeStrategyContext<K> context,
-  ) => _hideUntilFit(context, {
+  Map<TreemapKey<K>, TreemapNodeDisposition> resolve(TreemapNodeStrategyContext<K> context) => _hideUntilFit(context, {
     for (final item in context.items)
-      item.key: item.weight <= 0 || context.bounds.isEmpty
-          ? TreemapNodeDisposition.hide
-          : TreemapNodeDisposition.show,
+      item.key: item.weight <= 0 || context.bounds.isEmpty ? TreemapNodeDisposition.hide : TreemapNodeDisposition.show,
   });
   @override
   bool operator ==(Object other) => other is _HideSmallNodes<K>;
@@ -174,11 +145,7 @@ Map<TreemapKey<K>, TreemapNodeDisposition> _hideUntilFit<K>(
   Map<TreemapKey<K>, TreemapNodeDisposition> decisions,
 ) {
   while (true) {
-    final small = context
-        .preview(decisions)
-        .tiles
-        .where((tile) => !context.fitsMinimum(tile.bounds))
-        .toList();
+    final small = context.preview(decisions).tiles.where((tile) => !context.fitsMinimum(tile.bounds)).toList();
     if (small.isEmpty) return decisions;
     for (final tile in small) {
       decisions[tile.key] = TreemapNodeDisposition.hide;
@@ -191,31 +158,24 @@ Map<TreemapKey<K>, TreemapNodeDisposition> _hideUntilFit<K>(
 final class _ReadableNodes<K> implements TreemapNodeStrategy<K> {
   const _ReadableNodes();
   @override
-  Map<TreemapKey<K>, TreemapNodeDisposition> resolve(
-    TreemapNodeStrategyContext<K> context,
-  ) {
+  Map<TreemapKey<K>, TreemapNodeDisposition> resolve(TreemapNodeStrategyContext<K> context) {
     final hidden = {
       for (final item in context.items)
         if (item.weight <= 0 || context.bounds.isEmpty) item.key,
     };
     final decisions = {
       for (final item in context.items)
-        item.key: hidden.contains(item.key)
-            ? TreemapNodeDisposition.hide
-            : TreemapNodeDisposition.show,
+        item.key: hidden.contains(item.key) ? TreemapNodeDisposition.hide : TreemapNodeDisposition.show,
     };
     final initial = context.preview(decisions);
     if (initial.tiles.every((tile) => context.fitsMinimum(tile.bounds))) {
       return decisions;
     }
-    final ascending =
-        context.items.where((item) => !hidden.contains(item.key)).toList()
-          ..sort((a, b) {
-            final byWeight = a.weight.compareTo(b.weight);
-            return byWeight != 0
-                ? byWeight
-                : a.sourceIndex.compareTo(b.sourceIndex);
-          });
+    final ascending = context.items.where((item) => !hidden.contains(item.key)).toList()
+      ..sort((a, b) {
+        final byWeight = a.weight.compareTo(b.weight);
+        return byWeight != 0 ? byWeight : a.sourceIndex.compareTo(b.sourceIndex);
+      });
     if (ascending.length < 3) return _hideUntilFit(context, decisions);
     final scale = ascending.last.weight;
     final prefix = <double>[0];
@@ -236,13 +196,10 @@ final class _ReadableNodes<K> implements TreemapNodeStrategy<K> {
       }
       final trial = {
         for (final item in context.items)
-          item.key: grouped.contains(item.key)
-              ? TreemapNodeDisposition.aggregate
-              : decisions[item.key]!,
+          item.key: grouped.contains(item.key) ? TreemapNodeDisposition.aggregate : decisions[item.key]!,
       };
       final result = context.preview(trial);
-      if (result.makesNavigationProgress &&
-          result.tiles.every((tile) => context.fitsMinimum(tile.bounds))) {
+      if (result.makesNavigationProgress && result.tiles.every((tile) => context.fitsMinimum(tile.bounds))) {
         return trial;
       }
     }

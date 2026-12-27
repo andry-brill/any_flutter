@@ -227,7 +227,9 @@ final class ModifierText {
 // Stable insertion for the typically short lists. Pick one whitespace policy
 // after inheritance, with an explicit label choice overriding the default.
 List<TextModifier> _ordered(List<TextModifier> modifiers, List<TextModifier> requiredModifiers, bool singleLine) {
-  if (modifiers.isEmpty && requiredModifiers.isEmpty) return singleLine ? const [WhitespaceModifier.collapse] : const [];
+  if (modifiers.isEmpty && requiredModifiers.isEmpty) {
+    return singleLine ? const [WhitespaceModifier.collapse] : const [];
+  }
   final result = <TextModifier>[if (singleLine) WhitespaceModifier.collapse];
   for (final next in requiredModifiers.followedBy(modifiers)) {
     if (next is WhitespaceModifier) {
@@ -244,7 +246,12 @@ List<TextModifier> _ordered(List<TextModifier> modifiers, List<TextModifier> req
 }
 
 // Apply one label's modifiers in order before handing the span to layout.
-TextSpan applySpanModifiers(TextSpan span, List<TextModifier> modifiers, List<TextModifier> requiredModifiers, {required bool singleLine}) {
+TextSpan applySpanModifiers(
+  TextSpan span,
+  List<TextModifier> modifiers,
+  List<TextModifier> requiredModifiers, {
+  required bool singleLine,
+}) {
   if (span is ProtectedTextSpan) return span;
   final ordered = _ordered(modifiers, requiredModifiers, singleLine);
   if (ordered.isEmpty) return span;
@@ -334,7 +341,13 @@ final class PadModifier extends TextModifier {
   }
 
   @override
-  bool operator ==(Object other) => other is PadModifier && minCharacters == other.minCharacters && character == other.character && start == other.start && end == other.end && priority == other.priority;
+  bool operator ==(Object other) =>
+      other is PadModifier &&
+      minCharacters == other.minCharacters &&
+      character == other.character &&
+      start == other.start &&
+      end == other.end &&
+      priority == other.priority;
 
   @override
   int get hashCode => Object.hash(minCharacters, character, start, end, priority);

@@ -1,8 +1,6 @@
 part of 'data_point_pipeline.dart';
 
-
 class _ScatterZModifier implements DataPointModifier {
-
   final bool Function(DataPoint point)? predicate;
   final Set<Object>? keys;
   final StylesInterval style;
@@ -39,9 +37,9 @@ class _ScatterZModifier implements DataPointModifier {
 
   @override
   List<DataPoint> apply(
-      List<DataPoint> input,
-      DataPointPipelineContext context,
-      ) {
+    List<DataPoint> input,
+    DataPointPipelineContext context,
+  ) {
     return input.map((point) {
       if (!_matches(point)) return point;
       if (!point.z.isFinite) {

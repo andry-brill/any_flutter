@@ -245,8 +245,7 @@ final class IntlTimeAgoLocaleFunctions extends TimeAgoLocaleFunctions {
       localeName,
       'number formatting',
       () {
-        final formatter = _numberFormats[localeName] ??=
-            NumberFormat.decimalPattern(localeName);
+        final formatter = _numberFormats[localeName] ??= NumberFormat.decimalPattern(localeName);
         return formatter.format(value);
       },
     );
@@ -258,8 +257,7 @@ final class IntlTimeAgoLocaleFunctions extends TimeAgoLocaleFunctions {
       localeName,
       'month-day formatting',
       () {
-        final formatter =
-            _monthDayFormats[localeName] ??= DateFormat.MMMd(localeName);
+        final formatter = _monthDayFormats[localeName] ??= DateFormat.MMMd(localeName);
         return formatter.format(value);
       },
     );
@@ -271,8 +269,7 @@ final class IntlTimeAgoLocaleFunctions extends TimeAgoLocaleFunctions {
       localeName,
       'year-month-day formatting',
       () {
-        final formatter =
-            _yearMonthDayFormats[localeName] ??= DateFormat.yMMMd(localeName);
+        final formatter = _yearMonthDayFormats[localeName] ??= DateFormat.yMMMd(localeName);
         return formatter.format(value);
       },
     );

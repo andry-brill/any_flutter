@@ -118,7 +118,12 @@ typedef _Area = ({int col, int row, int cols, int rows});
         continue;
       }
       final first = math.min(x, prev.col);
-      named[name] = (col: first, row: prev.row, cols: math.max(x + 1, prev.col + prev.cols) - first, rows: y - prev.row + 1);
+      named[name] = (
+        col: first,
+        row: prev.row,
+        cols: math.max(x + 1, prev.col + prev.cols) - first,
+        rows: y - prev.row + 1,
+      );
     }
   }
   for (final e in named.entries) {
@@ -299,25 +304,36 @@ class _GridPass {
   final LayoutInput input;
   final _Tracks columns, rows;
   final List<_Slot> items;
-  _Sides margin(_Slot i) => _sides(i.style.margin, columns.starts.isEmpty ? null : columns.span(i.col!, i.cols), s.direction);
+  _Sides margin(_Slot i) =>
+      _sides(i.style.margin, columns.starts.isEmpty ? null : columns.span(i.col!, i.cols), s.direction);
   final ascents = <int, double>{};
   double baselineInset(_Slot i, _Frame f) {
     if (!i.alignsToBaseline(s)) return 0;
     return _nonneg((ascents[i.row] ?? 0) - margin(i).top - (f.baseline ?? f.h));
   }
 
-  _Frame measured(_Slot i, IntrinsicSize intrinsic, bool horizontal, {bool finalLayout = false, double? width, double? height}) {
+  _Frame measured(
+    _Slot i,
+    IntrinsicSize intrinsic,
+    bool horizontal, {
+    bool finalLayout = false,
+    double? width,
+    double? height,
+  }) {
     final style = i.style, m = margin(i), cell = style.cell;
     AxisOffer axis(bool x, double? avail) {
       final d = x ? style.width : style.height;
       final align = x ? (cell.justify ?? s.justifyItems) : (cell.align ?? s.alignItems);
       final edges = style.margin;
-      final hasAuto = x ? (edges.start.value == null || edges.end.value == null) : (edges.top.value == null || edges.bottom.value == null);
+      final hasAuto = x
+          ? (edges.start.value == null || edges.end.value == null)
+          : (edges.top.value == null || edges.bottom.value == null);
       final basis = avail; // Grid area establishes the containing block when resolved.
       final margins = x ? m.left + m.right : m.top + m.bottom;
       final func = horizontal == x ? intrinsic : IntrinsicSize.none;
       if (avail != null && d.resolve(basis) == null && align == AlignmentMode.stretch && !hasAuto) {
-        final min = (x ? style.minWidth : style.minHeight).resolve(basis) ?? 0, max = (x ? style.maxWidth : style.maxHeight).resolve(basis) ?? double.infinity;
+        final min = (x ? style.minWidth : style.minHeight).resolve(basis) ?? 0,
+            max = (x ? style.maxWidth : style.maxHeight).resolve(basis) ?? double.infinity;
         return AxisOffer.tight(_nonneg(avail - margins).clamp(min, math.max(min, max)), basis: basis);
       }
       final limit = avail == null || d.resolve(basis) != null ? double.infinity : _nonneg(avail - margins);
@@ -326,7 +342,12 @@ class _GridPass {
 
     final x = axis(true, width), y = axis(false, height);
     final query = finalLayout ? input.query : QueryKind.dry;
-    LayoutInput request(QueryKind q) => LayoutInput(x: x, y: y, query: q, baseline: input.baseline ?? (i.alignsToBaseline(s) ? BaselineKind.alphabetic : null));
+    LayoutInput request(QueryKind q) => LayoutInput(
+      x: x,
+      y: y,
+      query: q,
+      baseline: input.baseline ?? (i.alignsToBaseline(s) ? BaselineKind.alphabetic : null),
+    );
     try {
       return solver.solve(i.id, request(query), s.direction);
     } on UnsupportedMeasurement {
@@ -347,10 +368,16 @@ class _GridPass {
         ascents[i.row!] = math.max(ascents[i.row!] ?? 0, margin(i).top + (f.baseline ?? f.h));
       }
     }
-    final mins = [for (final t in tracks.defs) t.minimum ?? (t.kind == TrackKind.fr || t.kind == TrackKind.fitContent ? const Track.auto() : t)];
+    final mins = [
+      for (final t in tracks.defs)
+        t.minimum ?? (t.kind == TrackKind.fr || t.kind == TrackKind.fitContent ? const Track.auto() : t),
+    ];
     final maxes = [for (final t in tracks.defs) t.maximum ?? t];
     final bases = [for (var j = 0; j < n; j++) tracks.collapse.contains(j) ? 0.0 : _fixed(mins[j], basis) ?? 0.0];
-    final limits = [for (var j = 0; j < n; j++) tracks.collapse.contains(j) ? 0.0 : math.max(bases[j], _fixed(maxes[j], basis) ?? bases[j])];
+    final limits = [
+      for (var j = 0; j < n; j++)
+        tracks.collapse.contains(j) ? 0.0 : math.max(bases[j], _fixed(maxes[j], basis) ?? bases[j]),
+    ];
     bool active(int j) => !tracks.collapse.contains(j);
     double gutters(int start, int span) {
       var visible = 0;
@@ -379,7 +406,10 @@ class _GridPass {
         ];
         // With a definite track budget, fractional maxima resolve from the
         // remaining space. A fixed minimum needs no content contribution.
-        if (eligible.isEmpty && (growable.isEmpty || basis != null && growable.every((j) => maxes[j].kind == TrackKind.fr))) continue;
+        if (eligible.isEmpty &&
+            (growable.isEmpty || basis != null && growable.every((j) => maxes[j].kind == TrackKind.fr))) {
+          continue;
+        }
         final m = margin(i), width = horizontal ? null : columns.span(i.col!, i.cols);
         double contribution(IntrinsicSize intrinsic) {
           double? height;
@@ -397,7 +427,9 @@ class _GridPass {
         final ceiling = gutters(a, length) + _sum(limits.getRange(a, a + length));
         for (final j in eligible) {
           final specifiedMin = (horizontal ? i.style.minWidth : i.style.minHeight).resolve(basis);
-          final desired = mins[j].kind == TrackKind.auto && specifiedMin != null ? specifiedMin + (horizontal ? m.left + m.right : m.top + m.bottom) : _breadth(mins[j], basis, min, max, true);
+          final desired = mins[j].kind == TrackKind.auto && specifiedMin != null
+              ? specifiedMin + (horizontal ? m.left + m.right : m.top + m.bottom)
+              : _breadth(mins[j], basis, min, max, true);
           // A multi-track span crossing flexible tracks has a zero automatic minimum.
           if (crossesFlex && mins[j].kind == TrackKind.auto && specifiedMin == null) continue;
           planned[j] = math.max(planned[j], bases[j] + _nonneg(desired - current) / eligible.length);
@@ -452,7 +484,13 @@ class _GridPass {
       }
       growing.removeWhere((j) => limits[j] - bases[j] < 1e-9);
     }
-    final fr = constraint.exact == null && percentBasis == null && extent == natural + gutter && constraint.intrinsic != IntrinsicSize.minContent ? fraction : _flexFraction(flex, maxes, bases, remaining + _sum(flex.map((j) => bases[j])));
+    final fr =
+        constraint.exact == null &&
+            percentBasis == null &&
+            extent == natural + gutter &&
+            constraint.intrinsic != IntrinsicSize.minContent
+        ? fraction
+        : _flexFraction(flex, maxes, bases, remaining + _sum(flex.map((j) => bases[j])));
     for (final j in flex) {
       bases[j] = math.max(bases[j], fr * maxes[j].value);
     }
@@ -509,13 +547,22 @@ _Frame _grid(_Solver solver, Object id, GridStyle s, LayoutInput input, LayoutAx
     final f = pass.measured(i, IntrinsicSize.none, true, finalLayout: true, width: w, height: h);
     final m = pass.margin(i), edge = i.style.margin;
     double offset(double free, Dimension start, Dimension end, AlignmentMode align) {
-      if (start.value == null || end.value == null) return start.value == null ? _nonneg(free) / (end.value == null ? 2 : 1) : 0;
+      if (start.value == null || end.value == null) {
+        return start.value == null ? _nonneg(free) / (end.value == null ? 2 : 1) : 0;
+      }
       return _spacing(align, free, 1).lead;
     }
 
-    final start = columns.starts[i.col!] + (s.direction == FlowDirection.ltr ? m.left : m.right) + offset(w - f.w - m.left - m.right, edge.start, edge.end, c.justify ?? s.justifyItems);
+    final start =
+        columns.starts[i.col!] +
+        (s.direction == FlowDirection.ltr ? m.left : m.right) +
+        offset(w - f.w - m.left - m.right, edge.start, edge.end, c.justify ?? s.justifyItems);
     f.x = s.direction == FlowDirection.ltr ? start : columns.extent - start - f.w;
-    f.y = rows.starts[i.row!] + m.top + offset(h - f.h - m.top - m.bottom, edge.top, edge.bottom, c.align ?? s.alignItems) + pass.baselineInset(i, f);
+    f.y =
+        rows.starts[i.row!] +
+        m.top +
+        offset(h - f.h - m.top - m.bottom, edge.top, edge.bottom, c.align ?? s.alignItems) +
+        pass.baselineInset(i, f);
     children.add(f);
     if (baselineSource == null || i.precedesForBaseline(baselineSource, s)) {
       baselineSource = i;
@@ -525,5 +572,16 @@ _Frame _grid(_Solver solver, Object id, GridStyle s, LayoutInput input, LayoutAx
       baseline = distance == null ? null : f.y + distance;
     }
   }
-  return _Frame(id, columns.extent, rows.extent, input, children: children, slots: items, columns: columns.sizes, rows: rows.sizes, baselineChild: baselineSource?.id, baseline: baseline);
+  return _Frame(
+    id,
+    columns.extent,
+    rows.extent,
+    input,
+    children: children,
+    slots: items,
+    columns: columns.sizes,
+    rows: rows.sizes,
+    baselineChild: baselineSource?.id,
+    baseline: baseline,
+  );
 }

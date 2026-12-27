@@ -14,16 +14,14 @@ void main() {
       thickness: const ThicknessData(size: Px(2)),
       border: const ThicknessData(size: Px(1)),
       borderRadius: const Px(3),
-      pointStyle:
-          const CircleDataPointStyle(radius: Px(4), color: Color(0xff000000)),
+      pointStyle: const CircleDataPointStyle(radius: Px(4), color: Color(0xff000000)),
     );
     final responsive = PieData(
       pies: pies,
       thickness: const ThicknessData(size: Vw(80)),
       border: const ThicknessData(size: Vh(50)),
       borderRadius: const Dx(5),
-      pointStyle:
-          const CircleDataPointStyle(radius: Dy(3), color: Color(0xff000000)),
+      pointStyle: const CircleDataPointStyle(radius: Dy(3), color: Color(0xff000000)),
     );
 
     expect(pixels.bounds, const Rect.fromLTRB(-10, -10, 10, 10));
@@ -82,8 +80,7 @@ void main() {
       ),
       isEmpty,
     );
-    expect(
-        computePieDataBounds(pies, 0), isNot(const Rect.fromLTRB(0, 0, 1, 1)));
+    expect(computePieDataBounds(pies, 0), isNot(const Rect.fromLTRB(0, 0, 1, 1)));
     expect(
       computePieDataBounds(pies, 0, eps: 1),
       const Rect.fromLTRB(0, 0, 1, 1),

@@ -12,16 +12,7 @@ enum SpendingLevels { one, two, all }
 
 enum GrowthDomain { fixed, global, visible }
 
-enum LayoutAlgorithm {
-  squarified,
-  resquarified,
-  slice,
-  dice,
-  alternating,
-  strip,
-  binaryWeight,
-  binaryCount,
-}
+enum LayoutAlgorithm { squarified, resquarified, slice, dice, alternating, strip, binaryWeight, binaryCount }
 
 enum SortOrder { descending, ascending, source }
 
@@ -76,15 +67,8 @@ class Checks {
   });
   final DataCheck data;
   final bool rtl, largeText, reducedMotion, narrow;
-  bool get active =>
-      data != DataCheck.normal || rtl || largeText || reducedMotion || narrow;
-  Checks copyWith({
-    DataCheck? data,
-    bool? rtl,
-    bool? largeText,
-    bool? reducedMotion,
-    bool? narrow,
-  }) => Checks(
+  bool get active => data != DataCheck.normal || rtl || largeText || reducedMotion || narrow;
+  Checks copyWith({DataCheck? data, bool? rtl, bool? largeText, bool? reducedMotion, bool? narrow}) => Checks(
     data: data ?? this.data,
     rtl: rtl ?? this.rtl,
     largeText: largeText ?? this.largeText,
@@ -133,13 +117,7 @@ class SalesOptions {
   final int period, depth;
   final bool banded, animate;
   final GrowthDomain domain;
-  SalesOptions copyWith({
-    int? period,
-    bool? banded,
-    GrowthDomain? domain,
-    int? depth,
-    bool? animate,
-  }) => SalesOptions(
+  SalesOptions copyWith({int? period, bool? banded, GrowthDomain? domain, int? depth, bool? animate}) => SalesOptions(
     period: period ?? this.period,
     banded: banded ?? this.banded,
     domain: domain ?? this.domain,
@@ -204,8 +182,7 @@ class StorageOptions {
 class ScreenshotOptions {
   const ScreenshotOptions({this.animate = true});
   final bool animate;
-  ScreenshotOptions copyWith({bool? animate}) =>
-      ScreenshotOptions(animate: animate ?? this.animate);
+  ScreenshotOptions copyWith({bool? animate}) => ScreenshotOptions(animate: animate ?? this.animate);
 }
 
 @immutable
@@ -236,9 +213,7 @@ class ShowcaseSettings {
     Demo.spending => copyWith(spending: spending.copyWith(animate: value)),
     Demo.sales => copyWith(sales: sales.copyWith(animate: value)),
     Demo.storage => copyWith(storage: storage.copyWith(animate: value)),
-    Demo.screenshot => copyWith(
-      screenshot: screenshot.copyWith(animate: value),
-    ),
+    Demo.screenshot => copyWith(screenshot: screenshot.copyWith(animate: value)),
   };
   ShowcaseSettings copyWith({
     Demo? demo,

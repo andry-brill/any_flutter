@@ -33,7 +33,13 @@ const _piet = ColoredBox(
   child: layout.Grid(
     columnGap: 12,
     rowGap: 12,
-    columns: [layout.Track.fr(1), layout.Track.fr(3.5), layout.Track.fr(1.3), layout.Track.fr(1.3), layout.Track.fr(1.3)],
+    columns: [
+      layout.Track.fr(1),
+      layout.Track.fr(3.5),
+      layout.Track.fr(1.3),
+      layout.Track.fr(1.3),
+      layout.Track.fr(1.3),
+    ],
     rows: [layout.Track.fr(1), layout.Track.fr(.3), layout.Track.fr(1.5), layout.Track.fr(1.2)],
     children: [
       layout.GridPlacement(columnStart: 1, rowStart: 1, rowSpan: 2, child: _red),

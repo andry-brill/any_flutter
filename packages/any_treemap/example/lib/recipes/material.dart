@@ -16,32 +16,22 @@ Widget materialTreemapBreadcrumb(
 Widget materialTreemapLegendTitle(BuildContext context, String title) =>
     Text(title, style: Theme.of(context).textTheme.labelLarge);
 
-Widget materialTreemapLegendLabel(
-  BuildContext context,
-  TreemapLegendEntry entry,
-) => Text(entry.label, style: Theme.of(context).textTheme.bodyMedium);
+Widget materialTreemapLegendLabel(BuildContext context, TreemapLegendEntry entry) =>
+    Text(entry.label, style: Theme.of(context).textTheme.bodyMedium);
 
-Widget materialTreemapLegendPointer(
-  BuildContext context,
-  Color color,
-  double fraction,
-) => TreemapLegendPointer(color: Theme.of(context).colorScheme.onSurface);
+Widget materialTreemapLegendPointer(BuildContext context, Color color, double fraction) =>
+    TreemapLegendPointer(color: Theme.of(context).colorScheme.onSurface);
 
 Widget materialTreemapTooltip(BuildContext context, Widget child) {
   final theme = Theme.of(context);
   return TreemapTooltipContainer(
     decoration:
         theme.tooltipTheme.decoration ??
-        BoxDecoration(
-          color: theme.colorScheme.inverseSurface,
-          borderRadius: BorderRadius.circular(6),
-        ),
+        BoxDecoration(color: theme.colorScheme.inverseSurface, borderRadius: BorderRadius.circular(6)),
     child: DefaultTextStyle(
       style:
           theme.tooltipTheme.textStyle ??
-          (theme.textTheme.bodySmall ?? const TextStyle()).copyWith(
-            color: theme.colorScheme.onInverseSurface,
-          ),
+          (theme.textTheme.bodySmall ?? const TextStyle()).copyWith(color: theme.colorScheme.onInverseSurface),
       child: child,
     ),
   );
@@ -115,9 +105,7 @@ class MaterialTreemapBreadcrumbItem extends StatelessWidget {
         onPressed: isCurrent ? null : onPressed,
         style: buttonStyle,
         child: AnimatedContainer(
-          duration: MediaQuery.disableAnimationsOf(context)
-              ? Duration.zero
-              : animationDuration,
+          duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : animationDuration,
           curve: animationCurve,
           decoration: BoxDecoration(
             border: Border(
@@ -125,8 +113,7 @@ class MaterialTreemapBreadcrumbItem extends StatelessWidget {
                   ? BorderSide.none
                   : BorderSide(
                       color: isCurrent
-                          ? indicatorColor ??
-                                Theme.of(context).colorScheme.primary
+                          ? indicatorColor ?? Theme.of(context).colorScheme.primary
                           : inactiveIndicatorColor,
                       width: indicatorWidth,
                     ),
@@ -140,9 +127,7 @@ class MaterialTreemapBreadcrumbItem extends StatelessWidget {
             style:
                 textStyle ??
                 Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: isCurrent
-                      ? Theme.of(context).colorScheme.primary
-                      : null,
+                  color: isCurrent ? Theme.of(context).colorScheme.primary : null,
                   fontWeight: isCurrent ? FontWeight.w600 : FontWeight.normal,
                   decoration: TextDecoration.none,
                 ),
@@ -155,11 +140,7 @@ class MaterialTreemapBreadcrumbItem extends StatelessWidget {
 
 /// A horizontal scale with its title above the bar, without scaling text.
 class MaterialTreemapScaleLegend extends StatelessWidget {
-  const MaterialTreemapScaleLegend({
-    super.key,
-    required this.title,
-    required this.child,
-  });
+  const MaterialTreemapScaleLegend({super.key, required this.title, required this.child});
 
   final String title;
   final Widget child;

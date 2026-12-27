@@ -8,7 +8,9 @@ void main() {
     await tester.pumpWidget(const TextExample());
     await tester.scrollUntilVisible(find.byKey(const Key('uppercase')), 250);
     await tester.pumpAndSettle();
-    InlineSpan sample() => tester.widget<Text>(find.byWidgetPredicate((w) => w is Text && w.textSpan?.toPlainText().toLowerCase() == 'go')).textSpan!;
+    InlineSpan sample() => tester
+        .widget<Text>(find.byWidgetPredicate((w) => w is Text && w.textSpan?.toPlainText().toLowerCase() == 'go'))
+        .textSpan!;
     String label() => sample().toPlainText(includeSemanticsLabels: false);
     expect(label(), '··GO··');
     expect(sample().style?.fontWeight, FontWeight.bold);

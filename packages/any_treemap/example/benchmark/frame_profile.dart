@@ -19,11 +19,7 @@ TreemapData<int> fixture(int revision) => TreemapNormalizer.prepare(
           key: -2 - group,
           children: [
             for (var i = 0; i < 100; i++)
-              TreemapNode(
-                key: group * 100 + i,
-                label: 'Item $i',
-                weight: ((i * 17 + revision) % 97 + 1).toDouble(),
-              ),
+              TreemapNode(key: group * 100 + i, label: 'Item $i', weight: ((i * 17 + revision) % 97 + 1).toDouble()),
           ],
         ),
     ],
@@ -49,10 +45,7 @@ String measureProjection() {
       focusKey: target.focusKey,
     );
     final timer = Stopwatch()..start();
-    final state = TreemapPresentationState.fromData(
-      data: data,
-      targetSnapshot: snapshot,
-    );
+    final state = TreemapPresentationState.fromData(data: data, targetSnapshot: snapshot);
     timer.stop();
     if (state.details.length != 1000) throw StateError('Unexpected depth');
     if (i >= 0) samples.add(timer.elapsedMicroseconds);
@@ -122,11 +115,7 @@ class _ProfileState extends State<_Profile> {
       width: narrow ? 680 : 900,
       height: 600,
       child: DefaultTextStyle(
-        style: const TextStyle(
-          fontFamily: 'Inter',
-          fontSize: 10,
-          color: Color(0xffffffff),
-        ),
+        style: const TextStyle(fontFamily: 'Inter', fontSize: 10, color: Color(0xffffffff)),
         child: TreemapChart<int>(
           data: data,
           tiles: TreemapTiles(appearance: appearance),
@@ -134,9 +123,7 @@ class _ProfileState extends State<_Profile> {
           semantics: const TreemapSemantics<int>(),
           transition: TreemapTransitions.standard,
           labels: widgets
-              ? TreemapWidgetLabels<int>(
-                  builder: (_, d, s) => Text(d.label ?? '', maxLines: 1),
-                )
+              ? TreemapWidgetLabels<int>(builder: (_, d, s) => Text(d.label ?? '', maxLines: 1))
               : TreemapCanvasLabels<int>(
                   config: const TreemapLabelConfig<int>(
                     showValue: false,

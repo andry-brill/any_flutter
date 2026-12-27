@@ -68,46 +68,30 @@ const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels(
         current: 'nu',
-        past: TimeAgoPluralLabels(
-            one: '{0} seconde geleden', other: '{0} seconden geleden'),
-        future: TimeAgoPluralLabels(
-            one: 'over {0} seconde', other: 'over {0} seconden')),
+        past: TimeAgoPluralLabels(one: '{0} seconde geleden', other: '{0} seconden geleden'),
+        future: TimeAgoPluralLabels(one: 'over {0} seconde', other: 'over {0} seconden')),
     minute: TimeAgoRelativeUnitLabels(
         current: 'binnen een minuut',
-        past: TimeAgoPluralLabels(
-            one: '{0} minuut geleden', other: '{0} minuten geleden'),
-        future: TimeAgoPluralLabels(
-            one: 'over {0} minuut', other: 'over {0} minuten')),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'binnen een uur',
-        past: '{0} uur geleden',
-        future: 'over {0} uur'),
+        past: TimeAgoPluralLabels(one: '{0} minuut geleden', other: '{0} minuten geleden'),
+        future: TimeAgoPluralLabels(one: 'over {0} minuut', other: 'over {0} minuten')),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'binnen een uur', past: '{0} uur geleden', future: 'over {0} uur'),
     day: TimeAgoRelativeUnitLabels(
         current: 'vandaag',
-        past: TimeAgoPluralLabels(
-            one: '{0} dag geleden', other: '{0} dagen geleden'),
-        future:
-            TimeAgoPluralLabels(one: 'over {0} dag', other: 'over {0} dagen')),
+        past: TimeAgoPluralLabels(one: '{0} dag geleden', other: '{0} dagen geleden'),
+        future: TimeAgoPluralLabels(one: 'over {0} dag', other: 'over {0} dagen')),
     week: TimeAgoRelativeUnitLabels(
         current: 'deze week',
-        past: TimeAgoPluralLabels(
-            one: '{0} week geleden', other: '{0} weken geleden'),
-        future:
-            TimeAgoPluralLabels(one: 'over {0} week', other: 'over {0} weken')),
+        past: TimeAgoPluralLabels(one: '{0} week geleden', other: '{0} weken geleden'),
+        future: TimeAgoPluralLabels(one: 'over {0} week', other: 'over {0} weken')),
     month: TimeAgoRelativeUnitLabels(
         current: 'deze maand',
-        past: TimeAgoPluralLabels(
-            one: '{0} maand geleden', other: '{0} maanden geleden'),
-        future: TimeAgoPluralLabels(
-            one: 'over {0} maand', other: 'over {0} maanden')),
+        past: TimeAgoPluralLabels(one: '{0} maand geleden', other: '{0} maanden geleden'),
+        future: TimeAgoPluralLabels(one: 'over {0} maand', other: 'over {0} maanden')),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'dit kwartaal',
-        past: TimeAgoPluralLabels(
-            one: '{0} kwartaal geleden', other: '{0} kwartalen geleden'),
-        future: TimeAgoPluralLabels(
-            one: 'over {0} kwartaal', other: 'over {0} kwartalen')),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'dit jaar', past: '{0} jaar geleden', future: 'over {0} jaar'),
+        past: TimeAgoPluralLabels(one: '{0} kwartaal geleden', other: '{0} kwartalen geleden'),
+        future: TimeAgoPluralLabels(one: 'over {0} kwartaal', other: 'over {0} kwartalen')),
+    year: TimeAgoRelativeUnitLabels.same(current: 'dit jaar', past: '{0} jaar geleden', future: 'over {0} jaar'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels(one: '{0} seconde', other: '{0} seconden'),
@@ -133,40 +117,25 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'nu', past: '{0} sec. geleden', future: 'over {0} sec.'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'binnen een minuut',
-        past: '{0} min. geleden',
-        future: 'over {0} min.'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'binnen een uur',
-        past: '{0} uur geleden',
-        future: 'over {0} uur'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'nu', past: '{0} sec. geleden', future: 'over {0} sec.'),
+    minute:
+        TimeAgoRelativeUnitLabels.same(current: 'binnen een minuut', past: '{0} min. geleden', future: 'over {0} min.'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'binnen een uur', past: '{0} uur geleden', future: 'over {0} uur'),
     day: TimeAgoRelativeUnitLabels(
         current: 'vandaag',
-        past: TimeAgoPluralLabels(
-            one: '{0} dag geleden', other: '{0} dgn geleden'),
-        future:
-            TimeAgoPluralLabels(one: 'over {0} dag', other: 'over {0} dgn')),
+        past: TimeAgoPluralLabels(one: '{0} dag geleden', other: '{0} dgn geleden'),
+        future: TimeAgoPluralLabels(one: 'over {0} dag', other: 'over {0} dgn')),
     week: TimeAgoRelativeUnitLabels(
         current: 'deze week',
-        past: TimeAgoPluralLabels(
-            one: '{0} week geleden', other: '{0} weken geleden'),
-        future:
-            TimeAgoPluralLabels(one: 'over {0} week', other: 'over {0} weken')),
+        past: TimeAgoPluralLabels(one: '{0} week geleden', other: '{0} weken geleden'),
+        future: TimeAgoPluralLabels(one: 'over {0} week', other: 'over {0} weken')),
     month: TimeAgoRelativeUnitLabels(
         current: 'deze maand',
-        past: TimeAgoPluralLabels(
-            one: '{0} maand geleden', other: '{0} maanden geleden'),
-        future: TimeAgoPluralLabels(
-            one: 'over {0} maand', other: 'over {0} maanden')),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'dit kwartaal',
-        past: '{0} kwart. geleden',
-        future: 'over {0} kwart.'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'dit jaar', past: '{0} jaar geleden', future: 'over {0} jaar'),
+        past: TimeAgoPluralLabels(one: '{0} maand geleden', other: '{0} maanden geleden'),
+        future: TimeAgoPluralLabels(one: 'over {0} maand', other: 'over {0} maanden')),
+    quarter:
+        TimeAgoRelativeUnitLabels.same(current: 'dit kwartaal', past: '{0} kwart. geleden', future: 'over {0} kwart.'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'dit jaar', past: '{0} jaar geleden', future: 'over {0} jaar'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} sec.'),
@@ -192,40 +161,24 @@ const _short = TimeAgoFormatLabels(
 
 const _narrow = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'nu', past: '{0} sec. geleden', future: 'over {0} sec.'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'binnen een minuut',
-        past: '{0} min. geleden',
-        future: 'over {0} min.'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'binnen een uur',
-        past: '{0} uur geleden',
-        future: 'over {0} uur'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'nu', past: '{0} sec. geleden', future: 'over {0} sec.'),
+    minute:
+        TimeAgoRelativeUnitLabels.same(current: 'binnen een minuut', past: '{0} min. geleden', future: 'over {0} min.'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'binnen een uur', past: '{0} uur geleden', future: 'over {0} uur'),
     day: TimeAgoRelativeUnitLabels(
         current: 'vandaag',
-        past: TimeAgoPluralLabels(
-            one: '{0} dag geleden', other: '{0} dgn geleden'),
-        future:
-            TimeAgoPluralLabels(one: 'over {0} dag', other: 'over {0} dgn')),
+        past: TimeAgoPluralLabels(one: '{0} dag geleden', other: '{0} dgn geleden'),
+        future: TimeAgoPluralLabels(one: 'over {0} dag', other: 'over {0} dgn')),
     week: TimeAgoRelativeUnitLabels(
         current: 'deze week',
-        past: TimeAgoPluralLabels(
-            one: '{0} week geleden', other: '{0} weken geleden'),
-        future:
-            TimeAgoPluralLabels(one: 'over {0} week', other: 'over {0} weken')),
+        past: TimeAgoPluralLabels(one: '{0} week geleden', other: '{0} weken geleden'),
+        future: TimeAgoPluralLabels(one: 'over {0} week', other: 'over {0} weken')),
     month: TimeAgoRelativeUnitLabels(
         current: 'deze maand',
-        past: TimeAgoPluralLabels(
-            one: '{0} maand geleden', other: '{0} maanden geleden'),
-        future: TimeAgoPluralLabels(
-            one: 'over {0} maand', other: 'over {0} maanden')),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'dit kwartaal',
-        past: '{0} kw. geleden',
-        future: 'over {0} kw.'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'dit jaar', past: '{0} jaar geleden', future: 'over {0} jaar'),
+        past: TimeAgoPluralLabels(one: '{0} maand geleden', other: '{0} maanden geleden'),
+        future: TimeAgoPluralLabels(one: 'over {0} maand', other: 'over {0} maanden')),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'dit kwartaal', past: '{0} kw. geleden', future: 'over {0} kw.'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'dit jaar', past: '{0} jaar geleden', future: 'over {0} jaar'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} sec.'),
@@ -252,33 +205,23 @@ const _narrow = TimeAgoFormatLabels(
 const _mini = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('{0} sec. geleden'),
-        future: TimeAgoPluralLabels.same('over {0} sec.')),
+        past: TimeAgoPluralLabels.same('{0} sec. geleden'), future: TimeAgoPluralLabels.same('over {0} sec.')),
     minute: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('{0} min. geleden'),
-        future: TimeAgoPluralLabels.same('over {0} min.')),
+        past: TimeAgoPluralLabels.same('{0} min. geleden'), future: TimeAgoPluralLabels.same('over {0} min.')),
     hour: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('{0} uur geleden'),
-        future: TimeAgoPluralLabels.same('over {0} uur')),
+        past: TimeAgoPluralLabels.same('{0} uur geleden'), future: TimeAgoPluralLabels.same('over {0} uur')),
     day: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels(
-            one: '{0} dag geleden', other: '{0} dgn. geleden'),
-        future:
-            TimeAgoPluralLabels(one: 'over {0} dag', other: 'over {0} dgn.')),
+        past: TimeAgoPluralLabels(one: '{0} dag geleden', other: '{0} dgn. geleden'),
+        future: TimeAgoPluralLabels(one: 'over {0} dag', other: 'over {0} dgn.')),
     week: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels(
-            one: '{0} week geleden', other: '{0} wkn. geleden'),
-        future:
-            TimeAgoPluralLabels(one: 'over {0} week', other: 'over {0} wkn.')),
+        past: TimeAgoPluralLabels(one: '{0} week geleden', other: '{0} wkn. geleden'),
+        future: TimeAgoPluralLabels(one: 'over {0} week', other: 'over {0} wkn.')),
     month: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('{0} mnd. geleden'),
-        future: TimeAgoPluralLabels.same('over {0} mnd.')),
+        past: TimeAgoPluralLabels.same('{0} mnd. geleden'), future: TimeAgoPluralLabels.same('over {0} mnd.')),
     quarter: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('{0} kw. geleden'),
-        future: TimeAgoPluralLabels.same('over {0} kw.')),
+        past: TimeAgoPluralLabels.same('{0} kw. geleden'), future: TimeAgoPluralLabels.same('over {0} kw.')),
     year: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('{0} jr. geleden'),
-        future: TimeAgoPluralLabels.same('over {0} jr.')),
+        past: TimeAgoPluralLabels.same('{0} jr. geleden'), future: TimeAgoPluralLabels.same('over {0} jr.')),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} sec.'),

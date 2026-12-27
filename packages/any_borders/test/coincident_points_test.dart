@@ -7,10 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 const _size = Size(100, 100);
 const _side = Side(width: 4, align: 0, color: Color(0xff145a55));
-const _a = Offset.zero,
-    _b = Offset(100, 0),
-    _c = Offset(100, 100),
-    _d = Offset(0, 100);
+const _a = Offset.zero, _b = Offset(100, 0), _c = Offset(100, 100), _d = Offset(0, 100);
 
 Point _point(Offset point,
         {Side side = _side,
@@ -18,13 +15,7 @@ Point _point(Offset point,
         Corner shape = const RoundedCorner(),
         Corner? outer,
         Corner? inner}) =>
-    Point(
-        point: point,
-        side: side,
-        segment: segment,
-        shape: shape,
-        outer: outer,
-        inner: inner);
+    Point(point: point, side: side, segment: segment, shape: shape, outer: outer, inner: inner);
 
 Contour _contour(List<Point> points) => Contour(
     points: points,
@@ -38,9 +29,7 @@ class _Outline extends Decoration {
   _Outline(this.vertices) : super(enableCache: false);
 
   @override
-  List<Point> buildPoints(Rect bounds, TextDirection? direction, Border border,
-          List<double> sideOffsets) =>
-      vertices;
+  List<Point> buildPoints(Rect bounds, TextDirection? direction, Border border, List<double> sideOffsets) => vertices;
 
   @override
   bool operator ==(Object other) => identical(this, other);
@@ -49,36 +38,19 @@ class _Outline extends Decoration {
 }
 
 void main() {
-  test(
-      'the final point in a cyclic run owns the whole outgoing edge and corner',
-      () {
+  test('the final point in a cyclic run owns the whole outgoing edge and corner', () {
     const outgoing = Side(
-        width: 8,
-        align: 0,
-        color: Color(0xff135bb2),
-        dash: Dash(pattern: [12, 14]),
-        end: StraightSideEnd(trim: 15));
+        width: 8, align: 0, color: Color(0xff135bb2), dash: Dash(pattern: [12, 14]), end: StraightSideEnd(trim: 15));
     const hidden = Side(width: 12, color: Color(0xffff00ff));
     const arc = Arc(bulge: .2);
-    final extra = _point(_a,
-        side: hidden,
-        shape: const BevelCorner(radius: 27),
-        segment: const Arc(bulge: 1));
+    final extra = _point(_a, side: hidden, shape: const BevelCorner(radius: 27), segment: const Arc(bulge: 1));
     final owner = _point(_a,
         side: outgoing,
         segment: arc,
         shape: const RoundedCorner(radius: 12),
         outer: const RoundedCorner(radius: 17),
         inner: const RoundedCorner(radius: 7));
-    final points = [
-      extra,
-      owner,
-      _point(_b),
-      _point(_c),
-      _point(_d),
-      extra,
-      extra
-    ];
+    final points = [extra, owner, _point(_b), _point(_c), _point(_d), extra, extra];
     final expected = _contour(points.sublist(1, 5));
     for (int start = 0; start < points.length; start++) {
       final rotated = [...points.skip(start), ...points.take(start)];
@@ -117,28 +89,15 @@ void main() {
     expect(c.sideLength.first, closeTo(2e-9 - 5e-13, 1e-20));
     points.clear();
     expect(c.segmentAt(0).end, const Offset(2e-9, 0));
-    final backtrack = _contour([
-      _point(_a),
-      _point(const Offset(-10, 0)),
-      _point(_a),
-      _point(_b),
-      _point(_c),
-      _point(_d)
-    ]);
+    final backtrack =
+        _contour([_point(_a), _point(const Offset(-10, 0)), _point(_a), _point(_b), _point(_c), _point(_d)]);
     expect(backtrack.count, 6);
     expect(backtrack.frames[1].backtracking, isTrue);
   });
 
-  test(
-      'resolution retains the two-arc circle and validates the resulting outline',
-      () {
+  test('resolution retains the two-arc circle and validates the resulting outline', () {
     const arc = Arc(bulge: 1);
-    final circle = _contour([
-      _point(_a, segment: arc),
-      _point(_b),
-      _point(_b, segment: arc),
-      _point(_a)
-    ]);
+    final circle = _contour([_point(_a, segment: arc), _point(_b), _point(_b, segment: arc), _point(_a)]);
     expect(circle.count, 2);
     expect(circle.clipPath.contains(const Offset(50, 0)), isTrue);
     expect(_contour([]).count, 0);
@@ -152,14 +111,12 @@ void main() {
     }
   });
 
-  test('square and play icon keep four interpolation slots in both directions',
-      () {
+  test('square and play icon keep four interpolation slots in both directions', () {
     final square = _Outline([_point(_a), _point(_b), _point(_c), _point(_d)]);
     const tip = Offset(100, 50);
     final play = _Outline([_point(_a), _point(tip), _point(tip), _point(_d)]);
     for (final reverse in [true, false]) {
-      final tween = DecorationTween(
-          begin: reverse ? play : square, end: reverse ? square : play);
+      final tween = DecorationTween(begin: reverse ? play : square, end: reverse ? square : play);
       for (final t in [0.0, .001, .2, .49, .5, .51, .99, 1.0]) {
         final u = reverse ? 1 - t : t;
         final sample = tween.lerp(t);
@@ -179,16 +136,11 @@ void main() {
     expect(back.buildContour(_size, null).sideLength[1], 75);
   });
 
-  test('collapsed tab feet expand without changing endpoint samples at halfway',
-      () {
+  test('collapsed tab feet expand without changing endpoint samples at halfway', () {
     TabDecoration tab(double r) => TabDecoration(
-        border: BoxBorder(
-            sides: _side,
-            bottomLeft: RoundedCorner(radius: r),
-            bottomRight: RoundedCorner(radius: r)));
+        border: BoxBorder(sides: _side, bottomLeft: RoundedCorner(radius: r), bottomRight: RoundedCorner(radius: r)));
     for (final reverse in [false, true]) {
-      final tween = DecorationTween(
-          begin: tab(reverse ? 20 : 0), end: tab(reverse ? 0 : 20));
+      final tween = DecorationTween(begin: tab(reverse ? 20 : 0), end: tab(reverse ? 0 : 20));
       for (final t in [0.0, .01, .49, .5, .51, .99, 1.0]) {
         final length = (reverse ? 1 - t : t) * 20;
         final sample = tween.lerp(t);
@@ -207,26 +159,22 @@ void main() {
   test('a growing biarc uses the direction of its nonzero chord', () {
     const bend = Biarc(startTangent: Offset(1, 1), endTangent: Offset(1, 1));
     const tip = Offset(100, 50);
-    final collapsed = _Outline(
-        [_point(_a), _point(tip, segment: bend), _point(tip), _point(_d)]);
+    final collapsed = _Outline([_point(_a), _point(tip, segment: bend), _point(tip), _point(_d)]);
     final open = _Outline([_point(_a), _point(_b), _point(_c), _point(_d)]);
     for (final reverse in [true, false]) {
-      final tween = DecorationTween(
-          begin: reverse ? open : collapsed, end: reverse ? collapsed : open);
+      final tween = DecorationTween(begin: reverse ? open : collapsed, end: reverse ? collapsed : open);
       final middle = tween.lerp(.5).buildContour(_size, null);
       final side = middle.segmentAt(1);
       expect(side.isLine, isFalse);
       // Halfway from a 45 degree tangent to a downward vertical tangent.
       for (final s in [0.0, side.length]) {
-        expect(side.tangentAtDistance(s).direction,
-            closeTo(3 * math.pi / 8, 1e-9));
+        expect(side.tangentAtDistance(s).direction, closeTo(3 * math.pi / 8, 1e-9));
       }
       expect(middle.regions(backgroundMerge: false).regions, isNotEmpty);
     }
   });
 
-  test('prepared corners stay with their authored points as indices change',
-      () {
+  test('prepared corners stay with their authored points as indices change', () {
     _Outline outline(Offset first, Offset second, bool explicit) => _Outline([
           _point(_a),
           _point(first),
@@ -266,8 +214,7 @@ void main() {
     }
   });
 
-  test('fixed duplicate runs normalize the surviving corners on every frame',
-      () {
+  test('fixed duplicate runs normalize the surviving corners on every frame', () {
     _Outline outline(double radius) => _Outline([
           _point(_a, shape: const BevelCorner(radius: 34)),
           _point(_a, shape: RoundedCorner(radius: radius)),

@@ -9,10 +9,7 @@ import '../presentation/contracts.dart';
 /// Adapts tooltip configuration and a node builder to the tooltip-layer
 /// contract.
 final class TreemapTooltip<K> implements TreemapTooltipLayer<K> {
-  const TreemapTooltip({
-    required this.builder,
-    this.config = const TreemapTooltipConfig(),
-  });
+  const TreemapTooltip({required this.builder, this.config = const TreemapTooltipConfig()});
 
   final TreemapNodeWidgetBuilder<K> builder;
   final TreemapTooltipConfig config;
@@ -28,22 +25,13 @@ final class TreemapTooltip<K> implements TreemapTooltipLayer<K> {
 
   @override
   Widget build(BuildContext context, TreemapTooltipContext<K> tooltip) {
-    return TreemapTooltipView<K>(
-      details: tooltip.details,
-      config: config,
-      builder: builder,
-    );
+    return TreemapTooltipView<K>(details: tooltip.details, config: config, builder: builder);
   }
 }
 
 /// Standalone positioned tooltip widget for custom stack compositions.
 class TreemapTooltipView<K> extends StatelessWidget {
-  const TreemapTooltipView({
-    super.key,
-    required this.details,
-    required this.config,
-    required this.builder,
-  });
+  const TreemapTooltipView({super.key, required this.details, required this.config, required this.builder});
 
   final TreemapNodeDetails<K> details;
   final TreemapTooltipConfig config;
@@ -85,15 +73,12 @@ final class _TreemapTooltipDelegate extends SingleChildLayoutDelegate {
   final bool fitInside;
 
   @override
-  BoxConstraints getConstraintsForChild(BoxConstraints constraints) =>
-      constraints.loosen();
+  BoxConstraints getConstraintsForChild(BoxConstraints constraints) => constraints.loosen();
 
   @override
   Offset getPositionForChild(Size size, Size childSize) {
     final resolved = placement == TreemapTooltipPlacement.auto
-        ? (target.top >= childSize.height + margin
-              ? TreemapTooltipPlacement.above
-              : TreemapTooltipPlacement.below)
+        ? (target.top >= childSize.height + margin ? TreemapTooltipPlacement.above : TreemapTooltipPlacement.below)
         : placement;
     var x = target.centerX - childSize.width / 2;
     var y = target.top - childSize.height - margin;

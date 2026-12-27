@@ -28,32 +28,18 @@ const _localeName = 'hi_Latn';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'abhi', past: '{0} second pahle', future: '{0} second mein'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'yah minute',
-        past: '{0} minute pahle',
-        future: '{0} minute mein'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'yah ghanta',
-        past: '{0} ghante pahle',
-        future: '{0} ghante mein'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'aaj', past: '{0} din pahle', future: '{0} din mein'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'is hafte', past: '{0} hafte pahle', future: '{0} hafte mein'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'yah maheena',
-        past: '{0} maheene pahle',
-        future: '{0} maheene mein'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'abhi', past: '{0} second pahle', future: '{0} second mein'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'yah minute', past: '{0} minute pahle', future: '{0} minute mein'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'yah ghanta', past: '{0} ghante pahle', future: '{0} ghante mein'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'aaj', past: '{0} din pahle', future: '{0} din mein'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'is hafte', past: '{0} hafte pahle', future: '{0} hafte mein'),
+    month:
+        TimeAgoRelativeUnitLabels.same(current: 'yah maheena', past: '{0} maheene pahle', future: '{0} maheene mein'),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'is quarter',
-        past: TimeAgoPluralLabels(
-            one: '{0} quarter pahle', other: '{0} quarters pahle'),
-        future: TimeAgoPluralLabels(
-            one: '{0} quarter mein', other: '{0} quarters mein')),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'is saal', past: '{0} saal pahle', future: '{0} saal mein'),
+        past: TimeAgoPluralLabels(one: '{0} quarter pahle', other: '{0} quarters pahle'),
+        future: TimeAgoPluralLabels(one: '{0} quarter mein', other: '{0} quarters mein')),
+    year: TimeAgoRelativeUnitLabels.same(current: 'is saal', past: '{0} saal pahle', future: '{0} saal mein'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} second'),
@@ -79,28 +65,20 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'now', past: '{0} sec. pahle', future: '{0} sec. mein'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'yah minute', past: '{0} min. pahle', future: '{0} min. mein'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'now', past: '{0} sec. pahle', future: '{0} sec. mein'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'yah minute', past: '{0} min. pahle', future: '{0} min. mein'),
     hour: TimeAgoRelativeUnitLabels(
         current: 'yah ghanta',
         past: TimeAgoPluralLabels(one: '{0} hr pahle', other: '{0} hr mein'),
         future: TimeAgoPluralLabels.same('{0} hr mein')),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'aaj', past: '{0} din pahle', future: '{0} din mein'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'is wk.', past: '{0} wk. pahle', future: '{0} wk. mein'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'is mo', past: '{0} mo. pahle', future: '{0} mo. mein'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'aaj', past: '{0} din pahle', future: '{0} din mein'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'is wk.', past: '{0} wk. pahle', future: '{0} wk. mein'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'is mo', past: '{0} mo. pahle', future: '{0} mo. mein'),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'this qtr.',
-        past: TimeAgoPluralLabels(
-            one: '{0} qtr. pahle', other: '{0} qtrs. pahle'),
-        future:
-            TimeAgoPluralLabels(one: '{0} qtr. mein', other: '{0} qtrs. mein')),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'is yr.', past: '{0} yr. pahle', future: '{0} yr. mein'),
+        past: TimeAgoPluralLabels(one: '{0} qtr. pahle', other: '{0} qtrs. pahle'),
+        future: TimeAgoPluralLabels(one: '{0} qtr. mein', other: '{0} qtrs. mein')),
+    year: TimeAgoRelativeUnitLabels.same(current: 'is yr.', past: '{0} yr. pahle', future: '{0} yr. mein'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} sec.'),
@@ -126,22 +104,14 @@ const _short = TimeAgoFormatLabels(
 
 const _narrow = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'now', past: '{0}s pahle', future: '{0}s mein'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'yah minute', past: '{0} min. pahle', future: '{0} min. mein'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'yah ghanta', past: '{0}hr pahle', future: '{0}hr mein'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'aaj', past: '{0} din pahle', future: '{0} din mein'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'is wk', past: '{0}w pahle', future: '{0}w mein'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'is mo.', past: '{0}mo pahle', future: '{0}mo mein'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'this qtr.', past: '{0}q pahle', future: '{0}q mein'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'is yr.', past: '{0}y pahle', future: '{0}y mein'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'now', past: '{0}s pahle', future: '{0}s mein'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'yah minute', past: '{0} min. pahle', future: '{0} min. mein'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'yah ghanta', past: '{0}hr pahle', future: '{0}hr mein'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'aaj', past: '{0} din pahle', future: '{0} din mein'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'is wk', past: '{0}w pahle', future: '{0}w mein'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'is mo.', past: '{0}mo pahle', future: '{0}mo mein'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'this qtr.', past: '{0}q pahle', future: '{0}q mein'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'is yr.', past: '{0}y pahle', future: '{0}y mein'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0}s'),

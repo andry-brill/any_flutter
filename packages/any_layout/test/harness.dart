@@ -1,7 +1,13 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-Widget frame(Widget child, {double? width, double? height, TextDirection direction = TextDirection.ltr, double scale = 1}) => MediaQuery(
+Widget frame(
+  Widget child, {
+  double? width,
+  double? height,
+  TextDirection direction = TextDirection.ltr,
+  double scale = 1,
+}) => MediaQuery(
   data: MediaQueryData(textScaler: TextScaler.linear(scale)),
   child: Directionality(
     textDirection: direction,
@@ -12,4 +18,5 @@ Widget frame(Widget child, {double? width, double? height, TextDirection directi
   ),
 );
 Finder key(String value) => find.byKey(ValueKey(value));
-Widget tile(String name, double width, [double height = 10]) => SizedBox(key: ValueKey(name), width: width, height: height);
+Widget tile(String name, double width, [double height = 10]) =>
+    SizedBox(key: ValueKey(name), width: width, height: height);

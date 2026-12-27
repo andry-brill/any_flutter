@@ -8,19 +8,14 @@ import 'corner_converter.dart';
 /// A straight cut with endpoints p/n units along the previous/next edge rays.
 class BevelCorner extends Corner {
   final CornerConverter converter;
-  const BevelCorner({double radius = 0, this.converter = CornerConverter.base})
-      : super(p: radius, n: radius);
-  const BevelCorner.elliptical(
-      {super.p = 0, super.n = 0, this.converter = CornerConverter.base});
+  const BevelCorner({double radius = 0, this.converter = CornerConverter.base}) : super(p: radius, n: radius);
+  const BevelCorner.elliptical({super.p = 0, super.n = 0, this.converter = CornerConverter.base});
   @override
   CornerGeometry get geometry => const BevelCornerGeometry();
 
   @override
   BevelCorner copyWith({double? p, double? n, CornerConverter? converter}) =>
-      BevelCorner.elliptical(
-          p: p ?? this.p,
-          n: n ?? this.n,
-          converter: converter ?? this.converter);
+      BevelCorner.elliptical(p: p ?? this.p, n: n ?? this.n, converter: converter ?? this.converter);
   @override
   BevelCorner lerpTo(covariant BevelCorner other, double t) => copyWith(
       p: lerpDouble(p, other.p, t),
@@ -28,17 +23,13 @@ class BevelCorner extends Corner {
       converter: Utils.pickLerp(converter, other.converter, t));
   @override
   bool operator ==(Object other) =>
-      other is BevelCorner &&
-      p == other.p &&
-      n == other.n &&
-      converter == other.converter;
+      other is BevelCorner && p == other.p && n == other.n && converter == other.converter;
   @override
   int get hashCode => Object.hash(runtimeType, p, n, converter);
 }
 
 /// Geometry implementation for [BevelCorner].
-class BevelCornerGeometry extends CornerGeometry
-    implements CurvedCornerGeometry {
+class BevelCornerGeometry extends CornerGeometry implements CurvedCornerGeometry {
   @override
   CornerFit? fitCurved(CornerFitContext context) {
     final setting = context.settings as BevelCorner;
@@ -49,16 +40,11 @@ class BevelCornerGeometry extends CornerGeometry
     var p = setting.p, n = setting.n;
     final source = context.reference;
     final dimensions = source?.parameters ?? source?.source;
-    if (source != null &&
-        !retainDimensions &&
-        dimensions!.p > 0 &&
-        dimensions.n > 0) {
-      final normal =
-          geometryLeft(geometryUnit(source.end - source.start)) * frame.winding;
+    if (source != null && !retainDimensions && dimensions!.p > 0 && dimensions.n > 0) {
+      final normal = geometryLeft(geometryUnit(source.end - source.start)) * frame.winding;
       var dp = context.previousDistance, dn = context.nextDistance;
       if (parallel) {
-        dp = dn = (dp / dimensions.n + dn / dimensions.p) /
-            (1 / dimensions.n + 1 / dimensions.p);
+        dp = dn = (dp / dimensions.n + dn / dimensions.p) / (1 / dimensions.n + 1 / dimensions.p);
       }
       final left = source.start + normal * dp, right = source.end + normal * dn;
       final dir = geometryLeft(normal);
@@ -69,12 +55,7 @@ class BevelCornerGeometry extends CornerGeometry
     }
     if (p > previous.length + 1e-8 || n > next.length + 1e-8) return null;
     return CornerFit(
-        resolved(
-            source?.source ?? setting,
-            frame,
-            [
-              CornerSegment.line(context.previousPoint(p), context.nextPoint(n))
-            ],
+        resolved(source?.source ?? setting, frame, [CornerSegment.line(context.previousPoint(p), context.nextPoint(n))],
             parameters: setting.copyWith(p: p, n: n)),
         p,
         n);
@@ -83,8 +64,7 @@ class BevelCornerGeometry extends CornerGeometry
   const BevelCornerGeometry();
 
   @override
-  ResolvedCorner buildReversal(Corner corner, CornerFrame frame, Offset start,
-          Offset end, double sweep) =>
+  ResolvedCorner buildReversal(Corner corner, CornerFrame frame, Offset start, Offset end, double sweep) =>
       resolved(corner, frame, [CornerSegment.line(start, end)]);
 
   @override
@@ -111,15 +91,12 @@ class BevelCornerGeometry extends CornerGeometry
   CornerTraits traitsFor(Corner source, Corner? parameters, double? radius) {
     if (source.runtimeType != BevelCorner) return CornerTraits.none;
     if (parameters?.runtimeType == BevelCorner) {
-      return source.p == 0 && source.n == 0
-          ? CornerTraits.sharpRectangle
-          : CornerTraits.rectangle;
+      return source.p == 0 && source.n == 0 ? CornerTraits.sharpRectangle : CornerTraits.rectangle;
     }
     final direct = parameters != null || radius != null && radius > 0;
     if (!direct) return CornerTraits.none;
     final sharp = source.p == 0 && source.n == 0;
-    final rectangle = parameters != null &&
-        parameters.geometry.isRectangularDescriptor(parameters);
+    final rectangle = parameters != null && parameters.geometry.isRectangularDescriptor(parameters);
     return rectangle
         ? (sharp ? CornerTraits.sharpRectangle : CornerTraits.rectangle)
         : (sharp ? CornerTraits.sharpDirect : CornerTraits.direct);
@@ -130,50 +107,37 @@ class BevelCornerGeometry extends CornerGeometry
     final corner = settings as BevelCorner;
     final sharp = resolveDegenerate(corner, frame);
     if (sharp != null) return sharp;
-    final u = frame.previousRay,
-        v = frame.nextRay,
-        p = math.max(0.0, corner.p),
-        n = math.max(0.0, corner.n);
-    return resolved(corner, frame,
-        [CornerSegment.line(frame.vertex + u * p, frame.vertex + v * n)],
+    final u = frame.previousRay, v = frame.nextRay, p = math.max(0.0, corner.p), n = math.max(0.0, corner.n);
+    return resolved(corner, frame, [CornerSegment.line(frame.vertex + u * p, frame.vertex + v * n)],
         parameters: corner);
   }
 
   @override
-  bool isRectangularDescriptor(Corner corner) =>
-      corner.runtimeType == BevelCorner;
+  bool isRectangularDescriptor(Corner corner) => corner.runtimeType == BevelCorner;
 
   @override
-  ResolvedCorner buildBoundary(ResolvedCorner source, Corner settings,
-      CornerFrame shifted, double dp, double dn) {
+  ResolvedCorner buildBoundary(ResolvedCorner source, Corner settings, CornerFrame shifted, double dp, double dn) {
     final corner = settings as BevelCorner;
     final frame = source.frame;
-    if (corner.converter == CornerConverter.equal ||
-        corner.p <= 0 ||
-        corner.n <= 0) {
+    if (corner.converter == CornerConverter.equal || corner.p <= 0 || corner.n <= 0) {
       return corner.geometry.resolve(corner, shifted);
     }
-    final normal =
-        geometryUnit(geometryLeft(source.end - source.start)) * frame.winding;
+    final normal = geometryUnit(geometryLeft(source.end - source.start)) * frame.winding;
     final constant = geometryDot(normal, source.start - frame.vertex);
     var prevDistance = dp, nextDistance = dn;
     if (corner.converter == CornerConverter.preserveRatio) {
-      prevDistance = nextDistance =
-          (dp / corner.n + dn / corner.p) / (1 / corner.n + 1 / corner.p);
+      prevDistance = nextDistance = (dp / corner.n + dn / corner.p) / (1 / corner.n + 1 / corner.p);
     }
     final origin = shifted.vertex - frame.vertex;
-    final p = (constant + prevDistance - geometryDot(normal, origin)) /
-        geometryDot(normal, frame.previousRay);
-    final n = (constant + nextDistance - geometryDot(normal, origin)) /
-        geometryDot(normal, frame.nextRay);
+    final p = (constant + prevDistance - geometryDot(normal, origin)) / geometryDot(normal, frame.previousRay);
+    final n = (constant + nextDistance - geometryDot(normal, origin)) / geometryDot(normal, frame.nextRay);
     final params = corner.copyWith(p: math.max(0, p), n: math.max(0, n));
     return resolved(
         source.source,
         shifted,
         [
           CornerSegment.line(
-              shifted.vertex + frame.previousRay * math.max(0, p),
-              shifted.vertex + frame.nextRay * math.max(0, n))
+              shifted.vertex + frame.previousRay * math.max(0, p), shifted.vertex + frame.nextRay * math.max(0, n))
         ],
         parameters: params);
   }

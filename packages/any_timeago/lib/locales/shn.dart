@@ -29,37 +29,20 @@ const _localeName = 'shn';
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels.same(
-        current: 'ယၢမ်းလဵဝ်',
-        past: '{0} ၸႅၵ်ၵၢၼ်ႉပူၼ်ႉမႃး',
-        future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} ၸႅၵ်ႉၵၢၼ်ႉ'),
+        current: 'ယၢမ်းလဵဝ်', past: '{0} ၸႅၵ်ၵၢၼ်ႉပူၼ်ႉမႃး', future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} ၸႅၵ်ႉၵၢၼ်ႉ'),
     minute: TimeAgoRelativeUnitLabels.same(
-        current: 'မိၼိတ်ႉ',
-        past: '{0} မိၼိတ်ႉပူၼ်ႉမႃး',
-        future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} မိၼိတ်ႉ'),
+        current: 'မိၼိတ်ႉ', past: '{0} မိၼိတ်ႉပူၼ်ႉမႃး', future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} မိၼိတ်ႉ'),
     hour: TimeAgoRelativeUnitLabels.same(
-        current: 'ၸူဝ်ႈမူင်းၼႆႉ',
-        past: '{0} ၸူဝ်ႈမူင်းပူၼ်ႉမႃး',
-        future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} ၸူဝ်ႈမူင်း'),
+        current: 'ၸူဝ်ႈမူင်းၼႆႉ', past: '{0} ၸူဝ်ႈမူင်းပူၼ်ႉမႃး', future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} ၸူဝ်ႈမူင်း'),
     day: TimeAgoRelativeUnitLabels.same(
-        current: 'မိူဝ်ႈၼႆႉ',
-        past: '{0} ဝၼ်းပူၼ်ႉမႃး',
-        future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} ဝၼ်း'),
+        current: 'မိူဝ်ႈၼႆႉ', past: '{0} ဝၼ်းပူၼ်ႉမႃး', future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} ဝၼ်း'),
     week: TimeAgoRelativeUnitLabels.same(
-        current: 'ဝူင်ႈၼႆႉ',
-        past: '{0} ဝူင်ႈပူၼ်ႉမႃး',
-        future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} ဝူင်ႈ'),
+        current: 'ဝူင်ႈၼႆႉ', past: '{0} ဝူင်ႈပူၼ်ႉမႃး', future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} ဝူင်ႈ'),
     month: TimeAgoRelativeUnitLabels.same(
-        current: 'လိူၼ်ၼႆႉ',
-        past: '{0} လိူၼ်ပူၼ်ႉမႃး',
-        future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} လိူၼ်'),
+        current: 'လိူၼ်ၼႆႉ', past: '{0} လိူၼ်ပူၼ်ႉမႃး', future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} လိူၼ်'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'သၢမ်လိူၼ်ႁွမ်ႈၼႆႉ',
-        past: '{0} သၢမ်လိူၼ်ႁွပ်ႈ ပူၼ်ႉမႃး',
-        future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} သၢမ်လိူၼ်ႁွပ်ႈ'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'ပီၼႆႉ',
-        past: '{0} ပီ ပူၼ်ႉမႃး',
-        future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} ပီ'),
+        current: 'သၢမ်လိူၼ်ႁွမ်ႈၼႆႉ', past: '{0} သၢမ်လိူၼ်ႁွပ်ႈ ပူၼ်ႉမႃး', future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} သၢမ်လိူၼ်ႁွပ်ႈ'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'ပီၼႆႉ', past: '{0} ပီ ပူၼ်ႉမႃး', future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} ပီ'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} ၸႅၵ်'),
@@ -97,37 +80,20 @@ const _shortNarrowUnits = TimeAgoUnitLabels(
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels.same(
-        current: 'ယၢမ်းလဵဝ်',
-        past: '{0} ၸႅၵ်ၵၢၼ်ႉပူၼ်ႉမႃး',
-        future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} ၸႅၵ်ႉၵၢၼ်ႉ'),
+        current: 'ယၢမ်းလဵဝ်', past: '{0} ၸႅၵ်ၵၢၼ်ႉပူၼ်ႉမႃး', future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} ၸႅၵ်ႉၵၢၼ်ႉ'),
     minute: TimeAgoRelativeUnitLabels.same(
-        current: 'မိၼိတ်ႉ',
-        past: '{0} မိၼိတ်ႉပူၼ်ႉမႃး',
-        future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} မိၼိတ်ႉ'),
+        current: 'မိၼိတ်ႉ', past: '{0} မိၼိတ်ႉပူၼ်ႉမႃး', future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} မိၼိတ်ႉ'),
     hour: TimeAgoRelativeUnitLabels.same(
-        current: 'ၸူဝ်ႈမူင်းၼႆႉ',
-        past: '{0} ၸူဝ်ႈမူင်းပူၼ်ႉမႃး',
-        future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} ၸူဝ်ႈမူင်း'),
+        current: 'ၸူဝ်ႈမူင်းၼႆႉ', past: '{0} ၸူဝ်ႈမူင်းပူၼ်ႉမႃး', future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} ၸူဝ်ႈမူင်း'),
     day: TimeAgoRelativeUnitLabels.same(
-        current: 'မိူဝ်ႈၼႆႉ',
-        past: '{0} ဝၼ်းပူၼ်ႉမႃး',
-        future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} ဝၼ်း'),
+        current: 'မိူဝ်ႈၼႆႉ', past: '{0} ဝၼ်းပူၼ်ႉမႃး', future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} ဝၼ်း'),
     week: TimeAgoRelativeUnitLabels.same(
-        current: 'ဝူင်ႈၼႆႉ',
-        past: '{0} ဝူင်ႈပူၼ်မႃး',
-        future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} ဝူင်ႈ'),
+        current: 'ဝူင်ႈၼႆႉ', past: '{0} ဝူင်ႈပူၼ်မႃး', future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} ဝူင်ႈ'),
     month: TimeAgoRelativeUnitLabels.same(
-        current: 'လိူၼ်ၼႆႉ',
-        past: '{0} လိူၼ်ပူၼ်ႉမႃး',
-        future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} လိူၼ်'),
+        current: 'လိူၼ်ၼႆႉ', past: '{0} လိူၼ်ပူၼ်ႉမႃး', future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} လိူၼ်'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'သလႁ. ၼႆႉ',
-        past: '{0} သလႁ. ပူၼ်ႉမႃး',
-        future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} သလႁ.'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'ပီၼႆႉ',
-        past: '{0} ပီ ပူၼ်ႉမႃး',
-        future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} ပီ'),
+        current: 'သလႁ. ၼႆႉ', past: '{0} သလႁ. ပူၼ်ႉမႃး', future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} သလႁ.'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'ပီၼႆႉ', past: '{0} ပီ ပူၼ်ႉမႃး', future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} ပီ'),
   ),
   units: _shortNarrowUnits,
   list: TimeAgoListPatterns(
@@ -145,37 +111,20 @@ const _short = TimeAgoFormatLabels(
 const _narrow = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels.same(
-        current: 'ယၢမ်းလဵဝ်',
-        past: '{0} ၸႅၵ်ၵၢၼ်ႉပူၼ်ႉမႃး',
-        future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} ၸႅၵ်ႉၵၢၼ်ႉ'),
+        current: 'ယၢမ်းလဵဝ်', past: '{0} ၸႅၵ်ၵၢၼ်ႉပူၼ်ႉမႃး', future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} ၸႅၵ်ႉၵၢၼ်ႉ'),
     minute: TimeAgoRelativeUnitLabels.same(
-        current: 'မိၼိတ်ႉ',
-        past: '{0} မိၼိတ်ႉပူၼ်ႉမႃး',
-        future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} မိၼိတ်ႉ'),
+        current: 'မိၼိတ်ႉ', past: '{0} မိၼိတ်ႉပူၼ်ႉမႃး', future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} မိၼိတ်ႉ'),
     hour: TimeAgoRelativeUnitLabels.same(
-        current: 'ၸူဝ်ႈမူင်းၼႆႉ',
-        past: '{0} ၸူဝ်ႈမူင်းပူၼ်ႉမႃး',
-        future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} ၸူဝ်ႈမူင်း'),
+        current: 'ၸူဝ်ႈမူင်းၼႆႉ', past: '{0} ၸူဝ်ႈမူင်းပူၼ်ႉမႃး', future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} ၸူဝ်ႈမူင်း'),
     day: TimeAgoRelativeUnitLabels.same(
-        current: 'မိူဝ်ႈၼႆႉ',
-        past: '{0} ဝၼ်းပူၼ်ႉမႃး',
-        future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} ဝၼ်း'),
+        current: 'မိူဝ်ႈၼႆႉ', past: '{0} ဝၼ်းပူၼ်ႉမႃး', future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} ဝၼ်း'),
     week: TimeAgoRelativeUnitLabels.same(
-        current: 'ဝူင်ႈၼႆႉ',
-        past: '{0} ဝူင်ႈပူၼ်မႃး',
-        future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} ဝူင်ႈ'),
+        current: 'ဝူင်ႈၼႆႉ', past: '{0} ဝူင်ႈပူၼ်မႃး', future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} ဝူင်ႈ'),
     month: TimeAgoRelativeUnitLabels.same(
-        current: 'လိူၼ်ၼႆႉ',
-        past: '{0} လိူၼ်ပူၼ်ႉမႃး',
-        future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} လိူၼ်'),
+        current: 'လိူၼ်ၼႆႉ', past: '{0} လိူၼ်ပူၼ်ႉမႃး', future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} လိူၼ်'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'သၢမ်လိူၼ်ႁွပ်ႈၼႆႉ',
-        past: '{0} သလႁ. ပူၼ်ႉမႃး',
-        future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} သလႁ.'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'ပီၼႆႉ',
-        past: '{0} ပီ ပူၼ်ႉမႃး',
-        future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} ပီ'),
+        current: 'သၢမ်လိူၼ်ႁွပ်ႈၼႆႉ', past: '{0} သလႁ. ပူၼ်ႉမႃး', future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} သလႁ.'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'ပီၼႆႉ', past: '{0} ပီ ပူၼ်ႉမႃး', future: 'ၼႂ်းၶၢဝ်းတၢင်း {0} ပီ'),
   ),
   units: _shortNarrowUnits,
   list: TimeAgoListPatterns(

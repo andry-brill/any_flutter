@@ -27,26 +27,15 @@ const _localeName = 'gu';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'હમણાં', past: '{0} સેકંડ પહેલાં', future: '{0} સેકંડમાં'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'આ મિનિટ', past: '{0} મિનિટ પહેલાં', future: '{0} મિનિટમાં'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'આ કલાક', past: '{0} કલાક પહેલાં', future: '{0} કલાકમાં'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'આજે', past: '{0} દિવસ પહેલાં', future: '{0} દિવસમાં'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'આ અઠવાડિયે',
-        past: '{0} અઠવાડિયા પહેલાં',
-        future: '{0} અઠવાડિયામાં'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'આ મહિને', past: '{0} મહિના પહેલાં', future: '{0} મહિનામાં'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'હમણાં', past: '{0} સેકંડ પહેલાં', future: '{0} સેકંડમાં'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'આ મિનિટ', past: '{0} મિનિટ પહેલાં', future: '{0} મિનિટમાં'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'આ કલાક', past: '{0} કલાક પહેલાં', future: '{0} કલાકમાં'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'આજે', past: '{0} દિવસ પહેલાં', future: '{0} દિવસમાં'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'આ અઠવાડિયે', past: '{0} અઠવાડિયા પહેલાં', future: '{0} અઠવાડિયામાં'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'આ મહિને', past: '{0} મહિના પહેલાં', future: '{0} મહિનામાં'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'આ ત્રિમાસિક',
-        past: '{0} ત્રિમાસિક પહેલાં',
-        future: '{0} ત્રિમાસિકમાં'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'આ વર્ષે', past: '{0} વર્ષ પહેલાં', future: '{0} વર્ષમાં'),
+        current: 'આ ત્રિમાસિક', past: '{0} ત્રિમાસિક પહેલાં', future: '{0} ત્રિમાસિકમાં'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'આ વર્ષે', past: '{0} વર્ષ પહેલાં', future: '{0} વર્ષમાં'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} સેકંડ'),
@@ -72,24 +61,15 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'હમણાં', past: '{0} સેકંડ પહેલાં', future: '{0} સેકંડમાં'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'આ મિનિટ', past: '{0} મિનિટ પહેલાં', future: '{0} મિનિટમાં'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'આ કલાક', past: '{0} કલાક પહેલાં', future: '{0} કલાકમાં'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'આજે', past: '{0} દિવસ પહેલાં', future: '{0} દિવસમાં'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'આ અઠવાડિયે', past: '{0} અઠ. પહેલાં', future: '{0} અઠ. માં'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'આ મહિને', past: '{0} મહિના પહેલાં', future: '{0} મહિનામાં'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'હમણાં', past: '{0} સેકંડ પહેલાં', future: '{0} સેકંડમાં'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'આ મિનિટ', past: '{0} મિનિટ પહેલાં', future: '{0} મિનિટમાં'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'આ કલાક', past: '{0} કલાક પહેલાં', future: '{0} કલાકમાં'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'આજે', past: '{0} દિવસ પહેલાં', future: '{0} દિવસમાં'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'આ અઠવાડિયે', past: '{0} અઠ. પહેલાં', future: '{0} અઠ. માં'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'આ મહિને', past: '{0} મહિના પહેલાં', future: '{0} મહિનામાં'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'આ ત્રિમાસિક',
-        past: '{0} ત્રિમાસિક પહેલાં',
-        future: '{0} ત્રિમાસિકમાં'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'આ વર્ષે', past: '{0} વર્ષ પહેલાં', future: '{0} વર્ષમાં'),
+        current: 'આ ત્રિમાસિક', past: '{0} ત્રિમાસિક પહેલાં', future: '{0} ત્રિમાસિકમાં'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'આ વર્ષે', past: '{0} વર્ષ પહેલાં', future: '{0} વર્ષમાં'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} સેકંડ'),

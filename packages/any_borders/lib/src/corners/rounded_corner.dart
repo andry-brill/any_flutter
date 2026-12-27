@@ -9,22 +9,15 @@ import 'corner_converter.dart';
 /// Elliptical settings scale the two rays of the unit circular fillet.
 class RoundedCorner extends Corner {
   final CornerConverter converter;
-  const RoundedCorner(
-      {double radius = 0, this.converter = CornerConverter.base})
-      : super(p: radius, n: radius);
-  const RoundedCorner.elliptical(
-      {super.p = 0, super.n = 0, this.converter = CornerConverter.base});
-  const RoundedCorner.infinity({this.converter = CornerConverter.base})
-      : super(p: double.infinity, n: double.infinity);
+  const RoundedCorner({double radius = 0, this.converter = CornerConverter.base}) : super(p: radius, n: radius);
+  const RoundedCorner.elliptical({super.p = 0, super.n = 0, this.converter = CornerConverter.base});
+  const RoundedCorner.infinity({this.converter = CornerConverter.base}) : super(p: double.infinity, n: double.infinity);
   @override
   CornerGeometry get geometry => const RoundedCornerGeometry();
 
   @override
   RoundedCorner copyWith({double? p, double? n, CornerConverter? converter}) =>
-      RoundedCorner.elliptical(
-          p: p ?? this.p,
-          n: n ?? this.n,
-          converter: converter ?? this.converter);
+      RoundedCorner.elliptical(p: p ?? this.p, n: n ?? this.n, converter: converter ?? this.converter);
   @override
   RoundedCorner lerpTo(covariant RoundedCorner other, double t) => copyWith(
       p: lerpDouble(p, other.p, t),
@@ -32,17 +25,13 @@ class RoundedCorner extends Corner {
       converter: Utils.pickLerp(converter, other.converter, t));
   @override
   bool operator ==(Object other) =>
-      other is RoundedCorner &&
-      p == other.p &&
-      n == other.n &&
-      converter == other.converter;
+      other is RoundedCorner && p == other.p && n == other.n && converter == other.converter;
   @override
   int get hashCode => Object.hash(runtimeType, p, n, converter);
 }
 
 /// Geometry implementation for [RoundedCorner].
-class RoundedCornerGeometry extends CornerGeometry
-    implements CurvedCornerGeometry {
+class RoundedCornerGeometry extends CornerGeometry implements CurvedCornerGeometry {
   const RoundedCornerGeometry();
 
   @override
@@ -61,8 +50,7 @@ class RoundedCornerGeometry extends CornerGeometry
   }
 
   @override
-  double contactScale(Corner corner, CornerFrame frame) =>
-      frame.cotangentHalfAngle;
+  double contactScale(Corner corner, CornerFrame frame) => frame.cotangentHalfAngle;
   @override
   bool get retainsSingleZeroExtent => false;
 
@@ -72,15 +60,12 @@ class RoundedCornerGeometry extends CornerGeometry
     // The usual source/parameter pair is owned by this provider. Keep that
     // constant result local, without another provider dispatch per curve.
     if (parameters?.runtimeType == RoundedCorner) {
-      return source.p == 0 && source.n == 0
-          ? CornerTraits.sharpRectangle
-          : CornerTraits.rectangle;
+      return source.p == 0 && source.n == 0 ? CornerTraits.sharpRectangle : CornerTraits.rectangle;
     }
     final direct = parameters != null || radius != null && radius > 0;
     if (!direct) return CornerTraits.none;
     final sharp = source.p == 0 && source.n == 0;
-    final rectangle = parameters != null &&
-        parameters.geometry.isRectangularDescriptor(parameters);
+    final rectangle = parameters != null && parameters.geometry.isRectangularDescriptor(parameters);
     return rectangle
         ? (sharp ? CornerTraits.sharpRectangle : CornerTraits.rectangle)
         : (sharp ? CornerTraits.sharpDirect : CornerTraits.direct);
@@ -91,10 +76,7 @@ class RoundedCornerGeometry extends CornerGeometry
     final corner = settings as RoundedCorner;
     final sharp = resolveDegenerate(corner, frame);
     if (sharp != null) return sharp;
-    final u = frame.previousRay,
-        v = frame.nextRay,
-        p = math.max(0.0, corner.p),
-        n = math.max(0.0, corner.n);
+    final u = frame.previousRay, v = frame.nextRay, p = math.max(0.0, corner.p), n = math.max(0.0, corner.n);
     final centerUnit = (u + v) / geometryCross(u, v).abs();
     final startUnit = u * frame.cotangentHalfAngle - centerUnit;
     final endUnit = v * frame.cotangentHalfAngle - centerUnit;
@@ -109,30 +91,22 @@ class RoundedCornerGeometry extends CornerGeometry
       return center + frame.affine(Offset(math.cos(a), math.sin(a)), p, n);
     }, (t) {
       final a = startAngle + sweep * t;
-      final derivative =
-          frame.affine(Offset(-math.sin(a), math.cos(a)), p, n) * sweep;
+      final derivative = frame.affine(Offset(-math.sin(a), math.cos(a)), p, n) * sweep;
       if (t == 0) return -u * derivative.distance;
       if (t == 1) return v * derivative.distance;
       return derivative;
     });
     final extent = math.max(p, n) * math.max(1, frame.cotangentHalfAngle);
     final tolerance = math.max(0.001, 1e-7 * extent);
-    return resolved(corner, frame,
-        directArc(curve, sweep, frame.affineStretch(p, n), tolerance),
-        parameters: corner,
-        center: center,
-        circleRadius: p == n ? p : null,
-        geometryState: null,
-        tolerance: tolerance);
+    return resolved(corner, frame, directArc(curve, sweep, frame.affineStretch(p, n), tolerance),
+        parameters: corner, center: center, circleRadius: p == n ? p : null, geometryState: null, tolerance: tolerance);
   }
 
   @override
-  bool isRectangularDescriptor(Corner corner) =>
-      corner.runtimeType == RoundedCorner;
+  bool isRectangularDescriptor(Corner corner) => corner.runtimeType == RoundedCorner;
 
   @override
-  ResolvedCorner buildBoundary(ResolvedCorner source, Corner settings,
-      CornerFrame shifted, double dp, double dn) {
+  ResolvedCorner buildBoundary(ResolvedCorner source, Corner settings, CornerFrame shifted, double dp, double dn) {
     final corner = settings as RoundedCorner;
     final frame = source.frame;
     final converter = corner.converter;
@@ -142,13 +116,9 @@ class RoundedCornerGeometry extends CornerGeometry
       p = corner.p;
       n = corner.n;
     }
-    if (converter == CornerConverter.preserveRatio &&
-        corner.p > 0 &&
-        corner.n > 0) {
+    if (converter == CornerConverter.preserveRatio && corner.p > 0 && corner.n > 0) {
       final kp = p / corner.p, kn = n / corner.n;
-      final k = frame.convexity * (dp + dn) >= 0
-          ? math.min(kp, kn)
-          : math.max(kp, kn);
+      final k = frame.convexity * (dp + dn) >= 0 ? math.min(kp, kn) : math.max(kp, kn);
       p = corner.p * k;
       n = corner.n * k;
     }
@@ -163,14 +133,11 @@ class RoundedCornerGeometry extends CornerGeometry
 
   @override
   CornerFit? fitCurved(CornerFitContext context) =>
-      context.settings.p == context.settings.n
-          ? _fitCircle(context)
-          : _fitEllipse(context);
+      context.settings.p == context.settings.n ? _fitCircle(context) : _fitEllipse(context);
 
   // The original affine fillet can be reused exactly when the rays through
   // its two contacts agree on the same virtual vertex.
-  (Offset, CornerFrame)? _contactEquation(
-      CornerFitContext context, double p, double n) {
+  (Offset, CornerFrame)? _contactEquation(CornerFitContext context, double p, double n) {
     final settings = context.settings, frame = context.frame;
     final u = context.previousTangent(p), v = context.nextTangent(n);
     final f = CornerFrame.fromEdges(frame.vertex, u, v, frame.winding);
@@ -184,9 +151,7 @@ class RoundedCornerGeometry extends CornerGeometry
   CornerFit? _roundAt(CornerFitContext context, double p, double n) {
     final settings = context.settings, frame = context.frame;
     final eq = _contactEquation(context, p, n);
-    if (eq == null ||
-        eq.$1.distance >
-            1e-7 * math.max(1.0, math.max(settings.p, settings.n))) {
+    if (eq == null || eq.$1.distance > 1e-7 * math.max(1.0, math.max(settings.p, settings.n))) {
       return null;
     }
     final c = settings.geometry.resolve(settings, eq.$2);
@@ -196,10 +161,7 @@ class RoundedCornerGeometry extends CornerGeometry
     }
     return CornerFit(
         resolved(context.reference?.source ?? settings, frame, c.segments,
-            center: c.center,
-            circleRadius: c.circleRadius,
-            parameters: settings,
-            tolerance: c.tolerance),
+            center: c.center, circleRadius: c.circleRadius, parameters: settings, tolerance: c.tolerance),
         p,
         n);
   }
@@ -213,8 +175,7 @@ class RoundedCornerGeometry extends CornerGeometry
     CornerFit? best;
     double cost = double.infinity;
     for (int i = previous.pieceCount - 1; i >= 0; i--) {
-      final a = previous.pieceAt(i),
-          base = previous.length - previous.pieceStart(i + 1);
+      final a = previous.pieceAt(i), base = previous.length - previous.pieceStart(i + 1);
       if (base > cost) break;
       final aa = a.offset(d);
       if (aa == null) continue;
@@ -246,12 +207,9 @@ class RoundedCornerGeometry extends CornerGeometry
     final scale = frame.cotangentHalfAngle;
     for (int i = previous.pieceCount - 1; i >= 0; i--) {
       final a = previous.pieceAt(i);
-      final lo = previous.length - previous.pieceStart(i + 1),
-          hi = lo + a.length;
+      final lo = previous.length - previous.pieceStart(i + 1), hi = lo + a.length;
       for (int j = 0; j < next.pieceCount; j++) {
-        final b = next.pieceAt(j),
-            min = next.pieceStart(j),
-            max = min + b.length;
+        final b = next.pieceAt(j), min = next.pieceStart(j), max = min + b.length;
         // The contact tangents rotate by -k dp and k dn. Differentiate
         // tan(|turn|/2) on this primitive pair, keeping its turn sign.
         CornerFit? solve(double p, double n) {
@@ -263,21 +221,16 @@ class RoundedCornerGeometry extends CornerGeometry
             final u = -f.previousRay, v = f.nextRay, c = f.cotangentHalfAngle;
             final deriv = f.convexity * f.winding * (1 + c * c) / 2;
             final w = (u * settings.p + v * settings.n) * deriv;
-            final dx =
-                -u + (w - geometryLeft(u) * (settings.p * c)) * a.curvature;
-            final dy =
-                -v + (w + geometryLeft(v) * (settings.n * c)) * b.curvature;
+            final dx = -u + (w - geometryLeft(u) * (settings.p * c)) * a.curvature;
+            final dy = -v + (w + geometryLeft(v) * (settings.n * c)) * b.curvature;
             final det = geometryCross(dx, dy);
             if (det.abs() < 1e-13) break;
-            final dp = -geometryCross(e, dy) / det,
-                dn = -geometryCross(dx, e) / det;
+            final dp = -geometryCross(e, dy) / det, dn = -geometryCross(dx, e) / det;
             var step = 1.0;
             while (step > 1e-6) {
-              final x = (p + dp * step).clamp(lo, hi),
-                  y = (n + dn * step).clamp(min, max);
+              final x = (p + dp * step).clamp(lo, hi), y = (n + dn * step).clamp(min, max);
               final trial = _contactEquation(context, x, y);
-              if (trial != null &&
-                  trial.$1.distanceSquared < e.distanceSquared) {
+              if (trial != null && trial.$1.distanceSquared < e.distanceSquared) {
                 p = x;
                 n = y;
                 break;
@@ -289,8 +242,7 @@ class RoundedCornerGeometry extends CornerGeometry
           return null;
         }
 
-        final seed = solve((settings.p * scale).clamp(lo, hi),
-            (settings.n * scale).clamp(min, max));
+        final seed = solve((settings.p * scale).clamp(lo, hi), (settings.n * scale).clamp(min, max));
         if (seed != null) return seed;
         // Subdivide the angular domain when a tangent is parallel or the
         // straight seed points at the wrong branch.

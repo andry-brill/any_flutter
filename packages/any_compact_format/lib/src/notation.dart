@@ -13,10 +13,26 @@ class CompactNotation {
   final CompactScript script;
   final ZeroCountSides sides;
   final int minimumZeros;
-  const CompactNotation.decimal() : _kind = _NotationKind.decimal, script = CompactScript.subscript, sides = ZeroCountSides.both, minimumZeros = 4;
-  const CompactNotation.zeroCount({this.script = CompactScript.subscript, this.sides = ZeroCountSides.both, this.minimumZeros = 4}) : _kind = _NotationKind.zeroCount;
-  const CompactNotation.scientific() : _kind = _NotationKind.scientific, script = CompactScript.superscript, sides = ZeroCountSides.both, minimumZeros = 4;
-  const CompactNotation.engineering() : _kind = _NotationKind.engineering, script = CompactScript.superscript, sides = ZeroCountSides.both, minimumZeros = 4;
+  const CompactNotation.decimal()
+    : _kind = _NotationKind.decimal,
+      script = CompactScript.subscript,
+      sides = ZeroCountSides.both,
+      minimumZeros = 4;
+  const CompactNotation.zeroCount({
+    this.script = CompactScript.subscript,
+    this.sides = ZeroCountSides.both,
+    this.minimumZeros = 4,
+  }) : _kind = _NotationKind.zeroCount;
+  const CompactNotation.scientific()
+    : _kind = _NotationKind.scientific,
+      script = CompactScript.superscript,
+      sides = ZeroCountSides.both,
+      minimumZeros = 4;
+  const CompactNotation.engineering()
+    : _kind = _NotationKind.engineering,
+      script = CompactScript.superscript,
+      sides = ZeroCountSides.both,
+      minimumZeros = 4;
 
   bool get isExponential => _kind == _NotationKind.scientific || _kind == _NotationKind.engineering;
   bool get isEngineering => _kind == _NotationKind.engineering;
@@ -27,7 +43,12 @@ class CompactNotation {
   }
 
   @override
-  bool operator ==(Object other) => other is CompactNotation && _kind == other._kind && script == other.script && sides == other.sides && minimumZeros == other.minimumZeros;
+  bool operator ==(Object other) =>
+      other is CompactNotation &&
+      _kind == other._kind &&
+      script == other.script &&
+      sides == other.sides &&
+      minimumZeros == other.minimumZeros;
   @override
   int get hashCode => Object.hash(_kind, script, sides, minimumZeros);
 }

@@ -28,7 +28,9 @@ void main() {
           return computeLayout(t, root, LayoutInput.tight(width: width, height: 15, query: kind));
         }
 
-        final live = solve(FlowDirection.ltr, QueryKind.live), dry = solve(FlowDirection.ltr, QueryKind.dry), rtl = solve(FlowDirection.rtl, QueryKind.live);
+        final live = solve(FlowDirection.ltr, QueryKind.live),
+            dry = solve(FlowDirection.ltr, QueryKind.dry),
+            rtl = solve(FlowDirection.rtl, QueryKind.live);
         var total = 0.0;
         for (var j = 0; j < children.length; j++) {
           final id = children[j], a = live[id].rect;

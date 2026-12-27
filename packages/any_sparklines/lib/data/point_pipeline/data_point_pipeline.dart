@@ -24,7 +24,6 @@ typedef StylesInterval = ({IDataPointStyle min, IDataPointStyle max});
 typedef ExtentsInterval = ({IDataPointExtent min, IDataPointExtent max});
 
 class _LazyList<T> extends ListBase<T> {
-
   final List<T> Function() _getter;
 
   _LazyList(this._getter);
@@ -37,29 +36,23 @@ class _LazyList<T> extends ListBase<T> {
   int get length => _list.length;
 
   @override
-  set length(int newLength) =>
-      throw UnsupportedError('LazyList is read-only');
+  set length(int newLength) => throw UnsupportedError('LazyList is read-only');
 
   @override
   T operator [](int index) => _list[index];
 
   @override
-  void operator []=(int index, T value) =>
-      throw UnsupportedError('LazyList is read-only');
-
+  void operator []=(int index, T value) => throw UnsupportedError('LazyList is read-only');
 }
+
 abstract class DataPointModifier {
-
   List<DataPoint> apply(
-      List<DataPoint> input,
-      DataPointPipelineContext context,
-      );
+    List<DataPoint> input,
+    DataPointPipelineContext context,
+  );
 }
-
 
 class DataPointPipelineContext {
-
-
   final double _snapEpsilon;
   final int _snapMultiplier;
   DataPointPipelineContext(this._snapEpsilon, this._snapMultiplier);
@@ -103,7 +96,6 @@ class DataPointPipelineContext {
     }
   }
 
-
   double snap(double v) {
     if (v.abs() < _snapEpsilon) return 0.0;
     final nv = v * _snapMultiplier;
@@ -113,15 +105,11 @@ class DataPointPipelineContext {
   }
 }
 
-
 class DataPointPipeline {
-
   final DataPointPipelineContext context;
 
-  DataPointPipeline({
-    double snapEpsilon = 1e-9,
-    int snapMultiplier = 1000000
-  }) : context = DataPointPipelineContext(snapEpsilon, snapMultiplier);
+  DataPointPipeline({double snapEpsilon = 1e-9, int snapMultiplier = 1000000})
+      : context = DataPointPipelineContext(snapEpsilon, snapMultiplier);
 
   final List<List<DataPoint>> _inputs = [];
 
@@ -137,22 +125,18 @@ class DataPointPipeline {
   }
 
   List<DataPoint> build(List<DataPoint> input) {
-
     final id = _register(input);
 
     return _LazyList(() {
-
       _computeIfNeeded();
 
       return _outputs![id];
-
     });
   }
 
   bool _hasRescaleWithAutoBounds() {
     for (final m in _modifiers) {
-      if (m is _RescaleModifier &&
-          (!m.currentMin.isFinite || !m.currentMax.isFinite)) {
+      if (m is _RescaleModifier && (!m.currentMin.isFinite || !m.currentMax.isFinite)) {
         return true;
       }
     }
@@ -161,8 +145,7 @@ class DataPointPipeline {
 
   bool _hasRescaleZWithAutoBounds() {
     for (final m in _modifiers) {
-      if (m is _RescaleZModifier &&
-          (!m.currentMin.isFinite || !m.currentMax.isFinite)) {
+      if (m is _RescaleZModifier && (!m.currentMin.isFinite || !m.currentMax.isFinite)) {
         return true;
       }
     }
@@ -170,7 +153,6 @@ class DataPointPipeline {
   }
 
   void _computeIfNeeded() {
-
     if (_computed) return;
 
     final needRescaleZBoundsPass = _hasRescaleZWithAutoBounds();
@@ -191,9 +173,7 @@ class DataPointPipeline {
       for (final input in _inputs) {
         var result = input;
         for (final modifier in _modifiers) {
-          if (modifier is _RescaleModifier &&
-              (!modifier.currentMin.isFinite ||
-                  !modifier.currentMax.isFinite)) {
+          if (modifier is _RescaleModifier && (!modifier.currentMin.isFinite || !modifier.currentMax.isFinite)) {
             context.updateRescaleBounds(result);
             break;
           }
@@ -205,7 +185,6 @@ class DataPointPipeline {
     final outputs = <List<DataPoint>>[];
 
     for (final input in _inputs) {
-
       var result = input;
 
       for (final modifier in _modifiers) {
@@ -220,7 +199,6 @@ class DataPointPipeline {
     _computed = true;
   }
 
-
   // builder methods
 
   /// Stack points on point.y by point.x with point.dy values.
@@ -233,8 +211,7 @@ class DataPointPipeline {
     double spacing = 0.0,
     double? groupingStep,
   }) {
-    if (groupingStep != null &&
-        (!groupingStep.isFinite || groupingStep <= 0.0)) {
+    if (groupingStep != null && (!groupingStep.isFinite || groupingStep <= 0.0)) {
       throw ArgumentError.value(
         groupingStep,
         'groupingStep',
@@ -257,13 +234,14 @@ class DataPointPipeline {
     double? spacingDeg,
     bool? trailingSpacing, // true if total >= 2.0 || total <= -2.0 (full circle)
     DataPoint? thresholdPoint,
-  }) => normalize(
-      total: total * pi,
-      threshold: threshold,
-      thresholdPoint: thresholdPoint,
-      spacing: spacing ?? (spacingDeg != null ? spacingDeg * pi / 180.0 : null ),
-      trailingSpacing: trailingSpacing ?? total >= 2.0 || total <= -2.0,
-  );
+  }) =>
+      normalize(
+        total: total * pi,
+        threshold: threshold,
+        thresholdPoint: thresholdPoint,
+        spacing: spacing ?? (spacingDeg != null ? spacingDeg * pi / 180.0 : null),
+        trailingSpacing: trailingSpacing ?? total >= 2.0 || total <= -2.0,
+      );
 
   /// Normalize point.dy values
   DataPointPipeline normalize({
@@ -402,12 +380,9 @@ class DataPointPipeline {
     _modifiers.add(_AggregationModifier(function: function, window: window));
     return this;
   }
-
 }
 
-
 enum DataAggregation {
-
   sum,
   avg,
 

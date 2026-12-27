@@ -28,36 +28,24 @@ const _localeName = 'cy';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'nawr', past: '{0} eiliad yn ôl', future: 'ymhen {0} eiliad'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'y funud hon',
-        past: '{0} munud yn ôl',
-        future: 'ymhen {0} munud'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'nawr', past: '{0} eiliad yn ôl', future: 'ymhen {0} eiliad'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'y funud hon', past: '{0} munud yn ôl', future: 'ymhen {0} munud'),
     hour: TimeAgoRelativeUnitLabels(
         current: 'yr awr hon',
         past: TimeAgoPluralLabels.same('{0} awr yn ôl'),
         future: TimeAgoPluralLabels(one: 'ymhen awr', other: 'ymhen {0} awr')),
     day: TimeAgoRelativeUnitLabels(
         current: 'heddiw',
-        past: TimeAgoPluralLabels(
-            two: '{0} ddiwrnod yn ôl', other: '{0} diwrnod yn ôl'),
-        future: TimeAgoPluralLabels(
-            one: 'ymhen diwrnod',
-            two: 'ymhen deuddydd',
-            other: 'ymhen {0} diwrnod')),
+        past: TimeAgoPluralLabels(two: '{0} ddiwrnod yn ôl', other: '{0} diwrnod yn ôl'),
+        future: TimeAgoPluralLabels(one: 'ymhen diwrnod', two: 'ymhen deuddydd', other: 'ymhen {0} diwrnod')),
     week: TimeAgoRelativeUnitLabels(
         current: 'yr wythnos hon',
         past: TimeAgoPluralLabels.same('{0} wythnos yn ôl'),
-        future: TimeAgoPluralLabels(
-            one: 'ymhen wythnos',
-            two: 'ymhen pythefnos',
-            other: 'ymhen {0} wythnos')),
+        future: TimeAgoPluralLabels(one: 'ymhen wythnos', two: 'ymhen pythefnos', other: 'ymhen {0} wythnos')),
     month: TimeAgoRelativeUnitLabels(
         current: 'y mis hwn',
         past: TimeAgoPluralLabels(two: '{0} fis yn ôl', other: '{0} mis yn ôl'),
-        future: TimeAgoPluralLabels(
-            one: 'ymhen mis', two: 'ymhen deufis', other: 'ymhen {0} mis')),
+        future: TimeAgoPluralLabels(one: 'ymhen mis', two: 'ymhen deufis', other: 'ymhen {0} mis')),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'chwarter hwn',
         past: TimeAgoPluralLabels(
@@ -69,10 +57,7 @@ const _long = TimeAgoFormatLabels(
         future: TimeAgoPluralLabels.same('ymhen {0} chwarter')),
     year: TimeAgoRelativeUnitLabels(
         current: 'eleni',
-        past: TimeAgoPluralLabels(
-            one: 'blwyddyn yn ôl',
-            two: '{0} flynedd yn ôl',
-            other: '{0} o flynyddoedd yn ôl'),
+        past: TimeAgoPluralLabels(one: 'blwyddyn yn ôl', two: '{0} flynedd yn ôl', other: '{0} o flynyddoedd yn ôl'),
         future: TimeAgoPluralLabels(
             zero: 'ymhen {0} o flynyddoedd',
             one: 'ymhen blwyddyn',
@@ -85,18 +70,11 @@ const _long = TimeAgoFormatLabels(
     second: TimeAgoPluralLabels.same('{0} eiliad'),
     minute: TimeAgoPluralLabels.same('{0} munud'),
     hour: TimeAgoPluralLabels(one: '{0} awr', other: '{0} awr'),
-    day: TimeAgoPluralLabels(
-        one: '{0} diwrnod', two: '{0} ddiwrnod', other: '{0} diwrnod'),
-    week: TimeAgoPluralLabels(
-        one: '{0} wythnos', two: '{0} wythnos', other: '{0} wythnos'),
-    month:
-        TimeAgoPluralLabels(one: '{0} mis', two: '{0} fis', other: '{0} mis'),
+    day: TimeAgoPluralLabels(one: '{0} diwrnod', two: '{0} ddiwrnod', other: '{0} diwrnod'),
+    week: TimeAgoPluralLabels(one: '{0} wythnos', two: '{0} wythnos', other: '{0} wythnos'),
+    month: TimeAgoPluralLabels(one: '{0} mis', two: '{0} fis', other: '{0} mis'),
     quarter: TimeAgoPluralLabels(
-        one: '{0} chwarter',
-        two: '{0} chwarter',
-        few: '{0} chwarter',
-        many: '{0} chwarter',
-        other: '{0} o chwarteri'),
+        one: '{0} chwarter', two: '{0} chwarter', few: '{0} chwarter', many: '{0} chwarter', other: '{0} o chwarteri'),
     year: TimeAgoPluralLabels(
         zero: '{0} o flynyddoedd',
         one: 'blwyddyn',
@@ -153,12 +131,8 @@ const _short = TimeAgoFormatLabels(
         future: TimeAgoPluralLabels(one: 'ymhen awr', other: 'ymhen {0} awr')),
     day: TimeAgoRelativeUnitLabels(
         current: 'heddiw',
-        past: TimeAgoPluralLabels(
-            two: '{0} ddiwrnod yn ôl', other: '{0} diwrnod yn ôl'),
-        future: TimeAgoPluralLabels(
-            one: 'ymhen diwrnod',
-            two: 'ymhen deuddydd',
-            other: 'ymhen {0} diwrnod')),
+        past: TimeAgoPluralLabels(two: '{0} ddiwrnod yn ôl', other: '{0} diwrnod yn ôl'),
+        future: TimeAgoPluralLabels(one: 'ymhen diwrnod', two: 'ymhen deuddydd', other: 'ymhen {0} diwrnod')),
     week: TimeAgoRelativeUnitLabels(
         current: 'yr ws. hon',
         past: TimeAgoPluralLabels(
@@ -178,8 +152,7 @@ const _short = TimeAgoFormatLabels(
     month: TimeAgoRelativeUnitLabels(
         current: 'y mis hwn',
         past: TimeAgoPluralLabels(two: 'deufis yn ôl', other: '{0} mis yn ôl'),
-        future: TimeAgoPluralLabels(
-            one: 'ymhen mis', two: 'ymhen deufis', other: 'ymhen {0} mis')),
+        future: TimeAgoPluralLabels(one: 'ymhen mis', two: 'ymhen deufis', other: 'ymhen {0} mis')),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'chwarter hwn',
         past: TimeAgoPluralLabels(
@@ -196,10 +169,7 @@ const _short = TimeAgoFormatLabels(
             other: 'ymhen {0} chw.')),
     year: TimeAgoRelativeUnitLabels(
         current: 'eleni',
-        past: TimeAgoPluralLabels(
-            one: '{0} bl. yn ôl',
-            two: '{0} flynedd yn ôl',
-            other: '{0} o flynyddoedd yn ôl'),
+        past: TimeAgoPluralLabels(one: '{0} bl. yn ôl', two: '{0} flynedd yn ôl', other: '{0} o flynyddoedd yn ôl'),
         future: TimeAgoPluralLabels(
             one: 'ymhen blwyddyn',
             two: 'ymhen {0} flynedd',
@@ -209,20 +179,11 @@ const _short = TimeAgoFormatLabels(
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels(
-        zero: '{0} eiliad',
-        two: '{0} eiliad',
-        few: '{0} eiliad',
-        many: '{0} eiliad',
-        other: '{0} eil.'),
-    minute: TimeAgoPluralLabels(
-        zero: '{0} munud',
-        two: '{0} fun',
-        few: '{0} munud',
-        many: '{0} munud',
-        other: '{0} mun.'),
+        zero: '{0} eiliad', two: '{0} eiliad', few: '{0} eiliad', many: '{0} eiliad', other: '{0} eil.'),
+    minute:
+        TimeAgoPluralLabels(zero: '{0} munud', two: '{0} fun', few: '{0} munud', many: '{0} munud', other: '{0} mun.'),
     hour: TimeAgoPluralLabels(one: 'awr', other: '{0} awr'),
-    day: TimeAgoPluralLabels(
-        one: '{0} diwrnod', two: '{0} ddiwrnod', other: '{0} diwrnod'),
+    day: TimeAgoPluralLabels(one: '{0} diwrnod', two: '{0} ddiwrnod', other: '{0} diwrnod'),
     week: TimeAgoPluralLabels(
         zero: '{0} wythnos',
         one: '{0} ws.',
@@ -232,11 +193,7 @@ const _short = TimeAgoFormatLabels(
         other: '{0} ws'),
     month: TimeAgoPluralLabels(one: '{0} mis', two: 'deufis', other: '{0} mis'),
     quarter: TimeAgoPluralLabels(
-        zero: '{0} o chwarteri',
-        two: '{0} chwarter',
-        few: '{0} chwarter',
-        many: '{0} chwarter',
-        other: '{0} chw.'),
+        zero: '{0} o chwarteri', two: '{0} chwarter', few: '{0} chwarter', many: '{0} chwarter', other: '{0} chw.'),
     year: TimeAgoPluralLabels(
         one: '{0} bl.',
         two: '{0} flynedd',
@@ -258,25 +215,16 @@ const _short = TimeAgoFormatLabels(
 
 const _narrow = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'nawr', past: '{0} eiliad yn ôl', future: 'ymhen {0} eiliad'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'nawr', past: '{0} eiliad yn ôl', future: 'ymhen {0} eiliad'),
     minute: TimeAgoRelativeUnitLabels(
         current: 'y funud hon',
-        past: TimeAgoPluralLabels(
-            zero: '{0} munud yn ôl',
-            many: '{0} munud yn ôl',
-            other: '{0} mun. yn ôl'),
+        past: TimeAgoPluralLabels(zero: '{0} munud yn ôl', many: '{0} munud yn ôl', other: '{0} mun. yn ôl'),
         future: TimeAgoPluralLabels(
-            zero: 'ymhen {0} munud',
-            few: 'ymhen {0} munud',
-            many: 'ymhen {0} munud',
-            other: 'ymhen {0} mun.')),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'yr awr hon', past: '{0} awr yn ôl', future: 'ymhen {0} awr'),
+            zero: 'ymhen {0} munud', few: 'ymhen {0} munud', many: 'ymhen {0} munud', other: 'ymhen {0} mun.')),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'yr awr hon', past: '{0} awr yn ôl', future: 'ymhen {0} awr'),
     day: TimeAgoRelativeUnitLabels(
         current: 'heddiw',
-        past: TimeAgoPluralLabels(
-            two: '{0} ddiwrnod yn ôl', other: '{0} diwrnod yn ôl'),
+        past: TimeAgoPluralLabels(two: '{0} ddiwrnod yn ôl', other: '{0} diwrnod yn ôl'),
         future: TimeAgoPluralLabels.same('ymhen {0} diwrnod')),
     week: TimeAgoRelativeUnitLabels(
         current: 'yr ws. hon',
@@ -295,8 +243,7 @@ const _narrow = TimeAgoFormatLabels(
     month: TimeAgoRelativeUnitLabels(
         current: 'y mis hwn',
         past: TimeAgoPluralLabels(two: '{0} fis yn ôl', other: '{0} mis yn ôl'),
-        future: TimeAgoPluralLabels(
-            one: 'ymhen mis', two: 'ymhen deufis', other: 'ymhen {0} mis')),
+        future: TimeAgoPluralLabels(one: 'ymhen mis', two: 'ymhen deufis', other: 'ymhen {0} mis')),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'chwarter hwn',
         past: TimeAgoPluralLabels(
@@ -313,10 +260,7 @@ const _narrow = TimeAgoFormatLabels(
             other: 'ymhen {0} chw.')),
     year: TimeAgoRelativeUnitLabels(
         current: 'eleni',
-        past: TimeAgoPluralLabels(
-            one: 'blwyddyn yn ôl',
-            two: '{0} flynedd yn ôl',
-            other: '{0} o flynyddoedd yn ôl'),
+        past: TimeAgoPluralLabels(one: 'blwyddyn yn ôl', two: '{0} flynedd yn ôl', other: '{0} o flynyddoedd yn ôl'),
         future: TimeAgoPluralLabels(
             one: 'ymhen bl.',
             two: 'ymhen {0} flynedd',
@@ -326,27 +270,14 @@ const _narrow = TimeAgoFormatLabels(
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} eiliad'),
-    minute: TimeAgoPluralLabels(
-        zero: '{0} munud',
-        few: '{0} mun',
-        many: '{0} munud',
-        other: '{0} mun.'),
+    minute: TimeAgoPluralLabels(zero: '{0} munud', few: '{0} mun', many: '{0} munud', other: '{0} mun.'),
     hour: TimeAgoPluralLabels.same('{0} awr'),
     day: TimeAgoPluralLabels(two: '{0} d', other: '{0} diwrnod'),
     week: TimeAgoPluralLabels(
-        zero: '{0} wythnos',
-        two: 'pythefnos',
-        few: '{0} wythnos',
-        many: '{0} wythnos',
-        other: '{0} ws.'),
-    month:
-        TimeAgoPluralLabels(one: '{0} mis', two: '{0} fis', other: '{0} mis'),
+        zero: '{0} wythnos', two: 'pythefnos', few: '{0} wythnos', many: '{0} wythnos', other: '{0} ws.'),
+    month: TimeAgoPluralLabels(one: '{0} mis', two: '{0} fis', other: '{0} mis'),
     quarter: TimeAgoPluralLabels(
-        zero: '{0} o chwarteri',
-        two: '{0} chwarter',
-        few: '{0} chwarter',
-        many: '{0} chwarter',
-        other: '{0} chw.'),
+        zero: '{0} o chwarteri', two: '{0} chwarter', few: '{0} chwarter', many: '{0} chwarter', other: '{0} chw.'),
     year: TimeAgoPluralLabels(
         one: 'blwyddyn',
         two: '{0} flynedd',

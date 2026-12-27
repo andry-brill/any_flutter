@@ -1,8 +1,6 @@
 part of 'data_point_pipeline.dart';
 
-
 class _SeatsModifier implements DataPointModifier {
-
   final SeatSelector? selector;
   final SeatPredicate? predicate;
   final Set<SeatKey>? keys;
@@ -26,9 +24,9 @@ class _SeatsModifier implements DataPointModifier {
 
   @override
   List<DataPoint> apply(
-      List<DataPoint> input,
-      DataPointPipelineContext context,
-      ) {
+    List<DataPoint> input,
+    DataPointPipelineContext context,
+  ) {
     return input.map((point) {
       final key = point.key;
       if (key is! SeatKey || !_matches(point, key)) return point;
@@ -38,5 +36,4 @@ class _SeatsModifier implements DataPointModifier {
       });
     }).toList(growable: false);
   }
-
 }

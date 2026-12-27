@@ -27,26 +27,15 @@ const _localeName = 'si';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'දැන්', past: 'තත්පර {0}කට පෙර', future: 'තත්පර {0}කින්'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'දැන්', past: 'තත්පර {0}කට පෙර', future: 'තත්පර {0}කින්'),
     minute: TimeAgoRelativeUnitLabels.same(
-        current: 'මෙම මිනිත්තුව',
-        past: 'මිනිත්තු {0}කට පෙර',
-        future: 'මිනිත්තු {0}කින්'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'මෙම පැය', past: 'පැය {0}කට පෙර', future: 'පැය {0}කින්'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'අද', past: 'දින {0}කට පෙර', future: 'දින {0}න්'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'මෙම සතිය', past: 'සති {0}කට පෙර', future: 'සති {0}කින්'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'මෙම මාසය', past: 'මාස {0}කට පෙර', future: 'මාස {0}කින්'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'මෙම කාර්තුව',
-        past: 'කාර්තු {0}කට පෙර',
-        future: 'කාර්තු {0}කින්'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'මෙම වසර', past: 'වසර {0}කට පෙර', future: 'වසර {0}කින්'),
+        current: 'මෙම මිනිත්තුව', past: 'මිනිත්තු {0}කට පෙර', future: 'මිනිත්තු {0}කින්'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'මෙම පැය', past: 'පැය {0}කට පෙර', future: 'පැය {0}කින්'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'අද', past: 'දින {0}කට පෙර', future: 'දින {0}න්'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'මෙම සතිය', past: 'සති {0}කට පෙර', future: 'සති {0}කින්'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'මෙම මාසය', past: 'මාස {0}කට පෙර', future: 'මාස {0}කින්'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'මෙම කාර්තුව', past: 'කාර්තු {0}කට පෙර', future: 'කාර්තු {0}කින්'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'මෙම වසර', past: 'වසර {0}කට පෙර', future: 'වසර {0}කින්'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0}ක'),
@@ -72,24 +61,15 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'දැන්', past: 'තත්පර {0}කට පෙර', future: 'තත්පර {0}කින්'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'දැන්', past: 'තත්පර {0}කට පෙර', future: 'තත්පර {0}කින්'),
     minute: TimeAgoRelativeUnitLabels.same(
-        current: 'මෙම මිනිත්තුව',
-        past: 'මිනිත්තු {0}කට පෙර',
-        future: 'මිනිත්තු {0}කින්'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'මෙම පැය', past: 'පැය {0}කට පෙර', future: 'පැය {0}කින්'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'අද', past: 'දින {0}කට පෙර', future: 'දින {0}න්'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'මෙම සති.', past: 'සති {0}කට පෙර', future: 'සති {0}කින්'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'මෙම මාස.', past: 'මාස {0}කට පෙර', future: 'මාස {0}කින්'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'මෙම කාර්.', past: 'කාර්. {0}කට පෙර', future: 'කාර්. {0}කින්'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'මෙම වසර', past: 'වසර {0}කට පෙර', future: 'වසර {0}කින්'),
+        current: 'මෙම මිනිත්තුව', past: 'මිනිත්තු {0}කට පෙර', future: 'මිනිත්තු {0}කින්'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'මෙම පැය', past: 'පැය {0}කට පෙර', future: 'පැය {0}කින්'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'අද', past: 'දින {0}කට පෙර', future: 'දින {0}න්'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'මෙම සති.', past: 'සති {0}කට පෙර', future: 'සති {0}කින්'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'මෙම මාස.', past: 'මාස {0}කට පෙර', future: 'මාස {0}කින්'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'මෙම කාර්.', past: 'කාර්. {0}කට පෙර', future: 'කාර්. {0}කින්'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'මෙම වසර', past: 'වසර {0}කට පෙර', future: 'වසර {0}කින්'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0}ක'),

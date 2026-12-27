@@ -49,10 +49,7 @@ final class TreemapControllerAttachment<K> {
 
   void leaveDissolvedAggregate(TreemapKey<K> key) {
     if (_controller.focusKey != key) return;
-    _controller._fallbackToNearestAncestor(
-      _controller._tree!,
-      _controller._path,
-    );
+    _controller._fallbackToNearestAncestor(_controller._tree!, _controller._path);
     _controller._selected.remove(key);
     SchedulerBinding.instance.addPostFrameCallback((_) {
       if (!_controller._disposed && identical(_controller._attachment, this)) {
@@ -78,8 +75,7 @@ final class TreemapControllerAttachment<K> {
 
   void clearSource() {
     if (!identical(_controller._attachment, this)) return;
-    final changed =
-        _controller._tree != null || _controller._selected.isNotEmpty;
+    final changed = _controller._tree != null || _controller._selected.isNotEmpty;
     _controller._tree = null;
     _controller._focus = null;
     _controller._path = const [];
@@ -87,9 +83,7 @@ final class TreemapControllerAttachment<K> {
     publish(TreemapHiddenItemsState<K>.empty());
     if (changed) {
       SchedulerBinding.instance.addPostFrameCallback((_) {
-        if (!_controller._disposed &&
-            identical(_controller._attachment, this) &&
-            _controller._tree == null) {
+        if (!_controller._disposed && identical(_controller._attachment, this) && _controller._tree == null) {
           _controller._notifyAttachmentChange();
         }
       });
@@ -104,8 +98,7 @@ final class TreemapControllerAttachment<K> {
   }
 }
 
-final class _HiddenItemsView<K>
-    implements ValueListenable<TreemapHiddenItemsState<K>> {
+final class _HiddenItemsView<K> implements ValueListenable<TreemapHiddenItemsState<K>> {
   const _HiddenItemsView(this._source);
   final ValueListenable<TreemapHiddenItemsState<K>> _source;
   @override
@@ -113,6 +106,5 @@ final class _HiddenItemsView<K>
   @override
   void addListener(VoidCallback listener) => _source.addListener(listener);
   @override
-  void removeListener(VoidCallback listener) =>
-      _source.removeListener(listener);
+  void removeListener(VoidCallback listener) => _source.removeListener(listener);
 }

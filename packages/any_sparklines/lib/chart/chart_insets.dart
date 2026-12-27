@@ -24,18 +24,18 @@ class ResolvedChartInsets {
   bool get isEmpty => left == 0.0 && top == 0.0 && right == 0.0 && bottom == 0.0;
 
   ResolvedChartInsets add(ResolvedChartInsets other) => ResolvedChartInsets(
-    left: left + other.left,
-    top: top + other.top,
-    right: right + other.right,
-    bottom: bottom + other.bottom,
-  );
+        left: left + other.left,
+        top: top + other.top,
+        right: right + other.right,
+        bottom: bottom + other.bottom,
+      );
 
   ResolvedChartInsets maxWith(ResolvedChartInsets other) => ResolvedChartInsets(
-    left: math.max(left, other.left),
-    top: math.max(top, other.top),
-    right: math.max(right, other.right),
-    bottom: math.max(bottom, other.bottom),
-  );
+        left: math.max(left, other.left),
+        top: math.max(top, other.top),
+        right: math.max(right, other.right),
+        bottom: math.max(bottom, other.bottom),
+      );
 }
 
 double _resolveInset(ChartTransform transform, ILengthValue? value) {
@@ -46,13 +46,14 @@ double _resolveInset(ChartTransform transform, ILengthValue? value) {
 }
 
 ResolvedChartInsets resolveChartInsets(ChartTransform transform, IDataPointExtent insets) => ResolvedChartInsets(
-  left: _resolveInset(transform, insets.left),
-  top: _resolveInset(transform, insets.top),
-  right: _resolveInset(transform, insets.right),
-  bottom: _resolveInset(transform, insets.bottom),
-);
+      left: _resolveInset(transform, insets.left),
+      top: _resolveInset(transform, insets.top),
+      right: _resolveInset(transform, insets.right),
+      bottom: _resolveInset(transform, insets.bottom),
+    );
 
-ResolvedChartInsets resolveDataPointOverflow(ChartTransform transform, ILayoutData dimensions, Iterable<DataPoint> points) {
+ResolvedChartInsets resolveDataPointOverflow(
+    ChartTransform transform, ILayoutData dimensions, Iterable<DataPoint> points) {
   var result = const ResolvedChartInsets();
 
   for (final point in points) {
@@ -83,8 +84,7 @@ Matrix4 insetChartMatrix(Matrix4 preliminary, ILayoutData dimensions, ResolvedCh
   final scaleX = collapseX ? 0.0 : (dimensions.width - horizontal) / dimensions.width;
   final scaleY = collapseY ? 0.0 : (dimensions.height - vertical) / dimensions.height;
 
-  return Matrix4.identity()
-    ..translateByVector3(Vector3(offsetX, offsetY, 0.0))
-    ..scaleByVector3(Vector3(scaleX, scaleY, 1.0))
+  return Matrix4.diagonal3Values(scaleX, scaleY, 1)
+    ..setTranslationRaw(offsetX, offsetY, 0)
     ..multiply(preliminary);
 }

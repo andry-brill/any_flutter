@@ -27,34 +27,17 @@ const _localeName = 'kgp';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'ha', past: 'segũno {0} si ser', future: 'segũno {0} kar kỹ'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'mĩnũtu tag',
-        past: 'mĩnũtu {0} si ser',
-        future: 'mĩnũtu {0} kar kỹ'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'óra tag kã',
-        past: 'óra {0} si ser',
-        future: 'óra {0} kar kỹ'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'uri', past: 'kurã {0} si ser', future: 'kurã {0} kar kỹ'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'ha', past: 'segũno {0} si ser', future: 'segũno {0} kar kỹ'),
+    minute:
+        TimeAgoRelativeUnitLabels.same(current: 'mĩnũtu tag', past: 'mĩnũtu {0} si ser', future: 'mĩnũtu {0} kar kỹ'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'óra tag kã', past: 'óra {0} si ser', future: 'óra {0} kar kỹ'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'uri', past: 'kurã {0} si ser', future: 'kurã {0} kar kỹ'),
     week: TimeAgoRelativeUnitLabels.same(
-        current: 'simỹnỹ tag kã',
-        past: 'simỹnỹ {0} si ser',
-        future: 'simỹnỹ {0} kar kỹ'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'kysã tag kã',
-        past: 'kysã {0} si ser',
-        future: 'kysã {0} kar kỹ'),
+        current: 'simỹnỹ tag kã', past: 'simỹnỹ {0} si ser', future: 'simỹnỹ {0} kar kỹ'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'kysã tag kã', past: 'kysã {0} si ser', future: 'kysã {0} kar kỹ'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'kysã tẽgtũ tag',
-        past: 'kysã-tẽgtũ {0} si ser',
-        future: 'kysã-tẽgtũ {0} kar kỹ'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'prỹg tag kã',
-        past: 'prỹg {0} si ser',
-        future: 'prỹg {0} kar kỹ'),
+        current: 'kysã tẽgtũ tag', past: 'kysã-tẽgtũ {0} si ser', future: 'kysã-tẽgtũ {0} kar kỹ'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'prỹg tag kã', past: 'prỹg {0} si ser', future: 'prỹg {0} kar kỹ'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('segũno {0} si ser'),
@@ -80,32 +63,15 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'ha', past: 'seg. {0} si ser', future: 'seg. {0} kar kỹ'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'mĩnũtu tag',
-        past: 'mĩn. {0} si ser',
-        future: 'mĩn. {0} kar kỹ'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'óra tag kã', past: '{0} h si ser', future: '{0} h kar kỹ'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'uri', past: 'kurã {0} si ser', future: 'kurã {0} kar kỹ'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'simỹnỹ tag kã',
-        past: 'sim. {0} si ser',
-        future: 'sim. {0} kar kỹ'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'kysã tag kã',
-        past: 'kysã {0} si ser',
-        future: 'kysã {0} kar kỹ'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'ha', past: 'seg. {0} si ser', future: 'seg. {0} kar kỹ'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'mĩnũtu tag', past: 'mĩn. {0} si ser', future: 'mĩn. {0} kar kỹ'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'óra tag kã', past: '{0} h si ser', future: '{0} h kar kỹ'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'uri', past: 'kurã {0} si ser', future: 'kurã {0} kar kỹ'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'simỹnỹ tag kã', past: 'sim. {0} si ser', future: 'sim. {0} kar kỹ'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'kysã tag kã', past: 'kysã {0} si ser', future: 'kysã {0} kar kỹ'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'kysã tẽgtũ tag',
-        past: 'kysã-tẽgtũ {0} si ser',
-        future: 'kysã-tẽgtũ {0} kar kỹ'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'prỹg tag kã',
-        past: 'prỹg {0} si ser',
-        future: 'prỹg {0} kar kỹ'),
+        current: 'kysã tẽgtũ tag', past: 'kysã-tẽgtũ {0} si ser', future: 'kysã-tẽgtũ {0} kar kỹ'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'prỹg tag kã', past: 'prỹg {0} si ser', future: 'prỹg {0} kar kỹ'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('seg. {0}'),

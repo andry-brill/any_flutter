@@ -17,11 +17,7 @@ final class DecorationRenderer {
     this.onChanged,
   ) {
     final size = configuration.size;
-    if (size == null ||
-        !size.width.isFinite ||
-        !size.height.isFinite ||
-        size.width < 0 ||
-        size.height < 0) {
+    if (size == null || !size.width.isFinite || !size.height.isFinite || size.width < 0 || size.height < 0) {
       throw ArgumentError.value(
         size,
         'configuration.size',

@@ -28,12 +28,9 @@ void main() {
 
   test('evicts least recently used contours when limit is exceeded', () {
     DecorationCache.limit = 2;
-    final firstKey =
-        (_TestDecoration(1), const Size(10, 10), TextDirection.ltr);
-    final secondKey =
-        (_TestDecoration(2), const Size(10, 10), TextDirection.ltr);
-    final thirdKey =
-        (_TestDecoration(3), const Size(10, 10), TextDirection.ltr);
+    final firstKey = (_TestDecoration(1), const Size(10, 10), TextDirection.ltr);
+    final secondKey = (_TestDecoration(2), const Size(10, 10), TextDirection.ltr);
+    final thirdKey = (_TestDecoration(3), const Size(10, 10), TextDirection.ltr);
     final firstContour = _contour();
     final secondContour = _contour();
     final thirdContour = _contour();
@@ -49,12 +46,9 @@ void main() {
 
   test('refreshes key recency on get', () {
     DecorationCache.limit = 2;
-    final firstKey =
-        (_TestDecoration(1), const Size(10, 10), TextDirection.ltr);
-    final secondKey =
-        (_TestDecoration(2), const Size(10, 10), TextDirection.ltr);
-    final thirdKey =
-        (_TestDecoration(3), const Size(10, 10), TextDirection.ltr);
+    final firstKey = (_TestDecoration(1), const Size(10, 10), TextDirection.ltr);
+    final secondKey = (_TestDecoration(2), const Size(10, 10), TextDirection.ltr);
+    final thirdKey = (_TestDecoration(3), const Size(10, 10), TextDirection.ltr);
     final firstContour = _contour();
     final secondContour = _contour();
     final thirdContour = _contour();
@@ -118,8 +112,7 @@ class _TestDecoration extends Decoration {
   const _TestDecoration(this.value);
 
   @override
-  List<Point> buildPoints(Rect bounds, TextDirection? textDirection,
-      Border border, List<double> sideOffsets) {
+  List<Point> buildPoints(Rect bounds, TextDirection? textDirection, Border border, List<double> sideOffsets) {
     if (bounds.isEmpty) return const [];
     final side = border.sides.copyWith(offset: sideOffsets.single);
     return [

@@ -6,7 +6,6 @@ import '../interfaces/data_point_style.dart';
 import '../interfaces/sparklines_data.dart';
 
 abstract class AChartRenderer<DT extends ISparklinesData> implements IChartRenderer {
-
   @override
   void render(
     Canvas canvas,

@@ -45,8 +45,7 @@ final class SegmentProfile extends EdgeProfile implements WholeEdgeProfile {
   @override
   List<Point> buildPoints(double length, Side side) => const [];
   @override
-  bool operator ==(Object other) =>
-      other is SegmentProfile && other.segment == segment;
+  bool operator ==(Object other) => other is SegmentProfile && other.segment == segment;
   @override
   int get hashCode => segment.hashCode;
 }
@@ -111,8 +110,7 @@ abstract class _RepeatedProfile extends EdgeProfile {
     }.entries) {
       final value = entry.value;
       if (value != null && (!value.isFinite || value < 0)) {
-        throw ArgumentError.value(
-            entry.value, entry.key, 'Must be finite and nonnegative');
+        throw ArgumentError.value(entry.value, entry.key, 'Must be finite and nonnegative');
       }
     }
     return length - (startClearance ?? 0) - (endClearance ?? 0);
@@ -133,8 +131,8 @@ abstract class _RepeatedProfile extends EdgeProfile {
       other.innerCorners == innerCorners;
 
   @override
-  int get hashCode => Object.hash(runtimeType, count, depth, placement,
-      startClearance, endClearance, outerCorners, innerCorners);
+  int get hashCode =>
+      Object.hash(runtimeType, count, depth, placement, startClearance, endClearance, outerCorners, innerCorners);
 }
 
 /// Repeated waves tangent to the original edge at their endpoints.
@@ -158,8 +156,7 @@ class WaveProfile extends _RepeatedProfile {
     }
     if (span <= 0 || depth == 0) return const [];
     final pitch = span / count;
-    final shape =
-        _FittedZigZagCorner(p: pitch / 2, n: pitch / 2, depth: _displacement);
+    final shape = _FittedZigZagCorner(p: pitch / 2, n: pitch / 2, depth: _displacement);
     return [
       for (var i = 0; i < count; i++)
         Point(
@@ -194,8 +191,7 @@ abstract class _CorneredProfile extends _RepeatedProfile {
       );
 
   @override
-  bool operator ==(Object other) =>
-      other is _CorneredProfile && super == other && corners == other.corners;
+  bool operator ==(Object other) => other is _CorneredProfile && super == other && corners == other.corners;
   @override
   int get hashCode => Object.hash(super.hashCode, corners);
 }
@@ -282,27 +278,18 @@ class ZigZagProfile extends _CorneredProfile {
   }) : super(startClearance: startClearance, endClearance: endClearance);
 
   @override
-  bool operator ==(Object other) =>
-      other is ZigZagProfile &&
-      firstInside == other.firstInside &&
-      super == other;
+  bool operator ==(Object other) => other is ZigZagProfile && firstInside == other.firstInside && super == other;
 
   @override
   int get hashCode => Object.hash(super.hashCode, firstInside);
 
-  Corner? _fitInfinite(
-          Corner? corner, double pitch, double start, double end) =>
-      corner is RoundedCorner &&
-              corner.runtimeType == RoundedCorner &&
-              corner.p == double.infinity &&
-              corner.n == double.infinity
-          ? _ZigZagRoundedCorner(
-              pitch: pitch,
-              signedDepth: firstInside ? depth : -depth,
-              start: start,
-              end: end,
-              converter: corner.converter)
-          : corner;
+  Corner? _fitInfinite(Corner? corner, double pitch, double start, double end) => corner is RoundedCorner &&
+          corner.runtimeType == RoundedCorner &&
+          corner.p == double.infinity &&
+          corner.n == double.infinity
+      ? _ZigZagRoundedCorner(
+          pitch: pitch, signedDepth: firstInside ? depth : -depth, start: start, end: end, converter: corner.converter)
+      : corner;
 
   @override
   List<Point> buildPoints(double length, Side side) {
@@ -310,8 +297,7 @@ class ZigZagProfile extends _CorneredProfile {
     if (span <= 0 || depth == 0) return const [];
     if (placement == EdgePlacement.center) {
       // Each automatic end reserves one lobe width (half a full wave).
-      final automaticEnds =
-          (startClearance == null ? 1 : 0) + (endClearance == null ? 1 : 0);
+      final automaticEnds = (startClearance == null ? 1 : 0) + (endClearance == null ? 1 : 0);
       final pitch = span / (count + automaticEnds);
       final start = startClearance ?? pitch;
       final end = endClearance ?? pitch;
@@ -328,9 +314,7 @@ class ZigZagProfile extends _CorneredProfile {
       final sign = firstInside ? 1.0 : -1.0;
       return [
         if (start > 0) centeredPoint(start, 0),
-        for (var i = 0; i < count; i++)
-          centeredPoint(
-              start + (i + .5) * pitch, (i.isEven ? sign : -sign) * depth / 2),
+        for (var i = 0; i < count; i++) centeredPoint(start + (i + .5) * pitch, (i.isEven ? sign : -sign) * depth / 2),
         if (end > 0) centeredPoint(length - end, 0),
       ];
     }
@@ -389,8 +373,7 @@ class _ZigZagRoundedCorner extends Corner {
   // Type-changing corner transitions intentionally shrink the actual fitted
   // curve. Such a scaled curve is no longer an automatic-radius recipe.
   @override
-  Corner operator *(double factor) => RoundedCorner.elliptical(
-      p: p * factor, n: n * factor, converter: converter);
+  Corner operator *(double factor) => RoundedCorner.elliptical(p: p * factor, n: n * factor, converter: converter);
 
   @override
   Corner copyWith({double? p, double? n}) => _ZigZagRoundedCorner(
@@ -403,8 +386,7 @@ class _ZigZagRoundedCorner extends Corner {
       n: n ?? this.n);
 
   @override
-  Corner lerpTo(covariant _ZigZagRoundedCorner other, double t) =>
-      _ZigZagRoundedCorner(
+  Corner lerpTo(covariant _ZigZagRoundedCorner other, double t) => _ZigZagRoundedCorner(
         pitch: lerpDouble(pitch, other.pitch, t)!,
         signedDepth: lerpDouble(signedDepth, other.signedDepth, t)!,
         start: lerpDouble(start, other.start, t)!,
@@ -424,8 +406,7 @@ class _ZigZagRoundedCorner extends Corner {
       n == other.n;
 
   @override
-  int get hashCode =>
-      Object.hash(pitch, signedDepth, start, end, converter, p, n);
+  int get hashCode => Object.hash(pitch, signedDepth, start, end, converter, p, n);
 }
 
 class _ZigZagRoundedGeometry extends RoundedCornerGeometry {
@@ -434,10 +415,8 @@ class _ZigZagRoundedGeometry extends RoundedCornerGeometry {
   @override
   ResolvedCorner resolve(Corner settings, CornerFrame frame) {
     final corner = settings as _ZigZagRoundedCorner;
-    final rounded = super.resolve(
-        RoundedCorner.elliptical(
-            p: corner.p, n: corner.n, converter: corner.converter),
-        frame);
+    final rounded =
+        super.resolve(RoundedCorner.elliptical(p: corner.p, n: corner.n, converter: corner.converter), frame);
     return resolved(corner, frame, rounded.segments,
         parameters: rounded.parameters,
         center: rounded.center,

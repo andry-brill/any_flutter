@@ -11,9 +11,8 @@ int checkBiarcTween() {
   BoxDecoration box(Offset heading) => BoxDecoration(
         border: BoxBorder(
           sides: const Side(width: 4, color: Color(0xff00ff00)),
-          profiles: BoxBorderProfiles(
-              top: SegmentProfile(Biarc(
-                  startTangent: heading, endTangent: const Offset(1, 0)))),
+          profiles:
+              BoxBorderProfiles(top: SegmentProfile(Biarc(startTangent: heading, endTangent: const Offset(1, 0)))),
         ),
       );
   var checks = 0;
@@ -23,11 +22,9 @@ int checkBiarcTween() {
       final t = i / 100;
       final c = tween.lerp(t).buildContour(size, TextDirection.ltr);
       final top = c.segmentAt(0);
-      final expected = Offset.fromDirection(
-          ui.lerpDouble(start.direction, end.direction, t)!);
+      final expected = Offset.fromDirection(ui.lerpDouble(start.direction, end.direction, t)!);
       if ((top.tangentAtDistance(0) - expected).distance > 1e-8 ||
-          (top.tangentAtDistance(top.length) - const Offset(1, 0)).distance >
-              1e-8 ||
+          (top.tangentAtDistance(top.length) - const Offset(1, 0)).distance > 1e-8 ||
           c.regions(backgroundMerge: false).regions.isEmpty) {
         throw StateError('Incorrect biarc at $t from $start to $end');
       }
@@ -46,11 +43,7 @@ Future<int> checkCurvedRegressions() async {
   const decoration = BoxDecoration(
     border: BoxBorder(
       sides: side,
-      top: Side(
-          width: 10,
-          align: 0,
-          color: Color(0xff246193),
-          dash: Dash(pattern: [16, 12], resizing: {})),
+      top: Side(width: 10, align: 0, color: Color(0xff246193), dash: Dash(pattern: [16, 12], resizing: {})),
       profiles: BoxBorderProfiles(top: SegmentProfile(curve)),
       breaks: [BoxBreak.horizontal(ends: ZigZagSideEnd(trim: 12))],
     ),
@@ -61,10 +54,8 @@ Future<int> checkCurvedRegressions() async {
   for (int dpr = 1; dpr <= 3; dpr++) {
     final recorder = ui.PictureRecorder();
     final canvas = Canvas(recorder)..scale(dpr.toDouble());
-    final renderer = decoration.resolveRenderer(ImageConfiguration(
-        size: size,
-        devicePixelRatio: dpr.toDouble(),
-        textDirection: TextDirection.ltr));
+    final renderer = decoration.resolveRenderer(
+        ImageConfiguration(size: size, devicePixelRatio: dpr.toDouble(), textDirection: TextDirection.ltr));
     renderer.paint(canvas, offset);
     final picture = recorder.endRecording();
     final image = await picture.toImage(240 * dpr, 240 * dpr);
@@ -75,8 +66,7 @@ Future<int> checkCurvedRegressions() async {
         final index = at.dy.floor() * image.width + at.dx.floor();
         final alpha = pixels.getUint8(4 * index + 3);
         if (painted ? alpha < 245 : alpha > 10) {
-          throw StateError(
-              'Unexpected alpha $alpha at $p (DPR $dpr, painted $painted)');
+          throw StateError('Unexpected alpha $alpha at $p (DPR $dpr, painted $painted)');
         }
         checks++;
       }
@@ -85,8 +75,7 @@ Future<int> checkCurvedRegressions() async {
         for (final d in [8.0, 22.0]) {
           final s = 28 * i + d;
           for (final h in [-3.0, 3.0]) {
-            verify(
-                top.pointAtDistance(s) + top.normalAtDistance(s) * h, d == 8);
+            verify(top.pointAtDistance(s) + top.normalAtDistance(s) * h, d == 8);
           }
         }
       }

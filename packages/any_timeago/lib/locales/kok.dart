@@ -31,12 +31,10 @@ const _long = TimeAgoFormatLabels(
     second: TimeAgoRelativeUnitLabels(
         current: 'आतां',
         past: TimeAgoPluralLabels.same('{0} सॅकंड आदीं'),
-        future:
-            TimeAgoPluralLabels(one: '{0} सॅकंडान', other: '{0} सॅकंडानीं')),
+        future: TimeAgoPluralLabels(one: '{0} सॅकंडान', other: '{0} सॅकंडानीं')),
     minute: TimeAgoRelativeUnitLabels(
         current: 'हो मिनूट',
-        past: TimeAgoPluralLabels(
-            one: '{0} मिनूट आदीं', other: '{0} मिणटां आदीं'),
+        past: TimeAgoPluralLabels(one: '{0} मिनूट आदीं', other: '{0} मिणटां आदीं'),
         future: TimeAgoPluralLabels(one: '{0} मिणटान', other: '{0} मिणटांनी')),
     hour: TimeAgoRelativeUnitLabels(
         current: 'हें वर',
@@ -48,26 +46,19 @@ const _long = TimeAgoFormatLabels(
         future: TimeAgoPluralLabels(one: '{0} दिसान', other: '{0} दिसानीं')),
     week: TimeAgoRelativeUnitLabels(
         current: 'हो सप्तक',
-        past: TimeAgoPluralLabels(
-            one: '{0} सप्तक आदीं', other: '{0} सप्तकां आदीं'),
-        future:
-            TimeAgoPluralLabels(one: '{0} सप्तकान', other: '{0} सप्तकांनीं')),
+        past: TimeAgoPluralLabels(one: '{0} सप्तक आदीं', other: '{0} सप्तकां आदीं'),
+        future: TimeAgoPluralLabels(one: '{0} सप्तकान', other: '{0} सप्तकांनीं')),
     month: TimeAgoRelativeUnitLabels(
         current: 'हो म्हयनो',
-        past: TimeAgoPluralLabels(
-            one: '{0} म्हयनो आदीं', other: '{0} म्हयने आदीं'),
-        future: TimeAgoPluralLabels(
-            one: '{0} म्हयन्यान', other: '{0} म्हयन्यानीं')),
+        past: TimeAgoPluralLabels(one: '{0} म्हयनो आदीं', other: '{0} म्हयने आदीं'),
+        future: TimeAgoPluralLabels(one: '{0} म्हयन्यान', other: '{0} म्हयन्यानीं')),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'हें तिम्हयनाळें',
-        past: TimeAgoPluralLabels(
-            one: '{0} तिम्हयनाळें आदीं', other: '{0} तिम्हयनाळे आदीं'),
-        future: TimeAgoPluralLabels(
-            one: '{0} तिम्हयनाळ्यान', other: '{0} तिम्हयनाळ्यांनीं')),
+        past: TimeAgoPluralLabels(one: '{0} तिम्हयनाळें आदीं', other: '{0} तिम्हयनाळे आदीं'),
+        future: TimeAgoPluralLabels(one: '{0} तिम्हयनाळ्यान', other: '{0} तिम्हयनाळ्यांनीं')),
     year: TimeAgoRelativeUnitLabels(
         current: 'हें वर्स',
-        past:
-            TimeAgoPluralLabels(one: '{0} वर्स आदीं', other: '{0} वर्सां आदीं'),
+        past: TimeAgoPluralLabels(one: '{0} वर्स आदीं', other: '{0} वर्सां आदीं'),
         future: TimeAgoPluralLabels(one: '{0} वर्सान', other: '{0} वर्सांनीं')),
   ),
   units: TimeAgoUnitLabels(
@@ -97,8 +88,7 @@ const _short = TimeAgoFormatLabels(
     second: TimeAgoRelativeUnitLabels(
         current: 'आतां',
         past: TimeAgoPluralLabels.same('{0} सॅक. आदीं'),
-        future:
-            TimeAgoPluralLabels(one: '{0} सॅकंडान', other: '{0} सॅकंडानीं')),
+        future: TimeAgoPluralLabels(one: '{0} सॅकंडान', other: '{0} सॅकंडानीं')),
     minute: TimeAgoRelativeUnitLabels(
         current: 'हो मिन.',
         past: TimeAgoPluralLabels.same('{0} मिण. आदीं'),
@@ -113,24 +103,19 @@ const _short = TimeAgoFormatLabels(
         future: TimeAgoPluralLabels(one: '{0} दिसान', other: '{0} दिसानीं')),
     week: TimeAgoRelativeUnitLabels(
         current: 'हो सप्तक',
-        past: TimeAgoPluralLabels(
-            one: '{0} सप्तक आदीं', other: '{0} सप्तकां आदीं'),
-        future:
-            TimeAgoPluralLabels(one: '{0} सप्तकान', other: '{0} सप्तकांनीं')),
+        past: TimeAgoPluralLabels(one: '{0} सप्तक आदीं', other: '{0} सप्तकां आदीं'),
+        future: TimeAgoPluralLabels(one: '{0} सप्तकान', other: '{0} सप्तकांनीं')),
     month: TimeAgoRelativeUnitLabels(
         current: 'हो म्ह.',
         past: TimeAgoPluralLabels.same('{0} म्ह. आदीं'),
-        future: TimeAgoPluralLabels(
-            one: '{0} म्हयन्यान', other: '{0} म्हयन्यानीं')),
+        future: TimeAgoPluralLabels(one: '{0} म्हयन्यान', other: '{0} म्हयन्यानीं')),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'हें तिम्ह.',
         past: TimeAgoPluralLabels.same('{0} तिम्ह. आदीं'),
-        future: TimeAgoPluralLabels(
-            one: '{0} तिम्हयनाळ्यान', other: '{0} तिम्हयनाळ्यांनीं')),
+        future: TimeAgoPluralLabels(one: '{0} तिम्हयनाळ्यान', other: '{0} तिम्हयनाळ्यांनीं')),
     year: TimeAgoRelativeUnitLabels(
         current: 'हें वर्स',
-        past:
-            TimeAgoPluralLabels(one: '{0} वर्स आदीं', other: '{0} वर्सां आदीं'),
+        past: TimeAgoPluralLabels(one: '{0} वर्स आदीं', other: '{0} वर्सां आदीं'),
         future: TimeAgoPluralLabels(one: '{0} वर्सान', other: '{0} वर्सांनीं')),
   ),
   units: TimeAgoUnitLabels(
@@ -180,13 +165,11 @@ const _narrow = TimeAgoFormatLabels(
     month: TimeAgoRelativeUnitLabels(
         current: 'हो म्ह',
         past: TimeAgoPluralLabels.same('{0}म्ह आदीं'),
-        future:
-            TimeAgoPluralLabels(one: '{0}म्हयन्यान', other: '{0}म्हयन्यानीं')),
+        future: TimeAgoPluralLabels(one: '{0}म्हयन्यान', other: '{0}म्हयन्यानीं')),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'हें तिम्ह',
         past: TimeAgoPluralLabels.same('{0}तिम्ह आदीं'),
-        future: TimeAgoPluralLabels(
-            one: '{0}तिम्हयनाळ्यान', other: '{0}तिम्हयनाळ्यांनीं')),
+        future: TimeAgoPluralLabels(one: '{0}तिम्हयनाळ्यान', other: '{0}तिम्हयनाळ्यांनीं')),
     year: TimeAgoRelativeUnitLabels(
         current: 'हें वर्स',
         past: TimeAgoPluralLabels(one: '{0}वर्स आदीं', other: '{0}वर्सां आदीं'),

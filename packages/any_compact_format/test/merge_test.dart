@@ -9,15 +9,37 @@ String render(num value, CompactFormatDefinition format) => compactFormat(
   value,
   options: CompactFormatOptions(locale: english.locale, format: format),
 );
-List<(num?, num?)> bounds(CompactFormatDefinition format) => [for (final interval in format.overrides) (interval.from?.power, interval.to?.power)];
+List<(num?, num?)> bounds(CompactFormatDefinition format) => [
+  for (final interval in format.overrides) (interval.from?.power, interval.to?.power),
+];
 
 void main() {
   final target = CompactFormatDefinition(
     overrides: [
-      CompactInterval(from: CompactPower(power: -6), to: CompactPower(power: -3), scale: CompactPower(power: -6), formatter: (_) => 'A'),
-      CompactInterval(from: CompactPower(power: -3), to: CompactPower(power: 0), scale: CompactPower(power: -3), formatter: (_) => 'B'),
-      CompactInterval(from: CompactPower(power: 0), to: CompactPower(power: 3), scale: CompactPower(power: 0), formatter: (_) => 'C'),
-      CompactInterval(from: CompactPower(power: 3), to: CompactPower(power: 6), scale: CompactPower(power: 3), formatter: (_) => 'D'),
+      CompactInterval(
+        from: CompactPower(power: -6),
+        to: CompactPower(power: -3),
+        scale: CompactPower(power: -6),
+        formatter: (_) => 'A',
+      ),
+      CompactInterval(
+        from: CompactPower(power: -3),
+        to: CompactPower(power: 0),
+        scale: CompactPower(power: -3),
+        formatter: (_) => 'B',
+      ),
+      CompactInterval(
+        from: CompactPower(power: 0),
+        to: CompactPower(power: 3),
+        scale: CompactPower(power: 0),
+        formatter: (_) => 'C',
+      ),
+      CompactInterval(
+        from: CompactPower(power: 3),
+        to: CompactPower(power: 6),
+        scale: CompactPower(power: 3),
+        formatter: (_) => 'D',
+      ),
     ],
     formatter: (_) => 'fallback',
   );
@@ -29,15 +51,69 @@ void main() {
   );
 
   final cases = <({String name, num? from, num? to, List<(num, num)> ranges, Map<num, String> samples})>[
-    (name: 'omitted lower bound replaces only the preceding interval', from: null, to: 0, ranges: [(-6, -3), (-3, 0), (0, 3), (3, 6)], samples: {1e-6: 'A', 1e-3: 'override', 1: 'C'}),
-    (name: 'omitted upper bound replaces only the following interval', from: -6, to: null, ranges: [(-6, -3), (-3, 0), (0, 3), (3, 6)], samples: {1e-7: 'fallback', 1e-6: 'override', 1e-3: 'B'}),
-    (name: 'negative infinity replaces all smaller intervals', from: negativeInfinity, to: 0, ranges: [(negativeInfinity, 0), (0, 3), (3, 6)], samples: {1e-36: 'override', 1e-6: 'override', 0.001: 'override', 1: 'C'}),
-    (name: 'positive infinity replaces all larger intervals', from: 0, to: positiveInfinity, ranges: [(-6, -3), (-3, 0), (0, positiveInfinity)], samples: {0.001: 'B', 1: 'override', 1e9: 'override'}),
-    (name: 'no earlier boundary infers negative infinity', from: null, to: -7, ranges: [(negativeInfinity, -7), (-6, -3), (-3, 0), (0, 3), (3, 6)], samples: {1e-8: 'override', 1e-7: 'fallback', 1e-6: 'A'}),
-    (name: 'no later boundary infers positive infinity', from: 7, to: null, ranges: [(-6, -3), (-3, 0), (0, 3), (3, 6), (7, positiveInfinity)], samples: {1e5: 'D', 1e6: 'fallback', 1e7: 'override'}),
-    (name: 'inferred boundary trims an existing interval', from: null, to: -4, ranges: [(-6, -4), (-4, -3), (-3, 0), (0, 3), (3, 6)], samples: {1e-6: 'override', 1e-4: 'A', 1e-3: 'B'}),
-    (name: 'explicit interior range splits an existing interval', from: -5, to: -4, ranges: [(-6, -5), (-5, -4), (-4, -3), (-3, 0), (0, 3), (3, 6)], samples: {1e-6: 'A', 1e-5: 'override', 1e-4: 'A'}),
-    (name: 'both infinities replace the entire format range', from: negativeInfinity, to: positiveInfinity, ranges: [(negativeInfinity, positiveInfinity)], samples: {1e-36: 'override', 1e-6: 'override', 1: 'override', 1e12: 'override'}),
+    (
+      name: 'omitted lower bound replaces only the preceding interval',
+      from: null,
+      to: 0,
+      ranges: [(-6, -3), (-3, 0), (0, 3), (3, 6)],
+      samples: {1e-6: 'A', 1e-3: 'override', 1: 'C'},
+    ),
+    (
+      name: 'omitted upper bound replaces only the following interval',
+      from: -6,
+      to: null,
+      ranges: [(-6, -3), (-3, 0), (0, 3), (3, 6)],
+      samples: {1e-7: 'fallback', 1e-6: 'override', 1e-3: 'B'},
+    ),
+    (
+      name: 'negative infinity replaces all smaller intervals',
+      from: negativeInfinity,
+      to: 0,
+      ranges: [(negativeInfinity, 0), (0, 3), (3, 6)],
+      samples: {1e-36: 'override', 1e-6: 'override', 0.001: 'override', 1: 'C'},
+    ),
+    (
+      name: 'positive infinity replaces all larger intervals',
+      from: 0,
+      to: positiveInfinity,
+      ranges: [(-6, -3), (-3, 0), (0, positiveInfinity)],
+      samples: {0.001: 'B', 1: 'override', 1e9: 'override'},
+    ),
+    (
+      name: 'no earlier boundary infers negative infinity',
+      from: null,
+      to: -7,
+      ranges: [(negativeInfinity, -7), (-6, -3), (-3, 0), (0, 3), (3, 6)],
+      samples: {1e-8: 'override', 1e-7: 'fallback', 1e-6: 'A'},
+    ),
+    (
+      name: 'no later boundary infers positive infinity',
+      from: 7,
+      to: null,
+      ranges: [(-6, -3), (-3, 0), (0, 3), (3, 6), (7, positiveInfinity)],
+      samples: {1e5: 'D', 1e6: 'fallback', 1e7: 'override'},
+    ),
+    (
+      name: 'inferred boundary trims an existing interval',
+      from: null,
+      to: -4,
+      ranges: [(-6, -4), (-4, -3), (-3, 0), (0, 3), (3, 6)],
+      samples: {1e-6: 'override', 1e-4: 'A', 1e-3: 'B'},
+    ),
+    (
+      name: 'explicit interior range splits an existing interval',
+      from: -5,
+      to: -4,
+      ranges: [(-6, -5), (-5, -4), (-4, -3), (-3, 0), (0, 3), (3, 6)],
+      samples: {1e-6: 'A', 1e-5: 'override', 1e-4: 'A'},
+    ),
+    (
+      name: 'both infinities replace the entire format range',
+      from: negativeInfinity,
+      to: positiveInfinity,
+      ranges: [(negativeInfinity, positiveInfinity)],
+      samples: {1e-36: 'override', 1e-6: 'override', 1: 'override', 1e12: 'override'},
+    ),
   ];
   for (final sample in cases) {
     test(sample.name, () {
@@ -55,7 +131,10 @@ void main() {
   }
 
   test('inference includes both kinds of boundaries and preserves gaps', () {
-    final gapped = CompactFormatDefinition(overrides: [replacement(from: -6, to: -3), replacement(from: 0, to: 3)], formatter: (_) => 'gap');
+    final gapped = CompactFormatDefinition(
+      overrides: [replacement(from: -6, to: -3), replacement(from: 0, to: 3)],
+      formatter: (_) => 'gap',
+    );
     final fromEnd = gapped.copyWith(overrides: [replacement(to: -1)]);
     expect(bounds(fromEnd), [(-6, -3), (-3, -1), (0, 3)]);
     expect(render(0.01, fromEnd), 'override');
@@ -107,7 +186,11 @@ void main() {
       replacement(from: 0, to: 1.5),
       replacement(from: -100001, to: 0),
       replacement(from: 0, to: 100001),
-      const CompactInterval(from: CompactPower(power: 0), to: CompactPower(power: 3), scale: CompactPower(power: 100001)),
+      const CompactInterval(
+        from: CompactPower(power: 0),
+        to: CompactPower(power: 3),
+        scale: CompactPower(power: 100001),
+      ),
     ]) {
       expect(() => target.copyWith(overrides: [interval]), throwsArgumentError);
     }
@@ -122,7 +205,12 @@ void main() {
     );
     expect(render(1e-36, result), 'override');
     expect(render(1e36, result), 'override');
-    for (final interval in [replacement(from: positiveInfinity), replacement(to: negativeInfinity), replacement(from: double.nan), replacement(to: 0.5)]) {
+    for (final interval in [
+      replacement(from: positiveInfinity),
+      replacement(to: negativeInfinity),
+      replacement(from: double.nan),
+      replacement(to: 0.5),
+    ]) {
       expect(() => CompactFormatDefinition(overrides: [interval]), throwsArgumentError);
     }
   });

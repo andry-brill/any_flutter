@@ -131,16 +131,12 @@ TimeAgoUpdate _nextUpdate(TimeAgoStepContext context) {
       earliest = transition;
     }
   }
-  return earliest == null
-      ? const TimeAgoUpdate.never()
-      : TimeAgoUpdate.after(earliest.difference(to));
+  return earliest == null ? const TimeAgoUpdate.never() : TimeAgoUpdate.after(earliest.difference(to));
 }
 
 DateTime _startOfDay(DateTime value, {DateTime? like}) {
   final basis = like ?? value;
-  return basis.isUtc
-      ? DateTime.utc(value.year, value.month, value.day)
-      : DateTime(value.year, value.month, value.day);
+  return basis.isUtc ? DateTime.utc(value.year, value.month, value.day) : DateTime(value.year, value.month, value.day);
 }
 
 DateTime _startOfPreviousDay(DateTime value, {required DateTime like}) {

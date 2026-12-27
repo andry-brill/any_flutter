@@ -10,13 +10,21 @@ Widget _item(String id, {bool enabled = true, Widget? child}) => layout.Reordera
 );
 
 void main() {
-  testWidgets('pickup keeps the source position in an offset overlay and a fast release uses the latest target', (tester) async {
+  testWidgets('pickup keeps the source position in an offset overlay and a fast release uses the latest target', (
+    tester,
+  ) async {
     final moves = <(int, int)>[];
     await tester.pumpWidget(
       Padding(
         padding: const EdgeInsets.only(left: 70, top: 40),
         child: MaterialApp(
-          home: frame(layout.ReorderableWrap(onReorder: (a, b) => moves.add((a, b)), proxyBuilder: (_, child, index) => tile('proxy', 40, 20), children: [_item('a'), _item('b'), _item('c')])),
+          home: frame(
+            layout.ReorderableWrap(
+              onReorder: (a, b) => moves.add((a, b)),
+              proxyBuilder: (_, child, index) => tile('proxy', 40, 20),
+              children: [_item('a'), _item('b'), _item('c')],
+            ),
+          ),
         ),
       ),
     );
@@ -41,7 +49,14 @@ void main() {
         home: StatefulBuilder(
           builder: (_, setState) {
             refresh = setState;
-            return frame(layout.ReorderableWrap(dragEnabled: enabled, onReorder: (_, _) => fail('disabled'), onReorderEnd: (index) => setState(() => end = index), children: [_item('a'), _item('b')]));
+            return frame(
+              layout.ReorderableWrap(
+                dragEnabled: enabled,
+                onReorder: (_, _) => fail('disabled'),
+                onReorderEnd: (index) => setState(() => end = index),
+                children: [_item('a'), _item('b')],
+              ),
+            );
           },
         ),
       ),
@@ -111,7 +126,9 @@ void main() {
     });
   }
 
-  testWidgets('columns keep a wide tail span at the destination while the weight travels with its owner', (tester) async {
+  testWidgets('columns keep a wide tail span at the destination while the weight travels with its owner', (
+    tester,
+  ) async {
     final calls = <(int, int)>[];
     await tester.pumpWidget(
       MaterialApp(
@@ -153,7 +170,16 @@ void main() {
     testWidgets('$action clears a preview without committing it', (tester) async {
       final events = <int>[];
       Widget build({bool enabled = true, String member = 'c', String id = 'b'}) => MaterialApp(
-        home: frame(layout.ReorderableWrap(dragEnabled: enabled, dragMembership: [member], onReorder: (_, _) => fail('cancelled move'), onReorderEnd: events.add, children: [_item('a'), _item(id)]), width: 100),
+        home: frame(
+          layout.ReorderableWrap(
+            dragEnabled: enabled,
+            dragMembership: [member],
+            onReorder: (_, _) => fail('cancelled move'),
+            onReorderEnd: events.add,
+            children: [_item('a'), _item(id)],
+          ),
+          width: 100,
+        ),
       );
       await tester.pumpWidget(build());
       final drag = await tester.startGesture(tester.getCenter(key('a')));
@@ -197,7 +223,11 @@ void main() {
                 child: ColoredBox(color: Colors.red, child: tile('handle-a', 40, 20)),
               ),
               layout.ReorderableDragStartListener(
-                child: ColoredBox(key: const ValueKey('fixed'), color: Colors.green, child: tile('handle-fixed', 40, 20)),
+                child: ColoredBox(
+                  key: const ValueKey('fixed'),
+                  color: Colors.green,
+                  child: tile('handle-fixed', 40, 20),
+                ),
               ),
             ],
           ),
@@ -209,7 +239,9 @@ void main() {
   });
 
   testWidgets('duplicate keys identify the ambiguous item', (tester) async {
-    await tester.pumpWidget(frame(layout.ReorderableWrap(onReorder: (_, _) {}, children: [_item('one'), _item('one')])));
+    await tester.pumpWidget(
+      frame(layout.ReorderableWrap(onReorder: (_, _) {}, children: [_item('one'), _item('one')])),
+    );
     expect(tester.takeException().toString(), contains('Duplicate key'));
   });
 }

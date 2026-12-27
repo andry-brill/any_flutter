@@ -41,10 +41,7 @@ TreemapNormalizedTree<String> _aggregateTree({
     TreemapNode<String>(
       key: 'root',
       children: [
-        if (wrapped)
-          TreemapNode(key: 'wrapper', label: 'Wrapper', children: [branch])
-        else
-          branch,
+        if (wrapped) TreemapNode(key: 'wrapper', label: 'Wrapper', children: [branch]) else branch,
         if (split)
           TreemapNode(
             key: 'q',
@@ -55,30 +52,16 @@ TreemapNormalizedTree<String> _aggregateTree({
   );
 }
 
-final _aggregateKey = TreemapKey<String>.aggregate(
-  aggregateParent: TreemapKey.source('p'),
-  memberKeys: ['a', 'b'],
-);
+final _aggregateKey = TreemapKey<String>.aggregate(aggregateParent: TreemapKey.source('p'), memberKeys: ['a', 'b']);
 
 void main() {
   test('navigation commands are typed and safe', () {
-    final controller = TreemapController<String>()
-      ..synchronize(TreemapNormalizer.normalize(_tree()));
+    final controller = TreemapController<String>()..synchronize(TreemapNormalizer.normalize(_tree()));
     expect(controller.currentPath.map((entry) => entry.label), ['Root']);
-    expect(
-      controller.zoomTo('missing').status,
-      TreemapCommandStatus.missingKey,
-    );
-    expect(
-      controller.zoomTo('leaf').status,
-      TreemapCommandStatus.leafCannotBeFocused,
-    );
+    expect(controller.zoomTo('missing').status, TreemapCommandStatus.missingKey);
+    expect(controller.zoomTo('leaf').status, TreemapCommandStatus.leafCannotBeFocused);
     expect(controller.zoomTo('deep').succeeded, isTrue);
-    expect(controller.currentPath.map((entry) => entry.label), [
-      'Root',
-      'Group',
-      'Deep',
-    ]);
+    expect(controller.currentPath.map((entry) => entry.label), ['Root', 'Group', 'Deep']);
     expect(controller.canZoomOut, isTrue);
     expect(controller.zoomOut().succeeded, isTrue);
     expect(controller.focusKey, const TreemapKey.source('group'));
@@ -91,15 +74,10 @@ void main() {
       ..synchronize(TreemapNormalizer.normalize(_tree()))
       ..zoomTo('deep');
 
-    controller.synchronize(
-      TreemapNormalizer.normalize(_tree(includeDeep: false)),
-    );
+    controller.synchronize(TreemapNormalizer.normalize(_tree(includeDeep: false)));
 
     expect(controller.focusKey, const TreemapKey.source('group'));
-    expect(controller.currentPath.map((entry) => entry.label), [
-      'Root',
-      'Group',
-    ]);
+    expect(controller.currentPath.map((entry) => entry.label), ['Root', 'Group']);
   });
 
   test('a focused branch becoming a leaf falls back to a surviving branch', () {
@@ -124,8 +102,7 @@ void main() {
   });
 
   test('single and multiple selection enforce ownership limits', () {
-    final single = TreemapController<String>()
-      ..synchronize(TreemapNormalizer.normalize(_tree()));
+    final single = TreemapController<String>()..synchronize(TreemapNormalizer.normalize(_tree()));
     single
       ..select('group')
       ..select('deep');
@@ -141,40 +118,28 @@ void main() {
   });
 
   test('aggregate navigation rejects missing or nonsibling source members', () {
-    final controller = TreemapController<String>()
-      ..synchronize(TreemapNormalizer.normalize(_tree()));
+    final controller = TreemapController<String>()..synchronize(TreemapNormalizer.normalize(_tree()));
     addTearDown(controller.dispose);
     for (final keys in [
       ['missing', 'leaf'],
       ['root', 'leaf'],
       ['group', 'leaf'],
     ]) {
-      final key = TreemapKey.aggregate(
-        aggregateParent: const TreemapKey.source('root'),
-        memberKeys: keys,
-      );
-      expect(
-        controller.revealAggregate(key).status,
-        TreemapCommandStatus.missingKey,
-      );
+      final key = TreemapKey.aggregate(aggregateParent: const TreemapKey.source('root'), memberKeys: keys);
+      expect(controller.revealAggregate(key).status, TreemapCommandStatus.missingKey);
     }
     expect(controller.focusKey, const TreemapKey.source('root'));
   });
 
   test('aggregate reveal maintains typed membership and path', () {
-    final controller = TreemapController<String>()
-      ..synchronize(_aggregateTree());
+    final controller = TreemapController<String>()..synchronize(_aggregateTree());
     final result = controller.revealAggregate(_aggregateKey);
     expect(result.succeeded, isTrue);
     expect(controller.focusKey, _aggregateKey);
-    expect(controller.layoutFocus!.aggregateMembers.map((n) => n.key), [
-      'a',
-      'b',
-    ]);
+    expect(controller.layoutFocus!.aggregateMembers.map((n) => n.key), ['a', 'b']);
   });
   test('aggregate paths follow source ancestry and refresh labels, depths and members', () {
-    final controller = TreemapController<String>()
-      ..synchronize(_aggregateTree());
+    final controller = TreemapController<String>()..synchronize(_aggregateTree());
     addTearDown(controller.dispose);
     // Reveal a nested aggregate directly from the root focus.
     controller.revealAggregate(_aggregateKey);
@@ -190,18 +155,10 @@ void main() {
     controller.synchronize(next, notify: false);
     expect(notifications, 0);
     expect(controller.focusKey, _aggregateKey);
-    expect(controller.currentPath.map((entry) => entry.label), [
-      null,
-      'Wrapper',
-      'Renamed',
-      null,
-    ]);
+    expect(controller.currentPath.map((entry) => entry.label), [null, 'Wrapper', 'Renamed', null]);
     expect(controller.currentPath.map((entry) => entry.depth), [0, 1, 2, 3]);
     expect(controller.layoutFocus!.path, controller.currentPath);
-    expect(
-      controller.layoutFocus!.aggregateMembers.first,
-      same(next.nodes['a']),
-    );
+    expect(controller.layoutFocus!.aggregateMembers.first, same(next.nodes['a']));
     expect(oldPath[1].label, 'Parent');
     expect(controller.zoomOut().succeeded, isTrue);
     expect(controller.focusKey, const TreemapKey.source('p'));
@@ -210,8 +167,7 @@ void main() {
   });
 
   test('aggregate reparenting invalidates its old identity and keeps navigation usable', () {
-    final controller = TreemapController<String>()
-      ..synchronize(_aggregateTree());
+    final controller = TreemapController<String>()..synchronize(_aggregateTree());
     addTearDown(controller.dispose);
     controller.revealAggregate(_aggregateKey);
     controller.synchronize(_aggregateTree(parent: 'q'));
@@ -222,22 +178,17 @@ void main() {
     expect(controller.zoomOut().succeeded, isTrue);
   });
 
-  test(
-    'aggregate members split across parents fall back to a surviving ancestor',
-    () {
-      final controller = TreemapController<String>()
-        ..synchronize(_aggregateTree());
-      addTearDown(controller.dispose);
-      controller.revealAggregate(_aggregateKey);
-      controller.synchronize(_aggregateTree(split: true));
-      expect(controller.focusKey, const TreemapKey.source('p'));
-      expect(controller.zoomOut().succeeded, isTrue);
-    },
-  );
+  test('aggregate members split across parents fall back to a surviving ancestor', () {
+    final controller = TreemapController<String>()..synchronize(_aggregateTree());
+    addTearDown(controller.dispose);
+    controller.revealAggregate(_aggregateKey);
+    controller.synchronize(_aggregateTree(split: true));
+    expect(controller.focusKey, const TreemapKey.source('p'));
+    expect(controller.zoomOut().succeeded, isTrue);
+  });
 
   test('aggregate falls back to parent when a member disappears', () {
-    final controller = TreemapController<String>()
-      ..synchronize(_aggregateTree());
+    final controller = TreemapController<String>()..synchronize(_aggregateTree());
     addTearDown(controller.dispose);
     controller.revealAggregate(_aggregateKey);
     final next = _aggregateTree(includeFirst: false, label: 'Updated');

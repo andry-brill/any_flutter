@@ -27,28 +27,16 @@ const _localeName = 'ml';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'ഇപ്പോൾ',
-        past: '{0} സെക്കൻഡ് മുമ്പ്',
-        future: '{0} സെക്കൻഡിൽ'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'ഈ മിനിറ്റിൽ',
-        past: '{0} മിനിറ്റ് മുമ്പ്',
-        future: '{0} മിനിറ്റിൽ'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'ഈ മണിക്കൂറിൽ',
-        past: '{0} മണിക്കൂർ മുമ്പ്',
-        future: '{0} മണിക്കൂറിൽ'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'ഇന്ന്', past: '{0} ദിവസം മുമ്പ്', future: '{0} ദിവസത്തിൽ'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'ഈ ആഴ്ച', past: '{0} ആഴ്ച മുമ്പ്', future: '{0} ആഴ്ചയിൽ'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'ഈ മാസം', past: '{0} മാസം മുമ്പ്', future: '{0} മാസത്തിൽ'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'ഈ പാദം', past: '{0} പാദം മുമ്പ്', future: '{0} പാദത്തിൽ'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'ഈ വർ‌ഷം', past: '{0} വർഷം മുമ്പ്', future: '{0} വർഷത്തിൽ'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'ഇപ്പോൾ', past: '{0} സെക്കൻഡ് മുമ്പ്', future: '{0} സെക്കൻഡിൽ'),
+    minute:
+        TimeAgoRelativeUnitLabels.same(current: 'ഈ മിനിറ്റിൽ', past: '{0} മിനിറ്റ് മുമ്പ്', future: '{0} മിനിറ്റിൽ'),
+    hour:
+        TimeAgoRelativeUnitLabels.same(current: 'ഈ മണിക്കൂറിൽ', past: '{0} മണിക്കൂർ മുമ്പ്', future: '{0} മണിക്കൂറിൽ'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'ഇന്ന്', past: '{0} ദിവസം മുമ്പ്', future: '{0} ദിവസത്തിൽ'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'ഈ ആഴ്ച', past: '{0} ആഴ്ച മുമ്പ്', future: '{0} ആഴ്ചയിൽ'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'ഈ മാസം', past: '{0} മാസം മുമ്പ്', future: '{0} മാസത്തിൽ'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'ഈ പാദം', past: '{0} പാദം മുമ്പ്', future: '{0} പാദത്തിൽ'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'ഈ വർ‌ഷം', past: '{0} വർഷം മുമ്പ്', future: '{0} വർഷത്തിൽ'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} സെക്കൻഡ'),
@@ -74,28 +62,16 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'ഇപ്പോൾ',
-        past: '{0} സെക്കൻഡ് മുമ്പ്',
-        future: '{0} സെക്കൻഡിൽ'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'ഈ മിനിറ്റിൽ',
-        past: '{0} മിനിറ്റ് മുമ്പ്',
-        future: '{0} മിനിറ്റിൽ'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'ഈ മണിക്കൂറിൽ',
-        past: '{0} മണിക്കൂർ മുമ്പ്',
-        future: '{0} മണിക്കൂറിൽ'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'ഇന്ന്', past: '{0} ദിവസം മുമ്പ്', future: '{0} ദിവസത്തിൽ'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'ഈ ആഴ്ച', past: '{0} ആഴ്ച മുമ്പ്', future: '{0} ആഴ്ചയിൽ'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'ഈ മാസം', past: '{0} മാസം മുമ്പ്', future: '{0} മാസത്തിൽ'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'ഈ പാദം', past: '{0} പാദം മുമ്പ്', future: '{0} പാദത്തിൽ'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'ഈ വർ‌ഷം', past: '{0} വർഷം മുമ്പ്', future: '{0} വർഷത്തിൽ'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'ഇപ്പോൾ', past: '{0} സെക്കൻഡ് മുമ്പ്', future: '{0} സെക്കൻഡിൽ'),
+    minute:
+        TimeAgoRelativeUnitLabels.same(current: 'ഈ മിനിറ്റിൽ', past: '{0} മിനിറ്റ് മുമ്പ്', future: '{0} മിനിറ്റിൽ'),
+    hour:
+        TimeAgoRelativeUnitLabels.same(current: 'ഈ മണിക്കൂറിൽ', past: '{0} മണിക്കൂർ മുമ്പ്', future: '{0} മണിക്കൂറിൽ'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'ഇന്ന്', past: '{0} ദിവസം മുമ്പ്', future: '{0} ദിവസത്തിൽ'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'ഈ ആഴ്ച', past: '{0} ആഴ്ച മുമ്പ്', future: '{0} ആഴ്ചയിൽ'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'ഈ മാസം', past: '{0} മാസം മുമ്പ്', future: '{0} മാസത്തിൽ'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'ഈ പാദം', past: '{0} പാദം മുമ്പ്', future: '{0} പാദത്തിൽ'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'ഈ വർ‌ഷം', past: '{0} വർഷം മുമ്പ്', future: '{0} വർഷത്തിൽ'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} സെക്കൻഡ'),

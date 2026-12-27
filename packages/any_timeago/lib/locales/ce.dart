@@ -28,36 +28,19 @@ const _localeName = 'ce';
 
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'хӀинца',
-        past: '{0} секунд хьалха',
-        future: '{0} секунд яьлча'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'хӀокху минотехь',
-        past: '{0} минот хьалха',
-        future: '{0} минот яьлча'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'хӀинца', past: '{0} секунд хьалха', future: '{0} секунд яьлча'),
+    minute:
+        TimeAgoRelativeUnitLabels.same(current: 'хӀокху минотехь', past: '{0} минот хьалха', future: '{0} минот яьлча'),
     hour: TimeAgoRelativeUnitLabels.same(
-        current: 'хӀокху сахьтехь',
-        past: '{0} сахьт хьалха',
-        future: '{0} сахьт даьлча'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'тахана', past: '{0} де хьалха', future: '{0} де даьлча'),
+        current: 'хӀокху сахьтехь', past: '{0} сахьт хьалха', future: '{0} сахьт даьлча'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'тахана', past: '{0} де хьалха', future: '{0} де даьлча'),
     week: TimeAgoRelativeUnitLabels.same(
-        current: 'карарчу кӀирнахь',
-        past: '{0} кӀира хьалха',
-        future: '{0} кӀира даьлча'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'карарчу баттахь',
-        past: '{0} бутт хьалха',
-        future: '{0} бутт баьлча'),
+        current: 'карарчу кӀирнахь', past: '{0} кӀира хьалха', future: '{0} кӀира даьлча'),
+    month:
+        TimeAgoRelativeUnitLabels.same(current: 'карарчу баттахь', past: '{0} бутт хьалха', future: '{0} бутт баьлча'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'this quarter',
-        past: '{0} квартал хьалха',
-        future: '{0} квартал яьлча'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'карарчу шарахь',
-        past: '{0} шо хьалха',
-        future: '{0} шо даьлча'),
+        current: 'this quarter', past: '{0} квартал хьалха', future: '{0} квартал яьлча'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'карарчу шарахь', past: '{0} шо хьалха', future: '{0} шо даьлча'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} секунд'),
@@ -83,36 +66,20 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'хӀинца', past: '{0} сек. хьалха', future: '{0} сек. яьлча'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'хӀокху минотехь',
-        past: '{0} мин. хьалха',
-        future: '{0} мин. яьлча'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'хӀинца', past: '{0} сек. хьалха', future: '{0} сек. яьлча'),
+    minute:
+        TimeAgoRelativeUnitLabels.same(current: 'хӀокху минотехь', past: '{0} мин. хьалха', future: '{0} мин. яьлча'),
     hour: TimeAgoRelativeUnitLabels.same(
-        current: 'хӀокху сахьтехь',
-        past: '{0} сахь. хьалха',
-        future: '{0} сахь. даьлча'),
+        current: 'хӀокху сахьтехь', past: '{0} сахь. хьалха', future: '{0} сахь. даьлча'),
     day: TimeAgoRelativeUnitLabels(
         current: 'тахана',
         past: TimeAgoPluralLabels(one: '{0} д. хьалха', other: '{0} де хьалха'),
         future: TimeAgoPluralLabels.same('{0} д. даьлча')),
     week: TimeAgoRelativeUnitLabels.same(
-        current: 'карарчу кӀирнахь',
-        past: '{0} кӀир. хьалха',
-        future: '{0} кӀир. даьлча'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'карарчу баттахь',
-        past: '{0} б. хьалха',
-        future: '{0} б. баьлча'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'this quarter',
-        past: '{0} кв. хьалха',
-        future: '{0} кв. яьлча'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'карарчу шарахь',
-        past: '{0} ш. хьалха',
-        future: '{0} ш. даьлча'),
+        current: 'карарчу кӀирнахь', past: '{0} кӀир. хьалха', future: '{0} кӀир. даьлча'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'карарчу баттахь', past: '{0} б. хьалха', future: '{0} б. баьлча'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'this quarter', past: '{0} кв. хьалха', future: '{0} кв. яьлча'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'карарчу шарахь', past: '{0} ш. хьалха', future: '{0} ш. даьлча'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} сек.'),
@@ -138,36 +105,20 @@ const _short = TimeAgoFormatLabels(
 
 const _narrow = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'хӀинца', past: '{0} сек. хьалха', future: '{0} сек. яьлча'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'хӀокху минотехь',
-        past: '{0} мин. хьалха',
-        future: '{0} мин. яьлча'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'хӀинца', past: '{0} сек. хьалха', future: '{0} сек. яьлча'),
+    minute:
+        TimeAgoRelativeUnitLabels.same(current: 'хӀокху минотехь', past: '{0} мин. хьалха', future: '{0} мин. яьлча'),
     hour: TimeAgoRelativeUnitLabels.same(
-        current: 'хӀокху сахьтехь',
-        past: '{0} сахь. хьалха',
-        future: '{0} сахь. даьлча'),
+        current: 'хӀокху сахьтехь', past: '{0} сахь. хьалха', future: '{0} сахь. даьлча'),
     day: TimeAgoRelativeUnitLabels(
         current: 'тахана',
         past: TimeAgoPluralLabels(one: 'де хьалха', other: '{0} де хьалха'),
         future: TimeAgoPluralLabels.same('{0} д. даьлча')),
     week: TimeAgoRelativeUnitLabels.same(
-        current: 'карарчу кӀирнахь',
-        past: '{0} кӀир. хьалха',
-        future: '{0} кӀир. даьлча'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'карарчу баттахь',
-        past: '{0} б. хьалха',
-        future: '{0} б. баьлча'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'this quarter',
-        past: '{0} кв. хьалха',
-        future: '{0} кв. яьлча'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'карарчу шарахь',
-        past: '{0} ш. хьалха',
-        future: '{0} ш. даьлча'),
+        current: 'карарчу кӀирнахь', past: '{0} кӀир. хьалха', future: '{0} кӀир. даьлча'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'карарчу баттахь', past: '{0} б. хьалха', future: '{0} б. баьлча'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'this quarter', past: '{0} кв. хьалха', future: '{0} кв. яьлча'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'карарчу шарахь', past: '{0} ш. хьалха', future: '{0} ш. даьлча'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} сек.'),

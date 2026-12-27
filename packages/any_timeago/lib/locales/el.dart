@@ -30,54 +30,39 @@ const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels(
         current: 'τώρα',
-        past: TimeAgoPluralLabels(
-            one: 'πριν από {0} δευτερόλεπτο',
-            other: 'πριν από {0} δευτερόλεπτα'),
-        future: TimeAgoPluralLabels(
-            one: 'σε {0} δευτερόλεπτο', other: 'σε {0} δευτερόλεπτα')),
+        past: TimeAgoPluralLabels(one: 'πριν από {0} δευτερόλεπτο', other: 'πριν από {0} δευτερόλεπτα'),
+        future: TimeAgoPluralLabels(one: 'σε {0} δευτερόλεπτο', other: 'σε {0} δευτερόλεπτα')),
     minute: TimeAgoRelativeUnitLabels(
         current: 'τρέχον λεπτό',
-        past: TimeAgoPluralLabels(
-            one: 'πριν από {0} λεπτό', other: 'πριν από {0} λεπτά'),
-        future:
-            TimeAgoPluralLabels(one: 'σε {0} λεπτό', other: 'σε {0} λεπτά')),
+        past: TimeAgoPluralLabels(one: 'πριν από {0} λεπτό', other: 'πριν από {0} λεπτά'),
+        future: TimeAgoPluralLabels(one: 'σε {0} λεπτό', other: 'σε {0} λεπτά')),
     hour: TimeAgoRelativeUnitLabels(
         current: 'τρέχουσα ώρα',
-        past: TimeAgoPluralLabels(
-            one: 'πριν από {0} ώρα', other: 'πριν από {0} ώρες'),
+        past: TimeAgoPluralLabels(one: 'πριν από {0} ώρα', other: 'πριν από {0} ώρες'),
         future: TimeAgoPluralLabels(one: 'σε {0} ώρα', other: 'σε {0} ώρες')),
     day: TimeAgoRelativeUnitLabels(
         current: 'σήμερα',
-        past: TimeAgoPluralLabels(
-            one: 'πριν από {0} ημέρα', other: 'πριν από {0} ημέρες'),
-        future:
-            TimeAgoPluralLabels(one: 'σε {0} ημέρα', other: 'σε {0} ημέρες')),
+        past: TimeAgoPluralLabels(one: 'πριν από {0} ημέρα', other: 'πριν από {0} ημέρες'),
+        future: TimeAgoPluralLabels(one: 'σε {0} ημέρα', other: 'σε {0} ημέρες')),
     week: TimeAgoRelativeUnitLabels(
         current: 'τρέχουσα εβδομάδα',
-        past: TimeAgoPluralLabels(
-            one: 'πριν από {0} εβδομάδα', other: 'πριν από {0} εβδομάδες'),
-        future: TimeAgoPluralLabels(
-            one: 'σε {0} εβδομάδα', other: 'σε {0} εβδομάδες')),
+        past: TimeAgoPluralLabels(one: 'πριν από {0} εβδομάδα', other: 'πριν από {0} εβδομάδες'),
+        future: TimeAgoPluralLabels(one: 'σε {0} εβδομάδα', other: 'σε {0} εβδομάδες')),
     month: TimeAgoRelativeUnitLabels(
         current: 'τρέχων μήνας',
-        past: TimeAgoPluralLabels(
-            one: 'πριν από {0} μήνα', other: 'πριν από {0} μήνες'),
+        past: TimeAgoPluralLabels(one: 'πριν από {0} μήνα', other: 'πριν από {0} μήνες'),
         future: TimeAgoPluralLabels(one: 'σε {0} μήνα', other: 'σε {0} μήνες')),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'τρέχον τρίμηνο',
-        past: TimeAgoPluralLabels(
-            one: 'πριν από {0} τρίμηνο', other: 'πριν από {0} τρίμηνα'),
-        future: TimeAgoPluralLabels(
-            one: 'σε {0} τρίμηνο', other: 'σε {0} τρίμηνα')),
+        past: TimeAgoPluralLabels(one: 'πριν από {0} τρίμηνο', other: 'πριν από {0} τρίμηνα'),
+        future: TimeAgoPluralLabels(one: 'σε {0} τρίμηνο', other: 'σε {0} τρίμηνα')),
     year: TimeAgoRelativeUnitLabels(
         current: 'φέτος',
-        past: TimeAgoPluralLabels(
-            one: 'πριν από {0} έτος', other: 'πριν από {0} έτη'),
+        past: TimeAgoPluralLabels(one: 'πριν από {0} έτος', other: 'πριν από {0} έτη'),
         future: TimeAgoPluralLabels(one: 'σε {0} έτος', other: 'σε {0} έτη')),
   ),
   units: TimeAgoUnitLabels(
-    second:
-        TimeAgoPluralLabels(one: '{0} δευτερόλεπτο', other: '{0} δευτερόλεπτα'),
+    second: TimeAgoPluralLabels(one: '{0} δευτερόλεπτο', other: '{0} δευτερόλεπτα'),
     minute: TimeAgoPluralLabels(one: '{0} λεπτό', other: '{0} λεπτά'),
     hour: TimeAgoPluralLabels(one: '{0} ώρα', other: '{0} ώρες'),
     day: TimeAgoPluralLabels(one: '{0} ημέρα', other: '{0} ημέρες'),
@@ -100,33 +85,20 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'τώρα', past: 'πριν από {0} δευτ.', future: 'σε {0} δευτ.'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'τρέχον λεπτό',
-        past: 'πριν από {0} λεπ.',
-        future: 'σε {0} λεπ.'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'τρέχουσα ώρα', past: 'πριν από {0} ώ.', future: 'σε {0} ώ.'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'σήμερα', past: 'πριν από {0} ημ.', future: 'σε {0} ημ.'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'τρέχ. εβδομάδα',
-        past: 'πριν από {0} εβδ.',
-        future: 'σε {0} εβδ.'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'τώρα', past: 'πριν από {0} δευτ.', future: 'σε {0} δευτ.'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'τρέχον λεπτό', past: 'πριν από {0} λεπ.', future: 'σε {0} λεπ.'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'τρέχουσα ώρα', past: 'πριν από {0} ώ.', future: 'σε {0} ώ.'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'σήμερα', past: 'πριν από {0} ημ.', future: 'σε {0} ημ.'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'τρέχ. εβδομάδα', past: 'πριν από {0} εβδ.', future: 'σε {0} εβδ.'),
     month: TimeAgoRelativeUnitLabels(
         current: 'τρέχων μήνας',
-        past: TimeAgoPluralLabels(
-            one: 'πριν από {0} μήνα', other: 'πριν από {0} μήνες'),
+        past: TimeAgoPluralLabels(one: 'πριν από {0} μήνα', other: 'πριν από {0} μήνες'),
         future: TimeAgoPluralLabels(one: 'σε {0} μήνα', other: 'σε {0} μήνες')),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'τρέχον τρίμ.',
-        past: 'πριν από {0} τρίμ.',
-        future: 'σε {0} τρίμ.'),
+    quarter:
+        TimeAgoRelativeUnitLabels.same(current: 'τρέχον τρίμ.', past: 'πριν από {0} τρίμ.', future: 'σε {0} τρίμ.'),
     year: TimeAgoRelativeUnitLabels(
         current: 'φέτος',
-        past: TimeAgoPluralLabels(
-            one: 'πριν από {0} έτος', other: 'πριν από {0} έτη'),
+        past: TimeAgoPluralLabels(one: 'πριν από {0} έτος', other: 'πριν από {0} έτη'),
         future: TimeAgoPluralLabels(one: 'σε {0} έτος', other: 'σε {0} έτη')),
   ),
   units: TimeAgoUnitLabels(
@@ -153,22 +125,13 @@ const _short = TimeAgoFormatLabels(
 
 const _narrow = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'τώρα', past: '{0} δ. πριν', future: 'σε {0} δ.'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'τρέχον λεπτό', past: '{0} λ. πριν', future: 'σε {0} λ.'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'τρέχουσα ώρα', past: '{0} ώ. πριν', future: 'σε {0} ώ.'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'σήμερα', past: '{0} ημ. πριν', future: 'σε {0} ημ.'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'τρέχ. εβδ.', past: '{0} εβδ. πριν', future: 'σε {0} εβδ.'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'τρέχ. μήνας', past: '{0} μ. πριν', future: 'σε {0} μ.'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'τρέχον τρίμ.',
-        past: '{0} τρίμ. πριν',
-        future: 'σε {0} τρίμ.'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'τώρα', past: '{0} δ. πριν', future: 'σε {0} δ.'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'τρέχον λεπτό', past: '{0} λ. πριν', future: 'σε {0} λ.'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'τρέχουσα ώρα', past: '{0} ώ. πριν', future: 'σε {0} ώ.'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'σήμερα', past: '{0} ημ. πριν', future: 'σε {0} ημ.'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'τρέχ. εβδ.', past: '{0} εβδ. πριν', future: 'σε {0} εβδ.'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'τρέχ. μήνας', past: '{0} μ. πριν', future: 'σε {0} μ.'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'τρέχον τρίμ.', past: '{0} τρίμ. πριν', future: 'σε {0} τρίμ.'),
     year: TimeAgoRelativeUnitLabels(
         current: 'φέτος',
         past: TimeAgoPluralLabels(one: '{0} έτος πριν', other: '{0} έτη πριν'),
@@ -199,29 +162,21 @@ const _narrow = TimeAgoFormatLabels(
 const _mini = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('{0}δ. πριν'),
-        future: TimeAgoPluralLabels.same('σε {0}δ.')),
+        past: TimeAgoPluralLabels.same('{0}δ. πριν'), future: TimeAgoPluralLabels.same('σε {0}δ.')),
     minute: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('{0}λ. πριν'),
-        future: TimeAgoPluralLabels.same('σε {0}λ.')),
+        past: TimeAgoPluralLabels.same('{0}λ. πριν'), future: TimeAgoPluralLabels.same('σε {0}λ.')),
     hour: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('{0}ώρ. πριν'),
-        future: TimeAgoPluralLabels.same('σε {0}ώρ.')),
+        past: TimeAgoPluralLabels.same('{0}ώρ. πριν'), future: TimeAgoPluralLabels.same('σε {0}ώρ.')),
     day: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('{0}ημ. πριν'),
-        future: TimeAgoPluralLabels.same('σε {0}ημ.')),
+        past: TimeAgoPluralLabels.same('{0}ημ. πριν'), future: TimeAgoPluralLabels.same('σε {0}ημ.')),
     week: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('{0}εβδ. πριν'),
-        future: TimeAgoPluralLabels.same('σε {0}εβδ.')),
+        past: TimeAgoPluralLabels.same('{0}εβδ. πριν'), future: TimeAgoPluralLabels.same('σε {0}εβδ.')),
     month: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('{0}μην. πριν'),
-        future: TimeAgoPluralLabels.same('σε {0}μην.')),
+        past: TimeAgoPluralLabels.same('{0}μην. πριν'), future: TimeAgoPluralLabels.same('σε {0}μην.')),
     quarter: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('{0} τρίμ. πριν'),
-        future: TimeAgoPluralLabels.same('σε {0} τρίμ.')),
+        past: TimeAgoPluralLabels.same('{0} τρίμ. πριν'), future: TimeAgoPluralLabels.same('σε {0} τρίμ.')),
     year: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('{0}χρ. πριν'),
-        future: TimeAgoPluralLabels.same('σε {0}χρ.')),
+        past: TimeAgoPluralLabels.same('{0}χρ. πριν'), future: TimeAgoPluralLabels.same('σε {0}χρ.')),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0}δ.'),

@@ -5,7 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'harness.dart';
 
 void main() {
-  layout.RenderLayoutBox box(WidgetTester tester) => tester.renderObject<layout.RenderLayoutBox>(find.byType(layout.Wrap));
+  layout.RenderLayoutBox box(WidgetTester tester) =>
+      tester.renderObject<layout.RenderLayoutBox>(find.byType(layout.Wrap));
 
   testWidgets('responsive children receive the full loose width and unlimited height on every run', (t) async {
     final widths = <double>[];
@@ -23,7 +24,10 @@ void main() {
                 expect(constraints.minWidth, 0);
                 expect(constraints.maxHeight, double.infinity);
                 widths.add(constraints.maxWidth);
-                return ValueListenableBuilder<double>(valueListenable: preferred, builder: (_, width, _) => tile('second', width, 20));
+                return ValueListenableBuilder<double>(
+                  valueListenable: preferred,
+                  builder: (_, width, _) => tile('second', width, 20),
+                );
               },
             ),
           ],
@@ -145,7 +149,8 @@ void main() {
         maxRuns: 2,
         expanded: expanded,
         onVisibleLayoutChanged: (value) => reports.add((value.visibleCount, value.collapsible)),
-        overflowBuilder: (_, count) => SizedBox(key: const ValueKey('more'), width: 50, height: 20, child: Text(expanded ? 'Less' : '+$count')),
+        overflowBuilder: (_, count) =>
+            SizedBox(key: const ValueKey('more'), width: 50, height: 20, child: Text(expanded ? 'Less' : '+$count')),
         children: [
           for (var i = 0; i < 4; i++) tile('item $i', 50, 20),
           Focus(
@@ -188,7 +193,8 @@ void main() {
     Widget subject(double width) => frame(
       layout.Wrap(
         maxRuns: 1,
-        overflowBuilder: (_, count) => SizedBox(key: const ValueKey('more'), width: count < 10 ? 20 : 30, height: 20, child: Text('+$count')),
+        overflowBuilder: (_, count) =>
+            SizedBox(key: const ValueKey('more'), width: count < 10 ? 20 : 30, height: 20, child: Text('+$count')),
         children: [for (var i = 0; i < 12; i++) tile('item $i', 30)],
       ),
       width: width,
@@ -225,7 +231,11 @@ void main() {
   });
 
   testWidgets('Wrap diagnoses incompatible placement and negative pair gaps', (t) async {
-    for (final child in [layout.GridPlacement(child: tile('item', 10)), layout.WrapItem(child: tile('item', 10)), layout.Shrinkable(child: tile('item', 10))]) {
+    for (final child in [
+      layout.GridPlacement(child: tile('item', 10)),
+      layout.WrapItem(child: tile('item', 10)),
+      layout.Shrinkable(child: tile('item', 10)),
+    ]) {
       await t.pumpWidget(frame(Offstage(child: layout.Wrap(children: [child])), width: 80, height: 40));
       expect(t.takeException(), isA<FlutterError>());
     }

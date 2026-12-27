@@ -2,27 +2,21 @@ import 'dart:ui';
 import 'package:any_sparklines/any_sparklines.dart';
 import 'package:test/test.dart';
 
-
 enum _SeatTag { vip, window, aisle, accessible }
 
 class _FirstData extends ADataPointPlainData<_FirstData> {
-
   final String value;
 
   const _FirstData(this.value);
-
 }
 
 class _SecondData extends ADataPointPlainData<_SecondData> {
-
   final String value;
 
   const _SecondData(this.value);
-
 }
 
 class _RecordingLabels implements ISeatLabelBuilder {
-
   final List<String?> labels;
 
   int nextCalls = 0;
@@ -37,11 +31,9 @@ class _RecordingLabels implements ISeatLabelBuilder {
   void validate() {
     validateCalls++;
   }
-
 }
 
 class _CoordinateLabels implements ISeatLabelBuilder {
-
   const _CoordinateLabels();
 
   @override
@@ -49,13 +41,10 @@ class _CoordinateLabels implements ISeatLabelBuilder {
 
   @override
   void validate() {}
-
 }
 
 void main() {
-
   group('SeatKey and SeatSelector', () {
-
     test('seat identity uses area, row, and column but not label or tags', () {
       final mutableTags = <Object>{_SeatTag.vip};
       final key = SeatKey(label: '12A', row: 1, column: 2, area: 'main', tags: mutableTags);
@@ -75,12 +64,34 @@ void main() {
       final key = SeatKey(label: '3D', row: 3, column: 4, tags: {_SeatTag.vip, _SeatTag.window});
 
       expect(SeatSelector().matches(key), isTrue);
-      expect(SeatSelector(labels: {'other', '3D'}, rows: {2, 3}, columns: {4, 5}, areas: {'main', null}, tags: {{_SeatTag.aisle}, {_SeatTag.vip, _SeatTag.window}}).matches(key), isTrue);
+      expect(
+          SeatSelector(labels: {
+            'other',
+            '3D'
+          }, rows: {
+            2,
+            3
+          }, columns: {
+            4,
+            5
+          }, areas: {
+            'main',
+            null
+          }, tags: {
+            {_SeatTag.aisle},
+            {_SeatTag.vip, _SeatTag.window}
+          }).matches(key),
+          isTrue);
       expect(SeatSelector(labels: {'other'}).matches(key), isFalse);
       expect(SeatSelector(rows: {1, 2}).matches(key), isFalse);
       expect(SeatSelector(columns: {1, 2}).matches(key), isFalse);
       expect(SeatSelector(areas: {'main'}).matches(key), isFalse);
-      expect(SeatSelector(tags: {{_SeatTag.vip, _SeatTag.aisle}, {_SeatTag.accessible}}).matches(key), isFalse);
+      expect(
+          SeatSelector(tags: {
+            {_SeatTag.vip, _SeatTag.aisle},
+            {_SeatTag.accessible}
+          }).matches(key),
+          isFalse);
     });
 
     test('selector snapshots every set including nested tag groups', () {
@@ -100,7 +111,6 @@ void main() {
   });
 
   group('SeatsBuilder', () {
-
     test('seat actions are deferred and generate or override labels during build', () {
       final defaultLabels = _RecordingLabels(['main-5-7']);
       final groupLabels = _RecordingLabels(['group-5-9']);
@@ -114,10 +124,8 @@ void main() {
         area: 'main',
         tags: {_SeatTag.vip},
         labelBuilder: defaultLabels,
-      )
-          .seat()
-          .seat(label: 'custom', dy: 3.0, z: 4.0, area: 'other', tags: {_SeatTag.aisle})
-          .seats(1, labelBuilder: groupLabels);
+      ).seat().seat(label: 'custom', dy: 3.0, z: 4.0, area: 'other', tags: {_SeatTag.aisle}).seats(1,
+          labelBuilder: groupLabels);
 
       expect(defaultLabels.nextCalls, equals(0));
       expect(defaultLabels.validateCalls, equals(0));
@@ -171,10 +179,7 @@ void main() {
     });
 
     test('per-call null area temporarily overrides a non-null default', () {
-      final points = SeatsBuilder(area: 'main')
-          .seat(area: null)
-          .seat()
-          .build();
+      final points = SeatsBuilder(area: 'main').seat(area: null).seat().build();
 
       expect((points[0].key! as SeatKey).area, isNull);
       expect((points[1].key! as SeatKey).area, equals('main'));
@@ -215,12 +220,7 @@ void main() {
     });
 
     test('skip consumes full slots and columns without emitting points', () {
-      final points = SeatsBuilder(x: 5.0, seatDx: 2.0, gapDx: 0.5, column: 3)
-          .skip(2)
-          .seat()
-          .skip()
-          .seat()
-          .build();
+      final points = SeatsBuilder(x: 5.0, seatDx: 2.0, gapDx: 0.5, column: 3).skip(2).seat().skip().seat().build();
 
       expect(points.map((point) => point.x), orderedEquals([10.0, 15.0]));
       expect(points.map((point) => (point.key! as SeatKey).column), orderedEquals([5, 7]));
@@ -239,21 +239,13 @@ void main() {
       expect(points.length, equals(9));
       expect(points.map((point) => point.x), orderedEquals([0.0, 1.0, 3.0, 0.0, 1.0, 3.0, 0.0, 1.0, 3.0]));
       expect(points.map((point) => point.y), orderedEquals([0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0]));
-      expect(points.map((point) => (point.key! as SeatKey).label), orderedEquals(['1:1', '1:2', '1:4', '2:1', '2:2', '2:4', '3:1', '3:2', '3:4']));
+      expect(points.map((point) => (point.key! as SeatKey).label),
+          orderedEquals(['1:1', '1:2', '1:4', '2:1', '2:2', '2:4', '3:1', '3:2', '3:4']));
     });
 
     test('record blocks can be nested and repeat zero removes its block', () {
-      final points = SeatsBuilder()
-          .record()
-          .record()
-          .seat()
-          .nextRow()
-          .repeat(2)
-          .repeat(2)
-          .record()
-          .seat()
-          .repeat(0)
-          .build();
+      final points =
+          SeatsBuilder().record().record().seat().nextRow().repeat(2).repeat(2).record().seat().repeat(0).build();
 
       expect(points.map((point) => (point.key! as SeatKey).row), orderedEquals([1, 2, 3, 4]));
     });
@@ -268,14 +260,12 @@ void main() {
           .saveRecord(key: 'row');
 
       expect(builder.build(), isEmpty);
-      final points = builder
-          .repeat(2, key: 'row')
-          .nextRow()
-          .repeat(2, key: 'row')
-          .build();
+      final points = builder.repeat(2, key: 'row').nextRow().repeat(2, key: 'row').build();
 
-      expect(points.map((point) => point.y), orderedEquals([0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 3.0, 3.0, 3.0, 4.0, 4.0, 4.0]));
-      expect(points.map((point) => (point.key! as SeatKey).label), orderedEquals(['1:1', '1:2', '1:4', '2:1', '2:2', '2:4', '4:1', '4:2', '4:4', '5:1', '5:2', '5:4']));
+      expect(
+          points.map((point) => point.y), orderedEquals([0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 3.0, 3.0, 3.0, 4.0, 4.0, 4.0]));
+      expect(points.map((point) => (point.key! as SeatKey).label),
+          orderedEquals(['1:1', '1:2', '1:4', '2:1', '2:2', '2:4', '4:1', '4:2', '4:4', '5:1', '5:2', '5:4']));
     });
 
     test('saved records use current defaults and compose inside recordings', () {
@@ -293,7 +283,8 @@ void main() {
           .build();
 
       expect(points.map((point) => point.x), orderedEquals([0.0, 1.0, 0.0, 1.5, 0.0, 1.5]));
-      expect(points.map((point) => (point.key! as SeatKey).area), orderedEquals([null, null, 'business', 'business', 'business', 'business']));
+      expect(points.map((point) => (point.key! as SeatKey).area),
+          orderedEquals([null, null, 'business', 'business', 'business', 'business']));
       expect(points.map((point) => (point.key! as SeatKey).row), orderedEquals([1, 1, 2, 2, 3, 3]));
     });
 
@@ -347,25 +338,26 @@ void main() {
     test('saveState exclusions and saveOnlyState selections restore only included fields', () {
       const originalData = _FirstData('original');
       const changedData = _SecondData('changed');
-      final points = SeatsBuilder(gapDx: 0.1, area: 'base', tags: {_SeatTag.vip}, data: const {_FirstData: originalData})
-          .saveState(key: 'exceptArea', area: false)
-          .gap(gapDx: 0.8)
-          .area('changed')
-          .tags({_SeatTag.window})
-          .data(const {_SecondData: changedData})
-          .restoreState('exceptArea')
-          .seat()
-          .seat()
-          .saveOnlyState(key: 'areaOnly', area: true)
-          .gap(gapDx: 0.9)
-          .area('final')
-          .tags({_SeatTag.aisle})
-          .data(const {_SecondData: changedData})
-          .restoreState('areaOnly')
-          .nextRow()
-          .seat()
-          .seat()
-          .build();
+      final points =
+          SeatsBuilder(gapDx: 0.1, area: 'base', tags: {_SeatTag.vip}, data: const {_FirstData: originalData})
+              .saveState(key: 'exceptArea', area: false)
+              .gap(gapDx: 0.8)
+              .area('changed')
+              .tags({_SeatTag.window})
+              .data(const {_SecondData: changedData})
+              .restoreState('exceptArea')
+              .seat()
+              .seat()
+              .saveOnlyState(key: 'areaOnly', area: true)
+              .gap(gapDx: 0.9)
+              .area('final')
+              .tags({_SeatTag.aisle})
+              .data(const {_SecondData: changedData})
+              .restoreState('areaOnly')
+              .nextRow()
+              .seat()
+              .seat()
+              .build();
 
       expect(points.map((point) => point.x), orderedEquals([0.0, 1.1, 0.0, 1.9]));
       expect(points.map((point) => (point.key! as SeatKey).area), everyElement('changed'));
@@ -444,9 +436,8 @@ void main() {
       const overrideFirst = _FirstData('override first');
       const nextFirst = _FirstData('next first');
       final builder = SeatsBuilder(data: const {_FirstData: baseFirst, _SecondData: baseSecond})
-          .seat(data: const {_FirstData: overrideFirst})
-          .data(const {_FirstData: nextFirst})
-          .seat(data: const {_FirstData: null});
+          .seat(data: const {_FirstData: overrideFirst}).data(const {_FirstData: nextFirst}).seat(
+              data: const {_FirstData: null});
       final points = builder.build();
 
       expect(points[0].of<_FirstData>(), same(overrideFirst));
@@ -520,13 +511,25 @@ void main() {
   });
 
   group('DataPointPipeline seats', () {
-
     test('applies set selector, exact keys, and predicate as AND filters', () {
       final selectedKey = SeatKey(label: '1B', row: 1, column: 2, area: 'main');
       const style = CircleDataPointStyle(radius: Px(4.0), color: Color(0xFF2196F3));
-      final selectedKeys = <SeatKey>{SeatKey(label: 'stored-id', row: 1, column: 2, area: 'main', tags: {_SeatTag.window})};
+      final selectedKeys = <SeatKey>{
+        SeatKey(label: 'stored-id', row: 1, column: 2, area: 'main', tags: {_SeatTag.window})
+      };
       final pipeline = DataPointPipeline().seats(
-        selector: SeatSelector(labels: {'1B', '1C'}, rows: {1, 3}, areas: {'main'}, tags: {{_SeatTag.vip}, {_SeatTag.accessible}}),
+        selector: SeatSelector(labels: {
+          '1B',
+          '1C'
+        }, rows: {
+          1,
+          3
+        }, areas: {
+          'main'
+        }, tags: {
+          {_SeatTag.vip},
+          {_SeatTag.accessible}
+        }),
         keys: selectedKeys,
         predicate: (point, key) => point.x > 0.0 && key.column == 2,
         style: style,
@@ -534,7 +537,10 @@ void main() {
       selectedKeys.clear();
       final input = [
         DataPoint(x: 0.0, dy: 0.0, key: SeatKey(label: '1A', row: 1, column: 1, area: 'main', tags: {_SeatTag.vip})),
-        DataPoint(x: 1.0, dy: 0.0, key: SeatKey(label: '1B', row: 1, column: 2, area: 'main', tags: {_SeatTag.vip, _SeatTag.aisle})),
+        DataPoint(
+            x: 1.0,
+            dy: 0.0,
+            key: SeatKey(label: '1B', row: 1, column: 2, area: 'main', tags: {_SeatTag.vip, _SeatTag.aisle})),
         DataPoint(x: 2.0, dy: 0.0, key: SeatKey(label: '2B', row: 2, column: 2, area: 'main', tags: {_SeatTag.vip})),
         const DataPoint(x: 3.0, dy: 0.0, key: 'not a seat'),
       ];
@@ -554,12 +560,12 @@ void main() {
       const baseStyle = CircleDataPointStyle(radius: Px(3.0), color: Color(0xFF2196F3));
       const finalStyle = CircleDataPointStyle(radius: Px(5.0), color: Color(0xFFF44336));
       final key = SeatKey(label: '1A', row: 1, column: 1);
-      final pipeline = DataPointPipeline()
-          .seats(style: baseStyle)
-          .seats(keys: {key}, style: finalStyle, extent: newExtent);
+      final pipeline =
+          DataPointPipeline().seats(style: baseStyle).seats(keys: {key}, style: finalStyle, extent: newExtent);
       final out = pipeline.build([
         DataPoint(x: 0.0, dy: 0.0, key: key, data: const {_FirstData: metadata, IDataPointExtent: oldExtent}),
-        DataPoint(x: 1.0, dy: 0.0, key: SeatKey(label: '1B', row: 1, column: 2), data: const {IDataPointExtent: oldExtent}),
+        DataPoint(
+            x: 1.0, dy: 0.0, key: SeatKey(label: '1B', row: 1, column: 2), data: const {IDataPointExtent: oldExtent}),
       ]);
 
       expect(out[0].style, same(finalStyle));

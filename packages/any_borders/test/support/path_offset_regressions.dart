@@ -1,8 +1,7 @@
 import 'dart:ui' as ui;
 
 import 'package:any_borders/any_borders.dart';
-import 'package:flutter/painting.dart'
-    hide BoxBorder, BoxDecoration, Decoration, Shadow;
+import 'package:flutter/painting.dart' hide BoxBorder, BoxDecoration, Decoration, Shadow;
 
 /// Independent pixel expectations shared by native and standalone CanvasKit runs.
 Future<int> checkPathOffsetRegressions() async {
@@ -23,13 +22,9 @@ Future<int> checkPathOffsetRegressions() async {
       borders: [BoxBorder(offset: 10), BoxBorder(offset: -6)],
       shadows: [Shadow(color: Color(0xff000000), offset: Offset(6, 0))]);
   const roundedOut = BoxDecoration(
-      offset: 8,
-      border: BoxBorder(corners: RoundedCorner(radius: 20)),
-      background: Background(color: green));
+      offset: 8, border: BoxBorder(corners: RoundedCorner(radius: 20)), background: Background(color: green));
   const roundedIn = BoxDecoration(
-      offset: -8,
-      border: BoxBorder(corners: RoundedCorner(radius: 20)),
-      background: Background(color: green));
+      offset: -8, border: BoxBorder(corners: RoundedCorner(radius: 20)), background: Background(color: green));
   const empty = BoxDecoration(
       offset: -31,
       border: BoxBorder(sides: Side(width: 80, align: 1, color: blue)),
@@ -37,14 +32,7 @@ Future<int> checkPathOffsetRegressions() async {
       shadows: [Shadow(color: Color(0xff000000), offset: Offset(6, 0))]);
   var checks = 0;
   for (final dpr in [1, 2, 3]) {
-    for (final mode in [
-      'layers',
-      'shadow',
-      'clip',
-      'roundedOut',
-      'roundedIn',
-      'empty'
-    ]) {
+    for (final mode in ['layers', 'shadow', 'clip', 'roundedOut', 'roundedIn', 'empty']) {
       final d = switch (mode) {
         'layers' => layered,
         'roundedOut' => roundedOut,
@@ -61,18 +49,13 @@ Future<int> checkPathOffsetRegressions() async {
         canvas.clipPath(d.getClipPath(origin & size, TextDirection.ltr));
         canvas.drawPaint(Paint()..color = green);
       } else {
-        painter.paint(
-            canvas,
-            origin,
-            const ImageConfiguration(
-                size: size, textDirection: TextDirection.ltr));
+        painter.paint(canvas, origin, const ImageConfiguration(size: size, textDirection: TextDirection.ltr));
       }
       final picture = recorder.endRecording();
       final image = await picture.toImage(140 * dpr, 100 * dpr);
       picture.dispose();
       painter.dispose();
-      final bytes =
-          (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!;
+      final bytes = (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!;
       final probes = mode == 'layers'
           ? <(int, int, List<int>)>[
               (15, 50, [0, 0, 255, 255]),
@@ -126,11 +109,8 @@ Future<int> checkPathOffsetRegressions() async {
                             ];
       try {
         for (final (x, y, expected) in probes) {
-          final index = (((y + 0.5) * dpr).floor() * image.width +
-                  ((x + 0.5) * dpr).floor()) *
-              4;
-          final actual =
-              List.generate(4, (channel) => bytes.getUint8(index + channel));
+          final index = (((y + 0.5) * dpr).floor() * image.width + ((x + 0.5) * dpr).floor()) * 4;
+          final actual = List.generate(4, (channel) => bytes.getUint8(index + channel));
           for (var channel = 0; channel < 4; channel++) {
             if ((actual[channel] - expected[channel]).abs() > 1) {
               throw StateError('Offset $mode DPR $dpr at ($x,$y): '
@@ -156,20 +136,13 @@ Future<int> _checkSideOffsetPixels() async {
       right: Side(offset: -6, width: 4, color: blue),
       bottom: Side(offset: -4, width: 4, color: blue),
       left: Side(offset: 3, width: 4, color: blue));
-  const asymmetric =
-      BoxDecoration(border: border, background: Background(color: green));
+  const asymmetric = BoxDecoration(border: border, background: Background(color: green));
   const shadow = BoxDecoration(
-      border: BoxBorder(
-          top: Side(offset: 8),
-          right: Side(offset: -6),
-          bottom: Side(offset: -4),
-          left: Side(offset: 3)),
+      border: BoxBorder(top: Side(offset: 8), right: Side(offset: -6), bottom: Side(offset: -4), left: Side(offset: 3)),
       shadows: [Shadow(color: Color(0xff000000), offset: Offset(6, 0))]);
   final tween = DecorationTween(
       begin: const BoxDecoration(background: Background(color: green)),
-      end: const BoxDecoration(
-          border: BoxBorder(right: Side(offset: -120)),
-          background: Background(color: green)));
+      end: const BoxDecoration(border: BoxBorder(right: Side(offset: -120)), background: Background(color: green)));
   final fixtures = <(String, Decoration, bool, List<(int, int, List<int>)>)>[
     (
       'asymmetric',
@@ -242,31 +215,21 @@ Future<int> _checkSideOffsetPixels() async {
         ..drawColor(white, BlendMode.src);
       final painter = decoration.createBoxPainter();
       if (clip) {
-        canvas
-            .clipPath(decoration.getClipPath(origin & size, TextDirection.ltr));
+        canvas.clipPath(decoration.getClipPath(origin & size, TextDirection.ltr));
         canvas.drawPaint(Paint()..color = green);
       } else {
-        painter.paint(
-            canvas,
-            origin,
-            const ImageConfiguration(
-                size: size, textDirection: TextDirection.ltr));
+        painter.paint(canvas, origin, const ImageConfiguration(size: size, textDirection: TextDirection.ltr));
       }
       final picture = recorder.endRecording();
       final image = await picture.toImage(140 * dpr, 100 * dpr);
       picture.dispose();
       painter.dispose();
       try {
-        final bytes =
-            (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!;
+        final bytes = (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!;
         for (final (x, y, expected) in probes) {
-          final index = (((y + .5) * dpr).floor() * image.width +
-                  ((x + .5) * dpr).floor()) *
-              4;
-          final actual =
-              List.generate(4, (channel) => bytes.getUint8(index + channel));
-          if (List.generate(4, (i) => (actual[i] - expected[i]).abs())
-              .any((d) => d > 1)) {
+          final index = (((y + .5) * dpr).floor() * image.width + ((x + .5) * dpr).floor()) * 4;
+          final actual = List.generate(4, (channel) => bytes.getUint8(index + channel));
+          if (List.generate(4, (i) => (actual[i] - expected[i]).abs()).any((d) => d > 1)) {
             throw StateError('Side offset $name DPR $dpr at ($x,$y): '
                 'expected $expected, actual $actual');
           }

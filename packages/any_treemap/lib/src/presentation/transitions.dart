@@ -10,8 +10,5 @@ final class TreemapTransitionSpec {
 
 /// Provides reusable transition specifications for explicit chart animation.
 abstract final class TreemapTransitions {
-  static const standard = TreemapTransitionSpec(
-    duration: Duration(milliseconds: 300),
-    curve: Curves.easeInOutCubic,
-  );
+  static const standard = TreemapTransitionSpec(duration: Duration(milliseconds: 300), curve: Curves.easeInOutCubic);
 }

@@ -24,11 +24,9 @@ enum TreemapTooltipPlacement {
 /// Builds the visual shell around tooltip contents.
 ///
 /// The default builder returns a configurable [TreemapTooltipContainer].
-typedef TreemapTooltipContainerBuilder =
-    Widget Function(BuildContext context, Widget child);
+typedef TreemapTooltipContainerBuilder = Widget Function(BuildContext context, Widget child);
 
-Widget _buildTreemapTooltipContainer(BuildContext context, Widget child) =>
-    TreemapTooltipContainer(child: child);
+Widget _buildTreemapTooltipContainer(BuildContext context, Widget child) => TreemapTooltipContainer(child: child);
 
 /// Configures tooltip activation, placement, constraints, and visual shell.
 final class TreemapTooltipConfig {
@@ -73,8 +71,7 @@ final class TreemapTooltipConfig {
     margin: margin ?? this.margin,
     maxWidth: maxWidth ?? this.maxWidth,
     containerBuilder: containerBuilder ?? this.containerBuilder,
-    suppressDuringAnimation:
-        suppressDuringAnimation ?? this.suppressDuringAnimation,
+    suppressDuringAnimation: suppressDuringAnimation ?? this.suppressDuringAnimation,
   );
 
   @override

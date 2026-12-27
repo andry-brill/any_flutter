@@ -3,13 +3,11 @@ import 'data_point.dart';
 import 'seat_key.dart';
 import 'seat_label_builder.dart';
 
-
 typedef _SeatsAction = void Function(_SeatsBuildState state);
 
 const _seatAreaNotProvided = Object();
 
 class SeatsBuilder {
-
   final _SeatsBuildConfiguration _configuration;
   final List<_SeatsAction> _actions = [];
   final List<int> _recordingStarts = [];
@@ -31,21 +29,21 @@ class SeatsBuilder {
     DataPointDataMap data = const {},
     ISeatLabelBuilder labelBuilder = const NullLabels(),
   }) : _configuration = _SeatsBuildConfiguration(
-    x: x,
-    y: y,
-    dy: dy,
-    z: z,
-    seatDx: seatDx,
-    rowDy: rowDy,
-    gapDx: gapDx,
-    gapDy: gapDy,
-    row: row,
-    column: column,
-    area: area,
-    tags: Set<Object>.unmodifiable(tags),
-    data: Map<Type, IDataPointData?>.unmodifiable(data),
-    labelBuilder: labelBuilder,
-  ) {
+          x: x,
+          y: y,
+          dy: dy,
+          z: z,
+          seatDx: seatDx,
+          rowDy: rowDy,
+          gapDx: gapDx,
+          gapDy: gapDy,
+          row: row,
+          column: column,
+          area: area,
+          tags: Set<Object>.unmodifiable(tags),
+          data: Map<Type, IDataPointData?>.unmodifiable(data),
+          labelBuilder: labelBuilder,
+        ) {
     _validateFinite(x, 'x');
     _validateFinite(y, 'y');
     _validateFinite(dy, 'dy');
@@ -258,16 +256,16 @@ class SeatsBuilder {
     final recordedTags = tags == null ? null : Set<Object>.unmodifiable(tags);
     final recordedData = Map<Type, IDataPointData?>.unmodifiable(data);
     _actions.add((state) => state.addSeats(
-      count: count,
-      label: label,
-      labelBuilder: labelBuilder,
-      dy: dy,
-      z: z,
-      area: area,
-      hasArea: hasArea,
-      tags: recordedTags,
-      data: recordedData,
-    ));
+          count: count,
+          label: label,
+          labelBuilder: labelBuilder,
+          dy: dy,
+          z: z,
+          area: area,
+          hasArea: hasArea,
+          tags: recordedTags,
+          data: recordedData,
+        ));
   }
 
   static void _validateFinite(double value, String name) {
@@ -293,11 +291,9 @@ class SeatsBuilder {
       throw ArgumentError.value(value, name, 'must be non-negative');
     }
   }
-
 }
 
 class _SeatsBuildConfiguration {
-
   final double x;
   final double y;
   final double dy;
@@ -329,11 +325,9 @@ class _SeatsBuildConfiguration {
     required this.data,
     required this.labelBuilder,
   });
-
 }
 
 class _SeatsBuildState {
-
   final double startX;
   final double seatDx;
   final double rowDy;
@@ -359,24 +353,24 @@ class _SeatsBuildState {
   final List<_SeatsStateSnapshot> stateSnapshots = [];
   final Map<String, _SeatsStateSnapshot> namedStateSnapshots = {};
 
-  _SeatsBuildState(_SeatsBuildConfiguration configuration) :
-    startX = configuration.x,
-    currentX = configuration.x,
-    currentY = configuration.y,
-    dy = configuration.dy,
-    z = configuration.z,
-    seatDx = configuration.seatDx,
-    rowDy = configuration.rowDy,
-    gapDx = configuration.gapDx,
-    gapDy = configuration.gapDy,
-    currentRow = configuration.row,
-    startColumn = configuration.column,
-    currentColumn = configuration.column,
-    area = configuration.area,
-    tags = configuration.tags,
-    data = configuration.data,
-    defaultLabelBuilder = configuration.labelBuilder,
-    labelBuilders = [configuration.labelBuilder];
+  _SeatsBuildState(_SeatsBuildConfiguration configuration)
+      : startX = configuration.x,
+        currentX = configuration.x,
+        currentY = configuration.y,
+        dy = configuration.dy,
+        z = configuration.z,
+        seatDx = configuration.seatDx,
+        rowDy = configuration.rowDy,
+        gapDx = configuration.gapDx,
+        gapDy = configuration.gapDy,
+        currentRow = configuration.row,
+        startColumn = configuration.column,
+        currentColumn = configuration.column,
+        area = configuration.area,
+        tags = configuration.tags,
+        data = configuration.data,
+        defaultLabelBuilder = configuration.labelBuilder,
+        labelBuilders = [configuration.labelBuilder];
 
   void addSeats({
     required int count,
@@ -506,11 +500,9 @@ class _SeatsBuildState {
     slotsInRow++;
     return currentX;
   }
-
 }
 
 class _SeatsStateSnapshot {
-
   final bool hasGap;
   final bool hasArea;
   final bool hasTags;
@@ -542,5 +534,4 @@ class _SeatsStateSnapshot {
     if (hasTags) state.tags = tags;
     if (hasData) state.data = data;
   }
-
 }

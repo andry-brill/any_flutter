@@ -62,20 +62,14 @@ TreemapNode<String> _deepTree() => TreemapNode(
   ],
 );
 
-Offset _centerOf(
-  WidgetTester tester,
-  TreemapGeometrySnapshot<String> snapshot,
-  String key,
-) {
+Offset _centerOf(WidgetTester tester, TreemapGeometrySnapshot<String> snapshot, String key) {
   final chartOrigin = tester.getTopLeft(find.byType(TreemapChart<String>));
   final bounds = snapshot.index[TreemapKey.source(key)]!.bounds;
   return chartOrigin + Offset(bounds.centerX, bounds.centerY);
 }
 
 void main() {
-  testWidgets('hover tooltip follows each topmost visible leaf', (
-    tester,
-  ) async {
+  testWidgets('hover tooltip follows each topmost visible leaf', (tester) async {
     final controller = TreemapController<String>();
     addTearDown(controller.dispose);
     TreemapGeometrySnapshot<String>? snapshot;
@@ -86,22 +80,14 @@ void main() {
           width: 500,
           height: 300,
           child: TreemapChart<String>(
-            data: TreemapData.fromTree(
-              TreemapNormalizer.normalize(_consumerTree()),
-            ),
+            data: TreemapData.fromTree(TreemapNormalizer.normalize(_consumerTree())),
             tiles: testTreemapTiles(),
             controller: controller,
             tooltip: TreemapTooltip(
-              config: const TreemapTooltipConfig(
-                activation: TreemapTooltipActivation.hover,
-              ),
-              builder: (context, details) => Text(
-                details.label ?? '',
-                key: const ValueKey('visible-leaf-tooltip'),
-              ),
+              config: const TreemapTooltipConfig(activation: TreemapTooltipActivation.hover),
+              builder: (context, details) => Text(details.label ?? '', key: const ValueKey('visible-leaf-tooltip')),
             ),
-            onPresentationChanged: (presentation) =>
-                snapshot = presentation.targetSnapshot!,
+            onPresentationChanged: (presentation) => snapshot = presentation.targetSnapshot!,
           ),
         ),
       ),
@@ -117,17 +103,10 @@ void main() {
       await mouse.moveTo(_centerOf(tester, snapshot!, leaf.key));
       await tester.pump();
 
+      expect(tester.widget<Text>(find.byKey(const ValueKey('visible-leaf-tooltip'))).data, leaf.label);
       expect(
         tester
-            .widget<Text>(find.byKey(const ValueKey('visible-leaf-tooltip')))
-            .data,
-        leaf.label,
-      );
-      expect(
-        tester
-            .widget<TreemapPresentationScope<String>>(
-              find.byType(TreemapPresentationScope<String>),
-            )
+            .widget<TreemapPresentationScope<String>>(find.byType(TreemapPresentationScope<String>))
             .notifier!
             .value
             .hoveredKey,
@@ -137,9 +116,7 @@ void main() {
     await mouse.removePointer();
   });
 
-  testWidgets('chart tooltip anchors to the tapped leaf bounds', (
-    tester,
-  ) async {
+  testWidgets('chart tooltip anchors to the tapped leaf bounds', (tester) async {
     TreemapGeometrySnapshot<String>? snapshot;
     await tester.pumpTreemapApp(
       Align(
@@ -160,14 +137,9 @@ void main() {
                 maxWidth: 120,
                 containerBuilder: _bareTooltipContainer,
               ),
-              builder: (context, details) => const SizedBox(
-                key: ValueKey('bounded-tooltip'),
-                width: 100,
-                height: 32,
-              ),
+              builder: (context, details) => const SizedBox(key: ValueKey('bounded-tooltip'), width: 100, height: 32),
             ),
-            onPresentationChanged: (presentation) =>
-                snapshot = presentation.targetSnapshot!,
+            onPresentationChanged: (presentation) => snapshot = presentation.targetSnapshot!,
           ),
         ),
       ),
@@ -188,9 +160,7 @@ void main() {
     expect(tooltipOffset.dy, closeTo(expectedY, .001));
   });
 
-  testWidgets('deepest leaf click zooms out when no tap callback is defined', (
-    tester,
-  ) async {
+  testWidgets('deepest leaf click zooms out when no tap callback is defined', (tester) async {
     final controller = TreemapController<String>();
     addTearDown(controller.dispose);
     TreemapGeometrySnapshot<String>? snapshot;
@@ -202,8 +172,7 @@ void main() {
           data: TreemapData.fromTree(TreemapNormalizer.normalize(_deepTree())),
           tiles: testTreemapTiles(),
           controller: controller,
-          onPresentationChanged: (presentation) =>
-              snapshot = presentation.targetSnapshot!,
+          onPresentationChanged: (presentation) => snapshot = presentation.targetSnapshot!,
         ),
       ),
     );
@@ -218,9 +187,7 @@ void main() {
     expect(controller.focusKey, const TreemapKey.source('group'));
   });
 
-  testWidgets('custom leaf tap callback suppresses automatic zoom out', (
-    tester,
-  ) async {
+  testWidgets('custom leaf tap callback suppresses automatic zoom out', (tester) async {
     final controller = TreemapController<String>();
     addTearDown(controller.dispose);
     TreemapGeometrySnapshot<String>? snapshot;
@@ -233,11 +200,8 @@ void main() {
           data: TreemapData.fromTree(TreemapNormalizer.normalize(_deepTree())),
           tiles: testTreemapTiles(),
           controller: controller,
-          interaction: TreemapInteractionConfig(
-            onNodeTap: (details) => tapped = details.label,
-          ),
-          onPresentationChanged: (presentation) =>
-              snapshot = presentation.targetSnapshot!,
+          interaction: TreemapInteractionConfig(onNodeTap: (details) => tapped = details.label),
+          onPresentationChanged: (presentation) => snapshot = presentation.targetSnapshot!,
         ),
       ),
     );
@@ -251,9 +215,7 @@ void main() {
     expect(controller.focusKey, const TreemapKey.source('subgroup'));
   });
 
-  testWidgets('modifier click zooms out instead of built-in zoom in', (
-    tester,
-  ) async {
+  testWidgets('modifier click zooms out instead of built-in zoom in', (tester) async {
     final controller = TreemapController<String>();
     addTearDown(controller.dispose);
     TreemapGeometrySnapshot<String>? snapshot;
@@ -265,8 +227,7 @@ void main() {
           data: TreemapData.fromTree(TreemapNormalizer.normalize(_tree())),
           tiles: testTreemapTiles(),
           controller: controller,
-          onPresentationChanged: (presentation) =>
-              snapshot = presentation.targetSnapshot!,
+          onPresentationChanged: (presentation) => snapshot = presentation.targetSnapshot!,
         ),
       ),
     );
@@ -289,9 +250,7 @@ void main() {
     expect(controller.focusKey, const TreemapKey.source('root'));
   });
 
-  testWidgets('tap dispatch order, uncontrolled selection, tooltip, and zoom', (
-    tester,
-  ) async {
+  testWidgets('tap dispatch order, uncontrolled selection, tooltip, and zoom', (tester) async {
     final controller = TreemapController<String>();
     addTearDown(controller.dispose);
     final events = <String>[];
@@ -314,13 +273,9 @@ void main() {
               activation: TreemapTooltipActivation.tap,
               hideDelay: Duration(milliseconds: 100),
             ),
-            builder: (context, details) => Text(
-              'tooltip:${details.label}',
-              key: const ValueKey('tooltip'),
-            ),
+            builder: (context, details) => Text('tooltip:${details.label}', key: const ValueKey('tooltip')),
           ),
-          onPresentationChanged: (presentation) =>
-              snapshot = presentation.targetSnapshot!,
+          onPresentationChanged: (presentation) => snapshot = presentation.targetSnapshot!,
         ),
       ),
     );
@@ -335,12 +290,8 @@ void main() {
     await tester.pump(const Duration(milliseconds: 101));
     expect(find.byKey(const ValueKey('tooltip')), findsNothing);
 
-    final groupBounds =
-        snapshot!.index[const TreemapKey.source('group')]!.bounds;
-    final visibleNode = snapshot!.hitTest(
-      groupBounds.centerX,
-      groupBounds.centerY,
-    )!;
+    final groupBounds = snapshot!.index[const TreemapKey.source('group')]!.bounds;
+    final visibleNode = snapshot!.hitTest(groupBounds.centerX, groupBounds.centerY)!;
     expect(visibleNode.key, isNot(const TreemapKey.source('group')));
 
     await tester.tapAt(_centerOf(tester, snapshot!, 'group'));
@@ -350,45 +301,37 @@ void main() {
     expect(controller.focusKey, const TreemapKey.source('group'));
   });
 
-  testWidgets(
-    'controlled selection reports intent without mutating controller',
-    (tester) async {
-      final controller = TreemapController<String>();
-      addTearDown(controller.dispose);
-      Set<TreemapKey<String>>? proposed;
-      TreemapGeometrySnapshot<String>? snapshot;
-      await tester.pumpTreemapApp(
-        SizedBox(
-          width: 400,
-          height: 240,
-          child: TreemapChart<String>(
-            data: TreemapData.fromTree(TreemapNormalizer.normalize(_tree())),
-            tiles: testTreemapTiles(),
-            controller: controller,
-            selection: TreemapSelectionConfig(
-              selected: {const TreemapKey.source('a')},
-            ),
-            interaction: TreemapInteractionConfig(
-              selectOnNodeTap: true,
-              zoomOnNodeTap: false,
-              onSelectionChanged: (selection, _) => proposed = selection,
-            ),
-            onPresentationChanged: (presentation) =>
-                snapshot = presentation.targetSnapshot!,
+  testWidgets('controlled selection reports intent without mutating controller', (tester) async {
+    final controller = TreemapController<String>();
+    addTearDown(controller.dispose);
+    Set<TreemapKey<String>>? proposed;
+    TreemapGeometrySnapshot<String>? snapshot;
+    await tester.pumpTreemapApp(
+      SizedBox(
+        width: 400,
+        height: 240,
+        child: TreemapChart<String>(
+          data: TreemapData.fromTree(TreemapNormalizer.normalize(_tree())),
+          tiles: testTreemapTiles(),
+          controller: controller,
+          selection: TreemapSelectionConfig(selected: {const TreemapKey.source('a')}),
+          interaction: TreemapInteractionConfig(
+            selectOnNodeTap: true,
+            zoomOnNodeTap: false,
+            onSelectionChanged: (selection, _) => proposed = selection,
           ),
+          onPresentationChanged: (presentation) => snapshot = presentation.targetSnapshot!,
         ),
-      );
-      await tester.tapAt(_centerOf(tester, snapshot!, 'c'));
-      await tester.pump();
+      ),
+    );
+    await tester.tapAt(_centerOf(tester, snapshot!, 'c'));
+    await tester.pump();
 
-      expect(proposed, {const TreemapKey.source('c')});
-      expect(controller.selectedEntries, isEmpty);
-    },
-  );
+    expect(proposed, {const TreemapKey.source('c')});
+    expect(controller.selectedEntries, isEmpty);
+  });
 
-  testWidgets('mouse hover, exit, touch long press, and disabled input work', (
-    tester,
-  ) async {
+  testWidgets('mouse hover, exit, touch long press, and disabled input work', (tester) async {
     final hovered = <String?>[];
     final pressed = <String>[];
     TreemapGeometrySnapshot<String>? snapshot;
@@ -404,8 +347,7 @@ void main() {
             onHoverChanged: (details) => hovered.add(details?.label),
             onNodeLongPress: (details) => pressed.add(details.label ?? ''),
           ),
-          onPresentationChanged: (presentation) =>
-              snapshot = presentation.targetSnapshot!,
+          onPresentationChanged: (presentation) => snapshot = presentation.targetSnapshot!,
         ),
       ),
     );

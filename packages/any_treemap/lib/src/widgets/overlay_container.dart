@@ -2,12 +2,7 @@ import 'package:flutter/widgets.dart';
 
 /// Configurable shell for breadcrumb, legend, or other overlay contents.
 class TreemapOverlayContainer extends StatelessWidget {
-  const TreemapOverlayContainer({
-    super.key,
-    required this.child,
-    this.padding = EdgeInsets.zero,
-    this.decoration,
-  });
+  const TreemapOverlayContainer({super.key, required this.child, this.padding = EdgeInsets.zero, this.decoration});
 
   /// Overlay content placed inside the shell.
   final Widget child;

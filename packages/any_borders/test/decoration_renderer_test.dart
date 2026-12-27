@@ -66,12 +66,11 @@ class _StreamProvider extends ImageProvider<_StreamProvider> {
   final completer = _TestCompleter();
 
   @override
-  Future<_StreamProvider> obtainKey(ImageConfiguration configuration) =>
-      SynchronousFuture(this);
+  Future<_StreamProvider> obtainKey(ImageConfiguration configuration) => SynchronousFuture(this);
 
   @override
-  void resolveStreamForKey(ImageConfiguration configuration, ImageStream stream,
-      _StreamProvider key, ImageErrorListener handleError) {
+  void resolveStreamForKey(
+      ImageConfiguration configuration, ImageStream stream, _StreamProvider key, ImageErrorListener handleError) {
     stream.setCompleter(completer);
   }
 }
@@ -96,8 +95,7 @@ Future<Uint8List> _pixels(void Function(Canvas) paint, {int dpr = 1}) async {
   try {
     final image = await picture.toImage(220 * dpr, 160 * dpr);
     try {
-      final data =
-          (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!;
+      final data = (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!;
       return data.buffer.asUint8List();
     } finally {
       image.dispose();
@@ -113,8 +111,7 @@ void main() {
   test('1000 instances and another frame reuse one recording', () {
     final decoration = _ProbeDecoration();
     var changes = 0;
-    final renderer =
-        decoration.resolveRenderer(_configuration, onChanged: () => changes++);
+    final renderer = decoration.resolveRenderer(_configuration, onChanged: () => changes++);
     expect(decoration.paints, 1); // Resolution prepares the picture eagerly.
     final recorder = ui.PictureRecorder();
     final canvas = Canvas(recorder)..translate(3, 7);
@@ -145,8 +142,7 @@ void main() {
     recorder.endRecording().dispose();
   });
 
-  test('notifications during recording survive and failed refresh can retry',
-      () {
+  test('notifications during recording survive and failed refresh can retry', () {
     final decoration = _ProbeDecoration()..changeDuringPaint = true;
     final renderer = decoration.resolveRenderer(_configuration);
     final recorder = ui.PictureRecorder();
@@ -208,17 +204,14 @@ void main() {
         throwsArgumentError,
       );
     }
-    final renderer =
-        decoration.resolveRenderer(const ImageConfiguration(size: Size.zero));
-    expect(await _pixels((c) => renderer.paint(c, Offset.zero)),
-        orderedEquals(await _pixels((_) {})));
+    final renderer = decoration.resolveRenderer(const ImageConfiguration(size: Size.zero));
+    expect(await _pixels((c) => renderer.paint(c, Offset.zero)), orderedEquals(await _pixels((_) {})));
     renderer.dispose();
   });
 
   for (final style in BlurStyle.values) {
     for (final dpr in [1, 2]) {
-      test('replay matches layered gradients, $style, overflow at DPR $dpr',
-          () async {
+      test('replay matches layered gradients, $style, overflow at DPR $dpr', () async {
         final decoration = BoxDecoration.multi(
           offset: 2,
           background: const Background(color: Color(0x4022aa44)),
@@ -294,8 +287,7 @@ void main() {
     }
   }
 
-  test('late image and subsequent frames refresh; disposal removes listener',
-      () async {
+  test('late image and subsequent frames refresh; disposal removes listener', () async {
     final provider = _StreamProvider();
     // Keep the test's source alive while checking the renderer's own listener.
     final keepAlive = provider.completer.keepAlive();
@@ -313,8 +305,7 @@ void main() {
       expect(changes, previousChanges + 1);
       final pixels = await _pixels((c) => renderer.paint(c, Offset.zero));
       expect(pixels, isNot(orderedEquals(unloaded)));
-      final expected = await _pixels((c) => c.drawRect(
-          Offset.zero & _configuration.size!, Paint()..color = color));
+      final expected = await _pixels((c) => c.drawRect(Offset.zero & _configuration.size!, Paint()..color = color));
       expect(pixels, orderedEquals(expected));
     }
     renderer.dispose();

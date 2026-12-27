@@ -1,7 +1,18 @@
 part of 'solver.dart';
 
 class _Item {
-  _Item(this.id, this.style, this.marginMainStart, this.marginMainEnd, this.marginCrossStart, this.marginCrossEnd, this.autoStart, this.autoEnd, this.autoCrossStart, this.autoCrossEnd);
+  _Item(
+    this.id,
+    this.style,
+    this.marginMainStart,
+    this.marginMainEnd,
+    this.marginCrossStart,
+    this.marginCrossEnd,
+    this.autoStart,
+    this.autoEnd,
+    this.autoCrossStart,
+    this.autoCrossEnd,
+  );
   final Object id;
   final NodeStyle style;
   FlexChild get flex => style.flex;
@@ -35,20 +46,65 @@ class _FlexPass {
   double length(_Frame f) => row ? f.w : f.h;
   double breadth(_Frame f) => row ? f.h : f.w;
   AlignmentMode alignment(_Item item) => item.flex.align ?? style.align;
-  bool stretch(_Item item) => alignment(item) == AlignmentMode.stretch && (row ? item.style.height : item.style.width).resolve(cross.exact) == null && !item.autoCrossStart && !item.autoCrossEnd;
+  bool stretch(_Item item) =>
+      alignment(item) == AlignmentMode.stretch &&
+      (row ? item.style.height : item.style.width).resolve(cross.exact) == null &&
+      !item.autoCrossStart &&
+      !item.autoCrossEnd;
 
-  LayoutInput childInput(_Item i, {required double limit, required bool tight, double minimum = 0, double? crossTight, IntrinsicSize? intrinsic, required QueryKind query}) {
-    final mainOffer = AxisOffer(min: tight ? limit : minimum, max: limit, basis: main.exact, intrinsic: intrinsic ?? main.intrinsic);
-    final crossOffer = AxisOffer(min: crossTight ?? 0, max: crossTight ?? _nonneg(cross.max - i.marginCrossStart - i.marginCrossEnd), basis: cross.exact, intrinsic: cross.intrinsic);
-    return LayoutInput(x: row ? mainOffer : crossOffer, y: row ? crossOffer : mainOffer, query: query, baseline: input.baseline ?? (alignment(i) == AlignmentMode.baseline ? BaselineKind.alphabetic : null));
+  LayoutInput childInput(
+    _Item i, {
+    required double limit,
+    required bool tight,
+    double minimum = 0,
+    double? crossTight,
+    IntrinsicSize? intrinsic,
+    required QueryKind query,
+  }) {
+    final mainOffer = AxisOffer(
+      min: tight ? limit : minimum,
+      max: limit,
+      basis: main.exact,
+      intrinsic: intrinsic ?? main.intrinsic,
+    );
+    final crossOffer = AxisOffer(
+      min: crossTight ?? 0,
+      max: crossTight ?? _nonneg(cross.max - i.marginCrossStart - i.marginCrossEnd),
+      basis: cross.exact,
+      intrinsic: cross.intrinsic,
+    );
+    return LayoutInput(
+      x: row ? mainOffer : crossOffer,
+      y: row ? crossOffer : mainOffer,
+      query: query,
+      baseline: input.baseline ?? (alignment(i) == AlignmentMode.baseline ? BaselineKind.alphabetic : null),
+    );
   }
 
   _Frame child(_Item i, {double limit = double.infinity, bool tight = false, double minimum = 0, double? crossTight}) {
-    return solver.solve(i.id, childInput(i, limit: limit, tight: tight, minimum: minimum, crossTight: crossTight, query: input.query), style.direction);
+    return solver.solve(
+      i.id,
+      childInput(i, limit: limit, tight: tight, minimum: minimum, crossTight: crossTight, query: input.query),
+      style.direction,
+    );
   }
 
-  double preferred(_Item i, LayoutAxis axis, {double limit = double.infinity, bool tight = false, double? crossTight, bool contentMinimum = false}) {
-    final offer = childInput(i, limit: limit, tight: tight, crossTight: crossTight, intrinsic: contentMinimum ? IntrinsicSize.minContent : null, query: QueryKind.dry);
+  double preferred(
+    _Item i,
+    LayoutAxis axis, {
+    double limit = double.infinity,
+    bool tight = false,
+    double? crossTight,
+    bool contentMinimum = false,
+  }) {
+    final offer = childInput(
+      i,
+      limit: limit,
+      tight: tight,
+      crossTight: crossTight,
+      intrinsic: contentMinimum ? IntrinsicSize.minContent : null,
+      query: QueryKind.dry,
+    );
     return solver.extent(i.id, offer, style.direction, axis, ignorePreferredAxis: contentMinimum ? style.axis : null);
   }
 
@@ -66,14 +122,17 @@ class _FlexPass {
       // An unbounded line cannot shrink a non-growing child. Its natural
       // live layout is already final unless a size limit or stretch applies.
       // Tightening it again would rebuild layout-dependent content in a scroll view.
-      if (main.max.isInfinite && !i.autoShrink && i.flex.grow == 0 && extent >= i.minimum && extent <= i.maximum) i.frame = frame;
+      if (main.max.isInfinite && !i.autoShrink && i.flex.grow == 0 && extent >= i.minimum && extent <= i.maximum) {
+        i.frame = frame;
+      }
       return extent;
     }
   }
 
   double stretched(_Item i, double available) {
     final b = i.style;
-    final p = _sides(b.padding, input.x.exact, style.direction), border = _sides(b.border, input.x.exact, style.direction);
+    final p = _sides(b.padding, input.x.exact, style.direction),
+        border = _sides(b.border, input.x.exact, style.direction);
     final inset = row ? p.top + p.bottom + border.top + border.bottom : p.left + p.right + border.left + border.right;
     double? bound(Dimension d) {
       final n = d.resolve(cross.exact);
@@ -85,7 +144,9 @@ class _FlexPass {
     return available.clamp(min, math.max(min, max));
   }
 
-  double? fixedCross(_Item i) => style.wrap == Wrapping.none && cross.exact != null && stretch(i) ? stretched(i, cross.exact! - i.marginCrossStart - i.marginCrossEnd) : null;
+  double? fixedCross(_Item i) => style.wrap == Wrapping.none && cross.exact != null && stretch(i)
+      ? stretched(i, cross.exact! - i.marginCrossStart - i.marginCrossEnd)
+      : null;
 
   _Item item(Object id) {
     final ns = solver.host.style(id), e = ns.margin;
@@ -93,7 +154,11 @@ class _FlexPass {
     checkExtent(flex.grow, 'grow');
     if (flex.shrink != FlexShrink.auto) checkExtent(flex.shrink, 'shrink');
     checkExtent(flex.weight, 'weight', positive: true);
-    if (adaptive != null && !(adaptive.compact >= 0 && adaptive.compact <= adaptive.threshold && adaptive.threshold <= adaptive.expanded && adaptive.expanded < double.infinity)) {
+    if (adaptive != null &&
+        !(adaptive.compact >= 0 &&
+            adaptive.compact <= adaptive.threshold &&
+            adaptive.threshold <= adaptive.expanded &&
+            adaptive.expanded < double.infinity)) {
       throw ArgumentError('Expected finite extents with 0 <= compact <= threshold <= expanded.');
     }
     var (start, end) = row ? (e.start, e.end) : (e.top, e.bottom);
@@ -102,13 +167,27 @@ class _FlexPass {
     if (style.wrap == Wrapping.reverse) (before, after) = (after, before);
     final basisWidth = input.x.exact;
     double edge(Dimension d) => d.resolve(basisWidth) ?? 0;
-    final i = _Item(id, ns, edge(start), edge(end), edge(before), edge(after), start.value == null, end.value == null, before.value == null, after.value == null);
+    final i = _Item(
+      id,
+      ns,
+      edge(start),
+      edge(end),
+      edge(before),
+      edge(after),
+      start.value == null,
+      end.value == null,
+      before.value == null,
+      after.value == null,
+    );
     if (gap != null) i.gap = resolveGap(gap, 'gapBefore');
-    final p = _sides(ns.padding, input.x.exact, style.direction), border = _sides(ns.border, input.x.exact, style.direction);
+    final p = _sides(ns.padding, input.x.exact, style.direction),
+        border = _sides(ns.border, input.x.exact, style.direction);
     i.innerInset = row ? p.left + p.right + border.left + border.right : p.top + p.bottom + border.top + border.bottom;
     double? resolve(Dimension d) {
       final value = d.resolve(main.exact);
-      return value == null ? null : math.max(i.innerInset, value + (ns.sizing == BoxSizing.contentBox ? i.innerInset : 0));
+      return value == null
+          ? null
+          : math.max(i.innerInset, value + (ns.sizing == BoxSizing.contentBox ? i.innerInset : 0));
     }
 
     i.minimum = resolve(row ? ns.minWidth : ns.minHeight) ?? i.innerInset;
@@ -166,7 +245,9 @@ _Frame _flex(_Solver solver, Object id, FlexStyle style, LayoutInput input, Layo
   for (final i in candidates) {
     final extent = i.hypothetical + i.margins;
     if (!hasContent && i.flex.gapBefore != null) i.gap = 0;
-    if (style.wrap != Wrapping.none && line.items.isNotEmpty && (pass.main.intrinsic == IntrinsicSize.minContent || used + i.gap + extent > pass.main.max)) {
+    if (style.wrap != Wrapping.none &&
+        line.items.isNotEmpty &&
+        (pass.main.intrinsic == IntrinsicSize.minContent || used + i.gap + extent > pass.main.max)) {
       lines.add(line);
       line = _Line();
       used = 0;
@@ -178,7 +259,10 @@ _Frame _flex(_Solver solver, Object id, FlexStyle style, LayoutInput input, Layo
     line.items.add(i);
   }
   if (line.items.isNotEmpty) lines.add(line);
-  final naturalMain = lines.fold(0.0, (largest, l) => math.max(largest, _sum(l.items.map((i) => i.hypothetical + i.gap + i.margins))));
+  final naturalMain = lines.fold(
+    0.0,
+    (largest, l) => math.max(largest, _sum(l.items.map((i) => i.hypothetical + i.gap + i.margins))),
+  );
   var main = pass.main.constrain(naturalMain);
   if (requestedAxis == style.axis) return _Frame(id, pass.row ? main : 0, pass.row ? 0 : main, input);
   for (final l in lines) {
@@ -191,9 +275,16 @@ _Frame _flex(_Solver solver, Object id, FlexStyle style, LayoutInput input, Layo
     for (final i in l.items) {
       if (i.frame != null) continue;
       final fixed = pass.fixedCross(i), tight = !i.flex.looseAllocation;
-      if ((requestedAxis != null && pass.alignment(i) != AlignmentMode.baseline) || (tight && fixed == null && pass.stretch(i))) {
+      if ((requestedAxis != null && pass.alignment(i) != AlignmentMode.baseline) ||
+          (tight && fixed == null && pass.stretch(i))) {
         try {
-          i.measuredCross = pass.preferred(i, pass.row ? LayoutAxis.vertical : LayoutAxis.horizontal, limit: i.target, tight: tight, crossTight: fixed);
+          i.measuredCross = pass.preferred(
+            i,
+            pass.row ? LayoutAxis.vertical : LayoutAxis.horizontal,
+            limit: i.target,
+            tight: tight,
+            crossTight: fixed,
+          );
           continue;
         } on UnsupportedMeasurement {
           if (input.query == QueryKind.dry) rethrow;
@@ -214,7 +305,13 @@ _Frame _flex(_Solver solver, Object id, FlexStyle style, LayoutInput input, Layo
     l.cross = math.max(l.cross, l.ascent + descent);
   }
   if (shrinkWrap) {
-    final occupied = lines.fold(0.0, (largest, l) => math.max(largest, _sum(l.items.map((i) => (i.frame == null ? i.target : pass.length(i.frame!)) + i.gap + i.margins))));
+    final occupied = lines.fold(
+      0.0,
+      (largest, l) => math.max(
+        largest,
+        _sum(l.items.map((i) => (i.frame == null ? i.target : pass.length(i.frame!)) + i.gap + i.margins)),
+      ),
+    );
     main = pass.main.constrain(occupied);
   }
   final naturalCross = _sum(lines.map((l) => l.cross)) + lineGap * math.max(0, lines.length - 1);
@@ -236,7 +333,12 @@ _Frame _flex(_Solver solver, Object id, FlexStyle style, LayoutInput input, Layo
         final stretched = pass.stretched(i, available);
         // Keeping a natural cross offer indefinite preserves percentage sizing
         // in descendants when the line does not actually stretch this item.
-        i.frame = pass.child(i, limit: i.target, tight: true, crossTight: i.measuredCross == stretched ? null : stretched);
+        i.frame = pass.child(
+          i,
+          limit: i.target,
+          tight: true,
+          crossTight: i.measuredCross == stretched ? null : stretched,
+        );
       }
     }
     final free = main - _sum(l.items.map((i) => pass.length(i.frame!) + i.margins + i.gap));
@@ -274,8 +376,21 @@ _Frame _flex(_Solver solver, Object id, FlexStyle style, LayoutInput input, Layo
     for (final l in lines)
       for (final i in l.items) i.frame!,
   ];
-  final baselineChild = lines.firstOrNull?.items.where((i) => pass.alignment(i) == AlignmentMode.baseline && i.frame?.baseline != null).firstOrNull?.frame ?? children.where((f) => f.baseline != null).firstOrNull;
-  return _Frame(id, pass.row ? main : cross, pass.row ? cross : main, input, children: children, baselineChild: baselineChild?.id, baseline: baselineChild?.baseline == null ? null : baselineChild!.y + baselineChild.baseline!);
+  final baselineChild =
+      lines.firstOrNull?.items
+          .where((i) => pass.alignment(i) == AlignmentMode.baseline && i.frame?.baseline != null)
+          .firstOrNull
+          ?.frame ??
+      children.where((f) => f.baseline != null).firstOrNull;
+  return _Frame(
+    id,
+    pass.row ? main : cross,
+    pass.row ? cross : main,
+    input,
+    children: children,
+    baselineChild: baselineChild?.id,
+    baseline: baselineChild?.baseline == null ? null : baselineChild!.y + baselineChild.baseline!,
+  );
 }
 
 // CSS Flexbox §9.7. Freeze violations of the sign of the total violation.

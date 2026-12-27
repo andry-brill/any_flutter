@@ -14,18 +14,13 @@ class _AnimationScene extends StatefulWidget {
   State<_AnimationScene> createState() => _AnimationSceneState();
 }
 
-class _AnimationSceneState extends State<_AnimationScene>
-    with SingleTickerProviderStateMixin {
-  late final controller =
-      AnimationController(vsync: this, duration: const Duration(seconds: 2))
-        ..repeat(reverse: true);
+class _AnimationSceneState extends State<_AnimationScene> with SingleTickerProviderStateMixin {
+  late final controller = AnimationController(vsync: this, duration: const Duration(seconds: 2))..repeat(reverse: true);
   late final examples = demo.examples().whereType<demo.E>().toList();
   late final selected = [
     for (final i in [0, 1, 2, 3, 6, 11]) examples[i]
   ];
-  late final tweens = [
-    for (final e in selected) DecorationTween(begin: e.begin, end: e.end)
-  ];
+  late final tweens = [for (final e in selected) DecorationTween(begin: e.begin, end: e.end)];
 
   @override
   void dispose() {
@@ -35,9 +30,7 @@ class _AnimationSceneState extends State<_AnimationScene>
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(
-            title:
-                const Text('Border animation profile — six gallery examples')),
+        appBar: AppBar(title: const Text('Border animation profile — six gallery examples')),
         body: AnimatedBuilder(
             animation: controller,
             builder: (context, _) => Center(
@@ -48,8 +41,7 @@ class _AnimationSceneState extends State<_AnimationScene>
                         height: 120,
                         decoration: tweens[i].lerp(controller.value),
                         alignment: Alignment.center,
-                        child: Text(selected[i].title,
-                            textAlign: TextAlign.center)),
+                        child: Text(selected[i].title, textAlign: TextAlign.center)),
                 ]))),
       );
 }

@@ -39,9 +39,7 @@ final class TreemapAppearance {
       color: other.color ?? color,
       gradient: other.gradient ?? gradient,
       border: other.border == BorderSide.none ? border : other.border,
-      borderRadius: other.borderRadius == BorderRadius.zero
-          ? borderRadius
-          : other.borderRadius,
+      borderRadius: other.borderRadius == BorderRadius.zero ? borderRadius : other.borderRadius,
       opacity: opacity * other.opacity,
     );
   }
@@ -56,8 +54,7 @@ final class TreemapAppearance {
       opacity == other.opacity;
 
   @override
-  int get hashCode =>
-      Object.hash(color, gradient, border, borderRadius, opacity);
+  int get hashCode => Object.hash(color, gradient, border, borderRadius, opacity);
 }
 
 /// Groups base, interaction-state and background appearance.
@@ -65,12 +62,8 @@ final class TreemapStyle {
   const TreemapStyle({
     this.backgroundColor = const Color(0x00000000),
     this.tileAppearance = const TreemapAppearance(),
-    this.hoverAppearance = const TreemapAppearance(
-      border: BorderSide(color: Color(0xFFFFFFFF), width: 2),
-    ),
-    this.selectedAppearance = const TreemapAppearance(
-      border: BorderSide(color: Color(0xFFFFC107), width: 3),
-    ),
+    this.hoverAppearance = const TreemapAppearance(border: BorderSide(color: Color(0xFFFFFFFF), width: 2)),
+    this.selectedAppearance = const TreemapAppearance(border: BorderSide(color: Color(0xFFFFC107), width: 3)),
     this.focusedAppearance = const TreemapAppearance(),
   });
 
@@ -104,13 +97,8 @@ final class TreemapStyle {
       focusedAppearance == other.focusedAppearance;
 
   @override
-  int get hashCode => Object.hash(
-    backgroundColor,
-    tileAppearance,
-    hoverAppearance,
-    selectedAppearance,
-    focusedAppearance,
-  );
+  int get hashCode =>
+      Object.hash(backgroundColor, tileAppearance, hoverAppearance, selectedAppearance, focusedAppearance);
 }
 
 typedef TreemapNodeStyleResolver<K> = TreemapAppearance? Function(

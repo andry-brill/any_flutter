@@ -30,20 +30,15 @@ const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels(
         current: 'ussa',
-        past: TimeAgoPluralLabels(
-            one: 'avant {0} secunda', other: 'avant {0} secundas'),
-        future: TimeAgoPluralLabels(
-            one: 'en {0} secunda', other: 'en {0} secundas')),
+        past: TimeAgoPluralLabels(one: 'avant {0} secunda', other: 'avant {0} secundas'),
+        future: TimeAgoPluralLabels(one: 'en {0} secunda', other: 'en {0} secundas')),
     minute: TimeAgoRelativeUnitLabels(
         current: 'questa minuta',
-        past: TimeAgoPluralLabels(
-            one: 'avant {0} minuta', other: 'avant {0} minutas'),
-        future:
-            TimeAgoPluralLabels(one: 'en {0} minuta', other: 'en {0} minutas')),
+        past: TimeAgoPluralLabels(one: 'avant {0} minuta', other: 'avant {0} minutas'),
+        future: TimeAgoPluralLabels(one: 'en {0} minuta', other: 'en {0} minutas')),
     hour: TimeAgoRelativeUnitLabels(
         current: 'quest’ura',
-        past:
-            TimeAgoPluralLabels(one: 'avant {0} ura', other: 'avant {0} uras'),
+        past: TimeAgoPluralLabels(one: 'avant {0} ura', other: 'avant {0} uras'),
         future: TimeAgoPluralLabels(one: 'en {0} ura', other: 'en {0} uras')),
     day: TimeAgoRelativeUnitLabels(
         current: 'oz',
@@ -51,21 +46,16 @@ const _long = TimeAgoFormatLabels(
         future: TimeAgoPluralLabels(one: 'en {0} di', other: 'en {0} dis')),
     week: TimeAgoRelativeUnitLabels(
         current: 'quest’emna',
-        past: TimeAgoPluralLabels(
-            one: 'avant {0} emna', other: 'avant {0} emnas'),
+        past: TimeAgoPluralLabels(one: 'avant {0} emna', other: 'avant {0} emnas'),
         future: TimeAgoPluralLabels(one: 'en {0} emna', other: 'en {0} emnas')),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'quest mais', past: 'avant {0} mais', future: 'en {0} mais'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'quest mais', past: 'avant {0} mais', future: 'en {0} mais'),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'quest quartal',
-        past: TimeAgoPluralLabels(
-            one: 'avant {0} quartal', other: 'avant {0} quartals'),
-        future: TimeAgoPluralLabels(
-            one: 'en {0} quartal', other: 'en {0} quartals')),
+        past: TimeAgoPluralLabels(one: 'avant {0} quartal', other: 'avant {0} quartals'),
+        future: TimeAgoPluralLabels(one: 'en {0} quartal', other: 'en {0} quartals')),
     year: TimeAgoRelativeUnitLabels(
         current: 'quest onn',
-        past:
-            TimeAgoPluralLabels(one: 'avant {0} onn', other: 'avant {0} onns'),
+        past: TimeAgoPluralLabels(one: 'avant {0} onn', other: 'avant {0} onns'),
         future: TimeAgoPluralLabels(one: 'en {0} onn', other: 'en {0} onns')),
   ),
   units: TimeAgoUnitLabels(
@@ -92,33 +82,25 @@ const _long = TimeAgoFormatLabels(
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'ussa', past: 'avant {0} s', future: 'en {0} s'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'questa minuta', past: 'avant {0} min', future: 'en {0} min'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'quest’ura', past: 'avant {0} h', future: 'en {0} h'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'ussa', past: 'avant {0} s', future: 'en {0} s'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'questa minuta', past: 'avant {0} min', future: 'en {0} min'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'quest’ura', past: 'avant {0} h', future: 'en {0} h'),
     day: TimeAgoRelativeUnitLabels(
         current: 'oz',
         past: TimeAgoPluralLabels(one: 'avant {0} di', other: 'avant {0} dis'),
         future: TimeAgoPluralLabels(one: 'en {0} di', other: 'en {0} dis')),
     week: TimeAgoRelativeUnitLabels(
         current: 'quest’emna',
-        past: TimeAgoPluralLabels(
-            one: 'avant {0} emna', other: 'avant {0} emnas'),
+        past: TimeAgoPluralLabels(one: 'avant {0} emna', other: 'avant {0} emnas'),
         future: TimeAgoPluralLabels(one: 'en {0} emna', other: 'en {0} emnas')),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'quest mais', past: 'avant {0} mais', future: 'en {0} mais'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'quest mais', past: 'avant {0} mais', future: 'en {0} mais'),
     quarter: TimeAgoRelativeUnitLabels(
         current: 'quest quartal',
-        past: TimeAgoPluralLabels(
-            one: 'avant {0} qrtl.', other: 'avant {0} qrtls.'),
-        future:
-            TimeAgoPluralLabels(one: 'en {0} qrtl.', other: 'en {0} qrtls.')),
+        past: TimeAgoPluralLabels(one: 'avant {0} qrtl.', other: 'avant {0} qrtls.'),
+        future: TimeAgoPluralLabels(one: 'en {0} qrtl.', other: 'en {0} qrtls.')),
     year: TimeAgoRelativeUnitLabels(
         current: 'quest onn',
-        past:
-            TimeAgoPluralLabels(one: 'avant {0} onn', other: 'avant {0} onns'),
+        past: TimeAgoPluralLabels(one: 'avant {0} onn', other: 'avant {0} onns'),
         future: TimeAgoPluralLabels(one: 'en {0} onn', other: 'en {0} onns')),
   ),
   units: TimeAgoUnitLabels(
@@ -145,22 +127,14 @@ const _short = TimeAgoFormatLabels(
 
 const _narrow = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second: TimeAgoRelativeUnitLabels.same(
-        current: 'ussa', past: 'avant {0} s', future: 'en {0} s'),
-    minute: TimeAgoRelativeUnitLabels.same(
-        current: 'questa minuta', past: 'avant {0} min', future: 'en {0} min'),
-    hour: TimeAgoRelativeUnitLabels.same(
-        current: 'quest’ura', past: 'avant {0}h', future: 'en {0}h'),
-    day: TimeAgoRelativeUnitLabels.same(
-        current: 'oz', past: 'avant {0}d', future: 'en {0}d'),
-    week: TimeAgoRelativeUnitLabels.same(
-        current: 'quest’emna', past: 'avant {0}e', future: 'en {0}e'),
-    month: TimeAgoRelativeUnitLabels.same(
-        current: 'quest mais', past: 'avant {0}mais', future: 'en {0}mais'),
-    quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'quest quartal', past: 'avant {0}q', future: 'en {0}q'),
-    year: TimeAgoRelativeUnitLabels.same(
-        current: 'quest onn', past: 'avant {0}o', future: 'en {0}o'),
+    second: TimeAgoRelativeUnitLabels.same(current: 'ussa', past: 'avant {0} s', future: 'en {0} s'),
+    minute: TimeAgoRelativeUnitLabels.same(current: 'questa minuta', past: 'avant {0} min', future: 'en {0} min'),
+    hour: TimeAgoRelativeUnitLabels.same(current: 'quest’ura', past: 'avant {0}h', future: 'en {0}h'),
+    day: TimeAgoRelativeUnitLabels.same(current: 'oz', past: 'avant {0}d', future: 'en {0}d'),
+    week: TimeAgoRelativeUnitLabels.same(current: 'quest’emna', past: 'avant {0}e', future: 'en {0}e'),
+    month: TimeAgoRelativeUnitLabels.same(current: 'quest mais', past: 'avant {0}mais', future: 'en {0}mais'),
+    quarter: TimeAgoRelativeUnitLabels.same(current: 'quest quartal', past: 'avant {0}q', future: 'en {0}q'),
+    year: TimeAgoRelativeUnitLabels.same(current: 'quest onn', past: 'avant {0}o', future: 'en {0}o'),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} s'),
