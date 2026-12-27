@@ -42,7 +42,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: ./.github/actions/setup
-      - if: matrix.package.validate
+      - name: Test workspace sources and a consumer with published dependencies
+        if: matrix.package.validate
         run: dart run tool/check.dart ${{ matrix.package.name }}
       - name: Validate publication archive
         run: dart run tool/check.dart ${{ matrix.package.name }} --archives

@@ -4,6 +4,7 @@ import 'package:pub_semver/pub_semver.dart';
 import 'package:test/test.dart';
 
 import '../tool/check.dart' show PackageCheck, changedFiles, packageChecks, withPackageSources;
+import '../tool/consumer.dart' show consumerManifest;
 import '../tool/screenshots.dart' show installScreenshots;
 import '../tool/src/links.dart';
 import '../tool/src/metadata.dart';
@@ -39,6 +40,19 @@ void main() {
     expect(result.exitCode, 1);
     expect(result.stderr, contains('Release tag does not match'));
     expect(result.stdout, isEmpty);
+  });
+
+  test('consumers use only the candidate from the checkout and never override its dependencies', () {
+    const flutter = {'sdk': 'flutter'};
+    for (final package in packages) {
+      final spec = consumerManifest(package.name, package.directory, flutter: !package.pure);
+      expect(spec, isNot(contains('dependency_overrides')), reason: package.name);
+      expect(spec['dependencies'], {
+        package.name: {'path': package.directory},
+        if (!package.pure) 'flutter': flutter,
+      }, reason: package.name);
+      expect(spec['dev_dependencies'], package.pure ? isNull : {'flutter_test': flutter}, reason: package.name);
+    }
   });
 
   test('an upgrade resolves a focused workspace without changing the checkout or its lock', () async {
@@ -105,6 +119,9 @@ void main() {
     await withPackageSources(Package('packages/any_layout'), (root, copy) async {
       expect(manifest(root)['workspace'], ['packages/any_layout']);
       expect(Directory('$root/packages/any_layout_engine').existsSync(), isFalse);
+      expect(Directory('$root/packages/any_text').existsSync(), isFalse);
+      expect(copy.spec['dependencies']['any_layout_engine'], isA<String>());
+      expect(File('$root/pubspec.lock').existsSync(), isFalse);
       expect(File('${copy.directory}/pubspec_overrides.yaml').existsSync(), isFalse);
       expect(File('${copy.apps.single}/pubspec_overrides.yaml').existsSync(), isFalse);
       expect(File('${copy.directory}/lib/any_layout.dart').existsSync(), isTrue);

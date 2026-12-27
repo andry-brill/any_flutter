@@ -39,7 +39,7 @@ jobs:
           flutter-version: ${{ matrix.group.version }}
           cache: true
       # Keep the older SDK outside the workspace, even if a package config exists.
-      - name: Check each consumer independently
+      - name: Check isolated Quick starts with published dependencies
         env:
           PACKAGES: ${{ join(matrix.group.packages, ' ') }}
         run: |
@@ -71,7 +71,8 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: dart run tool/check.dart ${{ matrix.package.name }} --upgrade
+      - name: Test workspace upgrades and downgraded consumer dependencies
+        run: dart run tool/check.dart ${{ matrix.package.name }} --upgrade
       - uses: actions/upload-artifact@v7
         if: failure()
         with:

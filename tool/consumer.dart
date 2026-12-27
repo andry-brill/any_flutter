@@ -2,7 +2,27 @@
 import 'dart:convert';
 import 'dart:io';
 
+// Only the package under test comes from the checkout. Pub must resolve its
+// dependencies as it would for a customer, even when testing workspace siblings.
+Map<String, Object> consumerManifest(String name, String path, {required bool flutter}) => {
+  'name': 'consumer',
+  'environment': {'sdk': '>=3.0.0 <4.0.0'},
+  'dependencies': {
+    name: {'path': path},
+    if (flutter) 'flutter': {'sdk': 'flutter'},
+  },
+  if (flutter)
+    'dev_dependencies': {
+      'flutter_test': {'sdk': 'flutter'},
+    },
+};
+
 Future<void> main(List<String> args) async {
+  if (args.length != 1 && !(args.length == 2 && args.last == '--downgrade')) {
+    stderr.writeln('Usage: dart tool/consumer.dart <name> [--downgrade]');
+    exitCode = 64;
+    return;
+  }
   final name = args.first;
   final package = Directory('packages/$name').absolute;
   if (!RegExp(r'^any_[a-z_]+$').hasMatch(name) || !package.existsSync()) {
@@ -11,22 +31,7 @@ Future<void> main(List<String> args) async {
   final engine = name == 'any_layout_engine';
   final app = await Directory.systemTemp.createTemp('any_consumer_');
   try {
-    final manifest = <String, Object>{
-      'name': 'consumer',
-      'environment': {'sdk': '>=3.0.0 <4.0.0'},
-      'dependencies': {
-        name: {'path': package.path},
-        if (!engine) 'flutter': {'sdk': 'flutter'},
-      },
-      if (!engine)
-        'dev_dependencies': {
-          'flutter_test': {'sdk': 'flutter'},
-        },
-      if (name == 'any_layout' && !args.contains('--hosted'))
-        'dependency_overrides': {
-          'any_layout_engine': {'path': Directory('packages/any_layout_engine').absolute.path},
-        },
-    };
+    final manifest = consumerManifest(name, package.path, flutter: !engine);
     File('${app.path}/pubspec.yaml').writeAsStringSync(jsonEncode(manifest));
     final readme = File('${package.path}/README.md').readAsStringSync().replaceAll('\r\n', '\n');
     final quickStart = readme.split('## Quick start\n')[1].split('\n## ')[0];

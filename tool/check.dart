@@ -89,7 +89,7 @@ Future<void> _runChecks(List<String> args) async {
         await withPackageSources(p, (root, copy) => validate(copy, root: root, upgrade: true));
       case PackageCheck.release:
         await checkReleaseVersion(p);
-        await validate(p, release: true);
+        await validate(p);
         await checkArchive(p.directory, p.pure ? dart : flutter);
         if (p.name == 'any_layout') await checkHostedLayout(p);
       case PackageCheck.development:
@@ -115,7 +115,7 @@ Future<void> format(String owner) async {
   if (files.isNotEmpty) await run(owner, dart, ['format', '--output=none', '--set-exit-if-changed', ...files]);
 }
 
-Future<void> validate(Package p, {String root = '.', bool upgrade = false, bool release = false}) async {
+Future<void> validate(Package p, {String root = '.', bool upgrade = false}) async {
   final dir = p.directory;
   final sdk = p.pure ? dart : flutter;
   if (upgrade) {
@@ -157,27 +157,24 @@ Future<void> validate(Package p, {String root = '.', bool upgrade = false, bool 
     if (Directory('$app/test').existsSync()) await run(app, flutter, ['test', '--no-pub', '-r', 'expanded']);
     await run(app, flutter, ['build', 'web', '--no-pub']);
   }
-  await run(root, dart, ['tool/consumer.dart', p.name, if (upgrade) '--downgrade', if (release) '--hosted']);
+  await run(root, dart, ['tool/consumer.dart', p.name, if (upgrade) '--downgrade']);
 }
 
 Future<void> checkArchive(String directory, String sdk) =>
     run(directory, sdk, ['pub', 'publish', '--dry-run'], logArchive: true);
 
-/// Build a disposable workspace from current sources. Keep unrelated packages
-/// and root tooling out of the upgrade, and resolve hosted releases without
-/// the local engine or any example dependencies.
+/// Upgrades include the working sources used by the library and its apps.
+/// Hosted release checks resolve only the candidate, without workspace siblings.
 Future<void> withPackageSources(
   Package package,
   Future<void> Function(String root, Package copy) check, {
   bool hosted = false,
 }) async {
-  final libraries = [
-    package,
-    if (!hosted && package.name == 'any_layout') ...[
-      Package('packages/any_layout_engine'),
-      Package('packages/any_text'),
-    ],
-  ];
+  final libraries = [package];
+  if (!hosted) {
+    final dependencies = package.dependencies..remove(package.name);
+    libraries.addAll(packages.where((p) => dependencies.contains(p.name)));
+  }
   final files = await Process.run('git', [
     'ls-files',
     '-z',
@@ -185,7 +182,7 @@ Future<void> withPackageSources(
     if (!hosted) ...['--others', '--exclude-standard'],
     '--',
     'analysis_options.yaml',
-    'tool/consumer.dart',
+    if (!hosted) 'tool/consumer.dart',
     for (final library in libraries) library.directory,
   ], stdoutEncoding: utf8);
   if (files.exitCode != 0) throw StateError(files.stderr.toString());

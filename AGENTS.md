@@ -94,9 +94,13 @@ Use `--all` instead of `<name>` for full package, browser and upgrade runs.
 
 ### Dependency compatibility
 
-Isolate upgrades and run downgraded consumers outside the workspace. For minimum SDKs, copy only
-[consumer.dart](tool/consumer.dart) outside the checkout and run `<minimum-sdk-dart> <copy> <name>` from the root
-without root or library dev dependencies. Use standalone Dart for the engine.
+- Test working sources together. Run upgrades in a disposable workspace with the library, its apps and the
+  sibling packages they depend on. Preserve the checkout’s lockfile.
+- Run each [Quick start consumer](tool/consumer.dart) outside the workspace. Only the package under test comes
+  from the checkout. Let Pub resolve its dependencies without overrides, including `any_layout_engine` for
+  `any_layout`. Use `--downgrade` for the lower dependency bounds.
+- For minimum SDKs, copy only `tool/consumer.dart` outside the checkout. Run `<minimum-sdk-dart> <copy> <name>`
+  from the root without root or library dev dependencies. Use standalone Dart for the engine.
 
 ## Testing and CI
 
@@ -147,8 +151,8 @@ and document SDK increases and breaking changes with migration steps.
 1. Review API, SDKs, dependencies, demo, docs, screenshots, changelog and pub.dev version availability.
 2. Verify native and web results, dependents, consumers and `doc/api/` from a clean checkout. With pending changes,
    leave clean-checkout verification to CI.
-3. Release dependencies first. Verify published dependencies in a fresh consumer outside the workspace.
-   For `any_layout`, repeat tests and archive checks against the published engine in isolation.
+3. Release dependencies first. In addition to the consumer check, `any_layout --release` must repeat library
+   tests and archive checks in isolation with the published engine. Keep examples out of that resolution.
 4. Run `fvm dart run tool/check.dart --archives` and `fvm dart run tool/check.dart <name> --release`.
    Inspect `pub publish --dry-run` size and contents. Include runnable samples, licenses, notices, images and assets.
    Exclude development files, locks, overrides and sites. Fix warnings and check links, badges and screenshots on main.
