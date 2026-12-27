@@ -52,7 +52,11 @@ Use FVM with [`.fvmrc`](.fvmrc). After checkout, run `fvm install` and `fvm dart
 
 ### Screenshot generation
 
-On Windows, use the pinned SDK in `tool/screenshots`. For verification only, omit the update command.
+Keep pure Dart examples and their overviews independent of Flutter. From the root, run
+`fvm dart run tool/console_overview.dart` to check the [console output](tool/console_overview.dart) against the PNG.
+Add `--update` after reviewing the preview.
+
+For Flutter overviews, use the pinned SDK on Windows in `tool/screenshots`. For verification only, omit the update command.
 
 ```sh
 fvm flutter pub get --enforce-lockfile
@@ -62,6 +66,8 @@ fvm flutter test --no-pub
 
 - [Render](tool/screenshots/test/overview_test.dart) real demos or calculated geometry with bundled fonts and fixed
   data, locale, clock, text scale and viewport.
+- Omit package titles and descriptions from overviews. Use light cards on a slightly darker background with
+  consistent corner radii, padding and gaps.
 - Review `build/previews/` and changed PNGs at full and gallery sizes. Check alignment, labels, contrast and narrow
   layouts. Keep images small and match descriptive README and pubspec captions.
 - Test reused goldens independently. Never change fixtures just to refresh documentation.

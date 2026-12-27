@@ -12,6 +12,8 @@ dependencies:
     sdk: flutter
   any_layout:
     path: ..
+  any_text:
+    path: ../../any_text
 
 dev_dependencies:
   flutter_test:

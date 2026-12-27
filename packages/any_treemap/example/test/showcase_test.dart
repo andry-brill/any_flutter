@@ -1,11 +1,13 @@
 import 'package:any_treemap/any_treemap.dart';
 import 'package:any_treemap_example/main.dart';
 import 'package:any_treemap_example/showcase/controls.dart';
+import 'package:any_treemap_example/showcase/data.dart';
 import 'package:any_treemap_example/showcase/demo_card.dart';
 import 'package:any_treemap_example/showcase/page.dart';
 import 'package:any_treemap_example/showcase/router.dart';
 import 'package:any_treemap_example/showcase/sales.dart';
 import 'package:any_treemap_example/showcase/settings.dart';
+import 'package:any_treemap_example/showcase/spending.dart';
 import 'package:any_treemap_example/showcase/store.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -41,6 +43,34 @@ void main() {
     await tester.pumpWidget(TreemapExampleApp(store: store, routeProvider: routes));
     await tester.pumpAndSettle();
   }
+
+  testWidgets('the spending breakdown keeps every category, group total and share of monthly spending', (tester) async {
+    await tester.binding.setSurfaceSize(const Size.square(736));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: spendingBreakdown(
+            groupBuilder: (name, amount, chart) => KeyedSubtree(key: ValueKey('$name $amount'), child: chart),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final tree = TreemapNormalizer.normalize(spendingSource());
+    expect(tree.totals[tree.root.key], 4020);
+    for (final group in tree.root.children) {
+      final card = find.byKey(ValueKey('${group.label} ${money(tree.totals[group.key]!)}'));
+      expect(card, findsOneWidget);
+      for (final item in group.children) {
+        final weight = tree.totals[item.key]!;
+        final share = (weight * 100 / 4020).toStringAsFixed(1);
+        expect(find.descendant(of: card, matching: find.text(item.label!)), findsOneWidget);
+        expect(find.descendant(of: card, matching: find.text('${money(weight)} · $share%')), findsOneWidget);
+      }
+    }
+  });
 
   for (final demo in Demo.values) {
     testWidgets('${demo.name} animation toggles without resetting navigation', (tester) async {

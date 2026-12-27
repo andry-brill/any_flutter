@@ -2,9 +2,9 @@
 
 **Available from source** · [![CI](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml/badge.svg)](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml)
 
-Give Flutter several ways to display the same information. A wide row can show “Completed tasks” and “128 of 150”, then switch to “Done” and “128/150” or just “85%” as space narrows.
+Give Flutter several ways to display the same information. As a file row narrows, it can drop folders from the path, abbreviate the size and finally shorten the filename in the middle.
 
-![One label at three widths with compact alternatives, plus rich start and middle ellipses](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_text/screenshots/overview.png)
+![One stretched file row at six widths, with a shorter path, compact size and middle ellipsis](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_text/screenshots/overview.png)
 
 **Related packages** · [any_layout](https://github.com/andry-brill/any_flutter/tree/main/packages/any_layout) · [any_compact_format](https://pub.dev/packages/any_compact_format) · [any_timeago](https://pub.dev/packages/any_timeago) · [Full collection](https://github.com/andry-brill/any_flutter)
 

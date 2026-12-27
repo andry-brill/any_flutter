@@ -14,7 +14,7 @@ topics:
   - accessibility
 
 screenshots:
-  - description: One label at three widths with compact alternatives, plus rich start and middle ellipses
+  - description: One stretched file row at six widths, with a shorter path, compact size and middle ellipsis
     path: screenshots/overview.png
 
 environment:

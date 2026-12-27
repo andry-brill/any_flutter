@@ -29,6 +29,7 @@ Future<void> main(List<String> args) async {
   if (args.length == 1 && args.single == '--matrix') {
     print('packages=${jsonEncode(packages.map((p) => p.matrix).toList())}');
     print('web=${jsonEncode(webPackages)}');
+    print('dart=${Platform.version.split(' ').first}');
     return;
   }
   if (args.isEmpty) {
@@ -92,7 +93,12 @@ Future<void> validate(Package p, {String root = '.', bool upgrade = false, bool 
   await run(dir, sdk, ['test', if (!p.pure) '--no-pub', '-r', 'expanded']);
   if (p.name == 'any_layout_engine') {
     await run(dir, dart, ['run', 'tool/import_taffy.dart', '--verify']);
-    await run(dir, dart, ['run', '--enable-asserts', 'example/main.dart']);
+    if (upgrade) {
+      await run(dir, dart, ['run', '--enable-asserts', 'example/main.dart']);
+    } else {
+      // Also checks the PNG generated from the example's actual output.
+      await run('.', dart, ['run', 'tool/console_overview.dart']);
+    }
   }
   if (p.pure || p.name == 'any_treemap') {
     final exe = Platform.isWindows ? 'core-smoke.exe' : 'core-smoke';
@@ -145,7 +151,7 @@ Future<void> withPackageSources(
     'analysis_options.yaml',
     'tool/consumer.dart',
     package.directory,
-    if (!hosted && package.name == 'any_layout') 'packages/any_layout_engine',
+    if (!hosted && package.name == 'any_layout') ...['packages/any_layout_engine', 'packages/any_text'],
   ], stdoutEncoding: utf8);
   if (files.exitCode != 0) throw StateError(files.stderr.toString());
   final temp = await Directory.systemTemp.createTemp(hosted ? 'any_release_' : 'any_upgrade_');

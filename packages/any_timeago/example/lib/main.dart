@@ -290,12 +290,12 @@ Widget _roundedTable(Table table) {
 class FormatShowcase extends StatelessWidget {
   const FormatShowcase({super.key});
 
-  @override
-  Widget build(BuildContext context) {
+  /// The app and the README gallery show the same localized examples.
+  static List<({String language, String feature, Map<String, String> formats})> get examples {
     final rows = <_FormatShowcaseRow>[
       _FormatShowcaseRow(
         language: 'English',
-        feature: '-',
+        feature: 'Past',
         valueFor: (format) => durationAgo(const Duration(minutes: 3), locale: en.locale, format: format),
       ),
       _FormatShowcaseRow(
@@ -370,6 +370,25 @@ class FormatShowcase extends StatelessWidget {
       ),
     ];
 
+    return [
+      for (final row in rows)
+        (
+          language: row.language,
+          feature: row.feature,
+          formats: {for (final format in TimeAgoFormat.values) _formatName(format): row.valueFor(format)},
+        ),
+    ];
+  }
+
+  static String _formatName(TimeAgoFormat format) => switch (format) {
+    TimeAgoFormat.long => 'Long',
+    TimeAgoFormat.short => 'Short',
+    TimeAgoFormat.narrow => 'Narrow',
+    TimeAgoFormat.mini => 'Mini',
+  };
+
+  @override
+  Widget build(BuildContext context) {
     final titleStyle = Theme.of(context).textTheme.titleSmall;
     final featureStyle = Theme.of(context).textTheme.bodySmall;
 
@@ -409,13 +428,10 @@ class FormatShowcase extends StatelessWidget {
             decoration: const BoxDecoration(color: _tableAccent),
             children: <Widget>[
               heading('Language', 'Feature'),
-              heading('Long', 'Format'),
-              heading('Short', 'Format'),
-              heading('Narrow', 'Format'),
-              heading('Mini', 'Format'),
+              for (final format in TimeAgoFormat.values) heading(_formatName(format), 'Format'),
             ],
           ),
-          for (final row in rows)
+          for (final row in examples)
             TableRow(
               children: <Widget>[
                 cell(
@@ -428,8 +444,7 @@ class FormatShowcase extends StatelessWidget {
                     ],
                   ),
                 ),
-                for (final format in TimeAgoFormat.values)
-                  cell(SelectableText(row.valueFor(format), textAlign: TextAlign.center)),
+                for (final value in row.formats.values) cell(SelectableText(value, textAlign: TextAlign.center)),
               ],
             ),
         ],

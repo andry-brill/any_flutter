@@ -46,6 +46,7 @@ void main() {
         'analysis_options.yaml',
         'tool/consumer.dart',
         'packages/any_layout_engine/lib/any_layout_engine.dart',
+        'packages/any_text/lib/any_text.dart',
         '${layout.directory}/lib/any_layout.dart',
         '${layout.directory}/pubspec_overrides.yaml',
         '${layout.directory}/example/pubspec_overrides.yaml',
@@ -160,6 +161,7 @@ void main() {
 ├── THIRD_PARTY_LICENSE_TAFFY
 ├── pubspec.yaml
 ├── example
+│   ├── console.dart
 │   └── main.dart
 ├── lib
 │   └── any_layout_engine.dart
@@ -173,7 +175,7 @@ void main() {
       () => inspectArchive(directory, contents.replaceFirst('├── LICENSE', '├── LICENSE.extra')),
       throwsStateError,
     );
-    for (final file in ['THIRD_PARTY_LICENSE_GRID', 'main.dart', 'overview.png']) {
+    for (final file in ['THIRD_PARTY_LICENSE_GRID', 'main.dart', 'console.dart', 'overview.png']) {
       expect(() => inspectArchive(directory, contents.replaceFirst(file, '')), throwsStateError);
     }
     for (final file in ['site', 'test', 'pubspec.lock', 'pubspec_overrides.yaml', 'tool']) {

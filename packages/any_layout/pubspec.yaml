@@ -14,7 +14,7 @@ topics:
   - responsive
 
 screenshots:
-  - description: An account dashboard at wide and narrow widths, with chips and controls reflowing
+  - description: Shrinkable Flex rows with middle ellipses and compact labels above five named grid areas
     path: screenshots/overview.png
 
 environment:

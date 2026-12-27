@@ -464,6 +464,60 @@ final weightedScatter = DataPointPipeline()
 
 final weightedScatterChart = LineData.scatter(points: weightedScatter);
 
+SparklinesChart _plot(
+  List<ISparklinesData> charts, {
+  RelativeLayout layout = const RelativeLayout.full(),
+  ChartInsets padding = const ChartInsets(),
+  double? aspectRatio,
+}) => SparklinesChart(
+  charts: charts,
+  animate: false,
+  crop: true,
+  layout: layout,
+  padding: padding,
+  aspectRatio: aspectRatio,
+);
+
+/// Standalone plots from the gallery. Keep layers together and remove the
+/// offsets used to position them on the shared canvas.
+final galleryPlots = {
+  'Stepped area': _plot(
+    [steppedLine.copyWith(origin: Offset.zero)],
+    padding: const ChartInsets.all(Px(8)),
+    aspectRatio: 1.35,
+  ),
+  'Between lines': _plot(
+    [
+      between.copyWith(origin: Offset.zero),
+      lineTop.copyWith(origin: Offset.zero),
+      lineBottom.copyWith(origin: Offset.zero),
+    ],
+    layout: const RelativeLayout.full(minY: 20),
+    padding: const ChartInsets.all(Px(6)),
+    aspectRatio: 1.55,
+  ),
+  'Weighted scatter': _plot([weightedScatterChart], padding: const ChartInsets.all(Px(16))),
+  'Floating bars': _plot(
+    [bars.copyWith(origin: Offset.zero)],
+    layout: const RelativeLayout.full(minX: 0, maxX: 100),
+    aspectRatio: 1.05,
+  ),
+  // Allow room for outer strokes and displaced pie slices.
+  'Layered rings': _plot(
+    [bigPie, smallPie, padPie],
+    layout: const RelativeLayout(minX: -96, maxX: 140, minY: -57, maxY: 159),
+    aspectRatio: 236 / 216,
+  ),
+  'Exploded pie': _plot(
+    [dxPie.copyWith(origin: Offset.zero)],
+    layout: const RelativeLayout(minX: -24, maxX: 24, minY: -24, maxY: 24),
+    aspectRatio: 1,
+  ),
+  'Seat map': _plot([chairSeatChart], aspectRatio: 0.5),
+  'Dot matrix': _plot([circleSeatChart], aspectRatio: 0.9),
+  'Pictogram': _plot([userSeatChart], aspectRatio: 0.92),
+};
+
 class _ExamplePageState extends State<_ExamplePage> {
   bool _toggled = false;
 
@@ -518,55 +572,16 @@ class _ExamplePageState extends State<_ExamplePage> {
                           ),
                         ),
                       ),
-                      Expanded(
-                        child: _panel(
-                          SparklinesChart(
-                            animate: false,
-                            crop: true,
-                            padding: ChartInsets.all(Px(20.0)),
-                            layout: const RelativeLayout.full(),
-                            charts: [weightedScatterChart],
-                          ),
-                        ),
-                      ),
+                      Expanded(child: _panel(_plot([weightedScatterChart], padding: const ChartInsets.all(Px(20))))),
                     ],
                   ),
                 ),
                 Expanded(
                   child: Column(
                     children: [
-                      Expanded(
-                        child: _panel(
-                          SparklinesChart(
-                            aspectRatio: 0.6,
-                            animate: false,
-                            crop: true,
-                            layout: const RelativeLayout.full(),
-                            charts: [chairSeatChart],
-                          ),
-                        ),
-                      ),
-                      Expanded(
-                        child: _panel(
-                          SparklinesChart(
-                            animate: false,
-                            crop: true,
-                            layout: const RelativeLayout.full(),
-                            charts: [circleSeatChart],
-                          ),
-                        ),
-                      ),
-                      Expanded(
-                        child: _panel(
-                          SparklinesChart(
-                            animate: false,
-                            crop: true,
-                            layout: const RelativeLayout.full(),
-                            padding: ChartInsets.vertical(Dy(0.6)),
-                            charts: [userSeatChart],
-                          ),
-                        ),
-                      ),
+                      Expanded(child: _panel(_plot([chairSeatChart], aspectRatio: 0.6))),
+                      Expanded(child: _panel(_plot([circleSeatChart]))),
+                      Expanded(child: _panel(_plot([userSeatChart], padding: const ChartInsets.vertical(Dy(0.6))))),
                     ],
                   ),
                 ),

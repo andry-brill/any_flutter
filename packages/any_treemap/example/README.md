@@ -11,7 +11,7 @@ and `flutter run -d chrome` in this directory.
 | **Storage** | Six folders and 120 files with a long tail. Compare layouts, aggregate/hide small files, and place hidden-file text inside or outside the chart allocation. | [storage.dart](lib/showcase/storage.dart) |
 | **Screenshot** | The original blue/pink opacity groups: 16 leaves per group, small leaves aggregated into Other, paired legends and Level 1 / Level 2 breadcrumbs. | [screenshot.dart](lib/showcase/screenshot.dart) |
 
-![Monthly spending](../screenshots/overview.png)
+![Monthly spending by category, with group totals and each category’s share of $4,020](../screenshots/overview.png)
 
 Controls sit on the right at desktop widths (1,000px+) and collapse beneath the
 chart on smaller screens. **Appearance** shares eight settings across all demos:
@@ -130,7 +130,8 @@ flutter test test/showcase_golden_test.dart --update-goldens
 flutter test test/showcase_golden_test.dart
 ```
 
-Inspect images before accepting them. `test/goldens/spending-material.png` is
-also published as `../screenshots/overview.png` for the package README. Tests load the same
+Inspect images before accepting them. `test/goldens/spending-material.png` covers
+the interactive Spending demo. The [overview renderer](../../../tool/screenshots/test/overview_test.dart)
+uses the same spending data to draw the package image separately. Tests load the same
 bundled [Inter font](https://github.com/google/fonts/tree/main/ofl/inter) as the
 app, under its [SIL Open Font License](assets/fonts/OFL.txt).

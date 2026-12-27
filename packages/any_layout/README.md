@@ -4,7 +4,7 @@
 
 Arrange Flutter widgets in rows, grids and wrapping groups. Let a label shrink to fit, keep columns aligned across rows, or move items by dragging their handles.
 
-![An account dashboard at wide and narrow widths, with chips and controls reflowing](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_layout/screenshots/overview.png)
+![Shrinkable Flex rows with middle ellipses and compact labels above five named grid areas](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_layout/screenshots/overview.png)
 
 **Related packages** · [any_layout_engine](https://github.com/andry-brill/any_flutter/tree/main/packages/any_layout_engine) · [any_text](https://github.com/andry-brill/any_flutter/tree/main/packages/any_text) · [any_borders](https://pub.dev/packages/any_borders) · [Full collection](https://github.com/andry-brill/any_flutter)
 
@@ -52,7 +52,14 @@ When migrating a Flutter flex layout, switch the parent and its sizing widgets t
 
 ## Example
 
-The account preview combines a two-column grid with a flex toolbar, wrapping chips and independently weighted rows. Drag **Preview width** to reflow the content, then tap the category count to show the remaining chips. [Example source](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout/example/lib/main.dart)
+Drag **Preview width** to compare two shrinkable Flex rows in `PhotoToolbar`. The buttons have an 8 px minimum gap. **Share** and the menu keep their width.
+
+- With middle ellipses, **Save all selected photos** shortens first. **Add to album** shortens when space gets tighter.
+- With compact alternatives, the same labels become **Save** and **Add**, then icons. Both keep their full accessible names.
+
+Each `layout.Shrinkable` button fits the label chosen by [any_text](https://github.com/andry-brill/any_flutter/tree/main/packages/any_text). Shorter labels return unused space to the row, so the spacer between the first two buttons can grow again. The overview also shows `CategoryGrid`, where five named areas span three columns and three rows.
+
+The interactive account preview combines a two-column grid with a flex toolbar, wrapping chips and independently weighted rows. Tap the category count to show the remaining chips.
 
 From the repository root, run the [example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout/example/lib/main.dart) with the following commands.
 

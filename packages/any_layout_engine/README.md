@@ -4,7 +4,7 @@
 
 Compute Flexbox, Grid and Wrap geometry in pure Dart. Supply content measurements from your renderer and get the size and position of each box, including fractional tracks and gaps.
 
-![Computed grid tracks, gaps and child rectangles at two available widths](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_layout_engine/screenshots/overview.png)
+![Shrinkable Flex rows in a console with abbreviated labels and icons above a grid with shared borders](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_layout_engine/screenshots/overview.png)
 
 **Related packages** · [any_layout](https://github.com/andry-brill/any_flutter/tree/main/packages/any_layout) · [any_text](https://github.com/andry-brill/any_flutter/tree/main/packages/any_text) · [Full collection](https://github.com/andry-brill/any_flutter)
 
@@ -68,14 +68,19 @@ void main() {
 
 ## Example
 
-Run the [standalone example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout_engine/example/main.dart) with assertions enabled to check the measured boxes at two widths.
+The [console example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout_engine/example/main.dart) runs with the Dart SDK alone. Each character in the sample occupies one terminal column. The [renderer](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout_engine/example/console.dart) passes those measurements to `computeLayout` and places each action at its calculated position.
 
-From the repository root, run the [example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout_engine/example/main.dart) with the following commands.
+Both Flex rows leave at least one column between actions. Each button reports the width of the label that fits. Any remaining columns go to the spacer between the first two actions. **Share** and the menu stay fixed.
+
+The first row shortens **Save all selected photos** and then **Add to album** with middle ellipses. The second tries **Save** and **Add**, then **↓** and **+**. The grid rounds shared edges to whole columns so the borders meet even when the tracks are fractional.
+
+From the repository root, run the default comparison or pass a width from 21 to 240 columns. Enabling assertions also checks the Quick start geometry and the space returned by a compact action.
 
 ```sh
 cd packages/any_layout_engine
 dart pub get
 dart run --enable-asserts example/main.dart
+dart run example/main.dart 35
 ```
 
 ## Building a layout
@@ -91,6 +96,8 @@ All gaps must be finite and nonnegative. Negative values trigger a debug asserti
 Pass a `FlexStyle` to `tree.flex` for a row or column. The default is a single horizontal line with cross-axis stretch. Set `gap` for space between items, `wrap` and `lineGap` for multiple lines, and `justify` or `align` to position items. Reversed order, RTL, and first-baseline alignment are supported.
 
 Set `NodeStyle.flex` to a `FlexChild` to control basis, growth, shrinkage, or an individual item’s alignment. By default an item can shrink down to its automatic content minimum. Set `minWidth: zero` on a row item, or `minHeight: zero` on a column item, when it should shrink below that minimum.
+
+For example, take three items that each start at 224 units. With 108 fewer units available, the item with `shrink: 0` keeps its width. The items with `shrink: 1` and `shrink: 2` give up 36 and 72 units respectively. This ratio depends on the items starting at the same width and staying above their minimums.
 
 ### Auto shrink
 

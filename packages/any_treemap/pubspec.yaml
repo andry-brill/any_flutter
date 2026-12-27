@@ -14,7 +14,7 @@ topics:
   - graph
 
 screenshots:
-  - description: Monthly spending grouped by category in the default Spending demo
+  - description: Monthly spending by category, with group totals and each category’s share of $4,020
     path: screenshots/overview.png
 
 environment:

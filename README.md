@@ -19,7 +19,7 @@ See [Borders 3.3.0](https://pub.dev/packages/any_borders/versions/3.3.0) for the
 | [any_sparklines](packages/any_sparklines/README.md) | [any_treemap](packages/any_treemap/README.md) |
 | --- | --- |
 | Draw compact line, scatter, bar and pie charts in Flutter. Combine several series on a shared coordinate system, animate changes and customize the way each point is drawn. | Explore a hierarchy as nested rectangles in Flutter. Choose among eight layouts, drill into a category, and customize tiles, labels, legends and tooltips independently. |
-| [![Line, area, pie, bar and scatter charts with custom point markers](packages/any_sparklines/screenshots/overview.png)](packages/any_sparklines/screenshots/overview.png) | [![Monthly spending grouped by category in the default Spending demo](packages/any_treemap/screenshots/overview.png)](packages/any_treemap/screenshots/overview.png) |
+| [![Line, area, pie, bar and scatter charts with custom point markers](packages/any_sparklines/screenshots/overview.png)](packages/any_sparklines/screenshots/overview.png) | [![Monthly spending by category, with group totals and each category’s share of $4,020](packages/any_treemap/screenshots/overview.png)](packages/any_treemap/screenshots/overview.png) |
 | [pub.dev](https://pub.dev/packages/any_sparklines) · [Example](packages/any_sparklines/example/lib/main.dart) · [Playground](packages/any_sparklines/site/README.md) | [pub.dev](https://pub.dev/packages/any_treemap) · [Example](packages/any_treemap/example/lib/main.dart) |
 
 ## Layout
@@ -27,15 +27,15 @@ See [Borders 3.3.0](https://pub.dev/packages/any_borders/versions/3.3.0) for the
 | [any_layout](packages/any_layout/README.md) | [any_layout_engine](packages/any_layout_engine/README.md) |
 | --- | --- |
 | Arrange Flutter widgets in rows, grids and wrapping groups. Let a label shrink to fit, keep columns aligned across rows, or move items by dragging their handles. | Compute Flexbox, Grid and Wrap geometry in pure Dart. Supply content measurements from your renderer and get the size and position of each box, including fractional tracks and gaps. |
-| [![An account dashboard at wide and narrow widths, with chips and controls reflowing](packages/any_layout/screenshots/overview.png)](packages/any_layout/screenshots/overview.png) | [![Computed grid tracks, gaps and child rectangles at two available widths](packages/any_layout_engine/screenshots/overview.png)](packages/any_layout_engine/screenshots/overview.png) |
+| [![Shrinkable Flex rows with middle ellipses and compact labels above five named grid areas](packages/any_layout/screenshots/overview.png)](packages/any_layout/screenshots/overview.png) | [![Shrinkable Flex rows in a console with abbreviated labels and icons above a grid with shared borders](packages/any_layout_engine/screenshots/overview.png)](packages/any_layout_engine/screenshots/overview.png) |
 | [Install from source](packages/any_layout/README.md#quick-start) · [Example](packages/any_layout/example/lib/main.dart) | [Install from source](packages/any_layout_engine/README.md#quick-start) · [Example](packages/any_layout_engine/example/main.dart) |
 
 ## Text and shapes
 
 | [any_text](packages/any_text/README.md) | [any_borders](packages/any_borders/README.md) |
 | --- | --- |
-| Give Flutter several ways to display the same information. A wide row can show “Completed tasks” and “128 of 150”, then switch to “Done” and “128/150” or just “85%” as space narrows. | Draw borders that follow the shape of your Flutter widgets. Style each side and corner independently, curve or interrupt an edge, and layer fills, shadows and clipping. |
-| [![One label at three widths with compact alternatives, plus rich start and middle ellipses](packages/any_text/screenshots/overview.png)](packages/any_text/screenshots/overview.png) | [![Mixed corners, gradients, shadows, dashed curves and three custom shapes](packages/any_borders/screenshots/overview.png)](packages/any_borders/screenshots/overview.png) |
+| Give Flutter several ways to display the same information. As a file row narrows, it can drop folders from the path, abbreviate the size and finally shorten the filename in the middle. | Draw borders that follow the shape of your Flutter widgets. Style each side and corner independently, curve or interrupt an edge, and layer fills, shadows and clipping. |
+| [![One stretched file row at six widths, with a shorter path, compact size and middle ellipsis](packages/any_text/screenshots/overview.png)](packages/any_text/screenshots/overview.png) | [![Mixed corners, gradients, shadows, dashed curves and three custom shapes](packages/any_borders/screenshots/overview.png)](packages/any_borders/screenshots/overview.png) |
 | [Install from source](packages/any_text/README.md#quick-start) · [Example](packages/any_text/example/lib/main.dart) | [pub.dev](https://pub.dev/packages/any_borders) · [Example](packages/any_borders/example/lib/main.dart) |
 
 ## Numbers and time

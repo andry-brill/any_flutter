@@ -37,7 +37,7 @@ packages:
     source: path
     version: "1.0.0"
   any_layout_engine:
-    dependency: "direct main"
+    dependency: "direct overridden"
     description:
       path: "../../packages/any_layout_engine"
       relative: true

@@ -5,6 +5,11 @@ import 'src/repository.dart';
 
 const primary = '355CDE';
 const background = 'F3F5FA';
+const surface = 'FFFFFF';
+const ink = '252936';
+const secondary = '596273';
+const sky = 'BDE3FF';
+const divider = 'DFE5EF';
 
 // Generate small, self-contained palettes so an extracted demo needs no monorepo imports.
 const palette =
@@ -13,15 +18,15 @@ import 'dart:ui';
 
 abstract final class DemoColors {
   static const background = Color(0xFF$background);
-  static const surface = Color(0xFFFFFFFF);
-  static const ink = Color(0xFF252936);
-  static const secondary = Color(0xFF596273);
+  static const surface = Color(0xFF$surface);
+  static const ink = Color(0xFF$ink);
+  static const secondary = Color(0xFF$secondary);
   static const blue = Color(0xFF$primary);
   static const teal = Color(0xFF159A8C);
   static const purple = Color(0xFF8257C9);
   static const orange = Color(0xFFD98331);
-  static const sky = Color(0xFFBDE3FF);
-  static const divider = Color(0xFFDFE5EF);
+  static const sky = Color(0xFF$sky);
+  static const divider = Color(0xFF$divider);
 }
 """;
 

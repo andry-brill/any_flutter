@@ -137,6 +137,7 @@ void inspectArchive(String directory, String output) {
       'example/web/index.html',
     ] else
       'example/main.dart',
+    if (path.basename(directory) == 'any_layout_engine') 'example/console.dart',
     ...Directory(directory)
         .listSync()
         .map((file) => path.basename(file.path))

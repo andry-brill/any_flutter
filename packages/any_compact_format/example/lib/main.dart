@@ -54,11 +54,6 @@ class CompactExampleApp extends StatelessWidget {
       ),
     ),
   );
-}
-
-/// The opening section is self-contained so it can be captured for the README.
-class _FeatureShowcase extends StatelessWidget {
-  const _FeatureShowcase();
 
   static final _samples = <({String feature, String preset, String input, Object value, CompactFormatOptions options})>[
     (
@@ -155,8 +150,24 @@ class _FeatureShowcase extends StatelessWidget {
     ),
   ];
 
+  /// The opening tables and the README gallery share these examples in reading order.
+  static List<({String feature, String preset, String input, String result})> get examples => [
+    for (final sample in _samples)
+      (
+        feature: sample.feature,
+        preset: sample.preset,
+        input: sample.input,
+        result: compactFormat(sample.value, options: sample.options),
+      ),
+  ];
+}
+
+class _FeatureShowcase extends StatelessWidget {
+  const _FeatureShowcase();
+
   @override
   Widget build(BuildContext context) {
+    final samples = CompactExampleApp.examples;
     const accent = DemoColors.sky;
     const background = DemoColors.background;
     const ink = DemoColors.ink;
@@ -182,10 +193,7 @@ class _FeatureShowcase extends StatelessWidget {
           ),
       ],
     );
-    Widget result(Object value, CompactFormatOptions options) => FittedBox(
-      fit: BoxFit.scaleDown,
-      child: text(compactFormat(value, options: options), size: 28, bold: true),
-    );
+    Widget result(String value) => FittedBox(fit: BoxFit.scaleDown, child: text(value, size: 28, bold: true));
     Widget cell(Widget child, double height, {bool fit = false}) => SizedBox(
       height: height,
       child: Padding(
@@ -229,7 +237,7 @@ class _FeatureShowcase extends StatelessWidget {
                               child: LayoutBuilder(
                                 builder: (context, constraints) {
                                   const headerHeight = 64.0;
-                                  final rowCount = _samples.length ~/ 2;
+                                  final rowCount = samples.length ~/ 2;
                                   final rowHeight = (constraints.maxHeight - headerHeight) / rowCount;
                                   return Row(
                                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -268,8 +276,8 @@ class _FeatureShowcase extends StatelessWidget {
                                                     children: [
                                                       cell(
                                                         feature(
-                                                          _samples[row * 2 + half].feature,
-                                                          _samples[row * 2 + half].preset,
+                                                          samples[row * 2 + half].feature,
+                                                          samples[row * 2 + half].preset,
                                                         ),
                                                         rowHeight,
                                                         fit: true,
@@ -278,20 +286,14 @@ class _FeatureShowcase extends StatelessWidget {
                                                         FittedBox(
                                                           fit: BoxFit.scaleDown,
                                                           child: text(
-                                                            _samples[row * 2 + half].input,
+                                                            samples[row * 2 + half].input,
                                                             size: 18,
                                                             color: secondary,
                                                           ),
                                                         ),
                                                         rowHeight,
                                                       ),
-                                                      cell(
-                                                        result(
-                                                          _samples[row * 2 + half].value,
-                                                          _samples[row * 2 + half].options,
-                                                        ),
-                                                        rowHeight,
-                                                      ),
+                                                      cell(result(samples[row * 2 + half].result), rowHeight),
                                                     ],
                                                   ),
                                               ],
@@ -305,7 +307,7 @@ class _FeatureShowcase extends StatelessWidget {
                               ),
                             )
                           else
-                            for (final sample in _samples)
+                            for (final sample in samples)
                               Container(
                                 key: ValueKey('showcase-${sample.feature}'),
                                 margin: const EdgeInsets.only(bottom: 10),
@@ -320,7 +322,7 @@ class _FeatureShowcase extends StatelessWidget {
                                     const SizedBox(height: 16),
                                     text(sample.input, size: 18, color: secondary),
                                     const SizedBox(height: 16),
-                                    result(sample.value, sample.options),
+                                    result(sample.result),
                                   ],
                                 ),
                               ),

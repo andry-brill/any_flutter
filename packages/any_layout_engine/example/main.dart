@@ -1,6 +1,23 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:any_layout_engine/any_layout_engine.dart';
 
-void main() {
+import 'console.dart';
+
+void main(List<String> args) {
+  final columns = args.length == 1 ? int.tryParse(args.single) : null;
+  if (args.isNotEmpty && (columns == null || columns < minColumns || columns > maxColumns)) {
+    stderr.writeln('Usage: dart run example/main.dart [columns from $minColumns to $maxColumns]');
+    exitCode = 64;
+    return;
+  }
+  _checkGeometry();
+  stdout.encoding = utf8;
+  stdout.writeln(renderConsole(columns: columns));
+}
+
+void _checkGeometry() {
   final tree = LayoutTree();
   final title = tree.leaf(
     measure: (input) {

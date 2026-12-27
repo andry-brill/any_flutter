@@ -23,8 +23,6 @@ dependencies:
     path: ../../packages/any_timeago/example
   any_treemap_example:
     path: ../../packages/any_treemap/example
-  any_layout_engine:
-    path: ../../packages/any_layout_engine
   material_ui: ^1.11.1
 
 dependency_overrides:

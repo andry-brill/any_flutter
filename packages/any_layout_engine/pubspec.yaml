@@ -14,7 +14,7 @@ topics:
   - algorithm
 
 screenshots:
-  - description: Computed grid tracks, gaps and child rectangles at two available widths
+  - description: Shrinkable Flex rows in a console with abbreviated labels and icons above a grid with shared borders
     path: screenshots/overview.png
 
 environment:

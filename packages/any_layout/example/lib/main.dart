@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:any_layout/any_layout.dart' as layout;
+import 'package:any_text/any_text.dart' as adaptive;
 import 'package:material_ui/material_ui.dart';
 
 import 'demo_palette.dart';
@@ -52,7 +53,7 @@ class _PreviewState extends State<_Preview> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 spacing: unit,
                 children: [
-                  Text('Account overview', style: theme.textTheme.headlineMedium),
+                  Text('Layout preview', style: theme.textTheme.headlineMedium),
                   layout.Row(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     spacing: unit,
@@ -73,9 +74,30 @@ class _PreviewState extends State<_Preview> {
                   LayoutBuilder(
                     builder: (context, constraints) {
                       final width = math.max(unit * 4, constraints.maxWidth * fraction);
-                      return Align(
-                        alignment: AlignmentDirectional.topStart,
-                        child: SizedBox(key: const ValueKey('preview'), width: width, child: const AccountPreview()),
+                      Widget toolbar(bool compacts) {
+                        // Keep the fixed actions readable, even on very narrow screens.
+                        final scale = MediaQuery.textScalerOf(context).scale(18) / 18;
+                        final minimum = (compacts ? 252.0 : 324.0) * math.max(1.0, scale);
+                        return SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: SizedBox(
+                            width: math.max(minimum, width),
+                            child: PhotoToolbar(compacts: compacts),
+                          ),
+                        );
+                      }
+
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        spacing: unit / 2,
+                        children: [
+                          Text(PhotoToolbar.ellipsisTitle, style: theme.textTheme.labelLarge),
+                          toolbar(false),
+                          Text(PhotoToolbar.compactTitle, style: theme.textTheme.labelLarge),
+                          toolbar(true),
+                          Text('Account overview', style: theme.textTheme.titleMedium),
+                          SizedBox(key: const ValueKey('preview'), width: width, child: const AccountPreview()),
+                        ],
                       );
                     },
                   ),
@@ -127,6 +149,151 @@ Widget movable(String name) => layout.ReorderableItem(
     ),
   ),
 );
+
+/// Compare two ways to fit the same actions after the spacer runs out.
+class PhotoToolbar extends StatelessWidget {
+  const PhotoToolbar({super.key, required this.compacts});
+
+  static const ellipsisTitle = 'Shrinkable Flex with middle ellipsis';
+  static const compactTitle = 'Shrinkable Flex with compact labels';
+
+  final bool compacts;
+
+  @override
+  Widget build(BuildContext context) {
+    const style = TextStyle(fontSize: 18, fontWeight: FontWeight.w600, height: 1.2, letterSpacing: 0);
+
+    Widget action(String label, String short, IconData icon, Color fill, Color ink) => layout.Shrinkable(
+      child: _ToolbarButton(
+        key: ValueKey(label),
+        color: fill,
+        child: adaptive.Text(
+          adaptive.TextContent.plain(label),
+          style: style.copyWith(color: ink),
+          semanticsLabel: label,
+          ellipsis: adaptive.TextEllipsis.middle,
+          compacts: compacts ? [adaptive.TextContent.plain(short), _iconLabel(icon)] : const [],
+        ),
+      ),
+    );
+
+    return Container(
+      padding: const EdgeInsets.all(5),
+      decoration: BoxDecoration(color: DemoColors.background, borderRadius: BorderRadius.circular(14)),
+      child: layout.Row(
+        gapBetween: (_, _) => 8,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          action('Save all selected photos', 'Save', Icons.save_alt_rounded, DemoColors.blue, DemoColors.surface),
+          const layout.Spacer(),
+          action('Add to album', 'Add', Icons.add_rounded, DemoColors.sky, DemoColors.ink),
+          layout.FlexItem(
+            shrink: 0,
+            child: _ToolbarButton(
+              key: const ValueKey('Share'),
+              color: DemoColors.surface,
+              child: Text('Share', style: style.copyWith(color: DemoColors.ink)),
+            ),
+          ),
+          const layout.FlexItem(
+            shrink: 0,
+            child: SizedBox.square(
+              key: ValueKey('More actions'),
+              dimension: 44,
+              child: Icon(Icons.more_horiz_rounded, semanticLabel: 'More actions', color: DemoColors.ink),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+adaptive.TextContent _iconLabel(IconData icon) => adaptive.TextContent.plain(
+  String.fromCharCode(icon.codePoint),
+  style: TextStyle(fontFamily: icon.fontFamily, fontSize: 22, fontWeight: FontWeight.normal, height: 1),
+);
+
+class _ToolbarButton extends StatelessWidget {
+  const _ToolbarButton({super.key, required this.color, required this.child});
+
+  final Color color;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(10)),
+    padding: const EdgeInsets.symmetric(horizontal: 12),
+    constraints: const BoxConstraints(minHeight: 44),
+    child: Center(widthFactor: 1, heightFactor: 1, child: child),
+  );
+}
+
+/// Named areas share fractional tracks, including two row spans and two column spans.
+class CategoryGrid extends StatelessWidget {
+  const CategoryGrid({super.key});
+
+  static const areas = ['Housing Housing Travel', 'Groceries Transport Travel', 'Groceries Savings Savings'];
+  // Keep the tracks proportional even when a label has a large intrinsic width.
+  static const _unit = layout.Track.minmax(layout.Track.px(0), layout.Track.fr(1));
+  static const _double = layout.Track.minmax(layout.Track.px(0), layout.Track.fr(2));
+  static const columns = [_unit, _double, _unit];
+  static const rows = [_unit, _unit, _unit];
+  static const gap = 12.0;
+  static final categories = [
+    (name: 'Housing', icon: Icons.home_rounded, fill: DemoColors.blue, ink: DemoColors.surface),
+    (name: 'Travel', icon: Icons.flight_rounded, fill: DemoColors.sky, ink: DemoColors.ink),
+    (
+      name: 'Groceries',
+      icon: Icons.shopping_basket_rounded,
+      fill: DemoColors.teal.withValues(alpha: .16),
+      ink: DemoColors.ink,
+    ),
+    (
+      name: 'Transport',
+      icon: Icons.directions_bus_rounded,
+      fill: DemoColors.orange.withValues(alpha: .18),
+      ink: DemoColors.ink,
+    ),
+    (name: 'Savings', icon: Icons.savings_rounded, fill: DemoColors.purple, ink: DemoColors.surface),
+  ];
+
+  @override
+  Widget build(BuildContext context) => layout.Grid(
+    areas: areas,
+    columns: columns,
+    rows: rows,
+    expandHeight: true,
+    columnGap: gap,
+    rowGap: gap,
+    children: [
+      for (final item in categories)
+        layout.GridPlacement(
+          area: item.name,
+          child: DecoratedBox(
+            decoration: BoxDecoration(color: item.fill, borderRadius: BorderRadius.circular(14)),
+            child: LayoutBuilder(
+              builder: (context, bounds) => FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Flex(
+                  direction: bounds.maxHeight > bounds.maxWidth ? Axis.vertical : Axis.horizontal,
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: 12,
+                  children: [
+                    Icon(item.icon, color: item.ink, size: 34),
+                    Text(
+                      item.name,
+                      style: TextStyle(color: item.ink, fontSize: 21, fontWeight: FontWeight.w700),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+    ],
+  );
+}
 
 /// The same interactive card can be embedded at any available width.
 class AccountPreview extends StatefulWidget {

@@ -18,6 +18,7 @@ jobs:
     outputs:
       packages: ${{ steps.discover.outputs.packages }}
       web: ${{ steps.discover.outputs.web }}
+      dart: ${{ steps.discover.outputs.dart }}
     steps:
       - uses: actions/checkout@v6
       - uses: subosito/flutter-action@v2
@@ -39,7 +40,12 @@ jobs:
     runs-on: ${{ matrix.package.runner }}
     steps:
       - uses: actions/checkout@v6
-      - uses: subosito/flutter-action@v2
+      - if: matrix.package.sdk == 'dart'
+        uses: dart-lang/setup-dart@v1
+        with:
+          sdk: ${{ needs.repository.outputs.dart }}
+      - if: matrix.package.sdk == 'flutter'
+        uses: subosito/flutter-action@v2
         with:
           flutter-version-file: .fvmrc
           cache: true
@@ -52,7 +58,9 @@ jobs:
         if: failure()
         with:
           name: ${{ matrix.package.name }}-golden-diffs
-          path: packages/${{ matrix.package.name }}/**/test/failures/
+          path: |
+            packages/${{ matrix.package.name }}/**/test/failures/
+            build/previews/${{ matrix.package.name }}.png
           if-no-files-found: ignore
 
   screenshots:

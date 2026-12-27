@@ -16,5 +16,23 @@ void main() {
     for (final language in ['English', 'Polish', 'Swedish', 'Spanish', 'French']) {
       expect(find.text(language), findsWidgets);
     }
+    final examples = FormatShowcase.examples;
+    expect(examples.map((example) => (example.language, example.feature)), [
+      ('English', 'Past'),
+      ('English', 'Future'),
+      ('Polish', 'Future'),
+      ('English', 'Cutoff'),
+      ('Swedish', 'Cutoff'),
+      ('English', 'Custom unit'),
+      ('Spanish', 'Custom unit'),
+      ('English', 'Multi-unit'),
+      ('French', 'Multi-unit'),
+    ]);
+    for (final example in examples) {
+      expect(example.formats.keys, ['Long', 'Short', 'Narrow', 'Mini']);
+      expect(example.formats.values, everyElement(isNotEmpty));
+    }
+    final labels = tester.widgetList<SelectableText>(find.byType(SelectableText));
+    expect(labels.map((label) => label.data), examples.expand((example) => example.formats.values));
   });
 }
