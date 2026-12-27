@@ -3,11 +3,7 @@ import 'package:flutter/widgets.dart';
 
 const LocaleConfig locale = LocaleConfig(
   locale: Locale.fromSubtags(languageCode: 'dz'),
-  formats: TimeAgoFormatSet(
-    long: _long,
-    short: _short,
-    mini: null,
-  ),
+  formats: TimeAgoFormatSet(long: _long, short: _short, mini: null),
   calendar: TimeAgoCalendarLabels(
     yesterday: 'ཁ་ཙ་',
     today: 'ད་རིས་',
@@ -15,11 +11,7 @@ const LocaleConfig locale = LocaleConfig(
     dateTime: '{1} {0}',
     relativeDateTime: '{1} {0}',
   ),
-  now: TimeAgoNowLabels(
-    past: 'སྐར་ཆ་ 1 ཧེ་མ་',
-    current: 'now',
-    future: 'སྐར་ཆ་ 1 ནང་',
-  ),
+  now: TimeAgoNowLabels(past: 'སྐར་ཆ་ 1 ཧེ་མ་', current: 'now', future: 'སྐར་ཆ་ 1 ནང་'),
   functions: IntlTimeAgoLocaleFunctions(_localeName),
 );
 
@@ -31,8 +23,11 @@ const _long = TimeAgoFormatLabels(
     minute: TimeAgoRelativeUnitLabels.same(current: 'this minute', past: 'སྐར་མ་ {0} ཧེ་མ་', future: 'སྐར་མ་ {0} ནང་'),
     hour: TimeAgoRelativeUnitLabels.same(current: 'this hour', past: 'ཆུ་ཚོད་ {0} ཧེ་མ་', future: 'ཆུ་ཚོད་ {0} ནང་'),
     day: TimeAgoRelativeUnitLabels.same(current: 'ད་རིས་', past: 'ཉིནམ་ {0} ཧེ་མ་', future: 'ཉིནམ་ {0} ནང་'),
-    week:
-        TimeAgoRelativeUnitLabels.same(current: 'this week', past: 'བངུན་ཕྲག་ {0} ཧེ་མ་', future: 'བངུན་ཕྲག་ {0} ནང་'),
+    week: TimeAgoRelativeUnitLabels.same(
+      current: 'this week',
+      past: 'བངུན་ཕྲག་ {0} ཧེ་མ་',
+      future: 'བངུན་ཕྲག་ {0} ནང་',
+    ),
     month: TimeAgoRelativeUnitLabels.same(current: 'this month', past: 'ཟླཝ་ {0} ཧེ་མ་', future: 'ཟླཝ་ {0} ནང་'),
     quarter: TimeAgoRelativeUnitLabels.same(current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
     year: TimeAgoRelativeUnitLabels.same(current: 'this year', past: 'ལོ་འཁོར་ {0} ཧེ་མ་', future: 'ལོ་འཁོར་ {0} ནང་'),
@@ -47,16 +42,8 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} Q'),
     year: TimeAgoPluralLabels.same('ལོ་འཁོར་ {0} ཧེ་མ་'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '-{0}',
-    future: '+{0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '-{0}', future: '+{0}'),
 );
 
 const _short = TimeAgoFormatLabels(
@@ -65,8 +52,11 @@ const _short = TimeAgoFormatLabels(
     minute: TimeAgoRelativeUnitLabels.same(current: 'this minute', past: 'སྐར་མ་ {0} ཧེ་མ་', future: 'སྐར་མ་ {0} ནང་'),
     hour: TimeAgoRelativeUnitLabels.same(current: 'this hour', past: 'ཆུ་ཚོད་ {0} ཧེ་མ་', future: 'ཆུ་ཚོད་ {0} ནང་'),
     day: TimeAgoRelativeUnitLabels.same(current: 'ད་རིས་', past: 'ཉིནམ་ {0} ཧེ་མ་', future: 'ཉིནམ་ {0} ནང་'),
-    week:
-        TimeAgoRelativeUnitLabels.same(current: 'this week', past: 'བངུན་ཕྲག་ {0} ཧེ་མ་', future: 'བངུན་ཕྲག་ {0} ནང་'),
+    week: TimeAgoRelativeUnitLabels.same(
+      current: 'this week',
+      past: 'བངུན་ཕྲག་ {0} ཧེ་མ་',
+      future: 'བངུན་ཕྲག་ {0} ནང་',
+    ),
     month: TimeAgoRelativeUnitLabels.same(current: 'this month', past: 'ཟླཝ་ {0} ཧེ་མ་', future: 'ཟླཝ་ {0} ནང་'),
     quarter: TimeAgoRelativeUnitLabels.same(current: 'this quarter', past: '-{0} Q', future: '+{0} Q'),
     year: TimeAgoRelativeUnitLabels.same(current: 'this year', past: 'ལོ་འཁོར་ {0} ཧེ་མ་', future: 'ལོ་འཁོར་ {0} ནང་'),
@@ -81,14 +71,6 @@ const _short = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} Q'),
     year: TimeAgoPluralLabels.same('ལོ་འཁོར་ {0} ཧེ་མ་'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '-{0}',
-    future: '+{0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '-{0}', future: '+{0}'),
 );

@@ -155,18 +155,12 @@ class _TimeAgoProviderState extends State<TimeAgoProvider> {
   }
 
   TimeAgoScheduler _createScheduler() {
-    return TimeAgoScheduler(
-      unknownUpdateInterval: widget.unknownUpdateInterval,
-      frozenAt: widget.frozenAt,
-    );
+    return TimeAgoScheduler(unknownUpdateInterval: widget.unknownUpdateInterval, frozenAt: widget.frozenAt);
   }
 }
 
 class _TimeAgoInherited extends InheritedWidget {
-  const _TimeAgoInherited({
-    required this.data,
-    required super.child,
-  });
+  const _TimeAgoInherited({required this.data, required super.child});
 
   final TimeAgoProviderData data;
 
@@ -197,10 +191,7 @@ extension TimeAgoExtension on BuildContext {
     TimeAgoStep? cutoffStep,
     TimeAgoLocaleFunctions? fallbackFunctions,
   }) {
-    final (provider, resolvedLocale) = _resolveConfiguration(
-      locale,
-      'context.timeAgo()',
-    );
+    final (provider, resolvedLocale) = _resolveConfiguration(locale, 'context.timeAgo()');
     return formatter.timeAgo(
       time,
       to: to ?? provider?.now,
@@ -225,10 +216,7 @@ extension TimeAgoExtension on BuildContext {
     TimeAgoStep? cutoffStep,
     TimeAgoLocaleFunctions? fallbackFunctions,
   }) {
-    final (provider, resolvedLocale) = _resolveConfiguration(
-      locale,
-      'context.timeAgoMulti()',
-    );
+    final (provider, resolvedLocale) = _resolveConfiguration(locale, 'context.timeAgoMulti()');
     return formatter.timeAgoMulti(
       time,
       to: to ?? provider?.now,
@@ -253,10 +241,7 @@ extension TimeAgoExtension on BuildContext {
     TimeAgoStep? cutoffStep,
     TimeAgoLocaleFunctions? fallbackFunctions,
   }) {
-    final (provider, resolvedLocale) = _resolveConfiguration(
-      locale,
-      'context.timeAgoResult()',
-    );
+    final (provider, resolvedLocale) = _resolveConfiguration(locale, 'context.timeAgoResult()');
     return formatter.timeAgoResult(
       time,
       to: to ?? provider?.now,
@@ -281,10 +266,7 @@ extension TimeAgoExtension on BuildContext {
     TimeAgoStep? cutoffStep,
     TimeAgoLocaleFunctions? fallbackFunctions,
   }) {
-    final (provider, resolvedLocale) = _resolveConfiguration(
-      locale,
-      'context.timeAgoMultiResult()',
-    );
+    final (provider, resolvedLocale) = _resolveConfiguration(locale, 'context.timeAgoMultiResult()');
     return formatter.timeAgoMultiResult(
       time,
       to: to ?? provider?.now,
@@ -308,10 +290,7 @@ extension TimeAgoExtension on BuildContext {
     TimeAgoStep? cutoffStep,
     TimeAgoLocaleFunctions? fallbackFunctions,
   }) {
-    final (provider, resolvedLocale) = _resolveConfiguration(
-      locale,
-      'context.durationAgo()',
-    );
+    final (provider, resolvedLocale) = _resolveConfiguration(locale, 'context.durationAgo()');
     return formatter.durationAgo(
       duration,
       locale: resolvedLocale,
@@ -334,10 +313,7 @@ extension TimeAgoExtension on BuildContext {
     TimeAgoStep? cutoffStep,
     TimeAgoLocaleFunctions? fallbackFunctions,
   }) {
-    final (provider, resolvedLocale) = _resolveConfiguration(
-      locale,
-      'context.durationAgoMulti()',
-    );
+    final (provider, resolvedLocale) = _resolveConfiguration(locale, 'context.durationAgoMulti()');
     return formatter.durationAgoMulti(
       duration,
       locale: resolvedLocale,
@@ -360,10 +336,7 @@ extension TimeAgoExtension on BuildContext {
     TimeAgoStep? cutoffStep,
     TimeAgoLocaleFunctions? fallbackFunctions,
   }) {
-    final (provider, resolvedLocale) = _resolveConfiguration(
-      locale,
-      'context.durationAgoResult()',
-    );
+    final (provider, resolvedLocale) = _resolveConfiguration(locale, 'context.durationAgoResult()');
     return formatter.durationAgoResult(
       duration,
       locale: resolvedLocale,
@@ -386,10 +359,7 @@ extension TimeAgoExtension on BuildContext {
     TimeAgoStep? cutoffStep,
     TimeAgoLocaleFunctions? fallbackFunctions,
   }) {
-    final (provider, resolvedLocale) = _resolveConfiguration(
-      locale,
-      'context.durationAgoMultiResult()',
-    );
+    final (provider, resolvedLocale) = _resolveConfiguration(locale, 'context.durationAgoMultiResult()');
     return formatter.durationAgoMultiResult(
       duration,
       locale: resolvedLocale,
@@ -402,16 +372,11 @@ extension TimeAgoExtension on BuildContext {
     );
   }
 
-  (TimeAgoProviderData?, LocaleConfig) _resolveConfiguration(
-    LocaleConfig? locale,
-    String caller,
-  ) {
+  (TimeAgoProviderData?, LocaleConfig) _resolveConfiguration(LocaleConfig? locale, String caller) {
     final provider = TimeAgoProvider.maybeOf(this);
     final resolvedLocale = locale ?? provider?.locale;
     if (resolvedLocale == null) {
-      throw FlutterError(
-        '$caller needs a locale argument or a TimeAgoProvider.',
-      );
+      throw FlutterError('$caller needs a locale argument or a TimeAgoProvider.');
     }
     return (provider, resolvedLocale);
   }

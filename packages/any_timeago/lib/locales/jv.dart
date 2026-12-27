@@ -3,12 +3,7 @@ import 'package:flutter/widgets.dart';
 
 const LocaleConfig locale = LocaleConfig(
   locale: Locale.fromSubtags(languageCode: 'jv'),
-  formats: TimeAgoFormatSet(
-    long: _long,
-    short: _short,
-    narrow: _narrow,
-    mini: null,
-  ),
+  formats: TimeAgoFormatSet(long: _long, short: _short, narrow: _narrow, mini: null),
   calendar: TimeAgoCalendarLabels(
     yesterday: 'wingi',
     today: 'dino iki',
@@ -16,11 +11,7 @@ const LocaleConfig locale = LocaleConfig(
     dateTime: '{1} ing {0}',
     relativeDateTime: '{1} ing {0}',
   ),
-  now: TimeAgoNowLabels(
-    past: '1 detik kepungkur',
-    current: 'saiki',
-    future: 'ing 1 detik',
-  ),
+  now: TimeAgoNowLabels(past: '1 detik kepungkur', current: 'saiki', future: 'ing 1 detik'),
   functions: IntlTimeAgoLocaleFunctions(_localeName),
 );
 
@@ -35,7 +26,10 @@ const _long = TimeAgoFormatLabels(
     week: TimeAgoRelativeUnitLabels.same(current: 'pekan iki', past: '{0} pekan kepungkur', future: 'ing {0} pekan'),
     month: TimeAgoRelativeUnitLabels.same(current: 'sasi iki', past: '{0} sasi kepungkur', future: 'ing {0} sasi'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'triwulan iki', past: '{0} triwulan kepungkur', future: 'ing {0} triwulan'),
+      current: 'triwulan iki',
+      past: '{0} triwulan kepungkur',
+      future: 'ing {0} triwulan',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'taun iki', past: '{0} taun kepungkur', future: 'ing {0} taun'),
   ),
   units: TimeAgoUnitLabels(
@@ -48,16 +42,8 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} triwulan'),
     year: TimeAgoPluralLabels.same('{0} taun'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} kepungkur',
-    future: 'ing {0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} kepungkur', future: 'ing {0}'),
 );
 
 const _short = TimeAgoFormatLabels(
@@ -69,7 +55,10 @@ const _short = TimeAgoFormatLabels(
     week: TimeAgoRelativeUnitLabels.same(current: 'pkn iki', past: '{0} pekan kepungkur', future: 'ing {0} pekan'),
     month: TimeAgoRelativeUnitLabels.same(current: 'sasi iki', past: '{0} sasi kepungkur', future: 'ing {0} sasi'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'triwulan iki', past: '{0} triwulan kepungkur', future: 'ing {0} triwulan'),
+      current: 'triwulan iki',
+      past: '{0} triwulan kepungkur',
+      future: 'ing {0} triwulan',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'taun iki', past: '{0} taun kepungkur', future: 'ing {0} taun'),
   ),
   units: TimeAgoUnitLabels(
@@ -82,16 +71,8 @@ const _short = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} triwulan'),
     year: TimeAgoPluralLabels.same('{0} taun'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} kepungkur',
-    future: 'ing {0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} kepungkur', future: 'ing {0}'),
 );
 
 const _narrow = TimeAgoFormatLabels(
@@ -103,7 +84,10 @@ const _narrow = TimeAgoFormatLabels(
     week: TimeAgoRelativeUnitLabels.same(current: 'pkn iki', past: '{0} pekan kepungkur', future: 'ing {0} pekan'),
     month: TimeAgoRelativeUnitLabels.same(current: 'sasi iki', past: '{0} sasi kepungkur', future: 'ing {0} sasi'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'triwulan iki', past: '{0} triwulan kepungkur', future: 'ing {0} triwulan'),
+      current: 'triwulan iki',
+      past: '{0} triwulan kepungkur',
+      future: 'ing {0} triwulan',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'taun iki', past: '{0} taun kepungkur', future: 'ing {0} taun'),
   ),
   units: TimeAgoUnitLabels(
@@ -116,14 +100,6 @@ const _narrow = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} triwulan'),
     year: TimeAgoPluralLabels.same('{0} taun'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} kepungkur',
-    future: 'ing {0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} kepungkur', future: 'ing {0}'),
 );

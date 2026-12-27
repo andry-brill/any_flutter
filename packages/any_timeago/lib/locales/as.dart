@@ -3,12 +3,7 @@ import 'package:flutter/widgets.dart';
 
 const LocaleConfig locale = LocaleConfig(
   locale: Locale.fromSubtags(languageCode: 'as'),
-  formats: TimeAgoFormatSet(
-    long: _long,
-    short: _short,
-    narrow: _narrow,
-    mini: null,
-  ),
+  formats: TimeAgoFormatSet(long: _long, short: _short, narrow: _narrow, mini: null),
   calendar: TimeAgoCalendarLabels(
     yesterday: 'কালি',
     today: 'আজি',
@@ -16,11 +11,7 @@ const LocaleConfig locale = LocaleConfig(
     dateTime: '{1} at {0}',
     relativeDateTime: '{1} {0}',
   ),
-  now: TimeAgoNowLabels(
-    past: '1 ছেকেণ্ড পূৰ্বে',
-    current: 'এতিয়া',
-    future: '1 ছেকেণ্ডত',
-  ),
+  now: TimeAgoNowLabels(past: '1 ছেকেণ্ড পূৰ্বে', current: 'এতিয়া', future: '1 ছেকেণ্ডত'),
   functions: IntlTimeAgoLocaleFunctions(_localeName),
 );
 
@@ -34,8 +25,11 @@ const _long = TimeAgoFormatLabels(
     day: TimeAgoRelativeUnitLabels.same(current: 'আজি', past: '{0} দিন পূৰ্বে', future: '{0} দিনত'),
     week: TimeAgoRelativeUnitLabels.same(current: 'এই সপ্তাহ', past: '{0} সপ্তাহ পূৰ্বে', future: '{0} সপ্তাহত'),
     month: TimeAgoRelativeUnitLabels.same(current: 'এই মাহ', past: '{0} মাহ পূৰ্বে', future: '{0} মাহত'),
-    quarter:
-        TimeAgoRelativeUnitLabels.same(current: 'এই তিনি মাহ', past: '{0} তিনি মাহ পূৰ্বে', future: '{0} তিনি মাহত'),
+    quarter: TimeAgoRelativeUnitLabels.same(
+      current: 'এই তিনি মাহ',
+      past: '{0} তিনি মাহ পূৰ্বে',
+      future: '{0} তিনি মাহত',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'এই বছৰ', past: '{0} বছৰৰ পূৰ্বে', future: '{0} বছৰত'),
   ),
   units: TimeAgoUnitLabels(
@@ -48,16 +42,8 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} তিনি মাহ'),
     year: TimeAgoPluralLabels.same('{0} বছৰ'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} পূৰ্বে',
-    future: '{0}ত',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} পূৰ্বে', future: '{0}ত'),
 );
 
 const _shortNarrowUnits = TimeAgoUnitLabels(
@@ -79,21 +65,16 @@ const _short = TimeAgoFormatLabels(
     day: TimeAgoRelativeUnitLabels.same(current: 'আজি', past: '{0} দিন পূৰ্বে', future: '{0} দিনত'),
     week: TimeAgoRelativeUnitLabels.same(current: 'এই সপ্তাহ', past: '{0} সপ্তাহ পূৰ্বে', future: '{0} সপ্তাহত'),
     month: TimeAgoRelativeUnitLabels.same(current: 'এই মাহ', past: '{0} মাহ পূৰ্বে', future: '{0} মাহত'),
-    quarter:
-        TimeAgoRelativeUnitLabels.same(current: 'এই তিনি মাহ', past: '{0} তিনি মাহ পূৰ্বে', future: '{0} তিনি মাহত'),
+    quarter: TimeAgoRelativeUnitLabels.same(
+      current: 'এই তিনি মাহ',
+      past: '{0} তিনি মাহ পূৰ্বে',
+      future: '{0} তিনি মাহত',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'এই বছৰ', past: '{0} বছৰৰ পূৰ্বে', future: '{0} বছৰত'),
   ),
   units: _shortNarrowUnits,
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} পূৰ্বে',
-    future: '{0}ত',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} পূৰ্বে', future: '{0}ত'),
 );
 
 const _narrow = TimeAgoFormatLabels(
@@ -104,19 +85,14 @@ const _narrow = TimeAgoFormatLabels(
     day: TimeAgoRelativeUnitLabels.same(current: 'আজি', past: '{0} দিন পূৰ্বে', future: '{0} দিনত'),
     week: TimeAgoRelativeUnitLabels.same(current: 'এই সপ্তাহ', past: '{0} সপ্তাহ পূৰ্বে', future: '{0} সপ্তাহত'),
     month: TimeAgoRelativeUnitLabels.same(current: 'এই মা.', past: '{0} মাহ পূৰ্বে', future: '{0} মাহত'),
-    quarter:
-        TimeAgoRelativeUnitLabels.same(current: 'এই তিনি মাহ', past: '{0} তিনি মাহ পূৰ্বে', future: '{0} তিনি মাহত'),
+    quarter: TimeAgoRelativeUnitLabels.same(
+      current: 'এই তিনি মাহ',
+      past: '{0} তিনি মাহ পূৰ্বে',
+      future: '{0} তিনি মাহত',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'এই বছৰ', past: '{0} বছৰৰ পূৰ্বে', future: '{0} বছৰত'),
   ),
   units: _shortNarrowUnits,
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} পূৰ্বে',
-    future: '{0}ত',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} পূৰ্বে', future: '{0}ত'),
 );

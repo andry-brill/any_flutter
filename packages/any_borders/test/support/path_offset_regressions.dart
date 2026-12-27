@@ -9,27 +9,36 @@ Future<int> checkPathOffsetRegressions() async {
   const white = Color(0xffffffff), blue = Color(0xff0000ff);
   const green = Color(0xff00ff00), red = Color(0x80ff0000);
   const layered = BoxDecoration.multi(
-      offset: 2,
-      borders: [
-        BoxBorder(offset: -6),
-        BoxBorder(offset: 4, sides: Side(width: 4, color: blue)),
-        BoxBorder(offset: -10, sides: Side(width: 3, color: red)),
-      ],
-      background: Background(color: green));
+    offset: 2,
+    borders: [
+      BoxBorder(offset: -6),
+      BoxBorder(offset: 4, sides: Side(width: 4, color: blue)),
+      BoxBorder(offset: -10, sides: Side(width: 3, color: red)),
+    ],
+    background: Background(color: green),
+  );
   const shadow = BoxDecoration.multi(
-      offset: 2,
-      primaryBorderIndex: 1,
-      borders: [BoxBorder(offset: 10), BoxBorder(offset: -6)],
-      shadows: [Shadow(color: Color(0xff000000), offset: Offset(6, 0))]);
+    offset: 2,
+    primaryBorderIndex: 1,
+    borders: [BoxBorder(offset: 10), BoxBorder(offset: -6)],
+    shadows: [Shadow(color: Color(0xff000000), offset: Offset(6, 0))],
+  );
   const roundedOut = BoxDecoration(
-      offset: 8, border: BoxBorder(corners: RoundedCorner(radius: 20)), background: Background(color: green));
+    offset: 8,
+    border: BoxBorder(corners: RoundedCorner(radius: 20)),
+    background: Background(color: green),
+  );
   const roundedIn = BoxDecoration(
-      offset: -8, border: BoxBorder(corners: RoundedCorner(radius: 20)), background: Background(color: green));
+    offset: -8,
+    border: BoxBorder(corners: RoundedCorner(radius: 20)),
+    background: Background(color: green),
+  );
   const empty = BoxDecoration(
-      offset: -31,
-      border: BoxBorder(sides: Side(width: 80, align: 1, color: blue)),
-      background: Background(color: green),
-      shadows: [Shadow(color: Color(0xff000000), offset: Offset(6, 0))]);
+    offset: -31,
+    border: BoxBorder(sides: Side(width: 80, align: 1, color: blue)),
+    background: Background(color: green),
+    shadows: [Shadow(color: Color(0xff000000), offset: Offset(6, 0))],
+  );
   var checks = 0;
   for (final dpr in [1, 2, 3]) {
     for (final mode in ['layers', 'shadow', 'clip', 'roundedOut', 'roundedIn', 'empty']) {
@@ -71,50 +80,52 @@ Future<int> checkPathOffsetRegressions() async {
               (70, 29, [128, 127, 0, 255]),
             ]
           : mode == 'shadow'
-              ? <(int, int, List<int>)>[
-                  (120, 50, [0, 0, 0, 255]),
-                  (25, 50, [255, 255, 255, 255]),
-                  (70, 23, [255, 255, 255, 255]),
-                  (70, 25, [0, 0, 0, 255]),
-                ]
-              : mode == 'clip'
-                  ? <(int, int, List<int>)>[
-                      (25, 50, [0, 255, 0, 255]),
-                      (23, 50, [255, 255, 255, 255]),
-                      (70, 25, [0, 255, 0, 255]),
-                      (70, 23, [255, 255, 255, 255]),
-                      (117, 50, [255, 255, 255, 255]),
-                    ]
-                  : mode == 'roundedOut'
-                      ? <(int, int, List<int>)>[
-                          // Radius 20 at (32,32), not radius 28 at (40,40).
-                          (19, 19, [0, 255, 0, 255]),
-                          (15, 15, [255, 255, 255, 255]),
-                          (70, 13, [0, 255, 0, 255]),
-                          (70, 10, [255, 255, 255, 255]),
-                        ]
-                      : mode == 'roundedIn'
-                          ? <(int, int, List<int>)>[
-                              // Radius 20 at (48,48), not radius 12 at (40,40).
-                              (32, 32, [255, 255, 255, 255]),
-                              (36, 36, [0, 255, 0, 255]),
-                              (70, 30, [0, 255, 0, 255]),
-                              (70, 25, [255, 255, 255, 255]),
-                            ]
-                          : <(int, int, List<int>)>[
-                              (15, 50, [255, 255, 255, 255]),
-                              (30, 50, [255, 255, 255, 255]),
-                              (70, 50, [255, 255, 255, 255]),
-                              (125, 50, [255, 255, 255, 255]),
-                            ];
+          ? <(int, int, List<int>)>[
+              (120, 50, [0, 0, 0, 255]),
+              (25, 50, [255, 255, 255, 255]),
+              (70, 23, [255, 255, 255, 255]),
+              (70, 25, [0, 0, 0, 255]),
+            ]
+          : mode == 'clip'
+          ? <(int, int, List<int>)>[
+              (25, 50, [0, 255, 0, 255]),
+              (23, 50, [255, 255, 255, 255]),
+              (70, 25, [0, 255, 0, 255]),
+              (70, 23, [255, 255, 255, 255]),
+              (117, 50, [255, 255, 255, 255]),
+            ]
+          : mode == 'roundedOut'
+          ? <(int, int, List<int>)>[
+              // Radius 20 at (32,32), not radius 28 at (40,40).
+              (19, 19, [0, 255, 0, 255]),
+              (15, 15, [255, 255, 255, 255]),
+              (70, 13, [0, 255, 0, 255]),
+              (70, 10, [255, 255, 255, 255]),
+            ]
+          : mode == 'roundedIn'
+          ? <(int, int, List<int>)>[
+              // Radius 20 at (48,48), not radius 12 at (40,40).
+              (32, 32, [255, 255, 255, 255]),
+              (36, 36, [0, 255, 0, 255]),
+              (70, 30, [0, 255, 0, 255]),
+              (70, 25, [255, 255, 255, 255]),
+            ]
+          : <(int, int, List<int>)>[
+              (15, 50, [255, 255, 255, 255]),
+              (30, 50, [255, 255, 255, 255]),
+              (70, 50, [255, 255, 255, 255]),
+              (125, 50, [255, 255, 255, 255]),
+            ];
       try {
         for (final (x, y, expected) in probes) {
           final index = (((y + 0.5) * dpr).floor() * image.width + ((x + 0.5) * dpr).floor()) * 4;
           final actual = List.generate(4, (channel) => bytes.getUint8(index + channel));
           for (var channel = 0; channel < 4; channel++) {
             if ((actual[channel] - expected[channel]).abs() > 1) {
-              throw StateError('Offset $mode DPR $dpr at ($x,$y): '
-                  'expected $expected, actual $actual');
+              throw StateError(
+                'Offset $mode DPR $dpr at ($x,$y): '
+                'expected $expected, actual $actual',
+              );
             }
           }
           checks++;
@@ -132,17 +143,26 @@ Future<int> _checkSideOffsetPixels() async {
   const white = Color(0xffffffff), green = Color(0xff00ff00);
   const blue = Color(0xff0000ff);
   const border = BoxBorder(
-      top: Side(offset: 8, width: 4, color: blue),
-      right: Side(offset: -6, width: 4, color: blue),
-      bottom: Side(offset: -4, width: 4, color: blue),
-      left: Side(offset: 3, width: 4, color: blue));
-  const asymmetric = BoxDecoration(border: border, background: Background(color: green));
+    top: Side(offset: 8, width: 4, color: blue),
+    right: Side(offset: -6, width: 4, color: blue),
+    bottom: Side(offset: -4, width: 4, color: blue),
+    left: Side(offset: 3, width: 4, color: blue),
+  );
+  const asymmetric = BoxDecoration(
+    border: border,
+    background: Background(color: green),
+  );
   const shadow = BoxDecoration(
-      border: BoxBorder(top: Side(offset: 8), right: Side(offset: -6), bottom: Side(offset: -4), left: Side(offset: 3)),
-      shadows: [Shadow(color: Color(0xff000000), offset: Offset(6, 0))]);
+    border: BoxBorder(top: Side(offset: 8), right: Side(offset: -6), bottom: Side(offset: -4), left: Side(offset: 3)),
+    shadows: [Shadow(color: Color(0xff000000), offset: Offset(6, 0))],
+  );
   final tween = DecorationTween(
-      begin: const BoxDecoration(background: Background(color: green)),
-      end: const BoxDecoration(border: BoxBorder(right: Side(offset: -120)), background: Background(color: green)));
+    begin: const BoxDecoration(background: Background(color: green)),
+    end: const BoxDecoration(
+      border: BoxBorder(right: Side(offset: -120)),
+      background: Background(color: green),
+    ),
+  );
   final fixtures = <(String, Decoration, bool, List<(int, int, List<int>)>)>[
     (
       'asymmetric',
@@ -159,7 +179,7 @@ Future<int> _checkSideOffsetPixels() async {
         (70, 10, [255, 255, 255, 255]),
         (70, 74, [0, 0, 255, 255]),
         (70, 77, [255, 255, 255, 255]),
-      ]
+      ],
     ),
     (
       'asymmetricClip',
@@ -172,7 +192,7 @@ Future<int> _checkSideOffsetPixels() async {
         (115, 50, [255, 255, 255, 255]),
         (70, 13, [0, 255, 0, 255]),
         (70, 10, [255, 255, 255, 255]),
-      ]
+      ],
     ),
     (
       'asymmetricShadow',
@@ -185,7 +205,7 @@ Future<int> _checkSideOffsetPixels() async {
         (25, 50, [0, 0, 0, 255]),
         (70, 13, [0, 0, 0, 255]),
         (70, 10, [255, 255, 255, 255]),
-      ]
+      ],
     ),
     (
       'beforeSideCollapse',
@@ -194,7 +214,7 @@ Future<int> _checkSideOffsetPixels() async {
       [
         (21, 50, [0, 255, 0, 255]),
         (25, 50, [255, 255, 255, 255]),
-      ]
+      ],
     ),
     (
       'afterSideCollapse',
@@ -203,7 +223,7 @@ Future<int> _checkSideOffsetPixels() async {
       [
         (21, 50, [255, 255, 255, 255]),
         (25, 50, [255, 255, 255, 255]),
-      ]
+      ],
     ),
   ];
   var checks = 0;
@@ -230,8 +250,10 @@ Future<int> _checkSideOffsetPixels() async {
           final index = (((y + .5) * dpr).floor() * image.width + ((x + .5) * dpr).floor()) * 4;
           final actual = List.generate(4, (channel) => bytes.getUint8(index + channel));
           if (List.generate(4, (i) => (actual[i] - expected[i]).abs()).any((d) => d > 1)) {
-            throw StateError('Side offset $name DPR $dpr at ($x,$y): '
-                'expected $expected, actual $actual');
+            throw StateError(
+              'Side offset $name DPR $dpr at ($x,$y): '
+              'expected $expected, actual $actual',
+            );
           }
           checks++;
         }

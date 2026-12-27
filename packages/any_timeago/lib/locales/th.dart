@@ -3,11 +3,7 @@ import 'package:flutter/widgets.dart';
 
 const LocaleConfig locale = LocaleConfig(
   locale: Locale.fromSubtags(languageCode: 'th'),
-  formats: TimeAgoFormatSet(
-    long: _long,
-    short: _short,
-    mini: null,
-  ),
+  formats: TimeAgoFormatSet(long: _long, short: _short, mini: null),
   calendar: TimeAgoCalendarLabels(
     yesterday: 'เมื่อวาน',
     today: 'วันนี้',
@@ -15,11 +11,7 @@ const LocaleConfig locale = LocaleConfig(
     dateTime: '{1} เวลา {0}',
     relativeDateTime: '{1} เวลา {0}',
   ),
-  now: TimeAgoNowLabels(
-    past: '1 วินาทีที่ผ่านมา',
-    current: 'ขณะนี้',
-    future: 'ในอีก 1 วินาที',
-  ),
+  now: TimeAgoNowLabels(past: '1 วินาทีที่ผ่านมา', current: 'ขณะนี้', future: 'ในอีก 1 วินาที'),
   functions: IntlTimeAgoLocaleFunctions(_localeName),
 );
 
@@ -30,13 +22,22 @@ const _long = TimeAgoFormatLabels(
     second: TimeAgoRelativeUnitLabels.same(current: 'ขณะนี้', past: '{0} วินาทีที่ผ่านมา', future: 'ในอีก {0} วินาที'),
     minute: TimeAgoRelativeUnitLabels.same(current: 'นาทีนี้', past: '{0} นาทีที่ผ่านมา', future: 'ในอีก {0} นาที'),
     hour: TimeAgoRelativeUnitLabels.same(
-        current: 'ชั่วโมงนี้', past: '{0} ชั่วโมงที่ผ่านมา', future: 'ในอีก {0} ชั่วโมง'),
+      current: 'ชั่วโมงนี้',
+      past: '{0} ชั่วโมงที่ผ่านมา',
+      future: 'ในอีก {0} ชั่วโมง',
+    ),
     day: TimeAgoRelativeUnitLabels.same(current: 'วันนี้', past: '{0} วันที่ผ่านมา', future: 'ในอีก {0} วัน'),
     week: TimeAgoRelativeUnitLabels.same(
-        current: 'สัปดาห์นี้', past: '{0} สัปดาห์ที่ผ่านมา', future: 'ในอีก {0} สัปดาห์'),
+      current: 'สัปดาห์นี้',
+      past: '{0} สัปดาห์ที่ผ่านมา',
+      future: 'ในอีก {0} สัปดาห์',
+    ),
     month: TimeAgoRelativeUnitLabels.same(current: 'เดือนนี้', past: '{0} เดือนที่ผ่านมา', future: 'ในอีก {0} เดือน'),
-    quarter:
-        TimeAgoRelativeUnitLabels.same(current: 'ไตรมาสนี้', past: '{0} ไตรมาสที่แล้ว', future: 'ในอีก {0} ไตรมาส'),
+    quarter: TimeAgoRelativeUnitLabels.same(
+      current: 'ไตรมาสนี้',
+      past: '{0} ไตรมาสที่แล้ว',
+      future: 'ในอีก {0} ไตรมาส',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'ปีนี้', past: '{0} ปีที่แล้ว', future: 'ในอีก {0} ปี'),
   ),
   units: TimeAgoUnitLabels(
@@ -49,16 +50,8 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} ไตรมาส'),
     year: TimeAgoPluralLabels.same('{0} ปี'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0}ที่ผ่านมา',
-    future: 'ในอีก {0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0}ที่ผ่านมา', future: 'ในอีก {0}'),
 );
 
 const _short = TimeAgoFormatLabels(
@@ -82,14 +75,6 @@ const _short = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} ไตรมาส'),
     year: TimeAgoPluralLabels.same('{0} ปี'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0}ที่แล้ว',
-    future: 'ใน {0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0}ที่แล้ว', future: 'ใน {0}'),
 );

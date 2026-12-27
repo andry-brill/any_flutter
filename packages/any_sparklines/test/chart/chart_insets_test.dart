@@ -7,19 +7,10 @@ import 'package:any_sparklines/chart/sparklines_painter.dart';
 import 'package:any_sparklines/data/layout_data.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-const _dimensions = LayoutData(
-  minX: 0,
-  maxX: 1,
-  minY: 0,
-  maxY: 1,
-  width: 100,
-  height: 80,
-);
+const _dimensions = LayoutData(minX: 0, maxX: 1, minY: 0, maxY: 1, width: 100, height: 80);
 
-ChartTransform _transform() => ChartTransform(
-      dimensions: _dimensions,
-      pathTransform: const RelativeLayout.normalized().transform(_dimensions),
-    );
+ChartTransform _transform() =>
+    ChartTransform(dimensions: _dimensions, pathTransform: const RelativeLayout.normalized().transform(_dimensions));
 
 Canvas _canvas() => Canvas(PictureRecorder());
 
@@ -87,17 +78,16 @@ SparklinesPainter _painter(
   double width = 100,
   double height = 80,
   bool supportsPointExtents = true,
-}) =>
-    SparklinesPainter(
-      charts: [
-        _RecordingChartData(renderer, padding: localPadding, points: points, supportsPointExtents: supportsPointExtents)
-      ],
-      defaultLayout: layout,
-      defaultCrop: false,
-      padding: padding,
-      width: width,
-      height: height,
-    );
+}) => SparklinesPainter(
+  charts: [
+    _RecordingChartData(renderer, padding: localPadding, points: points, supportsPointExtents: supportsPointExtents),
+  ],
+  defaultLayout: layout,
+  defaultCrop: false,
+  padding: padding,
+  width: width,
+  height: height,
+);
 
 void main() {
   group('ChartInsets value', () {
@@ -115,7 +105,9 @@ void main() {
 
     test('named constructors map values to all, horizontal, or vertical sides', () {
       expect(
-          const ChartInsets.all(Px(10)), const ChartInsets(left: Px(10), top: Px(10), right: Px(10), bottom: Px(10)));
+        const ChartInsets.all(Px(10)),
+        const ChartInsets(left: Px(10), top: Px(10), right: Px(10), bottom: Px(10)),
+      );
       expect(const ChartInsets.horizontal(Px(10)), const ChartInsets(left: Px(10), right: Px(10)));
       expect(const ChartInsets.vertical(Px(10)), const ChartInsets(top: Px(10), bottom: Px(10)));
     });
@@ -124,11 +116,7 @@ void main() {
       const from = ChartInsets(left: Px(0), top: Vh(0));
       const to = ChartInsets(left: Px(10), top: Vh(20));
       final interpolated = from.lerp(to, 0.5);
-      const point = DataPoint(
-        x: 0,
-        dy: 0,
-        data: {IDataPointExtent: ChartInsets(left: Px(4))},
-      );
+      const point = DataPoint(x: 0, dy: 0, data: {IDataPointExtent: ChartInsets(left: Px(4))});
 
       expect(interpolated.left!.resolve(_transform()), 5);
       expect(interpolated.top!.resolve(_transform()), 8);
@@ -153,11 +141,7 @@ void main() {
     test('uses weighted collapse when horizontal insets exceed the viewport', () {
       const dimensions = LayoutData(minX: 0, maxX: 1, minY: 0, maxY: 1, width: 10, height: 10);
       final preliminary = const RelativeLayout.normalized().transform(dimensions);
-      final matrix = insetChartMatrix(
-        preliminary,
-        dimensions,
-        const ResolvedChartInsets(left: 10, right: 40),
-      );
+      final matrix = insetChartMatrix(preliminary, dimensions, const ResolvedChartInsets(left: 10, right: 40));
       final transform = ChartTransform(dimensions: dimensions, pathTransform: matrix);
 
       expect(transform.xy(0, 0).dx, 2);
@@ -167,11 +151,7 @@ void main() {
     test('uses weighted collapse when vertical insets equal the viewport', () {
       const dimensions = LayoutData(minX: 0, maxX: 1, minY: 0, maxY: 1, width: 10, height: 10);
       final preliminary = const RelativeLayout.normalized().transform(dimensions);
-      final matrix = insetChartMatrix(
-        preliminary,
-        dimensions,
-        const ResolvedChartInsets(top: 3, bottom: 7),
-      );
+      final matrix = insetChartMatrix(preliminary, dimensions, const ResolvedChartInsets(top: 3, bottom: 7));
       final transform = ChartTransform(dimensions: dimensions, pathTransform: matrix);
 
       expect(transform.xy(0, 0).dy, 3);
@@ -296,10 +276,7 @@ void main() {
 
     test('points without extent metadata do not add fitting', () {
       final renderer = _RecordingChartRenderer();
-      final painter = _painter(
-        renderer,
-        points: const [DataPoint(x: 0, dy: 0), DataPoint(x: 1, y: 1, dy: 0)],
-      );
+      final painter = _painter(renderer, points: const [DataPoint(x: 0, dy: 0), DataPoint(x: 1, y: 1, dy: 0)]);
 
       painter.paint(_canvas(), const Size(100, 80));
 
@@ -313,7 +290,7 @@ void main() {
         renderer,
         supportsPointExtents: false,
         points: const [
-          DataPoint(x: 0, dy: 0, data: {IDataPointExtent: ChartInsets(left: Px(20))})
+          DataPoint(x: 0, dy: 0, data: {IDataPointExtent: ChartInsets(left: Px(20))}),
         ],
       );
 
@@ -332,14 +309,14 @@ void main() {
             first,
             padding: const ChartInsets(left: Px(4)),
             points: const [
-              DataPoint(x: 0, dy: 0, data: {IDataPointExtent: ChartInsets(left: Px(3))})
+              DataPoint(x: 0, dy: 0, data: {IDataPointExtent: ChartInsets(left: Px(3))}),
             ],
           ),
           _RecordingChartData(
             second,
             padding: const ChartInsets(right: Px(5)),
             points: const [
-              DataPoint(x: 1, dy: 0, data: {IDataPointExtent: ChartInsets(right: Px(7))})
+              DataPoint(x: 1, dy: 0, data: {IDataPointExtent: ChartInsets(right: Px(7))}),
             ],
           ),
         ],
@@ -364,7 +341,11 @@ void main() {
         renderer,
         layout: const RelativeLayout(minX: -1, maxX: 1, minY: 0, maxY: 1),
         points: const [
-          DataPoint(x: 0, dy: 0, data: {IDataPointExtent: ChartInsets(left: Px(20), right: Px(20))}),
+          DataPoint(
+            x: 0,
+            dy: 0,
+            data: {IDataPointExtent: ChartInsets(left: Px(20), right: Px(20))},
+          ),
         ],
       );
 

@@ -3,16 +3,11 @@ import 'package:any_timeago/locales/en.dart' as en;
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  const cutoff = TimeAgoStep.unit(
-    TimeAgoUnit.year,
-    cutoffAmount: 9,
-  );
+  const cutoff = TimeAgoStep.unit(TimeAgoUnit.year, cutoffAmount: 9);
   final now = DateTime.utc(2026);
   final eightYearsAgo = DateTime.utc(2018);
   final exactlyNineYearsAgo = DateTime.utc(2017);
-  final overNineYearsAgo = DateTime.utc(2017).subtract(
-    const Duration(microseconds: 1),
-  );
+  final overNineYearsAgo = DateTime.utc(2017).subtract(const Duration(microseconds: 1));
 
   test('exposes a matching standalone cutoff until it becomes active', () {
     final beforeCutoff = timeAgoResult(
@@ -66,10 +61,7 @@ void main() {
   });
 
   test('selects an embedded cutoff as the next cutoff', () {
-    final steps = <TimeAgoStep>[
-      ...TimeAgoSteps.precise.take(TimeAgoSteps.precise.length - 1),
-      cutoff,
-    ];
+    final steps = <TimeAgoStep>[...TimeAgoSteps.precise.take(TimeAgoSteps.precise.length - 1), cutoff];
     final beforeCutoff = timeAgoResult(
       eightYearsAgo,
       to: now,
@@ -92,14 +84,8 @@ void main() {
   });
 
   test('exposes a day cutoff while the current sparse-list step is hours', () {
-    const dayCutoff = TimeAgoStep.unit(
-      TimeAgoUnit.day,
-      cutoffAmount: 3,
-    );
-    const sparseSteps = <TimeAgoStep>[
-      TimeAgoStep.unit(TimeAgoUnit.hour),
-      TimeAgoStep.unit(TimeAgoUnit.week),
-    ];
+    const dayCutoff = TimeAgoStep.unit(TimeAgoUnit.day, cutoffAmount: 3);
+    const sparseSteps = <TimeAgoStep>[TimeAgoStep.unit(TimeAgoUnit.hour), TimeAgoStep.unit(TimeAgoUnit.week)];
     final beforeCutoff = durationAgoResult(
       const Duration(days: 2),
       locale: en.locale,
@@ -134,48 +120,30 @@ void main() {
 
   test('exposes a matching standalone cutoff in multi mode', () {
     final result = durationAgoMultiResult(
-      Duration(
-        microseconds: TimeAgoUnit.year.fixedMultiMicroseconds * 8,
-      ),
+      Duration(microseconds: TimeAgoUnit.year.fixedMultiMicroseconds * 8),
       locale: en.locale,
       cutoffStep: cutoff,
     );
 
-    expect(
-      result.values.any((value) => value.step.unit == TimeAgoUnit.year),
-      isTrue,
-    );
+    expect(result.values.any((value) => value.step.unit == TimeAgoUnit.year), isTrue);
     expect(result.nextCutoff, same(cutoff));
   });
 
   test('exposes a pending cutoff when the result has no values', () {
-    const dayCutoff = TimeAgoStep.unit(
-      TimeAgoUnit.day,
-      cutoffAmount: 3,
-    );
-    final result = durationAgoMultiResult(
-      Duration.zero,
-      locale: en.locale,
-      cutoffStep: dayCutoff,
-    );
+    const dayCutoff = TimeAgoStep.unit(TimeAgoUnit.day, cutoffAmount: 3);
+    final result = durationAgoMultiResult(Duration.zero, locale: en.locale, cutoffStep: dayCutoff);
 
     expect(result.values, isEmpty);
     expect(result.nextCutoff, same(dayCutoff));
   });
 
   test('chooses the earliest pending cutoff for the current value', () {
-    const embeddedCutoff = TimeAgoStep.unit(
-      TimeAgoUnit.year,
-      cutoffAmount: 5,
-    );
+    const embeddedCutoff = TimeAgoStep.unit(TimeAgoUnit.year, cutoffAmount: 5);
     final result = timeAgoResult(
       DateTime.utc(2023),
       to: now,
       locale: en.locale,
-      steps: <TimeAgoStep>[
-        ...TimeAgoSteps.precise.take(TimeAgoSteps.precise.length - 1),
-        embeddedCutoff,
-      ],
+      steps: <TimeAgoStep>[...TimeAgoSteps.precise.take(TimeAgoSteps.precise.length - 1), embeddedCutoff],
       cutoffStep: cutoff,
     );
 

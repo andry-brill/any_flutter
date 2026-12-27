@@ -9,9 +9,7 @@ sealed class TimeAgoUpdate {
   ///
   /// When [maximumDelay] is set, the fallback interval is capped so a known
   /// structural transition is never crossed.
-  const factory TimeAgoUpdate.unknown({
-    Duration? maximumDelay,
-  }) = TimeAgoUpdateUnknown;
+  const factory TimeAgoUpdate.unknown({Duration? maximumDelay}) = TimeAgoUpdateUnknown;
 }
 
 final class TimeAgoUpdateAfter extends TimeAgoUpdate {

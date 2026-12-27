@@ -1,4 +1,5 @@
 import 'package:flutter/rendering.dart';
+
 import 'chart_insets.dart';
 import '../data/layout_data.dart';
 import '../interfaces/chart_flip.dart';
@@ -67,11 +68,14 @@ class SparklinesPainter extends CustomPainter {
       );
       final chartInsets = resolveChartInsets(preliminaryTransform, padding)
           .add(resolveChartInsets(preliminaryTransform, chart.padding))
-          .add(chart.supportsPointExtents
-              ? resolveDataPointOverflow(preliminaryTransform, dimensions, chart)
-              : const ResolvedChartInsets());
-      resolvedInsets[originalLayout] =
-          (resolvedInsets[originalLayout] ?? const ResolvedChartInsets()).maxWith(chartInsets);
+          .add(
+            chart.supportsPointExtents
+                ? resolveDataPointOverflow(preliminaryTransform, dimensions, chart)
+                : const ResolvedChartInsets(),
+          );
+      resolvedInsets[originalLayout] = (resolvedInsets[originalLayout] ?? const ResolvedChartInsets()).maxWith(
+        chartInsets,
+      );
     }
 
     for (final chart in charts) {
@@ -92,19 +96,16 @@ class SparklinesPainter extends CustomPainter {
 
       final preliminaryMatrix = chartLayout.transform(dimensions);
       final pathTransform = insetChartMatrix(
-          preliminaryMatrix, dimensions, resolvedInsets[originalLayout] ?? const ResolvedChartInsets());
-      final transform = ChartTransform(
-        dimensions: dimensions,
-        pathTransform: pathTransform,
+        preliminaryMatrix,
+        dimensions,
+        resolvedInsets[originalLayout] ?? const ResolvedChartInsets(),
       );
+      final transform = ChartTransform(dimensions: dimensions, pathTransform: pathTransform);
 
       final p0 = transform.xy(0, 0);
       final p1 = transform.xy(chart.origin.dx, chart.origin.dy);
 
-      final offset = Offset(
-        p1.dx - p0.dx,
-        p1.dy - p0.dy,
-      );
+      final offset = Offset(p1.dx - p0.dx, p1.dy - p0.dy);
 
       canvas.translate(offset.dx, offset.dy);
 

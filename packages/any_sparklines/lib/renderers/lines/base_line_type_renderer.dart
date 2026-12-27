@@ -1,4 +1,5 @@
 import 'package:flutter/painting.dart';
+
 import '../../data/data_point.dart';
 import '../../interfaces/chart_transform.dart';
 import '../../interfaces/line_type.dart';
@@ -101,10 +102,7 @@ abstract class BaseLineTypeRenderer<LD extends ILineTypeData> implements ILineTy
     final double length = (endX - startX).abs();
 
     if (points.length <= 1 || length <= 0.0001) {
-      return LinearGradient(
-        colors: globalStops.colors,
-        stops: globalStops.stops,
-      );
+      return LinearGradient(colors: globalStops.colors, stops: globalStops.stops);
     }
 
     double normalize(double x) => (x - startX) / length;
@@ -223,7 +221,12 @@ abstract class BaseLineTypeRenderer<LD extends ILineTypeData> implements ILineTy
   }
 
   bool renderDynamicPaint(
-      Canvas canvas, ChartTransform transform, ILineChartData lineData, bool isDynamicStroke, bool isDynamicPaint) {
+    Canvas canvas,
+    ChartTransform transform,
+    ILineChartData lineData,
+    bool isDynamicStroke,
+    bool isDynamicPaint,
+  ) {
     if (isDynamicStroke || !isDynamicPaint) return false;
 
     final path = toPath(lineData.lineType, lineData.line);
@@ -238,7 +241,12 @@ abstract class BaseLineTypeRenderer<LD extends ILineTypeData> implements ILineTy
   }
 
   void renderComplexPath(
-      Canvas canvas, ChartTransform transform, ILineChartData lineData, bool isDynamicStroke, bool isDynamicPaint);
+    Canvas canvas,
+    ChartTransform transform,
+    ILineChartData lineData,
+    bool isDynamicStroke,
+    bool isDynamicPaint,
+  );
 }
 
 class GradientStops {

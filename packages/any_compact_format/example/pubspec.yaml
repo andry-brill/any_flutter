@@ -3,6 +3,8 @@ description: Independent compact number formatting examples.
 version: 0.1.0
 publish_to: none
 
+resolution: workspace
+
 environment:
   sdk: '>=3.14.3 <4.0.0'
   flutter: '>=3.50.3'

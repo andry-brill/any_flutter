@@ -10,11 +10,9 @@ class ChartTransform implements ILengthContext {
   final Matrix4 _transform;
   final ILayoutData _dimensions;
 
-  ChartTransform({
-    required ILayoutData dimensions,
-    required Matrix4 pathTransform,
-  })  : _dimensions = dimensions,
-        _transform = pathTransform;
+  ChartTransform({required ILayoutData dimensions, required Matrix4 pathTransform})
+    : _dimensions = dimensions,
+      _transform = pathTransform;
 
   /// Resolves a visual length in the current viewport and data transform.
   double length(ILengthValue value) => value.resolve(this);

@@ -69,10 +69,7 @@ mixin MFill implements Fill {
     }
 
     if (gradient != null) {
-      paint.shader = gradient!.createShader(
-        path.getBounds(),
-        textDirection: configuration.textDirection,
-      );
+      paint.shader = gradient!.createShader(path.getBounds(), textDirection: configuration.textDirection);
     } else if (color != null) {
       paint.color = color!;
     }

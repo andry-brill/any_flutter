@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+
 import '../interfaces/chart_insets.dart';
 import '../interfaces/layout.dart';
 import '../interfaces/sparklines_data.dart';
@@ -49,14 +50,8 @@ class _SparklinesChartState extends State<SparklinesChart> with SingleTickerProv
   void initState() {
     super.initState();
     _currentCharts = widget.charts;
-    _animationController = AnimationController(
-      duration: widget.animationDuration,
-      vsync: this,
-    );
-    _animation = CurvedAnimation(
-      parent: _animationController,
-      curve: widget.animationCurve,
-    );
+    _animationController = AnimationController(duration: widget.animationDuration, vsync: this);
+    _animation = CurvedAnimation(parent: _animationController, curve: widget.animationCurve);
   }
 
   @override
@@ -72,10 +67,7 @@ class _SparklinesChartState extends State<SparklinesChart> with SingleTickerProv
     }
   }
 
-  bool _shouldAnimate(
-    List<ISparklinesData> oldCharts,
-    List<ISparklinesData> newCharts,
-  ) {
+  bool _shouldAnimate(List<ISparklinesData> oldCharts, List<ISparklinesData> newCharts) {
     if (oldCharts.length != newCharts.length) return true;
 
     for (int i = 0; i < oldCharts.length; i++) {
@@ -110,11 +102,7 @@ class _SparklinesChartState extends State<SparklinesChart> with SingleTickerProv
     return interpolated;
   }
 
-  ISparklinesData _interpolateChart(
-    ISparklinesData oldChart,
-    ISparklinesData newChart,
-    double t,
-  ) {
+  ISparklinesData _interpolateChart(ISparklinesData oldChart, ISparklinesData newChart, double t) {
     return oldChart.lerpTo(newChart, t);
   }
 
@@ -172,11 +160,7 @@ class _SparklinesRenderWidget extends StatelessWidget {
   }
 
   Widget _buildFixedSize() {
-    return SizedBox(
-      width: width,
-      height: height,
-      child: _buildPainter(width!, height!),
-    );
+    return SizedBox(width: width, height: height, child: _buildPainter(width!, height!));
   }
 
   Widget _buildOneDimension() {

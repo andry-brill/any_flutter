@@ -11,14 +11,16 @@ the [package example](../example/lib/main.dart).
 
 ## Running
 
-From this directory, run:
+From the repository root, set up the workspace and run the playground.
 
 ```bash
+fvm install
 fvm flutter pub get --enforce-lockfile
-fvm flutter run -d chrome
+cd packages/any_sparklines/site
+fvm flutter run --no-pub -d chrome
 ```
 
-Or build for web:
+To build the playground for the web, stay in the site directory.
 
 ```bash
 fvm flutter build web --no-pub

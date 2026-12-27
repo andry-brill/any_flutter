@@ -35,21 +35,21 @@ class _LayerRecipe {
   _LayerRecipe(List<double> slots, this._adjust, this._ratio, this._build) : slots = List.unmodifiable(slots);
 
   double? ratio(Rect available) => _ratios.putIfAbsent(available, () {
-        final value = _ratio(available);
-        if (value != null && (value.isNaN || value == double.infinity)) {
-          throw ArgumentError.value(value, 'ratio', 'Must be finite or nonpositive');
-        }
-        return value;
-      });
+    final value = _ratio(available);
+    if (value != null && (value.isNaN || value == double.infinity)) {
+      throw ArgumentError.value(value, 'ratio', 'Must be finite or nonpositive');
+    }
+    return value;
+  });
 
   Rect adjust(double offset, List<double> values) => _adjusted.putIfAbsent((offset, _SlotValues(values)), () {
-        if (!offset.isFinite || values.any((v) => !v.isFinite || !(offset + v).isFinite)) {
-          throw ArgumentError('Effective bounds offsets must be finite.');
-        }
-        final result = _adjust(offset, values);
-        Utils.validateBounds(result);
-        return result;
-      });
+    if (!offset.isFinite || values.any((v) => !v.isFinite || !(offset + v).isFinite)) {
+      throw ArgumentError('Effective bounds offsets must be finite.');
+    }
+    final result = _adjust(offset, values);
+    Utils.validateBounds(result);
+    return result;
+  });
 
   ContourSample build(Rect bounds, List<double> values) =>
       _built.putIfAbsent((bounds, _SlotValues(values)), () => _build(bounds, values));

@@ -1,7 +1,9 @@
 import 'dart:math' as math;
 import 'dart:ui';
+
 import 'package:any_borders/any_borders.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import 'corner_matrix_test.dart' show frame;
 
 Contour scoop(
@@ -10,14 +12,14 @@ Contour scoop(
   Corner corner = const InverseRoundedCorner(radius: 20),
   double? nextWidth,
   Size size = const Size(200, 120),
-}) =>
-    BoxDecoration(
-            enableCache: false,
-            border: BoxBorder(
-                corners: corner,
-                sides: Side(width: width, align: align),
-                top: nextWidth == null ? null : Side(width: nextWidth, align: align)))
-        .buildContour(size, TextDirection.ltr);
+}) => BoxDecoration(
+  enableCache: false,
+  border: BoxBorder(
+    corners: corner,
+    sides: Side(width: width, align: align),
+    top: nextWidth == null ? null : Side(width: nextWidth, align: align),
+  ),
+).buildContour(size, TextDirection.ltr);
 
 void near(Offset a, Offset b, [double tolerance = 0.001]) {
   expect(a.dx, closeTo(b.dx, tolerance));
@@ -87,10 +89,12 @@ void main() {
     expect(inner.segments.every((s) => !s.isLine), isTrue);
   });
   test('stacked scoops have the requested radial spacing throughout the arc', () {
-    final layers = const BoxDecoration.multi(borders: [
-      BoxBorder(corners: InverseRoundedCorner(radius: 20), sides: Side(width: 8, align: 1)),
-      BoxBorder(corners: InverseRoundedCorner(radius: 20), sides: Side(width: 3, align: 1)),
-    ]).buildContours(const Size(200, 120), TextDirection.ltr);
+    final layers = const BoxDecoration.multi(
+      borders: [
+        BoxBorder(corners: InverseRoundedCorner(radius: 20), sides: Side(width: 8, align: 1)),
+        BoxBorder(corners: InverseRoundedCorner(radius: 20), sides: Side(width: 3, align: 1)),
+      ],
+    ).buildContours(const Size(200, 120), TextDirection.ltr);
     final outer = layers[0].outerCorners.first, middle = layers[1].outerCorners.first;
     expect(outer.circleRadius, 12);
     expect(middle.circleRadius, 17);
@@ -106,8 +110,12 @@ void main() {
   test('elliptical boundaries follow source normals without translating the origin', () {
     for (final widths in [(3.0, 3.0), (3.0, 7.0)]) {
       for (final align in [-1.0, 0.0, 0.4, 1.0]) {
-        final c =
-            scoop(widths.$1, align, nextWidth: widths.$2, corner: const InverseRoundedCorner.elliptical(p: 30, n: 20));
+        final c = scoop(
+          widths.$1,
+          align,
+          nextWidth: widths.$2,
+          corner: const InverseRoundedCorner.elliptical(p: 30, n: 20),
+        );
         for (final outside in [false, true]) {
           final factor = outside ? -(1 + align) / 2 : (1 - align) / 2;
           final b = outside ? c.outerCorners.first : c.innerCorners.first;
@@ -126,12 +134,13 @@ void main() {
     for (final hasOuter in [false, true]) {
       for (final hasInner in [false, true]) {
         final c = BoxDecoration(
-                border: BoxBorder(
-                    corners: const InverseRoundedCorner(radius: 20),
-                    outerCorners: hasOuter ? const InverseRoundedCorner(radius: 30) : null,
-                    innerCorners: hasInner ? const InverseRoundedCorner(radius: 10) : null,
-                    sides: const Side(width: 8, align: 0)))
-            .buildContour(const Size(200, 120), TextDirection.ltr);
+          border: BoxBorder(
+            corners: const InverseRoundedCorner(radius: 20),
+            outerCorners: hasOuter ? const InverseRoundedCorner(radius: 30) : null,
+            innerCorners: hasInner ? const InverseRoundedCorner(radius: 10) : null,
+            sides: const Side(width: 8, align: 0),
+          ),
+        ).buildContour(const Size(200, 120), TextDirection.ltr);
         near(c.shapeCorners.first.center!, Offset.zero);
         near(c.outerCorners.first.center!, hasOuter ? const Offset(-4, -4) : Offset.zero);
         near(c.innerCorners.first.center!, hasInner ? const Offset(4, 4) : Offset.zero);
@@ -170,10 +179,16 @@ void main() {
       final source = sourceSettings.geometry.resolve(sourceSettings, frame(angle));
       final sine = math.sin(angle * math.pi / 360);
       final limit = 20 * sine / (1 - sine);
-      final before = source.source.geometry
-          .resolveBoundary(source, previousDistance: limit * (1 - 1e-8), nextDistance: limit * (1 - 1e-8));
-      final after = source.source.geometry
-          .resolveBoundary(source, previousDistance: limit * (1 + 1e-8), nextDistance: limit * (1 + 1e-8));
+      final before = source.source.geometry.resolveBoundary(
+        source,
+        previousDistance: limit * (1 - 1e-8),
+        nextDistance: limit * (1 - 1e-8),
+      );
+      final after = source.source.geometry.resolveBoundary(
+        source,
+        previousDistance: limit * (1 + 1e-8),
+        nextDistance: limit * (1 + 1e-8),
+      );
       expect(before.segments.any((s) => !s.isLine), isTrue, reason: 'angle=$angle');
       expect(after.segments.every((s) => s.isLine), isTrue, reason: 'angle=$angle');
       near(before.center!, Offset.zero);
@@ -207,10 +222,16 @@ void main() {
       final limit = ellipse(p, n, angle).dx / (1 - ellipseNormal(p, n, angle).dx);
       final sourceSettings = InverseRoundedCorner.elliptical(p: p, n: n);
       final source = sourceSettings.geometry.resolve(sourceSettings, frame(90));
-      final before = source.source.geometry
-          .resolveBoundary(source, previousDistance: limit * (1 - 1e-8), nextDistance: limit * (1 - 1e-8));
-      final after = source.source.geometry
-          .resolveBoundary(source, previousDistance: limit * (1 + 1e-8), nextDistance: limit * (1 + 1e-8));
+      final before = source.source.geometry.resolveBoundary(
+        source,
+        previousDistance: limit * (1 - 1e-8),
+        nextDistance: limit * (1 - 1e-8),
+      );
+      final after = source.source.geometry.resolveBoundary(
+        source,
+        previousDistance: limit * (1 + 1e-8),
+        nextDistance: limit * (1 + 1e-8),
+      );
       expect(before.segments.any((s) => !s.isLine), isTrue, reason: 'p=$p n=$n');
       expect(after.segments.every((s) => s.isLine), isTrue, reason: 'p=$p n=$n');
     }

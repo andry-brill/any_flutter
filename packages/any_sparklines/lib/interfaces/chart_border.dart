@@ -20,7 +20,8 @@ class DataPointBorder extends ADataPointData<DataPointBorder> implements IDataPo
   @override
   DataPointBorder lerp(DataPointBorder next, double t) {
     return DataPointBorder(
-        border: border != null && next.border != null ? border!.lerpTo(next.border!, t) : next.border,
-        borderRadius: ILengthValue.lerp(borderRadius, next.borderRadius, t));
+      border: border != null && next.border != null ? border!.lerpTo(next.border!, t) : next.border,
+      borderRadius: ILengthValue.lerp(borderRadius, next.borderRadius, t),
+    );
   }
 }

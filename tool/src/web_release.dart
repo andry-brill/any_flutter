@@ -4,7 +4,7 @@ import 'repository.dart';
 
 const releaseSuccess = 'PASS: release regressions and app interaction';
 
-// Compile against each app's own resolution and assets. Only its example runs
+// Compile with each app's own entrypoint and assets. Only its example runs
 // the parent library regressions. A separate site exercises its own main().
 String releaseMain(String app) {
   final example = app.endsWith('/example');

@@ -43,47 +43,16 @@ void main() {
   });
 
   test('pie computations honor a custom epsilon', () {
-    const dimensions = LayoutData(
-      minX: 0,
-      maxX: 1,
-      minY: 0,
-      maxY: 1,
-      width: 1,
-      height: 1,
-    );
+    const dimensions = LayoutData(minX: 0, maxX: 1, minY: 0, maxY: 1, width: 1, height: 1);
     final transform = ChartTransform(
       dimensions: dimensions,
       pathTransform: const AbsoluteLayout().transform(dimensions),
     );
     const pies = [DataPoint(x: 0.5, y: 0, dy: 0.5)];
 
-    expect(
-      computePies(
-        pies,
-        0,
-        0,
-        const ThicknessData(size: Px(0.5)),
-        null,
-        transform,
-      ),
-      hasLength(1),
-    );
-    expect(
-      computePies(
-        pies,
-        0,
-        0,
-        const ThicknessData(size: Px(0.5)),
-        null,
-        transform,
-        eps: 1,
-      ),
-      isEmpty,
-    );
+    expect(computePies(pies, 0, 0, const ThicknessData(size: Px(0.5)), null, transform), hasLength(1));
+    expect(computePies(pies, 0, 0, const ThicknessData(size: Px(0.5)), null, transform, eps: 1), isEmpty);
     expect(computePieDataBounds(pies, 0), isNot(const Rect.fromLTRB(0, 0, 1, 1)));
-    expect(
-      computePieDataBounds(pies, 0, eps: 1),
-      const Rect.fromLTRB(0, 0, 1, 1),
-    );
+    expect(computePieDataBounds(pies, 0, eps: 1), const Rect.fromLTRB(0, 0, 1, 1));
   });
 }

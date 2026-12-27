@@ -3,11 +3,7 @@ import 'package:flutter/widgets.dart';
 
 const LocaleConfig locale = LocaleConfig(
   locale: Locale.fromSubtags(languageCode: 'kgp'),
-  formats: TimeAgoFormatSet(
-    long: _long,
-    short: _short,
-    mini: null,
-  ),
+  formats: TimeAgoFormatSet(long: _long, short: _short, mini: null),
   calendar: TimeAgoCalendarLabels(
     yesterday: 'rãketá',
     today: 'uri',
@@ -15,11 +11,7 @@ const LocaleConfig locale = LocaleConfig(
     dateTime: '{1} {0}',
     relativeDateTime: '{1} {0}',
   ),
-  now: TimeAgoNowLabels(
-    past: 'segũno 1 si ser',
-    current: 'ha',
-    future: 'segũno 1 kar kỹ',
-  ),
+  now: TimeAgoNowLabels(past: 'segũno 1 si ser', current: 'ha', future: 'segũno 1 kar kỹ'),
   functions: IntlTimeAgoLocaleFunctions(_localeName),
 );
 
@@ -28,15 +20,24 @@ const _localeName = 'kgp';
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels.same(current: 'ha', past: 'segũno {0} si ser', future: 'segũno {0} kar kỹ'),
-    minute:
-        TimeAgoRelativeUnitLabels.same(current: 'mĩnũtu tag', past: 'mĩnũtu {0} si ser', future: 'mĩnũtu {0} kar kỹ'),
+    minute: TimeAgoRelativeUnitLabels.same(
+      current: 'mĩnũtu tag',
+      past: 'mĩnũtu {0} si ser',
+      future: 'mĩnũtu {0} kar kỹ',
+    ),
     hour: TimeAgoRelativeUnitLabels.same(current: 'óra tag kã', past: 'óra {0} si ser', future: 'óra {0} kar kỹ'),
     day: TimeAgoRelativeUnitLabels.same(current: 'uri', past: 'kurã {0} si ser', future: 'kurã {0} kar kỹ'),
     week: TimeAgoRelativeUnitLabels.same(
-        current: 'simỹnỹ tag kã', past: 'simỹnỹ {0} si ser', future: 'simỹnỹ {0} kar kỹ'),
+      current: 'simỹnỹ tag kã',
+      past: 'simỹnỹ {0} si ser',
+      future: 'simỹnỹ {0} kar kỹ',
+    ),
     month: TimeAgoRelativeUnitLabels.same(current: 'kysã tag kã', past: 'kysã {0} si ser', future: 'kysã {0} kar kỹ'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'kysã tẽgtũ tag', past: 'kysã-tẽgtũ {0} si ser', future: 'kysã-tẽgtũ {0} kar kỹ'),
+      current: 'kysã tẽgtũ tag',
+      past: 'kysã-tẽgtũ {0} si ser',
+      future: 'kysã-tẽgtũ {0} kar kỹ',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'prỹg tag kã', past: 'prỹg {0} si ser', future: 'prỹg {0} kar kỹ'),
   ),
   units: TimeAgoUnitLabels(
@@ -49,16 +50,8 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('kysã-tẽgtũ {0} si ser'),
     year: TimeAgoPluralLabels.same('prỹg {0} si ser'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0}',
-    future: '{0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0}', future: '{0}'),
 );
 
 const _short = TimeAgoFormatLabels(
@@ -70,7 +63,10 @@ const _short = TimeAgoFormatLabels(
     week: TimeAgoRelativeUnitLabels.same(current: 'simỹnỹ tag kã', past: 'sim. {0} si ser', future: 'sim. {0} kar kỹ'),
     month: TimeAgoRelativeUnitLabels.same(current: 'kysã tag kã', past: 'kysã {0} si ser', future: 'kysã {0} kar kỹ'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'kysã tẽgtũ tag', past: 'kysã-tẽgtũ {0} si ser', future: 'kysã-tẽgtũ {0} kar kỹ'),
+      current: 'kysã tẽgtũ tag',
+      past: 'kysã-tẽgtũ {0} si ser',
+      future: 'kysã-tẽgtũ {0} kar kỹ',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'prỹg tag kã', past: 'prỹg {0} si ser', future: 'prỹg {0} kar kỹ'),
   ),
   units: TimeAgoUnitLabels(
@@ -83,14 +79,6 @@ const _short = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('kysã-tẽgtũ {0}'),
     year: TimeAgoPluralLabels.same('prỹg {0}'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} si ser',
-    future: '{0} kar kỹ',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} si ser', future: '{0} kar kỹ'),
 );

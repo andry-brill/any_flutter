@@ -50,14 +50,30 @@ See [Borders 3.3.0](https://pub.dev/packages/any_borders/versions/3.3.0) for the
 
 ## Development
 
-Use [FVM](https://fvm.app/) to install the [pinned Flutter SDK](.fvmrc).
-Resolve each package and app independently. To run the chart gallery, use
+The libraries in this checkout require Dart 3.13.7 or later in the 3.x series.
+Flutter libraries also require Flutter 3.47.9 or later. The layout engine works
+with Dart alone. Each library is versioned and installed independently. See
+its Quick start for installation in your own app.
+
+The [Pub workspace](https://dart.dev/tools/pub/workspaces) shares one
+[lockfile](pubspec.lock) across all libraries, demos and tools. Use
+[FVM](https://fvm.app/) to install [Flutter 3.50.3](.fvmrc) with Dart 3.14.3.
+Run these commands once from the repository root.
 
 ```sh
 fvm install
-cd packages/any_sparklines/example
 fvm flutter pub get --enforce-lockfile
-fvm flutter run -d chrome
+fvm dart pub workspace list
+```
+
+In IntelliJ IDEA, open `any_flutter` as one project with the Dart and Flutter
+plugins enabled. Set the Flutter SDK path to `.fvm/flutter_sdk` inside the
+checkout. Choose the demo's `lib/main.dart` as the run configuration entrypoint.
+To run the chart gallery from the terminal, start at the repository root.
+
+```sh
+cd packages/any_sparklines/example
+fvm flutter run --no-pub -d chrome
 ```
 
 Read the [contributor guide](AGENTS.md) before changing a package. It covers

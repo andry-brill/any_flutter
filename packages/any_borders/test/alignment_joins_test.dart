@@ -36,7 +36,10 @@ Future<void> golden(String name, Decoration decoration, Size layout, Offset orig
   canvas.drawColor(const Color(0xfff4f9fb), BlendMode.src);
   final painter = decoration.createBoxPainter();
   painter.paint(
-      canvas, origin, ImageConfiguration(size: layout, devicePixelRatio: dpr, textDirection: TextDirection.ltr));
+    canvas,
+    origin,
+    ImageConfiguration(size: layout, devicePixelRatio: dpr, textDirection: TextDirection.ltr),
+  );
   painter.dispose();
   final picture = recorder.endRecording();
   final image = await picture.toImage((viewport.width * dpr).round(), (viewport.height * dpr).round());
@@ -69,15 +72,18 @@ void main() {
     for (var x = 1.37; x < 200; x += .73) {
       final middle = 100 + math.max(0, (x - 100).abs() - 50) * .15;
       for (final dy in [-7.0, 0.0, 7.0]) {
-        expect(paints.where((r) => r.$2.contains(Offset(x, middle + dy))), hasLength(1),
-            reason: 'crown ($x, ${middle + dy})');
+        expect(
+          paints.where((r) => r.$2.contains(Offset(x, middle + dy))),
+          hasLength(1),
+          reason: 'crown ($x, ${middle + dy})',
+        );
       }
     }
   });
 
   for (final (name, layout, indices) in [
     ('Ticket', size, [1, 2, 8, 9]),
-    ('Cut gem', const Size(152, 100), [3, 4, 6, 7])
+    ('Cut gem', const Size(152, 100), [3, 4, 6, 7]),
   ]) {
     test('$name animates its straight-through joins from rounded to bevel', () {
       final tween = DecorationTween(begin: example(name), end: example(name, end: true));
@@ -147,7 +153,11 @@ void main() {
     for (final radius in [0.0, double.infinity]) {
       final c = contour([
         for (final (i, p) in points.indexed)
-          Point(point: p.point, side: p.side, shape: joins.contains(i) ? RoundedCorner(radius: radius) : p.shape)
+          Point(
+            point: p.point,
+            side: p.side,
+            shape: joins.contains(i) ? RoundedCorner(radius: radius) : p.shape,
+          ),
       ]);
       for (final band in [c.outerCorners, c.innerCorners]) {
         for (final i in joins) {
@@ -172,47 +182,69 @@ void registerGoldenTests() {
   for (final (name, alignment) in [
     ('inside', Side.alignInside),
     ('middle', Side.alignCenter),
-    ('outside', Side.alignOutside)
+    ('outside', Side.alignOutside),
   ]) {
-    test('golden tab with $name border',
-        () => golden('tab_$name', gallery.borderedTab(alignment), size, const Offset(60, 32), const Size(320, 164)));
+    test(
+      'golden tab with $name border',
+      () => golden('tab_$name', gallery.borderedTab(alignment), size, const Offset(60, 32), const Size(320, 164)),
+    );
     for (final (style, corner) in [
       ('bevel', const BevelCorner(radius: 30)),
       ('inverse_rounded', const InverseRoundedCorner(radius: 30)),
     ]) {
       test(
-          'golden $style tab with $name border',
-          () => golden('tab_${style}_$name', gallery.borderedTab(alignment, corners: corner), size,
-              const Offset(60, 32), const Size(320, 164)));
+        'golden $style tab with $name border',
+        () => golden(
+          'tab_${style}_$name',
+          gallery.borderedTab(alignment, corners: corner),
+          size,
+          const Offset(60, 32),
+          const Size(320, 164),
+        ),
+      );
     }
   }
 
-  test('golden rounded crown',
-      () => golden('rounded_crown', example('Crown', end: true), size, const Offset(50, 94), const Size(300, 238)));
-  test('golden ticket',
-      () => golden('alignment_ticket', example('Ticket'), size, const Offset(40, 32), const Size(280, 164)));
   test(
-      'golden beveled ticket',
-      () => golden(
-          'alignment_ticket_expanded', example('Ticket', end: true), size, const Offset(40, 32), const Size(280, 164)));
+    'golden rounded crown',
+    () => golden('rounded_crown', example('Crown', end: true), size, const Offset(50, 94), const Size(300, 238)),
+  );
   test(
-      'golden cut gem',
-      () => golden(
-          'alignment_gem', example('Cut gem'), const Size(152, 110), const Offset(36, 32), const Size(224, 174)));
+    'golden ticket',
+    () => golden('alignment_ticket', example('Ticket'), size, const Offset(40, 32), const Size(280, 164)),
+  );
+  test(
+    'golden beveled ticket',
+    () => golden(
+      'alignment_ticket_expanded',
+      example('Ticket', end: true),
+      size,
+      const Offset(40, 32),
+      const Size(280, 164),
+    ),
+  );
+  test(
+    'golden cut gem',
+    () => golden('alignment_gem', example('Cut gem'), const Size(152, 110), const Offset(36, 32), const Size(224, 174)),
+  );
 
   final gem = gallery.examples().whereType<gallery.E>().singleWhere((e) => e.title == 'Cut gem');
   final gemLayout = gallery.constraints.loosen().constrain(gem.endSize);
   // Keep the rounded endpoint that originally exposed gaps at the shoulders
   // and tip, alongside the current beveled gallery endpoint.
   const roundedGem = GemDecoration(
-      border: Border(
-          corners: RoundedCorner(radius: 22),
-          outerCorners: RoundedCorner(radius: 28),
-          innerCorners: RoundedCorner(radius: 10)));
+    border: Border(
+      corners: RoundedCorner(radius: 22),
+      outerCorners: RoundedCorner(radius: 28),
+      innerCorners: RoundedCorner(radius: 10),
+    ),
+  );
   test(
-      'golden rounded gem with independently shaped borders',
-      () =>
-          golden('alignment_gem_rounded_expanded', roundedGem, gemLayout, const Offset(36, 32), const Size(224, 164)));
-  test('golden expanded cut gem at gallery size',
-      () => golden('alignment_gem_expanded', gem.end, gemLayout, const Offset(36, 32), const Size(224, 164)));
+    'golden rounded gem with independently shaped borders',
+    () => golden('alignment_gem_rounded_expanded', roundedGem, gemLayout, const Offset(36, 32), const Size(224, 164)),
+  );
+  test(
+    'golden expanded cut gem at gallery size',
+    () => golden('alignment_gem_expanded', gem.end, gemLayout, const Offset(36, 32), const Size(224, 164)),
+  );
 }

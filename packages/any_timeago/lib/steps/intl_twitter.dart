@@ -10,57 +10,30 @@ const steps = <TimeAgoStep>[
   TimeAgoStep.unit(TimeAgoUnit.second),
   TimeAgoStep.unit(TimeAgoUnit.minute),
   TimeAgoStep.unit(TimeAgoUnit.hour),
-  TimeAgoStep.custom(
-    minTimeResolver: _monthDayMin,
-    formatter: _monthDay,
-  ),
-  TimeAgoStep.custom(
-    minTimeResolver: _yearMonthDayMin,
-    formatter: _yearMonthDay,
-    nextUpdate: _dateNeverUpdates,
-  ),
+  TimeAgoStep.custom(minTimeResolver: _monthDayMin, formatter: _monthDay),
+  TimeAgoStep.custom(minTimeResolver: _yearMonthDayMin, formatter: _yearMonthDay, nextUpdate: _dateNeverUpdates),
 ];
 
 /// [steps] prefixed by the locale's `now` step.
-const stepsNow = <TimeAgoStep>[
-  TimeAgoStep.unit(TimeAgoUnit.now),
-  ...steps,
-];
+const stepsNow = <TimeAgoStep>[TimeAgoStep.unit(TimeAgoUnit.now), ...steps];
 
 /// Twitter-style steps starting at relative minutes.
 const stepsFromMinute = <TimeAgoStep>[
   TimeAgoStep.unit(TimeAgoUnit.minute),
   TimeAgoStep.unit(TimeAgoUnit.hour),
-  TimeAgoStep.custom(
-    minTimeResolver: _monthDayMin,
-    formatter: _monthDay,
-  ),
-  TimeAgoStep.custom(
-    minTimeResolver: _yearMonthDayMin,
-    formatter: _yearMonthDay,
-    nextUpdate: _dateNeverUpdates,
-  ),
+  TimeAgoStep.custom(minTimeResolver: _monthDayMin, formatter: _monthDay),
+  TimeAgoStep.custom(minTimeResolver: _yearMonthDayMin, formatter: _yearMonthDay, nextUpdate: _dateNeverUpdates),
 ];
 
 /// [stepsFromMinute] prefixed by the locale's `now` step.
-const stepsFromMinuteNow = <TimeAgoStep>[
-  TimeAgoStep.unit(TimeAgoUnit.now),
-  ...stepsFromMinute,
-];
+const stepsFromMinuteNow = <TimeAgoStep>[TimeAgoStep.unit(TimeAgoUnit.now), ...stepsFromMinute];
 
 /// Twitter-style steps that produce no output before one minute.
 const stepsFirstMinute = <TimeAgoStep>[
   TimeAgoStep.unit(TimeAgoUnit.minute, minTime: _minute),
   TimeAgoStep.unit(TimeAgoUnit.hour),
-  TimeAgoStep.custom(
-    minTimeResolver: _monthDayMin,
-    formatter: _monthDay,
-  ),
-  TimeAgoStep.custom(
-    minTimeResolver: _yearMonthDayMin,
-    formatter: _yearMonthDay,
-    nextUpdate: _dateNeverUpdates,
-  ),
+  TimeAgoStep.custom(minTimeResolver: _monthDayMin, formatter: _monthDay),
+  TimeAgoStep.custom(minTimeResolver: _yearMonthDayMin, formatter: _yearMonthDay, nextUpdate: _dateNeverUpdates),
 ];
 
 Duration _monthDayMin(TimeAgoMinTimeContext context) {

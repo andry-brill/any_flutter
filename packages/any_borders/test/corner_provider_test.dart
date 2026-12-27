@@ -1,8 +1,10 @@
 import 'dart:io';
 import 'dart:ui';
+
 import 'package:any_borders/any_borders.dart';
 import 'package:any_borders/src/geometry_diagnostics.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 // Exercise the example package from the root package test suite.
 // ignore: avoid_relative_lib_imports
 import '../example/lib/custom_corner.dart';
@@ -42,25 +44,27 @@ class _ObservedGeometry extends RoundedCornerGeometry {
 }
 
 Contour mixedContour(Corner custom) => BoxDecoration(
-    enableCache: false,
-    border: BoxBorder(
-      topLeft: custom,
-      topRight: const RoundedCorner(radius: 18),
-      bottomRight: const BevelCorner(radius: 16),
-      bottomLeft: const InverseRoundedCorner(radius: 12),
-      sides: const Side(width: 3, color: Color(0xff123456)),
-      top: const Side(width: 3, color: Color(0xff987654)),
-    )).buildContour(const Size(180, 120), TextDirection.ltr);
+  enableCache: false,
+  border: BoxBorder(
+    topLeft: custom,
+    topRight: const RoundedCorner(radius: 18),
+    bottomRight: const BevelCorner(radius: 16),
+    bottomLeft: const InverseRoundedCorner(radius: 12),
+    sides: const Side(width: 3, color: Color(0xff123456)),
+    top: const Side(width: 3, color: Color(0xff987654)),
+  ),
+).buildContour(const Size(180, 120), TextDirection.ltr);
 
 void main() {
   test('a custom reversal receives its descriptor and displaced contacts', () {
     const frame = CornerFrame(
-        vertex: Offset.zero,
-        previousRay: Offset(0, -1),
-        nextRay: Offset(0, -1),
-        previousNormal: Offset(-1, 0),
-        nextNormal: Offset(1, 0),
-        winding: 1);
+      vertex: Offset.zero,
+      previousRay: Offset(0, -1),
+      nextRay: Offset(0, -1),
+      previousNormal: Offset(-1, 0),
+      nextNormal: Offset(1, 0),
+      winding: 1,
+    );
     for (final bend in [.25, .5]) {
       final settings = NotchCorner(bend: bend);
       final source = settings.geometry.resolve(settings, frame);
@@ -76,9 +80,9 @@ void main() {
   test('local traits are lazy and memoized on the actual result', () {
     final calls = <int>[];
     final c = BoxDecoration(
-            enableCache: false,
-            border: BoxBorder(corners: _ObservedCorner(calls), sides: const Side(width: 4, align: 0)))
-        .buildContour(const Size(180, 120), TextDirection.ltr);
+      enableCache: false,
+      border: BoxBorder(corners: _ObservedCorner(calls), sides: const Side(width: 4, align: 0)),
+    ).buildContour(const Size(180, 120), TextDirection.ltr);
     final prepared = calls.length;
     final outer = c.outerCorners;
     // Deriving an outer curve also constructs an intermediate rounded curve.
@@ -149,10 +153,17 @@ void registerFixtureTests() {
       final file = File.fromUri(uri);
       final text = file.readAsStringSync();
       expect(
-          text,
-          isNot(matches(RegExp(r'\b(?:(?:RoundedCorner|BevelCorner|InverseRoundedCorner)(?:Geometry)?|'
-              r'(?:Rounded|Straight|Slanted|ZigZag)SideEnd|(?:Slash|ZigZag)Marker)\b'))),
-          reason: file.path);
+        text,
+        isNot(
+          matches(
+            RegExp(
+              r'\b(?:(?:RoundedCorner|BevelCorner|InverseRoundedCorner)(?:Geometry)?|'
+              r'(?:Rounded|Straight|Slanted|ZigZag)SideEnd|(?:Slash|ZigZag)Marker)\b',
+            ),
+          ),
+        ),
+        reason: file.path,
+      );
       for (final match in RegExp(r'''(?:import|export|part)\s+['"]([^'"]+)['"]''').allMatches(text)) {
         final target = match[1]!;
         if (target.startsWith('dart:')) continue;

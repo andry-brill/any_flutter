@@ -118,16 +118,7 @@ class CircleArcBuilder {
       final y00 = r0 * math.sin(a00);
 
       if (da < math.pi) {
-        final oc = _intersect(
-          x01,
-          y01,
-          x00,
-          y00,
-          x11,
-          y11,
-          x10,
-          y10,
-        );
+        final oc = _intersect(x01, y01, x00, y00, x11, y11, x10, y10);
 
         if (oc != null) {
           final ax = x01 - oc.dx;
@@ -177,8 +168,15 @@ class CircleArcBuilder {
         _arcSegment(path, t0['cx']!, t0['cy']!, rc1, t0Angle01, t1Angle01, !cw);
       } else {
         _arcSegment(path, t0['cx']!, t0['cy']!, rc1, t0Angle01, t0Angle11, !cw);
-        _arcSegment(path, 0, 0, r1, math.atan2(t0['cy']! + t0['y11']!, t0['cx']! + t0['x11']!),
-            math.atan2(t1['cy']! + t1['y11']!, t1['cx']! + t1['x11']!), !cw);
+        _arcSegment(
+          path,
+          0,
+          0,
+          r1,
+          math.atan2(t0['cy']! + t0['y11']!, t0['cx']! + t0['x11']!),
+          math.atan2(t1['cy']! + t1['y11']!, t1['cx']! + t1['x11']!),
+          !cw,
+        );
         _arcSegment(path, t1['cx']!, t1['cy']!, rc1, t1Angle11, t1Angle01, !cw);
       }
     } else {
@@ -208,8 +206,15 @@ class CircleArcBuilder {
         _arcSegment(path, t0['cx']!, t0['cy']!, rc0, t0Angle01, t1Angle01, !cw);
       } else {
         _arcSegment(path, t0['cx']!, t0['cy']!, rc0, t0Angle01, t0Angle11, !cw);
-        _arcSegment(path, 0, 0, r0, math.atan2(t0['cy']! + t0['y11']!, t0['cx']! + t0['x11']!),
-            math.atan2(t1['cy']! + t1['y11']!, t1['cx']! + t1['x11']!), cw);
+        _arcSegment(
+          path,
+          0,
+          0,
+          r0,
+          math.atan2(t0['cy']! + t0['y11']!, t0['cx']! + t0['x11']!),
+          math.atan2(t1['cy']! + t1['y11']!, t1['cx']! + t1['x11']!),
+          cw,
+        );
         _arcSegment(path, t1['cx']!, t1['cy']!, rc0, t1Angle11, t1Angle01, !cw);
       }
     } else {
@@ -232,7 +237,14 @@ class CircleArcBuilder {
   }
 
   static Map<String, double> _cornerTangents(
-      double x0, double y0, double x1, double y1, double r1, double rc, bool cw) {
+    double x0,
+    double y0,
+    double x1,
+    double y1,
+    double r1,
+    double rc,
+    bool cw,
+  ) {
     final x01 = x0 - x1;
     final y01 = y0 - y1;
     final lo = (cw ? rc : -rc) / math.sqrt(x01 * x01 + y01 * y01);
@@ -265,14 +277,7 @@ class CircleArcBuilder {
     }
 
     final rRatio = r1 / r;
-    return {
-      'cx': cx0,
-      'cy': cy0,
-      'x01': -ox,
-      'y01': -oy,
-      'x11': cx0 * (rRatio - 1),
-      'y11': cy0 * (rRatio - 1),
-    };
+    return {'cx': cx0, 'cy': cy0, 'x01': -ox, 'y01': -oy, 'x11': cx0 * (rRatio - 1), 'y11': cy0 * (rRatio - 1)};
   }
 
   static void _arcSegment(Path path, double cx, double cy, double r, double a0, double a1, bool anticlockwise) {
@@ -288,10 +293,7 @@ class CircleArcBuilder {
 
     if (da.abs() < _epsilon) return;
 
-    final rect = Rect.fromCircle(
-      center: Offset(cx, cy),
-      radius: r,
-    );
+    final rect = Rect.fromCircle(center: Offset(cx, cy), radius: r);
 
     path.arcTo(rect, a0, da, false);
   }

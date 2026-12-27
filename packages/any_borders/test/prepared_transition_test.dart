@@ -1,7 +1,9 @@
 import 'dart:ui';
+
 import 'package:any_borders/any_borders.dart';
 import 'package:any_borders/src/geometry_diagnostics.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 // Exercise the example package from the root package test suite.
 // ignore: avoid_relative_lib_imports
 import '../example/lib/main.dart' as gallery;
@@ -118,8 +120,9 @@ void main() {
   test('boundary transitions remain continuous with changing layout and offset', () {
     final e = gallery.examples().whereType<gallery.E>().singleWhere((e) => e.title == 'No horizontal');
     final tween = DecorationTween(
-        begin: BoxDecoration(border: e.begin.borders.single as BoxBorder, offset: -2),
-        end: BoxDecoration(border: e.end.borders.single as BoxBorder, offset: 6));
+      begin: BoxDecoration(border: e.begin.borders.single as BoxBorder, offset: -2),
+      end: BoxDecoration(border: e.end.borders.single as BoxBorder, offset: 6),
+    );
     for (final t in [.1, .4999, .5, .5001, .9]) {
       final c = tween.lerp(t).buildContour(Size(200 + 20 * t, 100), null);
       final outer = c.outerCorners.first;
@@ -131,8 +134,11 @@ void main() {
 
   test('preparation is lazy, reusable and custom-provider controlled', () {
     const a = _CountingBox(
-        border: BoxBorder(corners: _CountingCorner(), outerCorners: _CountingCorner(p: 16, n: 16), sides: side));
-    const b = _CountingBox(border: BoxBorder(corners: _CountingCorner(), sides: side));
+      border: BoxBorder(corners: _CountingCorner(), outerCorners: _CountingCorner(p: 16, n: 16), sides: side),
+    );
+    const b = _CountingBox(
+      border: BoxBorder(corners: _CountingCorner(), sides: side),
+    );
     final tween = DecorationTween(begin: a, end: b);
     final first = tween.lerp(.2).buildContour(size, null);
     first.clipPath;
@@ -182,11 +188,15 @@ void main() {
 
   test('canonical fallback matches endpoint curves without repeated scoop fitting', () {
     const a = BoxDecoration(
-        border: BoxBorder(
-            corners: InverseRoundedCorner.elliptical(p: 24, n: 16),
-            outerCorners: InverseRoundedCorner.elliptical(p: 18, n: 12),
-            sides: side));
-    const b = BoxDecoration(border: BoxBorder(corners: InverseRoundedCorner.elliptical(p: 24, n: 16), sides: side));
+      border: BoxBorder(
+        corners: InverseRoundedCorner.elliptical(p: 24, n: 16),
+        outerCorners: InverseRoundedCorner.elliptical(p: 18, n: 12),
+        sides: side,
+      ),
+    );
+    const b = BoxDecoration(
+      border: BoxBorder(corners: InverseRoundedCorner.elliptical(p: 24, n: 16), sides: side),
+    );
     final tween = DecorationTween(begin: a, end: b);
     final from = a.buildContour(size, null).outerCorners;
     final to = b.buildContour(size, null).outerCorners;
@@ -209,9 +219,12 @@ void main() {
   });
 
   test('generic custom transition and zero boundary reach both endpoint limits', () {
-    const a =
-        BoxDecoration(border: BoxBorder(corners: NotchCorner(), outerCorners: RoundedCorner(radius: 18), sides: side));
-    const b = BoxDecoration(border: BoxBorder(corners: NotchCorner(), sides: side));
+    const a = BoxDecoration(
+      border: BoxBorder(corners: NotchCorner(), outerCorners: RoundedCorner(radius: 18), sides: side),
+    );
+    const b = BoxDecoration(
+      border: BoxBorder(corners: NotchCorner(), sides: side),
+    );
     final tween = DecorationTween(begin: a, end: b);
     for (final (t, endpoint) in [(1e-8, a), (1 - 1e-8, b)]) {
       final actual = tween.lerp(t).buildContour(size, null);
@@ -226,19 +239,21 @@ void main() {
 
   test('inner transitions preserve sampled side ownership and forced-general areas', () {
     const a = BoxDecoration(
-        border: BoxBorder(corners: RoundedCorner(radius: 20), innerCorners: BevelCorner(radius: 10), sides: side));
-    const b = BoxDecoration(border: BoxBorder(corners: RoundedCorner(radius: 20), sides: side));
+      border: BoxBorder(corners: RoundedCorner(radius: 20), innerCorners: BevelCorner(radius: 10), sides: side),
+    );
+    const b = BoxDecoration(
+      border: BoxBorder(corners: RoundedCorner(radius: 20), sides: side),
+    );
     final tween = DecorationTween(begin: a, end: b);
     for (final t in [.1, .4999, .5, .5001, .9]) {
       final c = tween.lerp(t).buildContour(size, null);
       final actual = c.regions(backgroundMerge: false).regions.single.$2;
-      final expected = GeometryDiagnostics(forceGeneralRegions: true).run(() => DecorationTween(begin: a, end: b)
-          .lerp(t)
-          .buildContour(size, null)
-          .regions(backgroundMerge: false)
-          .regions
-          .single
-          .$2);
+      final expected = GeometryDiagnostics(forceGeneralRegions: true).run(
+        () => DecorationTween(
+          begin: a,
+          end: b,
+        ).lerp(t).buildContour(size, null).regions(backgroundMerge: false).regions.single.$2,
+      );
       for (var y = -4.37; y < 105; y += 3.17) {
         for (var x = -4.61; x < 205; x += 3.29) {
           expect(actual.contains(Offset(x, y)), expected.contains(Offset(x, y)));
@@ -249,12 +264,18 @@ void main() {
 
   test('exhausted automatic interiors retain their existing topology fallback', () {
     const a = BoxDecoration(
-        border: BoxBorder(
-            corners: RoundedCorner(radius: 12),
-            innerCorners: RoundedCorner(radius: 8),
-            sides: Side(width: 4, color: Color(0xff123456))));
+      border: BoxBorder(
+        corners: RoundedCorner(radius: 12),
+        innerCorners: RoundedCorner(radius: 8),
+        sides: Side(width: 4, color: Color(0xff123456)),
+      ),
+    );
     const b = BoxDecoration(
-        border: BoxBorder(corners: RoundedCorner(radius: 12), sides: Side(width: 80, color: Color(0xff123456))));
+      border: BoxBorder(
+        corners: RoundedCorner(radius: 12),
+        sides: Side(width: 80, color: Color(0xff123456)),
+      ),
+    );
     final tween = DecorationTween(begin: a, end: b);
     for (final t in [.8, .99, 1 - 1e-8, 1.0]) {
       expect(tween.lerp(t).buildContour(size, null).pathFor(ShapeBase.innerBorder).computeMetrics(), isEmpty);

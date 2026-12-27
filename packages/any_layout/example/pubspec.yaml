@@ -2,6 +2,8 @@ name: any_layout_example
 description: Resize a mixed Flutter Flex and Grid layout.
 publish_to: none
 
+resolution: workspace
+
 environment:
   sdk: '>=3.14.3 <4.0.0'
   flutter: '>=3.50.3'

@@ -2,6 +2,8 @@ name: any_text_example
 description: Explore adaptive Flutter text at different widths and scales.
 publish_to: none
 
+resolution: workspace
+
 environment:
   sdk: '>=3.14.3 <4.0.0'
   flutter: '>=3.50.3'

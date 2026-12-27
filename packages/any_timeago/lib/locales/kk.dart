@@ -3,11 +3,7 @@ import 'package:flutter/widgets.dart';
 
 const LocaleConfig locale = LocaleConfig(
   locale: Locale.fromSubtags(languageCode: 'kk'),
-  formats: TimeAgoFormatSet(
-    long: _long,
-    short: _short,
-    mini: null,
-  ),
+  formats: TimeAgoFormatSet(long: _long, short: _short, mini: null),
   calendar: TimeAgoCalendarLabels(
     yesterday: 'кеше',
     today: 'бүгін',
@@ -15,11 +11,7 @@ const LocaleConfig locale = LocaleConfig(
     dateTime: '{1}, {0}',
     relativeDateTime: '{1}, {0}',
   ),
-  now: TimeAgoNowLabels(
-    past: '1 секунд бұрын',
-    current: 'қазір',
-    future: '1 секундтан кейін',
-  ),
+  now: TimeAgoNowLabels(past: '1 секунд бұрын', current: 'қазір', future: '1 секундтан кейін'),
   functions: IntlTimeAgoLocaleFunctions(_localeName),
 );
 
@@ -33,8 +25,11 @@ const _long = TimeAgoFormatLabels(
     day: TimeAgoRelativeUnitLabels.same(current: 'бүгін', past: '{0} күн бұрын', future: '{0} күннен кейін'),
     week: TimeAgoRelativeUnitLabels.same(current: 'осы апта', past: '{0} апта бұрын', future: '{0} аптадан кейін'),
     month: TimeAgoRelativeUnitLabels.same(current: 'осы ай', past: '{0} ай бұрын', future: '{0} айдан кейін'),
-    quarter:
-        TimeAgoRelativeUnitLabels.same(current: 'осы тоқсан', past: '{0} тоқсан бұрын', future: '{0} тоқсаннан кейін'),
+    quarter: TimeAgoRelativeUnitLabels.same(
+      current: 'осы тоқсан',
+      past: '{0} тоқсан бұрын',
+      future: '{0} тоқсаннан кейін',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'биылғы жыл', past: '{0} жыл бұрын', future: '{0} жылдан кейін'),
   ),
   units: TimeAgoUnitLabels(
@@ -47,16 +42,8 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} тоқсан'),
     year: TimeAgoPluralLabels.same('{0} жыл'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} бұрын',
-    future: '{0}тан кейін',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} бұрын', future: '{0}тан кейін'),
 );
 
 const _short = TimeAgoFormatLabels(
@@ -80,14 +67,6 @@ const _short = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} тқс.'),
     year: TimeAgoPluralLabels.same('{0} ж.'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} бұрын',
-    future: '{0} кейін',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} бұрын', future: '{0} кейін'),
 );

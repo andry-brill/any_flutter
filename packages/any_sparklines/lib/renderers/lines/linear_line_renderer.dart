@@ -1,7 +1,9 @@
 import 'package:flutter/painting.dart';
+
 import '../../data/data_point.dart';
 import '../../interfaces/chart_transform.dart';
 import '../../interfaces/line_type.dart';
+
 import 'package:vector_math/vector_math_64.dart';
 
 import '../../data/line_data.dart';
@@ -30,7 +32,12 @@ class LinearLineRenderer extends BaseLineTypeRenderer<LinearLineData> {
 
   @override
   void renderComplexPath(
-      Canvas canvas, ChartTransform transform, ILineChartData lineData, bool isDynamicStroke, bool isDynamicPaint) {
+    Canvas canvas,
+    ChartTransform transform,
+    ILineChartData lineData,
+    bool isDynamicStroke,
+    bool isDynamicPaint,
+  ) {
     if (!renderDynamicPaint(canvas, transform, lineData, isDynamicStroke, isDynamicPaint)) {
       final points = lineData.line;
 
@@ -75,12 +82,7 @@ class LinearLineRenderer extends BaseLineTypeRenderer<LinearLineData> {
 
       // ---- intersection helper ----
 
-      Offset intersectLines(
-        Offset p,
-        Offset r,
-        Offset q,
-        Offset s,
-      ) {
+      Offset intersectLines(Offset p, Offset r, Offset q, Offset s) {
         final cross = r.dx * s.dy - r.dy * s.dx;
 
         if (cross.abs() < 0.00001) {
@@ -125,19 +127,9 @@ class LinearLineRenderer extends BaseLineTypeRenderer<LinearLineData> {
         final dirPrev = center[i] - center[i - 1];
         final dirNext = center[i + 1] - center[i];
 
-        final topJoin = intersectLines(
-          topPrevPoint,
-          dirPrev,
-          topNextPoint,
-          dirNext,
-        );
+        final topJoin = intersectLines(topPrevPoint, dirPrev, topNextPoint, dirNext);
 
-        final bottomJoin = intersectLines(
-          bottomPrevPoint,
-          dirPrev,
-          bottomNextPoint,
-          dirNext,
-        );
+        final bottomJoin = intersectLines(bottomPrevPoint, dirPrev, bottomNextPoint, dirNext);
 
         top.add(topJoin);
         bottom.add(bottomJoin);

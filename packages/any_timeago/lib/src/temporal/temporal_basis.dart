@@ -19,16 +19,8 @@ sealed class TemporalBasis {
 }
 
 final class DateTimeBasis extends TemporalBasis {
-  DateTimeBasis(
-    DateTime time,
-    DateTime to, {
-    required super.canUpdate,
-  }) : super(
-          duration: to.difference(time),
-          time: time,
-          to: to,
-          calendarRange: (time: time, to: to),
-        );
+  DateTimeBasis(DateTime time, DateTime to, {required super.canUpdate})
+    : super(duration: to.difference(time), time: time, to: to, calendarRange: (time: time, to: to));
 }
 
 final class DurationBasis extends TemporalBasis {
@@ -38,11 +30,5 @@ final class DurationBasis extends TemporalBasis {
   }
 
   DurationBasis._(Duration duration, DateTime anchor)
-      : super(
-          duration: duration,
-          time: anchor.subtract(duration),
-          to: anchor,
-          calendarRange: null,
-          canUpdate: false,
-        );
+    : super(duration: duration, time: anchor.subtract(duration), to: anchor, calendarRange: null, canUpdate: false);
 }

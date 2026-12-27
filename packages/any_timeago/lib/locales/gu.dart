@@ -3,11 +3,7 @@ import 'package:flutter/widgets.dart';
 
 const LocaleConfig locale = LocaleConfig(
   locale: Locale.fromSubtags(languageCode: 'gu'),
-  formats: TimeAgoFormatSet(
-    long: _long,
-    short: _short,
-    mini: null,
-  ),
+  formats: TimeAgoFormatSet(long: _long, short: _short, mini: null),
   calendar: TimeAgoCalendarLabels(
     yesterday: 'ગઈકાલે',
     today: 'આજે',
@@ -15,11 +11,7 @@ const LocaleConfig locale = LocaleConfig(
     dateTime: '{1} {0}',
     relativeDateTime: '{1} {0}',
   ),
-  now: TimeAgoNowLabels(
-    past: '1 સેકંડ પહેલાં',
-    current: 'હમણાં',
-    future: '1 સેકંડમાં',
-  ),
+  now: TimeAgoNowLabels(past: '1 સેકંડ પહેલાં', current: 'હમણાં', future: '1 સેકંડમાં'),
   functions: IntlTimeAgoLocaleFunctions(_localeName),
 );
 
@@ -34,7 +26,10 @@ const _long = TimeAgoFormatLabels(
     week: TimeAgoRelativeUnitLabels.same(current: 'આ અઠવાડિયે', past: '{0} અઠવાડિયા પહેલાં', future: '{0} અઠવાડિયામાં'),
     month: TimeAgoRelativeUnitLabels.same(current: 'આ મહિને', past: '{0} મહિના પહેલાં', future: '{0} મહિનામાં'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'આ ત્રિમાસિક', past: '{0} ત્રિમાસિક પહેલાં', future: '{0} ત્રિમાસિકમાં'),
+      current: 'આ ત્રિમાસિક',
+      past: '{0} ત્રિમાસિક પહેલાં',
+      future: '{0} ત્રિમાસિકમાં',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'આ વર્ષે', past: '{0} વર્ષ પહેલાં', future: '{0} વર્ષમાં'),
   ),
   units: TimeAgoUnitLabels(
@@ -47,16 +42,8 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} ત્રિમાસિક'),
     year: TimeAgoPluralLabels.same('{0} વર્ષ'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} પહેલાં',
-    future: '{0}માં',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} પહેલાં', future: '{0}માં'),
 );
 
 const _short = TimeAgoFormatLabels(
@@ -68,7 +55,10 @@ const _short = TimeAgoFormatLabels(
     week: TimeAgoRelativeUnitLabels.same(current: 'આ અઠવાડિયે', past: '{0} અઠ. પહેલાં', future: '{0} અઠ. માં'),
     month: TimeAgoRelativeUnitLabels.same(current: 'આ મહિને', past: '{0} મહિના પહેલાં', future: '{0} મહિનામાં'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'આ ત્રિમાસિક', past: '{0} ત્રિમાસિક પહેલાં', future: '{0} ત્રિમાસિકમાં'),
+      current: 'આ ત્રિમાસિક',
+      past: '{0} ત્રિમાસિક પહેલાં',
+      future: '{0} ત્રિમાસિકમાં',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'આ વર્ષે', past: '{0} વર્ષ પહેલાં', future: '{0} વર્ષમાં'),
   ),
   units: TimeAgoUnitLabels(
@@ -81,14 +71,6 @@ const _short = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} ત્રિમાસિક'),
     year: TimeAgoPluralLabels.same('{0} વર્ષ'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} પહેલાં',
-    future: '{0}માં',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} પહેલાં', future: '{0}માં'),
 );

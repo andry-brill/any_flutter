@@ -1,15 +1,12 @@
 import 'dart:ui';
+
 import '../data/line_data.dart';
 import '../interfaces/chart_transform.dart';
 import 'chart_renderer.dart';
 
 class LineChartRenderer extends AChartRenderer<LineData> {
   @override
-  void renderData(
-    Canvas canvas,
-    ChartTransform transform,
-    LineData lineData,
-  ) {
+  void renderData(Canvas canvas, ChartTransform transform, LineData lineData) {
     if (lineData.line.isEmpty) return;
 
     final paint = Paint();

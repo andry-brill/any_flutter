@@ -2,6 +2,8 @@ name: any_flutter_screenshots
 description: Render documentation images from the collection's public APIs and demo widgets.
 publish_to: none
 
+resolution: workspace
+
 environment:
   sdk: '>=3.14.3 <4.0.0'
   flutter: '>=3.50.3'
@@ -24,10 +26,6 @@ dependencies:
   any_treemap_example:
     path: ../../packages/any_treemap/example
   material_ui: ^1.11.1
-
-dependency_overrides:
-  any_layout_engine:
-    path: ../../packages/any_layout_engine
 
 dev_dependencies:
   flutter_test:

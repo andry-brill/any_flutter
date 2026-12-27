@@ -16,20 +16,25 @@ Point _point(Offset at, {Side side = _side, Marker? marker, Corner shape = _corn
     Point(point: at, side: side, marker: marker, shape: shape, segment: segment);
 
 Contour _shape(List<Point> points) => Contour(
-    background: null,
-    backgroundBase: ShapeBase.shapeBorder,
-    clipBase: ShapeBase.shapeBorder,
-    shadowBase: ShapeBase.outerBorder,
-    points: points);
+  background: null,
+  backgroundBase: ShapeBase.shapeBorder,
+  clipBase: ShapeBase.shapeBorder,
+  shadowBase: ShapeBase.outerBorder,
+  points: points,
+);
 
 Contour _split({SideEnd? before, SideEnd? after, Marker? marker, Point? extra, Side outgoing = _side}) => _shape([
-      _point(_bounds.topLeft, side: _side.copyWith(end: before)),
-      if (extra != null) extra,
-      _point(_bounds.topCenter, side: outgoing.copyWith(start: after), marker: marker),
-      _point(_bounds.topRight),
-      _point(_bounds.bottomRight),
-      _point(_bounds.bottomLeft),
-    ]);
+  _point(_bounds.topLeft, side: _side.copyWith(end: before)),
+  if (extra != null) extra,
+  _point(
+    _bounds.topCenter,
+    side: outgoing.copyWith(start: after),
+    marker: marker,
+  ),
+  _point(_bounds.topRight),
+  _point(_bounds.bottomRight),
+  _point(_bounds.bottomLeft),
+]);
 
 Regions _paint(Contour c) => c.regions(backgroundMerge: false);
 
@@ -53,11 +58,17 @@ void main() {
 
   test('straight trims cut round dashes at the exact distance on both fills', () {
     const side = Side(
-        width: 12, align: 0, color: Color(0xffcc2244), dash: Dash(pattern: [72, 12], resizing: {}, cap: DashCap.round));
+      width: 12,
+      align: 0,
+      color: Color(0xffcc2244),
+      dash: Dash(pattern: [72, 12], resizing: {}, cap: DashCap.round),
+    );
     final c = _shape([
       _point(_bounds.topLeft, side: side.copyWith(end: const StraightSideEnd(trim: 12))),
-      _point(_bounds.topCenter,
-          side: side.copyWith(start: const StraightSideEnd(trim: 20), color: const Color(0xff2255bb))),
+      _point(
+        _bounds.topCenter,
+        side: side.copyWith(start: const StraightSideEnd(trim: 20), color: const Color(0xff2255bb)),
+      ),
       _point(_bounds.topRight, side: side),
       _point(_bounds.bottomRight, side: side),
       _point(_bounds.bottomLeft, side: side),
@@ -77,9 +88,10 @@ void main() {
     for (final h in [0.0, 3.0]) {
       final frames = <SideFrame>[];
       final shape = _split(
-          outgoing: _side.copyWith(color: color),
-          extra: _point(_bounds.topCenter, marker: const SlashMarker()),
-          marker: RecordingRect(frames, const Size(12, 40), overhang: h));
+        outgoing: _side.copyWith(color: color),
+        extra: _point(_bounds.topCenter, marker: const SlashMarker()),
+        marker: RecordingRect(frames, const Size(12, 40), overhang: h),
+      );
       final regions = _paint(shape);
       expect(regions.overlays.single.$1.color, color);
       final path = regions.overlays.single.$2;
@@ -100,10 +112,12 @@ void main() {
     final frames = <SideFrame>[];
     final circle = _shape([
       for (final at in [Offset.zero, const Offset(100, 0), const Offset(100, 100), const Offset(0, 100)])
-        _point(at,
-            shape: const RoundedCorner.infinity(),
-            side: at == Offset.zero ? _side.copyWith(start: cut, end: cut) : _side,
-            marker: at == Offset.zero ? RecordingCircle(frames) : null),
+        _point(
+          at,
+          shape: const RoundedCorner.infinity(),
+          side: at == Offset.zero ? _side.copyWith(start: cut, end: cut) : _side,
+          marker: at == Offset.zero ? RecordingCircle(frames) : null,
+        ),
     ]);
     final regions = _paint(circle), mask = regions.regions.single.$2;
     expect(frames.single.gap, 12);
@@ -111,8 +125,11 @@ void main() {
     Offset at(double distance) => const Offset(50, 50) + Offset.fromDirection(-3 * math.pi / 4 + distance / 50, 50);
     expect((regions.overlays.single.$2.getBounds().center - at(0)).distance, lessThan(.01));
     for (final d in [-2.0, 1.0, 11.5, 12.5, 50.0, 67.5, 76.0, 82.0]) {
-      expect(mask.contains(at(d)), d < 0 || d > 25 * math.pi || (d > 12 && d < 25 * math.pi - 12),
-          reason: 'circle distance $d');
+      expect(
+        mask.contains(at(d)),
+        d < 0 || d > 25 * math.pi || (d > 12 && d < 25 * math.pi - 12),
+        reason: 'circle distance $d',
+      );
     }
     expect(circle.clipPath.contains(const Offset(50, 50)), isTrue);
   });
@@ -123,12 +140,14 @@ void main() {
       Biarc(startTangent: Offset(1, 1), endTangent: Offset(1, 1)),
     ]) {
       final c = _shape([
-        _point(_bounds.topLeft,
-            segment: segment,
-            side: _side.copyWith(start: const StraightSideEnd(trim: 23), end: const StraightSideEnd(trim: 15))),
+        _point(
+          _bounds.topLeft,
+          segment: segment,
+          side: _side.copyWith(start: const StraightSideEnd(trim: 23), end: const StraightSideEnd(trim: 15)),
+        ),
         _point(_bounds.topRight),
         _point(_bounds.bottomRight),
-        _point(_bounds.bottomLeft)
+        _point(_bounds.bottomLeft),
       ]);
       final curve = c.segmentAt(0), mask = _paint(c).regions.single.$2;
       for (final d in [22.0, 24.0, curve.length - 16, curve.length - 14]) {
@@ -140,13 +159,15 @@ void main() {
   test('trims consuming a side remove the paint and keep the point marker', () {
     for (final dash in [
       null,
-      const Dash(pattern: [20, 14], cap: DashCap.round)
+      const Dash(pattern: [20, 14], cap: DashCap.round),
     ]) {
       final side = _side.copyWith(dash: dash);
       final contour = _shape([
-        _point(_bounds.topLeft,
-            side: side.copyWith(start: const RoundedSideEnd(trim: 100), end: const SlantedSideEnd(trim: 60)),
-            marker: const SlashMarker()),
+        _point(
+          _bounds.topLeft,
+          side: side.copyWith(start: const RoundedSideEnd(trim: 100), end: const SlantedSideEnd(trim: 60)),
+          marker: const SlashMarker(),
+        ),
         _point(_bounds.topRight, side: side),
         _point(_bounds.bottomRight, side: side),
         _point(_bounds.bottomLeft, side: side),
@@ -161,12 +182,14 @@ void main() {
 
   test('profile trim runs once across generated segments, including during a tween', () {
     BoxDecoration box(bool trim) => BoxDecoration(
-        border: BoxBorder(
-            sides: _side.copyWith(width: 2),
-            top: trim
-                ? _side.copyWith(width: 2, start: const StraightSideEnd(trim: 35), end: const StraightSideEnd(trim: 20))
-                : null,
-            profiles: const BoxBorderProfiles(top: ZigZagProfile(count: 4, depth: 8))));
+      border: BoxBorder(
+        sides: _side.copyWith(width: 2),
+        top: trim
+            ? _side.copyWith(width: 2, start: const StraightSideEnd(trim: 35), end: const StraightSideEnd(trim: 20))
+            : null,
+        profiles: const BoxBorderProfiles(top: ZigZagProfile(count: 4, depth: 8)),
+      ),
+    );
     final tween = DecorationTween(begin: box(false), end: box(true));
     for (final t in [.25, .5, .99, 1.0]) {
       final c = tween.lerp(t).buildContour(_bounds.size, null);
@@ -180,8 +203,11 @@ void main() {
           if ((d - 35 * t).abs() < .5 || (d - top + 20 * t).abs() < .5) {
             continue;
           }
-          expect(mask.contains(segment.pointAtDistance(s)), d > 35 * t && d < top - 20 * t,
-              reason: 'progress $t segment $i distance $d');
+          expect(
+            mask.contains(segment.pointAtDistance(s)),
+            d > 35 * t && d < top - 20 * t,
+            reason: 'progress $t segment $i distance $d',
+          );
         }
         origin += segment.length;
       }
@@ -211,11 +237,16 @@ void main() {
     final half = Side.lerp(a, b, .5);
     expect(half.start, const ZigZagSideEnd(trim: 5, depth: 2));
     expect(half.end, const ZigZagSideEnd(trim: 12, depth: 3, rounding: .5));
-    final points = Point.lerp([_point(_bounds.topCenter, marker: const SlashMarker(width: 1, overhang: 2))],
-        [_point(_bounds.topCenter, marker: const SlashMarker(width: 3, overhang: 4))], .5);
+    final points = Point.lerp(
+      [_point(_bounds.topCenter, marker: const SlashMarker(width: 1, overhang: 2))],
+      [_point(_bounds.topCenter, marker: const SlashMarker(width: 3, overhang: 4))],
+      .5,
+    );
     expect(points!.single.marker, const SlashMarker(width: 2, overhang: 3));
-    expect(const BoxBreak(axis: Axis.horizontal, ends: StraightSideEnd(trim: 8)),
-        const BoxBreak.horizontal(ends: StraightSideEnd(trim: 8)));
+    expect(
+      const BoxBreak(axis: Axis.horizontal, ends: StraightSideEnd(trim: 8)),
+      const BoxBreak.horizontal(ends: StraightSideEnd(trim: 8)),
+    );
   });
 
   test('invalid trim, depth, rounding and marker settings fail during preparation', () {

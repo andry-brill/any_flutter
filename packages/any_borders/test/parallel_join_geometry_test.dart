@@ -9,8 +9,12 @@ import 'corner_matrix_test.dart' show closePoint, contour;
 
 const size = Size(200, 100);
 const teal = Color(0xff2e685f), blue = Color(0xff57b7cf);
-TabDecoration tabWithBorder(double alignment, {Corner corner = const RoundedCorner(radius: 30)}) =>
-    TabDecoration(border: BoxBorder(corners: corner, sides: Side(width: 8, align: alignment, color: teal)));
+TabDecoration tabWithBorder(double alignment, {Corner corner = const RoundedCorner(radius: 30)}) => TabDecoration(
+  border: BoxBorder(
+    corners: corner,
+    sides: Side(width: 8, align: alignment, color: teal),
+  ),
+);
 
 // A slit in a rectangle leaves two straight rails on either side of its tip.
 // The outer outline encloses the slit; the inset opens it into a visible cut.
@@ -29,23 +33,16 @@ class _Slit extends Decoration {
 
   @override
   List<Point> buildPoints(Rect bounds, TextDirection? direction, Border border, List<double> sideOffsets) => [
-        for (final (i, vertex) in slitVertices.indexed)
-          i == 2
-              ? point(vertex, border: border, side: border.sides)
-              : Point(point: vertex, shape: const RoundedCorner(), side: border.sides)
-      ];
+    for (final (i, vertex) in slitVertices.indexed)
+      i == 2
+          ? point(vertex, border: border, side: border.sides)
+          : Point(point: vertex, shape: const RoundedCorner(), side: border.sides),
+  ];
 }
 
 void main() {
   test('a straight join across the closing edge rounds in either winding', () {
-    const vertices = [
-      Offset(30, 0),
-      Offset(70, 0),
-      Offset(100, 0),
-      Offset(100, 60),
-      Offset(0, 60),
-      Offset.zero,
-    ];
+    const vertices = [Offset(30, 0), Offset(70, 0), Offset(100, 0), Offset(100, 60), Offset(0, 60), Offset.zero];
     const inset = Side(width: 12, color: teal);
     const outset = Side(width: 20, align: Side.alignOutside, color: blue);
     const sides = [inset, outset, outset, inset, outset, outset];
@@ -54,9 +51,10 @@ void main() {
       final c = contour([
         for (final i in reversed ? [0, 5, 4, 3, 2, 1] : [0, 1, 2, 3, 4, 5])
           Point(
-              point: rotate(vertices[i]),
-              shape: const RoundedCorner(radius: 12),
-              side: sides[reversed ? (i - 1) % vertices.length : i])
+            point: rotate(vertices[i]),
+            shape: const RoundedCorner(radius: 12),
+            side: sides[reversed ? (i - 1) % vertices.length : i],
+          ),
       ]);
       final paints = c.regions(backgroundMerge: false).regions;
       for (final (band, y) in [(c.outerCorners, -10.0), (c.innerCorners, 6.0)]) {
@@ -92,9 +90,10 @@ void main() {
           final c = contour([
             for (final i in reversed ? [0, 5, 4, 3, 2, 1] : [0, 1, 2, 3, 4, 5])
               Point(
-                  point: rotate(tab[i].point),
-                  shape: i == 0 ? style : tab[i].shape,
-                  side: sides[reversed ? (i - 1) % tab.length : i])
+                point: rotate(tab[i].point),
+                shape: i == 0 ? style : tab[i].shape,
+                side: sides[reversed ? (i - 1) % tab.length : i],
+              ),
           ]);
           final cap = c.outerCorners.first;
           final center = Offset(-30, 100 + (14 - width / 2) / 2);
@@ -148,15 +147,17 @@ void main() {
     const bevel = BevelCorner(radius: 30), inverse = InverseRoundedCorner(radius: 30);
     const rounded = RoundedCorner(radius: 30);
     const tab = TabDecoration(
-        border: BoxBorder(
-            corners: rounded,
-            bottomLeft: bevel,
-            bottomRight: inverse,
-            outerCorners: inverse,
-            outerBottomRight: bevel,
-            innerCorners: bevel,
-            innerBottomLeft: rounded,
-            sides: Side(width: 8, align: Side.alignCenter)));
+      border: BoxBorder(
+        corners: rounded,
+        bottomLeft: bevel,
+        bottomRight: inverse,
+        outerCorners: inverse,
+        outerBottomRight: bevel,
+        innerCorners: bevel,
+        innerBottomLeft: rounded,
+        sides: Side(width: 8, align: Side.alignCenter),
+      ),
+    );
     final c = tab.buildContour(size, null);
     final points = tab.points(Offset.zero & size, null);
     for (final (i, shape, outer, inner) in [(0, bevel, inverse, rounded), (5, inverse, bevel, bevel)]) {
@@ -197,10 +198,13 @@ void main() {
     test('a reversal morphs between live offset contacts (explicit end: $explicit)', () {
       const bevel = BevelCorner(), inverse = InverseRoundedCorner();
       const a = _Slit(Border(corners: bevel, sides: Side(width: 8, align: -.5)));
-      final b = _Slit(Border(
+      final b = _Slit(
+        Border(
           corners: explicit ? bevel : inverse,
           innerCorners: explicit ? inverse : null,
-          sides: const Side(width: 20, align: .5)));
+          sides: const Side(width: 20, align: .5),
+        ),
+      );
       final tween = DecorationTween(begin: a, end: b);
       for (final t in [0.0, .25, .4999, .5, .5001, .8, 1.0]) {
         final c = tween.lerp(t).buildContour(size, null);
@@ -222,7 +226,7 @@ void main() {
   for (final (name, alignment) in [
     ('inside', Side.alignInside),
     ('middle', Side.alignCenter),
-    ('outside', Side.alignOutside)
+    ('outside', Side.alignOutside),
   ]) {
     test('tab $name wraps the tips and trims the inset at the baseline', () {
       final c = tabWithBorder(alignment).buildContour(size, null);
@@ -260,20 +264,21 @@ void main() {
   for (final style in [
     const RoundedCorner(radius: 30),
     const BevelCorner(radius: 30),
-    const InverseRoundedCorner(radius: 30)
+    const InverseRoundedCorner(radius: 30),
   ]) {
     test('${style.runtimeType} reversing feet partition side paints and discard folded inner loops', () {
       for (final align in [-1.0, 0.0, 1.0]) {
         for (final explicit in [false, true]) {
           final side = Side(width: 8, align: align, color: teal);
           final tab = TabDecoration(
-              border: BoxBorder(
-            sides: side,
-            bottom: side.copyWith(color: blue),
-            corners: style,
-            innerCorners: explicit ? style.copyWith(p: 26, n: 26) : null,
-            outerCorners: explicit ? style.copyWith(p: 32, n: 32) : null,
-          ));
+            border: BoxBorder(
+              sides: side,
+              bottom: side.copyWith(color: blue),
+              corners: style,
+              innerCorners: explicit ? style.copyWith(p: 26, n: 26) : null,
+              outerCorners: explicit ? style.copyWith(p: 32, n: 32) : null,
+            ),
+          );
           final c = tab.buildContour(size, null),
               outer = c.pathFor(ShapeBase.outerBorder),
               inner = c.pathFor(ShapeBase.innerBorder),
@@ -282,8 +287,11 @@ void main() {
           for (var x = -39.3143; x < 240; x += 2.37) {
             for (var y = 62.27; y < 110; y += 1.53) {
               final p = Offset(x, y);
-              expect(paints.where((r) => r.$2.contains(p)).length, outer.contains(p) && !inner.contains(p) ? 1 : 0,
-                  reason: 'align=$align explicit=$explicit point=$p');
+              expect(
+                paints.where((r) => r.$2.contains(p)).length,
+                outer.contains(p) && !inner.contains(p) ? 1 : 0,
+                reason: 'align=$align explicit=$explicit point=$p',
+              );
             }
           }
         }

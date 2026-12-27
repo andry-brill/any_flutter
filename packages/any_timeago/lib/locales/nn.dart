@@ -3,12 +3,7 @@ import 'package:flutter/widgets.dart';
 
 const LocaleConfig locale = LocaleConfig(
   locale: Locale.fromSubtags(languageCode: 'nn'),
-  formats: TimeAgoFormatSet(
-    long: _long,
-    short: _short,
-    narrow: _narrow,
-    mini: null,
-  ),
+  formats: TimeAgoFormatSet(long: _long, short: _short, narrow: _narrow, mini: null),
   calendar: TimeAgoCalendarLabels(
     yesterday: 'i går',
     today: 'i dag',
@@ -16,11 +11,7 @@ const LocaleConfig locale = LocaleConfig(
     dateTime: '{1} kl. {0}',
     relativeDateTime: '{1} kl. {0}',
   ),
-  now: TimeAgoNowLabels(
-    past: 'for 1 sekund sidan',
-    current: 'no',
-    future: 'om 1 sekund',
-  ),
+  now: TimeAgoNowLabels(past: 'for 1 sekund sidan', current: 'no', future: 'om 1 sekund'),
   functions: IntlTimeAgoLocaleFunctions(_localeName),
 );
 
@@ -29,26 +20,36 @@ const _localeName = 'nn';
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels(
-        current: 'no',
-        past: TimeAgoPluralLabels.same('for {0} sekund sidan'),
-        future: TimeAgoPluralLabels(one: 'om {0} sekund', other: 'om {0} sekund')),
+      current: 'no',
+      past: TimeAgoPluralLabels.same('for {0} sekund sidan'),
+      future: TimeAgoPluralLabels(one: 'om {0} sekund', other: 'om {0} sekund'),
+    ),
     minute: TimeAgoRelativeUnitLabels.same(
-        current: 'dette minuttet', past: 'for {0} minutt sidan', future: 'om {0} minutt'),
+      current: 'dette minuttet',
+      past: 'for {0} minutt sidan',
+      future: 'om {0} minutt',
+    ),
     hour: TimeAgoRelativeUnitLabels(
-        current: 'denne timen',
-        past: TimeAgoPluralLabels(one: 'for {0} time sidan', other: 'for {0} timar sidan'),
-        future: TimeAgoPluralLabels(one: 'om {0} time', other: 'om {0} timar')),
+      current: 'denne timen',
+      past: TimeAgoPluralLabels(one: 'for {0} time sidan', other: 'for {0} timar sidan'),
+      future: TimeAgoPluralLabels(one: 'om {0} time', other: 'om {0} timar'),
+    ),
     day: TimeAgoRelativeUnitLabels.same(current: 'i dag', past: 'for {0} døgn sidan', future: 'om {0} døgn'),
     week: TimeAgoRelativeUnitLabels(
-        current: 'denne veka',
-        past: TimeAgoPluralLabels(one: 'for {0} veke sidan', other: 'for {0} veker sidan'),
-        future: TimeAgoPluralLabels(one: 'om {0} veke', other: 'om {0} veker')),
+      current: 'denne veka',
+      past: TimeAgoPluralLabels(one: 'for {0} veke sidan', other: 'for {0} veker sidan'),
+      future: TimeAgoPluralLabels(one: 'om {0} veke', other: 'om {0} veker'),
+    ),
     month: TimeAgoRelativeUnitLabels(
-        current: 'denne månaden',
-        past: TimeAgoPluralLabels(one: 'for {0} månad sidan', other: 'for {0} månadar sidan'),
-        future: TimeAgoPluralLabels(one: 'om {0} månad', other: 'om {0} månadar')),
+      current: 'denne månaden',
+      past: TimeAgoPluralLabels(one: 'for {0} månad sidan', other: 'for {0} månadar sidan'),
+      future: TimeAgoPluralLabels(one: 'om {0} månad', other: 'om {0} månadar'),
+    ),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'dette kvartalet', past: 'for {0} kvartal sidan', future: 'om {0} kvartal'),
+      current: 'dette kvartalet',
+      past: 'for {0} kvartal sidan',
+      future: 'om {0} kvartal',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'i år', past: 'for {0} år sidan', future: 'om {0} år'),
   ),
   units: TimeAgoUnitLabels(
@@ -61,16 +62,8 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} kvartal'),
     year: TimeAgoPluralLabels.same('{0} år'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: 'for {0} sidan',
-    future: 'om {0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: 'for {0} sidan', future: 'om {0}'),
 );
 
 const _short = TimeAgoFormatLabels(
@@ -94,24 +87,17 @@ const _short = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} kv.'),
     year: TimeAgoPluralLabels.same('{0} år'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: 'for {0} sidan',
-    future: 'om {0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: 'for {0} sidan', future: 'om {0}'),
 );
 
 const _narrow = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels(
-        current: 'no',
-        past: TimeAgoPluralLabels(one: '–{0} s', other: '–{0} s'),
-        future: TimeAgoPluralLabels.same('+{0} s')),
+      current: 'no',
+      past: TimeAgoPluralLabels(one: '–{0} s', other: '–{0} s'),
+      future: TimeAgoPluralLabels.same('+{0} s'),
+    ),
     minute: TimeAgoRelativeUnitLabels.same(current: 'dette minuttet', past: '–{0} min', future: '+{0} min'),
     hour: TimeAgoRelativeUnitLabels.same(current: 'denne timen', past: '–{0} t', future: '+{0} t'),
     day: TimeAgoRelativeUnitLabels.same(current: 'i dag', past: '–{0} d.', future: '+{0} d.'),
@@ -130,14 +116,6 @@ const _narrow = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} kv.'),
     year: TimeAgoPluralLabels.same('{0} år'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '–{0}',
-    future: '+{0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '–{0}', future: '+{0}'),
 );

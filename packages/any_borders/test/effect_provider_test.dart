@@ -35,8 +35,11 @@ class _Diamond extends Marker {
   }
 
   @override
-  _Diamond lerpTo(covariant _Diamond other, double t) => _Diamond(lerpDouble(radius, other.radius, t)!,
-      fill: lerpFill(other, t), overhang: lerpDouble(overhang, other.overhang, t)!);
+  _Diamond lerpTo(covariant _Diamond other, double t) => _Diamond(
+    lerpDouble(radius, other.radius, t)!,
+    fill: lerpFill(other, t),
+    overhang: lerpDouble(overhang, other.overhang, t)!,
+  );
 
   @override
   Path buildPath(SideFrame f) =>
@@ -47,16 +50,18 @@ const _ink = Side(color: Color(0xff112233), width: 10, align: 0);
 const _size = Size(160, 100);
 
 Regions _regions(SideEnd end, {Marker? marker, Dash? dash}) => BoxDecoration(
-        enableCache: false,
-        border: BoxBorder(sides: _ink.copyWith(dash: dash), breaks: [BoxBreak.vertical(ends: end, marker: marker)]))
-    .buildContour(_size, null)
-    .regions(backgroundMerge: false);
+  enableCache: false,
+  border: BoxBorder(
+    sides: _ink.copyWith(dash: dash),
+    breaks: [BoxBreak.vertical(ends: end, marker: marker)],
+  ),
+).buildContour(_size, null).regions(backgroundMerge: false);
 
 void main() {
   test('a third-party end can reproduce slanted cuts, including round dash subtraction', () {
     for (final dash in [
       null,
-      const Dash(pattern: [130, 10], resizing: {}, flow: DashFlow.restartPerSide, cap: DashCap.round)
+      const Dash(pattern: [130, 10], resizing: {}, flow: DashFlow.restartPerSide, cap: DashCap.round),
     ]) {
       final frames = <SideFrame>[];
       final custom = _regions(_OffsetEnd(frames, trim: 12), dash: dash).regions.single.$2;
@@ -127,10 +132,13 @@ void main() {
     for (final flip in [false, true]) {
       final marker = SlashMarker(flip: flip);
       final box = BoxDecoration(
-        border: BoxBorder(sides: _ink, breaks: [
-          BoxBreak.vertical(ends: cut, marker: marker),
-          BoxBreak.horizontal(ends: cut, marker: marker),
-        ]),
+        border: BoxBorder(
+          sides: _ink,
+          breaks: [
+            BoxBreak.vertical(ends: cut, marker: marker),
+            BoxBreak.horizontal(ends: cut, marker: marker),
+          ],
+        ),
       );
       final overlays = box.buildContour(_size, null).regions(backgroundMerge: false).overlays;
       expect(overlays, hasLength(4));

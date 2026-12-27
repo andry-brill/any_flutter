@@ -76,14 +76,7 @@ void main() {
     ];
     for (final (locale, expected) in cases) {
       for (final format in TimeAgoFormat.values) {
-        expect(
-          durationAgo(
-            const Duration(minutes: 2),
-            locale: locale,
-            format: format,
-          ),
-          expected[format],
-        );
+        expect(durationAgo(const Duration(minutes: 2), locale: locale, format: format), expected[format]);
       }
     }
   });
@@ -120,14 +113,7 @@ void main() {
     ];
     for (final (locale, expected) in cases) {
       for (final format in TimeAgoFormat.values) {
-        expect(
-          durationAgoMulti(
-            const Duration(days: 31),
-            locale: locale,
-            format: format,
-          ),
-          expected[format],
-        );
+        expect(durationAgoMulti(const Duration(days: 31), locale: locale, format: format), expected[format]);
       }
     }
   });
@@ -140,47 +126,20 @@ void main() {
     expect(en.locale.supportsFormat(TimeAgoFormat.mini), isTrue);
     expect(it.locale.supportsFormat(TimeAgoFormat.mini), isFalse);
     expect(nb.locale.supportsFormat(TimeAgoFormat.mini), isFalse);
-    expect(
-      es.locale.labelsFor(TimeAgoFormat.narrow),
-      same(es.locale.short),
-    );
+    expect(es.locale.labelsFor(TimeAgoFormat.narrow), same(es.locale.short));
 
     expect(
-      durationAgo(
-        const Duration(minutes: 2),
-        locale: nb.locale,
-        format: TimeAgoFormat.mini,
-        directional: true,
-      ),
+      durationAgo(const Duration(minutes: 2), locale: nb.locale, format: TimeAgoFormat.mini, directional: true),
       '-2 min',
     );
-    expect(
-      durationAgo(
-        const Duration(minutes: 2),
-        locale: nb.locale,
-        format: TimeAgoFormat.mini,
-      ),
-      '2 min',
-    );
+    expect(durationAgo(const Duration(minutes: 2), locale: nb.locale, format: TimeAgoFormat.mini), '2 min');
   });
 
   test('generated mini labels come from the dedicated mini source', () {
     expect(de.locale.supportsFormat(TimeAgoFormat.mini), isTrue);
+    expect(durationAgo(const Duration(minutes: 2), locale: de.locale, format: TimeAgoFormat.mini), '2 m');
     expect(
-      durationAgo(
-        const Duration(minutes: 2),
-        locale: de.locale,
-        format: TimeAgoFormat.mini,
-      ),
-      '2 m',
-    );
-    expect(
-      durationAgo(
-        const Duration(minutes: 2),
-        locale: de.locale,
-        format: TimeAgoFormat.mini,
-        directional: true,
-      ),
+      durationAgo(const Duration(minutes: 2), locale: de.locale, format: TimeAgoFormat.mini, directional: true),
       'vor 2 m',
     );
     expect(
@@ -228,7 +187,8 @@ void main() {
           expect(
             miniPattern.runes.length,
             lessThanOrEqualTo(narrowPattern.runes.length),
-            reason: '${locale.locale} $unit $category: '
+            reason:
+                '${locale.locale} $unit $category: '
                 '$miniPattern is longer than $narrowPattern',
           );
         }
@@ -237,20 +197,12 @@ void main() {
   });
 
   test('identical resolved narrow and mini unit sets are shared', () {
-    const exactNarrowLocales = <LocaleConfig>[
-      en.locale,
-      fr.locale,
-      sv.locale,
-    ];
+    const exactNarrowLocales = <LocaleConfig>[en.locale, fr.locale, sv.locale];
     for (final locale in exactNarrowLocales) {
       expect(locale.mini!.units, same(locale.narrow!.units));
     }
 
-    const shortFallbackLocales = <LocaleConfig>[
-      es.locale,
-      ko.locale,
-      zh.locale,
-    ];
+    const shortFallbackLocales = <LocaleConfig>[es.locale, ko.locale, zh.locale];
     for (final locale in shortFallbackLocales) {
       expect(locale.mini!.units, same(locale.short.units));
     }
@@ -286,29 +238,10 @@ void main() {
   });
 
   test('narrow preserves signs directionally and strips them directionlessly', () {
+    expect(durationAgo(const Duration(minutes: 2), locale: ru.locale, format: TimeAgoFormat.narrow), '-2 мин');
+    expect(durationAgo(const Duration(minutes: -2), locale: ru.locale, format: TimeAgoFormat.narrow), '+2 мин');
     expect(
-      durationAgo(
-        const Duration(minutes: 2),
-        locale: ru.locale,
-        format: TimeAgoFormat.narrow,
-      ),
-      '-2 мин',
-    );
-    expect(
-      durationAgo(
-        const Duration(minutes: -2),
-        locale: ru.locale,
-        format: TimeAgoFormat.narrow,
-      ),
-      '+2 мин',
-    );
-    expect(
-      durationAgo(
-        const Duration(minutes: 2),
-        locale: ru.locale,
-        format: TimeAgoFormat.narrow,
-        directional: false,
-      ),
+      durationAgo(const Duration(minutes: 2), locale: ru.locale, format: TimeAgoFormat.narrow, directional: false),
       '2 мин',
     );
   });
@@ -316,14 +249,7 @@ void main() {
   test('copyWith can remove dedicated mini labels', () {
     final withoutMini = en.locale.copyWith(clearMini: true);
     expect(withoutMini.supportsFormat(TimeAgoFormat.mini), isFalse);
-    expect(
-      durationAgo(
-        const Duration(minutes: 2),
-        locale: withoutMini,
-        format: TimeAgoFormat.mini,
-      ),
-      '2m',
-    );
+    expect(durationAgo(const Duration(minutes: 2), locale: withoutMini, format: TimeAgoFormat.mini), '2m');
   });
 
   test('deep copyWith keeps untouched locale strings', () {
@@ -333,64 +259,29 @@ void main() {
         cutoffResolver: _atLeastCutoffResolver,
         relative: en.locale.long.relative.copyWith(
           minute: en.locale.long.relative.minute.copyWith(
-            past: en.locale.long.relative.minute.past.copyWith(
-              other: '{0} custom minutes ago',
-            ),
+            past: en.locale.long.relative.minute.past.copyWith(other: '{0} custom minutes ago'),
           ),
         ),
       ),
       narrow: en.locale.narrow!.copyWith(
         relative: en.locale.narrow!.relative.copyWith(
           minute: en.locale.narrow!.relative.minute.copyWith(
-            past: en.locale.narrow!.relative.minute.past.copyWith(
-              other: '{0}xm ago',
-            ),
+            past: en.locale.narrow!.relative.minute.past.copyWith(other: '{0}xm ago'),
           ),
         ),
       ),
     );
 
-    expect(
-      durationAgo(const Duration(seconds: 1), locale: customized),
-      'a blink ago',
-    );
-    expect(
-      durationAgo(const Duration(minutes: 2), locale: customized),
-      '2 custom minutes ago',
-    );
-    expect(
-      durationAgo(const Duration(hours: 2), locale: customized),
-      '2 hours ago',
-    );
-    expect(
-      durationAgo(
-        const Duration(minutes: 2),
-        locale: customized,
-        format: TimeAgoFormat.narrow,
-      ),
-      '2xm ago',
-    );
+    expect(durationAgo(const Duration(seconds: 1), locale: customized), 'a blink ago');
+    expect(durationAgo(const Duration(minutes: 2), locale: customized), '2 custom minutes ago');
+    expect(durationAgo(const Duration(hours: 2), locale: customized), '2 hours ago');
+    expect(durationAgo(const Duration(minutes: 2), locale: customized, format: TimeAgoFormat.narrow), '2xm ago');
     expect(en.locale.now.past, 'just now');
-    expect(
-      customized.long.cutoffResolver(1),
-      (
-        plural: TimeAgoPluralCategory.many,
-        pattern: 'at least {0}',
-      ),
-    );
-    expect(
-      en.locale.long.cutoffResolver(1),
-      (
-        plural: TimeAgoPluralCategory.many,
-        pattern: '{0}+',
-      ),
-    );
+    expect(customized.long.cutoffResolver(1), (plural: TimeAgoPluralCategory.many, pattern: 'at least {0}'));
+    expect(en.locale.long.cutoffResolver(1), (plural: TimeAgoPluralCategory.many, pattern: '{0}+'));
   });
 }
 
 TimeAgoCutoffFormat _atLeastCutoffResolver(int amount) {
-  return (
-    plural: TimeAgoPluralCategory.many,
-    pattern: 'at least {0}',
-  );
+  return (plural: TimeAgoPluralCategory.many, pattern: 'at least {0}');
 }

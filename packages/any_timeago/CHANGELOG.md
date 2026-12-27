@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Raised the minimum Flutter SDK from 3.22.0 to 3.47.9 and Dart from 3.3.0 to 3.13.7.
+  Upgrade Flutter before updating this package, or keep a compatible earlier release.
 - Updated the example, package guide and repository links for the Any Flutter collection.
 
 ## 2.1.0

@@ -9,8 +9,14 @@ abstract class Utils {
   static T pickLerp<T>(T a, T b, double t) => t < 0.5 ? a : b;
 
   /// Move the box's straight edges before assigning corner descriptors.
-  static Rect displaceBox(Rect bounds, double offset,
-      {required double top, required double right, required double bottom, required double left}) {
+  static Rect displaceBox(
+    Rect bounds,
+    double offset, {
+    required double top,
+    required double right,
+    required double bottom,
+    required double left,
+  }) {
     final t = offset + top, r = offset + right;
     final b = offset + bottom, l = offset + left;
     if (!t.isFinite || !r.isFinite || !b.isFinite || !l.isFinite) {

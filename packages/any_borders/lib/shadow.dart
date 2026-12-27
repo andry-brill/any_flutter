@@ -64,18 +64,8 @@ class Shadow with MFill {
   }
 
   @override
-  int get hashCode => Object.hash(
-        color,
-        gradient,
-        image,
-        blendMode,
-        blurRadius,
-        offset,
-        spreadRadius,
-        style,
-        isAntiAlias,
-        offsetClip,
-      );
+  int get hashCode =>
+      Object.hash(color, gradient, image, blendMode, blurRadius, offset, spreadRadius, style, isAntiAlias, offsetClip);
 
   void paint(
     Canvas canvas,
@@ -93,19 +83,10 @@ class Shadow with MFill {
 
     final imagePainter = painterOf(this);
     if (imagePainter != null) {
-      _paintImageShadow(
-        canvas: canvas,
-        geometry: geometry,
-        configuration: configuration,
-        imagePainter: imagePainter,
-      );
+      _paintImageShadow(canvas: canvas, geometry: geometry, configuration: configuration, imagePainter: imagePainter);
     }
 
-    _paintBaseShadow(
-      canvas: canvas,
-      geometry: geometry,
-      configuration: configuration,
-    );
+    _paintBaseShadow(canvas: canvas, geometry: geometry, configuration: configuration);
   }
 
   void _paintBaseShadow({
@@ -115,22 +96,14 @@ class Shadow with MFill {
   }) {
     switch (style) {
       case BlurStyle.normal:
-        final paint = _createConfiguredBasePaint(
-          geometry.outerSourcePath,
-          configuration,
-          blurStyle: BlurStyle.normal,
-        );
+        final paint = _createConfiguredBasePaint(geometry.outerSourcePath, configuration, blurStyle: BlurStyle.normal);
         if (paint == null) return;
 
         canvas.drawPath(geometry.outerSourcePath, paint);
         break;
 
       case BlurStyle.inner:
-        final paint = _createConfiguredBasePaint(
-          geometry.innerHolePath,
-          configuration,
-          blurStyle: BlurStyle.normal,
-        );
+        final paint = _createConfiguredBasePaint(geometry.innerHolePath, configuration, blurStyle: BlurStyle.normal);
         if (paint == null) return;
 
         _paintInnerShadow(
@@ -145,11 +118,7 @@ class Shadow with MFill {
         break;
 
       case BlurStyle.outer:
-        final paint = _createConfiguredBasePaint(
-          geometry.outerSourcePath,
-          configuration,
-          blurStyle: BlurStyle.normal,
-        );
+        final paint = _createConfiguredBasePaint(geometry.outerSourcePath, configuration, blurStyle: BlurStyle.normal);
         if (paint == null) return;
 
         _paintOuterShadow(
@@ -166,10 +135,7 @@ class Shadow with MFill {
         break;
 
       case BlurStyle.solid:
-        final fillPaint = _createConfiguredBasePaint(
-          geometry.solidFillPath,
-          configuration,
-        );
+        final fillPaint = _createConfiguredBasePaint(geometry.solidFillPath, configuration);
         final blurPaint = _createConfiguredBasePaint(
           geometry.outerSourcePath,
           configuration,
@@ -206,11 +172,7 @@ class Shadow with MFill {
 
     final blurPaint = Paint()..isAntiAlias = isAntiAlias;
     if (blurSigma > 0.0) {
-      blurPaint.imageFilter = ui.ImageFilter.blur(
-        sigmaX: blurSigma,
-        sigmaY: blurSigma,
-        tileMode: TileMode.decal,
-      );
+      blurPaint.imageFilter = ui.ImageFilter.blur(sigmaX: blurSigma, sigmaY: blurSigma, tileMode: TileMode.decal);
     }
 
     void paintOuterImage() {
@@ -321,11 +283,7 @@ class Shadow with MFill {
       ..color = const Color(0xFFFFFFFF);
   }
 
-  Paint? _createConfiguredBasePaint(
-    Path referencePath,
-    ImageConfiguration configuration, {
-    BlurStyle? blurStyle,
-  }) {
+  Paint? _createConfiguredBasePaint(Path referencePath, ImageConfiguration configuration, {BlurStyle? blurStyle}) {
     final paint = createBasePaint(referencePath, configuration);
     if (paint == null) return null;
 
@@ -362,10 +320,7 @@ class Shadow with MFill {
       paintShadowSource();
     }
 
-    canvas.saveLayer(
-      layerBounds,
-      Paint()..blendMode = BlendMode.dstOut,
-    );
+    canvas.saveLayer(layerBounds, Paint()..blendMode = BlendMode.dstOut);
     paintCutout();
     canvas.restore();
 
@@ -403,12 +358,7 @@ class Shadow with MFill {
     required Path path,
     required ImageConfiguration configuration,
   }) {
-    imagePainter.paint(
-      canvas,
-      bounds,
-      path,
-      configuration,
-    );
+    imagePainter.paint(canvas, bounds, path, configuration);
   }
 
   static Shadow lerp(Shadow a, Shadow b, double t) {
@@ -426,11 +376,7 @@ class Shadow with MFill {
     );
   }
 
-  static List<Shadow> lerpList(
-    List<Shadow> a,
-    List<Shadow> b,
-    double t,
-  ) {
+  static List<Shadow> lerpList(List<Shadow> a, List<Shadow> b, double t) {
     final count = math.max(a.length, b.length);
     return List<Shadow>.generate(count, (index) {
       if (index >= a.length) return b[index];
@@ -481,15 +427,15 @@ class _LazyShadowGeometry {
 
   // Positive spread for inner means "more shadow inward",
   // so the inner hole becomes smaller.
-  late final Path innerSpreadPath = _buildScaledPath(Offset(
-    -spreadRadius.dx,
-    -spreadRadius.dy,
-  ));
+  late final Path innerSpreadPath = _buildScaledPath(Offset(-spreadRadius.dx, -spreadRadius.dy));
 
   // The shadow itself is always offset. Only clip/cutout depends on offsetClip.
   late final Path innerHolePath = _shiftIfNeeded(innerSpreadPath);
 
-  late final Rect innerLayerBounds = innerClipPath.getBounds().expandToInclude(innerHolePath.getBounds()).inflate(
+  late final Rect innerLayerBounds = innerClipPath
+      .getBounds()
+      .expandToInclude(innerHolePath.getBounds())
+      .inflate(
         math.max(
           1.0,
           blurRadius * 3.0 + offset.distance + math.max(spreadRadius.dx.abs(), spreadRadius.dy.abs()) + 1.0,

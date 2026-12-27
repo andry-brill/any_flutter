@@ -24,7 +24,14 @@ class CornerFitContext {
   final ResolvedCorner? reference;
   final double previousDistance, nextDistance;
   const CornerFitContext._(
-      this.settings, this.frame, this.previous, this.next, this.reference, this.previousDistance, this.nextDistance);
+    this.settings,
+    this.frame,
+    this.previous,
+    this.next,
+    this.reference,
+    this.previousDistance,
+    this.nextDistance,
+  );
 
   Offset previousPoint(double s) => previous._point(previous.length - s);
   Offset nextPoint(double s) => next._point(s);

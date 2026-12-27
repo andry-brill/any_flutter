@@ -3,12 +3,7 @@ import 'package:flutter/widgets.dart';
 
 const LocaleConfig locale = LocaleConfig(
   locale: Locale.fromSubtags(languageCode: 'ig'),
-  formats: TimeAgoFormatSet(
-    long: _long,
-    short: _short,
-    narrow: _narrow,
-    mini: null,
-  ),
+  formats: TimeAgoFormatSet(long: _long, short: _short, narrow: _narrow, mini: null),
   calendar: TimeAgoCalendarLabels(
     yesterday: 'Ụnyaahụ',
     today: 'Taa',
@@ -16,11 +11,7 @@ const LocaleConfig locale = LocaleConfig(
     dateTime: '{1} na {0}',
     relativeDateTime: '{1} na {0}',
   ),
-  now: TimeAgoNowLabels(
-    past: '-1 s',
-    current: 'ụgbụa',
-    future: '+1 s',
-  ),
+  now: TimeAgoNowLabels(past: '-1 s', current: 'ụgbụa', future: '+1 s'),
   functions: IntlTimeAgoLocaleFunctions(_localeName),
 );
 
@@ -35,7 +26,10 @@ const _long = TimeAgoFormatLabels(
     week: TimeAgoRelativeUnitLabels.same(current: 'Izu a', past: '-{0} w', future: '+{0} w'),
     month: TimeAgoRelativeUnitLabels.same(current: 'Ọnwa a', past: '-{0} m', future: '+{0} m'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'nkejị keanọ a', past: 'Nkejị keanọ {0} gara aga', future: 'Nkejị keanọ {0}'),
+      current: 'nkejị keanọ a',
+      past: 'Nkejị keanọ {0} gara aga',
+      future: 'Nkejị keanọ {0}',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'Afọ a', past: '-{0} y', future: '+{0} y'),
   ),
   units: TimeAgoUnitLabels(
@@ -48,16 +42,8 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('Nkejị keanọ {0} gara aga'),
     year: TimeAgoPluralLabels.same('{0} y'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '-{0}',
-    future: '+{0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '-{0}', future: '+{0}'),
 );
 
 const _short = TimeAgoFormatLabels(
@@ -69,7 +55,10 @@ const _short = TimeAgoFormatLabels(
     week: TimeAgoRelativeUnitLabels.same(current: 'Izu a', past: '-{0} w', future: '+{0} w'),
     month: TimeAgoRelativeUnitLabels.same(current: 'Ọnwa a', past: '-{0} m', future: '+{0} m'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'nkejị keanọ a', past: 'Nkejị keanọ {0} gara aga', future: 'Nkejị keanọ {0}'),
+      current: 'nkejị keanọ a',
+      past: 'Nkejị keanọ {0} gara aga',
+      future: 'Nkejị keanọ {0}',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'Afọ a', past: '-{0} y', future: '+{0} y'),
   ),
   units: TimeAgoUnitLabels(
@@ -82,16 +71,8 @@ const _short = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('Nkejị keanọ {0} gara aga'),
     year: TimeAgoPluralLabels.same('{0} y'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '-{0}',
-    future: '+{0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '-{0}', future: '+{0}'),
 );
 
 const _narrow = TimeAgoFormatLabels(
@@ -103,7 +84,10 @@ const _narrow = TimeAgoFormatLabels(
     week: TimeAgoRelativeUnitLabels.same(current: 'Izu a', past: '-{0} w', future: '+{0} w'),
     month: TimeAgoRelativeUnitLabels.same(current: 'Ọnwa a', past: '-{0} m', future: '+{0} m'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'nkejị keanọ a', past: 'Nkejị keanọ {0} gara aga', future: 'Nkejị keanọ {0}'),
+      current: 'nkejị keanọ a',
+      past: 'Nkejị keanọ {0} gara aga',
+      future: 'Nkejị keanọ {0}',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'Afọ a', past: 'Afọ {0} gara aga', future: '+{0} y'),
   ),
   units: TimeAgoUnitLabels(
@@ -116,14 +100,6 @@ const _narrow = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('Nkejị keanọ {0} gara aga'),
     year: TimeAgoPluralLabels.same('Afọ {0} gara aga'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '-{0}',
-    future: '+{0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '-{0}', future: '+{0}'),
 );

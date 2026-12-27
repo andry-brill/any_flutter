@@ -3,12 +3,7 @@ import 'package:flutter/widgets.dart';
 
 const LocaleConfig locale = LocaleConfig(
   locale: Locale.fromSubtags(languageCode: 'hy'),
-  formats: TimeAgoFormatSet(
-    long: _long,
-    short: _short,
-    narrow: _narrow,
-    mini: null,
-  ),
+  formats: TimeAgoFormatSet(long: _long, short: _short, narrow: _narrow, mini: null),
   calendar: TimeAgoCalendarLabels(
     yesterday: 'երեկ',
     today: 'այսօր',
@@ -16,11 +11,7 @@ const LocaleConfig locale = LocaleConfig(
     dateTime: '{1}, {0}',
     relativeDateTime: '{1}, {0}',
   ),
-  now: TimeAgoNowLabels(
-    past: '1 վայրկյան առաջ',
-    current: 'հիմա',
-    future: '1 վայրկյանից',
-  ),
+  now: TimeAgoNowLabels(past: '1 վայրկյան առաջ', current: 'հիմա', future: '1 վայրկյանից'),
   functions: IntlTimeAgoLocaleFunctions(_localeName),
 );
 
@@ -34,8 +25,11 @@ const _long = TimeAgoFormatLabels(
     day: TimeAgoRelativeUnitLabels.same(current: 'այսօր', past: '{0} օր առաջ', future: '{0} օրից'),
     week: TimeAgoRelativeUnitLabels.same(current: 'այս շաբաթ', past: '{0} շաբաթ առաջ', future: '{0} շաբաթից'),
     month: TimeAgoRelativeUnitLabels.same(current: 'այս ամիս', past: '{0} ամիս առաջ', future: '{0} ամսից'),
-    quarter:
-        TimeAgoRelativeUnitLabels.same(current: 'այս եռամսյակ', past: '{0} եռամսյակ առաջ', future: '{0} եռամսյակից'),
+    quarter: TimeAgoRelativeUnitLabels.same(
+      current: 'այս եռամսյակ',
+      past: '{0} եռամսյակ առաջ',
+      future: '{0} եռամսյակից',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'այս տարի', past: '{0} տարի առաջ', future: '{0} տարուց'),
   ),
   units: TimeAgoUnitLabels(
@@ -48,16 +42,8 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} եռամսյակ'),
     year: TimeAgoPluralLabels.same('{0} տար'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} առաջ',
-    future: '{0}ից',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} առաջ', future: '{0}ից'),
 );
 
 const _short = TimeAgoFormatLabels(
@@ -81,16 +67,8 @@ const _short = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} եռմս'),
     year: TimeAgoPluralLabels.same('{0} տ'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} առաջ',
-    future: '{0}-ից',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} առաջ', future: '{0}-ից'),
 );
 
 const _narrow = TimeAgoFormatLabels(
@@ -114,14 +92,6 @@ const _narrow = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} եռմս'),
     year: TimeAgoPluralLabels.same('{0} տ'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} առաջ',
-    future: '{0}-ից',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} առաջ', future: '{0}-ից'),
 );

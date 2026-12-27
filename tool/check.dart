@@ -29,7 +29,6 @@ Future<void> main(List<String> args) async {
   if (args.length == 1 && args.single == '--matrix') {
     print('packages=${jsonEncode(packages.map((p) => p.matrix).toList())}');
     print('web=${jsonEncode(webPackages)}');
-    print('dart=${Platform.version.split(' ').first}');
     return;
   }
   if (args.isEmpty) {
@@ -86,9 +85,11 @@ Future<void> format(String owner) async {
 Future<void> validate(Package p, {String root = '.', bool upgrade = false, bool release = false}) async {
   final dir = p.directory;
   final sdk = p.pure ? dart : flutter;
-  final get = upgrade ? 'upgrade' : 'get';
-  await run(dir, sdk, ['pub', get, if (!p.pure) '--no-example']);
-  if (!upgrade) await format(dir);
+  if (upgrade) {
+    await run(root, sdk, ['pub', 'upgrade']);
+  } else {
+    await format(dir);
+  }
   await run(dir, sdk, ['analyze', if (!p.pure) '--no-pub']);
   await run(dir, sdk, ['test', if (!p.pure) '--no-pub', '-r', 'expanded']);
   if (p.name == 'any_layout_engine') {
@@ -123,7 +124,6 @@ Future<void> validate(Package p, {String root = '.', bool upgrade = false, bool 
     ]);
   }
   for (final app in p.apps) {
-    await run(app, flutter, ['pub', get, if (!upgrade) '--enforce-lockfile']);
     if (!upgrade) await format(app);
     await run(app, flutter, ['analyze', '--no-pub']);
     if (Directory('$app/test').existsSync()) await run(app, flutter, ['test', '--no-pub', '-r', 'expanded']);
@@ -135,13 +135,21 @@ Future<void> validate(Package p, {String root = '.', bool upgrade = false, bool 
 Future<void> checkArchive(String directory, String sdk) =>
     run(directory, sdk, ['pub', 'publish', '--dry-run'], logArchive: true);
 
-/// Pub may rewrite app locks and generate build output. Copy working files,
-/// including staged additions and edits, without copying any repository state.
+/// Build a disposable workspace from current sources. Keep unrelated packages
+/// and root tooling out of the upgrade, and resolve hosted releases without
+/// the local engine or any example dependencies.
 Future<void> withPackageSources(
   Package package,
   Future<void> Function(String root, Package copy) check, {
   bool hosted = false,
 }) async {
+  final libraries = [
+    package,
+    if (!hosted && package.name == 'any_layout') ...[
+      Package('packages/any_layout_engine'),
+      Package('packages/any_text'),
+    ],
+  ];
   final files = await Process.run('git', [
     'ls-files',
     '-z',
@@ -150,14 +158,23 @@ Future<void> withPackageSources(
     '--',
     'analysis_options.yaml',
     'tool/consumer.dart',
-    package.directory,
-    if (!hosted && package.name == 'any_layout') ...['packages/any_layout_engine', 'packages/any_text'],
+    for (final library in libraries) library.directory,
   ], stdoutEncoding: utf8);
   if (files.exitCode != 0) throw StateError(files.stderr.toString());
   final temp = await Directory.systemTemp.createTemp(hosted ? 'any_release_' : 'any_upgrade_');
   try {
+    await File('${temp.path}/pubspec.yaml').writeAsString(
+      jsonEncode({
+        'name': 'any_flutter_validation',
+        'publish_to': 'none',
+        'environment': {'sdk': manifest('.')['environment']['sdk']},
+        'workspace': [
+          for (final library in libraries) ...[library.directory, if (!hosted) ...library.apps],
+        ],
+      }),
+    );
     for (final file in (files.stdout as String).split('\x00')) {
-      if (file.isEmpty || (hosted && file.endsWith('/pubspec_overrides.yaml'))) continue;
+      if (file.isEmpty || file.endsWith('/pubspec_overrides.yaml')) continue;
       if (!hosted && FileSystemEntity.typeSync(file, followLinks: false) == FileSystemEntityType.notFound) continue;
       final target = File('${temp.path}/$file');
       await target.parent.create(recursive: true);
@@ -208,7 +225,7 @@ Future<void> checkRelease(Package p) async {
   } finally {
     client.close();
   }
-  // Only the two known local engine overrides may be present in development.
+  // The workspace normally satisfies Layout's hosted constraint locally.
   if (p.name == 'any_layout') {
     await withPackageSources(p, (_, copy) async {
       await run(copy.directory, flutter, ['pub', 'get', '--no-example']);

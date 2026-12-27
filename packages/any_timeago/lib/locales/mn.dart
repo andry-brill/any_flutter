@@ -3,11 +3,7 @@ import 'package:flutter/widgets.dart';
 
 const LocaleConfig locale = LocaleConfig(
   locale: Locale.fromSubtags(languageCode: 'mn'),
-  formats: TimeAgoFormatSet(
-    long: _long,
-    short: _short,
-    mini: null,
-  ),
+  formats: TimeAgoFormatSet(long: _long, short: _short, mini: null),
   calendar: TimeAgoCalendarLabels(
     yesterday: 'өчигдөр',
     today: 'өнөөдөр',
@@ -15,11 +11,7 @@ const LocaleConfig locale = LocaleConfig(
     dateTime: '{1} {0}',
     relativeDateTime: '{1} {0}',
   ),
-  now: TimeAgoNowLabels(
-    past: '1 секундын өмнө',
-    current: 'одоо',
-    future: '1 секундын дараа',
-  ),
+  now: TimeAgoNowLabels(past: '1 секундын өмнө', current: 'одоо', future: '1 секундын дараа'),
   functions: IntlTimeAgoLocaleFunctions(_localeName),
 );
 
@@ -32,10 +24,16 @@ const _long = TimeAgoFormatLabels(
     hour: TimeAgoRelativeUnitLabels.same(current: 'энэ цаг', past: '{0} цагийн өмнө', future: '{0} цагийн дараа'),
     day: TimeAgoRelativeUnitLabels.same(current: 'өнөөдөр', past: '{0} өдрийн өмнө', future: '{0} өдрийн дараа'),
     week: TimeAgoRelativeUnitLabels.same(
-        current: 'энэ долоо хоног', past: '{0} долоо хоногийн өмнө', future: '{0} долоо хоногийн дараа'),
+      current: 'энэ долоо хоног',
+      past: '{0} долоо хоногийн өмнө',
+      future: '{0} долоо хоногийн дараа',
+    ),
     month: TimeAgoRelativeUnitLabels.same(current: 'энэ сар', past: '{0} сарын өмнө', future: '{0} сарын дараа'),
-    quarter:
-        TimeAgoRelativeUnitLabels.same(current: 'энэ улирал', past: '{0} улирлын өмнө', future: '{0} улирлын дараа'),
+    quarter: TimeAgoRelativeUnitLabels.same(
+      current: 'энэ улирал',
+      past: '{0} улирлын өмнө',
+      future: '{0} улирлын дараа',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'энэ жил', past: '{0} жилийн өмнө', future: '{0} жилийн дараа'),
   ),
   units: TimeAgoUnitLabels(
@@ -48,16 +46,8 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} улирлын'),
     year: TimeAgoPluralLabels.same('{0} жилийн'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} өмнө',
-    future: '{0} дараа',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} өмнө', future: '{0} дараа'),
 );
 
 const _short = TimeAgoFormatLabels(
@@ -67,10 +57,16 @@ const _short = TimeAgoFormatLabels(
     hour: TimeAgoRelativeUnitLabels.same(current: 'энэ цаг', past: '{0} ц өмнө', future: '{0} ц дараа'),
     day: TimeAgoRelativeUnitLabels.same(current: 'өнөөдөр', past: '{0} өдрийн өмнө', future: '{0} өдрийн дараа'),
     week: TimeAgoRelativeUnitLabels.same(
-        current: 'энэ 7 хоног', past: '{0} 7 хоногийн өмнө', future: '{0} 7 хоногийн дараа'),
+      current: 'энэ 7 хоног',
+      past: '{0} 7 хоногийн өмнө',
+      future: '{0} 7 хоногийн дараа',
+    ),
     month: TimeAgoRelativeUnitLabels.same(current: 'энэ сар', past: '{0} сарын өмнө', future: '{0} сарын дараа'),
-    quarter:
-        TimeAgoRelativeUnitLabels.same(current: 'энэ улирал', past: '{0} улирлын өмнө', future: '{0} улирлын дараа'),
+    quarter: TimeAgoRelativeUnitLabels.same(
+      current: 'энэ улирал',
+      past: '{0} улирлын өмнө',
+      future: '{0} улирлын дараа',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'энэ жил', past: '{0} жилийн өмнө', future: '{0} жилийн дараа'),
   ),
   units: TimeAgoUnitLabels(
@@ -83,14 +79,6 @@ const _short = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} улирлын'),
     year: TimeAgoPluralLabels.same('{0} жилийн'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} өмнө',
-    future: '{0} дараа',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} өмнө', future: '{0} дараа'),
 );

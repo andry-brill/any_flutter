@@ -22,18 +22,15 @@ class _NormalizeModifier implements DataPointModifier {
     this.thresholdPoint,
     double? spacing,
     bool? trailingSpacing,
-  })  : assert(total >= 0.0),
-        assert(spacing == null || spacing >= 0.0),
-        assert(threshold == null || threshold >= 0.0),
-        spacing = spacing ?? 0.0,
-        threshold = threshold ?? 0.0,
-        trailingSpacing = trailingSpacing == true;
+  }) : assert(total >= 0.0),
+       assert(spacing == null || spacing >= 0.0),
+       assert(threshold == null || threshold >= 0.0),
+       spacing = spacing ?? 0.0,
+       threshold = threshold ?? 0.0,
+       trailingSpacing = trailingSpacing == true;
 
   @override
-  List<DataPoint> apply(
-    List<DataPoint> input,
-    DataPointPipelineContext context,
-  ) {
+  List<DataPoint> apply(List<DataPoint> input, DataPointPipelineContext context) {
     if (input.isEmpty) return input;
 
     var working = DataPoints.from(input);
@@ -50,7 +47,7 @@ class _NormalizeModifier implements DataPointModifier {
           thresholdIndex = current.length;
           current = [
             ...current,
-            thresholdPoint.copyWith(dy: sum, data: {IThresholdPoints: ThresholdPoints(removed)})
+            thresholdPoint.copyWith(dy: sum, data: {IThresholdPoints: ThresholdPoints(removed)}),
           ];
         }
       }

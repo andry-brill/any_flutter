@@ -2,6 +2,8 @@ name: any_timeago_example
 description: Compare localized relative times in four presentation formats.
 publish_to: none
 
+resolution: workspace
+
 environment:
   sdk: '>=3.14.3 <4.0.0'
   flutter: '>=3.50.3'

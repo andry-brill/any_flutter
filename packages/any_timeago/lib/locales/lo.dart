@@ -3,11 +3,7 @@ import 'package:flutter/widgets.dart';
 
 const LocaleConfig locale = LocaleConfig(
   locale: Locale.fromSubtags(languageCode: 'lo'),
-  formats: TimeAgoFormatSet(
-    long: _long,
-    short: _short,
-    mini: null,
-  ),
+  formats: TimeAgoFormatSet(long: _long, short: _short, mini: null),
   calendar: TimeAgoCalendarLabels(
     yesterday: 'ມື້ວານ',
     today: 'ມື້ນີ້',
@@ -15,11 +11,7 @@ const LocaleConfig locale = LocaleConfig(
     dateTime: '{1}, {0}',
     relativeDateTime: '{1}, {0}',
   ),
-  now: TimeAgoNowLabels(
-    past: '1 ວິນາທີກ່ອນ',
-    current: 'ຕອນນີ້',
-    future: 'ໃນອີກ 1 ວິນາທີ',
-  ),
+  now: TimeAgoNowLabels(past: '1 ວິນາທີກ່ອນ', current: 'ຕອນນີ້', future: 'ໃນອີກ 1 ວິນາທີ'),
   functions: IntlTimeAgoLocaleFunctions(_localeName),
 );
 
@@ -46,16 +38,8 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} ໄຕຣມາດ'),
     year: TimeAgoPluralLabels.same('{0} ປີ'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0}ກ່ອນ',
-    future: 'ໃນອີກ {0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0}ກ່ອນ', future: 'ໃນອີກ {0}'),
 );
 
 const _short = TimeAgoFormatLabels(
@@ -79,14 +63,6 @@ const _short = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} ຕມ.'),
     year: TimeAgoPluralLabels.same('{0} ປີ'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} ກ່ອນ',
-    future: 'ໃນ {0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} ກ່ອນ', future: 'ໃນ {0}'),
 );

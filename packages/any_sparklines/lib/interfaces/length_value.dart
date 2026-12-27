@@ -22,11 +22,7 @@ abstract interface class ILengthValue {
   ///
   /// A missing endpoint is treated as a zero-pixel length while the animation
   /// is in progress. Exact endpoints retain their original nullable values.
-  static ILengthValue? lerp(
-    ILengthValue? from,
-    ILengthValue? to,
-    double t,
-  ) {
+  static ILengthValue? lerp(ILengthValue? from, ILengthValue? to, double t) {
     if (t <= 0.0) return from;
     if (t >= 1.0) return to;
     if (from == null && to == null) return null;

@@ -1,8 +1,10 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
+
 import 'package:any_borders/any_borders.dart';
 import 'package:flutter/painting.dart' hide Decoration;
 import 'package:flutter_test/flutter_test.dart';
+
 // Exercise the example package from the root package test suite.
 // ignore: avoid_relative_lib_imports
 import '../example/lib/main.dart' as example;
@@ -33,10 +35,11 @@ void main() {
         expect(c.pathFor(ShapeBase.outerBorder).contains(center + direction * 20.5), isTrue);
       }
       expect(
-          entry.$1
-              .points(Offset.zero & const Size(200, 100), TextDirection.ltr)
-              .every((p) => p.outer != null && p.inner != null),
-          isTrue);
+        entry.$1
+            .points(Offset.zero & const Size(200, 100), TextDirection.ltr)
+            .every((p) => p.outer != null && p.inner != null),
+        isTrue,
+      );
     }
   });
   test('reported crown retains its authored flat valleys and sloped lower outline', () {
@@ -62,18 +65,22 @@ void main() {
       for (final t in [0.0, 0.25, 0.5, 0.75, 1.0]) {
         final d = DecorationTween(begin: e.begin, end: e.end).lerp(t), c = contour(d);
         expect(
-            d
-                .points(Offset.zero & const Size(200, 100), TextDirection.ltr)
-                .every((p) => p.outer != null && p.inner != null),
-            isTrue);
+          d
+              .points(Offset.zero & const Size(200, 100), TextDirection.ltr)
+              .every((p) => p.outer != null && p.inner != null),
+          isTrue,
+        );
         final outer = c.pathFor(ShapeBase.outerBorder), inner = c.pathFor(ShapeBase.innerBorder);
         final expected = Path.combine(PathOperation.xor, outer, inner)..fillType = PathFillType.evenOdd;
         final regions = c.regions(backgroundMerge: false).regions.map((r) => r.$2).toList();
         for (var x = -24.73; x < 225; x += 4) {
           for (var y = -80.31; y < 125; y += 4) {
             final point = Offset(x, y);
-            expect(regions.where((p) => p.contains(point)).length, expected.contains(point) ? 1 : 0,
-                reason: '${e.title}, t=$t, point=$point');
+            expect(
+              regions.where((p) => p.contains(point)).length,
+              expected.contains(point) ? 1 : 0,
+              reason: '${e.title}, t=$t, point=$point',
+            );
           }
         }
       }
@@ -91,17 +98,23 @@ void registerGoldenTests() {
         for (var col = 0; col < 2; col++) {
           final e = examples[row], d = col == 0 ? e.begin : e.end, painter = d.createBoxPainter();
           painter.paint(
-              canvas,
-              Offset(45 + col * 320.0, 100 + row * 240.0),
-              ImageConfiguration(
-                  size: const Size(200, 100), textDirection: TextDirection.ltr, devicePixelRatio: dpr.toDouble()));
+            canvas,
+            Offset(45 + col * 320.0, 100 + row * 240.0),
+            ImageConfiguration(
+              size: const Size(200, 100),
+              textDirection: TextDirection.ltr,
+              devicePixelRatio: dpr.toDouble(),
+            ),
+          );
           painter.dispose();
         }
       }
       final picture = recorder.endRecording(), image = await picture.toImage(650 * dpr, 720 * dpr);
       picture.dispose();
-      await expectLater((await image.toByteData(format: ui.ImageByteFormat.png))!.buffer.asUint8List(),
-          matchesGoldenFile('goldens/reported_examples_${dpr}x.png'));
+      await expectLater(
+        (await image.toByteData(format: ui.ImageByteFormat.png))!.buffer.asUint8List(),
+        matchesGoldenFile('goldens/reported_examples_${dpr}x.png'),
+      );
       image.dispose();
     });
   }

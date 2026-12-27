@@ -6,10 +6,7 @@ import '../time_ago_context.dart';
 import '../time_ago_step.dart';
 import 'localized_pattern_renderer.dart';
 
-String renderSelectedStep(
-  TimeAgoStep step,
-  TimeAgoStepContext context,
-) {
+String renderSelectedStep(TimeAgoStep step, TimeAgoStepContext context) {
   return switch (step) {
     TimeAgoUnitStep(:final unit) => _renderLocalizedStep(unit, context),
     TimeAgoCustomStep(:final formatter) => formatter(context),
@@ -51,35 +48,24 @@ String renderComponents(
   required TimeAgoLocaleFunctions functions,
 }) {
   if (duration == Duration.zero) {
-    return _currentLabel(
-      locale,
-      format,
-      directional: directional,
-      isFuture: isFuture,
-    );
+    return _currentLabel(locale, format, directional: directional, isFuture: isFuture);
   }
   final style = locale.labelsFor(format);
-  final values = components.map((component) {
-    final number = functions.formatNumber(component.amount);
-    final category = functions.resolvePlural(component.amount);
-    return style.units.forUnit(component.unit).resolve(category).replaceAll('{0}', number);
-  }).toList(growable: false);
+  final values = components
+      .map((component) {
+        final number = functions.formatNumber(component.amount);
+        final category = functions.resolvePlural(component.amount);
+        return style.units.forUnit(component.unit).resolve(category).replaceAll('{0}', number);
+      })
+      .toList(growable: false);
   final list = style.list.join(values);
   if (!directional) {
     return list;
   }
-  return style.direction.wrap(
-    list,
-    isPast: !isFuture,
-  );
+  return style.direction.wrap(list, isPast: !isFuture);
 }
 
-String _currentLabel(
-  LocaleConfig locale,
-  TimeAgoFormat format, {
-  required bool directional,
-  required bool isFuture,
-}) {
+String _currentLabel(LocaleConfig locale, TimeAgoFormat format, {required bool directional, required bool isFuture}) {
   if (directional) {
     return isFuture ? locale.now.future : locale.now.current;
   }

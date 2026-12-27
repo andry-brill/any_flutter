@@ -3,12 +3,7 @@ import 'package:flutter/widgets.dart';
 
 const LocaleConfig locale = LocaleConfig(
   locale: Locale.fromSubtags(languageCode: 'ht'),
-  formats: TimeAgoFormatSet(
-    long: _long,
-    short: _short,
-    narrow: _narrow,
-    mini: null,
-  ),
+  formats: TimeAgoFormatSet(long: _long, short: _short, narrow: _narrow, mini: null),
   calendar: TimeAgoCalendarLabels(
     yesterday: 'hier',
     today: 'aujourd’hui',
@@ -16,11 +11,7 @@ const LocaleConfig locale = LocaleConfig(
     dateTime: '{1} à {0}',
     relativeDateTime: '{1} à {0}',
   ),
-  now: TimeAgoNowLabels(
-    past: 'il y a 1 seconde',
-    current: 'maintenant',
-    future: 'dans 1 seconde',
-  ),
+  now: TimeAgoNowLabels(past: 'il y a 1 seconde', current: 'maintenant', future: 'dans 1 seconde'),
   functions: IntlTimeAgoLocaleFunctions(_localeName),
 );
 
@@ -29,34 +20,41 @@ const _localeName = 'ht';
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels(
-        current: 'maintenant',
-        past: TimeAgoPluralLabels(one: 'il y a {0} seconde', other: 'il y a {0} secondes'),
-        future: TimeAgoPluralLabels(one: 'dans {0} seconde', other: 'dans {0} secondes')),
+      current: 'maintenant',
+      past: TimeAgoPluralLabels(one: 'il y a {0} seconde', other: 'il y a {0} secondes'),
+      future: TimeAgoPluralLabels(one: 'dans {0} seconde', other: 'dans {0} secondes'),
+    ),
     minute: TimeAgoRelativeUnitLabels(
-        current: 'cette minute-ci',
-        past: TimeAgoPluralLabels(one: 'il y a {0} minute', other: 'il y a {0} minutes'),
-        future: TimeAgoPluralLabels(one: 'dans {0} minute', other: 'dans {0} minutes')),
+      current: 'cette minute-ci',
+      past: TimeAgoPluralLabels(one: 'il y a {0} minute', other: 'il y a {0} minutes'),
+      future: TimeAgoPluralLabels(one: 'dans {0} minute', other: 'dans {0} minutes'),
+    ),
     hour: TimeAgoRelativeUnitLabels(
-        current: 'cette heure-ci',
-        past: TimeAgoPluralLabels(one: 'il y a {0} heure', other: 'il y a {0} heures'),
-        future: TimeAgoPluralLabels(one: 'dans {0} heure', other: 'dans {0} heures')),
+      current: 'cette heure-ci',
+      past: TimeAgoPluralLabels(one: 'il y a {0} heure', other: 'il y a {0} heures'),
+      future: TimeAgoPluralLabels(one: 'dans {0} heure', other: 'dans {0} heures'),
+    ),
     day: TimeAgoRelativeUnitLabels(
-        current: 'aujourd’hui',
-        past: TimeAgoPluralLabels(one: 'il y a {0} jour', other: 'il y a {0} jours'),
-        future: TimeAgoPluralLabels(one: 'dans {0} jour', other: 'dans {0} jours')),
+      current: 'aujourd’hui',
+      past: TimeAgoPluralLabels(one: 'il y a {0} jour', other: 'il y a {0} jours'),
+      future: TimeAgoPluralLabels(one: 'dans {0} jour', other: 'dans {0} jours'),
+    ),
     week: TimeAgoRelativeUnitLabels(
-        current: 'cette semaine',
-        past: TimeAgoPluralLabels(one: 'il y a {0} semaine', other: 'il y a {0} semaines'),
-        future: TimeAgoPluralLabels(one: 'dans {0} semaine', other: 'dans {0} semaines')),
+      current: 'cette semaine',
+      past: TimeAgoPluralLabels(one: 'il y a {0} semaine', other: 'il y a {0} semaines'),
+      future: TimeAgoPluralLabels(one: 'dans {0} semaine', other: 'dans {0} semaines'),
+    ),
     month: TimeAgoRelativeUnitLabels.same(current: 'ce mois-ci', past: 'il y a {0} mois', future: 'dans {0} mois'),
     quarter: TimeAgoRelativeUnitLabels(
-        current: 'ce trimestre',
-        past: TimeAgoPluralLabels(one: 'il y a {0} trimestre', other: 'il y a {0} trimestres'),
-        future: TimeAgoPluralLabels(one: 'dans {0} trimestre', other: 'dans {0} trimestres')),
+      current: 'ce trimestre',
+      past: TimeAgoPluralLabels(one: 'il y a {0} trimestre', other: 'il y a {0} trimestres'),
+      future: TimeAgoPluralLabels(one: 'dans {0} trimestre', other: 'dans {0} trimestres'),
+    ),
     year: TimeAgoRelativeUnitLabels(
-        current: 'cette année',
-        past: TimeAgoPluralLabels(one: 'il y a {0} an', other: 'il y a {0} ans'),
-        future: TimeAgoPluralLabels(one: 'dans {0} an', other: 'dans {0} ans')),
+      current: 'cette année',
+      past: TimeAgoPluralLabels(one: 'il y a {0} an', other: 'il y a {0} ans'),
+      future: TimeAgoPluralLabels(one: 'dans {0} an', other: 'dans {0} ans'),
+    ),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels(one: '{0} seconde', other: '{0} secondes'),
@@ -68,16 +66,8 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels(one: '{0} trimestre', other: '{0} trimestres'),
     year: TimeAgoPluralLabels(one: '{0} an', other: '{0} ans'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: 'il y a {0}',
-    future: 'dans {0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: 'il y a {0}', future: 'dans {0}'),
 );
 
 const _short = TimeAgoFormatLabels(
@@ -88,8 +78,11 @@ const _short = TimeAgoFormatLabels(
     day: TimeAgoRelativeUnitLabels.same(current: 'aujourd’hui', past: 'il y a {0} j', future: 'dans {0} j'),
     week: TimeAgoRelativeUnitLabels.same(current: 'cette semaine', past: 'il y a {0} sem.', future: 'dans {0} sem.'),
     month: TimeAgoRelativeUnitLabels.same(current: 'ce mois-ci', past: 'il y a {0} m.', future: 'dans {0} m.'),
-    quarter:
-        TimeAgoRelativeUnitLabels.same(current: 'ce trimestre', past: 'il y a {0} trim.', future: 'dans {0} trim.'),
+    quarter: TimeAgoRelativeUnitLabels.same(
+      current: 'ce trimestre',
+      past: 'il y a {0} trim.',
+      future: 'dans {0} trim.',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'cette année', past: 'il y a {0} a', future: 'dans {0} a'),
   ),
   units: TimeAgoUnitLabels(
@@ -102,16 +95,8 @@ const _short = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} trim.'),
     year: TimeAgoPluralLabels.same('{0} a'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: 'il y a {0}',
-    future: 'dans {0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: 'il y a {0}', future: 'dans {0}'),
 );
 
 const _narrow = TimeAgoFormatLabels(
@@ -135,14 +120,6 @@ const _narrow = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} trim.'),
     year: TimeAgoPluralLabels.same('{0} a'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '-{0}',
-    future: '+{0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '-{0}', future: '+{0}'),
 );

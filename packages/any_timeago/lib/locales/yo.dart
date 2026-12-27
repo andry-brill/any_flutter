@@ -3,11 +3,7 @@ import 'package:flutter/widgets.dart';
 
 const LocaleConfig locale = LocaleConfig(
   locale: Locale.fromSubtags(languageCode: 'yo'),
-  formats: TimeAgoFormatSet(
-    long: _long,
-    short: _short,
-    mini: null,
-  ),
+  formats: TimeAgoFormatSet(long: _long, short: _short, mini: null),
   calendar: TimeAgoCalendarLabels(
     yesterday: 'Àná',
     today: 'Òní',
@@ -15,11 +11,7 @@ const LocaleConfig locale = LocaleConfig(
     dateTime: '{1} ní {0}',
     relativeDateTime: '{1} ní {0}',
   ),
-  now: TimeAgoNowLabels(
-    past: '-1 s',
-    current: 'nísinsìyí',
-    future: '+1 s',
-  ),
+  now: TimeAgoNowLabels(past: '-1 s', current: 'nísinsìyí', future: '+1 s'),
   functions: IntlTimeAgoLocaleFunctions(_localeName),
 );
 
@@ -46,16 +38,8 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} Q'),
     year: TimeAgoPluralLabels.same('{0} Ọdún'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '-{0}',
-    future: '+{0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '-{0}', future: '+{0}'),
 );
 
 const _short = TimeAgoFormatLabels(
@@ -79,14 +63,6 @@ const _short = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} Q'),
     year: TimeAgoPluralLabels.same('Ọdún {0} sẹ́yìn'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '-{0}',
-    future: '+{0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '-{0}', future: '+{0}'),
 );

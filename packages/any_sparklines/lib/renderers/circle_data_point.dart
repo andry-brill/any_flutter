@@ -15,10 +15,7 @@ class CircleDataPointStyle extends ADataPointData<CircleDataPointStyle> implemen
   final ILengthValue radius;
   final Color color;
 
-  const CircleDataPointStyle({
-    required this.radius,
-    required this.color,
-  });
+  const CircleDataPointStyle({required this.radius, required this.color});
 
   ChartInsets get extent => ChartInsets.all(radius);
 
@@ -37,7 +34,12 @@ class CircleDataPointStyle extends ADataPointData<CircleDataPointStyle> implemen
 class CircleDataPointRenderer extends ADataPointRenderer<CircleDataPointStyle> {
   @override
   void renderStyle(
-      Canvas canvas, Paint paint, ChartTransform transform, CircleDataPointStyle style, DataPoint dataPoint) {
+    Canvas canvas,
+    Paint paint,
+    ChartTransform transform,
+    CircleDataPointStyle style,
+    DataPoint dataPoint,
+  ) {
     paint.style = PaintingStyle.fill;
     paint.color = style.color;
     paint.shader = null;

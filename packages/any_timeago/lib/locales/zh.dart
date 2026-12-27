@@ -3,11 +3,7 @@ import 'package:flutter/widgets.dart';
 
 const LocaleConfig locale = LocaleConfig(
   locale: Locale.fromSubtags(languageCode: 'zh'),
-  formats: TimeAgoFormatSet(
-    long: _long,
-    short: _short,
-    mini: _mini,
-  ),
+  formats: TimeAgoFormatSet(long: _long, short: _short, mini: _mini),
   calendar: TimeAgoCalendarLabels(
     yesterday: '昨天',
     today: '今天',
@@ -15,11 +11,7 @@ const LocaleConfig locale = LocaleConfig(
     dateTime: '{1} {0}',
     relativeDateTime: '{1} {0}',
   ),
-  now: TimeAgoNowLabels(
-    past: '1秒钟前',
-    current: '现在',
-    future: '1秒钟后',
-  ),
+  now: TimeAgoNowLabels(past: '1秒钟前', current: '现在', future: '1秒钟后'),
   functions: IntlTimeAgoLocaleFunctions(_localeName),
 );
 
@@ -72,16 +64,8 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0}个季度'),
     year: TimeAgoPluralLabels.same('{0}年'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0}前',
-    future: '{0}后',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0}前', future: '{0}后'),
 );
 
 const _short = TimeAgoFormatLabels(
@@ -96,16 +80,8 @@ const _short = TimeAgoFormatLabels(
     year: TimeAgoRelativeUnitLabels.same(current: '今年', past: '{0}年前', future: '{0}年后'),
   ),
   units: _compactUnits,
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0}前',
-    future: '{0}后',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0}前', future: '{0}后'),
 );
 
 const _compactUnits = TimeAgoUnitLabels(
@@ -121,30 +97,32 @@ const _compactUnits = TimeAgoUnitLabels(
 
 const _mini = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second:
-        TimeAgoRelativeUnitLabels(past: TimeAgoPluralLabels.same('{0}秒钟前'), future: TimeAgoPluralLabels.same('{0}秒钟后')),
-    minute:
-        TimeAgoRelativeUnitLabels(past: TimeAgoPluralLabels.same('{0}分钟前'), future: TimeAgoPluralLabels.same('{0}分钟后')),
-    hour:
-        TimeAgoRelativeUnitLabels(past: TimeAgoPluralLabels.same('{0}小时前'), future: TimeAgoPluralLabels.same('{0}小时后')),
+    second: TimeAgoRelativeUnitLabels(
+      past: TimeAgoPluralLabels.same('{0}秒钟前'),
+      future: TimeAgoPluralLabels.same('{0}秒钟后'),
+    ),
+    minute: TimeAgoRelativeUnitLabels(
+      past: TimeAgoPluralLabels.same('{0}分钟前'),
+      future: TimeAgoPluralLabels.same('{0}分钟后'),
+    ),
+    hour: TimeAgoRelativeUnitLabels(
+      past: TimeAgoPluralLabels.same('{0}小时前'),
+      future: TimeAgoPluralLabels.same('{0}小时后'),
+    ),
     day: TimeAgoRelativeUnitLabels(past: TimeAgoPluralLabels.same('{0}天前'), future: TimeAgoPluralLabels.same('{0}天后')),
     week: TimeAgoRelativeUnitLabels(past: TimeAgoPluralLabels.same('{0}周前'), future: TimeAgoPluralLabels.same('{0}周后')),
-    month:
-        TimeAgoRelativeUnitLabels(past: TimeAgoPluralLabels.same('{0}个月前'), future: TimeAgoPluralLabels.same('{0}个月后')),
+    month: TimeAgoRelativeUnitLabels(
+      past: TimeAgoPluralLabels.same('{0}个月前'),
+      future: TimeAgoPluralLabels.same('{0}个月后'),
+    ),
     quarter: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('{0}个季度前'), future: TimeAgoPluralLabels.same('{0}个季度后')),
+      past: TimeAgoPluralLabels.same('{0}个季度前'),
+      future: TimeAgoPluralLabels.same('{0}个季度后'),
+    ),
     year: TimeAgoRelativeUnitLabels(past: TimeAgoPluralLabels.same('{0}年前'), future: TimeAgoPluralLabels.same('{0}年后')),
   ),
   units: _compactUnits,
-  list: TimeAgoListPatterns(
-    pair: '{0} {1}',
-    start: '{0} {1}',
-    middle: '{0} {1}',
-    end: '{0} {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0}前',
-    future: '{0}后',
-  ),
+  list: TimeAgoListPatterns(pair: '{0} {1}', start: '{0} {1}', middle: '{0} {1}', end: '{0} {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0}前', future: '{0}后'),
   now: '现在',
 );

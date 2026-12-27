@@ -20,10 +20,7 @@ abstract class TimeAgoLocaleFunctions {
   /// override this to use their preferred hour cycle and day-period labels.
   /// The concrete default lets subclasses inherit clock formatting when they
   /// do not need locale-specific behavior.
-  String formatTime(
-    DateTime value, {
-    bool includeSeconds = false,
-  }) {
+  String formatTime(DateTime value, {bool includeSeconds = false}) {
     final hour = value.hour.toString().padLeft(2, '0');
     final minute = value.minute.toString().padLeft(2, '0');
     final second = value.second.toString().padLeft(2, '0');
@@ -94,10 +91,7 @@ class EnUsTimeAgoLocaleFunctions extends EnTimeAgoLocaleFunctions {
   }
 
   @override
-  String formatTime(
-    DateTime value, {
-    bool includeSeconds = false,
-  }) {
+  String formatTime(DateTime value, {bool includeSeconds = false}) {
     final hour = value.hour % 12 == 0 ? 12 : value.hour % 12;
     final minute = value.minute.toString().padLeft(2, '0');
     final second = value.second.toString().padLeft(2, '0');
@@ -114,11 +108,7 @@ const enUsTimeAgoLocaleFunctions = EnUsTimeAgoLocaleFunctions();
 /// Formatting entry points catch only this error before invoking their
 /// configured fallback functions. Errors from custom functions remain visible.
 final class TimeAgoIntlException implements Exception {
-  const TimeAgoIntlException({
-    required this.localeName,
-    required this.operation,
-    required this.cause,
-  });
+  const TimeAgoIntlException({required this.localeName, required this.operation, required this.cause});
 
   final String localeName;
   final String operation;
@@ -176,16 +166,8 @@ final class _FallbackTimeAgoLocaleFunctions extends TimeAgoLocaleFunctions {
   }
 
   @override
-  String formatTime(
-    DateTime value, {
-    bool includeSeconds = false,
-  }) {
-    return _resolve(
-      (functions) => functions.formatTime(
-        value,
-        includeSeconds: includeSeconds,
-      ),
-    );
+  String formatTime(DateTime value, {bool includeSeconds = false}) {
+    return _resolve((functions) => functions.formatTime(value, includeSeconds: includeSeconds));
   }
 }
 
@@ -241,80 +223,49 @@ final class IntlTimeAgoLocaleFunctions extends TimeAgoLocaleFunctions {
 
   @override
   String formatNumber(num value) {
-    return _runIntl<String>(
-      localeName,
-      'number formatting',
-      () {
-        final formatter = _numberFormats[localeName] ??= NumberFormat.decimalPattern(localeName);
-        return formatter.format(value);
-      },
-    );
+    return _runIntl<String>(localeName, 'number formatting', () {
+      final formatter = _numberFormats[localeName] ??= NumberFormat.decimalPattern(localeName);
+      return formatter.format(value);
+    });
   }
 
   @override
   String formatMonthDay(DateTime value) {
-    return _runIntl<String>(
-      localeName,
-      'month-day formatting',
-      () {
-        final formatter = _monthDayFormats[localeName] ??= DateFormat.MMMd(localeName);
-        return formatter.format(value);
-      },
-    );
+    return _runIntl<String>(localeName, 'month-day formatting', () {
+      final formatter = _monthDayFormats[localeName] ??= DateFormat.MMMd(localeName);
+      return formatter.format(value);
+    });
   }
 
   @override
   String formatYearMonthDay(DateTime value) {
-    return _runIntl<String>(
-      localeName,
-      'year-month-day formatting',
-      () {
-        final formatter = _yearMonthDayFormats[localeName] ??= DateFormat.yMMMd(localeName);
-        return formatter.format(value);
-      },
-    );
+    return _runIntl<String>(localeName, 'year-month-day formatting', () {
+      final formatter = _yearMonthDayFormats[localeName] ??= DateFormat.yMMMd(localeName);
+      return formatter.format(value);
+    });
   }
 
   @override
-  String formatTime(
-    DateTime value, {
-    bool includeSeconds = false,
-  }) {
-    return _runIntl<String>(
-      localeName,
-      'time formatting',
-      () {
-        final formatter = includeSeconds
-            ? _timeWithSecondsFormats[localeName] ??= DateFormat.jms(localeName)
-            : _timeFormats[localeName] ??= DateFormat.jm(localeName);
-        return formatter.format(value);
-      },
-    );
+  String formatTime(DateTime value, {bool includeSeconds = false}) {
+    return _runIntl<String>(localeName, 'time formatting', () {
+      final formatter = includeSeconds
+          ? _timeWithSecondsFormats[localeName] ??= DateFormat.jms(localeName)
+          : _timeFormats[localeName] ??= DateFormat.jm(localeName);
+      return formatter.format(value);
+    });
   }
 
-  static T _runIntl<T>(
-    String localeName,
-    String operation,
-    T Function() callback,
-  ) {
+  static T _runIntl<T>(String localeName, String operation, T Function() callback) {
     try {
       return callback();
     } on ArgumentError catch (error, stackTrace) {
       Error.throwWithStackTrace(
-        TimeAgoIntlException(
-          localeName: localeName,
-          operation: operation,
-          cause: error,
-        ),
+        TimeAgoIntlException(localeName: localeName, operation: operation, cause: error),
         stackTrace,
       );
     } on Exception catch (error, stackTrace) {
       Error.throwWithStackTrace(
-        TimeAgoIntlException(
-          localeName: localeName,
-          operation: operation,
-          cause: error,
-        ),
+        TimeAgoIntlException(localeName: localeName, operation: operation, cause: error),
         stackTrace,
       );
     }

@@ -3,11 +3,7 @@ import 'package:flutter/widgets.dart';
 
 const LocaleConfig locale = LocaleConfig(
   locale: Locale.fromSubtags(languageCode: 'vi'),
-  formats: TimeAgoFormatSet(
-    long: _long,
-    short: _short,
-    mini: null,
-  ),
+  formats: TimeAgoFormatSet(long: _long, short: _short, mini: null),
   calendar: TimeAgoCalendarLabels(
     yesterday: 'Hôm qua',
     today: 'Hôm nay',
@@ -15,11 +11,7 @@ const LocaleConfig locale = LocaleConfig(
     dateTime: 'lúc {0} {1}',
     relativeDateTime: 'lúc {0} {1}',
   ),
-  now: TimeAgoNowLabels(
-    past: '1 giây trước',
-    current: 'bây giờ',
-    future: 'sau 1 giây nữa',
-  ),
+  now: TimeAgoNowLabels(past: '1 giây trước', current: 'bây giờ', future: 'sau 1 giây nữa'),
   functions: IntlTimeAgoLocaleFunctions(_localeName),
 );
 
@@ -46,16 +38,8 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} quý'),
     year: TimeAgoPluralLabels.same('{0} năm'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} trước',
-    future: 'sau {0} nữa',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} trước', future: 'sau {0} nữa'),
 );
 
 const _short = TimeAgoFormatLabels(
@@ -79,14 +63,6 @@ const _short = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} quý'),
     year: TimeAgoPluralLabels.same('{0} năm'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} trước',
-    future: 'sau {0} nữa',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} trước', future: 'sau {0} nữa'),
 );

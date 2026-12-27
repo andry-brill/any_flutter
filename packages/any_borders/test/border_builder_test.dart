@@ -20,10 +20,8 @@ class _ShapeDecoration extends Decoration {
   static final discovered = <Border>[];
   static final built = <(Border, double, List<double>)>[];
 
-  const _ShapeDecoration.multi({
-    required List<_ShapeBorder> borders,
-    super.primaryBorderIndex,
-  }) : super.multi(borders: borders);
+  const _ShapeDecoration.multi({required List<_ShapeBorder> borders, super.primaryBorderIndex})
+    : super.multi(borders: borders);
 
   @override
   List<double> sideOffsetsForBorder(Rect bounds, TextDirection? direction, Border border) {
@@ -33,14 +31,23 @@ class _ShapeDecoration extends Decoration {
 
   @override
   Rect adjustBounds(
-      Rect bounds, TextDirection? direction, covariant _ShapeBorder border, double offset, List<double> sideOffsets) {
+    Rect bounds,
+    TextDirection? direction,
+    covariant _ShapeBorder border,
+    double offset,
+    List<double> sideOffsets,
+  ) {
     built.add((border, offset, List.unmodifiable(sideOffsets)));
     return super.adjustBounds(bounds, direction, border, offset, sideOffsets);
   }
 
   @override
   List<Point> buildPoints(
-      Rect bounds, TextDirection? direction, covariant _ShapeBorder border, List<double> sideOffsets) {
+    Rect bounds,
+    TextDirection? direction,
+    covariant _ShapeBorder border,
+    List<double> sideOffsets,
+  ) {
     if (bounds.isEmpty) return const [];
     bounds = bounds.shift(Offset(border.shift, 0));
     final side = border.sides.copyWith(offset: sideOffsets.single);
@@ -77,11 +84,12 @@ void main() {
   test('point defaults come from the supplied border without list lookup', () {
     const decoration = BoxDecoration();
     const selected = Border(
-        offset: 12,
-        corners: BevelCorner(radius: 8),
-        outerCorners: RoundedCorner(radius: 10),
-        innerCorners: RoundedCorner(radius: 3),
-        sides: Side(offset: 9, width: 5));
+      offset: 12,
+      corners: BevelCorner(radius: 8),
+      outerCorners: RoundedCorner(radius: 10),
+      innerCorners: RoundedCorner(radius: 3),
+      sides: Side(offset: 9, width: 5),
+    );
     final p = decoration.point(const Offset(7, 8), border: selected);
     expect(p.point, const Offset(7, 8));
     expect(p.shape, same(selected.corners));
@@ -94,7 +102,9 @@ void main() {
     const a = _ShapeBorder(offset: 1, sides: Side(offset: 2, width: 4));
     const b = _ShapeBorder(shift: 10, offset: 3, sides: Side(offset: 6, width: 8));
     final tween = DecorationTween(
-        begin: const _ShapeDecoration.multi(borders: [a]), end: const _ShapeDecoration.multi(borders: [b]));
+      begin: const _ShapeDecoration.multi(borders: [a]),
+      end: const _ShapeDecoration.multi(borders: [b]),
+    );
     final middle = tween.lerp(.5);
     final contour = middle.buildContour(_size, null);
     expect(contour.clipPath.getBounds(), const Rect.fromLTRB(-1, -6, 111, 66));
@@ -119,10 +129,13 @@ void main() {
       expect(first, second);
       expect(identical(first, second), sharedInstance);
       final begin = BoxDecoration.multi(borders: [first, second], primaryBorderIndex: 1);
-      const end = BoxDecoration.multi(borders: [
-        BoxBorder(sides: Side(offset: 6, width: 8)),
-        BoxBorder(sides: Side(offset: -8, width: 12)),
-      ], primaryBorderIndex: 1);
+      const end = BoxDecoration.multi(
+        borders: [
+          BoxBorder(sides: Side(offset: 6, width: 8)),
+          BoxBorder(sides: Side(offset: -8, width: 12)),
+        ],
+        primaryBorderIndex: 1,
+      );
       final tween = DecorationTween(begin: begin, end: end);
       final saved = tween.lerp(.5);
       const expected = [Rect.fromLTRB(-4, -4, 104, 64), Rect.fromLTRB(3, 3, 97, 57)];
@@ -135,8 +148,10 @@ void main() {
       tween.begin = saved;
       tween.end = begin;
       final retargeted = tween.lerp(.5).buildContours(_size, null);
-      expect(retargeted.map((c) => c.clipPath.getBounds()),
-          const [Rect.fromLTRB(-3, -3, 103, 63), Rect.fromLTRB(.5, .5, 99.5, 59.5)]);
+      expect(retargeted.map((c) => c.clipPath.getBounds()), const [
+        Rect.fromLTRB(-3, -3, 103, 63),
+        Rect.fromLTRB(.5, .5, 99.5, 59.5),
+      ]);
       expect(saved.buildContours(_size, null).map((c) => c.clipPath.getBounds()), expected);
     }
   });

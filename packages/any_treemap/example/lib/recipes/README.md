@@ -12,7 +12,8 @@ application-owned examples, not exported package APIs:
 - [custom.dart](custom.dart): equivalent builders using only Flutter widgets,
   including explicit keyboard activation, focus indication and semantics.
 
-All examples require Dart 3.13+ / Flutter 3.47+ and the current local `any_treemap` API.
+The recipes target Dart 3.13.7+, Flutter 3.47.9+ and the current `any_treemap` API.
+The example app itself uses the repository's pinned development SDK.
 Copy the chosen recipe file into your application's `lib/recipes/` directory.
 You can customize any builder individually; no interface or global registration
 is required. Supply the correct app/theme ancestors for the chosen design system.

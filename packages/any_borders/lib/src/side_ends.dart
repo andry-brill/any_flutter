@@ -99,9 +99,10 @@ class ZigZagSideEnd extends SideEnd {
 
   @override
   ZigZagSideEnd lerpTo(covariant ZigZagSideEnd other, double t) => ZigZagSideEnd(
-      trim: lerpDouble(trim, other.trim, t)!,
-      depth: lerpDouble(depth, other.depth, t)!,
-      rounding: lerpDouble(rounding, other.rounding, t)!);
+    trim: lerpDouble(trim, other.trim, t)!,
+    depth: lerpDouble(depth, other.depth, t)!,
+    rounding: lerpDouble(rounding, other.rounding, t)!,
+  );
 
   @override
   bool get requiresClipping => false;
@@ -127,7 +128,7 @@ class ZigZagSideEnd extends SideEnd {
       first,
       if (first.end != last.start) CornerSegment.line(first.end, last.start),
       last,
-      CornerSegment.line(last.end, b)
+      CornerSegment.line(last.end, b),
     ];
   }
 

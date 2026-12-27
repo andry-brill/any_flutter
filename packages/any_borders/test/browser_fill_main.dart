@@ -14,11 +14,11 @@ Future<void> main() async {
     result = 'FAIL: $error\n$stack';
   }
   print(result);
-  runApp(MaterialApp(
-    home: Scaffold(
-        body: Padding(
-      padding: const EdgeInsets.all(24),
-      child: SelectableText(result),
-    )),
-  ));
+  runApp(
+    MaterialApp(
+      home: Scaffold(
+        body: Padding(padding: const EdgeInsets.all(24), child: SelectableText(result)),
+      ),
+    ),
+  );
 }

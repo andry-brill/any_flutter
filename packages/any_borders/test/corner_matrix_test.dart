@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'dart:ui';
+
 import 'package:any_borders/any_borders.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -7,12 +8,13 @@ CornerFrame frame(double degrees, {bool reflex = false}) {
   final angle = degrees * math.pi / 180 * (reflex ? -1 : 1);
   final u = Offset(math.cos(angle), math.sin(angle)), v = const Offset(1, 0);
   return CornerFrame(
-      vertex: Offset.zero,
-      previousRay: u,
-      nextRay: v,
-      previousNormal: Offset(u.dy, -u.dx),
-      nextNormal: const Offset(0, 1),
-      winding: 1);
+    vertex: Offset.zero,
+    previousRay: u,
+    nextRay: v,
+    previousNormal: Offset(u.dy, -u.dx),
+    nextNormal: const Offset(0, 1),
+    winding: 1,
+  );
 }
 
 double dot(Offset a, Offset b) => a.dx * b.dx + a.dy * b.dy;
@@ -21,11 +23,12 @@ void closePoint(Offset a, Offset b, [double tolerance = 0.001]) {
 }
 
 Contour contour(List<Point> points) => Contour(
-    points: points,
-    background: null,
-    backgroundBase: ShapeBase.shapeBorder,
-    clipBase: ShapeBase.shapeBorder,
-    shadowBase: ShapeBase.shapeBorder);
+  points: points,
+  background: null,
+  backgroundBase: ShapeBase.shapeBorder,
+  clipBase: ShapeBase.shapeBorder,
+  shadowBase: ShapeBase.shapeBorder,
+);
 
 void main() {
   for (final angle in [30.0, 60.0, 90.0, 120.0, 150.0]) {
@@ -86,9 +89,10 @@ void main() {
     final c = contour([
       for (var i = 0; i < 4; i++)
         Point(
-            point: points[i],
-            shape: i.isEven ? const InverseRoundedCorner(radius: 80) : const RoundedCorner(),
-            side: const Side())
+          point: points[i],
+          shape: i.isEven ? const InverseRoundedCorner(radius: 80) : const RoundedCorner(),
+          side: const Side(),
+        ),
     ]);
     expect(c.shapeCorners[0].parameters!.p, lessThan(71));
     expect(c.shapeCorners[0].parameters!.p, greaterThan(70));
@@ -99,19 +103,23 @@ void main() {
     for (final corner in [
       const RoundedCorner.infinity(),
       const InverseRoundedCorner.elliptical(p: double.infinity, n: 20),
-      const BevelCorner.elliptical(p: 20, n: double.infinity)
+      const BevelCorner.elliptical(p: 20, n: double.infinity),
     ]) {
       final c = BoxDecoration(border: BoxBorder(corners: corner)).buildContour(const Size(100, 60), TextDirection.ltr);
       expect(c.shapeCorners.expand((c) => c.segments).every((s) => s.start.dx.isFinite && s.end.dy.isFinite), isTrue);
     }
     expect(
-        () => BoxDecoration(border: const BoxBorder(corners: RoundedCorner(radius: double.nan)))
-            .buildContour(const Size(100, 100), TextDirection.ltr),
-        throwsArgumentError);
+      () => BoxDecoration(
+        border: const BoxBorder(corners: RoundedCorner(radius: double.nan)),
+      ).buildContour(const Size(100, 100), TextDirection.ltr),
+      throwsArgumentError,
+    );
     expect(
-        () => BoxDecoration(border: const BoxBorder(sides: Side(width: double.infinity)))
-            .buildContour(const Size(100, 100), TextDirection.ltr),
-        throwsArgumentError);
+      () => BoxDecoration(
+        border: const BoxBorder(sides: Side(width: double.infinity)),
+      ).buildContour(const Size(100, 100), TextDirection.ltr),
+      throwsArgumentError,
+    );
   });
   test('1000 generated outlines preserve geometry under reversal and rigid transforms', () {
     const seed = 20260915;
@@ -132,21 +140,25 @@ void main() {
           _ => BevelCorner.elliptical(p: p, n: n),
         };
         return Point(
-            point: vertices[i],
-            shape: corner,
-            side: Side(width: random.nextDouble() * 12, align: [-1.0, -0.5, 0.0, 0.5, 1.0][random.nextInt(5)]));
+          point: vertices[i],
+          shape: corner,
+          side: Side(width: random.nextDouble() * 12, align: [-1.0, -0.5, 0.0, 0.5, 1.0][random.nextInt(5)]),
+        );
       });
       final reproduction =
           'seed=$seed case=$index points=${points.map((p) => '${p.point.dx},${p.point.dy}:${p.shape.runtimeType}(${p.shape.p},${p.shape.n}):${p.side.width},${p.side.align}').join(';')}';
       try {
         final c = contour(points);
-        final reverse = contour(List.generate(count, (i) {
-          final old = count - 1 - i, point = points[old];
-          return Point(
+        final reverse = contour(
+          List.generate(count, (i) {
+            final old = count - 1 - i, point = points[old];
+            return Point(
               point: point.point,
               shape: point.shape.copyWith(p: point.shape.n, n: point.shape.p),
-              side: points[(old - 1) % count].side);
-        }));
+              side: points[(old - 1) % count].side,
+            );
+          }),
+        );
         for (var i = 0; i < count; i++) {
           final a = c.shapeCorners[i], b = reverse.shapeCorners[count - 1 - i];
           for (final t in [0.0, 0.17, 0.5, 0.83, 1.0]) {
@@ -166,14 +178,17 @@ void main() {
           Offset transform(Offset p) =>
               Offset(p.dx * math.cos(theta) - p.dy * math.sin(theta), p.dx * math.sin(theta) + p.dy * math.cos(theta)) +
               translation;
-          final moved =
-              contour(points.map((p) => Point(point: transform(p.point), shape: p.shape, side: p.side)).toList());
+          final moved = contour(
+            points.map((p) => Point(point: transform(p.point), shape: p.shape, side: p.side)).toList(),
+          );
           for (var i = 0; i < count; i++) {
             closePoint(transform(c.shapeCorners[i].pointAt(0.371)), moved.shapeCorners[i].pointAt(0.371), 0.003);
           }
-          final reflected = contour(points
-              .map((p) => Point(point: Offset(300 - p.point.dx, p.point.dy), shape: p.shape, side: p.side))
-              .toList());
+          final reflected = contour(
+            points
+                .map((p) => Point(point: Offset(300 - p.point.dx, p.point.dy), shape: p.shape, side: p.side))
+                .toList(),
+          );
           final cyclic = contour([...points.skip(2), ...points.take(2)]);
           for (var i = 0; i < count; i++) {
             final p = c.shapeCorners[i].pointAt(0.371);

@@ -3,12 +3,7 @@ import 'package:flutter/widgets.dart';
 
 const LocaleConfig locale = LocaleConfig(
   locale: Locale.fromSubtags(languageCode: 'ka'),
-  formats: TimeAgoFormatSet(
-    long: _long,
-    short: _short,
-    narrow: _narrow,
-    mini: null,
-  ),
+  formats: TimeAgoFormatSet(long: _long, short: _short, narrow: _narrow, mini: null),
   calendar: TimeAgoCalendarLabels(
     yesterday: 'გუშინ',
     today: 'დღეს',
@@ -16,11 +11,7 @@ const LocaleConfig locale = LocaleConfig(
     dateTime: '{1}, {0}',
     relativeDateTime: '{1}, {0}',
   ),
-  now: TimeAgoNowLabels(
-    past: '1 წამის წინ',
-    current: 'ახლა',
-    future: '1 წამში',
-  ),
+  now: TimeAgoNowLabels(past: '1 წამის წინ', current: 'ახლა', future: '1 წამში'),
   functions: IntlTimeAgoLocaleFunctions(_localeName),
 );
 
@@ -34,8 +25,11 @@ const _long = TimeAgoFormatLabels(
     day: TimeAgoRelativeUnitLabels.same(current: 'დღეს', past: '{0} დღის წინ', future: '{0} დღეში'),
     week: TimeAgoRelativeUnitLabels.same(current: 'ამ კვირაში', past: '{0} კვირის წინ', future: '{0} კვირაში'),
     month: TimeAgoRelativeUnitLabels.same(current: 'ამ თვეში', past: '{0} თვის წინ', future: '{0} თვეში'),
-    quarter:
-        TimeAgoRelativeUnitLabels.same(current: 'ამ კვარტალში', past: '{0} კვარტალის წინ', future: '{0} კვარტალში'),
+    quarter: TimeAgoRelativeUnitLabels.same(
+      current: 'ამ კვარტალში',
+      past: '{0} კვარტალის წინ',
+      future: '{0} კვარტალში',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'ამ წელს', past: '{0} წლის წინ', future: '{0} წელიწადში'),
   ),
   units: TimeAgoUnitLabels(
@@ -48,16 +42,8 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} კვარტალ'),
     year: TimeAgoPluralLabels.same('{0} წ'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0}ის წინ',
-    future: '{0}ში',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0}ის წინ', future: '{0}ში'),
 );
 
 const _short = TimeAgoFormatLabels(
@@ -81,16 +67,8 @@ const _short = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} კვარტ'),
     year: TimeAgoPluralLabels.same('{0} წ'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0}მ წინ',
-    future: '{0}ამში',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0}მ წინ', future: '{0}ამში'),
 );
 
 const _narrow = TimeAgoFormatLabels(
@@ -114,14 +92,6 @@ const _narrow = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} კვარტ'),
     year: TimeAgoPluralLabels.same('{0} წ'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0}მ წინ',
-    future: '{0}ამში',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0}მ წინ', future: '{0}ამში'),
 );

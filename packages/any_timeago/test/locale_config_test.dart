@@ -44,17 +44,11 @@ void main() {
       expect(patterns.join(const <String>['a']), 'a');
       expect(patterns.join(const <String>['a', 'b']), '<a+b>');
       expect(patterns.join(const <String>['a', 'b', 'c']), '([a+b]&c)');
-      expect(
-        patterns.join(const <String>['a', 'b', 'c', 'd']),
-        '({[a+b]|c}&d)',
-      );
+      expect(patterns.join(const <String>['a', 'b', 'c', 'd']), '({[a+b]|c}&d)');
     });
 
     test('direction patterns wrap complete past and future values', () {
-      const patterns = TimeAgoDirectionPatterns(
-        past: '{0} before',
-        future: 'after {0}',
-      );
+      const patterns = TimeAgoDirectionPatterns(past: '{0} before', future: 'after {0}');
 
       expect(patterns.wrap('two days', isPast: true), 'two days before');
       expect(patterns.wrap('two days', isPast: false), 'after two days');
@@ -69,62 +63,36 @@ void main() {
         relativeDateTime: '[{1}|{0}]',
       );
 
-      expect(
-        labels.combineDateAndTime('20 Jul', '09:05'),
-        '<20 Jul|09:05>',
-      );
-      expect(
-        labels.combineDateAndTime('current day', '09:05', relative: true),
-        '[current day|09:05]',
-      );
+      expect(labels.combineDateAndTime('20 Jul', '09:05'), '<20 Jul|09:05>');
+      expect(labels.combineDateAndTime('current day', '09:05', relative: true), '[current day|09:05]');
 
-      final updated = labels.copyWith(
-        tomorrow: 'following day',
-        relativeDateTime: '{1} @ {0}',
-      );
+      final updated = labels.copyWith(tomorrow: 'following day', relativeDateTime: '{1} @ {0}');
       expect(updated.yesterday, labels.yesterday);
       expect(updated.today, labels.today);
       expect(updated.tomorrow, 'following day');
-      expect(
-        updated.combineDateAndTime('following day', '10:00', relative: true),
-        'following day @ 10:00',
-      );
+      expect(updated.combineDateAndTime('following day', '10:00', relative: true), 'following day @ 10:00');
     });
 
     test('relative and unit lookups reject the now pseudo-unit', () {
       final matcher = throwsA(
-        isA<ArgumentError>().having((error) => error.name, 'name', 'unit').having(
-              (error) => error.message,
-              'message',
-              contains('now unit'),
-            ),
+        isA<ArgumentError>()
+            .having((error) => error.name, 'name', 'unit')
+            .having((error) => error.message, 'message', contains('now unit')),
       );
 
-      expect(
-        () => en.locale.long.relative.forUnit(TimeAgoUnit.now),
-        matcher,
-      );
+      expect(() => en.locale.long.relative.forUnit(TimeAgoUnit.now), matcher);
       expect(() => en.locale.long.units.forUnit(TimeAgoUnit.now), matcher);
     });
   });
 
   group('nested copyWith', () {
     test('preserves and overrides unit, list, and direction labels', () {
-      const customPlural = TimeAgoPluralLabels.oneOther(
-        one: '{0} custom minute',
-        other: '{0} custom minutes',
-      );
-      final relativeMinute = en.locale.long.relative.minute.copyWith(
-        past: customPlural,
-      );
-      final relative = en.locale.long.relative.copyWith(
-        minute: relativeMinute,
-      );
+      const customPlural = TimeAgoPluralLabels.oneOther(one: '{0} custom minute', other: '{0} custom minutes');
+      final relativeMinute = en.locale.long.relative.minute.copyWith(past: customPlural);
+      final relative = en.locale.long.relative.copyWith(minute: relativeMinute);
       final units = en.locale.long.units.copyWith(minute: customPlural);
       final list = en.locale.long.list.copyWith(pair: '{0} plus {1}');
-      final direction = en.locale.long.direction.copyWith(
-        future: 'later: {0}',
-      );
+      final direction = en.locale.long.direction.copyWith(future: 'later: {0}');
 
       expect(relative.minute, same(relativeMinute));
       expect(relative.hour, same(en.locale.long.relative.hour));
@@ -160,20 +128,11 @@ void main() {
       expect(updated.list, same(list));
       expect(updated.direction, same(direction));
       expect(updated.now, 'right now');
-      expect(
-        updated.cutoffResolver(4),
-        (
-          plural: TimeAgoPluralCategory.other,
-          pattern: 'at least {0}',
-        ),
-      );
+      expect(updated.cutoffResolver(4), (plural: TimeAgoPluralCategory.other, pattern: 'at least {0}'));
     });
 
     test('format sets preserve, override, remove, and resolve widths', () {
-      const requiredOnly = TimeAgoFormatSet<String>(
-        long: 'long',
-        short: 'short',
-      );
+      const requiredOnly = TimeAgoFormatSet<String>(long: 'long', short: 'short');
       expect(requiredOnly.exact(TimeAgoFormat.narrow), isNull);
       expect(requiredOnly.resolve(TimeAgoFormat.narrow), 'short');
       expect(requiredOnly.resolve(TimeAgoFormat.mini), 'short');
@@ -202,11 +161,7 @@ void main() {
     test('locale configuration preserves defaults and accepts overrides', () {
       const functions = _MarkerFunctions();
       final long = en.locale.long.copyWith(now: 'format now');
-      final now = en.locale.now.copyWith(
-        past: 'recently',
-        current: 'currently',
-        future: 'soon',
-      );
+      final now = en.locale.now.copyWith(past: 'recently', current: 'currently', future: 'soon');
       final calendar = en.locale.calendar.copyWith(today: 'this day');
       final updated = en.locale.copyWith(
         locale: const Locale('x', 'TEST'),
@@ -232,20 +187,14 @@ void main() {
 
       final withoutNarrow = withoutMini.copyWith(clearNarrow: true);
       expect(withoutNarrow.narrow, isNull);
-      expect(
-        withoutNarrow.labelsFor(TimeAgoFormat.narrow),
-        same(updated.short),
-      );
+      expect(withoutNarrow.labelsFor(TimeAgoFormat.narrow), same(updated.short));
       expect(withoutNarrow.supportsFormat(TimeAgoFormat.narrow), isFalse);
     });
   });
 }
 
 TimeAgoCutoffFormat _customCutoff(int amount) {
-  return (
-    plural: TimeAgoPluralCategory.other,
-    pattern: 'at least {0}',
-  );
+  return (plural: TimeAgoPluralCategory.other, pattern: 'at least {0}');
 }
 
 final class _MarkerFunctions extends EnTimeAgoLocaleFunctions {

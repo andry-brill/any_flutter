@@ -6,13 +6,7 @@ import '../interfaces/data_point_style.dart';
 
 abstract class ADataPointRenderer<ST extends IDataPointStyle> implements IDataPointRenderer {
   @override
-  void render(
-    Canvas canvas,
-    ChartTransform transform,
-    Paint paint,
-    IDataPointStyle style,
-    Object dataPoint,
-  ) {
+  void render(Canvas canvas, ChartTransform transform, Paint paint, IDataPointStyle style, Object dataPoint) {
     renderStyle(canvas, paint, transform, style as ST, dataPoint as DataPoint);
   }
 

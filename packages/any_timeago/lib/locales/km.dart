@@ -3,11 +3,7 @@ import 'package:flutter/widgets.dart';
 
 const LocaleConfig locale = LocaleConfig(
   locale: Locale.fromSubtags(languageCode: 'km'),
-  formats: TimeAgoFormatSet(
-    long: _long,
-    short: _short,
-    mini: null,
-  ),
+  formats: TimeAgoFormatSet(long: _long, short: _short, mini: null),
   calendar: TimeAgoCalendarLabels(
     yesterday: 'ម្សិលមិញ',
     today: 'ថ្ងៃ​នេះ',
@@ -15,11 +11,7 @@ const LocaleConfig locale = LocaleConfig(
     dateTime: '{1} នៅ​ម៉ោង {0}',
     relativeDateTime: '{1} នៅម៉ោង {0}',
   ),
-  now: TimeAgoNowLabels(
-    past: '1 វិនាទី​មុន',
-    current: 'ឥឡូវ',
-    future: '1 វិនាទីទៀត',
-  ),
+  now: TimeAgoNowLabels(past: '1 វិនាទី​មុន', current: 'ឥឡូវ', future: '1 វិនាទីទៀត'),
   functions: IntlTimeAgoLocaleFunctions(_localeName),
 );
 
@@ -46,16 +38,8 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} ត្រីមាស'),
     year: TimeAgoPluralLabels.same('{0} ឆ្នាំ'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0}​មុន',
-    future: '{0}ទៀត',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0}​មុន', future: '{0}ទៀត'),
 );
 
 const _short = TimeAgoFormatLabels(
@@ -79,14 +63,6 @@ const _short = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} ត្រីមាស'),
     year: TimeAgoPluralLabels.same('{0} ឆ្នាំ'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0}​មុន',
-    future: '{0}ទៀត',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0}​មុន', future: '{0}ទៀត'),
 );

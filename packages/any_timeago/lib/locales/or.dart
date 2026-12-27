@@ -3,12 +3,7 @@ import 'package:flutter/widgets.dart';
 
 const LocaleConfig locale = LocaleConfig(
   locale: Locale.fromSubtags(languageCode: 'or'),
-  formats: TimeAgoFormatSet(
-    long: _long,
-    short: _short,
-    narrow: _narrow,
-    mini: null,
-  ),
+  formats: TimeAgoFormatSet(long: _long, short: _short, narrow: _narrow, mini: null),
   calendar: TimeAgoCalendarLabels(
     yesterday: 'ଗତକାଲି',
     today: 'ଆଜି',
@@ -16,11 +11,7 @@ const LocaleConfig locale = LocaleConfig(
     dateTime: '{0} ଠାରେ {1}',
     relativeDateTime: '{1}, {0}',
   ),
-  now: TimeAgoNowLabels(
-    past: '1 ସେକେଣ୍ଡ ପୂର୍ବେ',
-    current: 'ବର୍ତ୍ତମାନ',
-    future: '1 ସେକେଣ୍ଡରେ',
-  ),
+  now: TimeAgoNowLabels(past: '1 ସେକେଣ୍ଡ ପୂର୍ବେ', current: 'ବର୍ତ୍ତମାନ', future: '1 ସେକେଣ୍ଡରେ'),
   functions: IntlTimeAgoLocaleFunctions(_localeName),
 );
 
@@ -34,8 +25,11 @@ const _long = TimeAgoFormatLabels(
     day: TimeAgoRelativeUnitLabels.same(current: 'ଆଜି', past: '{0} ଦିନ ପୂର୍ବେ', future: '{0} ଦିନରେ'),
     week: TimeAgoRelativeUnitLabels.same(current: 'ଏହି ସପ୍ତାହ', past: '{0} ସପ୍ତାହ ପୂର୍ବେ', future: '{0} ସପ୍ତାହରେ'),
     month: TimeAgoRelativeUnitLabels.same(current: 'ଏହି ମାସ', past: '{0} ମାସ ପୂର୍ବେ', future: '{0} ମାସରେ'),
-    quarter:
-        TimeAgoRelativeUnitLabels.same(current: 'ଏହି ତ୍ରୟମାସ', past: '{0} ତ୍ରୟମାସ ପୂର୍ବେ', future: '{0} ତ୍ରୟମାସରେ'),
+    quarter: TimeAgoRelativeUnitLabels.same(
+      current: 'ଏହି ତ୍ରୟମାସ',
+      past: '{0} ତ୍ରୟମାସ ପୂର୍ବେ',
+      future: '{0} ତ୍ରୟମାସରେ',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'ଏହି ବର୍ଷ', past: '{0} ବର୍ଷ ପୂର୍ବେ', future: '{0} ବର୍ଷରେ'),
   ),
   units: TimeAgoUnitLabels(
@@ -48,16 +42,8 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} ତ୍ରୟମାସ'),
     year: TimeAgoPluralLabels.same('{0} ବର୍ଷ'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} ପୂର୍ବେ',
-    future: '{0}ରେ',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} ପୂର୍ବେ', future: '{0}ରେ'),
 );
 
 const _shortNarrowUnits = TimeAgoUnitLabels(
@@ -83,16 +69,8 @@ const _short = TimeAgoFormatLabels(
     year: TimeAgoRelativeUnitLabels.same(current: 'ଏହି ବର୍ଷ', past: '{0} ବ. ପୂର୍ବେ', future: '{0} ବ. ରେ'),
   ),
   units: _shortNarrowUnits,
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} ପୂର୍ବେ',
-    future: '{0} ରେ',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} ପୂର୍ବେ', future: '{0} ରେ'),
 );
 
 const _narrow = TimeAgoFormatLabels(
@@ -107,14 +85,6 @@ const _narrow = TimeAgoFormatLabels(
     year: TimeAgoRelativeUnitLabels.same(current: 'ଏହି ବର୍ଷ', past: '{0} ବ. ପୂର୍ବେ', future: '{0} ବ. ରେ'),
   ),
   units: _shortNarrowUnits,
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} ପୂର୍ବେ',
-    future: '{0} ରେ',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} ପୂର୍ବେ', future: '{0} ରେ'),
 );

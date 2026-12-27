@@ -6,10 +6,7 @@ import 'locale_functions.dart';
 /// A plural form and localized-number pattern for cutoff output.
 ///
 /// The `pattern` field uses `{0}` for the localized cutoff amount.
-typedef TimeAgoCutoffFormat = ({
-  TimeAgoPluralCategory plural,
-  String pattern,
-});
+typedef TimeAgoCutoffFormat = ({TimeAgoPluralCategory plural, String pattern});
 
 /// Resolves cutoff formatting for a configured numeric amount.
 typedef TimeAgoCutoffResolver = TimeAgoCutoffFormat Function(int amount);
@@ -17,30 +14,21 @@ typedef TimeAgoCutoffResolver = TimeAgoCutoffFormat Function(int amount);
 /// Plural-sensitive string patterns. `{0}` is replaced with the localized
 /// number.
 class TimeAgoPluralLabels {
-  const TimeAgoPluralLabels({
-    this.zero,
-    this.one,
-    this.two,
-    this.few,
-    this.many,
-    required this.other,
-  });
+  const TimeAgoPluralLabels({this.zero, this.one, this.two, this.few, this.many, required this.other});
 
   const TimeAgoPluralLabels.same(String value)
-      : zero = null,
-        one = null,
-        two = null,
-        few = null,
-        many = null,
-        other = value;
+    : zero = null,
+      one = null,
+      two = null,
+      few = null,
+      many = null,
+      other = value;
 
-  const TimeAgoPluralLabels.oneOther({
-    required this.one,
-    required this.other,
-  })  : zero = null,
-        two = null,
-        few = null,
-        many = null;
+  const TimeAgoPluralLabels.oneOther({required this.one, required this.other})
+    : zero = null,
+      two = null,
+      few = null,
+      many = null;
 
   final String? zero;
   final String? one;
@@ -49,14 +37,7 @@ class TimeAgoPluralLabels {
   final String? many;
   final String other;
 
-  TimeAgoPluralLabels copyWith({
-    String? zero,
-    String? one,
-    String? two,
-    String? few,
-    String? many,
-    String? other,
-  }) {
+  TimeAgoPluralLabels copyWith({String? zero, String? one, String? two, String? few, String? many, String? other}) {
     return TimeAgoPluralLabels(
       zero: zero ?? this.zero,
       one: one ?? this.one,
@@ -85,19 +66,16 @@ class TimeAgoRelativeUnitLabels {
     required TimeAgoPluralLabels past,
     required TimeAgoPluralLabels future,
     this.current,
-  })  : _past = past,
-        _future = future,
-        _samePast = null,
-        _sameFuture = null;
+  }) : _past = past,
+       _future = future,
+       _samePast = null,
+       _sameFuture = null;
 
-  const TimeAgoRelativeUnitLabels.same({
-    required String past,
-    required String future,
-    this.current,
-  })  : _past = null,
-        _future = null,
-        _samePast = past,
-        _sameFuture = future;
+  const TimeAgoRelativeUnitLabels.same({required String past, required String future, this.current})
+    : _past = null,
+      _future = null,
+      _samePast = past,
+      _sameFuture = future;
 
   final TimeAgoPluralLabels? _past;
   final TimeAgoPluralLabels? _future;
@@ -116,11 +94,7 @@ class TimeAgoRelativeUnitLabels {
     return _sameFuture ?? _future!.resolve(category);
   }
 
-  TimeAgoRelativeUnitLabels copyWith({
-    TimeAgoPluralLabels? past,
-    TimeAgoPluralLabels? future,
-    String? current,
-  }) {
+  TimeAgoRelativeUnitLabels copyWith({TimeAgoPluralLabels? past, TimeAgoPluralLabels? future, String? current}) {
     return TimeAgoRelativeUnitLabels(
       past: past ?? this.past,
       future: future ?? this.future,
@@ -183,11 +157,7 @@ class TimeAgoRelativeLabels {
       TimeAgoUnit.month => month,
       TimeAgoUnit.quarter => quarter,
       TimeAgoUnit.year => year,
-      TimeAgoUnit.now => throw ArgumentError.value(
-          unit,
-          'unit',
-          'The now unit uses LocaleConfig.now.',
-        ),
+      TimeAgoUnit.now => throw ArgumentError.value(unit, 'unit', 'The now unit uses LocaleConfig.now.'),
     };
   }
 }
@@ -246,35 +216,21 @@ class TimeAgoUnitLabels {
       TimeAgoUnit.month => month,
       TimeAgoUnit.quarter => quarter,
       TimeAgoUnit.year => year,
-      TimeAgoUnit.now => throw ArgumentError.value(
-          unit,
-          'unit',
-          'The now unit cannot be part of multi-unit output.',
-        ),
+      TimeAgoUnit.now => throw ArgumentError.value(unit, 'unit', 'The now unit cannot be part of multi-unit output.'),
     };
   }
 }
 
 /// Localized list composition patterns.
 class TimeAgoListPatterns {
-  const TimeAgoListPatterns({
-    required this.pair,
-    required this.start,
-    required this.middle,
-    required this.end,
-  });
+  const TimeAgoListPatterns({required this.pair, required this.start, required this.middle, required this.end});
 
   final String pair;
   final String start;
   final String middle;
   final String end;
 
-  TimeAgoListPatterns copyWith({
-    String? pair,
-    String? start,
-    String? middle,
-    String? end,
-  }) {
+  TimeAgoListPatterns copyWith({String? pair, String? start, String? middle, String? end}) {
     return TimeAgoListPatterns(
       pair: pair ?? this.pair,
       start: start ?? this.start,
@@ -303,19 +259,13 @@ class TimeAgoListPatterns {
 
 /// One wrapper applied to a complete multi-unit list.
 class TimeAgoDirectionPatterns {
-  const TimeAgoDirectionPatterns({
-    required this.past,
-    required this.future,
-  });
+  const TimeAgoDirectionPatterns({required this.past, required this.future});
 
   final String past;
   final String future;
 
   TimeAgoDirectionPatterns copyWith({String? past, String? future}) {
-    return TimeAgoDirectionPatterns(
-      past: past ?? this.past,
-      future: future ?? this.future,
-    );
+    return TimeAgoDirectionPatterns(past: past ?? this.past, future: future ?? this.future);
   }
 
   String wrap(String value, {required bool isPast}) {
@@ -325,26 +275,14 @@ class TimeAgoDirectionPatterns {
 
 /// Present, near-past, and near-future labels.
 class TimeAgoNowLabels {
-  const TimeAgoNowLabels({
-    required this.past,
-    required this.current,
-    required this.future,
-  });
+  const TimeAgoNowLabels({required this.past, required this.current, required this.future});
 
   final String past;
   final String current;
   final String future;
 
-  TimeAgoNowLabels copyWith({
-    String? past,
-    String? current,
-    String? future,
-  }) {
-    return TimeAgoNowLabels(
-      past: past ?? this.past,
-      current: current ?? this.current,
-      future: future ?? this.future,
-    );
+  TimeAgoNowLabels copyWith({String? past, String? current, String? future}) {
+    return TimeAgoNowLabels(past: past ?? this.past, current: current ?? this.current, future: future ?? this.future);
   }
 }
 
@@ -390,11 +328,7 @@ class TimeAgoCalendarLabels {
   }
 
   /// Combines [date] and [time] with the fixed or [relative] pattern.
-  String combineDateAndTime(
-    String date,
-    String time, {
-    bool relative = false,
-  }) {
+  String combineDateAndTime(String date, String time, {bool relative = false}) {
     final pattern = relative ? relativeDateTime : dateTime;
     return pattern.replaceAll('{1}', date).replaceAll('{0}', time);
   }
@@ -442,12 +376,7 @@ class TimeAgoFormatLabels {
 
 /// An immutable set of label widths with optional narrow and mini labels.
 class TimeAgoFormatSet<T> {
-  const TimeAgoFormatSet({
-    required this.long,
-    required this.short,
-    this.narrow,
-    this.mini,
-  });
+  const TimeAgoFormatSet({required this.long, required this.short, this.narrow, this.mini});
 
   final T long;
   final T short;
@@ -528,7 +457,8 @@ class LocaleConfig {
   }) {
     return LocaleConfig(
       locale: locale ?? this.locale,
-      formats: formats ??
+      formats:
+          formats ??
           TimeAgoFormatSet<TimeAgoFormatLabels>(
             long: long ?? this.long,
             short: short ?? this.short,

@@ -10,19 +10,9 @@ import 'package:any_sparklines/renderers/pie_chart_renderer.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 ChartTransform _transform() {
-  const dimensions = LayoutData(
-    minX: -1,
-    maxX: 1,
-    minY: -1,
-    maxY: 1,
-    width: 240,
-    height: 120,
-  );
+  const dimensions = LayoutData(minX: -1, maxX: 1, minY: -1, maxY: 1, width: 240, height: 120);
   const layout = RelativeLayout.signed();
-  return ChartTransform(
-    dimensions: dimensions,
-    pathTransform: layout.transform(dimensions),
-  );
+  return ChartTransform(dimensions: dimensions, pathTransform: layout.transform(dimensions));
 }
 
 Canvas _canvas() => Canvas(PictureRecorder());
@@ -31,13 +21,7 @@ class _RecordingDataPointRenderer implements IDataPointRenderer {
   int calls = 0;
 
   @override
-  void render(
-    Canvas canvas,
-    ChartTransform transform,
-    Paint paint,
-    IDataPointStyle style,
-    Object dataPoint,
-  ) {
+  void render(Canvas canvas, ChartTransform transform, Paint paint, IDataPointStyle style, Object dataPoint) {
     calls++;
   }
 }
@@ -56,22 +40,13 @@ class _RecordingLineTypeRenderer implements ILineTypeRenderer {
   int renderCalls = 0;
 
   @override
-  Path toPath(
-    ILineTypeData lineType,
-    List<DataPoint> points, {
-    bool reverse = false,
-    Path? path,
-  }) {
+  Path toPath(ILineTypeData lineType, List<DataPoint> points, {bool reverse = false, Path? path}) {
     pathCalls++;
     return path ?? Path();
   }
 
   @override
-  void render(
-    Canvas canvas,
-    ChartTransform transform,
-    ILineChartData lineData,
-  ) {
+  void render(Canvas canvas, ChartTransform transform, ILineChartData lineData) {
     renderCalls++;
   }
 }
@@ -83,11 +58,7 @@ class _RecordingLineTypeData implements ILineTypeData {
   @override
   final int minPoints;
 
-  _RecordingLineTypeData(
-    this.recordingRenderer, {
-    this.drawLine = true,
-    this.minPoints = 2,
-  });
+  _RecordingLineTypeData(this.recordingRenderer, {this.drawLine = true, this.minPoints = 2});
 
   @override
   bool get isStrokeCapRound => false;
@@ -107,10 +78,7 @@ void main() {
       pointStyle: const CircleDataPointStyle(radius: Vh(2), color: Color(0xFF2196F3)),
     );
 
-    expect(
-      () => LineChartRenderer().renderData(_canvas(), _transform(), data),
-      returnsNormally,
-    );
+    expect(() => LineChartRenderer().renderData(_canvas(), _transform(), data), returnsNormally);
   });
 
   test('bar, border, corner, and marker lengths render independently', () {
@@ -122,57 +90,34 @@ void main() {
       pointStyle: const CircleDataPointStyle(radius: Px(3), color: Color(0xFFF44336)),
     );
 
-    expect(
-      () => BarChartRenderer().renderData(_canvas(), _transform(), data),
-      returnsNormally,
-    );
+    expect(() => BarChartRenderer().renderData(_canvas(), _transform(), data), returnsNormally);
   });
 
   test('dynamic stepped line resolves visual lengths in screen space', () {
     final data = LineData(
       line: const [
-        DataPoint(
-          x: -1,
-          dy: -0.5,
-          data: {IThicknessOverride: ThicknessOverride(size: Vw(2))},
-        ),
-        DataPoint(
-          x: 0,
-          dy: 0.5,
-          data: {IThicknessOverride: ThicknessOverride(size: Dy(0.2))},
-        ),
+        DataPoint(x: -1, dy: -0.5, data: {IThicknessOverride: ThicknessOverride(size: Vw(2))}),
+        DataPoint(x: 0, dy: 0.5, data: {IThicknessOverride: ThicknessOverride(size: Dy(0.2))}),
         DataPoint(x: 1, dy: 0),
       ],
       thickness: const ThicknessData(size: Px(2)),
-      lineType: const SteppedLineData.middle(
-        isStrokeCapRound: true,
-        isStrokeJoinRound: true,
-      ),
+      lineType: const SteppedLineData.middle(isStrokeCapRound: true, isStrokeJoinRound: true),
     );
 
-    expect(
-      () => LineChartRenderer().renderData(_canvas(), _transform(), data),
-      returnsNormally,
-    );
+    expect(() => LineChartRenderer().renderData(_canvas(), _transform(), data), returnsNormally);
   });
 
   test('scatter skips line and area rendering while drawing every point', () {
     final pointRenderer = _RecordingDataPointRenderer();
     final lineRenderer = _RecordingLineTypeRenderer();
-    final data = LineData.scatter(
-      points: const [
-        DataPoint(x: -0.5, y: -0.5, dy: 0),
-        DataPoint(x: 0.5, y: 0.5, dy: 0),
-      ],
-      pointStyle: _RecordingDataPointStyle(pointRenderer),
-    ).copyWith(
-      areaColor: const Color(0xFFF44336),
-      lineType: _RecordingLineTypeData(
-        lineRenderer,
-        drawLine: false,
-        minPoints: 1,
-      ),
-    );
+    final data =
+        LineData.scatter(
+          points: const [DataPoint(x: -0.5, y: -0.5, dy: 0), DataPoint(x: 0.5, y: 0.5, dy: 0)],
+          pointStyle: _RecordingDataPointStyle(pointRenderer),
+        ).copyWith(
+          areaColor: const Color(0xFFF44336),
+          lineType: _RecordingLineTypeData(lineRenderer, drawLine: false, minPoints: 1),
+        );
 
     LineChartRenderer().renderData(_canvas(), _transform(), data);
 
@@ -183,10 +128,7 @@ void main() {
 
   test('empty scatter renders no points', () {
     final pointRenderer = _RecordingDataPointRenderer();
-    final data = LineData.scatter(
-      points: const [],
-      pointStyle: _RecordingDataPointStyle(pointRenderer),
-    );
+    final data = LineData.scatter(points: const [], pointStyle: _RecordingDataPointStyle(pointRenderer));
 
     LineChartRenderer().renderData(_canvas(), _transform(), data);
 
@@ -209,10 +151,7 @@ void main() {
     final pointRenderer = _RecordingDataPointRenderer();
     final lineRenderer = _RecordingLineTypeRenderer();
     final data = LineData(
-      line: const [
-        DataPoint(x: -0.5, dy: -0.5),
-        DataPoint(x: 0.5, dy: 0.5),
-      ],
+      line: const [DataPoint(x: -0.5, dy: -0.5), DataPoint(x: 0.5, dy: 0.5)],
       pointStyle: _RecordingDataPointStyle(pointRenderer),
       lineType: _RecordingLineTypeData(lineRenderer),
     );
@@ -243,10 +182,7 @@ void main() {
     final pointRenderer = _RecordingDataPointRenderer();
     final lineRenderer = _RecordingLineTypeRenderer();
     final data = LineData(
-      line: const [
-        DataPoint(x: -0.5, dy: -0.5),
-        DataPoint(x: 0.5, dy: 0.5),
-      ],
+      line: const [DataPoint(x: -0.5, dy: -0.5), DataPoint(x: 0.5, dy: 0.5)],
       pointStyle: _RecordingDataPointStyle(pointRenderer),
       lineType: _RecordingLineTypeData(lineRenderer, minPoints: 3),
     );
@@ -263,17 +199,11 @@ void main() {
     final toRenderer = _RecordingLineTypeRenderer();
     final data = BetweenLineData(
       from: LineData(
-        line: const [
-          DataPoint(x: -0.5, dy: -0.5),
-          DataPoint(x: 0.5, dy: 0.5),
-        ],
+        line: const [DataPoint(x: -0.5, dy: -0.5), DataPoint(x: 0.5, dy: 0.5)],
         lineType: _RecordingLineTypeData(fromRenderer, drawLine: false),
       ),
       to: LineData(
-        line: const [
-          DataPoint(x: -0.5, dy: 0),
-          DataPoint(x: 0.5, dy: 1),
-        ],
+        line: const [DataPoint(x: -0.5, dy: 0), DataPoint(x: 0.5, dy: 1)],
         lineType: _RecordingLineTypeData(toRenderer),
       ),
     );
@@ -289,17 +219,11 @@ void main() {
     final toRenderer = _RecordingLineTypeRenderer();
     final data = BetweenLineData(
       from: LineData(
-        line: const [
-          DataPoint(x: -0.5, dy: -0.5),
-          DataPoint(x: 0.5, dy: 0.5),
-        ],
+        line: const [DataPoint(x: -0.5, dy: -0.5), DataPoint(x: 0.5, dy: 0.5)],
         lineType: _RecordingLineTypeData(fromRenderer, minPoints: 3),
       ),
       to: LineData(
-        line: const [
-          DataPoint(x: -0.5, dy: 0),
-          DataPoint(x: 0.5, dy: 1),
-        ],
+        line: const [DataPoint(x: -0.5, dy: 0), DataPoint(x: 0.5, dy: 1)],
         lineType: _RecordingLineTypeData(toRenderer),
       ),
     );
@@ -319,9 +243,6 @@ void main() {
       pointStyle: const CircleDataPointStyle(radius: Vw(1), color: Color(0xFFF44336)),
     );
 
-    expect(
-      () => PieChartRenderer().renderData(_canvas(), _transform(), data),
-      returnsNormally,
-    );
+    expect(() => PieChartRenderer().renderData(_canvas(), _transform(), data), returnsNormally);
   });
 }

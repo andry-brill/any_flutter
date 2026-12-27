@@ -78,26 +78,10 @@ void main() {
 Contour _contour() {
   return Contour(
     points: [
-      Point(
-        shape: const RoundedCorner(),
-        point: Offset.zero,
-        side: const Side(),
-      ),
-      Point(
-        shape: const RoundedCorner(),
-        point: const Offset(10, 0),
-        side: const Side(),
-      ),
-      Point(
-        shape: const RoundedCorner(),
-        point: const Offset(10, 10),
-        side: const Side(),
-      ),
-      Point(
-        shape: const RoundedCorner(),
-        point: const Offset(0, 10),
-        side: const Side(),
-      ),
+      Point(shape: const RoundedCorner(), point: Offset.zero, side: const Side()),
+      Point(shape: const RoundedCorner(), point: const Offset(10, 0), side: const Side()),
+      Point(shape: const RoundedCorner(), point: const Offset(10, 10), side: const Side()),
+      Point(shape: const RoundedCorner(), point: const Offset(0, 10), side: const Side()),
     ],
     background: null,
     backgroundBase: ShapeBase.zeroBorder,

@@ -12,6 +12,8 @@ Compute Flexbox, Grid and Wrap geometry in pure Dart. Supply content measurement
 
 ## Quick start
 
+This library requires Dart 3.13.7 or later in the 3.x series. You can use it without Flutter.
+
 Use a local checkout of [Any Flutter](https://github.com/andry-brill/any_flutter). If your app and the checkout share a parent directory, add the following to your app’s `pubspec.yaml`.
 
 ```yaml
@@ -24,7 +26,7 @@ Run `dart pub get` in your app.
 
 The engine has no runtime package dependencies.
 
-This example puts a measured title in the first Grid column. A Flex row takes the remaining width and centers its icon vertically. The assertions check the column sizes, the icon’s position relative to its row, and the effect of narrowing the Grid. Run it from the package directory with `dart run --enable-asserts example/main.dart`. [Runnable example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout_engine/example/main.dart)
+This example puts a measured title in the first Grid column. A Flex row takes the remaining width and centers its icon vertically. The assertions check the column sizes, the icon’s position relative to its row, and the effect of narrowing the Grid. See the [example instructions](#example) to run it.
 
 ```dart
 import 'package:any_layout_engine/any_layout_engine.dart';
@@ -74,13 +76,16 @@ Both Flex rows leave at least one column between actions. Each button reports th
 
 The first row shortens **Save all selected photos** and then **Add to album** with middle ellipses. The second tries **Save** and **Add**, then **↓** and **+**. The grid rounds shared edges to whole columns so the borders meet even when the tracks are fractional.
 
-From the repository root, run the default comparison or pass a width from 21 to 240 columns. Enabling assertions also checks the Quick start geometry and the space returned by a compact action.
+The repository shares a Pub workspace with Flutter apps. Set it up once at the root, then run the
+console example with Dart. Pass a width from 21 to 240 columns or use the default. Enabling
+assertions also checks the Quick start geometry and the space returned by a compact action.
 
 ```sh
+fvm install
+fvm flutter pub get --enforce-lockfile
 cd packages/any_layout_engine
-dart pub get
-dart run --enable-asserts example/main.dart
-dart run example/main.dart 35
+fvm dart run --enable-asserts example/main.dart
+fvm dart run example/main.dart 35
 ```
 
 ## Building a layout
@@ -199,7 +204,7 @@ At each node count, the benchmark reuses the same tree and alternates which shri
 From the package directory, compile and run the benchmark in one command using Dart’s just-in-time (JIT) compiler.
 
 ```sh
-dart run tool/benchmark_solve.dart
+fvm dart run tool/benchmark_solve.dart
 ```
 
 To use the same compilation mode as the tables above, run `dart compile exe tool/benchmark_solve.dart`, then launch the executable at the path Dart prints. The compiler defaults to the current platform. [Dart compilation options](https://dart.dev/tools/dart-compile)
@@ -215,8 +220,8 @@ Flexbox line sizing and Grid placement and track sizing follow Taffy v0.16.1. Th
 From the package directory in a source checkout, verify the fixture import and run the tests.
 
 ```sh
-dart run tool/import_taffy.dart --verify
-dart test
+fvm dart run tool/import_taffy.dart --verify
+fvm dart test
 ```
 
 ## License

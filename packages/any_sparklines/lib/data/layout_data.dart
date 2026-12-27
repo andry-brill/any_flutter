@@ -21,6 +21,6 @@ class LayoutData implements ILayoutData {
     required this.maxY,
     required this.width,
     required this.height,
-  })  : assert(minX <= maxX, 'minX must be <= maxX'),
-        assert(minY <= maxY, 'minY must be <= maxY');
+  }) : assert(minX <= maxX, 'minX must be <= maxX'),
+       assert(minY <= maxY, 'minY must be <= maxY');
 }

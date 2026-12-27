@@ -3,11 +3,7 @@ import 'package:flutter/widgets.dart';
 
 const LocaleConfig locale = LocaleConfig(
   locale: Locale.fromSubtags(languageCode: 'uz', scriptCode: 'Cyrl'),
-  formats: TimeAgoFormatSet(
-    long: _long,
-    short: _short,
-    mini: null,
-  ),
+  formats: TimeAgoFormatSet(long: _long, short: _short, mini: null),
   calendar: TimeAgoCalendarLabels(
     yesterday: 'кеча',
     today: 'бугун',
@@ -15,11 +11,7 @@ const LocaleConfig locale = LocaleConfig(
     dateTime: '{1} {0}',
     relativeDateTime: '{1} {0}',
   ),
-  now: TimeAgoNowLabels(
-    past: '1 сония олдин',
-    current: 'ҳозир',
-    future: '1 сониядан сўнг',
-  ),
+  now: TimeAgoNowLabels(past: '1 сония олдин', current: 'ҳозир', future: '1 сониядан сўнг'),
   functions: IntlTimeAgoLocaleFunctions(_localeName),
 );
 
@@ -28,8 +20,11 @@ const _localeName = 'uz_Cyrl';
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels.same(current: 'ҳозир', past: '{0} сония олдин', future: '{0} сониядан сўнг'),
-    minute:
-        TimeAgoRelativeUnitLabels.same(current: 'this minute', past: '{0} дақиқа олдин', future: '{0} дақиқадан сўнг'),
+    minute: TimeAgoRelativeUnitLabels.same(
+      current: 'this minute',
+      past: '{0} дақиқа олдин',
+      future: '{0} дақиқадан сўнг',
+    ),
     hour: TimeAgoRelativeUnitLabels.same(current: 'this hour', past: '{0} соат олдин', future: '{0} соатдан сўнг'),
     day: TimeAgoRelativeUnitLabels.same(current: 'бугун', past: '{0} кун олдин', future: '{0} кундан сўнг'),
     week: TimeAgoRelativeUnitLabels.same(current: 'бу ҳафта', past: '{0} ҳафта олдин', future: '{0} ҳафтадан сўнг'),
@@ -47,23 +42,18 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} Q'),
     year: TimeAgoPluralLabels.same('{0} йил'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} олдин',
-    future: '{0}дан сўнг',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} олдин', future: '{0}дан сўнг'),
 );
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels.same(current: 'ҳозир', past: '{0} сония олдин', future: '{0} сониядан сўнг'),
-    minute:
-        TimeAgoRelativeUnitLabels.same(current: 'this minute', past: '{0} дақиқа олдин', future: '{0} дақиқадан сўнг'),
+    minute: TimeAgoRelativeUnitLabels.same(
+      current: 'this minute',
+      past: '{0} дақиқа олдин',
+      future: '{0} дақиқадан сўнг',
+    ),
     hour: TimeAgoRelativeUnitLabels.same(current: 'this hour', past: '{0} соат олдин', future: '{0} соатдан сўнг'),
     day: TimeAgoRelativeUnitLabels.same(current: 'бугун', past: '{0} кун олдин', future: '{0} кундан сўнг'),
     week: TimeAgoRelativeUnitLabels.same(current: 'бу ҳафта', past: '{0} ҳафта олдин', future: '{0} ҳафтадан сўнг'),
@@ -81,14 +71,6 @@ const _short = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} Q'),
     year: TimeAgoPluralLabels.same('{0} йил'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} олдин',
-    future: '{0}дан сўнг',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} олдин', future: '{0}дан сўнг'),
 );

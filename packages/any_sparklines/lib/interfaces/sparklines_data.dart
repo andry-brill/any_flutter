@@ -10,11 +10,7 @@ import 'lerp.dart';
 
 /// Interface for chart renderers
 abstract class IChartRenderer {
-  void render(
-    Canvas canvas,
-    ChartTransform transform,
-    ISparklinesData data,
-  );
+  void render(Canvas canvas, ChartTransform transform, ISparklinesData data);
 }
 
 /// Base interface for all chart data types

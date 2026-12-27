@@ -2,6 +2,7 @@ import 'dart:collection';
 import 'dart:ui';
 
 import 'package:any_sparklines/interfaces/data_point_data.dart';
+
 import '../interfaces/chart_border.dart';
 import '../interfaces/chart_flip.dart';
 import '../interfaces/chart_insets.dart';
@@ -69,33 +70,35 @@ class BarData
   @override
   final IDataPointStyle? pointStyle;
 
-  const BarData(
-      {this.visible = true,
-      this.rotation = ChartRotation.d0,
-      this.flip = ChartFlip.none,
-      this.origin = Offset.zero,
-      this.layout,
-      this.crop,
-      this.padding = const ChartInsets(),
-      required this.bars,
-      this.thickness = const ThicknessData(size: Px(2.0)),
-      this.border,
-      this.borderRadius,
-      this.pointStyle});
+  const BarData({
+    this.visible = true,
+    this.rotation = ChartRotation.d0,
+    this.flip = ChartFlip.none,
+    this.origin = Offset.zero,
+    this.layout,
+    this.crop,
+    this.padding = const ChartInsets(),
+    required this.bars,
+    this.thickness = const ThicknessData(size: Px(2.0)),
+    this.border,
+    this.borderRadius,
+    this.pointStyle,
+  });
 
-  BarData copyWith(
-      {bool? visible,
-      ChartRotation? rotation,
-      ChartFlip? flip,
-      Offset? origin,
-      IChartLayout? layout,
-      bool? crop,
-      ChartInsets? padding,
-      List<DataPoint>? bars,
-      ThicknessData? thickness,
-      ThicknessData? border,
-      ILengthValue? borderRadius,
-      IDataPointStyle? pointStyle}) {
+  BarData copyWith({
+    bool? visible,
+    ChartRotation? rotation,
+    ChartFlip? flip,
+    Offset? origin,
+    IChartLayout? layout,
+    bool? crop,
+    ChartInsets? padding,
+    List<DataPoint>? bars,
+    ThicknessData? thickness,
+    ThicknessData? border,
+    ILengthValue? borderRadius,
+    IDataPointStyle? pointStyle,
+  }) {
     return BarData(
       visible: visible ?? this.visible,
       rotation: rotation ?? this.rotation,

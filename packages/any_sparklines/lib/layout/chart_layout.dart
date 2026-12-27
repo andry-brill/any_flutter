@@ -25,26 +25,11 @@ class RelativeLayout implements IChartLayout {
   final double maxX;
   final double minY;
   final double maxY;
-  const RelativeLayout({
-    this.minX = 0,
-    required this.maxX,
-    this.minY = 0,
-    required this.maxY,
-  });
+  const RelativeLayout({this.minX = 0, required this.maxX, this.minY = 0, required this.maxY});
 
-  const RelativeLayout.normalized({
-    this.minX = 0.0,
-    this.maxX = 1.0,
-    this.minY = 0.0,
-    this.maxY = 1.0,
-  });
+  const RelativeLayout.normalized({this.minX = 0.0, this.maxX = 1.0, this.minY = 0.0, this.maxY = 1.0});
 
-  const RelativeLayout.signed({
-    this.minX = -1.0,
-    this.maxX = 1.0,
-    this.minY = -1.0,
-    this.maxY = 1.0,
-  });
+  const RelativeLayout.signed({this.minX = -1.0, this.maxX = 1.0, this.minY = -1.0, this.maxY = 1.0});
 
   /// Full cover from min to max data
   const RelativeLayout.full({
@@ -73,12 +58,7 @@ class RelativeLayout implements IChartLayout {
     final finalMinY = resolvedMinY == resolvedMaxY ? resolvedMinY - 1.0 : resolvedMinY;
     final finalMaxY = resolvedMinY == resolvedMaxY ? resolvedMaxY + 1.0 : resolvedMaxY;
 
-    return RelativeLayout(
-      minX: finalMinX,
-      maxX: finalMaxX,
-      minY: finalMinY,
-      maxY: finalMaxY,
-    );
+    return RelativeLayout(minX: finalMinX, maxX: finalMaxX, minY: finalMinY, maxY: finalMaxY);
   }
 
   @override

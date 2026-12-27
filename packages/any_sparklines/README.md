@@ -12,6 +12,8 @@ Draw compact line, scatter, bar and pie charts in Flutter. Combine several serie
 
 ## Quick start
 
+This version of `any_sparklines` requires Flutter 3.47.9 or later and Dart `>=3.13.7 <4.0.0`.
+
 Run this command in your Flutter application.
 
 ```sh
@@ -45,9 +47,10 @@ Open the chart gallery or explore individual settings in the [interactive showca
 From the repository root, run the [example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_sparklines/example/lib/main.dart) with the following commands.
 
 ```sh
+fvm install
+fvm flutter pub get --enforce-lockfile
 cd packages/any_sparklines/example
-flutter pub get
-flutter run -d chrome
+fvm flutter run --no-pub -d chrome
 ```
 
 ## Core concepts

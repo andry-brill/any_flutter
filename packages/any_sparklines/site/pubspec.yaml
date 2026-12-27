@@ -3,6 +3,8 @@ description: Explore chart types and compare different dimensions, animations an
 version: 0.1.0
 publish_to: none
 
+resolution: workspace
+
 environment:
   sdk: '>=3.14.3 <4.0.0'
   flutter: '>=3.50.3'

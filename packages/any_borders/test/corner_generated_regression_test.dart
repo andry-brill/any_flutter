@@ -1,5 +1,6 @@
 import 'package:any_borders/any_borders.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import 'corner_matrix_test.dart' show contour;
 
 List<Point> fixture600() {
@@ -13,7 +14,7 @@ List<Point> fixture600() {
     Offset(54.60971198632518, 77.19414204428213),
     Offset(115.62184548548787, 35.029819117406234),
     Offset(189.76526553869851, 36.78019759495781),
-    Offset(248.71970572779122, 81.77669239168841)
+    Offset(248.71970572779122, 81.77669239168841),
   ];
   const radii = [
     3.8125269444288126,
@@ -25,7 +26,7 @@ List<Point> fixture600() {
     9.581981208681457,
     21.827796925936656,
     4.279308152873745,
-    7.343387005248745
+    7.343387005248745,
   ];
   const widths = [
     3.0558289149530338,
@@ -37,28 +38,31 @@ List<Point> fixture600() {
     1.3630815787396213,
     9.997877134534727,
     4.7063246026547105,
-    7.003998990434213
+    7.003998990434213,
   ];
   const aligns = [0.0, -1.0, 0.5, -1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0];
   return List.generate(
-      vertices.length,
-      (i) => Point(
-          point: vertices[i],
-          shape: switch (i % 3) {
-            0 => RoundedCorner(radius: radii[i]),
-            1 => InverseRoundedCorner(radius: radii[i]),
-            _ => BevelCorner(radius: radii[i])
-          },
-          side: Side(width: widths[i], align: aligns[i])));
+    vertices.length,
+    (i) => Point(
+      point: vertices[i],
+      shape: switch (i % 3) {
+        0 => RoundedCorner(radius: radii[i]),
+        1 => InverseRoundedCorner(radius: radii[i]),
+        _ => BevelCorner(radius: radii[i]),
+      },
+      side: Side(width: widths[i], align: aligns[i]),
+    ),
+  );
 }
 
 List<Point> reversePoints(List<Point> points) => List.generate(points.length, (i) {
-      final old = points.length - 1 - i, p = points[old];
-      return Point(
-          point: p.point,
-          shape: p.shape.copyWith(p: p.shape.n, n: p.shape.p),
-          side: points[(old - 1) % points.length].side);
-    });
+  final old = points.length - 1 - i, p = points[old];
+  return Point(
+    point: p.point,
+    shape: p.shape.copyWith(p: p.shape.n, n: p.shape.p),
+    side: points[(old - 1) % points.length].side,
+  );
+});
 List<Point> fixture80() {
   const vertices = [
     Offset(54.10000067754845, 222.13314168919715),
@@ -68,7 +72,7 @@ List<Point> fixture80() {
     Offset(245.89999932245155, 77.86685831080284),
     Offset(268.81737347341215, 166.80570619996942),
     Offset(222.13314168919715, 245.89999932245155),
-    Offset(133.19429380003058, 268.8173734734122)
+    Offset(133.19429380003058, 268.8173734734122),
   ];
   const p = [
     7.309419409521624,
@@ -78,7 +82,7 @@ List<Point> fixture80() {
     22.14559667599859,
     27.909937125452306,
     12.57196267129996,
-    15.46025494823603
+    15.46025494823603,
   ];
   const n = [
     23.907951568525213,
@@ -88,7 +92,7 @@ List<Point> fixture80() {
     21.3043532731472,
     2.1054564710688703,
     9.20696222775172,
-    3.6397808545927646
+    3.6397808545927646,
   ];
   const widths = [
     8.812572121327085,
@@ -98,19 +102,21 @@ List<Point> fixture80() {
     9.322615413457996,
     8.285538527494799,
     3.328694720326125,
-    10.347828361377157
+    10.347828361377157,
   ];
   const aligns = [0.0, 1.0, 0.5, -0.5, -1.0, 0.5, 0.5, 1.0];
   return List.generate(
-      vertices.length,
-      (i) => Point(
-          point: vertices[i],
-          shape: switch (i % 3) {
-            0 => BevelCorner.elliptical(p: p[i], n: n[i]),
-            1 => RoundedCorner.elliptical(p: p[i], n: n[i]),
-            _ => InverseRoundedCorner.elliptical(p: p[i], n: n[i])
-          },
-          side: Side(width: widths[i], align: aligns[i])));
+    vertices.length,
+    (i) => Point(
+      point: vertices[i],
+      shape: switch (i % 3) {
+        0 => BevelCorner.elliptical(p: p[i], n: n[i]),
+        1 => RoundedCorner.elliptical(p: p[i], n: n[i]),
+        _ => InverseRoundedCorner.elliptical(p: p[i], n: n[i]),
+      },
+      side: Side(width: widths[i], align: aligns[i]),
+    ),
+  );
 }
 
 // Seed 20260915, case 280: subtracting the compound sweep from the source

@@ -9,20 +9,22 @@ const _size = Size(100, 100);
 const _side = Side(width: 4, align: 0, color: Color(0xff145a55));
 const _a = Offset.zero, _b = Offset(100, 0), _c = Offset(100, 100), _d = Offset(0, 100);
 
-Point _point(Offset point,
-        {Side side = _side,
-        Segment segment = const Line(),
-        Corner shape = const RoundedCorner(),
-        Corner? outer,
-        Corner? inner}) =>
-    Point(point: point, side: side, segment: segment, shape: shape, outer: outer, inner: inner);
+Point _point(
+  Offset point, {
+  Side side = _side,
+  Segment segment = const Line(),
+  Corner shape = const RoundedCorner(),
+  Corner? outer,
+  Corner? inner,
+}) => Point(point: point, side: side, segment: segment, shape: shape, outer: outer, inner: inner);
 
 Contour _contour(List<Point> points) => Contour(
-    points: points,
-    background: null,
-    backgroundBase: ShapeBase.shapeBorder,
-    clipBase: ShapeBase.shapeBorder,
-    shadowBase: ShapeBase.outerBorder);
+  points: points,
+  background: null,
+  backgroundBase: ShapeBase.shapeBorder,
+  clipBase: ShapeBase.shapeBorder,
+  shadowBase: ShapeBase.outerBorder,
+);
 
 class _Outline extends Decoration {
   final List<Point> vertices;
@@ -40,16 +42,23 @@ class _Outline extends Decoration {
 void main() {
   test('the final point in a cyclic run owns the whole outgoing edge and corner', () {
     const outgoing = Side(
-        width: 8, align: 0, color: Color(0xff135bb2), dash: Dash(pattern: [12, 14]), end: StraightSideEnd(trim: 15));
+      width: 8,
+      align: 0,
+      color: Color(0xff135bb2),
+      dash: Dash(pattern: [12, 14]),
+      end: StraightSideEnd(trim: 15),
+    );
     const hidden = Side(width: 12, color: Color(0xffff00ff));
     const arc = Arc(bulge: .2);
     final extra = _point(_a, side: hidden, shape: const BevelCorner(radius: 27), segment: const Arc(bulge: 1));
-    final owner = _point(_a,
-        side: outgoing,
-        segment: arc,
-        shape: const RoundedCorner(radius: 12),
-        outer: const RoundedCorner(radius: 17),
-        inner: const RoundedCorner(radius: 7));
+    final owner = _point(
+      _a,
+      side: outgoing,
+      segment: arc,
+      shape: const RoundedCorner(radius: 12),
+      outer: const RoundedCorner(radius: 17),
+      inner: const RoundedCorner(radius: 7),
+    );
     final points = [extra, owner, _point(_b), _point(_c), _point(_d), extra, extra];
     final expected = _contour(points.sublist(1, 5));
     for (int start = 0; start < points.length; start++) {
@@ -69,8 +78,10 @@ void main() {
       for (final base in ShapeBase.values) {
         expect(c.pathFor(base).getBounds(), expected.pathFor(base).getBounds());
       }
-      expect(c.regions(backgroundMerge: false).regions.map((r) => r.$1.color),
-          unorderedEquals([_side.color, outgoing.color]));
+      expect(
+        c.regions(backgroundMerge: false).regions.map((r) => r.$1.color),
+        unorderedEquals([_side.color, outgoing.color]),
+      );
     }
   });
 
@@ -81,7 +92,7 @@ void main() {
       _point(const Offset(2e-9, 0)),
       _point(_b),
       _point(_c),
-      _point(_d)
+      _point(_d),
     ];
     final c = _contour(points);
     expect(c.count, 5);
@@ -89,8 +100,14 @@ void main() {
     expect(c.sideLength.first, closeTo(2e-9 - 5e-13, 1e-20));
     points.clear();
     expect(c.segmentAt(0).end, const Offset(2e-9, 0));
-    final backtrack =
-        _contour([_point(_a), _point(const Offset(-10, 0)), _point(_a), _point(_b), _point(_c), _point(_d)]);
+    final backtrack = _contour([
+      _point(_a),
+      _point(const Offset(-10, 0)),
+      _point(_a),
+      _point(_b),
+      _point(_c),
+      _point(_d),
+    ]);
     expect(backtrack.count, 6);
     expect(backtrack.frames[1].backtracking, isTrue);
   });
@@ -138,7 +155,12 @@ void main() {
 
   test('collapsed tab feet expand without changing endpoint samples at halfway', () {
     TabDecoration tab(double r) => TabDecoration(
-        border: BoxBorder(sides: _side, bottomLeft: RoundedCorner(radius: r), bottomRight: RoundedCorner(radius: r)));
+      border: BoxBorder(
+        sides: _side,
+        bottomLeft: RoundedCorner(radius: r),
+        bottomRight: RoundedCorner(radius: r),
+      ),
+    );
     for (final reverse in [false, true]) {
       final tween = DecorationTween(begin: tab(reverse ? 20 : 0), end: tab(reverse ? 0 : 20));
       for (final t in [0.0, .01, .49, .5, .51, .99, 1.0]) {
@@ -176,22 +198,20 @@ void main() {
 
   test('prepared corners stay with their authored points as indices change', () {
     _Outline outline(Offset first, Offset second, bool explicit) => _Outline([
-          _point(_a),
-          _point(first),
-          _point(second),
-          _point(_b),
-          _point(_c,
-              shape: const RoundedCorner(radius: 8),
-              outer: explicit ? const RoundedCorner(radius: 18) : null,
-              inner: explicit ? const RoundedCorner(radius: 14) : null),
-          _point(_d, shape: const RoundedCorner(radius: 3)),
-        ]);
+      _point(_a),
+      _point(first),
+      _point(second),
+      _point(_b),
+      _point(
+        _c,
+        shape: const RoundedCorner(radius: 8),
+        outer: explicit ? const RoundedCorner(radius: 18) : null,
+        inner: explicit ? const RoundedCorner(radius: 14) : null,
+      ),
+      _point(_d, shape: const RoundedCorner(radius: 3)),
+    ]);
     const x = Offset(40, -20), y = Offset(60, 20), z = Offset(50, 0);
-    for (final (first, second, collapse) in [
-      (x, y, .5),
-      (z, z, 0.0),
-      (y, x, 1.0),
-    ]) {
+    for (final (first, second, collapse) in [(x, y, .5), (z, z, 0.0), (y, x, 1.0)]) {
       final start = outline(first, second, true);
       final end = collapse == 1 ? outline(z, z, false) : outline(y, x, false);
       final tween = DecorationTween(begin: start, end: end);
@@ -216,13 +236,13 @@ void main() {
 
   test('fixed duplicate runs normalize the surviving corners on every frame', () {
     _Outline outline(double radius) => _Outline([
-          _point(_a, shape: const BevelCorner(radius: 34)),
-          _point(_a, shape: RoundedCorner(radius: radius)),
-          _point(_b),
-          _point(_c),
-          _point(_d),
-          _point(_a),
-        ]);
+      _point(_a, shape: const BevelCorner(radius: 34)),
+      _point(_a, shape: RoundedCorner(radius: radius)),
+      _point(_b),
+      _point(_c),
+      _point(_d),
+      _point(_a),
+    ]);
     final tween = DecorationTween(begin: outline(8), end: outline(24));
     final first = tween.lerp(.25).buildContour(_size, null);
     final second = tween.lerp(.75).buildContour(_size, null);

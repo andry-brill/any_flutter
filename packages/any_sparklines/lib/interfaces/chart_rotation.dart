@@ -9,9 +9,9 @@ enum ChartRotation {
   d270;
 
   double get angle => switch (this) {
-        ChartRotation.d0 => 0.0,
-        ChartRotation.d90 => pi / 2,
-        ChartRotation.d180 => pi,
-        ChartRotation.d270 => 3 * pi / 2,
-      };
+    ChartRotation.d0 => 0.0,
+    ChartRotation.d90 => pi / 2,
+    ChartRotation.d180 => pi,
+    ChartRotation.d270 => 3 * pi / 2,
+  };
 }

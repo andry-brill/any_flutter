@@ -14,38 +14,16 @@ const _afterThirtyMinutes = Duration(minutes: 30, microseconds: 1);
 /// current year, or a localized year-month-day in other years, combined with a
 /// localized clock without seconds.
 const steps = <TimeAgoStep>[
-  TimeAgoStep.custom(
-    unit: TimeAgoUnit.now,
-    formatter: _now,
-    nextUpdate: _neverUpdates,
-  ),
-  TimeAgoStep.unit(
-    TimeAgoUnit.minute,
-    minTime: _afterOneMinute,
-  ),
-  TimeAgoStep.custom(
-    minTime: _afterThirtyMinutes,
-    formatter: _dateTime,
-    nextUpdate: _nextUpdate,
-  ),
+  TimeAgoStep.custom(unit: TimeAgoUnit.now, formatter: _now, nextUpdate: _neverUpdates),
+  TimeAgoStep.unit(TimeAgoUnit.minute, minTime: _afterOneMinute),
+  TimeAgoStep.custom(minTime: _afterThirtyMinutes, formatter: _dateTime, nextUpdate: _nextUpdate),
 ];
 
 /// The same behavior as [steps], with seconds in the localized clock.
 const stepsWithSeconds = <TimeAgoStep>[
-  TimeAgoStep.custom(
-    unit: TimeAgoUnit.now,
-    formatter: _now,
-    nextUpdate: _neverUpdates,
-  ),
-  TimeAgoStep.unit(
-    TimeAgoUnit.minute,
-    minTime: _afterOneMinute,
-  ),
-  TimeAgoStep.custom(
-    minTime: _afterThirtyMinutes,
-    formatter: _dateTimeWithSeconds,
-    nextUpdate: _nextUpdate,
-  ),
+  TimeAgoStep.custom(unit: TimeAgoUnit.now, formatter: _now, nextUpdate: _neverUpdates),
+  TimeAgoStep.unit(TimeAgoUnit.minute, minTime: _afterOneMinute),
+  TimeAgoStep.custom(minTime: _afterThirtyMinutes, formatter: _dateTimeWithSeconds, nextUpdate: _nextUpdate),
 ];
 
 String _now(TimeAgoStepContext context) {
@@ -60,10 +38,7 @@ String _dateTimeWithSeconds(TimeAgoStepContext context) {
   return _formatDateTime(context, includeSeconds: true);
 }
 
-String _formatDateTime(
-  TimeAgoStepContext context, {
-  required bool includeSeconds,
-}) {
+String _formatDateTime(TimeAgoStepContext context, {required bool includeSeconds}) {
   final time = context.time;
   final to = context.to;
   if (time == null || to == null) {
@@ -76,19 +51,10 @@ String _formatDateTime(
     1 => (calendar.yesterday, true),
     0 => (calendar.today, true),
     -1 => (calendar.tomorrow, true),
-    _ when time.year == to.year => (
-        context.resolvedFunctions.formatMonthDay(time),
-        false,
-      ),
-    _ => (
-        context.resolvedFunctions.formatYearMonthDay(time),
-        false,
-      ),
+    _ when time.year == to.year => (context.resolvedFunctions.formatMonthDay(time), false),
+    _ => (context.resolvedFunctions.formatYearMonthDay(time), false),
   };
-  final clock = context.resolvedFunctions.formatTime(
-    time,
-    includeSeconds: includeSeconds,
-  );
+  final clock = context.resolvedFunctions.formatTime(time, includeSeconds: includeSeconds);
   return calendar.combineDateAndTime(date, clock, relative: relative);
 }
 

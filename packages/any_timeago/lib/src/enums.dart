@@ -27,7 +27,7 @@ enum TimeAgoUnit {
   year(31556952000000, Duration.microsecondsPerDay * 360);
 
   const TimeAgoUnit(this.microseconds, [int? fixedMultiMicroseconds])
-      : fixedMultiMicroseconds = fixedMultiMicroseconds ?? microseconds;
+    : fixedMultiMicroseconds = fixedMultiMicroseconds ?? microseconds;
 
   /// Approximate length of this unit in microseconds.
   ///
@@ -74,17 +74,10 @@ enum TimeAgoUnit {
   /// [nextUnits] is treated as a set of overrides for [defaultNextUnits].
   /// [cutoff] takes precedence over unit conversion. Returns null when neither
   /// a cutoff nor a next unit is available, as for [TimeAgoUnit.year].
-  int? upperBound({
-    Map<TimeAgoUnit, TimeAgoUnit>? nextUnits,
-    int? cutoff,
-  }) {
+  int? upperBound({Map<TimeAgoUnit, TimeAgoUnit>? nextUnits, int? cutoff}) {
     if (cutoff != null) {
       if (cutoff <= 0) {
-        throw ArgumentError.value(
-          cutoff,
-          'cutoff',
-          'Cutoff must be greater than zero.',
-        );
+        throw ArgumentError.value(cutoff, 'cutoff', 'Cutoff must be greater than zero.');
       }
       return cutoff;
     }
@@ -94,11 +87,7 @@ enum TimeAgoUnit {
       return null;
     }
     if (this == TimeAgoUnit.now || nextUnit == TimeAgoUnit.now || nextUnit.microseconds <= microseconds) {
-      throw ArgumentError.value(
-        nextUnit,
-        'nextUnits[$name]',
-        'The next unit must be a larger numeric unit.',
-      );
+      throw ArgumentError.value(nextUnit, 'nextUnits[$name]', 'The next unit must be a larger numeric unit.');
     }
     return (nextUnit.microseconds + microseconds - 1) ~/ microseconds;
   }
@@ -114,11 +103,4 @@ enum TimeAgoRounding {
 }
 
 /// Unicode plural categories available to locale definitions.
-enum TimeAgoPluralCategory {
-  zero,
-  one,
-  two,
-  few,
-  many,
-  other,
-}
+enum TimeAgoPluralCategory { zero, one, two, few, many, other }

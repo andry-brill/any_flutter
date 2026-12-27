@@ -23,10 +23,10 @@ sealed class _DashLayout {
   late final double ink, space, cycle, minGap;
 
   _DashLayout(this.dash, this.length, double width, {this.resizeCorners = false})
-      : pattern = dash.pattern,
-        capWidth = dash.cap == DashCap.round ? width : 0,
-        resizeDashes = dash.resizing.contains(DashResize.dashes),
-        resizeGaps = dash.resizing.contains(DashResize.gaps) {
+    : pattern = dash.pattern,
+      capWidth = dash.cap == DashCap.round ? width : 0,
+      resizeDashes = dash.resizing.contains(DashResize.dashes),
+      resizeGaps = dash.resizing.contains(DashResize.gaps) {
     pairs = pattern.length.isOdd ? pattern.length : pattern.length ~/ 2;
     double painted = 0, gaps = 0, shortest = double.infinity;
     for (int i = 0; i < pairs; i++) {
@@ -131,7 +131,7 @@ final class _PeriodicDashLayout extends _DashLayout {
 /// Each end contributes a reserved portion of the corner dash.
 final class _CornerDashLayout extends _DashLayout {
   _CornerDashLayout(Dash dash, double length, double width)
-      : super(dash, length, width, resizeCorners: dash.resizing.contains(DashResize.corners));
+    : super(dash, length, width, resizeCorners: dash.resizing.contains(DashResize.corners));
 
   @override
   void _candidates(double room, _DashCandidate consider) {

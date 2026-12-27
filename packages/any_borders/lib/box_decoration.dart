@@ -9,12 +9,7 @@ import 'edge_profile.dart';
 import 'src/geometry/core.dart' show PointConstruction;
 import 'src/utils.dart';
 
-enum BoxShape {
-  rectangle,
-  square,
-  circle,
-  pill,
-}
+enum BoxShape { rectangle, square, circle, pill }
 
 /// Rectangular border with independent side and corner overrides.
 class BoxBorder extends Border {
@@ -101,18 +96,18 @@ class BoxBorder extends Border {
     this.innerBottomRight,
     this.innerBottomLeft,
   }) : super(
-          corners: shape == BoxShape.circle || shape == BoxShape.pill ? const RoundedCorner.infinity() : corners,
-          ratio: shape == BoxShape.circle || shape == BoxShape.square ? 1.0 : ratio,
-        );
+         corners: shape == BoxShape.circle || shape == BoxShape.pill ? const RoundedCorner.infinity() : corners,
+         ratio: shape == BoxShape.circle || shape == BoxShape.square ? 1.0 : ratio,
+       );
 
   /// Whole-side fallbacks in top, right, bottom, left construction order.
   @override
   List<Side> get resolvedSides => List<Side>.unmodifiable([
-        top ?? horizontal ?? sides,
-        right ?? vertical ?? sides,
-        bottom ?? horizontal ?? sides,
-        left ?? vertical ?? sides,
-      ]);
+    top ?? horizontal ?? sides,
+    right ?? vertical ?? sides,
+    bottom ?? horizontal ?? sides,
+    left ?? vertical ?? sides,
+  ]);
 
   @override
   bool operator ==(Object other) {
@@ -144,27 +139,27 @@ class BoxBorder extends Border {
 
   @override
   int get hashCode => Object.hash(
-        super.hashCode,
-        breaks.isEmpty ? profiles : Object.hash(profiles, Object.hashAll(breaks)),
-        left,
-        top,
-        right,
-        bottom,
-        horizontal,
-        vertical,
-        topLeft,
-        topRight,
-        bottomRight,
-        bottomLeft,
-        outerTopLeft,
-        outerTopRight,
-        outerBottomRight,
-        outerBottomLeft,
-        innerTopLeft,
-        innerTopRight,
-        innerBottomRight,
-        innerBottomLeft,
-      );
+    super.hashCode,
+    breaks.isEmpty ? profiles : Object.hash(profiles, Object.hashAll(breaks)),
+    left,
+    top,
+    right,
+    bottom,
+    horizontal,
+    vertical,
+    topLeft,
+    topRight,
+    bottomRight,
+    bottomLeft,
+    outerTopLeft,
+    outerTopRight,
+    outerBottomRight,
+    outerBottomLeft,
+    innerTopLeft,
+    innerTopRight,
+    innerBottomRight,
+    innerBottomLeft,
+  );
 }
 
 /// Rectangular [Decoration] with independent side and corner overrides.
@@ -197,14 +192,28 @@ class BoxDecoration extends Decoration {
   BoxBorder get border => super.border as BoxBorder;
 
   @override
-  Rect adjustBounds(Rect layoutBounds, TextDirection? textDirection, covariant BoxBorder border, double offset,
-          List<double> sideOffsets) =>
-      Utils.displaceBox(layoutBounds, offset,
-          top: sideOffsets[0], right: sideOffsets[1], bottom: sideOffsets[2], left: sideOffsets[3]);
+  Rect adjustBounds(
+    Rect layoutBounds,
+    TextDirection? textDirection,
+    covariant BoxBorder border,
+    double offset,
+    List<double> sideOffsets,
+  ) => Utils.displaceBox(
+    layoutBounds,
+    offset,
+    top: sideOffsets[0],
+    right: sideOffsets[1],
+    bottom: sideOffsets[2],
+    left: sideOffsets[3],
+  );
 
   @override
   List<Point> buildPoints(
-      Rect bounds, TextDirection? textDirection, covariant BoxBorder border, List<double> sideOffsets) {
+    Rect bounds,
+    TextDirection? textDirection,
+    covariant BoxBorder border,
+    List<double> sideOffsets,
+  ) {
     final resolved = border.resolvedSides;
     final sides = [
       for (var i = 0; i < resolved.length; i++)
@@ -260,8 +269,9 @@ class BoxDecoration extends Decoration {
         continue;
       }
       final edge = vertices[(i + 1) % 4].point - p.point;
-      final segment =
-          profile is WholeEdgeProfile ? _localSegment(profile.firstSegment(edge.distance, p.side), edge) : p.segment;
+      final segment = profile is WholeEdgeProfile
+          ? _localSegment(profile.firstSegment(edge.distance, p.side), edge)
+          : p.segment;
       vertices[i] = p.forBoxEdge(bounds, i, border.breaks, segment);
     }
     return [
@@ -286,7 +296,10 @@ class BoxDecoration extends Decoration {
     final inward = Offset(-tangent.dy, tangent.dx);
     for (final p in profile.buildPoints(edge.distance, start.side)) {
       yield p.inBoxProfile(
-          start, start.point + tangent * p.point.dx + inward * p.point.dy, _localSegment(p.segment, edge));
+        start,
+        start.point + tangent * p.point.dx + inward * p.point.dy,
+        _localSegment(p.segment, edge),
+      );
     }
   }
 

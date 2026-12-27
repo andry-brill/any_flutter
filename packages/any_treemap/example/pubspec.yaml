@@ -2,6 +2,8 @@ name: any_treemap_example
 description: Example application for any_treemap.
 publish_to: none
 
+resolution: workspace
+
 environment:
   sdk: '>=3.14.3 <4.0.0'
   flutter: '>=3.50.3'

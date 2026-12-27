@@ -52,9 +52,11 @@ Future<int> checkFillRegressions() async {
               final actual = List.generate(4, (i) => bytes.getUint8((y * image.width + x) * 4 + i));
               for (var i = 0; i < 4; i++) {
                 if ((actual[i] - sample.$3[i]).abs() > 1) {
-                  throw StateError('${corner.runtimeType} $mode DPR $dpr '
-                      'at (${sample.$1}, ${sample.$2}): '
-                      'expected ${sample.$3}, got $actual');
+                  throw StateError(
+                    '${corner.runtimeType} $mode DPR $dpr '
+                    'at (${sample.$1}, ${sample.$2}): '
+                    'expected ${sample.$3}, got $actual',
+                  );
                 }
               }
               checks++;
@@ -83,22 +85,30 @@ Future<int> checkSideFillRegressions() async {
       final sides = List.generate(4, (i) {
         final rgb = 0x224466 + i * 0x201111;
         return Side(
-            width: 12,
-            color: Color(0x80000000 + rgb),
-            gradient: mode == 'solid'
-                ? null
-                : LinearGradient(colors: [
+          width: 12,
+          color: Color(0x80000000 + rgb),
+          gradient: mode == 'solid'
+              ? null
+              : LinearGradient(
+                  colors: [
                     Color((mode == 'alpha gradient' ? 0x40000000 : 0x80000000) + rgb),
-                    Color((mode == 'alpha gradient' ? 0xc0000000 : 0x80000000) + rgb)
-                  ]));
+                    Color((mode == 'alpha gradient' ? 0xc0000000 : 0x80000000) + rgb),
+                  ],
+                ),
+        );
       });
       final decoration = BoxDecoration(
-          enableCache: false,
-          border: BoxBorder(corners: corner, top: sides[0], right: sides[1], bottom: sides[2], left: sides[3]));
+        enableCache: false,
+        border: BoxBorder(corners: corner, top: sides[0], right: sides[1], bottom: sides[2], left: sides[3]),
+      );
       final contour = decoration.buildContour(const Size(100, 80), TextDirection.ltr);
       final outer = contour.pathFor(ShapeBase.outerBorder), inner = contour.pathFor(ShapeBase.innerBorder);
-      final topBounds =
-          contour.regions(backgroundMerge: false).regions.singleWhere((r) => r.$1 == sides[0]).$2.getBounds();
+      final topBounds = contour
+          .regions(backgroundMerge: false)
+          .regions
+          .singleWhere((r) => r.$1 == sides[0])
+          .$2
+          .getBounds();
       for (final dpr in [1, 2, 3]) {
         final recorder = ui.PictureRecorder();
         final canvas = Canvas(recorder)
@@ -106,7 +116,10 @@ Future<int> checkSideFillRegressions() async {
           ..translate(10, 10);
         final painter = decoration.createBoxPainter();
         painter.paint(
-            canvas, Offset.zero, const ImageConfiguration(size: Size(100, 80), textDirection: TextDirection.ltr));
+          canvas,
+          Offset.zero,
+          const ImageConfiguration(size: Size(100, 80), textDirection: TextDirection.ltr),
+        );
         final picture = recorder.endRecording(), image = await picture.toImage(120 * dpr, 100 * dpr);
         try {
           final bytes = (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!;
@@ -114,20 +127,25 @@ Future<int> checkSideFillRegressions() async {
           // route, including CanvasKit's corner-junction coverage quantization.
           final groupedSides = sides.map((s) => _GroupedSide(s)).toList();
           final grouped = BoxDecoration(
-              enableCache: false,
-              border: BoxBorder(
-                  corners: corner,
-                  top: groupedSides[0],
-                  right: groupedSides[1],
-                  bottom: groupedSides[2],
-                  left: groupedSides[3]));
+            enableCache: false,
+            border: BoxBorder(
+              corners: corner,
+              top: groupedSides[0],
+              right: groupedSides[1],
+              bottom: groupedSides[2],
+              left: groupedSides[3],
+            ),
+          );
           final oldRecorder = ui.PictureRecorder(),
               oldCanvas = Canvas(oldRecorder)
                 ..scale(dpr.toDouble())
                 ..translate(10, 10);
           final oldPainter = grouped.createBoxPainter();
           oldPainter.paint(
-              oldCanvas, Offset.zero, const ImageConfiguration(size: Size(100, 80), textDirection: TextDirection.ltr));
+            oldCanvas,
+            Offset.zero,
+            const ImageConfiguration(size: Size(100, 80), textDirection: TextDirection.ltr),
+          );
           final oldPicture = oldRecorder.endRecording(), oldImage = await oldPicture.toImage(120 * dpr, 100 * dpr);
           try {
             final previous = (await oldImage.toByteData(format: ui.ImageByteFormat.rawRgba))!;
@@ -164,7 +182,7 @@ Future<int> checkSideFillRegressions() async {
                 final p = Offset((x + 0.5) / dpr - 10, (y + 0.5) / dpr - 10);
                 final neighborhood = [
                   for (final dx in [-1, 0, 1])
-                    for (final dy in [-1, 0, 1]) p + Offset(dx / dpr, dy / dpr)
+                    for (final dy in [-1, 0, 1]) p + Offset(dx / dpr, dy / dpr),
                 ];
                 final safelyInside = neighborhood.every((q) => outer.contains(q) && !inner.contains(q));
                 if (!safelyInside) continue;
@@ -206,8 +224,14 @@ class _TilePainter implements DecorationImagePainter {
   _TilePainter(this.tile);
 
   @override
-  void paint(Canvas canvas, Rect rect, Path? clipPath, ImageConfiguration configuration,
-      {double blend = 1, BlendMode blendMode = BlendMode.srcOver}) {
+  void paint(
+    Canvas canvas,
+    Rect rect,
+    Path? clipPath,
+    ImageConfiguration configuration, {
+    double blend = 1,
+    BlendMode blendMode = BlendMode.srcOver,
+  }) {
     canvas.save();
     if (clipPath != null) canvas.clipPath(clipPath);
     canvas.drawImageRect(tile, const Rect.fromLTWH(0, 0, 2, 2), rect, Paint());

@@ -18,7 +18,7 @@ jobs:
         with:
           flutter-version-file: .fvmrc
           cache: true
-      - run: dart pub get --enforce-lockfile
+      - run: flutter pub get --enforce-lockfile
       - id: matrix
         run: dart run tool/check.dart --matrix >> "$GITHUB_OUTPUT"
 
@@ -41,8 +41,10 @@ jobs:
         with:
           flutter-version: ${{ matrix.package.minimum }}
           cache: true
-      # Run directly without resolving the newer root development dependencies.
-      - run: dart tool/consumer.dart ${{ matrix.package.name }}
+      # Keep the older SDK outside the workspace, even if a package config exists.
+      - run: |
+          cp tool/consumer.dart "$RUNNER_TEMP/consumer.dart"
+          dart "$RUNNER_TEMP/consumer.dart" ${{ matrix.package.name }}
 
   latest:
     needs: discover
@@ -58,7 +60,7 @@ jobs:
         with:
           channel: stable
           cache: true
-      - run: dart pub get
+      - run: flutter pub get
       - run: dart run tool/check.dart ${{ matrix.package.name }} --upgrade
       - uses: actions/upload-artifact@v7
         if: failure()

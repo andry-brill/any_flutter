@@ -34,15 +34,23 @@ void main() {
     const size = Size(200, 120);
     const side = Side(width: 6, color: Color(0xff224466));
     const box = BoxDecoration(border: BoxBorder(sides: side));
-    const round = BoxDecoration(border: BoxBorder(sides: side, corners: RoundedCorner(radius: 28)));
+    const round = BoxDecoration(
+      border: BoxBorder(sides: side, corners: RoundedCorner(radius: 28)),
+    );
     for (final f in directGeometryFixtures().where((f) => f.ordinary)) {
       measure(f.name, 700, (_) => f.build().regions(backgroundMerge: false));
     }
     final tween = DecorationTween(begin: box, end: round);
-    measure('persistent tween', 1500,
-        (i) => tween.lerp((i % 60 + .5) / 60).buildContour(size, TextDirection.ltr).regions(backgroundMerge: true));
     measure(
-        'cached geometry', 10000, (_) => round.buildContour(size, TextDirection.ltr).regions(backgroundMerge: true));
+      'persistent tween',
+      1500,
+      (i) => tween.lerp((i % 60 + .5) / 60).buildContour(size, TextDirection.ltr).regions(backgroundMerge: true),
+    );
+    measure(
+      'cached geometry',
+      10000,
+      (_) => round.buildContour(size, TextDirection.ltr).regions(backgroundMerge: true),
+    );
     final painter = round.createBoxPainter();
     const config = ImageConfiguration(size: size, textDirection: TextDirection.ltr);
     measure('cached paint', 2000, (i) {

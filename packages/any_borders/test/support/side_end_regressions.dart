@@ -19,11 +19,17 @@ class _Split extends Decoration {
     final dash = dashed ? const Dash(pattern: [72, 12], resizing: {}, cap: DashCap.round) : null;
     final side = Side(width: 12, align: 0, dash: dash, color: _red);
     return [
-      point(bounds.topLeft, border: border, side: side.copyWith(end: before)),
-      point(bounds.topCenter,
-          border: border,
-          side: side.copyWith(start: after, color: _blue),
-          marker: const CircleMarker(3, fill: Side(color: _green))),
+      point(
+        bounds.topLeft,
+        border: border,
+        side: side.copyWith(end: before),
+      ),
+      point(
+        bounds.topCenter,
+        border: border,
+        side: side.copyWith(start: after, color: _blue),
+        marker: const CircleMarker(3, fill: Side(color: _green)),
+      ),
       point(bounds.topRight, border: border, side: side),
       point(bounds.bottomRight, border: border, side: side),
       point(bounds.bottomLeft, border: border, side: side),
@@ -43,18 +49,23 @@ Future<int> checkSideEnds() async {
   int checks = 0;
   for (final cap in ['straight', 'slanted', 'round', 'zigzag', 'wave']) {
     SideEnd end(double trim) => switch (cap) {
-          'straight' => StraightSideEnd(trim: trim),
-          'slanted' => SlantedSideEnd(trim: trim, depth: 4),
-          'round' => RoundedSideEnd(trim: trim),
-          'zigzag' => ZigZagSideEnd(trim: trim, depth: 5),
-          _ => ZigZagSideEnd.wave(trim: trim, depth: 5),
-        };
+      'straight' => StraightSideEnd(trim: trim),
+      'slanted' => SlantedSideEnd(trim: trim, depth: 4),
+      'round' => RoundedSideEnd(trim: trim),
+      'zigzag' => ZigZagSideEnd(trim: trim, depth: 5),
+      _ => ZigZagSideEnd.wave(trim: trim, depth: 5),
+    };
     for (final dashed in [false, true]) {
       final decoration = _Split(end(12), end(20), dashed);
       for (final dpr in [1, 2, 3]) {
         final recorder = ui.PictureRecorder(), canvas = Canvas(recorder)..scale(dpr.toDouble());
-        final renderer = decoration.resolveRenderer(ImageConfiguration(
-            size: const Size(160, 80), devicePixelRatio: dpr.toDouble(), textDirection: TextDirection.ltr));
+        final renderer = decoration.resolveRenderer(
+          ImageConfiguration(
+            size: const Size(160, 80),
+            devicePixelRatio: dpr.toDouble(),
+            textDirection: TextDirection.ltr,
+          ),
+        );
         try {
           renderer.paint(canvas, const Offset(0, 10));
         } finally {
@@ -71,11 +82,17 @@ Future<int> checkSideEnds() async {
             final dx = x * dpr + dpr ~/ 2;
             final dy = (10 + y) * dpr + dpr ~/ 2;
             final i = (dy * image.width + dx) * 4;
-            final actual =
-                Color.fromARGB(bytes.getUint8(i + 3), bytes.getUint8(i), bytes.getUint8(i + 1), bytes.getUint8(i + 2));
+            final actual = Color.fromARGB(
+              bytes.getUint8(i + 3),
+              bytes.getUint8(i),
+              bytes.getUint8(i + 1),
+              bytes.getUint8(i + 2),
+            );
             if (actual != (expected ?? const Color(0))) {
-              throw StateError('end=$cap dashed=$dashed dpr=$dpr ($x,$y) '
-                  'expected $expected got $actual');
+              throw StateError(
+                'end=$cap dashed=$dashed dpr=$dpr ($x,$y) '
+                'expected $expected got $actual',
+              );
             }
             checks++;
           }

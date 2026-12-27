@@ -3,12 +3,7 @@ import 'package:flutter/widgets.dart';
 
 const LocaleConfig locale = LocaleConfig(
   locale: Locale.fromSubtags(languageCode: 'hi', scriptCode: 'Latn'),
-  formats: TimeAgoFormatSet(
-    long: _long,
-    short: _short,
-    narrow: _narrow,
-    mini: null,
-  ),
+  formats: TimeAgoFormatSet(long: _long, short: _short, narrow: _narrow, mini: null),
   calendar: TimeAgoCalendarLabels(
     yesterday: 'kal',
     today: 'aaj',
@@ -16,11 +11,7 @@ const LocaleConfig locale = LocaleConfig(
     dateTime: '{1}, {0} par',
     relativeDateTime: '{1}, {0} par',
   ),
-  now: TimeAgoNowLabels(
-    past: '1 second pahle',
-    current: 'abhi',
-    future: '1 second mein',
-  ),
+  now: TimeAgoNowLabels(past: '1 second pahle', current: 'abhi', future: '1 second mein'),
   functions: IntlTimeAgoLocaleFunctions(_localeName),
 );
 
@@ -33,12 +24,16 @@ const _long = TimeAgoFormatLabels(
     hour: TimeAgoRelativeUnitLabels.same(current: 'yah ghanta', past: '{0} ghante pahle', future: '{0} ghante mein'),
     day: TimeAgoRelativeUnitLabels.same(current: 'aaj', past: '{0} din pahle', future: '{0} din mein'),
     week: TimeAgoRelativeUnitLabels.same(current: 'is hafte', past: '{0} hafte pahle', future: '{0} hafte mein'),
-    month:
-        TimeAgoRelativeUnitLabels.same(current: 'yah maheena', past: '{0} maheene pahle', future: '{0} maheene mein'),
+    month: TimeAgoRelativeUnitLabels.same(
+      current: 'yah maheena',
+      past: '{0} maheene pahle',
+      future: '{0} maheene mein',
+    ),
     quarter: TimeAgoRelativeUnitLabels(
-        current: 'is quarter',
-        past: TimeAgoPluralLabels(one: '{0} quarter pahle', other: '{0} quarters pahle'),
-        future: TimeAgoPluralLabels(one: '{0} quarter mein', other: '{0} quarters mein')),
+      current: 'is quarter',
+      past: TimeAgoPluralLabels(one: '{0} quarter pahle', other: '{0} quarters pahle'),
+      future: TimeAgoPluralLabels(one: '{0} quarter mein', other: '{0} quarters mein'),
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'is saal', past: '{0} saal pahle', future: '{0} saal mein'),
   ),
   units: TimeAgoUnitLabels(
@@ -51,16 +46,8 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels(one: '{0} quarter', other: '{0} quarters'),
     year: TimeAgoPluralLabels.same('{0} saal'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} pahle',
-    future: '{0} mein',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} pahle', future: '{0} mein'),
 );
 
 const _short = TimeAgoFormatLabels(
@@ -68,16 +55,18 @@ const _short = TimeAgoFormatLabels(
     second: TimeAgoRelativeUnitLabels.same(current: 'now', past: '{0} sec. pahle', future: '{0} sec. mein'),
     minute: TimeAgoRelativeUnitLabels.same(current: 'yah minute', past: '{0} min. pahle', future: '{0} min. mein'),
     hour: TimeAgoRelativeUnitLabels(
-        current: 'yah ghanta',
-        past: TimeAgoPluralLabels(one: '{0} hr pahle', other: '{0} hr mein'),
-        future: TimeAgoPluralLabels.same('{0} hr mein')),
+      current: 'yah ghanta',
+      past: TimeAgoPluralLabels(one: '{0} hr pahle', other: '{0} hr mein'),
+      future: TimeAgoPluralLabels.same('{0} hr mein'),
+    ),
     day: TimeAgoRelativeUnitLabels.same(current: 'aaj', past: '{0} din pahle', future: '{0} din mein'),
     week: TimeAgoRelativeUnitLabels.same(current: 'is wk.', past: '{0} wk. pahle', future: '{0} wk. mein'),
     month: TimeAgoRelativeUnitLabels.same(current: 'is mo', past: '{0} mo. pahle', future: '{0} mo. mein'),
     quarter: TimeAgoRelativeUnitLabels(
-        current: 'this qtr.',
-        past: TimeAgoPluralLabels(one: '{0} qtr. pahle', other: '{0} qtrs. pahle'),
-        future: TimeAgoPluralLabels(one: '{0} qtr. mein', other: '{0} qtrs. mein')),
+      current: 'this qtr.',
+      past: TimeAgoPluralLabels(one: '{0} qtr. pahle', other: '{0} qtrs. pahle'),
+      future: TimeAgoPluralLabels(one: '{0} qtr. mein', other: '{0} qtrs. mein'),
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'is yr.', past: '{0} yr. pahle', future: '{0} yr. mein'),
   ),
   units: TimeAgoUnitLabels(
@@ -90,16 +79,8 @@ const _short = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels(one: '{0} qtr.', other: '{0} qtrs.'),
     year: TimeAgoPluralLabels.same('{0} yr.'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} pahle',
-    future: '{0} mein',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} pahle', future: '{0} mein'),
 );
 
 const _narrow = TimeAgoFormatLabels(
@@ -123,14 +104,6 @@ const _narrow = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0}q'),
     year: TimeAgoPluralLabels.same('{0}y'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} pahle',
-    future: '{0} mein',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} pahle', future: '{0} mein'),
 );

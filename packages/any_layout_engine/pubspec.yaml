@@ -17,6 +17,8 @@ screenshots:
   - description: Shrinkable Flex rows in a console with abbreviated labels and icons above a grid with shared borders
     path: screenshots/overview.png
 
+resolution: workspace
+
 environment:
   sdk: '>=3.13.7 <4.0.0'
 

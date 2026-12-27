@@ -1,7 +1,9 @@
 import 'dart:collection';
 
 import 'package:flutter/painting.dart';
+
 import 'dart:math' as math;
+
 import '../interfaces/chart_flip.dart';
 import '../interfaces/chart_insets.dart';
 import '../interfaces/chart_rotation.dart';
@@ -132,17 +134,18 @@ class BetweenLineData with IterableMixin<DataPoint> implements ISparklinesData, 
     if (visible != next.visible) return next;
 
     return BetweenLineData(
-        visible: next.visible,
-        rotation: next.rotation,
-        flip: next.flip,
-        origin: Offset.lerp(origin, next.origin, t) ?? next.origin,
-        layout: next.layout,
-        crop: next.crop,
-        padding: padding.lerp(next.padding, t),
-        from: from.lerpTo(next.from, t) as LineData,
-        to: to.lerpTo(next.to, t) as LineData,
-        areaColor: Color.lerp(areaColor, next.areaColor, t)!,
-        areaGradient: Gradient.lerp(areaGradient, next.areaGradient, t),
-        areaFillType: next.areaFillType);
+      visible: next.visible,
+      rotation: next.rotation,
+      flip: next.flip,
+      origin: Offset.lerp(origin, next.origin, t) ?? next.origin,
+      layout: next.layout,
+      crop: next.crop,
+      padding: padding.lerp(next.padding, t),
+      from: from.lerpTo(next.from, t) as LineData,
+      to: to.lerpTo(next.to, t) as LineData,
+      areaColor: Color.lerp(areaColor, next.areaColor, t)!,
+      areaGradient: Gradient.lerp(areaGradient, next.areaGradient, t),
+      areaFillType: next.areaFillType,
+    );
   }
 }

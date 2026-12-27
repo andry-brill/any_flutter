@@ -3,12 +3,7 @@ import 'package:flutter/widgets.dart';
 
 const LocaleConfig locale = LocaleConfig(
   locale: Locale.fromSubtags(languageCode: 'blo'),
-  formats: TimeAgoFormatSet(
-    long: _long,
-    short: _short,
-    narrow: _narrow,
-    mini: null,
-  ),
+  formats: TimeAgoFormatSet(long: _long, short: _short, narrow: _narrow, mini: null),
   calendar: TimeAgoCalendarLabels(
     yesterday: 'galaɩ',
     today: 'ʊrɔŋ',
@@ -16,11 +11,7 @@ const LocaleConfig locale = LocaleConfig(
     dateTime: '{1}, {0}',
     relativeDateTime: '{1}, {0}',
   ),
-  now: TimeAgoNowLabels(
-    past: '-1 s',
-    current: 'nnyǝmǝ',
-    future: '+1 s',
-  ),
+  now: TimeAgoNowLabels(past: '-1 s', current: 'nnyǝmǝ', future: '+1 s'),
   functions: IntlTimeAgoLocaleFunctions(_localeName),
 );
 
@@ -47,16 +38,8 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} Q'),
     year: TimeAgoPluralLabels.same('{0} y'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '-{0}',
-    future: '+{0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '-{0}', future: '+{0}'),
 );
 
 const _shortNarrowUnits = TimeAgoUnitLabels(
@@ -82,16 +65,8 @@ const _short = TimeAgoFormatLabels(
     year: TimeAgoRelativeUnitLabels.same(current: 'gj. ɖe', past: '-{0} y', future: '+{0} y'),
   ),
   units: _shortNarrowUnits,
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '-{0}',
-    future: '+{0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '-{0}', future: '+{0}'),
 );
 
 const _narrow = TimeAgoFormatLabels(
@@ -106,14 +81,6 @@ const _narrow = TimeAgoFormatLabels(
     year: TimeAgoRelativeUnitLabels.same(current: 'gj ɖe', past: '-{0} y', future: '+{0} y'),
   ),
   units: _shortNarrowUnits,
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '-{0}',
-    future: '+{0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '-{0}', future: '+{0}'),
 );

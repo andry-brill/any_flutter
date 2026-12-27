@@ -11,18 +11,10 @@ part of '../contour.dart';
 /// Image loading and animation invalidate the recording and call [onChanged].
 /// The next paint records the latest content once for all subsequent instances.
 final class DecorationRenderer {
-  DecorationRenderer._(
-    this.decoration,
-    this.configuration,
-    this.onChanged,
-  ) {
+  DecorationRenderer._(this.decoration, this.configuration, this.onChanged) {
     final size = configuration.size;
     if (size == null || !size.width.isFinite || !size.height.isFinite || size.width < 0 || size.height < 0) {
-      throw ArgumentError.value(
-        size,
-        'configuration.size',
-        'Must be a finite, nonnegative size',
-      );
+      throw ArgumentError.value(size, 'configuration.size', 'Must be a finite, nonnegative size');
     }
     _painter = decoration.createBoxPainter(_handleChanged);
     try {

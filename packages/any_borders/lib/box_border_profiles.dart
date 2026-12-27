@@ -23,11 +23,11 @@ class BoxBorderProfiles {
 
   /// Profiles in top, right, bottom, left construction order.
   List<EdgeProfile> get resolvedProfiles => List.unmodifiable([
-        top ?? horizontal ?? all,
-        right ?? vertical ?? all,
-        bottom ?? horizontal ?? all,
-        left ?? vertical ?? all,
-      ]);
+    top ?? horizontal ?? all,
+    right ?? vertical ?? all,
+    bottom ?? horizontal ?? all,
+    left ?? vertical ?? all,
+  ]);
 
   @override
   bool operator ==(Object other) =>

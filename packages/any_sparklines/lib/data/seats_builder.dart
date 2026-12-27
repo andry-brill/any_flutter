@@ -29,21 +29,21 @@ class SeatsBuilder {
     DataPointDataMap data = const {},
     ISeatLabelBuilder labelBuilder = const NullLabels(),
   }) : _configuration = _SeatsBuildConfiguration(
-          x: x,
-          y: y,
-          dy: dy,
-          z: z,
-          seatDx: seatDx,
-          rowDy: rowDy,
-          gapDx: gapDx,
-          gapDy: gapDy,
-          row: row,
-          column: column,
-          area: area,
-          tags: Set<Object>.unmodifiable(tags),
-          data: Map<Type, IDataPointData?>.unmodifiable(data),
-          labelBuilder: labelBuilder,
-        ) {
+         x: x,
+         y: y,
+         dy: dy,
+         z: z,
+         seatDx: seatDx,
+         rowDy: rowDy,
+         gapDx: gapDx,
+         gapDy: gapDy,
+         row: row,
+         column: column,
+         area: area,
+         tags: Set<Object>.unmodifiable(tags),
+         data: Map<Type, IDataPointData?>.unmodifiable(data),
+         labelBuilder: labelBuilder,
+       ) {
     _validateFinite(x, 'x');
     _validateFinite(y, 'y');
     _validateFinite(dy, 'dy');
@@ -114,10 +114,7 @@ class SeatsBuilder {
     return this;
   }
 
-  SeatsBuilder gap({
-    double? gapDx,
-    double? gapDy,
-  }) {
+  SeatsBuilder gap({double? gapDx, double? gapDy}) {
     if (gapDx != null) _validateGap(gapDx, 'gapDx');
     if (gapDy != null) _validateGap(gapDy, 'gapDy');
     _actions.add((state) {
@@ -144,24 +141,12 @@ class SeatsBuilder {
     return this;
   }
 
-  SeatsBuilder saveState({
-    String? key,
-    bool gap = true,
-    bool area = true,
-    bool tags = true,
-    bool data = true,
-  }) {
+  SeatsBuilder saveState({String? key, bool gap = true, bool area = true, bool tags = true, bool data = true}) {
     _recordStateSnapshot(key: key, gap: gap, area: area, tags: tags, data: data);
     return this;
   }
 
-  SeatsBuilder saveOnlyState({
-    String? key,
-    bool gap = false,
-    bool area = false,
-    bool tags = false,
-    bool data = false,
-  }) {
+  SeatsBuilder saveOnlyState({String? key, bool gap = false, bool area = false, bool tags = false, bool data = false}) {
     _recordStateSnapshot(key: key, gap: gap, area: area, tags: tags, data: data);
     return this;
   }
@@ -255,17 +240,19 @@ class SeatsBuilder {
   }) {
     final recordedTags = tags == null ? null : Set<Object>.unmodifiable(tags);
     final recordedData = Map<Type, IDataPointData?>.unmodifiable(data);
-    _actions.add((state) => state.addSeats(
-          count: count,
-          label: label,
-          labelBuilder: labelBuilder,
-          dy: dy,
-          z: z,
-          area: area,
-          hasArea: hasArea,
-          tags: recordedTags,
-          data: recordedData,
-        ));
+    _actions.add(
+      (state) => state.addSeats(
+        count: count,
+        label: label,
+        labelBuilder: labelBuilder,
+        dy: dy,
+        z: z,
+        area: area,
+        hasArea: hasArea,
+        tags: recordedTags,
+        data: recordedData,
+      ),
+    );
   }
 
   static void _validateFinite(double value, String name) {
@@ -354,23 +341,23 @@ class _SeatsBuildState {
   final Map<String, _SeatsStateSnapshot> namedStateSnapshots = {};
 
   _SeatsBuildState(_SeatsBuildConfiguration configuration)
-      : startX = configuration.x,
-        currentX = configuration.x,
-        currentY = configuration.y,
-        dy = configuration.dy,
-        z = configuration.z,
-        seatDx = configuration.seatDx,
-        rowDy = configuration.rowDy,
-        gapDx = configuration.gapDx,
-        gapDy = configuration.gapDy,
-        currentRow = configuration.row,
-        startColumn = configuration.column,
-        currentColumn = configuration.column,
-        area = configuration.area,
-        tags = configuration.tags,
-        data = configuration.data,
-        defaultLabelBuilder = configuration.labelBuilder,
-        labelBuilders = [configuration.labelBuilder];
+    : startX = configuration.x,
+      currentX = configuration.x,
+      currentY = configuration.y,
+      dy = configuration.dy,
+      z = configuration.z,
+      seatDx = configuration.seatDx,
+      rowDy = configuration.rowDy,
+      gapDx = configuration.gapDx,
+      gapDy = configuration.gapDy,
+      currentRow = configuration.row,
+      startColumn = configuration.column,
+      currentColumn = configuration.column,
+      area = configuration.area,
+      tags = configuration.tags,
+      data = configuration.data,
+      defaultLabelBuilder = configuration.labelBuilder,
+      labelBuilders = [configuration.labelBuilder];
 
   void addSeats({
     required int count,
@@ -402,14 +389,16 @@ class _SeatsBuildState {
         throw ArgumentError.value(key, 'SeatKey', 'duplicate area, row, and column');
       }
 
-      points.add(DataPoint(
-        x: _consumeSlot(),
-        y: currentY,
-        dy: dy ?? this.dy,
-        z: z ?? this.z,
-        key: key,
-        data: Map<Type, IDataPointData?>.unmodifiable(this.data.copyWith(data)),
-      ));
+      points.add(
+        DataPoint(
+          x: _consumeSlot(),
+          y: currentY,
+          dy: dy ?? this.dy,
+          z: z ?? this.z,
+          key: key,
+          data: Map<Type, IDataPointData?>.unmodifiable(this.data.copyWith(data)),
+        ),
+      );
       identities.add(key);
       currentColumn++;
     }

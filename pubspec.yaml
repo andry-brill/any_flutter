@@ -5,6 +5,12 @@ publish_to: none
 environment:
   sdk: '>=3.14.3 <4.0.0'
 
+workspace:
+  - packages/*
+  - packages/*/example
+  - packages/*/site
+  - tool/screenshots
+
 dependencies:
   browser_launcher: ^1.2.0
   image: ^4.13.1

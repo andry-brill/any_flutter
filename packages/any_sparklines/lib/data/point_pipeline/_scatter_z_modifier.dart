@@ -6,12 +6,7 @@ class _ScatterZModifier implements DataPointModifier {
   final StylesInterval style;
   final ExtentsInterval? extent;
 
-  const _ScatterZModifier({
-    required this.predicate,
-    required this.keys,
-    required this.style,
-    required this.extent,
-  });
+  const _ScatterZModifier({required this.predicate, required this.keys, required this.style, required this.extent});
 
   bool _matches(DataPoint point) {
     if (keys != null && !keys!.contains(point.key)) return false;
@@ -36,21 +31,19 @@ class _ScatterZModifier implements DataPointModifier {
   }
 
   @override
-  List<DataPoint> apply(
-    List<DataPoint> input,
-    DataPointPipelineContext context,
-  ) {
-    return input.map((point) {
-      if (!_matches(point)) return point;
-      if (!point.z.isFinite) {
-        throw ArgumentError.value(point.z, 'DataPoint.z', 'must be finite');
-      }
-      final t = point.z.clamp(0.0, 1.0).toDouble();
-      final pointExtent = extent;
-      return point.copyWith(data: {
-        IDataPointStyle: _style(t),
-        if (pointExtent != null) IDataPointExtent: _extent(pointExtent, t),
-      });
-    }).toList(growable: false);
+  List<DataPoint> apply(List<DataPoint> input, DataPointPipelineContext context) {
+    return input
+        .map((point) {
+          if (!_matches(point)) return point;
+          if (!point.z.isFinite) {
+            throw ArgumentError.value(point.z, 'DataPoint.z', 'must be finite');
+          }
+          final t = point.z.clamp(0.0, 1.0).toDouble();
+          final pointExtent = extent;
+          return point.copyWith(
+            data: {IDataPointStyle: _style(t), if (pointExtent != null) IDataPointExtent: _extent(pointExtent, t)},
+          );
+        })
+        .toList(growable: false);
   }
 }

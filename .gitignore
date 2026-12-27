@@ -26,8 +26,7 @@ integration_response_data.json
 app.*.symbols
 app.*.map.json
 
-# Libraries resolve freely. Commit lockfiles for tooling and apps.
-/packages/*/pubspec.lock
+# Pub resolves all workspace members together.
+pubspec.lock
+!/pubspec.lock
 pubspec_overrides.yaml
-!/packages/any_layout/pubspec_overrides.yaml
-!/packages/any_layout/example/pubspec_overrides.yaml

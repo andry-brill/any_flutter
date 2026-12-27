@@ -37,17 +37,17 @@ class DataPoint implements ILerpTo<DataPoint> {
 
   final DataPointDataMap data;
 
-  const DataPoint(
-      {required this.x,
-      this.key,
-      this.y = 0.0,
-      required this.dy,
-      this.z = 0.0,
-      this.data = const {},
+  const DataPoint({
+    required this.x,
+    this.key,
+    this.y = 0.0,
+    required this.dy,
+    this.z = 0.0,
+    this.data = const {},
 
-      /// Can be used in case need in snap function
-      double? fy})
-      : fy = fy ?? (y + dy);
+    /// Can be used in case need in snap function
+    double? fy,
+  }) : fy = fy ?? (y + dy);
 
   DataPoint copyWith({
     double? x,
@@ -58,26 +58,26 @@ class DataPoint implements ILerpTo<DataPoint> {
     double? z,
     double? fy,
     DataPointDataMap? data,
-  }) =>
-      DataPoint(
-        x: x ?? this.x,
-        key: identical(key, _dataPointKeyNotProvided) ? this.key : key,
-        y: y ?? this.y,
-        dy: dy ?? this.dy,
-        z: z ?? this.z,
-        fy: fy, // NB! Must be without ?? this.fy,
-        data: data != null ? this.data.copyWith(data) : this.data,
-      );
+  }) => DataPoint(
+    x: x ?? this.x,
+    key: identical(key, _dataPointKeyNotProvided) ? this.key : key,
+    y: y ?? this.y,
+    dy: dy ?? this.dy,
+    z: z ?? this.z,
+    fy: fy, // NB! Must be without ?? this.fy,
+    data: data != null ? this.data.copyWith(data) : this.data,
+  );
 
   @override
   DataPoint lerpTo(DataPoint next, double t) {
     return DataPoint(
-        x: lerpDouble(x, next.x, t) ?? next.x,
-        key: t <= 0.0 ? key : next.key,
-        y: lerpDouble(y, next.y, t) ?? next.y,
-        dy: lerpDouble(dy, next.dy, t) ?? next.dy,
-        z: lerpDouble(z, next.z, t) ?? next.z,
-        data: data.lerpTo(next.data, t));
+      x: lerpDouble(x, next.x, t) ?? next.x,
+      key: t <= 0.0 ? key : next.key,
+      y: lerpDouble(y, next.y, t) ?? next.y,
+      dy: lerpDouble(dy, next.dy, t) ?? next.dy,
+      z: lerpDouble(z, next.z, t) ?? next.z,
+      data: data.lerpTo(next.data, t),
+    );
   }
 
   @override

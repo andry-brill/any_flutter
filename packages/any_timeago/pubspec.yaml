@@ -17,9 +17,11 @@ screenshots:
   - description: Relative times in several languages across the long, short, narrow and mini formats
     path: screenshots/overview.png
 
+resolution: workspace
+
 environment:
-  sdk: '>=3.3.0 <4.0.0'
-  flutter: '>=3.22.0'
+  sdk: '>=3.13.7 <4.0.0'
+  flutter: '>=3.47.9'
 
 dependencies:
   flutter:

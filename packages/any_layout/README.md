@@ -12,6 +12,8 @@ Arrange Flutter widgets in rows, grids and wrapping groups. Let a label shrink t
 
 ## Quick start
 
+This version of `any_layout` requires Flutter 3.47.9 or later and Dart `>=3.13.7 <4.0.0`.
+
 Use a local checkout of [Any Flutter](https://github.com/andry-brill/any_flutter). If your app and the checkout share a parent directory, add the following to your app’s `pubspec.yaml`.
 
 ```yaml
@@ -24,7 +26,8 @@ dependency_overrides:
     path: ../any_flutter/packages/any_layout_engine
 ```
 
-Run `flutter pub get` in your app. The local override selects the matching engine until it is published.
+Run `flutter pub get` in your app. External apps need the override until the engine is published.
+Inside the Any Flutter workspace, Pub selects the matching local engine automatically.
 
 ### Your first row
 
@@ -64,9 +67,10 @@ The interactive account preview combines a two-column grid with a flex toolbar, 
 From the repository root, run the [example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout/example/lib/main.dart) with the following commands.
 
 ```sh
+fvm install
+fvm flutter pub get --enforce-lockfile
 cd packages/any_layout/example
-flutter pub get
-flutter run -d chrome
+fvm flutter run --no-pub -d chrome
 ```
 
 ## Flex

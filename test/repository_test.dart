@@ -30,9 +30,9 @@ void main() {
     expect(packageChecks(['any_text', '--archives', '--upgrade']), isNull);
   });
 
-  test('an upgrade uses current sources without changing the checkout or its application lock', () async {
+  test('an upgrade resolves a focused workspace without changing the checkout or its lock', () async {
     final layout = Package('packages/any_layout');
-    final original = File('${layout.directory}/example/pubspec.lock');
+    final original = File('pubspec.lock');
     final contents = original.readAsBytesSync();
     late Directory scratch;
     await withPackageSources(layout, (root, copy) async {
@@ -42,20 +42,33 @@ void main() {
       expect(Directory('${copy.directory}/example/build').existsSync(), isFalse);
       expect(File('${copy.directory}/pubspec.lock').existsSync(), isFalse);
       expect(copy.apps.single, '${copy.directory}/example');
+      final spec = manifest(root);
+      expect(
+        spec['workspace'],
+        unorderedEquals([
+          'packages/any_layout',
+          'packages/any_layout/example',
+          'packages/any_layout_engine',
+          'packages/any_text',
+          'packages/any_text/example',
+        ]),
+      );
+      expect(spec['dependencies'], isNull);
+      expect(spec['dev_dependencies'], isNull);
       for (final file in [
         'analysis_options.yaml',
         'tool/consumer.dart',
         'packages/any_layout_engine/lib/any_layout_engine.dart',
         'packages/any_text/lib/any_text.dart',
         '${layout.directory}/lib/any_layout.dart',
-        '${layout.directory}/pubspec_overrides.yaml',
-        '${layout.directory}/example/pubspec_overrides.yaml',
+        '${layout.directory}/pubspec.yaml',
+        '${layout.directory}/example/pubspec.yaml',
         '${layout.directory}/example/test/release.dart',
       ]) {
         expect(File('$root/$file').readAsBytesSync(), File(file).readAsBytesSync(), reason: file);
       }
-      final lock = File('${copy.directory}/example/pubspec.lock');
-      expect(lock.readAsBytesSync(), contents);
+      final lock = File('$root/pubspec.lock');
+      expect(lock.existsSync(), isFalse);
       lock.writeAsStringSync('changed by upgrade');
       expect(original.readAsBytesSync(), contents);
     });
@@ -69,7 +82,7 @@ void main() {
     await expectLater(
       withPackageSources(Package('packages/any_layout'), (root, copy) async {
         scratch = Directory(root);
-        File('${copy.directory}/example/pubspec.lock').writeAsStringSync('temporary');
+        File('$root/pubspec.lock').writeAsStringSync('temporary');
         throw failure;
       }),
       throwsA(same(failure)),
@@ -77,13 +90,28 @@ void main() {
     expect(scratch.existsSync(), isFalse);
   });
 
-  test('hosted Layout validation excludes the engine and both local overrides', () async {
+  test('hosted Layout validation resolves the library alone without the engine or overrides', () async {
     await withPackageSources(Package('packages/any_layout'), (root, copy) async {
+      expect(manifest(root)['workspace'], ['packages/any_layout']);
       expect(Directory('$root/packages/any_layout_engine').existsSync(), isFalse);
       expect(File('${copy.directory}/pubspec_overrides.yaml').existsSync(), isFalse);
       expect(File('${copy.apps.single}/pubspec_overrides.yaml').existsSync(), isFalse);
       expect(File('${copy.directory}/lib/any_layout.dart').existsSync(), isTrue);
     }, hosted: true);
+  });
+
+  test('a Dart-only upgrade excludes Flutter and the site joins its parent upgrade', () async {
+    await withPackageSources(Package('packages/any_layout_engine'), (root, copy) async {
+      expect(manifest(root)['workspace'], ['packages/any_layout_engine']);
+      expect(manifest(root)['environment']['flutter'], isNull);
+    });
+    await withPackageSources(Package('packages/any_sparklines'), (root, copy) async {
+      expect(manifest(root)['workspace'], [
+        'packages/any_sparklines',
+        'packages/any_sparklines/example',
+        'packages/any_sparklines/site',
+      ]);
+    });
   });
 
   test('minimum consumer jobs use the declared SDK independently of the development pin', () {
@@ -134,13 +162,34 @@ void main() {
     }
   });
 
-  test('only private applications and the two tool projects track lockfiles', () {
-    const files = {'pubspec.lock', 'tool/screenshots/pubspec.lock', 'example/pubspec.lock'};
-    checkTrackedFiles(files, ['example']);
-    expect(() => checkTrackedFiles(files, ['example', 'site']), throwsStateError);
-    for (final file in ['library/pubspec.lock', 'test/pubspec_overrides.yaml', 'lib/.github/workflows/ci.yml']) {
-      expect(() => checkTrackedFiles({...files, file}, ['example']), throwsStateError);
+  test('every manifest belongs to the workspace with one root lock and no committed overrides', () {
+    const files = {'pubspec.yaml', 'pubspec.lock', 'example/pubspec.yaml'};
+    const workspace = ['.', 'example'];
+    checkTrackedFiles(files, workspace);
+    expect(() => checkTrackedFiles(files, ['.']), throwsStateError);
+    expect(() => checkTrackedFiles(files, [...workspace, 'site']), throwsStateError);
+    expect(() => checkTrackedFiles({...files}..remove('pubspec.lock'), workspace), throwsStateError);
+    for (final file in [
+      'library/pubspec.lock',
+      'example/pubspec.lock',
+      'tool/screenshots/pubspec.lock',
+      'pubspec_overrides.yaml',
+      'test/pubspec_overrides.yaml',
+      'lib/.github/workflows/ci.yml',
+    ]) {
+      expect(() => checkTrackedFiles({...files, file}, workspace), throwsStateError, reason: file);
     }
+  });
+
+  test('library SDK constraints stay aligned and the engine stays independent of Flutter', () {
+    const dart = {'sdk': '>=3.13.7 <4.0.0'};
+    const flutter = {...dart, 'flutter': '>=3.47.9'};
+    checkLibrarySdk('engine', dart, flutter: false);
+    checkLibrarySdk('app', flutter, flutter: true);
+    expect(() => checkLibrarySdk('engine', flutter, flutter: false), throwsStateError);
+    expect(() => checkLibrarySdk('app', dart, flutter: true), throwsStateError);
+    expect(() => checkLibrarySdk('app', {...flutter, 'flutter': '>=3.47.0'}, flutter: true), throwsStateError);
+    expect(() => checkLibrarySdk('app', {...flutter, 'sdk': '^3.13.0'}, flutter: true), throwsStateError);
   });
 
   test('changelog checks the manifest version and descending history', () {

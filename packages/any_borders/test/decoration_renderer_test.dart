@@ -5,20 +5,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart' hide BoxBorder, BoxDecoration, Shadow;
 import 'package:flutter_test/flutter_test.dart';
 
-const _configuration = ImageConfiguration(
-  size: Size(64, 40),
-  textDirection: TextDirection.rtl,
-  devicePixelRatio: 2,
-);
+const _configuration = ImageConfiguration(size: Size(64, 40), textDirection: TextDirection.rtl, devicePixelRatio: 2);
 
 // Mutable counters and failure injection belong only to this test probe.
 // ignore: must_be_immutable
 class _ProbeDecoration extends BoxDecoration {
-  _ProbeDecoration()
-      : super(
-          enableCache: false,
-          background: const Background(color: Color(0xff22aa44)),
-        );
+  _ProbeDecoration() : super(enableCache: false, background: const Background(color: Color(0xff22aa44)));
 
   int paints = 0;
   int disposals = 0;
@@ -70,7 +62,11 @@ class _StreamProvider extends ImageProvider<_StreamProvider> {
 
   @override
   void resolveStreamForKey(
-      ImageConfiguration configuration, ImageStream stream, _StreamProvider key, ImageErrorListener handleError) {
+    ImageConfiguration configuration,
+    ImageStream stream,
+    _StreamProvider key,
+    ImageErrorListener handleError,
+  ) {
     stream.setCompleter(completer);
   }
 }
@@ -193,16 +189,8 @@ void main() {
 
   test('requires finite nonnegative size; empty size paints nothing', () async {
     const decoration = BoxDecoration();
-    for (final size in [
-      null,
-      const Size(double.infinity, 1),
-      const Size(1, double.nan),
-      const Size(-1, 10),
-    ]) {
-      expect(
-        () => decoration.resolveRenderer(ImageConfiguration(size: size)),
-        throwsArgumentError,
-      );
+    for (final size in [null, const Size(double.infinity, 1), const Size(1, double.nan), const Size(-1, 10)]) {
+      expect(() => decoration.resolveRenderer(ImageConfiguration(size: size)), throwsArgumentError);
     }
     final renderer = decoration.resolveRenderer(const ImageConfiguration(size: Size.zero));
     expect(await _pixels((c) => renderer.paint(c, Offset.zero)), orderedEquals(await _pixels((_) {})));
@@ -248,11 +236,7 @@ void main() {
               ),
             ),
             BoxBorder(
-              sides: Side(
-                width: 2,
-                color: Color(0x5022aa44),
-                blendMode: BlendMode.multiply,
-              ),
+              sides: Side(width: 2, color: Color(0x5022aa44), blendMode: BlendMode.multiply),
               corners: BevelCorner(radius: 5),
             ),
           ],

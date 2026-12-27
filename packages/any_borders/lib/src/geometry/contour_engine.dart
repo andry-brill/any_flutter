@@ -62,8 +62,12 @@ extension _ContourGeometry on Contour {
       }
       final winding = area > 0 ? 1.0 : -1.0;
       sideLength = List.unmodifiable(lengths);
-      frames = List.unmodifiable(List.generate(
-          count, (i) => CornerFrame._fromEdges(points[i].point, directions[_wrap(i - 1)], directions[i], winding)));
+      frames = List.unmodifiable(
+        List.generate(
+          count,
+          (i) => CornerFrame._fromEdges(points[i].point, directions[_wrap(i - 1)], directions[i], winding),
+        ),
+      );
       if (prepared?.fixedPoints ?? false) {
         prepared!._frames = frames;
         prepared._lengths = sideLength;
@@ -117,7 +121,8 @@ extension _ContourGeometry on Contour {
     // A cap override selects the connection between two displaced contacts.
     // It still belongs to the swept border when a returning edge folds.
     return List.unmodifiable(
-        List.generate(count, (i) => !frames[i].backtracking && (settings[i] != null || _overridesCorner(i, base))));
+      List.generate(count, (i) => !frames[i].backtracking && (settings[i] != null || _overridesCorner(i, base))),
+    );
   }
 
   List<ResolvedCorner> _resolveZeroBand() {
@@ -126,15 +131,20 @@ extension _ContourGeometry on Contour {
     }
     final fallback = _boundaryFallback(ShapeBase.zeroBorder);
     if (fallback != null) return fallback.zeroCorners;
-    return List.unmodifiable(List.generate(count, (i) {
-      final transition = _transitionCorner(i, ShapeBase.zeroBorder, frames[i]);
-      if (transition != null) return transition;
-      // Return along the original side normals. The sloped edges of an
-      // alignment change exist only while that boundary has an offset.
-      final outer = _outerOnSourceRays[i];
-      return outer.source.geometry.resolveZeroBoundary(outer,
-          previousDistance: sideOutsideOffset[_wrap(i - 1)], nextDistance: sideOutsideOffset[i]);
-    }));
+    return List.unmodifiable(
+      List.generate(count, (i) {
+        final transition = _transitionCorner(i, ShapeBase.zeroBorder, frames[i]);
+        if (transition != null) return transition;
+        // Return along the original side normals. The sloped edges of an
+        // alignment change exist only while that boundary has an offset.
+        final outer = _outerOnSourceRays[i];
+        return outer.source.geometry.resolveZeroBoundary(
+          outer,
+          previousDistance: sideOutsideOffset[_wrap(i - 1)],
+          nextDistance: sideOutsideOffset[i],
+        );
+      }),
+    );
   }
 
   List<ResolvedCorner> _resolveBand(List<Corner?> overrides, ShapeBase base) {
@@ -145,38 +155,53 @@ extension _ContourGeometry on Contour {
         List.generate(count, (i) => _offsetForBase(i, base) == 0 && !_overridesCorner(i, base)).every((v) => v)) {
       return shapeCorners;
     }
-    late final shifted =
-        List.generate(count, (i) => frames[i].shifted(_offsetForBase(_wrap(i - 1), base), _offsetForBase(i, base)));
+    late final shifted = List.generate(
+      count,
+      (i) => frames[i].shifted(_offsetForBase(_wrap(i - 1), base), _offsetForBase(i, base)),
+    );
     late final lengths = List.generate(
-        count, (i) => math.max(0.0, geometryDot(shifted[_wrap(i + 1)].vertex - shifted[i].vertex, frames[i].nextRay)));
-    late final explicit =
-        _normalizeSettings(List.generate(count, (i) => overrides[i] ?? shapeCorners[i].source), shifted, lengths);
-    late final unshifted =
-        _normalizeSettings(List.generate(count, (i) => overrides[i] ?? shapeCorners[i].source), frames, sideLength);
+      count,
+      (i) => math.max(0.0, geometryDot(shifted[_wrap(i + 1)].vertex - shifted[i].vertex, frames[i].nextRay)),
+    );
+    late final explicit = _normalizeSettings(
+      List.generate(count, (i) => overrides[i] ?? shapeCorners[i].source),
+      shifted,
+      lengths,
+    );
+    late final unshifted = _normalizeSettings(
+      List.generate(count, (i) => overrides[i] ?? shapeCorners[i].source),
+      frames,
+      sideLength,
+    );
     ResolvedCorner referenceAt(int i) =>
         overrides[i] == null ? shapeCorners[i] : unshifted[i].geometry.resolve(unshifted[i], frames[i]);
-    return List.unmodifiable(List.generate(count, (i) {
-      if (!frames[i].backtracking && _overridesCorner(i, base)) {
-        final transition = _transitionCorner(i, base, shifted[i]);
-        if (transition != null) return transition;
-      }
-      var source = shapeCorners[i];
-      if (frames[i].backtracking) {
-        final frame = _reversalFrame(i, referenceAt);
-        final setting = _reversalSetting(i, base);
-        if (setting is _LerpCorner) {
-          return _blendReversal(setting, frame, _offsetForBase(_wrap(i - 1), base), _offsetForBase(i, base));
+    return List.unmodifiable(
+      List.generate(count, (i) {
+        if (!frames[i].backtracking && _overridesCorner(i, base)) {
+          final transition = _transitionCorner(i, base, shifted[i]);
+          if (transition != null) return transition;
         }
-        if (overrides[i] != null || !identical(frame, frames[i])) {
-          final corner = overrides[i] == null ? source.source : explicit[i];
-          source = corner.geometry.resolve(corner, frame);
+        var source = shapeCorners[i];
+        if (frames[i].backtracking) {
+          final frame = _reversalFrame(i, referenceAt);
+          final setting = _reversalSetting(i, base);
+          if (setting is _LerpCorner) {
+            return _blendReversal(setting, frame, _offsetForBase(_wrap(i - 1), base), _offsetForBase(i, base));
+          }
+          if (overrides[i] != null || !identical(frame, frames[i])) {
+            final corner = overrides[i] == null ? source.source : explicit[i];
+            source = corner.geometry.resolve(corner, frame);
+          }
+        } else if (overrides[i] != null) {
+          return explicit[i].geometry.resolve(explicit[i], shifted[i]);
         }
-      } else if (overrides[i] != null) {
-        return explicit[i].geometry.resolve(explicit[i], shifted[i]);
-      }
-      return source.source.geometry.resolveBoundary(source,
-          previousDistance: _offsetForBase(_wrap(i - 1), base), nextDistance: _offsetForBase(i, base));
-    }));
+        return source.source.geometry.resolveBoundary(
+          source,
+          previousDistance: _offsetForBase(_wrap(i - 1), base),
+          nextDistance: _offsetForBase(i, base),
+        );
+      }),
+    );
   }
 
   // Optional descriptors on Point switch at the midpoint. For a cap
@@ -204,8 +229,11 @@ extension _ContourGeometry on Contour {
     }
     // Retracing rays consume no contact length, including at infinite radius.
     final corner = _normalizeSettings([setting], [frame], [0]).single;
-    return corner.geometry
-        .resolveBoundary(corner.geometry.resolve(corner, frame), previousDistance: dp, nextDistance: dn);
+    return corner.geometry.resolveBoundary(
+      corner.geometry.resolve(corner, frame),
+      previousDistance: dp,
+      nextDistance: dn,
+    );
   }
 
   // Where an entire incident span was consumed, the visible tangent belongs
@@ -269,7 +297,11 @@ extension _ContourGeometry on Contour {
       final f = band[i].frame;
       if (!refit.contains(i)) return f;
       return CornerFrame._fromEdges(
-          f.vertex, directions[_wrap(i - 1)] ?? -f.previousRay, directions[i] ?? f.nextRay, f.winding);
+        f.vertex,
+        directions[_wrap(i - 1)] ?? -f.previousRay,
+        directions[i] ?? f.nextRay,
+        f.winding,
+      );
     });
     // Fixed neighbors have already consumed their contacts. Allocate the
     // remaining span jointly, including infinite radii on the new bends.
@@ -280,36 +312,43 @@ extension _ContourGeometry on Contour {
       return math.max(0.0, geometryDot(b - a, directions[i] ?? frames[i].nextRay));
     });
     final settings = _normalizeSettings(
-        List.generate(count, (i) {
-          if (!refit.contains(i)) {
-            return shapeCorners[i].source.copyWith(p: 0, n: 0);
-          }
-          return overrides[i] ?? (frames[i].parallel ? _points[i].shape : band[i].parameters ?? band[i].source);
-        }),
-        actual,
-        available);
-    return List.unmodifiable(List.generate(count, (i) {
-      if (!refit.contains(i)) return band[i];
-      final transition = _transitionCorner(i, base, actual[i]);
-      if (transition != null) return transition;
-      final fitted = settings[i].geometry.resolve(settings[i], actual[i]);
-      if (overrides[i] != null) return fitted;
-      return _resolved(shapeCorners[i].source, actual[i], fitted.segments,
+      List.generate(count, (i) {
+        if (!refit.contains(i)) {
+          return shapeCorners[i].source.copyWith(p: 0, n: 0);
+        }
+        return overrides[i] ?? (frames[i].parallel ? _points[i].shape : band[i].parameters ?? band[i].source);
+      }),
+      actual,
+      available,
+    );
+    return List.unmodifiable(
+      List.generate(count, (i) {
+        if (!refit.contains(i)) return band[i];
+        final transition = _transitionCorner(i, base, actual[i]);
+        if (transition != null) return transition;
+        final fitted = settings[i].geometry.resolve(settings[i], actual[i]);
+        if (overrides[i] != null) return fitted;
+        return _resolved(
+          shapeCorners[i].source,
+          actual[i],
+          fitted.segments,
           parameters: fitted.parameters,
           center: fitted.center,
           circleRadius: fitted.circleRadius,
           tolerance: fitted.tolerance,
           geometryState: fitted.geometryState,
-          traits: fitted._declaredTraits);
-    }));
+          traits: fitted._declaredTraits,
+        );
+      }),
+    );
   }
 
   List<ResolvedCorner> _corners(ShapeBase base) => switch (base) {
-        ShapeBase.shapeBorder => shapeCorners,
-        ShapeBase.outerBorder => outerCorners,
-        ShapeBase.innerBorder => innerCorners,
-        ShapeBase.zeroBorder => zeroCorners,
-      };
+    ShapeBase.shapeBorder => shapeCorners,
+    ShapeBase.outerBorder => outerCorners,
+    ShapeBase.innerBorder => innerCorners,
+    ShapeBase.zeroBorder => zeroCorners,
+  };
 
   Path _outlineFor(List<ResolvedCorner> corners, {bool reverse = false}) =>
       _curved?.boundaries[corners]?.path(reverse) ?? _outline(corners, reverse: reverse);
@@ -402,28 +441,32 @@ extension _ContourGeometry on Contour {
         return false;
       }
     }
-    final shifted =
-        List.generate(count, (i) => frames[i].shiftedVertex(sideInsideOffset[_wrap(i - 1)], sideInsideOffset[i]));
-    return List.generate(count, (i) => geometryDot(shifted[_wrap(i + 1)] - shifted[i], frames[i].nextRay))
-        .any((span) => span <= 0);
+    final shifted = List.generate(
+      count,
+      (i) => frames[i].shiftedVertex(sideInsideOffset[_wrap(i - 1)], sideInsideOffset[i]),
+    );
+    return List.generate(
+      count,
+      (i) => geometryDot(shifted[_wrap(i + 1)] - shifted[i], frames[i].nextRay),
+    ).any((span) => span <= 0);
   }
 
   bool _simpleBand(List<ResolvedCorner> band) => _simpleBands.putIfAbsent(band, () {
-        if (!band.every(_directCorner)) return false;
-        if (_curved != null) {
-          final actual = _curved!.boundaries[band];
-          return actual != null && !actual.folded && !actual.crosses;
-        }
-        for (var i = 0; i < count; i++) {
-          final a = band[i], b = band[_wrap(i + 1)], f = frames[i];
-          if (f.parallel ||
-              geometryDot(b.frame.vertex - a.frame.vertex, f.nextRay) <= 0 ||
-              geometryDot(b.start - a.end, f.nextRay) < -1e-9) {
-            return false;
-          }
-        }
-        return _simpleBoxBand(band) || !_sourceCrosses(band);
-      });
+    if (!band.every(_directCorner)) return false;
+    if (_curved != null) {
+      final actual = _curved!.boundaries[band];
+      return actual != null && !actual.folded && !actual.crosses;
+    }
+    for (var i = 0; i < count; i++) {
+      final a = band[i], b = band[_wrap(i + 1)], f = frames[i];
+      if (f.parallel ||
+          geometryDot(b.frame.vertex - a.frame.vertex, f.nextRay) <= 0 ||
+          geometryDot(b.start - a.end, f.nextRay) < -1e-9) {
+        return false;
+      }
+    }
+    return _simpleBoxBand(band) || !_sourceCrosses(band);
+  });
 
   bool _directBand(ShapeBase base) {
     // A selected boundary's filled area can be split or empty; its local
@@ -456,8 +499,8 @@ extension _ContourGeometry on Contour {
           final t = prev == next
               ? 0.5
               : prev
-                  ? 1.0
-                  : 0.0;
+              ? 1.0
+              : 0.0;
           final a = outer[i].pointAt(t), b = inner[i].pointAt(t);
           if ((a - b).distance > 1e-9) {
             connectors.add(CornerSegment.line(a, b));
@@ -513,8 +556,11 @@ extension _ContourGeometry on Contour {
       return path..fillType = PathFillType.nonZero;
     }
     final artistic = _explicitOuter.any((e) => e) || _explicitInner.any((e) => e);
-    return _combinePaths(artistic ? PathOperation.xor : PathOperation.difference, _areaFor(ShapeBase.outerBorder),
-        _areaFor(ShapeBase.innerBorder));
+    return _combinePaths(
+      artistic ? PathOperation.xor : PathOperation.difference,
+      _areaFor(ShapeBase.outerBorder),
+      _areaFor(ShapeBase.innerBorder),
+    );
   }
 
   Path _sideSweep(List<ResolvedCorner> a, List<ResolvedCorner> b, int side, {bool simple = false}) {
@@ -537,15 +583,16 @@ extension _ContourGeometry on Contour {
 
     if (simple) {
       final segments = _stripSegments(
-          [...a[side]._range(from, 1), CornerSegment.line(a[side].end, a[next].start), ...a[next]._range(0, to)],
-          [...b[side]._range(from, 1), CornerSegment.line(b[side].end, b[next].start), ...b[next]._range(0, to)]);
+        [...a[side]._range(from, 1), CornerSegment.line(a[side].end, a[next].start), ...a[next]._range(0, to)],
+        [...b[side]._range(from, 1), CornerSegment.line(b[side].end, b[next].start), ...b[next]._range(0, to)],
+      );
       return _curveArea(segments) >= 0 ? strip(a, b) : strip(b, a);
     }
     final samples = [
       ..._cornerSamples(a[side], from, 1),
       ..._cornerSamples(a[next], 0, to),
       ..._cornerSamples(b[next], 0, to).reversed,
-      ..._cornerSamples(b[side], from, 1).reversed
+      ..._cornerSamples(b[side], from, 1).reversed,
     ];
     if (!_pointsCross(samples)) {
       return _signedArea(samples) >= 0 ? strip(a, b) : strip(b, a);
@@ -562,8 +609,12 @@ extension _ContourGeometry on Contour {
   List<Path> _sideAreas() {
     if (_paintRegions != null) return _paintRegions!;
     if (_simpleSidePartition()) {
-      return _paintRegions = List.unmodifiable(List.generate(
-          count, (i) => sides[i].width == 0 ? Path() : _sideSweep(outerCorners, innerCorners, i, simple: true)));
+      return _paintRegions = List.unmodifiable(
+        List.generate(
+          count,
+          (i) => sides[i].width == 0 ? Path() : _sideSweep(outerCorners, innerCorners, i, simple: true),
+        ),
+      );
     }
     assert(diagnostics.record(diagnostics.GeometryWork.assembly));
     final outer = _areaFor(ShapeBase.outerBorder), inner = _areaFor(ShapeBase.innerBorder);
@@ -573,7 +624,8 @@ extension _ContourGeometry on Contour {
     // silently drop a side component (seed 20260915, case 119). Clip curved
     // automatic bands against each boundary instead. Straight-edged bands
     // retain ring clipping, which avoids a separate older-engine bevel issue.
-    final clipCurvesSeparately = !artistic &&
+    final clipCurvesSeparately =
+        !artistic &&
         (_curved != null ||
             outerCorners.followedBy(innerCorners).any((corner) => corner.segments.any((segment) => !segment.isLine)));
     final target = clipCurvesSeparately
@@ -615,7 +667,8 @@ extension _ContourGeometry on Contour {
   }
 
   bool _simpleSidePartition() {
-    return _directPartition ??= !diagnostics.forceGeneralRegions &&
+    return _directPartition ??=
+        !diagnostics.forceGeneralRegions &&
         !_emptySharpInner() &&
         _directRing() &&
         _certifyPartition(outerCorners, innerCorners);
@@ -628,8 +681,9 @@ extension _ContourGeometry on Contour {
     var backgroundTarget = backgroundPath;
     if (!sides.any((s) => s.width > 0 && s.hasFill)) {
       return Regions(
-          background: backgroundTarget != null && backgroundFill != null ? (backgroundFill, backgroundTarget) : null,
-          regions: const []);
+        background: backgroundTarget != null && backgroundFill != null ? (backgroundFill, backgroundTarget) : null,
+        regions: const [],
+      );
     }
     // A complete, uniformly filled border does not need side ownership at all.
     // Build its final area once instead of splitting it and unioning it again.
@@ -642,12 +696,14 @@ extension _ContourGeometry on Contour {
           fill.isSameAs(backgroundFill) &&
           sides.every((s) => s.align == Side.alignOutside)) {
         return Regions(
-            background: (backgroundFill, _mergeBackground(backgroundTarget, ring, certified: _directRing())),
-            regions: const []);
+          background: (backgroundFill, _mergeBackground(backgroundTarget, ring, certified: _directRing())),
+          regions: const [],
+        );
       }
       return Regions(
-          background: backgroundTarget != null && backgroundFill != null ? (backgroundFill, backgroundTarget) : null,
-          regions: List.unmodifiable([(fill, ring)]));
+        background: backgroundTarget != null && backgroundFill != null ? (backgroundFill, backgroundTarget) : null,
+        regions: List.unmodifiable([(fill, ring)]),
+      );
     }
     final paths = _sideAreas();
     final fills = <Fill>[], regions = <Path>[];
@@ -674,8 +730,9 @@ extension _ContourGeometry on Contour {
       }
     }
     return Regions(
-        background: backgroundTarget != null && backgroundFill != null ? (backgroundFill, backgroundTarget) : null,
-        regions: List.unmodifiable(List.generate(fills.length, (i) => (fills[i], regions[i]))));
+      background: backgroundTarget != null && backgroundFill != null ? (backgroundFill, backgroundTarget) : null,
+      regions: List.unmodifiable(List.generate(fills.length, (i) => (fills[i], regions[i]))),
+    );
   }
 
   Path _mergeBackground(Path background, Path region, {required bool certified}) {
@@ -695,11 +752,11 @@ extension _ContourGeometry on Contour {
 bool _directCorner(ResolvedCorner c) => c.traits.directCandidate;
 
 List<CornerSegment> _outlineSegments(List<ResolvedCorner> corners) => [
-      for (var i = 0; i < corners.length; i++) ...[
-        ...corners[i].segments,
-        CornerSegment.line(corners[i].end, corners[(i + 1) % corners.length].start),
-      ],
-    ];
+  for (var i = 0; i < corners.length; i++) ...[
+    ...corners[i].segments,
+    CornerSegment.line(corners[i].end, corners[(i + 1) % corners.length].start),
+  ],
+];
 
 // Structural lists of expression identities avoid recursively hashing/equating
 // shared corner trees. The memo is scoped to one frame/length context.
@@ -727,20 +784,20 @@ List<Corner> _normalizeSettings(List<Corner> input, List<CornerFrame> frames, Li
   }
   final memo = <_CornerInputs, List<Corner>>{};
   List<Corner> resolve(List<Corner> values) => memo.putIfAbsent(_CornerInputs(values), () {
-        if (!values.any((c) => c is _LerpCorner)) {
-          return _normalizeConcreteSettings(values, frames, lengths);
-        }
-        final from = resolve(values.map((c) => c is _LerpCorner ? c.from : c).toList());
-        final to = resolve(values.map((c) => c is _LerpCorner ? c.to : c).toList());
-        return _normalizeConcreteSettings(
-            List.generate(
-                values.length,
-                (i) => values[i] is _LerpCorner
-                    ? Corner._lerpResolved(from[i], to[i], (values[i] as _LerpCorner).t)
-                    : from[i]),
-            frames,
-            lengths);
-      });
+    if (!values.any((c) => c is _LerpCorner)) {
+      return _normalizeConcreteSettings(values, frames, lengths);
+    }
+    final from = resolve(values.map((c) => c is _LerpCorner ? c.from : c).toList());
+    final to = resolve(values.map((c) => c is _LerpCorner ? c.to : c).toList());
+    return _normalizeConcreteSettings(
+      List.generate(
+        values.length,
+        (i) => values[i] is _LerpCorner ? Corner._lerpResolved(from[i], to[i], (values[i] as _LerpCorner).t) : from[i],
+      ),
+      frames,
+      lengths,
+    );
+  });
   return resolve(input);
 }
 
@@ -835,11 +892,11 @@ bool _sourceCrosses(List<ResolvedCorner> corners) {
 }
 
 List<CornerSegment> _stripSegments(List<CornerSegment> a, List<CornerSegment> b) => [
-      ...a,
-      CornerSegment.line(a.last.end, b.last.end),
-      for (final s in b.reversed) CornerSegment(s.end, s.control2, s.control1, s.start, isLine: s.isLine),
-      CornerSegment.line(b.first.start, a.first.start)
-    ];
+  ...a,
+  CornerSegment.line(a.last.end, b.last.end),
+  for (final s in b.reversed) CornerSegment(s.end, s.control2, s.control1, s.start, isLine: s.isLine),
+  CornerSegment.line(b.first.start, a.first.start),
+];
 
 double _curveArea(List<CornerSegment> segments) {
   // Three-point Gauss integration is exact for the degree-five cubic area
@@ -861,10 +918,11 @@ double _curveArea(List<CornerSegment> segments) {
 class _CurvePiece {
   final CornerSegment segment;
   late final Rect bounds = Rect.fromLTRB(
-      math.min(math.min(segment.start.dx, segment.end.dx), math.min(segment.control1.dx, segment.control2.dx)),
-      math.min(math.min(segment.start.dy, segment.end.dy), math.min(segment.control1.dy, segment.control2.dy)),
-      math.max(math.max(segment.start.dx, segment.end.dx), math.max(segment.control1.dx, segment.control2.dx)),
-      math.max(math.max(segment.start.dy, segment.end.dy), math.max(segment.control1.dy, segment.control2.dy)));
+    math.min(math.min(segment.start.dx, segment.end.dx), math.min(segment.control1.dx, segment.control2.dx)),
+    math.min(math.min(segment.start.dy, segment.end.dy), math.min(segment.control1.dy, segment.control2.dy)),
+    math.max(math.max(segment.start.dx, segment.end.dx), math.max(segment.control1.dx, segment.control2.dx)),
+    math.max(math.max(segment.start.dy, segment.end.dy), math.max(segment.control1.dy, segment.control2.dy)),
+  );
   late final double flatness = _flatness();
   late final (_CurvePiece, _CurvePiece) halves = _split();
   _CurvePiece(this.segment);
@@ -873,9 +931,11 @@ class _CurvePiece {
     final chord = segment.end - segment.start, length = chord.distance;
     return length == 0
         ? math.max((segment.control1 - segment.start).distance, (segment.control2 - segment.start).distance)
-        : math.max(geometryCross(chord, segment.control1 - segment.start).abs(),
-                geometryCross(chord, segment.control2 - segment.start).abs()) /
-            length;
+        : math.max(
+                geometryCross(chord, segment.control1 - segment.start).abs(),
+                geometryCross(chord, segment.control2 - segment.start).abs(),
+              ) /
+              length;
   }
 
   (_CurvePiece, _CurvePiece) _split() {
@@ -996,10 +1056,10 @@ void _sweepCorner(_SweepArea area, ResolvedCorner a, ResolvedCorner b, double fr
 }
 
 List<Offset> _cornerSamples(ResolvedCorner c, double from, double to) => [
-      c.pointAt(from),
-      ...c._flatten(error: 0.01).where((p) => p.$1 > from && p.$1 < to).map((p) => p.$2),
-      c.pointAt(to)
-    ];
+  c.pointAt(from),
+  ...c._flatten(error: 0.01).where((p) => p.$1 > from && p.$1 < to).map((p) => p.$2),
+  c.pointAt(to),
+];
 double _signedArea(List<Offset> points) {
   var result = 0.0;
   final origin = points.first;
@@ -1020,10 +1080,9 @@ bool _pointsCross(List<Offset> points, {bool closed = true}) {
       minX: math.min(a.dx, b.dx),
       maxX: math.max(a.dx, b.dx),
       minY: math.min(a.dy, b.dy),
-      maxY: math.max(a.dy, b.dy)
+      maxY: math.max(a.dy, b.dy),
     );
-  })
-    ..sort((a, b) => a.minX.compareTo(b.minX));
+  })..sort((a, b) => a.minX.compareTo(b.minX));
   // Sweep interval bounds before exact segment predicates. Fine flattening
   // must not turn every contour preparation into a quadratic all-pairs scan.
   for (var i = 0; i < edges.length; i++) {

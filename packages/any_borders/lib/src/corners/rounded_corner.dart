@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'dart:ui';
+
 import '../utils.dart';
 import '../geometry/core.dart';
 import '../geometry/math.dart';
@@ -20,9 +21,10 @@ class RoundedCorner extends Corner {
       RoundedCorner.elliptical(p: p ?? this.p, n: n ?? this.n, converter: converter ?? this.converter);
   @override
   RoundedCorner lerpTo(covariant RoundedCorner other, double t) => copyWith(
-      p: lerpDouble(p, other.p, t),
-      n: lerpDouble(n, other.n, t),
-      converter: Utils.pickLerp(converter, other.converter, t));
+    p: lerpDouble(p, other.p, t),
+    n: lerpDouble(n, other.n, t),
+    converter: Utils.pickLerp(converter, other.converter, t),
+  );
   @override
   bool operator ==(Object other) =>
       other is RoundedCorner && p == other.p && n == other.n && converter == other.converter;
@@ -84,22 +86,33 @@ class RoundedCornerGeometry extends CornerGeometry implements CurvedCornerGeomet
     final sweep = geometryAngle(startUnit, endUnit);
     final center = frame.vertex + frame.affine(centerUnit, p, n);
     final contact = frame.cotangentHalfAngle;
-    final curve = CornerCurve((t) {
-      if (t == 0) return frame.vertex + u * (p * contact);
-      if (t == 1) return frame.vertex + v * (n * contact);
-      final a = startAngle + sweep * t;
-      return center + frame.affine(Offset(math.cos(a), math.sin(a)), p, n);
-    }, (t) {
-      final a = startAngle + sweep * t;
-      final derivative = frame.affine(Offset(-math.sin(a), math.cos(a)), p, n) * sweep;
-      if (t == 0) return -u * derivative.distance;
-      if (t == 1) return v * derivative.distance;
-      return derivative;
-    });
+    final curve = CornerCurve(
+      (t) {
+        if (t == 0) return frame.vertex + u * (p * contact);
+        if (t == 1) return frame.vertex + v * (n * contact);
+        final a = startAngle + sweep * t;
+        return center + frame.affine(Offset(math.cos(a), math.sin(a)), p, n);
+      },
+      (t) {
+        final a = startAngle + sweep * t;
+        final derivative = frame.affine(Offset(-math.sin(a), math.cos(a)), p, n) * sweep;
+        if (t == 0) return -u * derivative.distance;
+        if (t == 1) return v * derivative.distance;
+        return derivative;
+      },
+    );
     final extent = math.max(p, n) * math.max(1, frame.cotangentHalfAngle);
     final tolerance = math.max(0.001, 1e-7 * extent);
-    return resolved(corner, frame, directArc(curve, sweep, frame.affineStretch(p, n), tolerance),
-        parameters: corner, center: center, circleRadius: p == n ? p : null, geometryState: null, tolerance: tolerance);
+    return resolved(
+      corner,
+      frame,
+      directArc(curve, sweep, frame.affineStretch(p, n), tolerance),
+      parameters: corner,
+      center: center,
+      circleRadius: p == n ? p : null,
+      geometryState: null,
+      tolerance: tolerance,
+    );
   }
 
   @override
@@ -124,11 +137,15 @@ class RoundedCornerGeometry extends CornerGeometry implements CurvedCornerGeomet
     }
     final c = corner.copyWith(p: p, n: n);
     final boundary = c.geometry.resolve(c, shifted);
-    return resolved(source.source, shifted, boundary.segments,
-        parameters: boundary.parameters,
-        center: boundary.center,
-        circleRadius: boundary.circleRadius,
-        tolerance: boundary.tolerance);
+    return resolved(
+      source.source,
+      shifted,
+      boundary.segments,
+      parameters: boundary.parameters,
+      center: boundary.center,
+      circleRadius: boundary.circleRadius,
+      tolerance: boundary.tolerance,
+    );
   }
 
   @override
@@ -160,10 +177,18 @@ class RoundedCornerGeometry extends CornerGeometry implements CurvedCornerGeomet
       return null;
     }
     return CornerFit(
-        resolved(context.reference?.source ?? settings, frame, c.segments,
-            center: c.center, circleRadius: c.circleRadius, parameters: settings, tolerance: c.tolerance),
-        p,
-        n);
+      resolved(
+        context.reference?.source ?? settings,
+        frame,
+        c.segments,
+        center: c.center,
+        circleRadius: c.circleRadius,
+        parameters: settings,
+        tolerance: c.tolerance,
+      ),
+      p,
+      n,
+    );
   }
 
   // A circular fillet is the intersection of the two loci of centers.

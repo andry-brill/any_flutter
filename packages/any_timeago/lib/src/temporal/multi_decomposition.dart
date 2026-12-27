@@ -5,10 +5,7 @@ import 'calendar_arithmetic.dart';
 import 'temporal_basis.dart';
 import 'update_scheduling.dart';
 
-MultiDecomposition decomposeMultiDuration(
-  DurationBasis basis,
-  List<TimeAgoUnit> units,
-) {
+MultiDecomposition decomposeMultiDuration(DurationBasis basis, List<TimeAgoUnit> units) {
   final components = <TimeAgoComponent>[];
   var remaining = basis.absoluteDuration.inMicroseconds;
   for (final unit in units) {
@@ -20,24 +17,15 @@ MultiDecomposition decomposeMultiDuration(
     }
   }
   _ensureSmallestComponent(components, basis.duration, units);
-  return MultiDecomposition(
-    components,
-    nextUpdate: null,
-  );
+  return MultiDecomposition(components, nextUpdate: null);
 }
 
-MultiDecomposition decomposeMultiDateTime(
-  DateTimeBasis basis,
-  List<TimeAgoUnit> units,
-) {
+MultiDecomposition decomposeMultiDateTime(DateTimeBasis basis, List<TimeAgoUnit> units) {
   final time = basis.time;
   final to = basis.to;
   final duration = basis.duration;
   if (duration == Duration.zero) {
-    return const MultiDecomposition(
-      <TimeAgoComponent>[],
-      nextUpdate: Duration(microseconds: 1),
-    );
+    return const MultiDecomposition(<TimeAgoComponent>[], nextUpdate: Duration(microseconds: 1));
   }
   final earlier = time.isBefore(to) ? time : to;
   final later = time.isBefore(to) ? to : time;
@@ -52,12 +40,7 @@ MultiDecomposition decomposeMultiDateTime(
       final count = calendarUnitCount(cursor, later, calendarMonths);
       // A larger calendar carry can occur before the smallest unit changes.
       if (!duration.isNegative) {
-        pastBoundaries.add(
-          addMonthsClamped(
-            unitStart,
-            (count + 1) * calendarMonths,
-          ).difference(later),
-        );
+        pastBoundaries.add(addMonthsClamped(unitStart, (count + 1) * calendarMonths).difference(later));
       }
       if (count > 0) {
         components.add(TimeAgoComponent(unit, count));
@@ -69,9 +52,7 @@ MultiDecomposition decomposeMultiDateTime(
     final remaining = later.difference(cursor).inMicroseconds;
     final count = remaining ~/ denominator;
     if (!duration.isNegative) {
-      pastBoundaries.add(
-        unitStart.add(Duration(microseconds: (count + 1) * denominator)).difference(later),
-      );
+      pastBoundaries.add(unitStart.add(Duration(microseconds: (count + 1) * denominator)).difference(later));
     }
     if (count > 0) {
       components.add(TimeAgoComponent(unit, count));
@@ -82,21 +63,12 @@ MultiDecomposition decomposeMultiDateTime(
   final remaining = later.difference(cursor);
   final promoted = components.isEmpty;
   final nextUpdate = duration.isNegative
-      ? _nextFutureMultiDateTimeUpdate(
-          basis,
-          units,
-          components,
-          remaining,
-          promoted: promoted,
-        )
+      ? _nextFutureMultiDateTimeUpdate(basis, units, components, remaining, promoted: promoted)
       : promoted
-          ? advanceMultiUnit(earlier, units.last, 2).difference(later)
-          : earliestDuration(pastBoundaries)!;
+      ? advanceMultiUnit(earlier, units.last, 2).difference(later)
+      : earliestDuration(pastBoundaries)!;
   _ensureSmallestComponent(components, duration, units);
-  return MultiDecomposition(
-    components,
-    nextUpdate: nextUpdate,
-  );
+  return MultiDecomposition(components, nextUpdate: nextUpdate);
 }
 
 Duration _nextFutureMultiDateTimeUpdate(
@@ -116,10 +88,7 @@ Duration _nextFutureMultiDateTimeUpdate(
   }
 
   final maximum = untilCurrent.inMicroseconds;
-  var estimate = math.min(
-    maximum,
-    math.max(1, remaining.inMicroseconds + 1),
-  );
+  var estimate = math.min(maximum, math.max(1, remaining.inMicroseconds + 1));
   bool stillFits(int microseconds) {
     final candidate = to.add(Duration(microseconds: microseconds));
     return !_applyMultiComponents(candidate, components).isAfter(time);
@@ -132,13 +101,7 @@ Duration _nextFutureMultiDateTimeUpdate(
     if (estimate == 1 || stillFits(estimate - 1)) {
       return Duration(microseconds: estimate);
     }
-    return Duration(
-      microseconds: _firstInvalidMicrosecond(
-        stillFits,
-        lower: 0,
-        upper: estimate,
-      ),
-    );
+    return Duration(microseconds: _firstInvalidMicrosecond(stillFits, lower: 0, upper: estimate));
   }
 
   var lower = estimate;
@@ -151,19 +114,11 @@ Duration _nextFutureMultiDateTimeUpdate(
     upper = upper <= maximum ~/ 2 ? upper * 2 : maximum;
   }
   return Duration(
-    microseconds: _firstInvalidMicrosecond(
-      stillFits,
-      lower: lower,
-      upper: upper,
-    ),
+    microseconds: _firstInvalidMicrosecond(stillFits, lower: lower, upper: upper),
   );
 }
 
-int _firstInvalidMicrosecond(
-  bool Function(int microseconds) stillFits, {
-  required int lower,
-  required int upper,
-}) {
+int _firstInvalidMicrosecond(bool Function(int microseconds) stillFits, {required int lower, required int upper}) {
   while (lower + 1 < upper) {
     final middle = lower + (upper - lower) ~/ 2;
     if (stillFits(middle)) {
@@ -175,10 +130,7 @@ int _firstInvalidMicrosecond(
   return upper;
 }
 
-DateTime _applyMultiComponents(
-  DateTime value,
-  List<TimeAgoComponent> components,
-) {
+DateTime _applyMultiComponents(DateTime value, List<TimeAgoComponent> components) {
   var result = value;
   for (final component in components) {
     result = advanceMultiUnit(result, component.unit, component.amount);
@@ -186,11 +138,7 @@ DateTime _applyMultiComponents(
   return result;
 }
 
-void _ensureSmallestComponent(
-  List<TimeAgoComponent> components,
-  Duration duration,
-  List<TimeAgoUnit> units,
-) {
+void _ensureSmallestComponent(List<TimeAgoComponent> components, Duration duration, List<TimeAgoUnit> units) {
   if (components.isEmpty && duration != Duration.zero) {
     components.add(TimeAgoComponent(units.last, 1));
   }
@@ -204,10 +152,7 @@ class TimeAgoComponent {
 }
 
 class MultiDecomposition {
-  const MultiDecomposition(
-    this.components, {
-    required this.nextUpdate,
-  });
+  const MultiDecomposition(this.components, {required this.nextUpdate});
 
   final List<TimeAgoComponent> components;
   final Duration? nextUpdate;

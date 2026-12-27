@@ -1,5 +1,6 @@
 import 'dart:ui';
 import 'dart:math' as math;
+
 import '../data/bar_data.dart';
 import '../data/data_point.dart';
 import '../interfaces/chart_transform.dart';
@@ -10,11 +11,7 @@ import 'chart_renderer.dart';
 /// in screen space and drawn with [Canvas.drawRect]/[Canvas.drawRRect] so it stays uniform.
 class BarChartRenderer extends AChartRenderer<BarData> {
   @override
-  void renderData(
-    Canvas canvas,
-    ChartTransform transform,
-    BarData barData,
-  ) {
+  void renderData(Canvas canvas, ChartTransform transform, BarData barData) {
     final paint = Paint();
 
     for (final bar in barData.bars) {

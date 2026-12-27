@@ -7,10 +7,7 @@ class _AggregationModifier implements DataPointModifier {
   const _AggregationModifier({required this.function, this.window});
 
   @override
-  List<DataPoint> apply(
-    List<DataPoint> input,
-    DataPointPipelineContext context,
-  ) {
+  List<DataPoint> apply(List<DataPoint> input, DataPointPipelineContext context) {
     if (input.isEmpty) return input;
 
     final result = <DataPoint>[];
@@ -22,10 +19,7 @@ class _AggregationModifier implements DataPointModifier {
 
       final aggregated = _aggregate(values, context);
       final p = input[i];
-      result.add(p.copyWith(
-        dy: aggregated,
-        fy: p.y + aggregated,
-      ));
+      result.add(p.copyWith(dy: aggregated, fy: p.y + aggregated));
     }
 
     return result;

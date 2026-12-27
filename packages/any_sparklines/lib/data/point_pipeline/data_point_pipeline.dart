@@ -46,10 +46,7 @@ class _LazyList<T> extends ListBase<T> {
 }
 
 abstract class DataPointModifier {
-  List<DataPoint> apply(
-    List<DataPoint> input,
-    DataPointPipelineContext context,
-  );
+  List<DataPoint> apply(List<DataPoint> input, DataPointPipelineContext context);
 }
 
 class DataPointPipelineContext {
@@ -109,7 +106,7 @@ class DataPointPipeline {
   final DataPointPipelineContext context;
 
   DataPointPipeline({double snapEpsilon = 1e-9, int snapMultiplier = 1000000})
-      : context = DataPointPipelineContext(snapEpsilon, snapMultiplier);
+    : context = DataPointPipelineContext(snapEpsilon, snapMultiplier);
 
   final List<List<DataPoint>> _inputs = [];
 
@@ -206,23 +203,11 @@ class DataPointPipeline {
   /// [offset] is the initial offset for the first point on point.x.
   /// When [groupingStep] is provided, x values are grouped by rounding them
   /// to buckets of this size. By default, x values must match exactly.
-  DataPointPipeline stack({
-    double offset = 0.0,
-    double spacing = 0.0,
-    double? groupingStep,
-  }) {
+  DataPointPipeline stack({double offset = 0.0, double spacing = 0.0, double? groupingStep}) {
     if (groupingStep != null && (!groupingStep.isFinite || groupingStep <= 0.0)) {
-      throw ArgumentError.value(
-        groupingStep,
-        'groupingStep',
-        'must be finite and greater than zero',
-      );
+      throw ArgumentError.value(groupingStep, 'groupingStep', 'must be finite and greater than zero');
     }
-    _modifiers.add(_StackModifier(
-      offset: offset,
-      spacing: spacing,
-      groupingStep: groupingStep,
-    ));
+    _modifiers.add(_StackModifier(offset: offset, spacing: spacing, groupingStep: groupingStep));
     return this;
   }
 
@@ -234,14 +219,13 @@ class DataPointPipeline {
     double? spacingDeg,
     bool? trailingSpacing, // true if total >= 2.0 || total <= -2.0 (full circle)
     DataPoint? thresholdPoint,
-  }) =>
-      normalize(
-        total: total * pi,
-        threshold: threshold,
-        thresholdPoint: thresholdPoint,
-        spacing: spacing ?? (spacingDeg != null ? spacingDeg * pi / 180.0 : null),
-        trailingSpacing: trailingSpacing ?? total >= 2.0 || total <= -2.0,
-      );
+  }) => normalize(
+    total: total * pi,
+    threshold: threshold,
+    thresholdPoint: thresholdPoint,
+    spacing: spacing ?? (spacingDeg != null ? spacingDeg * pi / 180.0 : null),
+    trailingSpacing: trailingSpacing ?? total >= 2.0 || total <= -2.0,
+  );
 
   /// Normalize point.dy values
   DataPointPipeline normalize({
@@ -251,13 +235,15 @@ class DataPointPipeline {
     double? spacing,
     bool? trailingSpacing,
   }) {
-    _modifiers.add(_NormalizeModifier(
-      total: total,
-      threshold: threshold,
-      thresholdPoint: thresholdPoint,
-      spacing: spacing,
-      trailingSpacing: trailingSpacing,
-    ));
+    _modifiers.add(
+      _NormalizeModifier(
+        total: total,
+        threshold: threshold,
+        thresholdPoint: thresholdPoint,
+        spacing: spacing,
+        trailingSpacing: trailingSpacing,
+      ),
+    );
     return this;
   }
 
@@ -272,12 +258,7 @@ class DataPointPipeline {
     double targetMax = 1.0,
   }) {
     _modifiers.add(
-      _RescaleModifier(
-        currentMin: currentMin,
-        currentMax: currentMax,
-        targetMin: targetMin,
-        targetMax: targetMax,
-      ),
+      _RescaleModifier(currentMin: currentMin, currentMax: currentMax, targetMin: targetMin, targetMax: targetMax),
     );
 
     return this;
@@ -311,13 +292,15 @@ class DataPointPipeline {
       throw ArgumentError.value(targetMax, 'targetMax', 'must be finite');
     }
 
-    _modifiers.add(_RescaleZModifier(
-      currentMin: currentMin,
-      currentMax: currentMax,
-      targetMin: targetMin,
-      targetMax: targetMax,
-      clamp: clamp,
-    ));
+    _modifiers.add(
+      _RescaleZModifier(
+        currentMin: currentMin,
+        currentMax: currentMax,
+        targetMin: targetMin,
+        targetMax: targetMax,
+        clamp: clamp,
+      ),
+    );
 
     return this;
   }
@@ -331,12 +314,14 @@ class DataPointPipeline {
     required StylesInterval style,
     ExtentsInterval? extent,
   }) {
-    _modifiers.add(_ScatterZModifier(
-      predicate: predicate,
-      keys: keys == null ? null : Set.unmodifiable(keys),
-      style: style,
-      extent: extent,
-    ));
+    _modifiers.add(
+      _ScatterZModifier(
+        predicate: predicate,
+        keys: keys == null ? null : Set.unmodifiable(keys),
+        style: style,
+        extent: extent,
+      ),
+    );
     return this;
   }
 
@@ -350,13 +335,15 @@ class DataPointPipeline {
     required IDataPointStyle style,
     IDataPointExtent? extent,
   }) {
-    _modifiers.add(_SeatsModifier(
-      selector: selector,
-      predicate: predicate,
-      keys: keys == null ? null : Set.unmodifiable(keys),
-      style: style,
-      extent: extent,
-    ));
+    _modifiers.add(
+      _SeatsModifier(
+        selector: selector,
+        predicate: predicate,
+        keys: keys == null ? null : Set.unmodifiable(keys),
+        style: style,
+        extent: extent,
+      ),
+    );
     return this;
   }
 
@@ -394,5 +381,5 @@ enum DataAggregation {
   median,
 
   /// Standard deviation
-  std
+  std,
 }

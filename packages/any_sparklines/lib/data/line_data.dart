@@ -2,6 +2,7 @@ import 'dart:collection';
 
 import 'package:any_sparklines/interfaces/data_point_data.dart';
 import 'package:flutter/painting.dart';
+
 import '../interfaces/chart_flip.dart';
 import '../interfaces/chart_insets.dart';
 import '../interfaces/chart_rotation.dart';
@@ -106,12 +107,12 @@ class LineData
     this.padding = const ChartInsets(),
     required List<DataPoint> points,
     this.pointStyle,
-  })  : line = points,
-        thickness = const ThicknessData(size: Px(2.0)),
-        areaGradient = null,
-        areaColor = null,
-        areaFillType = null,
-        lineType = const ScatterLineData();
+  }) : line = points,
+       thickness = const ThicknessData(size: Px(2.0)),
+       areaGradient = null,
+       areaColor = null,
+       areaFillType = null,
+       lineType = const ScatterLineData();
 
   LineData copyWith({
     bool? visible,

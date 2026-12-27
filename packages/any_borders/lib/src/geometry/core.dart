@@ -1,7 +1,9 @@
 import 'dart:math' as math;
 import 'dart:ui';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
+
 import '../../fill.dart';
 import '../utils.dart';
 import '../geometry_diagnostics.dart' as diagnostics;
@@ -98,8 +100,8 @@ class Side with MFill {
     this.image,
     this.blendMode,
     this.isAntiAlias = true,
-  })  : assert(width >= 0.0),
-        assert(align >= alignInside && align <= alignOutside);
+  }) : assert(width >= 0.0),
+       assert(align >= alignInside && align <= alignOutside);
 
   Side copyWith({
     double? width,
@@ -149,19 +151,8 @@ class Side with MFill {
   }
 
   @override
-  int get hashCode => Object.hash(
-        width,
-        dash,
-        start,
-        end,
-        align,
-        offset,
-        color,
-        gradient,
-        image,
-        blendMode,
-        isAntiAlias,
-      );
+  int get hashCode =>
+      Object.hash(width, dash, start, end, align, offset, color, gradient, image, blendMode, isAntiAlias);
 
   static Side lerp(Side a, Side b, double t) {
     if (identical(a, b) && a.runtimeType == Side) return a;
@@ -318,12 +309,7 @@ class Regions {
   /// Uncut paint coordinates for pattern fills, indexed like [regions].
   final List<Path>? fillReferences;
 
-  const Regions({
-    this.background,
-    this.regions = const [],
-    this.overlays = const [],
-    this.fillReferences,
-  });
+  const Regions({this.background, this.regions = const [], this.overlays = const [], this.fillReferences});
 
   Regions withOffset(Offset offset) {
     return Regions(
@@ -345,24 +331,33 @@ class Contour {
   final Fill? background;
   final ContourTransition? _transition;
   final double _progress;
-  Contour(
-      {required Fill? background,
-      required ShapeBase backgroundBase,
-      required ShapeBase clipBase,
-      required ShapeBase shadowBase,
-      required List<Point> points})
-      : this._resolved(List<Point>.of(points, growable: false), null, 0,
-            background: background, backgroundBase: backgroundBase, clipBase: clipBase, shadowBase: shadowBase);
+  Contour({
+    required Fill? background,
+    required ShapeBase backgroundBase,
+    required ShapeBase clipBase,
+    required ShapeBase shadowBase,
+    required List<Point> points,
+  }) : this._resolved(
+         List<Point>.of(points, growable: false),
+         null,
+         0,
+         background: background,
+         backgroundBase: backgroundBase,
+         clipBase: clipBase,
+         shadowBase: shadowBase,
+       );
 
-  Contour._resolved(List<Point> authored, this._transition, this._progress,
-      {required this.background, required this.backgroundBase, required this.clipBase, required this.shadowBase})
-      : _owners = _pointOwners(authored) {
+  Contour._resolved(
+    List<Point> authored,
+    this._transition,
+    this._progress, {
+    required this.background,
+    required this.backgroundBase,
+    required this.clipBase,
+    required this.shadowBase,
+  }) : _owners = _pointOwners(authored) {
     final owners = _owners;
-    _prepareGeometry(owners == null
-        ? authored
-        : [
-            for (final i in owners) authored[i],
-          ]);
+    _prepareGeometry(owners == null ? authored : [for (final i in owners) authored[i]]);
   }
 
   final List<int>? _owners;
@@ -386,7 +381,7 @@ class Contour {
     final fits = _curved?.boundaries[corners]?.fits;
     return (
       start: fits?[side].nextConsumed ?? corners[side].nextExtent,
-      end: fits?[_wrap(side + 1)].previousConsumed ?? corners[_wrap(side + 1)].previousExtent
+      end: fits?[_wrap(side + 1)].previousConsumed ?? corners[_wrap(side + 1)].previousExtent,
     );
   }
 
@@ -399,10 +394,16 @@ class Contour {
   late final List<Corner?> _outerSettings = List.unmodifiable(_points.map((p) => p.outer));
   late final List<Corner?> _innerSettings = List.unmodifiable(_points.map((p) => p.inner));
   late final _outerOnSourceRays = _resolveBand(_outerSettings, ShapeBase.outerBorder);
-  late final List<ResolvedCorner> outerCorners =
-      _fitAlignmentJoins(_outerOnSourceRays, _outerSettings, ShapeBase.outerBorder);
-  late final List<ResolvedCorner> innerCorners =
-      _fitAlignmentJoins(_resolveBand(_innerSettings, ShapeBase.innerBorder), _innerSettings, ShapeBase.innerBorder);
+  late final List<ResolvedCorner> outerCorners = _fitAlignmentJoins(
+    _outerOnSourceRays,
+    _outerSettings,
+    ShapeBase.outerBorder,
+  );
+  late final List<ResolvedCorner> innerCorners = _fitAlignmentJoins(
+    _resolveBand(_innerSettings, ShapeBase.innerBorder),
+    _innerSettings,
+    ShapeBase.innerBorder,
+  );
   late final _straightVertices = {
     for (var i = 0; i < count; i++)
       if (frames[i].parallel &&
@@ -410,7 +411,7 @@ class Contour {
           shapeCorners[i].segments.length == 1 &&
           shapeCorners[i].segments.single.isLine &&
           shapeCorners[i].start == shapeCorners[i].end)
-        i
+        i,
   };
   late final List<ResolvedCorner> zeroCorners = _resolveZeroBand();
   late final List<double> sideInsideOffset;
@@ -429,10 +430,10 @@ class Contour {
 
   int _wrap(int index) => index % count;
   double _offsetForBase(int side, ShapeBase base) => switch (base) {
-        ShapeBase.innerBorder => sideInsideOffset[side],
-        ShapeBase.outerBorder => -sideOutsideOffset[side],
-        _ => 0,
-      };
+    ShapeBase.innerBorder => sideInsideOffset[side],
+    ShapeBase.outerBorder => -sideOutsideOffset[side],
+    _ => 0,
+  };
 
   /// A defensive copy of the final area, including empty or multiple contours.
   Path pathFor(ShapeBase base) => Path.from(_areaFor(base));

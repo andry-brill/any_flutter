@@ -3,11 +3,7 @@ import 'package:flutter/widgets.dart';
 
 const LocaleConfig locale = LocaleConfig(
   locale: Locale.fromSubtags(languageCode: 'xnr'),
-  formats: TimeAgoFormatSet(
-    long: _long,
-    short: _short,
-    mini: null,
-  ),
+  formats: TimeAgoFormatSet(long: _long, short: _short, mini: null),
   calendar: TimeAgoCalendarLabels(
     yesterday: 'पिछला कल',
     today: 'अज्ज',
@@ -15,11 +11,7 @@ const LocaleConfig locale = LocaleConfig(
     dateTime: '{1}, {0}',
     relativeDateTime: '{1}, {0}',
   ),
-  now: TimeAgoNowLabels(
-    past: '1 सकिंट पैले',
-    current: 'हुण',
-    future: '1 सकिंटे च',
-  ),
+  now: TimeAgoNowLabels(past: '1 सकिंट पैले', current: 'हुण', future: '1 सकिंटे च'),
   functions: IntlTimeAgoLocaleFunctions(_localeName),
 );
 
@@ -34,7 +26,10 @@ const _long = TimeAgoFormatLabels(
     week: TimeAgoRelativeUnitLabels.same(current: 'एह हफ्ता', past: '{0} हफ्तेयां पैले', future: '{0} हफ्तेयां च'),
     month: TimeAgoRelativeUnitLabels.same(current: 'एह मीन्ना', past: '{0} मीन्ने पैले', future: '{0} मीन्नेयां च'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'एह तिन मीन्ने', past: '{0} तिनां मीन्नेयां च', future: '{0} तिनां मीन्नेयां च'),
+      current: 'एह तिन मीन्ने',
+      past: '{0} तिनां मीन्नेयां च',
+      future: '{0} तिनां मीन्नेयां च',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'एह साल', past: '{0} साल पैले', future: '{0} साल्लां च'),
   ),
   units: TimeAgoUnitLabels(
@@ -47,16 +42,8 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} तिनां मीन्नेयां च'),
     year: TimeAgoPluralLabels.same('{0} साल'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} पैले',
-    future: '{0}े च',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} पैले', future: '{0}े च'),
 );
 
 const _short = TimeAgoFormatLabels(
@@ -68,7 +55,10 @@ const _short = TimeAgoFormatLabels(
     week: TimeAgoRelativeUnitLabels.same(current: 'एह हफ्ता', past: '{0} हफ्तेयां पैले', future: '{0} हफ्तेयां च'),
     month: TimeAgoRelativeUnitLabels.same(current: 'एह मीन्ना', past: '{0} मीन्ने पैले', future: '{0} मीन्नेयां च'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'एह तिन मीन्ने', past: '{0} तिनां मीन्नेयां च', future: '{0} तिनां मीन्नेयां च'),
+      current: 'एह तिन मीन्ने',
+      past: '{0} तिनां मीन्नेयां च',
+      future: '{0} तिनां मीन्नेयां च',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'एह साल', past: '{0} साल पैले', future: '{0} साल्लां च'),
   ),
   units: TimeAgoUnitLabels(
@@ -81,14 +71,6 @@ const _short = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} तिनां मीन्नेयां च'),
     year: TimeAgoPluralLabels.same('{0} साल'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} पैले',
-    future: '{0} च',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} पैले', future: '{0} च'),
 );

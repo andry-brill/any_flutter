@@ -9,12 +9,13 @@ int checkBiarcTween() {
   const size = Size(100, 60);
   const from = Offset(-1, -1), to = Offset(1, 2);
   BoxDecoration box(Offset heading) => BoxDecoration(
-        border: BoxBorder(
-          sides: const Side(width: 4, color: Color(0xff00ff00)),
-          profiles:
-              BoxBorderProfiles(top: SegmentProfile(Biarc(startTangent: heading, endTangent: const Offset(1, 0)))),
-        ),
-      );
+    border: BoxBorder(
+      sides: const Side(width: 4, color: Color(0xff00ff00)),
+      profiles: BoxBorderProfiles(
+        top: SegmentProfile(Biarc(startTangent: heading, endTangent: const Offset(1, 0))),
+      ),
+    ),
+  );
   var checks = 0;
   for (final (start, end) in [(from, to), (to, from)]) {
     final tween = DecorationTween(begin: box(start), end: box(end));
@@ -43,7 +44,12 @@ Future<int> checkCurvedRegressions() async {
   const decoration = BoxDecoration(
     border: BoxBorder(
       sides: side,
-      top: Side(width: 10, align: 0, color: Color(0xff246193), dash: Dash(pattern: [16, 12], resizing: {})),
+      top: Side(
+        width: 10,
+        align: 0,
+        color: Color(0xff246193),
+        dash: Dash(pattern: [16, 12], resizing: {}),
+      ),
       profiles: BoxBorderProfiles(top: SegmentProfile(curve)),
       breaks: [BoxBreak.horizontal(ends: ZigZagSideEnd(trim: 12))],
     ),
@@ -55,7 +61,8 @@ Future<int> checkCurvedRegressions() async {
     final recorder = ui.PictureRecorder();
     final canvas = Canvas(recorder)..scale(dpr.toDouble());
     final renderer = decoration.resolveRenderer(
-        ImageConfiguration(size: size, devicePixelRatio: dpr.toDouble(), textDirection: TextDirection.ltr));
+      ImageConfiguration(size: size, devicePixelRatio: dpr.toDouble(), textDirection: TextDirection.ltr),
+    );
     renderer.paint(canvas, offset);
     final picture = recorder.endRecording();
     final image = await picture.toImage(240 * dpr, 240 * dpr);

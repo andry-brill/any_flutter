@@ -44,8 +44,11 @@ abstract class CornerGeometry {
   /// Derive a boundary from normalized source geometry. Distances are signed
   /// along the material-facing normal (positive inward).
   /// Handles shared zero-distance and parallel-frame behavior.
-  ResolvedCorner resolveBoundary(ResolvedCorner source,
-      {required double previousDistance, required double nextDistance}) {
+  ResolvedCorner resolveBoundary(
+    ResolvedCorner source, {
+    required double previousDistance,
+    required double nextDistance,
+  }) {
     final dp = previousDistance, dn = nextDistance;
     final frame = source.frame;
     final shifted = frame.shifted(dp, dn);
@@ -77,7 +80,12 @@ abstract class CornerGeometry {
       _turnArc(corner, frame, start, end, sweep);
 
   ResolvedCorner _resolveReversal(
-      ResolvedCorner source, CornerFrame shifted, CornerFrame tangents, double dp, double dn) {
+    ResolvedCorner source,
+    CornerFrame shifted,
+    CornerFrame tangents,
+    double dp,
+    double dn,
+  ) {
     final corner = source.source;
     final start = source.start + tangents.previousNormal * dp;
     final end = source.end + tangents.nextNormal * dn;
@@ -93,11 +101,19 @@ abstract class CornerGeometry {
   /// Nonparallel, nonzero boundary policy after the common early returns.
   @protected
   ResolvedCorner buildBoundary(
-      ResolvedCorner source, Corner parameters, CornerFrame shifted, double previousDistance, double nextDistance);
+    ResolvedCorner source,
+    Corner parameters,
+    CornerFrame shifted,
+    double previousDistance,
+    double nextDistance,
+  );
 
   /// Providers may retain the actual reference in [ResolvedCorner.geometryState].
-  ResolvedCorner resolveZeroBoundary(ResolvedCorner outer,
-      {required double previousDistance, required double nextDistance}) {
+  ResolvedCorner resolveZeroBoundary(
+    ResolvedCorner outer, {
+    required double previousDistance,
+    required double nextDistance,
+  }) {
     if (outer.frame.backtracking) {
       // The offsets return to one source point even when an exhausted rail
       // used the tangent of its neighbor to construct its painted contact.
@@ -117,18 +133,25 @@ abstract class CornerGeometry {
   /// Trusted builder shared with built-ins. Supply finite, contiguous canonical
   /// segments. Use [ResolvedCorner] to validate arbitrary segment data.
   @protected
-  ResolvedCorner resolved(Corner source, CornerFrame frame, List<CornerSegment> segments,
-          {Corner? parameters,
-          Offset? center,
-          double? circleRadius,
-          double tolerance = 0.001,
-          Object? geometryState}) =>
-      _resolved(source, frame, segments,
-          parameters: parameters,
-          center: center,
-          circleRadius: circleRadius,
-          tolerance: tolerance,
-          geometryState: geometryState);
+  ResolvedCorner resolved(
+    Corner source,
+    CornerFrame frame,
+    List<CornerSegment> segments, {
+    Corner? parameters,
+    Offset? center,
+    double? circleRadius,
+    double tolerance = 0.001,
+    Object? geometryState,
+  }) => _resolved(
+    source,
+    frame,
+    segments,
+    parameters: parameters,
+    center: center,
+    circleRadius: circleRadius,
+    tolerance: tolerance,
+    geometryState: geometryState,
+  );
 
   @protected
   ResolvedCorner? resolveDegenerate(Corner corner, CornerFrame frame) {

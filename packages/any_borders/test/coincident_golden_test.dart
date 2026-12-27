@@ -13,19 +13,19 @@ const _bottom = Side(width: 6, align: 0, color: Color(0xffbb4624));
 const _left = Side(width: 5, align: 0, color: Color(0xff84499c));
 
 TabDecoration _tab(double left, double right, {bool outward = true}) => TabDecoration(
-      enableCache: false,
-      offsetOutward: outward,
-      background: _background,
-      border: BoxBorder(
-        top: _top,
-        right: _right,
-        bottom: _bottom,
-        left: _left,
-        corners: const RoundedCorner(radius: 12),
-        bottomLeft: RoundedCorner(radius: left),
-        bottomRight: RoundedCorner(radius: right),
-      ),
-    );
+  enableCache: false,
+  offsetOutward: outward,
+  background: _background,
+  border: BoxBorder(
+    top: _top,
+    right: _right,
+    bottom: _bottom,
+    left: _left,
+    corners: const RoundedCorner(radius: 12),
+    bottomLeft: RoundedCorner(radius: left),
+    bottomRight: RoundedCorner(radius: right),
+  ),
+);
 
 class _ExtraVertices extends Decoration {
   final bool curved;
@@ -38,20 +38,30 @@ class _ExtraVertices extends Decoration {
 
   @override
   List<Point> buildPoints(Rect bounds, TextDirection? direction, Border border, List<double> sideOffsets) {
-    Point extra(Offset position) => point(position,
-        border: border, shape: const BevelCorner(radius: 23), side: const Side(width: 20, color: Color(0xffff00ff)));
+    Point extra(Offset position) => point(
+      position,
+      border: border,
+      shape: const BevelCorner(radius: 23),
+      side: const Side(width: 20, color: Color(0xffff00ff)),
+    );
     return [
-      point(bounds.topLeft,
-          border: border,
-          side: _top,
-          segment: curved ? const Arc(bulge: .22) : const Line(),
-          shape: const RoundedCorner(radius: 11)),
+      point(
+        bounds.topLeft,
+        border: border,
+        side: _top,
+        segment: curved ? const Arc(bulge: .22) : const Line(),
+        shape: const RoundedCorner(radius: 11),
+      ),
       extra(bounds.topRight),
       extra(bounds.topRight),
-      point(bounds.topRight,
-          border: border,
-          shape: const RoundedCorner(radius: 16),
-          side: _right.copyWith(dash: const Dash(pattern: [12, 13], cap: DashCap.round))),
+      point(
+        bounds.topRight,
+        border: border,
+        shape: const RoundedCorner(radius: 16),
+        side: _right.copyWith(
+          dash: const Dash(pattern: [12, 13], cap: DashCap.round),
+        ),
+      ),
       point(bounds.bottomRight, border: border, side: _bottom, shape: const BevelCorner(radius: 10)),
       point(bounds.bottomLeft, border: border, side: _left, shape: const RoundedCorner(radius: 8)),
       extra(bounds.topLeft),

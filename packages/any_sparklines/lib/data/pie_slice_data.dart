@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'dart:ui';
+
 import '../interfaces/chart_transform.dart';
 import '../interfaces/length_value.dart';
 import '../interfaces/thickness.dart';
@@ -94,7 +95,8 @@ List<PieSliceData> computePies(
     final pointDx = pie.pieOffset?.pieOffset ?? offset;
     final spaceOffset = toCartesian(pointDx, pie);
 
-    layouts.add(PieSliceData(
+    layouts.add(
+      PieSliceData(
         startAngle: pie.y,
         endAngle: pie.fy,
         innerRadius: innerRadius,
@@ -102,7 +104,9 @@ List<PieSliceData> computePies(
         offset: spaceOffset,
         point: pie,
         cornerRadius: min(cornerRadius, (outerRadius - innerRadius) / 2),
-        padAngle: padAngle));
+        padAngle: padAngle,
+      ),
+    );
   }
 
   return layouts;
@@ -113,11 +117,7 @@ List<PieSliceData> computePies(
 /// Visual thickness, borders, corner radii, and markers are intentionally not
 /// included, matching the bounds behavior of line and bar charts.
 /// [eps] is the minimum radius and angular span to include.
-Rect computePieDataBounds(
-  List<DataPoint> pies,
-  double offset, {
-  double eps = 0.0001,
-}) {
+Rect computePieDataBounds(List<DataPoint> pies, double offset, {double eps = 0.0001}) {
   Rect? bounds;
 
   for (final pie in pies) {

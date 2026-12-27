@@ -3,12 +3,7 @@ import 'package:flutter/widgets.dart';
 
 const LocaleConfig locale = LocaleConfig(
   locale: Locale.fromSubtags(languageCode: 'ti'),
-  formats: TimeAgoFormatSet(
-    long: _long,
-    short: _short,
-    narrow: _narrow,
-    mini: null,
-  ),
+  formats: TimeAgoFormatSet(long: _long, short: _short, narrow: _narrow, mini: null),
   calendar: TimeAgoCalendarLabels(
     yesterday: 'ትማሊ',
     today: 'ሎሚ',
@@ -16,11 +11,7 @@ const LocaleConfig locale = LocaleConfig(
     dateTime: '{1} ሰዓት {0}',
     relativeDateTime: '{1} {0}',
   ),
-  now: TimeAgoNowLabels(
-    past: 'ቅድሚ 1 ካልኢት',
-    current: 'ሕጂ',
-    future: 'ኣብ 1 ካልኢት',
-  ),
+  now: TimeAgoNowLabels(past: 'ቅድሚ 1 ካልኢት', current: 'ሕጂ', future: 'ኣብ 1 ካልኢት'),
   functions: IntlTimeAgoLocaleFunctions(_localeName),
 );
 
@@ -32,9 +23,10 @@ const _long = TimeAgoFormatLabels(
     minute: TimeAgoRelativeUnitLabels.same(current: 'ኣብዚ ደቒቕ', past: 'ቅድሚ {0} ደቒቕ', future: 'ኣብ {0} ደቒቕ'),
     hour: TimeAgoRelativeUnitLabels.same(current: 'ኣብዚ ሰዓት', past: 'ቅድሚ {0} ሰዓት', future: 'ኣብ {0} ሰዓት'),
     day: TimeAgoRelativeUnitLabels(
-        current: 'ሎሚ',
-        past: TimeAgoPluralLabels(one: 'ቅድሚ {0} መዓልቲ', other: 'ኣብ {0} መዓልቲ'),
-        future: TimeAgoPluralLabels.same('ኣብ {0} መዓልቲ')),
+      current: 'ሎሚ',
+      past: TimeAgoPluralLabels(one: 'ቅድሚ {0} መዓልቲ', other: 'ኣብ {0} መዓልቲ'),
+      future: TimeAgoPluralLabels.same('ኣብ {0} መዓልቲ'),
+    ),
     week: TimeAgoRelativeUnitLabels.same(current: 'ህሉው ሰሙን', past: 'ቅድሚ {0} ሰሙን', future: 'ኣብ {0} ሰሙን'),
     month: TimeAgoRelativeUnitLabels.same(current: 'ህሉው ወርሒ', past: 'ቅድሚ {0} ወርሒ', future: 'ኣብ {0} ወርሒ'),
     quarter: TimeAgoRelativeUnitLabels.same(current: 'ህሉው ርብዒ', past: 'ቅድሚ {0} ርብዒ', future: 'ኣብ {0} ርብዒ'),
@@ -50,16 +42,8 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} ርብዒ'),
     year: TimeAgoPluralLabels.same('{0} ዓ'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: 'ቅድሚ {0}',
-    future: 'ኣብ {0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: 'ቅድሚ {0}', future: 'ኣብ {0}'),
 );
 
 const _short = TimeAgoFormatLabels(
@@ -72,9 +56,10 @@ const _short = TimeAgoFormatLabels(
     month: TimeAgoRelativeUnitLabels.same(current: 'ህሉው ወርሒ', past: 'ቅድሚ {0} ወርሒ', future: 'ኣብ {0} ወርሒ'),
     quarter: TimeAgoRelativeUnitLabels.same(current: 'ህሉው ርብዒ', past: 'ቅድሚ {0} ርብዒ', future: 'ኣብ {0} ርብዒ'),
     year: TimeAgoRelativeUnitLabels(
-        current: 'ሎሚ ዓመት',
-        past: TimeAgoPluralLabels(one: 'ቅድሚ -{0} ዓ', other: 'ቅድሚ {0} ዓ'),
-        future: TimeAgoPluralLabels.same('ኣብ {0} ዓ')),
+      current: 'ሎሚ ዓመት',
+      past: TimeAgoPluralLabels(one: 'ቅድሚ -{0} ዓ', other: 'ቅድሚ {0} ዓ'),
+      future: TimeAgoPluralLabels.same('ኣብ {0} ዓ'),
+    ),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels.same('{0} ካልኢት'),
@@ -86,16 +71,8 @@ const _short = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} ርብዒ'),
     year: TimeAgoPluralLabels(one: '{0} ዓ', other: '{0} ዓ'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: 'ቅድሚ {0}',
-    future: 'ኣብ {0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: 'ቅድሚ {0}', future: 'ኣብ {0}'),
 );
 
 const _narrow = TimeAgoFormatLabels(
@@ -119,14 +96,6 @@ const _narrow = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} ርብዒ'),
     year: TimeAgoPluralLabels.same('{0} ዓ'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: 'ቅድሚ {0}',
-    future: 'ኣብ {0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: 'ቅድሚ {0}', future: 'ኣብ {0}'),
 );

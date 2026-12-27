@@ -26,7 +26,10 @@ Future<void> checkDashResize(DashFlow flow, Set<DashResize> resizing, DashCap ca
   );
   final decoration = BoxDecoration(
     enableCache: false,
-    border: BoxBorder(sides: side, corners: RoundedCorner(radius: solid ? 20 : 0)),
+    border: BoxBorder(
+      sides: side,
+      corners: RoundedCorner(radius: solid ? 20 : 0),
+    ),
   );
   if (!flow.usesPhase && resizing.isEmpty) {
     try {
@@ -64,7 +67,8 @@ Future<void> checkDashResize(DashFlow flow, Set<DashResize> resizing, DashCap ca
     ..scale(dpr.toDouble())
     ..translate(0, 3);
   final renderer = decoration.resolveRenderer(
-      ImageConfiguration(size: size, textDirection: TextDirection.ltr, devicePixelRatio: dpr.toDouble()));
+    ImageConfiguration(size: size, textDirection: TextDirection.ltr, devicePixelRatio: dpr.toDouble()),
+  );
   try {
     renderer.paint(canvas, Offset.zero);
   } finally {
@@ -88,8 +92,10 @@ Future<void> checkDashResize(DashFlow flow, Set<DashResize> resizing, DashCap ca
       final painted = distance < 0 || offset < radius || offset > gapEnd;
       final alpha = pixels.getUint8(4 * (3 * dpr * image.width + x) + 3);
       if (painted ? alpha < 245 : alpha > 10) {
-        throw StateError('$flow $resizing $cap at x=${(x + .5) / dpr} '
-            'expected painted=$painted, got alpha=$alpha');
+        throw StateError(
+          '$flow $resizing $cap at x=${(x + .5) / dpr} '
+          'expected painted=$painted, got alpha=$alpha',
+        );
       }
     }
   } finally {

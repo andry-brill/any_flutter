@@ -17,6 +17,8 @@ screenshots:
   - description: One stretched file row at six widths, with a shorter path, compact size and middle ellipsis
     path: screenshots/overview.png
 
+resolution: workspace
+
 environment:
   sdk: '>=3.13.7 <4.0.0'
   flutter: '>=3.47.9'

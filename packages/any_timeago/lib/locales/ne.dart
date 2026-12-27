@@ -3,11 +3,7 @@ import 'package:flutter/widgets.dart';
 
 const LocaleConfig locale = LocaleConfig(
   locale: Locale.fromSubtags(languageCode: 'ne'),
-  formats: TimeAgoFormatSet(
-    long: _long,
-    short: _short,
-    mini: null,
-  ),
+  formats: TimeAgoFormatSet(long: _long, short: _short, mini: null),
   calendar: TimeAgoCalendarLabels(
     yesterday: 'हिजो',
     today: 'आज',
@@ -15,11 +11,7 @@ const LocaleConfig locale = LocaleConfig(
     dateTime: '{1}: {0}',
     relativeDateTime: '{1} मा {0}',
   ),
-  now: TimeAgoNowLabels(
-    past: '1 सेकेन्ड पहिले',
-    current: 'अहिले',
-    future: '1 सेकेन्डमा',
-  ),
+  now: TimeAgoNowLabels(past: '1 सेकेन्ड पहिले', current: 'अहिले', future: '1 सेकेन्डमा'),
   functions: IntlTimeAgoLocaleFunctions(_localeName),
 );
 
@@ -34,9 +26,10 @@ const _long = TimeAgoFormatLabels(
     week: TimeAgoRelativeUnitLabels.same(current: 'यो हप्ता', past: '{0} हप्ता पहिले', future: '{0} हप्तामा'),
     month: TimeAgoRelativeUnitLabels.same(current: 'यो महिना', past: '{0} महिना पहिले', future: '{0} महिनामा'),
     quarter: TimeAgoRelativeUnitLabels(
-        current: 'यो सत्र',
-        past: TimeAgoPluralLabels.same('{0}सत्र अघि'),
-        future: TimeAgoPluralLabels(one: '+{0} सत्रमा', other: '{0}सत्रमा')),
+      current: 'यो सत्र',
+      past: TimeAgoPluralLabels.same('{0}सत्र अघि'),
+      future: TimeAgoPluralLabels(one: '+{0} सत्रमा', other: '{0}सत्रमा'),
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'यो वर्ष', past: '{0} वर्ष अघि', future: '{0} वर्षमा'),
   ),
   units: TimeAgoUnitLabels(
@@ -49,16 +42,8 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels(one: '{0}सत्र', other: '{0}सत्र'),
     year: TimeAgoPluralLabels.same('{0} वर्ष'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} पहिले',
-    future: '{0}मा',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} पहिले', future: '{0}मा'),
 );
 
 const _short = TimeAgoFormatLabels(
@@ -82,14 +67,6 @@ const _short = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0}सत्र'),
     year: TimeAgoPluralLabels.same('{0} वर्ष'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} पहिले',
-    future: '{0}मा',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} पहिले', future: '{0}मा'),
 );

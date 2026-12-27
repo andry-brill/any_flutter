@@ -48,12 +48,13 @@ class Dash {
   /// Corner fitting requires at least one target.
   final Set<DashResize> resizing;
 
-  const Dash(
-      {required this.pattern,
-      this.phase = 0,
-      this.cap = DashCap.flat,
-      this.flow = DashFlow.continuous,
-      this.resizing = const {DashResize.dashes}});
+  const Dash({
+    required this.pattern,
+    this.phase = 0,
+    this.cap = DashCap.flat,
+    this.flow = DashFlow.continuous,
+    this.resizing = const {DashResize.dashes},
+  });
   @override
   bool operator ==(Object other) =>
       other is Dash &&
@@ -95,11 +96,12 @@ class Dash {
       return t < .5 ? a : b;
     }
     return Dash(
-        pattern: List.unmodifiable(List.generate(a.pattern.length, (i) => lerpDouble(a.pattern[i], b.pattern[i], t)!)),
-        phase: lerpDouble(a.phase, b.phase, t)!,
-        cap: t < .5 ? a.cap : b.cap,
-        flow: t < .5 ? a.flow : b.flow,
-        resizing: t < .5 ? a.resizing : b.resizing);
+      pattern: List.unmodifiable(List.generate(a.pattern.length, (i) => lerpDouble(a.pattern[i], b.pattern[i], t)!)),
+      phase: lerpDouble(a.phase, b.phase, t)!,
+      cap: t < .5 ? a.cap : b.cap,
+      flow: t < .5 ? a.flow : b.flow,
+      resizing: t < .5 ? a.resizing : b.resizing,
+    );
   }
 }
 
@@ -191,8 +193,8 @@ abstract class Marker {
     return a is Side && b is Side
         ? Side.lerp(a, b, t)
         : t < .5
-            ? a
-            : b;
+        ? a
+        : b;
   }
 
   /// Called only for matching types. The default switches at the midpoint.
@@ -219,9 +221,9 @@ class BoxBreak {
 
   const BoxBreak({required this.axis, this.position = .5, required this.ends, this.marker});
   const BoxBreak.horizontal({double position = .5, required SideEnd ends, Marker? marker})
-      : this(axis: Axis.horizontal, position: position, ends: ends, marker: marker);
+    : this(axis: Axis.horizontal, position: position, ends: ends, marker: marker);
   const BoxBreak.vertical({double position = .5, required SideEnd ends, Marker? marker})
-      : this(axis: Axis.vertical, position: position, ends: ends, marker: marker);
+    : this(axis: Axis.vertical, position: position, ends: ends, marker: marker);
 
   double get length => 2 * ends.trim;
 
@@ -246,10 +248,11 @@ class BoxBreak {
   static BoxBreak _lerp(BoxBreak a, BoxBreak b, double t) {
     if (a.axis != b.axis) return t < .5 ? a : b;
     return BoxBreak(
-        axis: a.axis,
-        position: lerpDouble(a.position, b.position, t)!,
-        ends: SideEnd.lerp(a.ends, b.ends, t)!,
-        marker: Marker.lerp(a.marker, b.marker, t));
+      axis: a.axis,
+      position: lerpDouble(a.position, b.position, t)!,
+      ends: SideEnd.lerp(a.ends, b.ends, t)!,
+      marker: Marker.lerp(a.marker, b.marker, t),
+    );
   }
 
   static List<BoxBreak> _list(List<BoxBreak> a, List<BoxBreak> b, double t) {
@@ -265,26 +268,28 @@ class BoxBreak {
 @internal
 extension PointConstruction on Point {
   Point forBoxEdge(Rect bounds, int index, List<BoxBreak> breaks, Segment segment) => _copy(
-      point,
-      segment,
-      side,
-      breaks.isEmpty && side.dash == null && side.start == null && side.end == null
-          ? null
-          : _BoxEdgeInfo(bounds, index, breaks));
+    point,
+    segment,
+    side,
+    breaks.isEmpty && side.dash == null && side.start == null && side.end == null
+        ? null
+        : _BoxEdgeInfo(bounds, index, breaks),
+  );
 
   Point inBoxProfile(Point start, Offset position, Segment segment) => _copy(position, segment, side, start._boxEdge);
 
   Point withoutWidth() => _copy(point, segment, side.copyWith(width: 0), _boxEdge);
 
   Point _copy(Offset position, Segment segment, Side side, _BoxEdgeInfo? edge) => Point._(
-      point: position,
-      segment: segment,
-      side: side,
-      shape: shape,
-      outer: outer,
-      inner: inner,
-      marker: marker,
-      boxEdge: edge);
+    point: position,
+    segment: segment,
+    side: side,
+    shape: shape,
+    outer: outer,
+    inner: inner,
+    marker: marker,
+    boxEdge: edge,
+  );
 }
 
 class _BoxEdgeInfo {
@@ -303,8 +308,11 @@ class _BoxEdgeInfo {
       return _BoxEdgeInfo(edge.bounds, edge.edge, const []);
     }
     if (a.edge != b.edge) return t < .5 ? a : b;
-    return _BoxEdgeInfo(Rect.lerp(a.bounds, b.bounds, t)!, a.edge,
-        a.breaks.isEmpty && b.breaks.isEmpty ? const [] : BoxBreak._list(a.breaks, b.breaks, t));
+    return _BoxEdgeInfo(
+      Rect.lerp(a.bounds, b.bounds, t)!,
+      a.edge,
+      a.breaks.isEmpty && b.breaks.isEmpty ? const [] : BoxBreak._list(a.breaks, b.breaks, t),
+    );
   }
 }
 

@@ -16,12 +16,8 @@ class _CustomProfile extends EdgeProfile {
 
   @override
   List<Point> buildPoints(double length, Side side) => [
-        Point(
-          point: Offset(length / 2, 7),
-          side: side,
-          shape: const BevelCorner(radius: 2),
-        ),
-      ];
+    Point(point: Offset(length / 2, 7), side: side, shape: const BevelCorner(radius: 2)),
+  ];
 
   @override
   bool operator ==(Object other) => other is _CustomProfile;
@@ -47,12 +43,7 @@ void main() {
   });
 
   test('steps map onto all clockwise edges with their original side ownership', () {
-    const sides = [
-      Side(width: 1),
-      Side(width: 2),
-      Side(width: 3),
-      Side(width: 4),
-    ];
+    const sides = [Side(width: 1), Side(width: 2), Side(width: 3), Side(width: 4)];
     final points = BoxDecoration(
       border: BoxBorder(
         top: sides[0],
@@ -92,36 +83,42 @@ void main() {
 
   test('zigzags and clearances preserve endpoints and reflect for outset', () {
     const inset = ZigZagProfile(count: 2, depth: 9, startClearance: 10, endClearance: 30);
-    const outset =
-        ZigZagProfile(count: 2, depth: 9, startClearance: 10, endClearance: 30, placement: EdgePlacement.outset);
+    const outset = ZigZagProfile(
+      count: 2,
+      depth: 9,
+      startClearance: 10,
+      endClearance: 30,
+      placement: EdgePlacement.outset,
+    );
     final a = inset.buildPoints(120, const Side());
     final b = outset.buildPoints(120, const Side());
-    expect(a.map((p) => p.point), const [
-      Offset(10, 0),
-      Offset(30, 9),
-      Offset(50, 0),
-      Offset(70, 9),
-      Offset(90, 0),
-    ]);
+    expect(a.map((p) => p.point), const [Offset(10, 0), Offset(30, 9), Offset(50, 0), Offset(70, 9), Offset(90, 0)]);
     expect(b.map((p) => p.point), a.map((p) => Offset(p.point.dx, -p.point.dy)));
-    expect(const ZigZagProfile(count: 1, depth: 9).buildPoints(120, const Side()).map((p) => p.point),
-        [const Offset(60, 9)]);
+    expect(const ZigZagProfile(count: 1, depth: 9).buildPoints(120, const Side()).map((p) => p.point), [
+      const Offset(60, 9),
+    ]);
     expect(
-        const StepsProfile(count: 1, depth: 9, placement: EdgePlacement.outset).buildPoints(40, const Side())[1].point,
-        const Offset(10, -9));
+      const StepsProfile(count: 1, depth: 9, placement: EdgePlacement.outset).buildPoints(40, const Side())[1].point,
+      const Offset(10, -9),
+    );
   });
 
   test('generated corners do not inherit box corner or boundary overrides', () {
-    const profile =
-        StepsProfile(count: 1, depth: 10, corners: RoundedCorner.infinity(), innerCorners: BevelCorner(radius: 2));
+    const profile = StepsProfile(
+      count: 1,
+      depth: 10,
+      corners: RoundedCorner.infinity(),
+      innerCorners: BevelCorner(radius: 2),
+    );
     const d = BoxDecoration(
-        border: BoxBorder(
-      corners: BevelCorner(radius: 8),
-      outerCorners: BevelCorner(radius: 6),
-      innerCorners: RoundedCorner(radius: 3),
-      topRight: RoundedCorner(radius: 4),
-      profiles: BoxBorderProfiles(right: profile),
-    ));
+      border: BoxBorder(
+        corners: BevelCorner(radius: 8),
+        outerCorners: BevelCorner(radius: 6),
+        innerCorners: RoundedCorner(radius: 3),
+        topRight: RoundedCorner(radius: 4),
+        profiles: BoxBorderProfiles(right: profile),
+      ),
+    );
     final points = d.points(const Rect.fromLTWH(0, 0, 100, 80), null);
     expect(points[0].shape, const BevelCorner(radius: 8));
     expect(points[1].shape, const RoundedCorner(radius: 4));
@@ -135,11 +132,11 @@ void main() {
 
   test('profiles use fitted bounds and carry current interpolated side offsets', () {
     BoxDecoration decoration(double offset, double depth) => BoxDecoration(
-          border: BoxBorder(
-            right: Side(offset: offset, width: 3),
-            profiles: BoxBorderProfiles(right: StepsProfile(count: 2, depth: depth)),
-          ),
-        );
+      border: BoxBorder(
+        right: Side(offset: offset, width: 3),
+        profiles: BoxBorderProfiles(right: StepsProfile(count: 2, depth: depth)),
+      ),
+    );
     final tween = DecorationTween(begin: decoration(2, 10), end: decoration(6, 30));
     final points = tween.lerp(.5).points(const Rect.fromLTWH(0, 0, 100, 80), null);
     expect(points[1].point, const Offset(104, 0));
@@ -149,11 +146,12 @@ void main() {
       expect(p.side.width, 3);
     }
     const square = BoxDecoration(
-        border: BoxBorder(
-      shape: BoxShape.square,
-      right: Side(offset: 20),
-      profiles: BoxBorderProfiles(right: StepsProfile(count: 1, depth: 5)),
-    ));
+      border: BoxBorder(
+        shape: BoxShape.square,
+        right: Side(offset: 20),
+        profiles: BoxBorderProfiles(right: StepsProfile(count: 1, depth: 5)),
+      ),
+    );
     final fitted = square.points(const Rect.fromLTWH(0, 0, 100, 60), null);
     expect(fitted[1].point, const Offset(90, 0));
     expect(fitted[3].point, const Offset(85, 15));
@@ -161,10 +159,11 @@ void main() {
 
   test('custom profiles preserve local corners and map to physical edges', () {
     const d = BoxDecoration(
-        border: BoxBorder(
-      bottom: Side(offset: 3, width: 5),
-      profiles: BoxBorderProfiles(bottom: _CustomProfile()),
-    ));
+      border: BoxBorder(
+        bottom: Side(offset: 3, width: 5),
+        profiles: BoxBorderProfiles(bottom: _CustomProfile()),
+      ),
+    );
     final points = d.points(const Rect.fromLTWH(0, 0, 100, 60), null);
     expect(points[3].point, const Offset(50, 56));
     expect(points[3].shape, const BevelCorner(radius: 2));
@@ -180,14 +179,11 @@ void main() {
       const StepsProfile(count: 2, depth: 5, startClearance: 60, endClearance: 40),
       const ZigZagProfile(count: 2, depth: 5, startClearance: 110),
     ]) {
-      final d = BoxDecoration(border: BoxBorder(profiles: BoxBorderProfiles(all: profile)));
+      final d = BoxDecoration(
+        border: BoxBorder(profiles: BoxBorderProfiles(all: profile)),
+      );
       final points = d.points(const Rect.fromLTWH(0, 0, 100, 60), null);
-      expect(points.map((p) => p.point), const [
-        Offset.zero,
-        Offset(100, 0),
-        Offset(100, 60),
-        Offset(0, 60),
-      ]);
+      expect(points.map((p) => p.point), const [Offset.zero, Offset(100, 0), Offset(100, 60), Offset(0, 60)]);
       expect(d.buildContour(Size.zero, null).clipPath.getBounds(), Rect.zero);
     }
   });
@@ -207,8 +203,9 @@ void main() {
   });
 
   test('profile values distinguish cache keys and multi-border geometry', () {
-    BoxBorder border(double depth) =>
-        BoxBorder(profiles: BoxBorderProfiles(right: StepsProfile(count: 2, depth: depth)));
+    BoxBorder border(double depth) => BoxBorder(
+      profiles: BoxBorderProfiles(right: StepsProfile(count: 2, depth: depth)),
+    );
     final a = BoxDecoration(border: border(10));
     final sameValue = BoxDecoration(border: border(10));
     final b = BoxDecoration(border: border(20));
@@ -224,8 +221,10 @@ void main() {
     expect(layers.buildContours(const Size(100, 80), null), hasLength(2));
     expect(layers.buildContour(const Size(100, 80), null).clipPath.contains(const Offset(85, 20)), isFalse);
     expect(const StepsProfile(count: 2, depth: 10), isNot(const ZigZagProfile(count: 2, depth: 10)));
-    expect(const StepsProfile(count: 2, depth: 10),
-        isNot(const StepsProfile(count: 2, depth: 10, corners: RoundedCorner.infinity())));
+    expect(
+      const StepsProfile(count: 2, depth: 10),
+      isNot(const StepsProfile(count: 2, depth: 10, corners: RoundedCorner.infinity())),
+    );
   });
 
   test('sharp notches and rounded turns share the normal contour/effects pipeline', () {
@@ -254,9 +253,10 @@ void main() {
 
   test('count changes retain the existing complete-sample midpoint fallback', () {
     BoxDecoration d(int count) => BoxDecoration(
-            border: BoxBorder(
-          profiles: BoxBorderProfiles(right: StepsProfile(count: count, depth: 10)),
-        ));
+      border: BoxBorder(
+        profiles: BoxBorderProfiles(right: StepsProfile(count: count, depth: 10)),
+      ),
+    );
     final tween = DecorationTween(begin: d(2), end: d(3));
     const rect = Rect.fromLTWH(0, 0, 100, 80);
     expect(tween.lerp(.49).points(rect, null), hasLength(12));
@@ -277,29 +277,30 @@ void main() {
         expect(points[i].side, same(side));
       }
       final shape = BoxDecoration(
-          border: BoxBorder(
-        profiles: BoxBorderProfiles(top: profile),
-      )).buildContour(const Size(80, 60), null).clipPath;
+        border: BoxBorder(profiles: BoxBorderProfiles(top: profile)),
+      ).buildContour(const Size(80, 60), null).clipPath;
       expect(shape.getBounds(), const Rect.fromLTRB(0, -10, 80, 60));
       expect(shape.contains(const Offset(40, 30)), isTrue);
     }
     expect(
-        const ZigZagProfile(count: 2, depth: 20, placement: EdgePlacement.center)
-            .buildPoints(80, side)
-            .map((p) => p.point),
-        const [
-          Offset(20, 0),
-          Offset(30, 10),
-          Offset(50, -10),
-          Offset(60, 0),
-        ]);
+      const ZigZagProfile(
+        count: 2,
+        depth: 20,
+        placement: EdgePlacement.center,
+      ).buildPoints(80, side).map((p) => p.point),
+      const [Offset(20, 0), Offset(30, 10), Offset(50, -10), Offset(60, 0)],
+    );
   });
 
   test('centered zigzags support odd counts, either first direction and auto ends', () {
     for (final count in [1, 3, 4, 7]) {
       for (final firstInside in [true, false]) {
-        final profile =
-            ZigZagProfile(count: count, depth: 20, placement: EdgePlacement.center, firstInside: firstInside);
+        final profile = ZigZagProfile(
+          count: count,
+          depth: 20,
+          placement: EdgePlacement.center,
+          firstInside: firstInside,
+        );
         final points = profile.buildPoints(180, const Side());
         final pitch = 180 / (count + 2);
         expect(points, hasLength(count + 2));
@@ -315,34 +316,48 @@ void main() {
     const b = ZigZagProfile(count: 7, depth: 20, placement: EdgePlacement.center, firstInside: false);
     expect(a, isNot(b));
     expect({a, b}, hasLength(2));
-    final explicit =
-        const ZigZagProfile(count: 3, depth: 20, placement: EdgePlacement.center, startClearance: 12, endClearance: 18)
-            .buildPoints(180, const Side());
+    final explicit = const ZigZagProfile(
+      count: 3,
+      depth: 20,
+      placement: EdgePlacement.center,
+      startClearance: 12,
+      endClearance: 18,
+    ).buildPoints(180, const Side());
     expect(explicit.first.point, const Offset(12, 0));
     expect(explicit.last.point, const Offset(162, 0));
-    final mixed = const ZigZagProfile(count: 3, depth: 20, placement: EdgePlacement.center, startClearance: 20)
-        .buildPoints(180, const Side());
+    final mixed = const ZigZagProfile(
+      count: 3,
+      depth: 20,
+      placement: EdgePlacement.center,
+      startClearance: 20,
+    ).buildPoints(180, const Side());
     expect(mixed.first.point, const Offset(20, 0));
     expect(mixed.last.point, const Offset(140, 0)); // Automatic half-wave = 40.
-    final zero =
-        const ZigZagProfile(count: 3, depth: 20, placement: EdgePlacement.center, startClearance: 0, endClearance: 0)
-            .buildPoints(180, const Side());
+    final zero = const ZigZagProfile(
+      count: 3,
+      depth: 20,
+      placement: EdgePlacement.center,
+      startClearance: 0,
+      endClearance: 0,
+    ).buildPoints(180, const Side());
     expect(zero, hasLength(3));
   });
 
   test('infinite zigzag radii remain uniform through retargeting and reversal', () {
     BoxDecoration decoration(double depth, {bool firstInside = true}) => BoxDecoration(
-            border: BoxBorder(
-          corners: const RoundedCorner(radius: 5),
-          profiles: BoxBorderProfiles(
-              top: ZigZagProfile(
+      border: BoxBorder(
+        corners: const RoundedCorner(radius: 5),
+        profiles: BoxBorderProfiles(
+          top: ZigZagProfile(
             count: 7,
             depth: depth,
             firstInside: firstInside,
             placement: EdgePlacement.center,
             corners: const RoundedCorner.infinity(),
-          )),
-        ));
+          ),
+        ),
+      ),
+    );
     final a = decoration(8), b = decoration(32);
     final saved = DecorationTween(begin: a, end: b).lerp(.35);
     final retargeted = DecorationTween(begin: saved, end: decoration(18));
@@ -366,18 +381,19 @@ void main() {
 
   test('centered zigzags remain symmetric after rounding and animation', () async {
     BoxDecoration decoration(double depth) => BoxDecoration(
-          border: BoxBorder(
-            corners: const RoundedCorner(radius: 10),
-            sides: const Side(color: Color(0xFF386A64), width: 4, align: 0),
-            profiles: BoxBorderProfiles(
-                horizontal: ZigZagProfile(
-              count: 7,
-              depth: depth,
-              placement: EdgePlacement.center,
-              corners: const RoundedCorner.infinity(),
-            )),
+      border: BoxBorder(
+        corners: const RoundedCorner(radius: 10),
+        sides: const Side(color: Color(0xFF386A64), width: 4, align: 0),
+        profiles: BoxBorderProfiles(
+          horizontal: ZigZagProfile(
+            count: 7,
+            depth: depth,
+            placement: EdgePlacement.center,
+            corners: const RoundedCorner.infinity(),
           ),
-        );
+        ),
+      ),
+    );
     final tween = DecorationTween(begin: decoration(12), end: decoration(24));
     final recorder = ui.PictureRecorder();
     final canvas = Canvas(recorder)..drawColor(const Color(0xfff4f9fb), BlendMode.src);
@@ -400,8 +416,11 @@ void main() {
         for (var j = 0; j <= 20; j++) {
           final p = top[i].pointAt(j / 20);
           final opposite = top[top.length - 1 - i].pointAt(1 - j / 20);
-          expect((p - Offset(200 - opposite.dx, opposite.dy)).distance, lessThan(.001),
-              reason: 'frame=$col corner=$i sample=$j');
+          expect(
+            (p - Offset(200 - opposite.dx, opposite.dy)).distance,
+            lessThan(.001),
+            reason: 'frame=$col corner=$i sample=$j',
+          );
           heights.add(p.dy);
         }
       }

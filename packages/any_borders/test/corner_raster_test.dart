@@ -1,4 +1,5 @@
 import 'dart:ui' as ui;
+
 import 'package:any_borders/any_borders.dart';
 import 'package:flutter/painting.dart' hide BoxBorder, BoxDecoration;
 import 'package:flutter_test/flutter_test.dart';
@@ -10,21 +11,25 @@ void main() {
       for (final corner in [
         const RoundedCorner(radius: 20),
         const BevelCorner.elliptical(p: 30, n: 20),
-        const InverseRoundedCorner(radius: 20)
+        const InverseRoundedCorner(radius: 20),
       ]) {
         final decoration = BoxDecoration(
-            border: BoxBorder(
-                corners: corner,
-                top: const Side(width: 12, align: 0, color: Color(0x80ff0000)),
-                right: const Side(width: 12, align: 0, color: Color(0x8000ff00)),
-                bottom: const Side(width: 12, align: 0, color: Color(0x800000ff)),
-                left: const Side(width: 12, align: 0, color: Color(0x80ffff00))));
+          border: BoxBorder(
+            corners: corner,
+            top: const Side(width: 12, align: 0, color: Color(0x80ff0000)),
+            right: const Side(width: 12, align: 0, color: Color(0x8000ff00)),
+            bottom: const Side(width: 12, align: 0, color: Color(0x800000ff)),
+            left: const Side(width: 12, align: 0, color: Color(0x80ffff00)),
+          ),
+        );
         final c = decoration.buildContour(const Size(100, 100), TextDirection.ltr);
         // The interior is a hole even if the operation inherited a winding
         // rule from the outer path. Never sample the inner antialiased edge.
-        final ring =
-            Path.combine(PathOperation.difference, c.pathFor(ShapeBase.outerBorder), c.pathFor(ShapeBase.innerBorder))
-              ..fillType = PathFillType.evenOdd;
+        final ring = Path.combine(
+          PathOperation.difference,
+          c.pathFor(ShapeBase.outerBorder),
+          c.pathFor(ShapeBase.innerBorder),
+        )..fillType = PathFillType.evenOdd;
         expect(ring.contains(const Offset(50, 50)), isFalse);
         expect(ring.contains(const Offset(50, 0)), isTrue);
         final recorder = ui.PictureRecorder(),
@@ -33,12 +38,15 @@ void main() {
               ..translate(10, 10);
         final painter = decoration.createBoxPainter();
         painter.paint(
-            canvas, Offset.zero, const ImageConfiguration(size: Size(100, 100), textDirection: TextDirection.ltr));
+          canvas,
+          Offset.zero,
+          const ImageConfiguration(size: Size(100, 100), textDirection: TextDirection.ltr),
+        );
         final picture = recorder.endRecording(), image = await picture.toImage(120 * dpr, 120 * dpr);
         final bytes = (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!;
         List<int> pixel(int x, int y) => [
-              for (var i = 0; i < 4; i++) bytes.getUint8((y * image.width + x) * dpr * 4 + i),
-            ];
+          for (var i = 0; i < 4; i++) bytes.getUint8((y * image.width + x) * dpr * 4 + i),
+        ];
         // Raw RGBA is premultiplied. Verify the side colors independently
         // of the path oracle, as well as the transparent hole and exterior.
         expect(pixel(60, 10), [128, 0, 0, 128]);
@@ -59,12 +67,15 @@ void main() {
               p + Offset(1 / dpr, 1 / dpr),
               p + Offset(-1 / dpr, 1 / dpr),
               p + Offset(1 / dpr, -1 / dpr),
-              p - Offset(1 / dpr, 1 / dpr)
+              p - Offset(1 / dpr, 1 / dpr),
             ].every(ring.contains)) {
               // Skia quantizes independently rasterized antialias masks; allow six
               // alpha levels, while the former source-over seam lost sixteen.
-              expect(bytes.getUint8((y * image.width + x) * 4 + 3), closeTo(128, 6),
-                  reason: '${corner.runtimeType} pixel=$x,$y');
+              expect(
+                bytes.getUint8((y * image.width + x) * 4 + 3),
+                closeTo(128, 6),
+                reason: '${corner.runtimeType} pixel=$x,$y',
+              );
             }
           }
         }

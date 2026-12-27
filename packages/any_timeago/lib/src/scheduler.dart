@@ -12,8 +12,8 @@ class TimeAgoScheduler with WidgetsBindingObserver {
     this.clockCheckInterval = const Duration(minutes: 1),
     DateTime Function()? clock,
     DateTime? frozenAt,
-  })  : _clock = clock ?? DateTime.now,
-        _frozenAt = frozenAt {
+  }) : _clock = clock ?? DateTime.now,
+       _frozenAt = frozenAt {
     if (unknownUpdateInterval <= Duration.zero) {
       throw ArgumentError.value(
         unknownUpdateInterval,
@@ -22,9 +22,7 @@ class TimeAgoScheduler with WidgetsBindingObserver {
       );
     }
     if (maximumTimerDuration <= Duration.zero || clockCheckInterval <= Duration.zero) {
-      throw ArgumentError(
-        'maximumTimerDuration and clockCheckInterval must be positive.',
-      );
+      throw ArgumentError('maximumTimerDuration and clockCheckInterval must be positive.');
     }
     WidgetsBinding.instance.addObserver(this);
   }
@@ -70,10 +68,12 @@ class TimeAgoScheduler with WidgetsBindingObserver {
     _checkNotDisposed();
     _timer?.cancel();
     _timer = null;
-    final callbacks = _entries.values.map((entry) {
-      entry.nextAt = null;
-      return entry.callback;
-    }).toList(growable: false);
+    final callbacks = _entries.values
+        .map((entry) {
+          entry.nextAt = null;
+          return entry.callback;
+        })
+        .toList(growable: false);
     for (final callback in callbacks) {
       callback();
     }

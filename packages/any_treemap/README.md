@@ -12,6 +12,8 @@ Explore a hierarchy as nested rectangles in Flutter. Choose among eight layouts,
 
 ## Quick start
 
+This version of `any_treemap` requires Flutter 3.47.9 or later and Dart `>=3.13.7 <4.0.0`.
+
 Run this command in your Flutter application.
 
 ```sh
@@ -86,9 +88,10 @@ controls, reference-only features, source files and screenshot tests.
 From the repository root, run the [example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_treemap/example/lib/main.dart) with the following commands.
 
 ```sh
+fvm install
+fvm flutter pub get --enforce-lockfile
 cd packages/any_treemap/example
-flutter pub get
-flutter run -d chrome
+fvm flutter run --no-pub -d chrome
 ```
 
 ## Architecture

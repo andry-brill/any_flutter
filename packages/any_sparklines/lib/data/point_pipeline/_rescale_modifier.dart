@@ -18,10 +18,7 @@ class _RescaleModifier implements DataPointModifier {
   });
 
   @override
-  List<DataPoint> apply(
-    List<DataPoint> input,
-    DataPointPipelineContext context,
-  ) {
+  List<DataPoint> apply(List<DataPoint> input, DataPointPipelineContext context) {
     if (input.isEmpty) return input;
 
     final curMin = currentMin.isFinite ? currentMin : context.rescaleMinY;
@@ -45,13 +42,7 @@ class _RescaleModifier implements DataPointModifier {
       final newFY = transform(p.fy);
       final newDY = context.snap(newFY - newY);
 
-      result.add(
-        p.copyWith(
-          y: newY,
-          dy: newDY,
-          fy: newFY,
-        ),
-      );
+      result.add(p.copyWith(y: newY, dy: newDY, fy: newFY));
     }
 
     return result;

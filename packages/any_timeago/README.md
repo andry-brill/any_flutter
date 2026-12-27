@@ -12,6 +12,8 @@ Show how long ago an event happened in 197 locales. Choose from four label lengt
 
 ## Quick start
 
+This version of `any_timeago` requires Flutter 3.47.9 or later and Dart `>=3.13.7 <4.0.0`.
+
 Run this command in your Flutter application.
 
 ```sh
@@ -36,9 +38,10 @@ Compare the same interval across languages and label lengths, then explore live 
 From the repository root, run the [example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_timeago/example/lib/main.dart) with the following commands.
 
 ```sh
+fvm install
+fvm flutter pub get --enforce-lockfile
 cd packages/any_timeago/example
-flutter pub get
-flutter run -d chrome
+fvm flutter run --no-pub -d chrome
 ```
 
 ## Showcases

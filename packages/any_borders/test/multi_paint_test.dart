@@ -43,10 +43,12 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test('later opaque layers cover earlier layers at the shared shape', () async {
-    final decoration = BoxDecoration.multi(borders: [
-      _border(const Side(width: 4, align: Side.alignOutside, color: _blue)),
-      _border(const Side(width: 2, align: Side.alignOutside, color: _red)),
-    ]);
+    final decoration = BoxDecoration.multi(
+      borders: [
+        _border(const Side(width: 4, align: Side.alignOutside, color: _blue)),
+        _border(const Side(width: 2, align: Side.alignOutside, color: _red)),
+      ],
+    );
     final image = await _render(decoration);
     expect(await _pixel(image, 9, 42), [0, 0, 255, 255]);
     expect(await _pixel(image, 11, 42), [255, 0, 0, 255]);
@@ -57,10 +59,14 @@ void main() {
   });
 
   test('translucent overlapping borders composite in list order', () async {
-    final image = await _render(BoxDecoration.multi(borders: [
-      _border(const Side(width: 4, align: Side.alignOutside, color: Color(0x800000FF))),
-      _border(const Side(width: 2, align: Side.alignOutside, color: Color(0x80FF0000))),
-    ]));
+    final image = await _render(
+      BoxDecoration.multi(
+        borders: [
+          _border(const Side(width: 4, align: Side.alignOutside, color: Color(0x800000FF))),
+          _border(const Side(width: 2, align: Side.alignOutside, color: Color(0x80FF0000))),
+        ],
+      ),
+    );
     final pixel = await _pixel(image, 11, 42);
     for (final pair in [(pixel[0], 191), (pixel[1], 63), (pixel[2], 127)]) {
       expect(pair.$1, closeTo(pair.$2, 1));
@@ -69,18 +75,39 @@ void main() {
   });
 
   test('gradient layers retain separate paint bounds and order', () async {
-    final image = await _render(BoxDecoration.multi(borders: [
-      _border(const Side(width: 4, align: Side.alignOutside, gradient: LinearGradient(colors: [_blue, _blue]))),
-      _border(const Side(width: 2, align: Side.alignOutside, gradient: LinearGradient(colors: [_red, _red]))),
-    ]));
+    final image = await _render(
+      BoxDecoration.multi(
+        borders: [
+          _border(
+            const Side(
+              width: 4,
+              align: Side.alignOutside,
+              gradient: LinearGradient(colors: [_blue, _blue]),
+            ),
+          ),
+          _border(
+            const Side(
+              width: 2,
+              align: Side.alignOutside,
+              gradient: LinearGradient(colors: [_red, _red]),
+            ),
+          ),
+        ],
+      ),
+    );
     expect(await _pixel(image, 9, 42), [0, 0, 255, 255]);
     expect(await _pixel(image, 11, 42), [255, 0, 0, 255]);
     image.dispose();
   });
 
   test('background paints once even when later layers share its fill', () async {
-    final image = await _render(const BoxDecoration.multi(
-        background: Background(color: Color(0x800000FF)), borders: [BoxBorder(), BoxBorder()], primaryBorderIndex: 1));
+    final image = await _render(
+      const BoxDecoration.multi(
+        background: Background(color: Color(0x800000FF)),
+        borders: [BoxBorder(), BoxBorder()],
+        primaryBorderIndex: 1,
+      ),
+    );
     expect(await _pixel(image, 60, 42), [127, 127, 255, 255]);
     image.dispose();
   });
@@ -88,10 +115,14 @@ void main() {
   test('identical gradients on different layers keep independent bounds', () async {
     final bounds = <Rect>[];
     final gradient = _BoundsGradient(bounds);
-    final image = await _render(BoxDecoration.multi(borders: [
-      _border(Side(width: 4, align: Side.alignOutside, gradient: gradient)),
-      _border(Side(width: 2, align: Side.alignOutside, gradient: gradient)),
-    ]));
+    final image = await _render(
+      BoxDecoration.multi(
+        borders: [
+          _border(Side(width: 4, align: Side.alignOutside, gradient: gradient)),
+          _border(Side(width: 2, align: Side.alignOutside, gradient: gradient)),
+        ],
+      ),
+    );
     expect(bounds, [const Rect.fromLTWH(8, 8, 108, 68), const Rect.fromLTWH(10, 10, 104, 64)]);
     image.dispose();
   });
@@ -99,15 +130,17 @@ void main() {
   test('shadows, background, inner shadows, and layers paint in order once', () async {
     final events = <String>[];
     final paths = <Path>[];
-    final image = await _render(BoxDecoration.multi(
-      primaryBorderIndex: 1,
-      borders: [
-        BoxBorder(sides: _TrackingSide(events, 'first')),
-        BoxBorder(ratio: 1, sides: _TrackingSide(events, 'second'))
-      ],
-      background: _TrackingBackground(events),
-      shadows: [_TrackingShadow(events, paths, BlurStyle.inner), _TrackingShadow(events, paths, BlurStyle.normal)],
-    ));
+    final image = await _render(
+      BoxDecoration.multi(
+        primaryBorderIndex: 1,
+        borders: [
+          BoxBorder(sides: _TrackingSide(events, 'first')),
+          BoxBorder(ratio: 1, sides: _TrackingSide(events, 'second')),
+        ],
+        background: _TrackingBackground(events),
+        shadows: [_TrackingShadow(events, paths, BlurStyle.inner), _TrackingShadow(events, paths, BlurStyle.normal)],
+      ),
+    );
     expect(events, ['normal', 'background', 'inner', 'first', 'second']);
     expect(paths.map((p) => p.getBounds()), everyElement(const Rect.fromLTWH(32, 12, 60, 60)));
     image.dispose();
@@ -121,10 +154,14 @@ void main() {
     picture.dispose();
     final events = <String>[];
     final imageFill = _TrackingImage(tile, events);
-    final image = await _render(BoxDecoration.multi(borders: [
-      _border(Side(width: 4, align: Side.alignOutside, image: imageFill)),
-      _border(Side(width: 2, align: Side.alignOutside, image: imageFill, color: _red)),
-    ]));
+    final image = await _render(
+      BoxDecoration.multi(
+        borders: [
+          _border(Side(width: 4, align: Side.alignOutside, image: imageFill)),
+          _border(Side(width: 2, align: Side.alignOutside, image: imageFill, color: _red)),
+        ],
+      ),
+    );
     expect(await _pixel(image, 9, 42), [0, 0, 255, 255]);
     expect(await _pixel(image, 11, 42), [255, 0, 0, 255]);
     expect(await _pixel(image, 60, 42), [255, 255, 255, 255]);
@@ -135,10 +172,15 @@ void main() {
 
   test('shape clipping follows primary rather than an explicit outer corner', () async {
     final image = await _render(
-        const BoxDecoration.multi(
-            borders: [BoxBorder(), BoxBorder(corners: RoundedCorner(radius: 20), outerCorners: RoundedCorner())],
-            primaryBorderIndex: 1),
-        clipChild: true);
+      const BoxDecoration.multi(
+        borders: [
+          BoxBorder(),
+          BoxBorder(corners: RoundedCorner(radius: 20), outerCorners: RoundedCorner()),
+        ],
+        primaryBorderIndex: 1,
+      ),
+      clipChild: true,
+    );
     expect(await _pixel(image, 13, 13), [255, 255, 255, 255]);
     expect(await _pixel(image, 60, 42), [255, 0, 0, 255]);
     image.dispose();
@@ -153,16 +195,26 @@ void main() {
       for (final corner in [
         const RoundedCorner(radius: 20),
         const BevelCorner(radius: 20),
-        const InverseRoundedCorner(radius: 20)
+        const InverseRoundedCorner(radius: 20),
       ]) {
         final events = <String>[], fill = _TrackingImage(bitmap, events);
         final image = await _render(
-            BoxDecoration.multi(enableCache: false, borders: [
-              BoxBorder(corners: corner, sides: Side(width: 4, align: 1, image: fill)),
-              BoxBorder(corners: corner, sides: Side(width: 2, align: 1, image: fill))
-            ]),
-            clipChild: true,
-            dpr: dpr);
+          BoxDecoration.multi(
+            enableCache: false,
+            borders: [
+              BoxBorder(
+                corners: corner,
+                sides: Side(width: 4, align: 1, image: fill),
+              ),
+              BoxBorder(
+                corners: corner,
+                sides: Side(width: 2, align: 1, image: fill),
+              ),
+            ],
+          ),
+          clipChild: true,
+          dpr: dpr,
+        );
         expect(await _pixel(image, 9, 42), [0, 0, 255, 255]);
         expect(await _pixel(image, 60, 42), [255, 0, 0, 255]);
         expect(await _pixel(image, 13, 13), [255, 255, 255, 255]);
@@ -211,7 +263,11 @@ class _TrackingShadow extends Shadow {
   _TrackingShadow(this.events, this.paths, BlurStyle style) : super(color: _blue, style: style);
   @override
   void paint(
-      Canvas canvas, Path path, ImageConfiguration configuration, DecorationImagePainter? Function(Fill) painterOf) {
+    Canvas canvas,
+    Path path,
+    ImageConfiguration configuration,
+    DecorationImagePainter? Function(Fill) painterOf,
+  ) {
     events.add(style == BlurStyle.inner ? 'inner' : 'normal');
     paths.add(path);
   }
@@ -233,8 +289,14 @@ class _TrackingImagePainter implements DecorationImagePainter {
   final List<String> events;
   _TrackingImagePainter(this.bitmap, this.events);
   @override
-  void paint(Canvas canvas, Rect rect, Path? clipPath, ImageConfiguration configuration,
-      {double blend = 1, BlendMode blendMode = BlendMode.srcOver}) {
+  void paint(
+    Canvas canvas,
+    Rect rect,
+    Path? clipPath,
+    ImageConfiguration configuration, {
+    double blend = 1,
+    BlendMode blendMode = BlendMode.srcOver,
+  }) {
     events.add('image');
     canvas.save();
     if (clipPath != null) canvas.clipPath(clipPath);
@@ -259,14 +321,22 @@ void registerGoldenTests() {
         final decoration = BoxDecoration.multi(
           primaryBorderIndex: row == 0 ? 0 : 1,
           borders: [
-            BoxBorder(corners: shape, sides: const Side(width: 8, align: Side.alignOutside, color: Color(0xFF153F4F))),
             BoxBorder(
-                corners: shape,
-                sides: const Side(
-                    width: 4,
-                    align: Side.alignOutside,
-                    gradient: LinearGradient(colors: [Color(0xFF63DCC6), Color(0xFF3696DD)]))),
-            BoxBorder(corners: shape, sides: const Side(width: 2, align: Side.alignOutside, color: Color(0xFFFFFFFF))),
+              corners: shape,
+              sides: const Side(width: 8, align: Side.alignOutside, color: Color(0xFF153F4F)),
+            ),
+            BoxBorder(
+              corners: shape,
+              sides: const Side(
+                width: 4,
+                align: Side.alignOutside,
+                gradient: LinearGradient(colors: [Color(0xFF63DCC6), Color(0xFF3696DD)]),
+              ),
+            ),
+            BoxBorder(
+              corners: shape,
+              sides: const Side(width: 2, align: Side.alignOutside, color: Color(0xFFFFFFFF)),
+            ),
           ],
           background: const Background(color: Color(0xFFE6F3F1)),
         );
@@ -286,8 +356,10 @@ void registerGoldenTests() {
     final picture = recorder.endRecording();
     final image = await picture.toImage(480, 240);
     picture.dispose();
-    await expectLater((await image.toByteData(format: ui.ImageByteFormat.png))!.buffer.asUint8List(),
-        matchesGoldenFile('goldens/multi_borders.png'));
+    await expectLater(
+      (await image.toByteData(format: ui.ImageByteFormat.png))!.buffer.asUint8List(),
+      matchesGoldenFile('goldens/multi_borders.png'),
+    );
     image.dispose();
   });
 }

@@ -1,8 +1,10 @@
 import 'dart:math' as math;
 import 'dart:ui';
+
 import 'package:any_borders/any_borders.dart';
 import 'package:any_borders/src/geometry_diagnostics.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import 'support/direct_geometry_fixtures.dart';
 
 // Descriptor dimensions and type do not describe this provider's outline.
@@ -18,10 +20,14 @@ class _CustomRounded extends RoundedCorner {
 class _CustomRoundedGeometry extends RoundedCornerGeometry {
   const _CustomRoundedGeometry();
   @override
-  ResolvedCorner resolve(Corner corner, CornerFrame frame) =>
-      ResolvedCorner(source: corner, frame: frame, parameters: corner, segments: [
-        CornerSegment.line(frame.vertex + frame.previousRay * corner.p, frame.vertex + frame.nextRay * corner.n)
-      ]);
+  ResolvedCorner resolve(Corner corner, CornerFrame frame) => ResolvedCorner(
+    source: corner,
+    frame: frame,
+    parameters: corner,
+    segments: [
+      CornerSegment.line(frame.vertex + frame.previousRay * corner.p, frame.vertex + frame.nextRay * corner.n),
+    ],
+  );
 }
 
 void main() {
@@ -29,9 +35,12 @@ void main() {
     final work = GeometryDiagnostics();
     work.run(() {
       final c = const BoxDecoration(
-              enableCache: false,
-              border: BoxBorder(corners: _CustomRounded(), sides: Side(width: 4, color: Color(0xff123456))))
-          .buildContour(const Size(200, 120), TextDirection.ltr);
+        enableCache: false,
+        border: BoxBorder(
+          corners: _CustomRounded(),
+          sides: Side(width: 4, color: Color(0xff123456)),
+        ),
+      ).buildContour(const Size(200, 120), TextDirection.ltr);
       expect(c.shapeCorners.every((c) => c.segments.single.isLine), true);
       // (9,9) is inside a radius-20 fillet, outside this custom straight cut.
       expect(c.pathFor(ShapeBase.shapeBorder).contains(const Offset(9, 9)), false);
@@ -49,12 +58,13 @@ void main() {
           final u = Offset(math.cos(angle), math.sin(angle));
           const v = Offset(1, 0);
           final f = CornerFrame(
-              vertex: const Offset(17, -31),
-              previousRay: u,
-              nextRay: v,
-              previousNormal: Offset(u.dy, -u.dx),
-              nextNormal: const Offset(0, 1),
-              winding: 1);
+            vertex: const Offset(17, -31),
+            previousRay: u,
+            nextRay: v,
+            previousNormal: Offset(u.dy, -u.dx),
+            nextNormal: const Offset(0, 1),
+            winding: 1,
+          );
           for (final radii in [(20.0, 20.0), (0.001, 1000.0), (1000.0, 0.001)]) {
             Offset affine(Offset p) => u * (p.dy / u.dy * radii.$1) + v * ((p.dx - p.dy * u.dx / u.dy) * radii.$2);
             for (final rounded in [false, true]) {
@@ -85,15 +95,27 @@ void main() {
   test('multiple borders and an exhausted sharp inner use direct areas', () {
     final work = GeometryDiagnostics();
     work.run(() {
-      final contours = const BoxDecoration.multi(enableCache: false, primaryBorderIndex: 1, borders: [
-        BoxBorder(corners: RoundedCorner(radius: 24), sides: Side(width: 4, color: Color(0xff123456))),
-        BoxBorder(corners: BevelCorner(radius: 16), sides: Side(width: 8, color: Color(0xff654321)))
-      ]).buildContours(const Size(200, 120), TextDirection.ltr);
+      final contours = const BoxDecoration.multi(
+        enableCache: false,
+        primaryBorderIndex: 1,
+        borders: [
+          BoxBorder(
+            corners: RoundedCorner(radius: 24),
+            sides: Side(width: 4, color: Color(0xff123456)),
+          ),
+          BoxBorder(
+            corners: BevelCorner(radius: 16),
+            sides: Side(width: 8, color: Color(0xff654321)),
+          ),
+        ],
+      ).buildContours(const Size(200, 120), TextDirection.ltr);
       for (final c in contours) {
         expect(c.regions(backgroundMerge: false).regions, hasLength(1));
       }
-      final sharp = const BoxDecoration(enableCache: false, border: BoxBorder(sides: Side(width: 70)))
-          .buildContour(const Size(100, 100), TextDirection.ltr);
+      final sharp = const BoxDecoration(
+        enableCache: false,
+        border: BoxBorder(sides: Side(width: 70)),
+      ).buildContour(const Size(100, 100), TextDirection.ltr);
       expect(sharp.pathFor(ShapeBase.innerBorder).contains(const Offset(50, 50)), false);
     });
     expect(work[GeometryWork.boolean], 0);
@@ -104,14 +126,15 @@ void main() {
   test('non-right direct inner curves match general area to analytic tolerance', () {
     for (final corner in [const RoundedCorner.elliptical(p: 30, n: 20), const BevelCorner.elliptical(p: 30, n: 20)]) {
       Contour build() => Contour(
-              background: null,
-              backgroundBase: ShapeBase.shapeBorder,
-              clipBase: ShapeBase.shapeBorder,
-              shadowBase: ShapeBase.shapeBorder,
-              points: [
-                for (final p in const [Offset(0, 0), Offset(150, 0), Offset(75, 129.9038105676658)])
-                  Point(point: p, shape: corner, side: const Side(width: 10))
-              ]);
+        background: null,
+        backgroundBase: ShapeBase.shapeBorder,
+        clipBase: ShapeBase.shapeBorder,
+        shadowBase: ShapeBase.shapeBorder,
+        points: [
+          for (final p in const [Offset(0, 0), Offset(150, 0), Offset(75, 129.9038105676658)])
+            Point(point: p, shape: corner, side: const Side(width: 10)),
+        ],
+      );
       final direct = build();
       final general = GeometryDiagnostics(forceGeneralRegions: true).run(() => build().pathFor(ShapeBase.innerBorder));
       for (final c in direct.innerCorners) {
@@ -147,43 +170,51 @@ void main() {
       final points = [
         for (var i = 0; i < count; i++)
           Point(
-              point: vertices[i],
-              shape: corner(),
-              outer: caseIndex % 4 == 0 ? corner() : null,
-              inner: caseIndex % 5 == 0 ? corner() : null,
-              side: Side(
-                  width: caseIndex % 9 == i ? 0 : random.nextDouble() * 45,
-                  align: random.nextDouble() * 2 - 1,
-                  color: Color(0xff224466 + i * 0x110011)))
+            point: vertices[i],
+            shape: corner(),
+            outer: caseIndex % 4 == 0 ? corner() : null,
+            inner: caseIndex % 5 == 0 ? corner() : null,
+            side: Side(
+              width: caseIndex % 9 == i ? 0 : random.nextDouble() * 45,
+              align: random.nextDouble() * 2 - 1,
+              color: Color(0xff224466 + i * 0x110011),
+            ),
+          ),
       ];
       List<Path> paths(bool general) => GeometryDiagnostics(forceGeneralRegions: general).run(() {
-            try {
-              final c = Contour(
-                  points: points,
-                  background: null,
-                  backgroundBase: ShapeBase.shapeBorder,
-                  clipBase: ShapeBase.shapeBorder,
-                  shadowBase: ShapeBase.shapeBorder);
-              return [
-                c.pathFor(ShapeBase.outerBorder),
-                c.pathFor(ShapeBase.innerBorder),
-                ...c.regions(backgroundMerge: false).regions.map((r) => r.$2)
-              ];
-            } catch (error, stack) {
-              String describe(Corner? c) => c == null ? 'null' : '${c.runtimeType}(${c.p},${c.n})';
-              fail('seed=20260917 case=$caseIndex general=$general inputs=${points.map((p) => '${p.point.dx},${p.point.dy}: shape=${describe(p.shape)} outer=${describe(p.outer)} '
-                  'inner=${describe(p.inner)} width=${p.side.width} align=${p.side.align}').join('; ')}\n$error\n$stack');
-            }
-          });
+        try {
+          final c = Contour(
+            points: points,
+            background: null,
+            backgroundBase: ShapeBase.shapeBorder,
+            clipBase: ShapeBase.shapeBorder,
+            shadowBase: ShapeBase.shapeBorder,
+          );
+          return [
+            c.pathFor(ShapeBase.outerBorder),
+            c.pathFor(ShapeBase.innerBorder),
+            ...c.regions(backgroundMerge: false).regions.map((r) => r.$2),
+          ];
+        } catch (error, stack) {
+          String describe(Corner? c) => c == null ? 'null' : '${c.runtimeType}(${c.p},${c.n})';
+          fail(
+            'seed=20260917 case=$caseIndex general=$general inputs=${points.map((p) => '${p.point.dx},${p.point.dy}: shape=${describe(p.shape)} outer=${describe(p.outer)} '
+                'inner=${describe(p.inner)} width=${p.side.width} align=${p.side.align}').join('; ')}\n$error\n$stack',
+          );
+        }
+      });
       final a = paths(false), b = paths(true);
       expect(a.length, b.length);
       for (var i = 0; i < 250; i++) {
         final p = Offset(random.nextDouble() * 320 - 60, random.nextDouble() * 280 - 60);
         for (var j = 0; j < a.length; j++) {
-          expect(a[j].contains(p), b[j].contains(p),
-              reason:
-                  'seed=20260917 case=$caseIndex path=$j point=$p inputs=${points.map((p) => '${p.point} ${p.shape.runtimeType}(${p.shape.p},${p.shape.n}) '
-                      'outer=${p.outer} inner=${p.inner} width=${p.side.width} align=${p.side.align}')}');
+          expect(
+            a[j].contains(p),
+            b[j].contains(p),
+            reason:
+                'seed=20260917 case=$caseIndex path=$j point=$p inputs=${points.map((p) => '${p.point} ${p.shape.runtimeType}(${p.shape.p},${p.shape.n}) '
+                    'outer=${p.outer} inner=${p.inner} width=${p.side.width} align=${p.side.align}')}',
+          );
         }
       }
     }
@@ -194,26 +225,40 @@ void main() {
       const RoundedCorner(),
       const RoundedCorner(radius: 20),
       const BevelCorner(radius: 20),
-      const InverseRoundedCorner(radius: 20)
+      const InverseRoundedCorner(radius: 20),
     ]) {
       final tween = DecorationTween(
-          begin:
-              BoxDecoration(border: BoxBorder(corners: corner, sides: const Side(width: 0, color: Color(0xff112233)))),
-          end: BoxDecoration(
-              border: BoxBorder(corners: corner, sides: const Side(width: 100, color: Color(0xff112233)))));
+        begin: BoxDecoration(
+          border: BoxBorder(
+            corners: corner,
+            sides: const Side(width: 0, color: Color(0xff112233)),
+          ),
+        ),
+        end: BoxDecoration(
+          border: BoxBorder(
+            corners: corner,
+            sides: const Side(width: 100, color: Color(0xff112233)),
+          ),
+        ),
+      );
       for (final t in [0.199999, 0.2, 0.200001, 0.499999, 0.5, 0.500001, 0.9]) {
-        Path path(bool general) => GeometryDiagnostics(forceGeneralRegions: general).run(() => tween
-            .lerp(t)
-            .buildContour(const Size(100, 100), TextDirection.ltr)
-            .regions(backgroundMerge: false)
-            .regions
-            .single
-            .$2);
+        Path path(bool general) => GeometryDiagnostics(forceGeneralRegions: general).run(
+          () => tween
+              .lerp(t)
+              .buildContour(const Size(100, 100), TextDirection.ltr)
+              .regions(backgroundMerge: false)
+              .regions
+              .single
+              .$2,
+        );
         final a = path(false), b = path(true);
         for (var x = 0.713; x < 100; x += 4) {
           for (var y = 0.317; y < 100; y += 4) {
-            expect(a.contains(Offset(x, y)), b.contains(Offset(x, y)),
-                reason: '${corner.runtimeType} t=$t point=($x,$y)');
+            expect(
+              a.contains(Offset(x, y)),
+              b.contains(Offset(x, y)),
+              reason: '${corner.runtimeType} t=$t point=($x,$y)',
+            );
           }
         }
       }
@@ -223,13 +268,13 @@ void main() {
   for (final fixture in directGeometryFixtures()) {
     test('${fixture.name}: direct and general filled areas agree', () {
       List<Path> paths(bool general) => GeometryDiagnostics(forceGeneralRegions: general).run(() {
-            final contour = fixture.build();
-            return [
-              contour.pathFor(ShapeBase.outerBorder),
-              contour.pathFor(ShapeBase.innerBorder),
-              ...contour.regions(backgroundMerge: false).regions.map((r) => r.$2)
-            ];
-          });
+        final contour = fixture.build();
+        return [
+          contour.pathFor(ShapeBase.outerBorder),
+          contour.pathFor(ShapeBase.innerBorder),
+          ...contour.regions(backgroundMerge: false).regions.map((r) => r.$2),
+        ];
+      });
       final a = paths(false), b = paths(true);
       expect(a.length, b.length);
       final random = math.Random(20260916);

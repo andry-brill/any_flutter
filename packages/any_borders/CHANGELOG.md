@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Raised the minimum Flutter SDK from 3.35.0 to 3.47.9 and Dart from 3.3.0 to 3.13.7.
+  Upgrade Flutter before updating this package, or keep a compatible earlier release.
 - Preserve holes in combined paths across renderers. Fix missing round dash
   caps on zigzag borders when clipping returns an empty path.
 - Retry rejected geometry operations before their operands are discarded.

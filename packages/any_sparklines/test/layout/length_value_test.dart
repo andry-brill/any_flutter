@@ -5,27 +5,12 @@ import 'package:any_sparklines/interfaces/length_value.dart' show Lp;
 import 'package:flutter_test/flutter_test.dart';
 
 ChartTransform _transform({
-  IChartLayout layout = const RelativeLayout(
-    minX: -10,
-    maxX: 10,
-    minY: -2,
-    maxY: 2,
-  ),
+  IChartLayout layout = const RelativeLayout(minX: -10, maxX: 10, minY: -2, maxY: 2),
   double width = 200,
   double height = 80,
 }) {
-  final dimensions = LayoutData(
-    minX: -10,
-    maxX: 10,
-    minY: -2,
-    maxY: 2,
-    width: width,
-    height: height,
-  );
-  return ChartTransform(
-    dimensions: dimensions,
-    pathTransform: layout.transform(dimensions),
-  );
+  final dimensions = LayoutData(minX: -10, maxX: 10, minY: -2, maxY: 2, width: width, height: height);
+  return ChartTransform(dimensions: dimensions, pathTransform: layout.transform(dimensions));
 }
 
 final class Vmean implements ILengthValue {
@@ -67,10 +52,7 @@ void main() {
     });
 
     test('use logical dimensions supplied after a rotation swap', () {
-      final chart = LineData(
-        rotation: ChartRotation.d90,
-        line: const [DataPoint(x: 0, dy: 0), DataPoint(x: 1, dy: 1)],
-      );
+      final chart = LineData(rotation: ChartRotation.d90, line: const [DataPoint(x: 0, dy: 0), DataPoint(x: 1, dy: 1)]);
       final painter = SparklinesPainter(
         charts: [chart],
         defaultLayout: const RelativeLayout.normalized(),
@@ -80,10 +62,7 @@ void main() {
       );
       final dimensions = painter.layoutData(chart);
       final layout = const RelativeLayout.normalized();
-      final transform = ChartTransform(
-        dimensions: dimensions,
-        pathTransform: layout.transform(dimensions),
-      );
+      final transform = ChartTransform(dimensions: dimensions, pathTransform: layout.transform(dimensions));
 
       expect(dimensions.width, 100);
       expect(dimensions.height, 200);
@@ -108,22 +87,8 @@ void main() {
     test('shared relative layouts still resolve from every data series', () {
       const layout = RelativeLayout.full();
       final resolved = layout.resolve(const [
-        LayoutData(
-          minX: -2,
-          maxX: 3,
-          minY: 1,
-          maxY: 4,
-          width: 200,
-          height: 100,
-        ),
-        LayoutData(
-          minX: -5,
-          maxX: 2,
-          minY: -3,
-          maxY: 2,
-          width: 200,
-          height: 100,
-        ),
+        LayoutData(minX: -2, maxX: 3, minY: 1, maxY: 4, width: 200, height: 100),
+        LayoutData(minX: -5, maxX: 2, minY: -3, maxY: 2, width: 200, height: 100),
       ]) as RelativeLayout;
 
       expect(resolved.minX, -5);
@@ -160,14 +125,8 @@ void main() {
     });
 
     test('Lp has immutable value equality', () {
-      expect(
-        const Lp(Px(1), Vw(2), 0.5),
-        const Lp(Px(1), Vw(2), 0.5),
-      );
-      expect(
-        const Lp(Px(1), Vw(2), 0.5),
-        isNot(const Lp(Px(1), Vw(2), 0.75)),
-      );
+      expect(const Lp(Px(1), Vw(2), 0.5), const Lp(Px(1), Vw(2), 0.5));
+      expect(const Lp(Px(1), Vw(2), 0.5), isNot(const Lp(Px(1), Vw(2), 0.75)));
     });
   });
 }

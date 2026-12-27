@@ -5,11 +5,7 @@ import '../formatting/step_arithmetic.dart';
 import '../time_ago_step.dart';
 import '../time_ago_update.dart';
 
-Duration? timeUntilAmountChange(
-  Duration duration,
-  Duration absoluteDuration,
-  TimeAgoStep step,
-) {
+Duration? timeUntilAmountChange(Duration duration, Duration absoluteDuration, TimeAgoStep step) {
   final unit = step.unit;
   if (unit == null) {
     return null;
@@ -39,12 +35,7 @@ Duration? timeUntilAmountChange(
   return Duration(microseconds: math.max(1, absolute - boundary + 1));
 }
 
-Duration? timeUntilStepBoundary(
-  Duration duration,
-  Duration absolute,
-  Duration currentMin,
-  Duration? nextMin,
-) {
+Duration? timeUntilStepBoundary(Duration duration, Duration absolute, Duration currentMin, Duration? nextMin) {
   if (!duration.isNegative) {
     if (nextMin == null) {
       return null;
@@ -70,20 +61,15 @@ Duration? earliestDuration(Iterable<Duration> durations) {
   return earliest;
 }
 
-TimeAgoUpdate withRequiredUpdate(
-  TimeAgoUpdate preferred,
-  Duration? requiredUpdate,
-) {
+TimeAgoUpdate withRequiredUpdate(TimeAgoUpdate preferred, Duration? requiredUpdate) {
   if (requiredUpdate == null) {
     return preferred;
   }
   return switch (preferred) {
-    TimeAgoUpdateAfter(:final duration) => TimeAgoUpdate.after(
-        duration < requiredUpdate ? duration : requiredUpdate,
-      ),
+    TimeAgoUpdateAfter(:final duration) => TimeAgoUpdate.after(duration < requiredUpdate ? duration : requiredUpdate),
     TimeAgoUpdateUnknown(:final maximumDelay) => TimeAgoUpdate.unknown(
-        maximumDelay: maximumDelay == null || requiredUpdate < maximumDelay ? requiredUpdate : maximumDelay,
-      ),
+      maximumDelay: maximumDelay == null || requiredUpdate < maximumDelay ? requiredUpdate : maximumDelay,
+    ),
     TimeAgoUpdateNever() => TimeAgoUpdate.after(requiredUpdate),
   };
 }

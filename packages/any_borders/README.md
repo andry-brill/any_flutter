@@ -12,6 +12,8 @@ Draw borders that follow the shape of your Flutter widgets. Style each side and 
 
 ## Quick start
 
+This version of `any_borders` requires Flutter 3.47.9 or later and Dart `>=3.13.7 <4.0.0`.
+
 This README covers the upcoming 4.0.0 API. For the published API, see the [3.3.0 guide](https://pub.dev/packages/any_borders/versions/3.3.0). Use a local checkout of [Any Flutter](https://github.com/andry-brill/any_flutter). If your app and the checkout share a parent directory, add the following to your app’s `pubspec.yaml`.
 
 ```yaml
@@ -61,9 +63,10 @@ Compare rounded, beveled and dashed outlines. Tap the examples to see their tran
 From the repository root, run the [example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_borders/example/lib/main.dart) with the following commands.
 
 ```sh
+fvm install
+fvm flutter pub get --enforce-lockfile
 cd packages/any_borders/example
-flutter pub get
-flutter run -d chrome
+fvm flutter run --no-pub -d chrome
 ```
 
 ## Border configuration

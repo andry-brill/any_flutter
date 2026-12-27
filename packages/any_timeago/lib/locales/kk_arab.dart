@@ -3,11 +3,7 @@ import 'package:flutter/widgets.dart';
 
 const LocaleConfig locale = LocaleConfig(
   locale: Locale.fromSubtags(languageCode: 'kk', scriptCode: 'Arab'),
-  formats: TimeAgoFormatSet(
-    long: _long,
-    short: _short,
-    mini: null,
-  ),
+  formats: TimeAgoFormatSet(long: _long, short: _short, mini: null),
   calendar: TimeAgoCalendarLabels(
     yesterday: 'كەشە',
     today: 'بۇگىن',
@@ -15,11 +11,7 @@ const LocaleConfig locale = LocaleConfig(
     dateTime: '{1}, {0}',
     relativeDateTime: '{1}، {0}',
   ),
-  now: TimeAgoNowLabels(
-    past: '1 سەكۋند بۇرىن',
-    current: 'قازىر',
-    future: '1 سەكۋندتان كەيىن',
-  ),
+  now: TimeAgoNowLabels(past: '1 سەكۋند بۇرىن', current: 'قازىر', future: '1 سەكۋندتان كەيىن'),
   functions: IntlTimeAgoLocaleFunctions(_localeName),
 );
 
@@ -33,8 +25,11 @@ const _long = TimeAgoFormatLabels(
     day: TimeAgoRelativeUnitLabels.same(current: 'بۇگىن', past: '{0} كۇن بۇرىن', future: '{0} كۇننەن كەيىن'),
     week: TimeAgoRelativeUnitLabels.same(current: 'وسى اپتا', past: '{0} اپتا بۇرىن', future: '{0} اپتادان كەيىن'),
     month: TimeAgoRelativeUnitLabels.same(current: 'وسى اي', past: '{0} اي بۇرىن', future: '{0} ايدان كەيىن'),
-    quarter:
-        TimeAgoRelativeUnitLabels.same(current: 'وسى توقسان', past: '{0} توقسان بۇرىن', future: '{0} توقساننان كەيىن'),
+    quarter: TimeAgoRelativeUnitLabels.same(
+      current: 'وسى توقسان',
+      past: '{0} توقسان بۇرىن',
+      future: '{0} توقساننان كەيىن',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'بيىلعى جىل', past: '{0} جىل بۇرىن', future: '{0} جىلدان كەيىن'),
   ),
   units: TimeAgoUnitLabels(
@@ -47,16 +42,8 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} توقسان'),
     year: TimeAgoPluralLabels.same('{0} جىل'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} بۇرىن',
-    future: '{0}تان كەيىن',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} بۇرىن', future: '{0}تان كەيىن'),
 );
 
 const _short = TimeAgoFormatLabels(
@@ -67,8 +54,11 @@ const _short = TimeAgoFormatLabels(
     day: TimeAgoRelativeUnitLabels.same(current: 'بۇگىن', past: '{0} كۇن بۇرىن', future: '{0} كۇننەن كەيىن'),
     week: TimeAgoRelativeUnitLabels.same(current: 'وسى اپتا', past: '{0} اپتا بۇرىن', future: '{0} اپتادان كەيىن'),
     month: TimeAgoRelativeUnitLabels.same(current: 'وسى اي', past: '{0} اي بۇرىن', future: '{0} ايدان كەيىن'),
-    quarter:
-        TimeAgoRelativeUnitLabels.same(current: 'وسى توقسان', past: '{0} توقسان بۇرىن', future: '{0} توقساننان كەيىن'),
+    quarter: TimeAgoRelativeUnitLabels.same(
+      current: 'وسى توقسان',
+      past: '{0} توقسان بۇرىن',
+      future: '{0} توقساننان كەيىن',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'بيىلعى جىل', past: '{0} جىل بۇرىن', future: '{0} جىلدان كەيىن'),
   ),
   units: TimeAgoUnitLabels(
@@ -81,14 +71,6 @@ const _short = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} توقسان'),
     year: TimeAgoPluralLabels.same('{0} جىل'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} بۇرىن',
-    future: '{0}تان كەيىن',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} بۇرىن', future: '{0}تان كەيىن'),
 );

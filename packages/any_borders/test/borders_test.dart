@@ -5,11 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('Decoration stores border defaults in Border', () {
-    const border = Border(
-      sides: Side(width: 4),
-      corners: RoundedCorner(radius: 12),
-      ratio: 2,
-    );
+    const border = Border(sides: Side(width: 4), corners: RoundedCorner(radius: 12), ratio: 2);
 
     const decoration = _TestDecoration(border: border);
 
@@ -22,22 +18,13 @@ void main() {
 
   test('BoxDecoration equality is based on BoxBorder and runtimeType', () {
     const a = BoxDecoration(
-      border: BoxBorder(
-        sides: Side(width: 4),
-        corners: RoundedCorner(radius: 12),
-      ),
+      border: BoxBorder(sides: Side(width: 4), corners: RoundedCorner(radius: 12)),
     );
     const b = BoxDecoration(
-      border: BoxBorder(
-        sides: Side(width: 4),
-        corners: RoundedCorner(radius: 12),
-      ),
+      border: BoxBorder(sides: Side(width: 4), corners: RoundedCorner(radius: 12)),
     );
     const c = BoxDecoration(
-      border: BoxBorder(
-        sides: Side(width: 8),
-        corners: RoundedCorner(radius: 12),
-      ),
+      border: BoxBorder(sides: Side(width: 8), corners: RoundedCorner(radius: 12)),
     );
 
     expect(a, b);
@@ -46,15 +33,9 @@ void main() {
   });
 
   test('Border equality does not mix base and box border types', () {
-    const base = Border(
-      sides: Side(width: 4),
-      corners: RoundedCorner(radius: 12),
-    );
+    const base = Border(sides: Side(width: 4), corners: RoundedCorner(radius: 12));
 
-    const box = BoxBorder(
-      sides: Side(width: 4),
-      corners: RoundedCorner(radius: 12),
-    );
+    const box = BoxBorder(sides: Side(width: 4), corners: RoundedCorner(radius: 12));
 
     expect(base == box, isFalse);
     expect(box == base, isFalse);

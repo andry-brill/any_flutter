@@ -4,6 +4,7 @@ import 'dart:ui';
 import '../../data/data_point.dart';
 import '../../interfaces/chart_transform.dart';
 import '../../interfaces/line_type.dart';
+
 import 'package:vector_math/vector_math_64.dart';
 
 import '../../data/line_data.dart';
@@ -42,7 +43,12 @@ class SteppedLineRenderer extends BaseLineTypeRenderer<SteppedLineData> {
   ///   Values - horizontal lines (value lines) - using "local" thickness
   @override
   void renderComplexPath(
-      Canvas canvas, ChartTransform transform, ILineChartData lineData, bool isDynamicStroke, bool isDynamicPaint) {
+    Canvas canvas,
+    ChartTransform transform,
+    ILineChartData lineData,
+    bool isDynamicStroke,
+    bool isDynamicPaint,
+  ) {
     final lineType = lineData.lineType as SteppedLineData;
     final points = lineData.line;
     final halfJoinScreen = transform.length(lineData.thickness.size) / 2;
@@ -65,9 +71,7 @@ class SteppedLineRenderer extends BaseLineTypeRenderer<SteppedLineData> {
       final globalHalfScreen = transform.length(globalSize) / 2;
 
       // ---- Build centerline in data space ----
-      final ctrl = <Vector3>[
-        Vector3(points[0].x, points[0].fy, 0),
-      ];
+      final ctrl = <Vector3>[Vector3(points[0].x, points[0].fy, 0)];
 
       for (int i = 0; i < stepX.length; i++) {
         ctrl.add(Vector3(stepX[i], points[i].fy, 0));
@@ -85,15 +89,9 @@ class SteppedLineRenderer extends BaseLineTypeRenderer<SteppedLineData> {
 
       for (int i = 0; i < stepX.length; i++) {
         // Expecting that local half >= global half
-        final localHalf0 = max(
-          globalHalfScreen,
-          transform.length(points[i].thickness?.size ?? globalSize) / 2,
-        );
+        final localHalf0 = max(globalHalfScreen, transform.length(points[i].thickness?.size ?? globalSize) / 2);
 
-        final localHalf1 = max(
-          globalHalfScreen,
-          transform.length(points[i + 1].thickness?.size ?? globalSize) / 2,
-        );
+        final localHalf1 = max(globalHalfScreen, transform.length(points[i + 1].thickness?.size ?? globalSize) / 2);
 
         // subtract global half
         halfScreen.add((localHalf0 - globalHalfScreen).clamp(0.0, double.infinity));
@@ -228,12 +226,7 @@ class SteppedLineRenderer extends BaseLineTypeRenderer<SteppedLineData> {
       final halfScreen = screenHeight / 2;
       final centerY = (left.dy + right.dy) / 2;
 
-      final rect = Rect.fromLTRB(
-        left.dx,
-        centerY - halfScreen,
-        right.dx,
-        centerY + halfScreen,
-      );
+      final rect = Rect.fromLTRB(left.dx, centerY - halfScreen, right.dx, centerY + halfScreen);
 
       final screenRadius = halfJoinScreen.clamp(0.0, halfScreen);
       final leftRounded = (i == 0 && isCapRound) || (i > 0 && isJoinRound);

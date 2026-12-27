@@ -2,8 +2,10 @@
 
 ## Unreleased
 
+- Raised the minimum Flutter SDK from 3.10.0 to 3.47.9 and Dart from 3.0.0 to 3.13.7.
+  Upgrade Flutter before updating this package, or keep a compatible earlier release.
 - Updated the example, package guide and repository links for the Any Flutter collection.
-- Restored compatibility with Flutter 3.10 by using matrix operations available in vector_math 2.1.4.
+- Use matrix operations available in `vector_math` 2.1.4.
 
 ## 3.0.2
 

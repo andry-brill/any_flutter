@@ -4,17 +4,10 @@ class _StackModifier implements DataPointModifier {
   final double offset;
   final double spacing;
   final double? groupingStep;
-  const _StackModifier({
-    required this.spacing,
-    required this.offset,
-    required this.groupingStep,
-  });
+  const _StackModifier({required this.spacing, required this.offset, required this.groupingStep});
 
   @override
-  List<DataPoint> apply(
-    List<DataPoint> input,
-    DataPointPipelineContext context,
-  ) {
+  List<DataPoint> apply(List<DataPoint> input, DataPointPipelineContext context) {
     final result = <DataPoint>[];
 
     for (final p in input) {

@@ -1,7 +1,9 @@
 import 'dart:math' as math;
 import 'dart:ui';
+
 import 'package:any_borders/any_borders.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 import 'corner_matrix_test.dart' show frame, closePoint;
 import 'inverse_shape_corner_test.dart' show distanceToCorner;
 
@@ -77,15 +79,17 @@ void main() {
         for (final c in [
           RoundedCorner.elliptical(p: dims.$1, n: dims.$2),
           InverseRoundedCorner.elliptical(p: dims.$1, n: dims.$2),
-          BevelCorner.elliptical(p: dims.$1, n: dims.$2)
+          BevelCorner.elliptical(p: dims.$1, n: dims.$2),
         ]) {
           final a = c.geometry.resolve(c, frame(angle));
           for (final d in [-3.0, 3.0]) {
             final b = c.geometry.resolveBoundary(a, previousDistance: d, nextDistance: d / 2);
             expect(
-                b.segments.every(
-                    (s) => [s.start, s.control1, s.control2, s.end].every((p) => p.dx.isFinite && p.dy.isFinite)),
-                isTrue);
+              b.segments.every(
+                (s) => [s.start, s.control1, s.control2, s.end].every((p) => p.dx.isFinite && p.dy.isFinite),
+              ),
+              isTrue,
+            );
           }
         }
       }
@@ -119,11 +123,16 @@ void main() {
     expect(() => c.segments.clear(), throwsUnsupportedError);
     expect(() => ResolvedCorner(source: const RoundedCorner(), frame: f, segments: []), throwsArgumentError);
     expect(
-        () => ResolvedCorner(source: const RoundedCorner(), frame: f, segments: [
-              CornerSegment.line(Offset.zero, const Offset(1, 1), to: 0.5),
-              CornerSegment.line(const Offset(2, 2), const Offset(3, 3), from: 0.5)
-            ]),
-        throwsArgumentError);
+      () => ResolvedCorner(
+        source: const RoundedCorner(),
+        frame: f,
+        segments: [
+          CornerSegment.line(Offset.zero, const Offset(1, 1), to: 0.5),
+          CornerSegment.line(const Offset(2, 2), const Offset(3, 3), from: 0.5),
+        ],
+      ),
+      throwsArgumentError,
+    );
     final (a, b) = c.segments.single.split(0.371);
     for (var i = 0; i <= 100; i++) {
       final t = i / 100, actual = t <= 0.371 ? a.pointAt(t / 0.371) : b.pointAt((t - 0.371) / 0.629);
@@ -133,13 +142,17 @@ void main() {
   test('same-type animation crosses taper, normalization and scoop collapse continuously', () {
     for (final type in [0, 1, 2]) {
       Corner corner(double r) => switch (type) {
-            0 => RoundedCorner(radius: r),
-            1 => InverseRoundedCorner(radius: r),
-            _ => BevelCorner(radius: r)
-          };
+        0 => RoundedCorner(radius: r),
+        1 => InverseRoundedCorner(radius: r),
+        _ => BevelCorner(radius: r),
+      };
       for (final range in [(0.0, 8.0, 4.0, 4.0), (20.0, 20.0, 19.99, 20.01), (40.0, 60.0, 4.0, 4.0)]) {
-        BoxDecoration decoration(double r, double width) =>
-            BoxDecoration(border: BoxBorder(corners: corner(r), sides: Side(width: width, align: 1)));
+        BoxDecoration decoration(double r, double width) => BoxDecoration(
+          border: BoxBorder(
+            corners: corner(r),
+            sides: Side(width: width, align: 1),
+          ),
+        );
         final begin = decoration(range.$1, range.$3), end = decoration(range.$2, range.$4);
         final tween = DecorationTween(begin: begin, end: end);
         expect(tween.lerp(0), same(begin));

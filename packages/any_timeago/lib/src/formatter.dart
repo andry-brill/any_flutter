@@ -133,12 +133,7 @@ typedef TimeAgoValue = ({TimeAgoStep step, int value});
 /// such as live widgets. Duration-based results are stable and return
 /// [TimeAgoUpdate.never].
 class TimeAgoResult {
-  const TimeAgoResult(
-    this.text,
-    this.nextUpdate,
-    this.values, {
-    this.nextCutoff,
-  });
+  const TimeAgoResult(this.text, this.nextUpdate, this.values, {this.nextCutoff});
 
   final String text;
   final TimeAgoUpdate nextUpdate;
@@ -418,54 +413,25 @@ TimeAgoResult _formatResult(_FormatRequest request) {
   validateStandaloneCutoff(configuration.cutoffStep);
   final standaloneCutoff = configuration.cutoffStep == null
       ? null
-      : resolveCutoff(
-          configuration.cutoffStep!,
-          basis,
-          minimumBoundary: Duration.zero,
-          standalone: true,
-        );
+      : resolveCutoff(configuration.cutoffStep!, basis, minimumBoundary: Duration.zero, standalone: true);
 
   return switch (request.mode) {
-    _SingleMode(:final steps) => _formatSingleMode(
-        request,
-        steps,
-        standaloneCutoff,
-      ),
-    _MultiMode(:final units) => _formatMultiMode(
-        request,
-        units,
-        standaloneCutoff,
-      ),
+    _SingleMode(:final steps) => _formatSingleMode(request, steps, standaloneCutoff),
+    _MultiMode(:final units) => _formatMultiMode(request, units, standaloneCutoff),
   };
 }
 
-TimeAgoResult _formatSingleMode(
-  _FormatRequest request,
-  List<TimeAgoStep> steps,
-  ResolvedCutoff? standaloneCutoff,
-) {
+TimeAgoResult _formatSingleMode(_FormatRequest request, List<TimeAgoStep> steps, ResolvedCutoff? standaloneCutoff) {
   validateSteps(steps);
-  return _formatSingle(
-    request,
-    steps,
-    standaloneCutoff: standaloneCutoff,
-  );
+  return _formatSingle(request, steps, standaloneCutoff: standaloneCutoff);
 }
 
-TimeAgoResult _formatMultiMode(
-  _FormatRequest request,
-  List<TimeAgoUnit> units,
-  ResolvedCutoff? standaloneCutoff,
-) {
+TimeAgoResult _formatMultiMode(_FormatRequest request, List<TimeAgoUnit> units, ResolvedCutoff? standaloneCutoff) {
   validateMultiUnits(units);
   if (standaloneCutoff?.exceeded ?? false) {
     return _formatCutoff(standaloneCutoff!, request);
   }
-  return _formatMulti(
-    request,
-    units,
-    standaloneCutoff: standaloneCutoff,
-  );
+  return _formatMulti(request, units, standaloneCutoff: standaloneCutoff);
 }
 
 TimeAgoResult _formatSingle(
@@ -479,11 +445,7 @@ TimeAgoResult _formatSingle(
   final thresholds = _resolveThresholds(steps, request);
   final cutoffs = <ResolvedCutoff>[
     if (standaloneCutoff != null) standaloneCutoff,
-    ...resolveStepCutoffs(
-      steps,
-      thresholds,
-      basis,
-    ),
+    ...resolveStepCutoffs(steps, thresholds, basis),
   ];
   final exceededCutoff = earliestExceededCutoff(cutoffs);
   if (exceededCutoff != null) {
@@ -491,9 +453,7 @@ TimeAgoResult _formatSingle(
   }
   final nextCutoff = _nextPendingCutoff(cutoffs);
   final nextCutoffUpdate = basis.canUpdate
-      ? earliestDuration(
-          cutoffs.map((cutoff) => cutoff.nextTransition).whereType<Duration>(),
-        )
+      ? earliestDuration(cutoffs.map((cutoff) => cutoff.nextTransition).whereType<Duration>())
       : null;
 
   var selectedIndex = -1;
@@ -516,22 +476,12 @@ TimeAgoResult _formatSingle(
 
   final step = steps[selectedIndex];
   final amount = amountForStep(step, absolute);
-  final context = _createStepContext(
-    request,
-    step,
-    amount: amount,
-    isCutoff: false,
-  );
+  final context = _createStepContext(request, step, amount: amount, isCutoff: false);
   final text = renderSelectedStep(step, context);
   final values = <TimeAgoValue>[(step: step, value: amount)];
 
   if (!basis.canUpdate) {
-    return TimeAgoResult(
-      text,
-      const TimeAgoUpdate.never(),
-      values,
-      nextCutoff: nextCutoff,
-    );
+    return TimeAgoResult(text, const TimeAgoUpdate.never(), values, nextCutoff: nextCutoff);
   }
   final stepUpdate = timeUntilStepBoundary(
     duration,
@@ -545,20 +495,12 @@ TimeAgoResult _formatSingle(
   ]);
   final requestedUpdate = step.nextUpdate?.call(context);
   if (requestedUpdate != null) {
-    return TimeAgoResult(
-      text,
-      withRequiredUpdate(requestedUpdate, structuralUpdate),
-      values,
-      nextCutoff: nextCutoff,
-    );
+    return TimeAgoResult(text, withRequiredUpdate(requestedUpdate, structuralUpdate), values, nextCutoff: nextCutoff);
   }
   if (step is! TimeAgoUnitStep) {
     return TimeAgoResult(
       text,
-      withRequiredUpdate(
-        const TimeAgoUpdate.unknown(),
-        structuralUpdate,
-      ),
+      withRequiredUpdate(const TimeAgoUpdate.unknown(), structuralUpdate),
       values,
       nextCutoff: nextCutoff,
     );
@@ -570,25 +512,12 @@ TimeAgoResult _formatSingle(
     if (structuralUpdate != null) structuralUpdate,
   ]);
   if (nextUpdate == null) {
-    return TimeAgoResult(
-      text,
-      const TimeAgoUpdate.never(),
-      values,
-      nextCutoff: nextCutoff,
-    );
+    return TimeAgoResult(text, const TimeAgoUpdate.never(), values, nextCutoff: nextCutoff);
   }
-  return TimeAgoResult(
-    text,
-    TimeAgoUpdate.after(nextUpdate),
-    values,
-    nextCutoff: nextCutoff,
-  );
+  return TimeAgoResult(text, TimeAgoUpdate.after(nextUpdate), values, nextCutoff: nextCutoff);
 }
 
-List<Duration> _resolveThresholds(
-  List<TimeAgoStep> steps,
-  _FormatRequest request,
-) {
+List<Duration> _resolveThresholds(List<TimeAgoStep> steps, _FormatRequest request) {
   final basis = request.basis;
   final result = <Duration>[];
   int? previousUnitMicroseconds;
@@ -604,7 +533,8 @@ List<Duration> _resolveThresholds(
       );
     }
 
-    final threshold = step.minTime ??
+    final threshold =
+        step.minTime ??
         step.minTimeResolver?.call(
           TimeAgoMinTimeContext(
             duration: basis.duration,
@@ -619,18 +549,9 @@ List<Duration> _resolveThresholds(
         ) ??
         (index == 0
             ? Duration.zero
-            : _inferredThresholdForStep(
-                step,
-                index,
-                previousUnitMicroseconds,
-                previousIsNow: previousIsNow,
-              ));
+            : _inferredThresholdForStep(step, index, previousUnitMicroseconds, previousIsNow: previousIsNow));
     if (threshold.isNegative) {
-      throw ArgumentError.value(
-        threshold,
-        'steps[$index].minTime',
-        'Step thresholds cannot be negative.',
-      );
+      throw ArgumentError.value(threshold, 'steps[$index].minTime', 'Step thresholds cannot be negative.');
     }
     result.add(threshold);
     if (step.unit != null) {
@@ -652,54 +573,42 @@ Duration _inferredThresholdForStep(
 }) {
   return switch (step) {
     TimeAgoUnitStep() => inferredThreshold(
-        effectiveUnitMicroseconds(step)!,
-        previousUnitMicroseconds,
-        previousIsNow: previousIsNow,
-        rounding: step.rounding,
-      ),
-    TimeAgoCustomStep(:final unit) => unit == null
-        ? throw ArgumentError(
-            'Custom step at index $index must define minTime or '
-            'minTimeResolver.',
-          )
-        : inferredThreshold(
-            effectiveUnitMicroseconds(step)!,
-            previousUnitMicroseconds,
-            previousIsNow: previousIsNow,
-            rounding: step.rounding,
-          ),
+      effectiveUnitMicroseconds(step)!,
+      previousUnitMicroseconds,
+      previousIsNow: previousIsNow,
+      rounding: step.rounding,
+    ),
+    TimeAgoCustomStep(:final unit) =>
+      unit == null
+          ? throw ArgumentError(
+              'Custom step at index $index must define minTime or '
+              'minTimeResolver.',
+            )
+          : inferredThreshold(
+              effectiveUnitMicroseconds(step)!,
+              previousUnitMicroseconds,
+              previousIsNow: previousIsNow,
+              rounding: step.rounding,
+            ),
     TimeAgoCustomUnitStep() => inferredThreshold(
-        effectiveUnitMicroseconds(step)!,
-        previousUnitMicroseconds,
-        previousIsNow: previousIsNow,
-        rounding: step.rounding,
-      ),
+      effectiveUnitMicroseconds(step)!,
+      previousUnitMicroseconds,
+      previousIsNow: previousIsNow,
+      rounding: step.rounding,
+    ),
   };
 }
 
-TimeAgoResult _formatCutoff(
-  ResolvedCutoff cutoff,
-  _FormatRequest request,
-) {
+TimeAgoResult _formatCutoff(ResolvedCutoff cutoff, _FormatRequest request) {
   final step = cutoff.step;
-  final context = _createStepContext(
-    request,
-    step,
-    amount: step.cutoffAmount!,
-    isCutoff: true,
-  );
+  final context = _createStepContext(request, step, amount: step.cutoffAmount!, isCutoff: true);
   final text = renderSelectedStep(step, context);
-  final values = <TimeAgoValue>[
-    (step: step, value: step.cutoffAmount!),
-  ];
+  final values = <TimeAgoValue>[(step: step, value: step.cutoffAmount!)];
   if (!request.basis.canUpdate) {
-    return TimeAgoResult(
-      text,
-      const TimeAgoUpdate.never(),
-      values,
-    );
+    return TimeAgoResult(text, const TimeAgoUpdate.never(), values);
   }
-  final requestedUpdate = step.nextUpdate?.call(context) ??
+  final requestedUpdate =
+      step.nextUpdate?.call(context) ??
       (step is! TimeAgoUnitStep ? const TimeAgoUpdate.unknown() : const TimeAgoUpdate.never());
   final update = withRequiredUpdate(requestedUpdate, cutoff.nextTransition);
   return TimeAgoResult(text, update, values);
@@ -751,25 +660,11 @@ TimeAgoResult _formatMulti(
     functions: request.resolvedFunctions,
   );
   final values = decomposition.components
-      .map<TimeAgoValue>(
-        (component) => (
-          step: TimeAgoStep.unit(component.unit),
-          value: component.amount,
-        ),
-      )
+      .map<TimeAgoValue>((component) => (step: TimeAgoStep.unit(component.unit), value: component.amount))
       .toList(growable: false);
-  final nextCutoff = _nextPendingCutoff(
-    <ResolvedCutoff>[
-      if (standaloneCutoff != null) standaloneCutoff,
-    ],
-  );
+  final nextCutoff = _nextPendingCutoff(<ResolvedCutoff>[if (standaloneCutoff != null) standaloneCutoff]);
   if (!basis.canUpdate) {
-    return TimeAgoResult(
-      text,
-      const TimeAgoUpdate.never(),
-      values,
-      nextCutoff: nextCutoff,
-    );
+    return TimeAgoResult(text, const TimeAgoUpdate.never(), values, nextCutoff: nextCutoff);
   }
   final nextUpdate = earliestDuration(<Duration>[
     if (decomposition.nextUpdate != null) decomposition.nextUpdate!,
@@ -832,15 +727,12 @@ final class _FormatConfiguration {
 }
 
 final class _FormatRequest {
-  _FormatRequest({
-    required this.basis,
-    required this.mode,
-    required this.configuration,
-  })  : isFuture = configuration.future || basis.duration.isNegative,
-        resolvedFunctions = resolveLocaleFunctionsWithFallback(
-          configuration.locale.functions,
-          configuration.fallbackFunctions,
-        );
+  _FormatRequest({required this.basis, required this.mode, required this.configuration})
+    : isFuture = configuration.future || basis.duration.isNegative,
+      resolvedFunctions = resolveLocaleFunctionsWithFallback(
+        configuration.locale.functions,
+        configuration.fallbackFunctions,
+      );
 
   final TemporalBasis basis;
   final _FormatMode mode;

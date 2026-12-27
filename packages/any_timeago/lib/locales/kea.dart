@@ -3,12 +3,7 @@ import 'package:flutter/widgets.dart';
 
 const LocaleConfig locale = LocaleConfig(
   locale: Locale.fromSubtags(languageCode: 'kea'),
-  formats: TimeAgoFormatSet(
-    long: _long,
-    short: _short,
-    narrow: _narrow,
-    mini: null,
-  ),
+  formats: TimeAgoFormatSet(long: _long, short: _short, narrow: _narrow, mini: null),
   calendar: TimeAgoCalendarLabels(
     yesterday: 'onti',
     today: 'oji',
@@ -16,11 +11,7 @@ const LocaleConfig locale = LocaleConfig(
     dateTime: '{1}, {0}',
     relativeDateTime: '{1}, {0}',
   ),
-  now: TimeAgoNowLabels(
-    past: 'a ten 1 sigundu',
-    current: 'agora',
-    future: 'di li 1 sigundu',
-  ),
+  now: TimeAgoNowLabels(past: 'a ten 1 sigundu', current: 'agora', future: 'di li 1 sigundu'),
   functions: IntlTimeAgoLocaleFunctions(_localeName),
 );
 
@@ -29,14 +20,20 @@ const _localeName = 'kea';
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels.same(current: 'agora', past: 'a ten {0} sigundu', future: 'di li {0} sigundu'),
-    minute:
-        TimeAgoRelativeUnitLabels.same(current: 'es minutu li', past: 'a ten {0} minutu', future: 'di li {0} minutu'),
+    minute: TimeAgoRelativeUnitLabels.same(
+      current: 'es minutu li',
+      past: 'a ten {0} minutu',
+      future: 'di li {0} minutu',
+    ),
     hour: TimeAgoRelativeUnitLabels.same(current: 'es ora li', past: 'a ten {0} ora', future: 'di li {0} ora'),
     day: TimeAgoRelativeUnitLabels.same(current: 'oji', past: 'a ten {0} dia', future: 'di li {0} dia'),
     week: TimeAgoRelativeUnitLabels.same(current: 'es simana li', past: 'a ten {0} simana', future: 'di li {0} simana'),
     month: TimeAgoRelativeUnitLabels.same(current: 'es mes li', past: 'a ten {0} mes', future: 'di li {0} mes'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'es trimestri li', past: 'a ten {0} trimestri', future: 'di li {0} trimestri'),
+      current: 'es trimestri li',
+      past: 'a ten {0} trimestri',
+      future: 'di li {0} trimestri',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'es anu li', past: 'a ten {0} anu', future: 'di li {0} anu'),
   ),
   units: TimeAgoUnitLabels(
@@ -49,16 +46,8 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} trimestri'),
     year: TimeAgoPluralLabels.same('{0} anu'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: 'a ten {0}',
-    future: 'di li {0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: 'a ten {0}', future: 'di li {0}'),
 );
 
 const _short = TimeAgoFormatLabels(
@@ -69,8 +58,11 @@ const _short = TimeAgoFormatLabels(
     day: TimeAgoRelativeUnitLabels.same(current: 'oji', past: 'a ten {0} dia', future: 'di li {0} dia'),
     week: TimeAgoRelativeUnitLabels.same(current: 'es simana li', past: 'a ten {0} sim.', future: 'di li {0} sim.'),
     month: TimeAgoRelativeUnitLabels.same(current: 'es mes li', past: 'a ten {0} mes', future: 'di li {0} mes'),
-    quarter:
-        TimeAgoRelativeUnitLabels.same(current: 'es trimestri li', past: 'a ten {0} trim.', future: 'di li {0} trim.'),
+    quarter: TimeAgoRelativeUnitLabels.same(
+      current: 'es trimestri li',
+      past: 'a ten {0} trim.',
+      future: 'di li {0} trim.',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'es anu li', past: 'a ten {0} anu', future: 'di li {0} anu'),
   ),
   units: TimeAgoUnitLabels(
@@ -83,16 +75,8 @@ const _short = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} trim.'),
     year: TimeAgoPluralLabels.same('{0} anu'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: 'a ten {0}',
-    future: 'di li {0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: 'a ten {0}', future: 'di li {0}'),
 );
 
 const _narrow = TimeAgoFormatLabels(
@@ -103,8 +87,11 @@ const _narrow = TimeAgoFormatLabels(
     day: TimeAgoRelativeUnitLabels.same(current: 'oji', past: 'a ten {0} dia', future: 'di li {0} dia'),
     week: TimeAgoRelativeUnitLabels.same(current: 'es simana li', past: 'a ten {0} sim.', future: 'di li {0} sim.'),
     month: TimeAgoRelativeUnitLabels.same(current: 'es mes li', past: 'a ten {0} mes', future: 'di li {0} mes'),
-    quarter:
-        TimeAgoRelativeUnitLabels.same(current: 'es trimestri li', past: 'a ten {0} trim.', future: 'di li {0} trim.'),
+    quarter: TimeAgoRelativeUnitLabels.same(
+      current: 'es trimestri li',
+      past: 'a ten {0} trim.',
+      future: 'di li {0} trim.',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'es anu li', past: 'a ten {0} anu', future: 'di li {0} anu'),
   ),
   units: TimeAgoUnitLabels(
@@ -117,14 +104,6 @@ const _narrow = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} trim.'),
     year: TimeAgoPluralLabels.same('{0} anu'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: 'a ten {0}',
-    future: 'di li {0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: 'a ten {0}', future: 'di li {0}'),
 );

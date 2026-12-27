@@ -9,26 +9,15 @@ import 'package:intl/intl.dart';
 
 void main() {
   test('English functions support selective subclass overrides', () {
-    const customized = _TestEnTimeAgoLocaleFunctions(
-      numberPrefix: 'number:',
-    );
+    const customized = _TestEnTimeAgoLocaleFunctions(numberPrefix: 'number:');
 
     expect(customized.resolvePlural(1), TimeAgoPluralCategory.one);
     expect(customized.resolvePlural(2), TimeAgoPluralCategory.other);
     expect(customized.formatNumber(2), 'number:2');
     expect(customized.formatMonthDay(DateTime(2026, 7, 20)), '20 Jul');
-    expect(
-      customized.formatYearMonthDay(DateTime(2026, 7, 20)),
-      '20 Jul 2026',
-    );
+    expect(customized.formatYearMonthDay(DateTime(2026, 7, 20)), '20 Jul 2026');
     expect(customized.formatTime(DateTime(2026, 7, 20, 9, 5)), '09:05');
-    expect(
-      customized.formatTime(
-        DateTime(2026, 7, 20, 9, 5, 7),
-        includeSeconds: true,
-      ),
-      '09:05:07',
-    );
+    expect(customized.formatTime(DateTime(2026, 7, 20, 9, 5, 7), includeSeconds: true), '09:05:07');
   });
 
   test('English defaults to British locale and date formatting', () {
@@ -37,10 +26,7 @@ void main() {
     expect(en.locale.locale.languageCode, 'en');
     expect(en.locale.locale.countryCode, 'GB');
     expect(englishTimeAgoLocaleFunctions.formatMonthDay(date), '1 Jan');
-    expect(
-      englishTimeAgoLocaleFunctions.formatYearMonthDay(date),
-      '1 Jan 2001',
-    );
+    expect(englishTimeAgoLocaleFunctions.formatYearMonthDay(date), '1 Jan 2001');
   });
 
   test('US English exposes its regional locale and fallback date formatting', () {
@@ -49,21 +35,9 @@ void main() {
     expect(en_us.locale.locale.languageCode, 'en');
     expect(en_us.locale.locale.countryCode, 'US');
     expect(enUsTimeAgoLocaleFunctions.formatMonthDay(date), 'Jan 1');
-    expect(
-      enUsTimeAgoLocaleFunctions.formatYearMonthDay(date),
-      'Jan 1, 2001',
-    );
-    expect(
-      enUsTimeAgoLocaleFunctions.formatTime(DateTime(2001, 1, 1, 9, 5)),
-      '9:05 AM',
-    );
-    expect(
-      enUsTimeAgoLocaleFunctions.formatTime(
-        DateTime(2001, 1, 1, 21, 5, 7),
-        includeSeconds: true,
-      ),
-      '9:05:07 PM',
-    );
+    expect(enUsTimeAgoLocaleFunctions.formatYearMonthDay(date), 'Jan 1, 2001');
+    expect(enUsTimeAgoLocaleFunctions.formatTime(DateTime(2001, 1, 1, 9, 5)), '9:05 AM');
+    expect(enUsTimeAgoLocaleFunctions.formatTime(DateTime(2001, 1, 1, 21, 5, 7), includeSeconds: true), '9:05:07 PM');
     expect(
       timeAgo(
         date,
@@ -84,18 +58,9 @@ void main() {
       yearMonthDayValue: 'fallback full date',
     );
 
+    expect(de.locale.functions.formatNumber(1234), NumberFormat.decimalPattern('de').format(1234));
     expect(
-      de.locale.functions.formatNumber(1234),
-      NumberFormat.decimalPattern('de').format(1234),
-    );
-    expect(
-      timeAgo(
-        date,
-        to: DateTime(2026, 7, 24),
-        locale: de.locale,
-        steps: twitter.steps,
-        fallbackFunctions: fallback,
-      ),
+      timeAgo(date, to: DateTime(2026, 7, 24), locale: de.locale, steps: twitter.steps, fallbackFunctions: fallback),
       'fallback month-day',
     );
     expect(
@@ -112,34 +77,19 @@ void main() {
     await initializeTimeAgoDateFormatting();
 
     expect(en.locale.functions.formatMonthDay(date), '20 Jul');
-    expect(
-      en.locale.functions.formatYearMonthDay(date),
-      '20 Jul 2026',
-    );
+    expect(en.locale.functions.formatYearMonthDay(date), '20 Jul 2026');
     expect(en_us.locale.functions.formatMonthDay(date), 'Jul 20');
-    expect(
-      en_us.locale.functions.formatYearMonthDay(date),
-      'Jul 20, 2026',
-    );
+    expect(en_us.locale.functions.formatYearMonthDay(date), 'Jul 20, 2026');
     expect(
       en.locale.functions.formatTime(DateTime(2026, 7, 20, 9, 5, 7)),
       DateFormat.jm('en_GB').format(DateTime(2026, 7, 20, 9, 5, 7)),
     );
     expect(
-      en_us.locale.functions.formatTime(
-        DateTime(2026, 7, 20, 9, 5, 7),
-        includeSeconds: true,
-      ),
+      en_us.locale.functions.formatTime(DateTime(2026, 7, 20, 9, 5, 7), includeSeconds: true),
       DateFormat.jms('en_US').format(DateTime(2026, 7, 20, 9, 5, 7)),
     );
     expect(
-      timeAgo(
-        date,
-        to: DateTime(2026, 7, 24),
-        locale: de.locale,
-        steps: twitter.steps,
-        fallbackFunctions: fallback,
-      ),
+      timeAgo(date, to: DateTime(2026, 7, 24), locale: de.locale, steps: twitter.steps, fallbackFunctions: fallback),
       DateFormat.MMMd('de').format(date),
     );
     expect(
@@ -155,23 +105,14 @@ void main() {
   });
 
   test('unsupported Intl operations use the configured fallback', () {
-    final locale = en.locale.copyWith(
-      functions: const IntlTimeAgoLocaleFunctions('zz_ZZ'),
-    );
+    final locale = en.locale.copyWith(functions: const IntlTimeAgoLocaleFunctions('zz_ZZ'));
     const fallback = _TestEnTimeAgoLocaleFunctions(
       numberPrefix: 'N',
       monthDayValue: 'fallback date',
       timeValue: 'fallback time',
     );
 
-    expect(
-      durationAgo(
-        const Duration(minutes: 2),
-        locale: locale,
-        fallbackFunctions: fallback,
-      ),
-      'N2 minutes ago',
-    );
+    expect(durationAgo(const Duration(minutes: 2), locale: locale, fallbackFunctions: fallback), 'N2 minutes ago');
     expect(
       timeAgo(
         DateTime(2026, 7, 20),
@@ -182,15 +123,7 @@ void main() {
       ),
       'fallback date',
     );
-    expect(
-      timeAgo(
-        DateTime(2026, 7, 20),
-        to: DateTime(2026, 7, 24),
-        locale: locale,
-        steps: twitter.steps,
-      ),
-      '20 Jul',
-    );
+    expect(timeAgo(DateTime(2026, 7, 20), to: DateTime(2026, 7, 24), locale: locale, steps: twitter.steps), '20 Jul');
     expect(
       timeAgo(
         DateTime(2026, 7, 24, 9, 5),
@@ -201,24 +134,15 @@ void main() {
       ),
       'today at fallback time',
     );
-    expect(
-      () => locale.functions.formatMonthDay(DateTime(2026, 7, 20)),
-      throwsA(isA<TimeAgoIntlException>()),
-    );
+    expect(() => locale.functions.formatMonthDay(DateTime(2026, 7, 20)), throwsA(isA<TimeAgoIntlException>()));
   });
 
   test('plural failure falls back without replacing number or date functions', () {
-    final locale = en.locale.copyWith(
-      functions: const _PluralFailingTimeAgoLocaleFunctions(),
-    );
+    final locale = en.locale.copyWith(functions: const _PluralFailingTimeAgoLocaleFunctions());
     const fallback = _PluralFallbackTimeAgoLocaleFunctions();
 
     expect(
-      durationAgo(
-        const Duration(minutes: 2),
-        locale: locale,
-        fallbackFunctions: fallback,
-      ),
+      durationAgo(const Duration(minutes: 2), locale: locale, fallbackFunctions: fallback),
       'primary:2 minute ago',
     );
     expect(
@@ -234,26 +158,14 @@ void main() {
   });
 
   test('custom function errors are not swallowed by fallback', () {
-    final locale = en.locale.copyWith(
-      functions: const _FailingNumberTimeAgoLocaleFunctions(),
-    );
+    final locale = en.locale.copyWith(functions: const _FailingNumberTimeAgoLocaleFunctions());
 
-    expect(
-      () => durationAgo(
-        const Duration(minutes: 2),
-        locale: locale,
-      ),
-      throwsStateError,
-    );
+    expect(() => durationAgo(const Duration(minutes: 2), locale: locale), throwsStateError);
   });
 
   test('custom steps receive fallback-aware resolved functions', () {
-    final locale = en.locale.copyWith(
-      functions: const IntlTimeAgoLocaleFunctions('zz_ZZ'),
-    );
-    const fallback = _TestEnTimeAgoLocaleFunctions(
-      monthDayValue: 'resolved fallback',
-    );
+    final locale = en.locale.copyWith(functions: const IntlTimeAgoLocaleFunctions('zz_ZZ'));
+    const fallback = _TestEnTimeAgoLocaleFunctions(monthDayValue: 'resolved fallback');
 
     expect(
       timeAgo(
@@ -275,12 +187,7 @@ void main() {
 }
 
 final class _TestEnTimeAgoLocaleFunctions extends EnTimeAgoLocaleFunctions {
-  const _TestEnTimeAgoLocaleFunctions({
-    this.numberPrefix,
-    this.monthDayValue,
-    this.yearMonthDayValue,
-    this.timeValue,
-  });
+  const _TestEnTimeAgoLocaleFunctions({this.numberPrefix, this.monthDayValue, this.yearMonthDayValue, this.timeValue});
 
   final String? numberPrefix;
   final String? monthDayValue;
@@ -303,10 +210,7 @@ final class _TestEnTimeAgoLocaleFunctions extends EnTimeAgoLocaleFunctions {
   }
 
   @override
-  String formatTime(
-    DateTime value, {
-    bool includeSeconds = false,
-  }) {
+  String formatTime(DateTime value, {bool includeSeconds = false}) {
     return timeValue ?? super.formatTime(value, includeSeconds: includeSeconds);
   }
 }
@@ -325,11 +229,7 @@ final class _PluralFailingTimeAgoLocaleFunctions extends TimeAgoLocaleFunctions 
 
   @override
   TimeAgoPluralCategory resolvePlural(num value) {
-    throw const TimeAgoIntlException(
-      localeName: 'test',
-      operation: 'plural resolution',
-      cause: 'unavailable',
-    );
+    throw const TimeAgoIntlException(localeName: 'test', operation: 'plural resolution', cause: 'unavailable');
   }
 
   @override

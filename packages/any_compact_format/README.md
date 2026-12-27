@@ -12,6 +12,8 @@ Turn large counts, small decimals and measurements into readable labels. Format 
 
 ## Quick start
 
+This version of `any_compact_format` requires Flutter 3.47.9 or later and Dart `>=3.13.7 <4.0.0`.
+
 Run this command in your Flutter application.
 
 ```sh
@@ -49,9 +51,10 @@ The [example app](https://github.com/andry-brill/any_flutter/blob/main/packages/
 From the repository root, run the [example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_compact_format/example/lib/main.dart) with the following commands.
 
 ```sh
+fvm install
+fvm flutter pub get --enforce-lockfile
 cd packages/any_compact_format/example
-flutter pub get
-flutter run -d chrome
+fvm flutter run --no-pub -d chrome
 ```
 
 ## Number formats

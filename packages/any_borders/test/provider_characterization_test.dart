@@ -25,33 +25,33 @@ String signature(Object value) {
 }
 
 Object cornerData(ResolvedCorner corner) => [
-      corner.source.runtimeType.toString(),
-      corner.source.p,
-      corner.source.n,
-      corner.parameters?.runtimeType.toString(),
-      corner.parameters?.p,
-      corner.parameters?.n,
-      corner.previousExtent,
-      corner.nextExtent,
-      corner.center?.dx,
-      corner.center?.dy,
-      corner.circleRadius,
-      corner.tolerance,
-      for (final s in corner.segments)
-        [
-          s.start.dx,
-          s.start.dy,
-          s.control1.dx,
-          s.control1.dy,
-          s.control2.dx,
-          s.control2.dy,
-          s.end.dx,
-          s.end.dy,
-          s.from,
-          s.to,
-          s.isLine,
-        ],
-    ];
+  corner.source.runtimeType.toString(),
+  corner.source.p,
+  corner.source.n,
+  corner.parameters?.runtimeType.toString(),
+  corner.parameters?.p,
+  corner.parameters?.n,
+  corner.previousExtent,
+  corner.nextExtent,
+  corner.center?.dx,
+  corner.center?.dy,
+  corner.circleRadius,
+  corner.tolerance,
+  for (final s in corner.segments)
+    [
+      s.start.dx,
+      s.start.dy,
+      s.control1.dx,
+      s.control1.dy,
+      s.control2.dx,
+      s.control2.dy,
+      s.end.dx,
+      s.end.dy,
+      s.from,
+      s.to,
+      s.isLine,
+    ],
+];
 
 // These bounds cover arithmetic roundoff, not curve approximation. They remain
 // far below the 0.001 minimum construction tolerance. Comparing numbers avoids
@@ -82,8 +82,11 @@ void _expectSnapshot(Object? actual, Object? expected, String location) {
 String _encodeSnapshot(Object? value, [String indent = '']) {
   final childIndent = '$indent  ';
   if (value is Map && value.isNotEmpty) {
-    final entries = value.entries.map((entry) => '$childIndent${jsonEncode(entry.key)}: '
-        '${_encodeSnapshot(entry.value, childIndent)}');
+    final entries = value.entries.map(
+      (entry) =>
+          '$childIndent${jsonEncode(entry.key)}: '
+          '${_encodeSnapshot(entry.value, childIndent)}',
+    );
     return '{\n${entries.join(',\n')}\n$indent}';
   }
   if (value is List && value.isNotEmpty && value.first is! String) {
@@ -134,20 +137,12 @@ void registerFixtureTests() {
         return [
           for (final c in contours)
             [
-              for (final band in [
-                c.shapeCorners,
-                c.outerCorners,
-                c.innerCorners,
-                c.zeroCorners,
-              ])
+              for (final band in [c.shapeCorners, c.outerCorners, c.innerCorners, c.zeroCorners])
                 band.map(cornerData).toList(),
               for (final merge in [false, true])
                 (() {
                   final r = c.regions(backgroundMerge: merge);
-                  final paths = [
-                    if (r.background != null) r.background!.$2,
-                    ...r.regions.map((e) => e.$2),
-                  ];
+                  final paths = [if (r.background != null) r.background!.$2, ...r.regions.map((e) => e.$2)];
                   return [
                     paths.length,
                     for (final path in paths)
@@ -181,10 +176,12 @@ void registerFixtureTests() {
     for (final (index, example) in gallery.examples().whereType<gallery.E>().indexed) {
       for (final t in [0.1, 0.5, 0.9]) {
         capture(
-            '[$index] ${example.title} t=$t',
-            () => DecorationTween(begin: example.begin, end: example.end)
-                .lerp(t)
-                .buildContours(const Size(200, 100), TextDirection.ltr));
+          '[$index] ${example.title} t=$t',
+          () => DecorationTween(
+            begin: example.begin,
+            end: example.end,
+          ).lerp(t).buildContours(const Size(200, 100), TextDirection.ltr),
+        );
       }
     }
     for (final sign in [-1.0, 1.0]) {

@@ -6,6 +6,7 @@
 import 'package:flutter/painting.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:any_borders/any_borders.dart';
+
 // Exercise the example package from the root package test suite.
 // ignore: avoid_relative_lib_imports
 import '../../example/lib/main.dart' as demo;
@@ -41,8 +42,10 @@ void main() {
         }
       }
       if (pass == 2) {
-        print('Fixtures ordinary=${(ordinary / (samples * 1000)).toStringAsFixed(3)} ms, '
-            'fallback=${(fallback / (samples * 1000)).toStringAsFixed(3)} ms');
+        print(
+          'Fixtures ordinary=${(ordinary / (samples * 1000)).toStringAsFixed(3)} ms, '
+          'fallback=${(fallback / (samples * 1000)).toStringAsFixed(3)} ms',
+        );
       }
     }
   });
@@ -82,13 +85,17 @@ void main() {
         }
         total += build + regions;
         if (pass == 2) {
-          print('[$index] ${e.title.replaceAll('\n', ' ')}: '
-              'build=${(build / 5000).toStringAsFixed(3)} ms, '
-              'regions=${(regions / 5000).toStringAsFixed(3)} ms');
+          print(
+            '[$index] ${e.title.replaceAll('\n', ' ')}: '
+            'build=${(build / 5000).toStringAsFixed(3)} ms, '
+            'regions=${(regions / 5000).toStringAsFixed(3)} ms',
+          );
         }
       }
-      print('Pass $pass: ${(total / 5000).toStringAsFixed(3)} ms per '
-          '${examples.length}-example geometry frame');
+      print(
+        'Pass $pass: ${(total / 5000).toStringAsFixed(3)} ms per '
+        '${examples.length}-example geometry frame',
+      );
     }
   }, timeout: const Timeout(Duration(minutes: 5)));
 }

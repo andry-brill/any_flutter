@@ -12,6 +12,8 @@ Give Flutter several ways to display the same information. As a file row narrows
 
 ## Quick start
 
+This version of `any_text` requires Flutter 3.47.9 or later and Dart `>=3.13.7 <4.0.0`.
+
 Use a local checkout of [Any Flutter](https://github.com/andry-brill/any_flutter). If your app and the checkout share a parent directory, add the following to your app’s `pubspec.yaml`.
 
 ```yaml
@@ -47,9 +49,10 @@ Change the width, text scale and reading direction. The last sample combines upp
 From the repository root, run the [example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_text/example/lib/main.dart) with the following commands.
 
 ```sh
+fvm install
+fvm flutter pub get --enforce-lockfile
 cd packages/any_text/example
-flutter pub get
-flutter run -d chrome
+fvm flutter run --no-pub -d chrome
 ```
 
 ## Choose a presentation

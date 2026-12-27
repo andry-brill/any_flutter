@@ -9,10 +9,7 @@ class _SortModifier implements DataPointModifier {
   const _SortModifier({this.x, this.y, this.fy, this.z});
 
   @override
-  List<DataPoint> apply(
-    List<DataPoint> input,
-    DataPointPipelineContext context,
-  ) {
+  List<DataPoint> apply(List<DataPoint> input, DataPointPipelineContext context) {
     if (input.isEmpty) return input;
 
     final allNull = x == null && y == null && fy == null && z == null;

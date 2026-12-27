@@ -17,6 +17,8 @@ screenshots:
   - description: Shrinkable Flex rows with middle ellipses and compact labels above five named grid areas
     path: screenshots/overview.png
 
+resolution: workspace
+
 environment:
   sdk: '>=3.13.7 <4.0.0'
   flutter: '>=3.47.9'

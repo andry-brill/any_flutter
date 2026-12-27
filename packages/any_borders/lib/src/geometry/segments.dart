@@ -70,12 +70,8 @@ final class Line extends Segment {
 /// [bulge] is tan(sweep/4). Use two half circles for a full circle.
 final class Arc extends Segment {
   final double? _bulge, _sweep;
-  const Arc({required double bulge})
-      : _bulge = bulge,
-        _sweep = null;
-  const Arc.sweep(double radians)
-      : _sweep = radians,
-        _bulge = null;
+  const Arc({required double bulge}) : _bulge = bulge, _sweep = null;
+  const Arc.sweep(double radians) : _sweep = radians, _bulge = null;
   double get sweep => _sweep ?? 4 * math.atan(_bulge!);
   double get bulge => _bulge ?? math.tan(_sweep! / 4);
   @override
@@ -208,8 +204,13 @@ class _Span {
     if (d == 0) return this;
     final factor = 1 - k * d;
     if (factor.abs() < 1e-12) return _Span(center, center, t, 0, 0);
-    return _Span(a + geometryLeft(t) * d, b + geometryLeft(tangent(1)) * d, factor > 0 ? t : -t, k / factor.abs(),
-        length * factor.abs());
+    return _Span(
+      a + geometryLeft(t) * d,
+      b + geometryLeft(tangent(1)) * d,
+      factor > 0 ? t : -t,
+      k / factor.abs(),
+      length * factor.abs(),
+    );
   }
 
   double area2(Offset origin) {

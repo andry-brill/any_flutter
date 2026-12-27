@@ -2,13 +2,9 @@ import 'enums.dart';
 import 'time_ago_context.dart';
 import 'time_ago_update.dart';
 
-typedef TimeAgoMinTimeResolver = Duration Function(
-  TimeAgoMinTimeContext context,
-);
+typedef TimeAgoMinTimeResolver = Duration Function(TimeAgoMinTimeContext context);
 typedef TimeAgoStepFormatter = String Function(TimeAgoStepContext context);
-typedef TimeAgoNextUpdateResolver = TimeAgoUpdate Function(
-  TimeAgoStepContext context,
-);
+typedef TimeAgoNextUpdateResolver = TimeAgoUpdate Function(TimeAgoStepContext context);
 
 /// Contract for an application- or locale-defined time unit.
 ///

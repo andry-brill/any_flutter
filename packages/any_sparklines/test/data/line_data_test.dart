@@ -1,4 +1,5 @@
 import 'dart:ui';
+
 import 'package:any_sparklines/any_sparklines.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -7,11 +8,7 @@ void main() {
 
   group('LineData scatter mode', () {
     test('given: built-in connected line types, should: require two points', () {
-      const lineTypes = <ILineTypeData>[
-        LinearLineData(),
-        SteppedLineData(),
-        CurvedLineData(),
-      ];
+      const lineTypes = <ILineTypeData>[LinearLineData(), SteppedLineData(), CurvedLineData()];
 
       for (final lineType in lineTypes) {
         expect(lineType.drawLine, isTrue);
@@ -29,10 +26,7 @@ void main() {
       expect(scatter.lineType, isA<ScatterLineData>());
       expect(scatter.lineType.drawLine, isFalse);
       expect(scatter.lineType.minPoints, equals(1));
-      expect(
-        () => scatter.lineType.renderer,
-        throwsA(isA<UnsupportedError>()),
-      );
+      expect(() => scatter.lineType.renderer, throwsA(isA<UnsupportedError>()));
       expect(scatter.line, same(points));
     });
 

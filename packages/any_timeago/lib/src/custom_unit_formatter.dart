@@ -17,10 +17,7 @@ import 'time_ago_step.dart';
 /// falls back to short, while mini falls back to narrow and then short through
 /// [TimeAgoFormatSet.resolve].
 class TimeAgoCustomUnitFormatter {
-  const TimeAgoCustomUnitFormatter({
-    required this.units,
-    this.relative,
-  });
+  const TimeAgoCustomUnitFormatter({required this.units, this.relative});
 
   /// Directionless unit patterns grouped by presentation width.
   final TimeAgoFormatSet<TimeAgoPluralLabels> units;
@@ -64,8 +61,8 @@ final class TimeAgoCustomUnitTranslation extends TimeAgoCustomUnitFormatter impl
     required this.unitMultiplier,
     required super.units,
     super.relative,
-  })  : assert(unit != TimeAgoUnit.now),
-        assert(unitMultiplier > 0);
+  }) : assert(unit != TimeAgoUnit.now),
+       assert(unitMultiplier > 0);
 
   @override
   final TimeAgoUnit unit;

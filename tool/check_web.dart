@@ -29,9 +29,7 @@ Future<void> main(List<String> args) async {
 }
 
 Future<void> _checkPackage(Package package, {required bool debug, required bool release}) async {
-  await run(package.directory, flutter, ['pub', 'get', '--no-example']);
   for (final app in package.apps) {
-    await run(app, flutter, ['pub', 'get', '--enforce-lockfile']);
     if (debug) {
       final tests = widgetTestFiles(package.directory, app: app.split('/').last);
       await _buildAndRun(app, tests: tests, assets: assetSuites[package.name] ?? const {});

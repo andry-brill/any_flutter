@@ -18,10 +18,7 @@ abstract final class TimeAgoSteps {
     TimeAgoStep.unit(TimeAgoUnit.year),
   ];
 
-  static const preciseNow = <TimeAgoStep>[
-    TimeAgoStep.unit(TimeAgoUnit.now),
-    ...precise,
-  ];
+  static const preciseNow = <TimeAgoStep>[TimeAgoStep.unit(TimeAgoUnit.now), ...precise];
 
   static const fromMinute = <TimeAgoStep>[
     TimeAgoStep.unit(TimeAgoUnit.minute),
@@ -32,10 +29,7 @@ abstract final class TimeAgoSteps {
     TimeAgoStep.unit(TimeAgoUnit.year),
   ];
 
-  static const fromMinuteNow = <TimeAgoStep>[
-    TimeAgoStep.unit(TimeAgoUnit.now),
-    ...fromMinute,
-  ];
+  static const fromMinuteNow = <TimeAgoStep>[TimeAgoStep.unit(TimeAgoUnit.now), ...fromMinute];
 
   /// Fuzzy thresholds compatible with the intent of JavaScript
   /// `approximate`: moment, minute, five-minute increments, half-hour,
@@ -43,39 +37,13 @@ abstract final class TimeAgoSteps {
   static const approximate = <TimeAgoStep>[
     TimeAgoStep.unit(TimeAgoUnit.now),
     TimeAgoStep.unit(TimeAgoUnit.second, minTime: _second),
-    TimeAgoStep.unit(
-      TimeAgoUnit.minute,
-      minTime: Duration(microseconds: 45500000),
-    ),
-    TimeAgoStep.unit(
-      TimeAgoUnit.minute,
-      minTime: Duration(seconds: 150),
-      granularity: 5,
-    ),
-    TimeAgoStep.unit(
-      TimeAgoUnit.minute,
-      minTime: Duration(seconds: 1350),
-      granularity: 30,
-    ),
-    TimeAgoStep.unit(
-      TimeAgoUnit.hour,
-      minTime: Duration(seconds: 2550),
-    ),
-    TimeAgoStep.unit(
-      TimeAgoUnit.day,
-      minTime: Duration(seconds: 73800),
-    ),
-    TimeAgoStep.unit(
-      TimeAgoUnit.week,
-      minTime: Duration(seconds: 475200),
-    ),
-    TimeAgoStep.unit(
-      TimeAgoUnit.month,
-      minTime: Duration(seconds: 2116800),
-    ),
-    TimeAgoStep.unit(
-      TimeAgoUnit.year,
-      minTime: Duration(seconds: 27609120),
-    ),
+    TimeAgoStep.unit(TimeAgoUnit.minute, minTime: Duration(microseconds: 45500000)),
+    TimeAgoStep.unit(TimeAgoUnit.minute, minTime: Duration(seconds: 150), granularity: 5),
+    TimeAgoStep.unit(TimeAgoUnit.minute, minTime: Duration(seconds: 1350), granularity: 30),
+    TimeAgoStep.unit(TimeAgoUnit.hour, minTime: Duration(seconds: 2550)),
+    TimeAgoStep.unit(TimeAgoUnit.day, minTime: Duration(seconds: 73800)),
+    TimeAgoStep.unit(TimeAgoUnit.week, minTime: Duration(seconds: 475200)),
+    TimeAgoStep.unit(TimeAgoUnit.month, minTime: Duration(seconds: 2116800)),
+    TimeAgoStep.unit(TimeAgoUnit.year, minTime: Duration(seconds: 27609120)),
   ];
 }

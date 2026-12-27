@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'dart:ui';
+
 import 'package:any_borders/any_borders.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -18,8 +19,11 @@ class _GeneralRounded extends RoundedCorner {
 class _GeneralRoundedGeometry extends RoundedCornerGeometry {
   const _GeneralRoundedGeometry();
   @override
-  ResolvedCorner resolveBoundary(ResolvedCorner source,
-      {required double previousDistance, required double nextDistance}) {
+  ResolvedCorner resolveBoundary(
+    ResolvedCorner source, {
+    required double previousDistance,
+    required double nextDistance,
+  }) {
     (source.source as _GeneralRounded).calls.add((previousDistance, nextDistance));
     return super.resolveBoundary(source, previousDistance: previousDistance, nextDistance: nextDistance);
   }
@@ -36,10 +40,10 @@ void main() {
   test('shape-only painting performs no unused boundary resolutions', () {
     final calls = <(double, double)>[];
     final c = BoxDecoration(
-            enableCache: false,
-            border: BoxBorder(corners: _GeneralRounded(calls, p: 20, n: 20), sides: const Side(width: 4, align: 1)),
-            background: const Background(color: Color(0xff00ff00)))
-        .buildContour(const Size(100, 100), TextDirection.ltr);
+      enableCache: false,
+      border: BoxBorder(corners: _GeneralRounded(calls, p: 20, n: 20), sides: const Side(width: 4, align: 1)),
+      background: const Background(color: Color(0xff00ff00)),
+    ).buildContour(const Size(100, 100), TextDirection.ltr);
     expect(calls, isEmpty);
     c.clipPath;
     c.shadowPath;
@@ -58,8 +62,11 @@ void main() {
 
   test('uniform fill shortcut exposes a read-only region collection', () {
     final c = const BoxDecoration(
-            border: BoxBorder(corners: RoundedCorner(radius: 20), sides: Side(width: 4, color: Color(0xff00ff00))))
-        .buildContour(const Size(100, 100), TextDirection.ltr);
+      border: BoxBorder(
+        corners: RoundedCorner(radius: 20),
+        sides: Side(width: 4, color: Color(0xff00ff00)),
+      ),
+    ).buildContour(const Size(100, 100), TextDirection.ltr);
     final regions = c.regions(backgroundMerge: false).regions;
     expect(regions, hasLength(1));
     expect(() => regions.clear(), throwsUnsupportedError);
@@ -73,26 +80,33 @@ void main() {
     const widths = [52.689989391764946, 34.203173695077886, 48.8932719138876, 11.548896773129446];
     const alignments = [0.07895635377247201, 0.6593793272686355, 0.15124539673614712, -0.1258358320681734];
     final vertices = [Offset.zero, const Offset(180, 0), const Offset(180, 130), const Offset(0, 130)]
-        .map((v) =>
-            const Offset(17, -31) +
-            Offset(v.dx * math.cos(rotation) - v.dy * math.sin(rotation),
-                v.dx * math.sin(rotation) + v.dy * math.cos(rotation)))
+        .map(
+          (v) =>
+              const Offset(17, -31) +
+              Offset(
+                v.dx * math.cos(rotation) - v.dy * math.sin(rotation),
+                v.dx * math.sin(rotation) + v.dy * math.cos(rotation),
+              ),
+        )
         .toList();
     for (final general in [false, true]) {
       final corner = general
           ? _GeneralRounded([], p: p, n: n, converter: CornerConverter.equal)
           : const RoundedCorner.elliptical(p: p, n: n, converter: CornerConverter.equal);
       final contour = Contour(
-          background: null,
-          backgroundBase: ShapeBase.shapeBorder,
-          clipBase: ShapeBase.shapeBorder,
-          shadowBase: ShapeBase.shapeBorder,
-          points: List.generate(
-              4,
-              (i) => Point(
-                  point: vertices[i],
-                  shape: corner,
-                  side: Side(width: widths[i], align: alignments[i], color: Color(0xff001100 + 31 * i)))));
+        background: null,
+        backgroundBase: ShapeBase.shapeBorder,
+        clipBase: ShapeBase.shapeBorder,
+        shadowBase: ShapeBase.shapeBorder,
+        points: List.generate(
+          4,
+          (i) => Point(
+            point: vertices[i],
+            shape: corner,
+            side: Side(width: widths[i], align: alignments[i], color: Color(0xff001100 + 31 * i)),
+          ),
+        ),
+      );
       final outer = contour.pathFor(ShapeBase.outerBorder);
       final inner = contour.pathFor(ShapeBase.innerBorder);
       final regions = contour.regions(backgroundMerge: false).regions;
@@ -103,8 +117,12 @@ void main() {
           final point = const Offset(-4.529263723997662, 25.365999376856536) + Offset(dx, dy);
           expect(outer.contains(point), isTrue);
           expect(inner.contains(point), isFalse);
-          expect(regions.map((region) => region.$2.contains(point)), [false, false, false, true],
-              reason: 'general=$general point=(${point.dx}, ${point.dy})');
+          expect(regions.map((region) => region.$2.contains(point)), [
+            false,
+            false,
+            false,
+            true,
+          ], reason: 'general=$general point=(${point.dx}, ${point.dy})');
         }
       }
     }
@@ -118,35 +136,45 @@ void main() {
       final n = random.nextDouble() * 110;
       final converter = CornerConverter.values[caseIndex % 3];
       final sideSettings = List.generate(
-          4,
-          (i) => Side(
-              width: caseIndex % 11 == i ? 0 : random.nextDouble() * 70,
-              align: random.nextDouble() * 2 - 1,
-              color: Color(0xff001100 + 31 * i)));
+        4,
+        (i) => Side(
+          width: caseIndex % 11 == i ? 0 : random.nextDouble() * 70,
+          align: random.nextDouble() * 2 - 1,
+          color: Color(0xff001100 + 31 * i),
+        ),
+      );
       final rotation = random.nextDouble() * math.pi * 2;
       Offset transform(Offset p) =>
           Offset(17, -31) +
-          Offset(p.dx * math.cos(rotation) - p.dy * math.sin(rotation),
-              p.dx * math.sin(rotation) + p.dy * math.cos(rotation));
-      final vertices =
-          [Offset.zero, const Offset(180, 0), const Offset(180, 130), const Offset(0, 130)].map(transform).toList();
+          Offset(
+            p.dx * math.cos(rotation) - p.dy * math.sin(rotation),
+            p.dx * math.sin(rotation) + p.dy * math.cos(rotation),
+          );
+      final vertices = [
+        Offset.zero,
+        const Offset(180, 0),
+        const Offset(180, 130),
+        const Offset(0, 130),
+      ].map(transform).toList();
       Contour build(bool general) {
         final Corner corner = bevel
             ? general
-                ? _GeneralBevel(p: p, n: n, converter: converter)
-                : BevelCorner.elliptical(p: p, n: n, converter: converter)
+                  ? _GeneralBevel(p: p, n: n, converter: converter)
+                  : BevelCorner.elliptical(p: p, n: n, converter: converter)
             : general
-                ? _GeneralRounded([], p: p, n: n, converter: converter)
-                : RoundedCorner.elliptical(p: p, n: n, converter: converter);
+            ? _GeneralRounded([], p: p, n: n, converter: converter)
+            : RoundedCorner.elliptical(p: p, n: n, converter: converter);
         return Contour(
-            background: null,
-            backgroundBase: ShapeBase.shapeBorder,
-            clipBase: ShapeBase.shapeBorder,
-            shadowBase: ShapeBase.shapeBorder,
-            points: List.generate(4, (i) => Point(point: vertices[i], shape: corner, side: sideSettings[i])));
+          background: null,
+          backgroundBase: ShapeBase.shapeBorder,
+          clipBase: ShapeBase.shapeBorder,
+          shadowBase: ShapeBase.shapeBorder,
+          points: List.generate(4, (i) => Point(point: vertices[i], shape: corner, side: sideSettings[i])),
+        );
       }
 
-      final inputs = 'seed=20260915 case=$caseIndex bevel=$bevel p=$p n=$n '
+      final inputs =
+          'seed=20260915 case=$caseIndex bevel=$bevel p=$p n=$n '
           'converter=$converter sides=${sideSettings.map((s) => (s.width, s.align))} '
           'rotation=$rotation';
       List<Path> paths(bool general) {
@@ -155,7 +183,7 @@ void main() {
           return [
             c.pathFor(ShapeBase.outerBorder),
             c.pathFor(ShapeBase.innerBorder),
-            ...c.regions(backgroundMerge: false).regions.map((r) => r.$2)
+            ...c.regions(backgroundMerge: false).regions.map((r) => r.$2),
           ];
         } catch (error, stack) {
           fail('$inputs general=$general\n$error\n$stack');

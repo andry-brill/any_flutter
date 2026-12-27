@@ -18,14 +18,13 @@ jobs:
     outputs:
       packages: ${{ steps.discover.outputs.packages }}
       web: ${{ steps.discover.outputs.web }}
-      dart: ${{ steps.discover.outputs.dart }}
     steps:
       - uses: actions/checkout@v6
       - uses: subosito/flutter-action@v2
         with:
           flutter-version-file: .fvmrc
           cache: true
-      - run: dart pub get --enforce-lockfile
+      - run: flutter pub get --enforce-lockfile
       - run: dart run tool/check.dart
       - id: discover
         run: dart run tool/check.dart --matrix >> "$GITHUB_OUTPUT"
@@ -40,16 +39,12 @@ jobs:
     runs-on: ${{ matrix.package.runner }}
     steps:
       - uses: actions/checkout@v6
-      - if: matrix.package.sdk == 'dart'
-        uses: dart-lang/setup-dart@v1
-        with:
-          sdk: ${{ needs.repository.outputs.dart }}
-      - if: matrix.package.sdk == 'flutter'
-        uses: subosito/flutter-action@v2
+      # Even the Dart library shares the Flutter workspace during development.
+      - uses: subosito/flutter-action@v2
         with:
           flutter-version-file: .fvmrc
           cache: true
-      - run: dart pub get --enforce-lockfile
+      - run: flutter pub get --enforce-lockfile
       - run: dart run tool/check.dart ${{ matrix.package.name }}
       - name: Validate publication archive
         run: dart run tool/check.dart ${{ matrix.package.name }} --archives
@@ -75,6 +70,7 @@ jobs:
           flutter-version-file: .fvmrc
           cache: true
       - run: flutter pub get --enforce-lockfile
+        working-directory: .
       - run: dart format --output=none --set-exit-if-changed test
       - run: flutter analyze --no-pub
       - run: flutter test --no-pub
@@ -101,6 +97,6 @@ jobs:
         with:
           flutter-version-file: .fvmrc
           cache: true
-      - run: dart pub get --enforce-lockfile
+      - run: flutter pub get --enforce-lockfile
       - name: Check CanvasKit and Skwasm in Chrome
         run: dart run tool/check_web.dart ${{ matrix.package }} --${{ matrix.mode }}

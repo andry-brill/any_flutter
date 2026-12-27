@@ -2,6 +2,8 @@ name: any_borders_example
 description: Explore borders, corners, fills and shadows in the Flutter gallery.
 publish_to: none
 
+resolution: workspace
+
 environment:
   sdk: '>=3.14.3 <4.0.0'
   flutter: '>=3.50.3'

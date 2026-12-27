@@ -13,11 +13,11 @@ void _samePath(Path a, Path b) {
 }
 
 BoxBorder _rounded(double width, double align, {Corner? outer, Corner? inner}) => BoxBorder(
-      corners: const RoundedCorner(radius: 20),
-      outerCorners: outer,
-      innerCorners: inner,
-      sides: Side(width: width, align: align),
-    );
+  corners: const RoundedCorner(radius: 20),
+  outerCorners: outer,
+  innerCorners: inner,
+  sides: Side(width: width, align: align),
+);
 
 void main() {
   test('shape is required on points; inner and outer are optional', () {
@@ -63,16 +63,17 @@ void main() {
 
   test('point, per-corner, and global defaults resolve independently', () {
     const decoration = BoxDecoration(
-        border: BoxBorder(
-      corners: RoundedCorner(radius: 20),
-      topLeft: BevelCorner(radius: 12),
-      outerCorners: RoundedCorner(radius: 28),
-      outerTopLeft: BevelCorner(radius: 18),
-      innerCorners: RoundedCorner(radius: 8),
-      innerTopRight: BevelCorner(radius: 5),
-      sides: Side(width: 4),
-      top: Side(width: 6),
-    ));
+      border: BoxBorder(
+        corners: RoundedCorner(radius: 20),
+        topLeft: BevelCorner(radius: 12),
+        outerCorners: RoundedCorner(radius: 28),
+        outerTopLeft: BevelCorner(radius: 18),
+        innerCorners: RoundedCorner(radius: 8),
+        innerTopRight: BevelCorner(radius: 5),
+        sides: Side(width: 4),
+        top: Side(width: 6),
+      ),
+    );
     final points = decoration.points(Offset.zero & _size, TextDirection.ltr);
     expect(points[0].shape, const BevelCorner(radius: 12));
     expect(points[0].outer, const BevelCorner(radius: 18));
@@ -81,12 +82,14 @@ void main() {
     expect(points[1].shape, const RoundedCorner(radius: 20));
     expect(points[1].outer, const RoundedCorner(radius: 28));
     expect(points[1].inner, const BevelCorner(radius: 5));
-    final explicit = decoration.point(Offset.zero,
-        border: decoration.border,
-        shape: const RoundedCorner(radius: 7),
-        outer: const RoundedCorner(radius: 9),
-        inner: const RoundedCorner(radius: 1),
-        side: const Side(width: 2));
+    final explicit = decoration.point(
+      Offset.zero,
+      border: decoration.border,
+      shape: const RoundedCorner(radius: 7),
+      outer: const RoundedCorner(radius: 9),
+      inner: const RoundedCorner(radius: 1),
+      side: const Side(width: 2),
+    );
     expect(explicit.shape.p, 7);
     expect(explicit.outer!.p, 9);
     expect(explicit.inner!.p, 1);
@@ -103,11 +106,13 @@ void main() {
 
   test('asymmetric bevel inner is derived from shape without round-trip drift', () {
     const shape = BevelCorner.elliptical(p: 30, n: 10);
-    final contour = _contour(const BoxBorder(
-      corners: shape,
-      left: Side(width: 4, align: Side.alignOutside),
-      top: Side(width: 8, align: Side.alignOutside),
-    ));
+    final contour = _contour(
+      const BoxBorder(
+        corners: shape,
+        left: Side(width: 4, align: Side.alignOutside),
+        top: Side(width: 8, align: Side.alignOutside),
+      ),
+    );
     expect(contour.outerCorners.first.parameters!.p, closeTo(37.3508893593, 1e-8));
     expect(contour.outerCorners.first.parameters!.n, closeTo(8.2339262396, 1e-8));
     expect(contour.innerCorners.first.parameters!, shape);
@@ -115,8 +120,13 @@ void main() {
 
   test('infinite and oversized corners normalize on shape before offsets', () {
     for (final corner in [const RoundedCorner.infinity(), const RoundedCorner(radius: 1000)]) {
-      final contour = _contour(BoxBorder(corners: corner, sides: const Side(width: 4, align: Side.alignOutside)),
-          size: const Size(200, 100));
+      final contour = _contour(
+        BoxBorder(
+          corners: corner,
+          sides: const Side(width: 4, align: Side.alignOutside),
+        ),
+        size: const Size(200, 100),
+      );
       expect(contour.shapeCorners.map((c) => c.parameters!.p), everyElement(50));
       expect(contour.outerCorners.map((c) => c.parameters!.p), everyElement(54));
       expect(contour.innerCorners.map((c) => c.parameters!.p), everyElement(50));
@@ -133,13 +143,19 @@ void main() {
   });
 
   test('converter policies remain available', () {
-    final equal = _contour(const BoxBorder(
+    final equal = _contour(
+      const BoxBorder(
         corners: RoundedCorner(radius: 20, converter: CornerConverter.equal),
-        sides: Side(width: 4, align: Side.alignOutside)));
+        sides: Side(width: 4, align: Side.alignOutside),
+      ),
+    );
     expect(equal.outerCorners.first.parameters!.p, 20);
-    final ratio = _contour(const BoxBorder(
+    final ratio = _contour(
+      const BoxBorder(
         corners: RoundedCorner.elliptical(p: 30, n: 10, converter: CornerConverter.preserveRatio),
-        sides: Side(width: 4, align: Side.alignOutside)));
+        sides: Side(width: 4, align: Side.alignOutside),
+      ),
+    );
     expect(ratio.outerCorners.first.parameters!.p / ratio.outerCorners.first.parameters!.n, closeTo(3, 1e-9));
   });
 
@@ -149,7 +165,12 @@ void main() {
       const InverseRoundedCorner(radius: 20),
       const BevelCorner.elliptical(p: 30, n: 12),
     ]) {
-      final contour = _contour(BoxBorder(corners: corner, sides: const Side(width: 4, align: Side.alignOutside)));
+      final contour = _contour(
+        BoxBorder(
+          corners: corner,
+          sides: const Side(width: 4, align: Side.alignOutside),
+        ),
+      );
       for (final resolved in [contour.shapeCorners.first, contour.outerCorners.first]) {
         for (final reverse in [false, true]) {
           final from = reverse ? 1.0 : 0.0, to = reverse ? 0.0 : 1.0;

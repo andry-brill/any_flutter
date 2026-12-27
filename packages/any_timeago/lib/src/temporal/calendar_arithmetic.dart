@@ -61,17 +61,9 @@ DateTime addMonthsClamped(DateTime value, int months) {
         );
 }
 
-DateTime advanceMultiUnit(
-  DateTime value,
-  TimeAgoUnit unit,
-  int amount,
-) {
+DateTime advanceMultiUnit(DateTime value, TimeAgoUnit unit, int amount) {
   final calendarMonths = calendarMonthsForUnit(unit);
   return calendarMonths == null
-      ? value.add(
-          Duration(
-            microseconds: amount * unit.fixedMultiMicroseconds,
-          ),
-        )
+      ? value.add(Duration(microseconds: amount * unit.fixedMultiMicroseconds))
       : addMonthsClamped(value, amount * calendarMonths);
 }

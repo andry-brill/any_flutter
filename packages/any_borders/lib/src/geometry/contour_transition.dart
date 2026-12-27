@@ -7,32 +7,35 @@ class ContourSample {
   final List<Point>? _points;
   final ContourTransition? _transition;
   final double _t;
-  ContourSample(List<Point> points)
-      : _points = List.unmodifiable(points),
-        _transition = null,
-        _t = 0;
-  ContourSample._animated(ContourTransition transition, double t)
-      : _points = null,
-        _transition = transition,
-        _t = t;
+  ContourSample(List<Point> points) : _points = List.unmodifiable(points), _transition = null, _t = 0;
+  ContourSample._animated(ContourTransition transition, double t) : _points = null, _transition = transition, _t = t;
 
   late final List<Point> points = _points ?? _transition!.points(_t);
   bool get hasBoundaryTransitions => _transition?.changesBoundaries ?? false;
   late final Contour _geometry = contour(
-      background: null,
-      backgroundBase: ShapeBase.shapeBorder,
-      clipBase: ShapeBase.shapeBorder,
-      shadowBase: ShapeBase.shapeBorder);
+    background: null,
+    backgroundBase: ShapeBase.shapeBorder,
+    clipBase: ShapeBase.shapeBorder,
+    shadowBase: ShapeBase.shapeBorder,
+  );
 
-  Contour contour(
-      {required Fill? background,
-      required ShapeBase backgroundBase,
-      required ShapeBase clipBase,
-      required ShapeBase shadowBase}) {
+  Contour contour({
+    required Fill? background,
+    required ShapeBase backgroundBase,
+    required ShapeBase clipBase,
+    required ShapeBase shadowBase,
+  }) {
     final transition = _transition;
     try {
-      return Contour._resolved(points, transition?.needsPreparation == true ? transition : null, _t,
-          background: background, backgroundBase: backgroundBase, clipBase: clipBase, shadowBase: shadowBase);
+      return Contour._resolved(
+        points,
+        transition?.needsPreparation == true ? transition : null,
+        _t,
+        background: background,
+        backgroundBase: backgroundBase,
+        clipBase: clipBase,
+        shadowBase: shadowBase,
+      );
     } on _UnfitCurve {
       // A valid local bend can still cross another side during a morph.
       // Keep the complete endpoint sample, including any nested transitions.
@@ -56,7 +59,8 @@ class ContourTransition {
   late final bool compatible = from.length == to.length;
   late final bool fixedPoints = compatible && _matches((a, b) => a.point == b.point && a.segment == b.segment);
   late final bool fixedSource = fixedPoints && _matches((a, b) => a.shape == b.shape);
-  late final bool changesBoundaries = compatible &&
+  late final bool changesBoundaries =
+      compatible &&
       (fromSample.hasBoundaryTransitions ||
           toSample.hasBoundaryTransitions ||
           !_matches((a, b) => (a.outer == null) == (b.outer == null) && (a.inner == null) == (b.inner == null)));
@@ -99,9 +103,10 @@ class ContourTransition {
     if (fixedSource) return _normalizedFrom!;
     _normalizedTo ??= normalize(to);
     return _normalizeSettings(
-        List.generate(frames.length, (i) => Corner._lerpResolved(_normalizedFrom![i], _normalizedTo![i], t)),
-        frames,
-        lengths);
+      List.generate(frames.length, (i) => Corner._lerpResolved(_normalizedFrom![i], _normalizedTo![i], t)),
+      frames,
+      lengths,
+    );
   }
 
   // Boundary caches use authored indices. Each endpoint can have different
@@ -194,8 +199,8 @@ class _SegmentCornerTransition extends CornerTransition {
   final CornerFrame fromFrame, toFrame;
   late final List<(CornerSegment, CornerSegment)> pairs = _prepare();
   _SegmentCornerTransition(this.from, this.to, {CornerFrame? fromFrame, CornerFrame? toFrame})
-      : fromFrame = fromFrame ?? from.frame,
-        toFrame = toFrame ?? to.frame;
+    : fromFrame = fromFrame ?? from.frame,
+      toFrame = toFrame ?? to.frame;
 
   List<(CornerSegment, CornerSegment)> _prepare() {
     final breaks = {0.0, 1.0, ...from.segments.map((s) => s.to), ...to.segments.map((s) => s.to)}.toList()..sort();
@@ -218,8 +223,15 @@ class _SegmentCornerTransition extends CornerTransition {
           return Offset(geometryCross(delta, frame.nextRay) / det, geometryCross(frame.previousRay, delta) / det);
         }
 
-        return CornerSegment(local(part.start), local(part.control1), local(part.control2), local(part.end),
-            from: low, to: high, isLine: part.isLine);
+        return CornerSegment(
+          local(part.start),
+          local(part.control1),
+          local(part.control2),
+          local(part.end),
+          from: low,
+          to: high,
+          isLine: part.isLine,
+        );
       }
 
       result.add((piece(from.segments[ai], fromFrame), piece(to.segments[bi], toFrame)));
@@ -235,11 +247,21 @@ class _SegmentCornerTransition extends CornerTransition {
     final segments = [
       for (final (a, b) in pairs)
         CornerSegment(
-            point(a.start, b.start), point(a.control1, b.control1), point(a.control2, b.control2), point(a.end, b.end),
-            from: a.from, to: a.to, isLine: a.isLine && b.isLine)
+          point(a.start, b.start),
+          point(a.control1, b.control1),
+          point(a.control2, b.control2),
+          point(a.end, b.end),
+          from: a.from,
+          to: a.to,
+          isLine: a.isLine && b.isLine,
+        ),
     ];
-    return _resolved(t < 0.5 ? from.source : to.source, frame, segments,
-        tolerance: math.max(from.tolerance, to.tolerance),
-        traits: from.traits.directCandidate && to.traits.directCandidate ? CornerTraits.direct : CornerTraits.none);
+    return _resolved(
+      t < 0.5 ? from.source : to.source,
+      frame,
+      segments,
+      tolerance: math.max(from.tolerance, to.tolerance),
+      traits: from.traits.directCandidate && to.traits.directCandidate ? CornerTraits.direct : CornerTraits.none,
+    );
   }
 }

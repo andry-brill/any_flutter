@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'dart:ui';
+
 import '../data/data_point.dart';
 import '../interfaces/chart_transform.dart';
 import '../data/pie_data.dart';
@@ -8,11 +9,7 @@ import 'chart_renderer.dart';
 
 class PieChartRenderer extends AChartRenderer<PieData> {
   @override
-  void renderData(
-    Canvas canvas,
-    ChartTransform transform,
-    PieData pieData,
-  ) {
+  void renderData(Canvas canvas, ChartTransform transform, PieData pieData) {
     final layouts = computePies(
       pieData.pies,
       pieData.pieOffset,
@@ -47,14 +44,15 @@ class PieChartRenderer extends AChartRenderer<PieData> {
         final borderSizeData = transform.antiScalar(borderSize);
 
         final borderLayout = PieSliceData(
-            offset: layout.offset,
-            innerRadius: max(0, layout.innerRadius - borderSizeData * border.align),
-            outerRadius: layout.outerRadius + borderSizeData * border.align,
-            startAngle: layout.startAngle,
-            endAngle: layout.endAngle,
-            point: layout.point,
-            cornerRadius: layout.cornerRadius,
-            padAngle: layout.padAngle);
+          offset: layout.offset,
+          innerRadius: max(0, layout.innerRadius - borderSizeData * border.align),
+          outerRadius: layout.outerRadius + borderSizeData * border.align,
+          startAngle: layout.startAngle,
+          endAngle: layout.endAngle,
+          point: layout.point,
+          cornerRadius: layout.cornerRadius,
+          padAngle: layout.padAngle,
+        );
 
         final pieBorderPath = transform.path(borderLayout.toPath());
 

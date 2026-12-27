@@ -151,15 +151,17 @@ void main() {
       expect(out[1].y, equals(0.0));
     });
 
-    test('given: pipeline.stack(groupingStep) and arithmetically close x values, should: stack them in the same bucket',
-        () {
-      final pipeline = DataPointPipeline().stack(groupingStep: 1e-9);
-      final input = points([(0.1 + 0.2, 0.0, 6.0), (0.3, 0.0, 4.0)]);
-      final out = pipeline.build(input);
+    test(
+      'given: pipeline.stack(groupingStep) and arithmetically close x values, should: stack them in the same bucket',
+      () {
+        final pipeline = DataPointPipeline().stack(groupingStep: 1e-9);
+        final input = points([(0.1 + 0.2, 0.0, 6.0), (0.3, 0.0, 4.0)]);
+        final out = pipeline.build(input);
 
-      expect(out[0].y, equals(0.0));
-      expect(out[1].y, equals(6.0));
-    });
+        expect(out[0].y, equals(0.0));
+        expect(out[1].y, equals(6.0));
+      },
+    );
 
     test('given: pipeline.stack(groupingStep) and x values in different buckets, should: stack them independently', () {
       final pipeline = DataPointPipeline().stack(groupingStep: 1e-9);
@@ -170,22 +172,21 @@ void main() {
       expect(out[1].y, equals(0.0));
     });
 
-    test('given: pipeline.stack(groupingStep) and close x values in separate inputs, should: share the same bucket',
-        () {
-      final pipeline = DataPointPipeline().stack(groupingStep: 1e-9);
-      final outA = pipeline.build(points([(0.1 + 0.2, 0.0, 6.0)]));
-      final outB = pipeline.build(points([(0.3, 0.0, 4.0)]));
+    test(
+      'given: pipeline.stack(groupingStep) and close x values in separate inputs, should: share the same bucket',
+      () {
+        final pipeline = DataPointPipeline().stack(groupingStep: 1e-9);
+        final outA = pipeline.build(points([(0.1 + 0.2, 0.0, 6.0)]));
+        final outB = pipeline.build(points([(0.3, 0.0, 4.0)]));
 
-      expect(outA[0].y, equals(0.0));
-      expect(outB[0].y, equals(6.0));
-    });
+        expect(outA[0].y, equals(0.0));
+        expect(outB[0].y, equals(6.0));
+      },
+    );
 
     test('given: pipeline.stack(groupingStep) with a non-positive or non-finite step, should: reject it', () {
       for (final groupingStep in [0.0, -1.0, double.infinity, double.nan]) {
-        expect(
-          () => DataPointPipeline().stack(groupingStep: groupingStep),
-          throwsArgumentError,
-        );
+        expect(() => DataPointPipeline().stack(groupingStep: groupingStep), throwsArgumentError);
       }
     });
 
@@ -249,17 +250,19 @@ void main() {
       expect(actualSecondDy, closeTo(expectedSecondDy, 1e-10));
     });
 
-    test('given: pipeline.normalize(total: 1.0) with mixed positive and negative dy, should: scale abs(dy) to total',
-        () {
-      final pipeline = DataPointPipeline().normalize(total: 1.0);
-      final input = points([(0.0, 0.0, 3.0), (1.0, 0.0, -2.0)]);
-      final out = pipeline.build(input);
+    test(
+      'given: pipeline.normalize(total: 1.0) with mixed positive and negative dy, should: scale abs(dy) to total',
+      () {
+        final pipeline = DataPointPipeline().normalize(total: 1.0);
+        final input = points([(0.0, 0.0, 3.0), (1.0, 0.0, -2.0)]);
+        final out = pipeline.build(input);
 
-      expect(out[0].y, equals(0.0));
-      expect(out[1].y, equals(0.0));
-      expect(out[0].dy, closeTo(0.6, 1e-10));
-      expect(out[1].dy, closeTo(0.4, 1e-10));
-    });
+        expect(out[0].y, equals(0.0));
+        expect(out[1].y, equals(0.0));
+        expect(out[0].dy, closeTo(0.6, 1e-10));
+        expect(out[1].dy, closeTo(0.4, 1e-10));
+      },
+    );
 
     test('given: pipeline.normalize() and all zero dy, should: return input unchanged', () {
       final pipeline = DataPointPipeline().normalize(total: 1.0);
@@ -318,9 +321,7 @@ void main() {
       expect(actual, equals(expected));
     });
 
-    test(
-        'given: pipeline.normalize(threshold: 2.0, thresholdPoint: DataPoint(x: 0, dy: 0)) and two equal points, should: return single point with normalized accumulated dy',
-        () {
+    test('given: pipeline.normalize(threshold: 2.0, thresholdPoint: DataPoint(x: 0, dy: 0)) and two equal points, should: return single point with normalized accumulated dy', () {
       final pipeline = DataPointPipeline().normalize(
         total: 1.0,
         threshold: 2.0,
@@ -340,9 +341,7 @@ void main() {
       expect(actualDy, equals(expectedDy));
     });
 
-    test(
-        'given: pipeline.normalize(threshold: 0.4, thresholdPoint: DataPoint(x: 0, dy: 0)) and three points (one small), should: remove small point and include thresholdPoint in result with accumulated dy',
-        () {
+    test('given: pipeline.normalize(threshold: 0.4, thresholdPoint: DataPoint(x: 0, dy: 0)) and three points (one small), should: remove small point and include thresholdPoint in result with accumulated dy', () {
       final pipeline = DataPointPipeline().normalize(
         total: 1.0,
         threshold: 0.4,
@@ -356,9 +355,7 @@ void main() {
       expect(thresholdPoint.dy, greaterThan(0.0));
     });
 
-    test(
-        'given: pipeline.normalize(threshold: 0.3, thresholdPoint: DataPoint(x: -1, dy: 0)) and points all below threshold, should: include thresholdPoint with accumulated dy (may absorb result points until threshold met)',
-        () {
+    test('given: pipeline.normalize(threshold: 0.3, thresholdPoint: DataPoint(x: -1, dy: 0)) and points all below threshold, should: include thresholdPoint with accumulated dy (may absorb result points until threshold met)', () {
       final pipeline = DataPointPipeline().normalize(
         total: 1.0,
         threshold: 0.3,
@@ -373,9 +370,7 @@ void main() {
       expect(thresholdPt[0].dy, greaterThan(0.0));
     });
 
-    test(
-        'given: pipeline.normalize(threshold: 0.0, thresholdPoint: DataPoint(x: 0, dy: 0)) and positive points, should: not add thresholdPoint when dy remains zero',
-        () {
+    test('given: pipeline.normalize(threshold: 0.0, thresholdPoint: DataPoint(x: 0, dy: 0)) and positive points, should: not add thresholdPoint when dy remains zero', () {
       final pipeline = DataPointPipeline().normalize(
         total: 1.0,
         threshold: 0.0,
@@ -393,27 +388,27 @@ void main() {
   });
 
   group('RescaleModifier', () {
-    test('given: intervals [0,0], [0,1], [0,2] pipeline.rescale(), should: rescale to [0,1] with dy (0.0, 0.5, 1.0)',
-        () {
-      final pipeline = DataPointPipeline().rescale();
-      final input = points([(0.0, 0.0, 0.0), (1.0, 0.0, 1.0), (2.0, 0.0, 2.0)]);
-      final out = pipeline.build(input);
-
-      expect(out.length, equals(3));
-      expect(out[0].y, equals(0.0));
-      expect(out[0].fy, equals(0.0));
-      expect(out[0].dy, equals(0.0));
-      expect(out[1].y, equals(0.0));
-      expect(out[1].fy, equals(0.5));
-      expect(out[1].dy, equals(0.5));
-      expect(out[2].y, equals(0.0));
-      expect(out[2].fy, equals(1.0));
-      expect(out[2].dy, equals(1.0));
-    });
-
     test(
-        'given: intervals [-4,-4], [-4,-2], [-2,2] pipeline.rescale(currentMin: -4.0, currentMax: 4.0, targetMin: -1.0), should: rescale to [-1,1] with dy (0, 0.5, 1.0)',
-        () {
+      'given: intervals [0,0], [0,1], [0,2] pipeline.rescale(), should: rescale to [0,1] with dy (0.0, 0.5, 1.0)',
+      () {
+        final pipeline = DataPointPipeline().rescale();
+        final input = points([(0.0, 0.0, 0.0), (1.0, 0.0, 1.0), (2.0, 0.0, 2.0)]);
+        final out = pipeline.build(input);
+
+        expect(out.length, equals(3));
+        expect(out[0].y, equals(0.0));
+        expect(out[0].fy, equals(0.0));
+        expect(out[0].dy, equals(0.0));
+        expect(out[1].y, equals(0.0));
+        expect(out[1].fy, equals(0.5));
+        expect(out[1].dy, equals(0.5));
+        expect(out[2].y, equals(0.0));
+        expect(out[2].fy, equals(1.0));
+        expect(out[2].dy, equals(1.0));
+      },
+    );
+
+    test('given: intervals [-4,-4], [-4,-2], [-2,2] pipeline.rescale(currentMin: -4.0, currentMax: 4.0, targetMin: -1.0), should: rescale to [-1,1] with dy (0, 0.5, 1.0)', () {
       final pipeline = DataPointPipeline().rescale(currentMin: -4.0, currentMax: 4.0, targetMin: -1.0);
       final input = points([(0.0, -4.0, 0.0), (1.0, -4.0, 2.0), (2.0, -2.0, 4.0)]);
       final out = pipeline.build(input);
@@ -431,28 +426,27 @@ void main() {
     });
 
     test(
-        'given: intervals [0,-2], [0,1], [0,4] pipeline.rescale(), should: rescale both y and fy to [0,1] (bounds -2..4)',
-        () {
-      final pipeline = DataPointPipeline().rescale();
-      final input = points([(0.0, 0.0, -2.0), (1.0, 0.0, 1.0), (2.0, 0.0, 4.0)]);
-      final out = pipeline.build(input);
+      'given: intervals [0,-2], [0,1], [0,4] pipeline.rescale(), should: rescale both y and fy to [0,1] (bounds -2..4)',
+      () {
+        final pipeline = DataPointPipeline().rescale();
+        final input = points([(0.0, 0.0, -2.0), (1.0, 0.0, 1.0), (2.0, 0.0, 4.0)]);
+        final out = pipeline.build(input);
 
-      expect(out.length, equals(3));
-      // Bounds -2..4, span 6 → [0,1]: (v+2)/6
-      expect(out[0].y, closeTo(1 / 3.0, 1e-10));
-      expect(out[0].fy, equals(0.0));
-      expect(out[0].dy, closeTo(-1 / 3.0, 1e-10));
-      expect(out[1].y, closeTo(1 / 3.0, 1e-10));
-      expect(out[1].fy, closeTo(0.5, 1e-10));
-      expect(out[1].dy, closeTo(1 / 6.0, 1e-10));
-      expect(out[2].y, closeTo(1 / 3.0, 1e-10));
-      expect(out[2].fy, equals(1.0));
-      expect(out[2].dy, closeTo(2 / 3.0, 1e-10));
-    });
+        expect(out.length, equals(3));
+        // Bounds -2..4, span 6 → [0,1]: (v+2)/6
+        expect(out[0].y, closeTo(1 / 3.0, 1e-10));
+        expect(out[0].fy, equals(0.0));
+        expect(out[0].dy, closeTo(-1 / 3.0, 1e-10));
+        expect(out[1].y, closeTo(1 / 3.0, 1e-10));
+        expect(out[1].fy, closeTo(0.5, 1e-10));
+        expect(out[1].dy, closeTo(1 / 6.0, 1e-10));
+        expect(out[2].y, closeTo(1 / 3.0, 1e-10));
+        expect(out[2].fy, equals(1.0));
+        expect(out[2].dy, closeTo(2 / 3.0, 1e-10));
+      },
+    );
 
-    test(
-        'given: points [0,-2], [0,1] and points [0,1], [0,4] pipeline.rescale(), should: rescale both y and fy to [0,1] (bounds -2..4)',
-        () {
+    test('given: points [0,-2], [0,1] and points [0,1], [0,4] pipeline.rescale(), should: rescale both y and fy to [0,1] (bounds -2..4)', () {
       final pipeline = DataPointPipeline().rescale();
       final input1 = points([(0.0, 0.0, -2.0), (1.0, 0.0, 1.0)]);
       final input2 = points([(1.0, 0.0, 1.0), (2.0, 0.0, 4.0)]);
@@ -503,13 +497,8 @@ void main() {
 
     test('given: automatic z bounds and multiple inputs, should: share bounds across every input', () {
       final pipeline = DataPointPipeline().rescaleZ();
-      final outA = pipeline.build(const [
-        DataPoint(x: 0.0, dy: 0.0, z: 10.0),
-        DataPoint(x: 1.0, dy: 0.0, z: 20.0),
-      ]);
-      final outB = pipeline.build(const [
-        DataPoint(x: 2.0, dy: 0.0, z: 30.0),
-      ]);
+      final outA = pipeline.build(const [DataPoint(x: 0.0, dy: 0.0, z: 10.0), DataPoint(x: 1.0, dy: 0.0, z: 20.0)]);
+      final outB = pipeline.build(const [DataPoint(x: 2.0, dy: 0.0, z: 30.0)]);
 
       expect(outA.map((p) => p.z), orderedEquals([0.0, 0.5]));
       expect(outB.map((p) => p.z), orderedEquals([1.0]));
@@ -517,30 +506,21 @@ void main() {
 
     test('given: equal automatic z bounds, should: map every z to the target midpoint', () {
       final pipeline = DataPointPipeline().rescaleZ(targetMin: 2.0, targetMax: 6.0);
-      final out = pipeline.build(const [
-        DataPoint(x: 0.0, dy: 0.0, z: 4.0),
-        DataPoint(x: 1.0, dy: 0.0, z: 4.0),
-      ]);
+      final out = pipeline.build(const [DataPoint(x: 0.0, dy: 0.0, z: 4.0), DataPoint(x: 1.0, dy: 0.0, z: 4.0)]);
 
       expect(out.map((p) => p.z), orderedEquals([4.0, 4.0]));
     });
 
     test('given: explicit z bounds and clamp enabled, should: clamp values to the target range', () {
       final pipeline = DataPointPipeline().rescaleZ(currentMin: 0.0, currentMax: 10.0);
-      final out = pipeline.build(const [
-        DataPoint(x: 0.0, dy: 0.0, z: -5.0),
-        DataPoint(x: 1.0, dy: 0.0, z: 15.0),
-      ]);
+      final out = pipeline.build(const [DataPoint(x: 0.0, dy: 0.0, z: -5.0), DataPoint(x: 1.0, dy: 0.0, z: 15.0)]);
 
       expect(out.map((p) => p.z), orderedEquals([0.0, 1.0]));
     });
 
     test('given: explicit z bounds and clamp disabled, should: extrapolate outside the target range', () {
       final pipeline = DataPointPipeline().rescaleZ(currentMin: 0.0, currentMax: 10.0, clamp: false);
-      final out = pipeline.build(const [
-        DataPoint(x: 0.0, dy: 0.0, z: -5.0),
-        DataPoint(x: 1.0, dy: 0.0, z: 15.0),
-      ]);
+      final out = pipeline.build(const [DataPoint(x: 0.0, dy: 0.0, z: -5.0), DataPoint(x: 1.0, dy: 0.0, z: 15.0)]);
 
       expect(out.map((p) => p.z), orderedEquals([-0.5, 1.5]));
     });
@@ -572,12 +552,13 @@ void main() {
       final styles = out.map((p) => p.style! as CircleDataPointStyle).toList();
       expect(styles.map((s) => _resolve(s.radius)), orderedEquals([2.0, 6.0, 10.0]));
       expect(
-          styles.map((s) => s.color),
-          orderedEquals([
-            const Color(0xFF000000),
-            Color.lerp(const Color(0xFF000000), const Color(0xFFFFFFFF), 0.5),
-            const Color(0xFFFFFFFF)
-          ]));
+        styles.map((s) => s.color),
+        orderedEquals([
+          const Color(0xFF000000),
+          Color.lerp(const Color(0xFF000000), const Color(0xFFFFFFFF), 0.5),
+          const Color(0xFFFFFFFF),
+        ]),
+      );
       expect(out.map((p) => _resolve(p.extent!.left!)), orderedEquals([1.0, 3.0, 5.0]));
       expect(out.map((p) => _resolve(p.extent!.bottom!)), orderedEquals([4.0, 6.0, 8.0]));
     });
@@ -625,9 +606,7 @@ void main() {
   });
 
   group('Combination', () {
-    test(
-        'given: pipeline.stack().normalize() and two bars at same x, should: stack first then normalize dy only (y unchanged)',
-        () {
+    test('given: pipeline.stack().normalize() and two bars at same x, should: stack first then normalize dy only (y unchanged)', () {
       final pipeline = DataPointPipeline().stack().normalize(total: 1.0);
       final input = points([(1.0, 0.0, 6.0), (1.0, 0.0, 4.0)]);
       final out = pipeline.build(input);
@@ -672,9 +651,7 @@ void main() {
       expect(actualSumDy, closeTo(expectedSumDy, 1e-10));
     });
 
-    test(
-        'given: pipeline.normalize(total: 1.0).stack(spacing: 0.1) and four points at same x, should: normalize then stack with spacing',
-        () {
+    test('given: pipeline.normalize(total: 1.0).stack(spacing: 0.1) and four points at same x, should: normalize then stack with spacing', () {
       final pipeline = DataPointPipeline().normalize(total: 1.0).stack(spacing: 0.1);
       final input = points([(1.0, 0.0, 2.0), (1.0, 0.0, 3.0), (1.0, 0.0, 1.0), (1.0, 0.0, 4.0)]);
       final out = pipeline.build(input);
@@ -692,13 +669,15 @@ void main() {
       expect(actualSumDy, closeTo(expectedSumDy, 1e-10));
     });
 
-    test(
-        'given: pipeline.normalize(total, spacing, threshold, thresholdPoint).stack(spacing) and four points at same x, should: normalize then stack, threshold with spacing',
-        () {
+    test('given: pipeline.normalize(total, spacing, threshold, thresholdPoint).stack(spacing) and four points at same x, should: normalize then stack, threshold with spacing', () {
       final spacing = 0.1;
       final pipeline = DataPointPipeline()
           .normalize(
-              total: 1.0 + (spacing * 2), spacing: spacing, threshold: 0.01, thresholdPoint: DataPoint(x: 1.0, dy: 0.0))
+            total: 1.0 + (spacing * 2),
+            spacing: spacing,
+            threshold: 0.01,
+            thresholdPoint: DataPoint(x: 1.0, dy: 0.0),
+          )
           .stack(spacing: spacing);
       final input = points([(1.0, 0.0, 0.95), (1.0, 0.0, 3), (1.0, 0.0, 6.0), (1.0, 0.0, 0.05)]);
       final out = pipeline.build(input);
@@ -787,11 +766,7 @@ void main() {
 
     test('given: sort(x: true, y: false), should: sort by x asc then y desc', () {
       final pipeline = DataPointPipeline().sort(x: true, y: false);
-      final input = points([
-        (1.0, 2.0, 1.0),
-        (1.0, 1.0, 1.0),
-        (0.0, 0.0, 1.0),
-      ]);
+      final input = points([(1.0, 2.0, 1.0), (1.0, 1.0, 1.0), (0.0, 0.0, 1.0)]);
       final out = pipeline.build(input);
       expect(out[0].x, equals(0.0));
       expect(out[0].y, equals(0.0));

@@ -4,20 +4,21 @@ import 'dart:ui' as ui;
 import 'package:any_borders/any_borders.dart';
 import 'package:flutter/painting.dart' hide BoxBorder, BoxDecoration;
 import 'package:flutter_test/flutter_test.dart';
+
 // Exercise the example package from the root package test suite.
 // ignore: avoid_relative_lib_imports
 import '../example/lib/main.dart' as gallery;
 
 BoxDecoration wave(double depth, {double align = -1}) => BoxDecoration(
-      border: BoxBorder(
-        corners: const RoundedCorner(radius: 16),
-        sides: Side(width: 3, align: align, color: const Color(0xff000000)),
-        profiles: BoxBorderProfiles(
-          horizontal: WaveProfile(count: 7, depth: depth, startClearance: 16, endClearance: 16),
-          vertical: WaveProfile(count: 3, depth: depth, startClearance: 16, endClearance: 16),
-        ),
-      ),
-    );
+  border: BoxBorder(
+    corners: const RoundedCorner(radius: 16),
+    sides: Side(width: 3, align: align, color: const Color(0xff000000)),
+    profiles: BoxBorderProfiles(
+      horizontal: WaveProfile(count: 7, depth: depth, startClearance: 16, endClearance: 16),
+      vertical: WaveProfile(count: 3, depth: depth, startClearance: 16, endClearance: 16),
+    ),
+  ),
+);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -103,14 +104,10 @@ void main() {
   test('deep waves remain ordered and reflect for outset placement', () {
     for (final placement in [EdgePlacement.inset, EdgePlacement.outset]) {
       final d = BoxDecoration(
-          border: BoxBorder(
-        profiles: BoxBorderProfiles(
-            top: WaveProfile(
-          count: 4,
-          depth: 24,
-          placement: placement,
-        )),
-      ));
+        border: BoxBorder(
+          profiles: BoxBorderProfiles(top: WaveProfile(count: 4, depth: 24, placement: placement)),
+        ),
+      );
       final c = d.buildContour(const Size(80, 100), null);
       expect(c.clipPath.getBounds(), Rect.fromLTRB(0, placement == EdgePlacement.inset ? 0 : -24, 80, 100));
       for (final corner in c.shapeCorners.where((c) => c.frame.parallel)) {
@@ -127,11 +124,7 @@ void main() {
 
   test('wave validation, collapse and value semantics', () {
     for (final p in [
-      const WaveProfile(
-        count: 2,
-        depth: 5,
-        placement: EdgePlacement.center,
-      ),
+      const WaveProfile(count: 2, depth: 5, placement: EdgePlacement.center),
       const WaveProfile(count: 0, depth: 5),
       const WaveProfile(count: 2, depth: -1),
       const WaveProfile(count: 2, depth: double.nan),
@@ -144,11 +137,9 @@ void main() {
     expect(WaveProfile(count: 2, depth: 5), const WaveProfile(count: 2, depth: 5));
     expect(const WaveProfile(count: 2, depth: 5), isNot(const WaveProfile(count: 2, depth: 6)));
     expect(
-        const WaveProfile(
-          count: 2,
-          depth: 5,
-        ),
-        isNot(const ZigZagProfile(count: 2, depth: 5, corners: RoundedCorner.infinity())));
+      const WaveProfile(count: 2, depth: 5),
+      isNot(const ZigZagProfile(count: 2, depth: 5, corners: RoundedCorner.infinity())),
+    );
   });
 
   test('bounded wave shadow example paints the actual contour', () async {
@@ -159,8 +150,11 @@ void main() {
     for (var col = 0; col < 3; col++) {
       final d = tween.lerp(col / 2);
       final painter = d.createBoxPainter();
-      painter.paint(canvas, Offset(30 + col * 250.0, 40),
-          const ImageConfiguration(size: Size(200, 100), textDirection: TextDirection.ltr));
+      painter.paint(
+        canvas,
+        Offset(30 + col * 250.0, 40),
+        const ImageConfiguration(size: Size(200, 100), textDirection: TextDirection.ltr),
+      );
       painter.dispose();
       final contour = d.buildContour(const Size(200, 100), TextDirection.ltr);
       expect(contour.shadowPath.getBounds(), const Rect.fromLTWH(0, 0, 200, 100));

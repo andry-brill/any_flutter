@@ -17,9 +17,11 @@ screenshots:
   - description: Monthly spending by category, with group totals and each category’s share of $4,020
     path: screenshots/overview.png
 
+resolution: workspace
+
 environment:
-  sdk: '>=3.13.0 <4.0.0'
-  flutter: '>=3.47.0'
+  sdk: '>=3.13.7 <4.0.0'
+  flutter: '>=3.47.9'
 
 dependencies:
   flutter:

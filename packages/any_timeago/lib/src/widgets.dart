@@ -9,16 +9,10 @@ import 'scheduler.dart';
 import 'time_ago_step.dart';
 import 'time_ago_update.dart';
 
-typedef TimeAgoWidgetBuilder = Widget Function(
-  BuildContext context,
-  String value,
-);
+typedef TimeAgoWidgetBuilder = Widget Function(BuildContext context, String value);
 
 typedef TimeAgoResultResolver = TimeAgoResult Function(BuildContext context);
-typedef TimeAgoResultBuilder = Widget Function(
-  BuildContext context,
-  TimeAgoResult result,
-);
+typedef TimeAgoResultBuilder = Widget Function(BuildContext context, TimeAgoResult result);
 
 /// Evaluates a time-ago result and rebuilds at its requested update times.
 ///
@@ -26,11 +20,7 @@ typedef TimeAgoResultBuilder = Widget Function(
 /// provider, the renderer owns a scheduler for its own subscription. A
 /// [TimeAgoUpdateNever] result disconnects the active subscription.
 class TimeAgoRenderer extends StatefulWidget {
-  const TimeAgoRenderer({
-    super.key,
-    required this.timeAgo,
-    required this.builder,
-  });
+  const TimeAgoRenderer({super.key, required this.timeAgo, required this.builder});
 
   /// Produces the current result whenever the renderer is evaluated.
   final TimeAgoResultResolver timeAgo;
@@ -121,9 +111,9 @@ class TimeAgoBuilder extends StatelessWidget {
     this.cutoffStep,
     this.fallbackFunctions,
     required this.builder,
-  })  : time = null,
-        to = null,
-        autoUpdate = false;
+  }) : time = null,
+       to = null,
+       autoUpdate = false;
 
   final DateTime? time;
   final DateTime? to;
@@ -152,9 +142,7 @@ class TimeAgoBuilder extends StatelessWidget {
     if (locale == null && TimeAgoProvider.maybeOf(context) == null) {
       throw FlutterError.fromParts(<DiagnosticsNode>[
         ErrorSummary('TimeAgoBuilder has no locale.'),
-        ErrorDescription(
-          'Pass locale explicitly or add TimeAgoProvider above the widget.',
-        ),
+        ErrorDescription('Pass locale explicitly or add TimeAgoProvider above the widget.'),
       ]);
     }
     final canUpdate = duration == null && autoUpdate && to == null;
@@ -236,12 +224,7 @@ TimeAgoResult _withoutUpdates(TimeAgoResult result) {
   if (result.nextUpdate is TimeAgoUpdateNever) {
     return result;
   }
-  return TimeAgoResult(
-    result.text,
-    const TimeAgoUpdate.never(),
-    result.values,
-    nextCutoff: result.nextCutoff,
-  );
+  return TimeAgoResult(result.text, const TimeAgoUpdate.never(), result.values, nextCutoff: result.nextCutoff);
 }
 
 /// A [Text] widget backed by [TimeAgoBuilder].
@@ -286,9 +269,9 @@ class TimeAgoText extends StatelessWidget {
     this.softWrap,
     this.overflow,
     this.maxLines,
-  })  : time = null,
-        to = null,
-        autoUpdate = false;
+  }) : time = null,
+       to = null,
+       autoUpdate = false;
 
   final DateTime? time;
   final DateTime? to;
@@ -319,14 +302,14 @@ class TimeAgoText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget builder(BuildContext context, String value) => Text(
-          value,
-          style: style,
-          textAlign: textAlign,
-          textDirection: textDirection,
-          softWrap: softWrap,
-          overflow: overflow,
-          maxLines: maxLines,
-        );
+      value,
+      style: style,
+      textAlign: textAlign,
+      textDirection: textDirection,
+      softWrap: softWrap,
+      overflow: overflow,
+      maxLines: maxLines,
+    );
     if (duration case final duration?) {
       return TimeAgoBuilder.duration(
         duration: duration,

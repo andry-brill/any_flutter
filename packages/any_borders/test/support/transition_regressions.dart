@@ -1,4 +1,5 @@
 import 'dart:ui' as ui;
+
 import 'package:any_borders/any_borders.dart';
 import 'package:flutter/painting.dart' hide BoxBorder, BoxDecoration;
 
@@ -7,15 +8,19 @@ Future<int> checkTransitionRegressions() async {
   const size = Size(200, 100), origin = Offset(40, 20);
   const color = Color(0x80123456);
   const begin = BoxDecoration(
-      border: BoxBorder(
-          vertical: Side(width: 30, align: 1, color: color),
-          outerCorners: RoundedCorner(radius: 30),
-          innerCorners: RoundedCorner(radius: 30)));
+    border: BoxBorder(
+      vertical: Side(width: 30, align: 1, color: color),
+      outerCorners: RoundedCorner(radius: 30),
+      innerCorners: RoundedCorner(radius: 30),
+    ),
+  );
   const end = BoxDecoration(
-      border: BoxBorder(
-          vertical: Side(width: 10, align: 1, color: color),
-          corners: RoundedCorner(radius: 20),
-          innerCorners: RoundedCorner(radius: 20)));
+    border: BoxBorder(
+      vertical: Side(width: 10, align: 1, color: color),
+      corners: RoundedCorner(radius: 20),
+      innerCorners: RoundedCorner(radius: 20),
+    ),
+  );
   final tween = DecorationTween(begin: begin, end: end);
   var checks = 0;
   for (final dpr in [1, 2, 3]) {
@@ -31,8 +36,12 @@ Future<int> checkTransitionRegressions() async {
       final bytes = (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!;
       final width = 30 - 20 * t, radius = 30 - 10 * t;
       final outer = Path()
-        ..addRRect(RRect.fromRectAndRadius(
-            Rect.fromLTRB(-width, 0, 200 + width, 100).shift(origin), Radius.elliptical(30, radius)));
+        ..addRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromLTRB(-width, 0, 200 + width, 100).shift(origin),
+            Radius.elliptical(30, radius),
+          ),
+        );
       final inner = Path()
         ..addRRect(RRect.fromRectAndRadius((Offset.zero & size).shift(origin), Radius.circular(radius)));
       bool inside(Offset p) => outer.contains(p) && !inner.contains(p);
@@ -42,15 +51,21 @@ Future<int> checkTransitionRegressions() async {
           for (var x = 3; x < 277; x += 3) {
             final center = Offset(x + .5, y + .5);
             final expected = inside(center);
-            if ([const Offset(-1.5, -1.5), const Offset(1.5, -1.5), const Offset(-1.5, 1.5), const Offset(1.5, 1.5)]
-                .any((delta) => inside(center + delta) != expected)) {
+            if ([
+              const Offset(-1.5, -1.5),
+              const Offset(1.5, -1.5),
+              const Offset(-1.5, 1.5),
+              const Offset(1.5, 1.5),
+            ].any((delta) => inside(center + delta) != expected)) {
               continue;
             }
             final i = ((center.dy * dpr).floor() * image.width + (center.dx * dpr).floor()) * 4;
             final alpha = bytes.getUint8(i + 3);
             if ((alpha - (expected ? 128 : 0)).abs() > 1) {
-              throw StateError('Transition t=$t DPR=$dpr at $center: '
-                  'alpha=$alpha, expected ${expected ? 128 : 0}');
+              throw StateError(
+                'Transition t=$t DPR=$dpr at $center: '
+                'alpha=$alpha, expected ${expected ? 128 : 0}',
+              );
             }
             checks++;
           }

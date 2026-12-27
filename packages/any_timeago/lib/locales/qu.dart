@@ -3,12 +3,7 @@ import 'package:flutter/widgets.dart';
 
 const LocaleConfig locale = LocaleConfig(
   locale: Locale.fromSubtags(languageCode: 'qu'),
-  formats: TimeAgoFormatSet(
-    long: _long,
-    short: _short,
-    narrow: _narrow,
-    mini: null,
-  ),
+  formats: TimeAgoFormatSet(long: _long, short: _short, narrow: _narrow, mini: null),
   calendar: TimeAgoCalendarLabels(
     yesterday: 'qayna punchaw',
     today: 'kunan punchaw',
@@ -16,11 +11,7 @@ const LocaleConfig locale = LocaleConfig(
     dateTime: '{1} {0}',
     relativeDateTime: '{0} {1}',
   ),
-  now: TimeAgoNowLabels(
-    past: '1 qipa segundu',
-    current: 'now',
-    future: '1 segundupi',
-  ),
+  now: TimeAgoNowLabels(past: '1 qipa segundu', current: 'now', future: '1 segundupi'),
   functions: IntlTimeAgoLocaleFunctions(_localeName),
 );
 
@@ -35,7 +26,10 @@ const _long = TimeAgoFormatLabels(
     week: TimeAgoRelativeUnitLabels.same(current: 'kunan semana', past: '{0} qipa semana', future: '{0} semanapi'),
     month: TimeAgoRelativeUnitLabels.same(current: 'kunan killa', past: '{0} qipa killa', future: '{0} killapi'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'kunan kimsa killa', past: '{0} qipa kimsa killa', future: '{0} kimsa killapi'),
+      current: 'kunan kimsa killa',
+      past: '{0} qipa kimsa killa',
+      future: '{0} kimsa killapi',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'kunan wata', past: '-{0} y', future: '+{0} y'),
   ),
   units: TimeAgoUnitLabels(
@@ -48,16 +42,8 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} qipa kimsa killa'),
     year: TimeAgoPluralLabels.same('{0} y'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '-{0}',
-    future: '+{0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '-{0}', future: '+{0}'),
 );
 
 const _short = TimeAgoFormatLabels(
@@ -69,7 +55,10 @@ const _short = TimeAgoFormatLabels(
     week: TimeAgoRelativeUnitLabels.same(current: 'kunan semana', past: '{0} qipa semana', future: '{0} semanapi'),
     month: TimeAgoRelativeUnitLabels.same(current: 'kunan killa', past: '{0} qipa killa', future: '{0} killapi'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'kunan kimsa killa', past: '{0} qipa kimsa killa', future: '{0} kimsa killapi'),
+      current: 'kunan kimsa killa',
+      past: '{0} qipa kimsa killa',
+      future: '{0} kimsa killapi',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'kunan wata', past: '{0} qipa watapi', future: '{0} watapi'),
   ),
   units: TimeAgoUnitLabels(
@@ -82,16 +71,8 @@ const _short = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} qipa kimsa killa'),
     year: TimeAgoPluralLabels.same('{0} qipa watapi'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0}',
-    future: '{0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0}', future: '{0}'),
 );
 
 const _narrow = TimeAgoFormatLabels(
@@ -103,7 +84,10 @@ const _narrow = TimeAgoFormatLabels(
     week: TimeAgoRelativeUnitLabels.same(current: 'kunan semana', past: '{0} qipa semana', future: '{0} semanapi'),
     month: TimeAgoRelativeUnitLabels.same(current: 'kunan killa', past: '{0} qipa killa', future: '{0} killapi'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'kunan kimsa killa', past: '{0} qipa kimsa killa', future: '{0} kimsa killapi'),
+      current: 'kunan kimsa killa',
+      past: '{0} qipa kimsa killa',
+      future: '{0} kimsa killapi',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'kunan wata', past: '{0} ñawpaq watapi', future: '{0} hamuq watapi'),
   ),
   units: TimeAgoUnitLabels(
@@ -116,14 +100,6 @@ const _narrow = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} qipa kimsa killa'),
     year: TimeAgoPluralLabels.same('{0} ñawpaq watapi'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0}',
-    future: '{0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0}', future: '{0}'),
 );

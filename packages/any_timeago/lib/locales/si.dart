@@ -3,11 +3,7 @@ import 'package:flutter/widgets.dart';
 
 const LocaleConfig locale = LocaleConfig(
   locale: Locale.fromSubtags(languageCode: 'si'),
-  formats: TimeAgoFormatSet(
-    long: _long,
-    short: _short,
-    mini: null,
-  ),
+  formats: TimeAgoFormatSet(long: _long, short: _short, mini: null),
   calendar: TimeAgoCalendarLabels(
     yesterday: 'ඊයේ',
     today: 'අද',
@@ -15,11 +11,7 @@ const LocaleConfig locale = LocaleConfig(
     dateTime: '{1} දින {0}',
     relativeDateTime: '{1} දින {0}',
   ),
-  now: TimeAgoNowLabels(
-    past: 'තත්පර 1කට පෙර',
-    current: 'දැන්',
-    future: 'තත්පර 1කින්',
-  ),
+  now: TimeAgoNowLabels(past: 'තත්පර 1කට පෙර', current: 'දැන්', future: 'තත්පර 1කින්'),
   functions: IntlTimeAgoLocaleFunctions(_localeName),
 );
 
@@ -29,7 +21,10 @@ const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels.same(current: 'දැන්', past: 'තත්පර {0}කට පෙර', future: 'තත්පර {0}කින්'),
     minute: TimeAgoRelativeUnitLabels.same(
-        current: 'මෙම මිනිත්තුව', past: 'මිනිත්තු {0}කට පෙර', future: 'මිනිත්තු {0}කින්'),
+      current: 'මෙම මිනිත්තුව',
+      past: 'මිනිත්තු {0}කට පෙර',
+      future: 'මිනිත්තු {0}කින්',
+    ),
     hour: TimeAgoRelativeUnitLabels.same(current: 'මෙම පැය', past: 'පැය {0}කට පෙර', future: 'පැය {0}කින්'),
     day: TimeAgoRelativeUnitLabels.same(current: 'අද', past: 'දින {0}කට පෙර', future: 'දින {0}න්'),
     week: TimeAgoRelativeUnitLabels.same(current: 'මෙම සතිය', past: 'සති {0}කට පෙර', future: 'සති {0}කින්'),
@@ -47,23 +42,18 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0}ක'),
     year: TimeAgoPluralLabels.same('{0}ක'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: 'තත්පර {0}ට පෙර',
-    future: 'තත්පර {0}ින්',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: 'තත්පර {0}ට පෙර', future: 'තත්පර {0}ින්'),
 );
 
 const _short = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels.same(current: 'දැන්', past: 'තත්පර {0}කට පෙර', future: 'තත්පර {0}කින්'),
     minute: TimeAgoRelativeUnitLabels.same(
-        current: 'මෙම මිනිත්තුව', past: 'මිනිත්තු {0}කට පෙර', future: 'මිනිත්තු {0}කින්'),
+      current: 'මෙම මිනිත්තුව',
+      past: 'මිනිත්තු {0}කට පෙර',
+      future: 'මිනිත්තු {0}කින්',
+    ),
     hour: TimeAgoRelativeUnitLabels.same(current: 'මෙම පැය', past: 'පැය {0}කට පෙර', future: 'පැය {0}කින්'),
     day: TimeAgoRelativeUnitLabels.same(current: 'අද', past: 'දින {0}කට පෙර', future: 'දින {0}න්'),
     week: TimeAgoRelativeUnitLabels.same(current: 'මෙම සති.', past: 'සති {0}කට පෙර', future: 'සති {0}කින්'),
@@ -81,14 +71,6 @@ const _short = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0}ක'),
     year: TimeAgoPluralLabels.same('{0}ක'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: 'තත්පර {0}ට පෙර',
-    future: 'තත්පර {0}ින්',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: 'තත්පර {0}ට පෙර', future: 'තත්පර {0}ින්'),
 );

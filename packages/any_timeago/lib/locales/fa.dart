@@ -3,12 +3,7 @@ import 'package:flutter/widgets.dart';
 
 const LocaleConfig locale = LocaleConfig(
   locale: Locale.fromSubtags(languageCode: 'fa'),
-  formats: TimeAgoFormatSet(
-    long: _long,
-    short: _short,
-    narrow: _narrow,
-    mini: null,
-  ),
+  formats: TimeAgoFormatSet(long: _long, short: _short, narrow: _narrow, mini: null),
   calendar: TimeAgoCalendarLabels(
     yesterday: 'دیروز',
     today: 'امروز',
@@ -16,11 +11,7 @@ const LocaleConfig locale = LocaleConfig(
     dateTime: '{1} ساعت {0}',
     relativeDateTime: '{1}، ساعت {0}',
   ),
-  now: TimeAgoNowLabels(
-    past: '1 ثانیه پیش',
-    current: 'اکنون',
-    future: '1 ثانیه بعد',
-  ),
+  now: TimeAgoNowLabels(past: '1 ثانیه پیش', current: 'اکنون', future: '1 ثانیه بعد'),
   functions: IntlTimeAgoLocaleFunctions(_localeName),
 );
 
@@ -34,8 +25,11 @@ const _long = TimeAgoFormatLabels(
     day: TimeAgoRelativeUnitLabels.same(current: 'امروز', past: '{0} روز پیش', future: '{0} روز دیگر'),
     week: TimeAgoRelativeUnitLabels.same(current: 'این هفته', past: '{0} هفته پیش', future: '{0} هفته بعد'),
     month: TimeAgoRelativeUnitLabels.same(current: 'این ماه', past: '{0} ماه پیش', future: '{0} ماه بعد'),
-    quarter:
-        TimeAgoRelativeUnitLabels.same(current: 'سه‌ماههٔ کنونی', past: '{0} سه‌ماههٔ پیش', future: '{0} سه‌ماههٔ بعد'),
+    quarter: TimeAgoRelativeUnitLabels.same(
+      current: 'سه‌ماههٔ کنونی',
+      past: '{0} سه‌ماههٔ پیش',
+      future: '{0} سه‌ماههٔ بعد',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'امسال', past: '{0} سال پیش', future: '{0} سال بعد'),
   ),
   units: TimeAgoUnitLabels(
@@ -48,16 +42,8 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} سه‌ماههٔ'),
     year: TimeAgoPluralLabels.same('{0} سال'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} پیش',
-    future: '{0} بعد',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} پیش', future: '{0} بعد'),
 );
 
 const _shortNarrowUnits = TimeAgoUnitLabels(
@@ -79,21 +65,16 @@ const _short = TimeAgoFormatLabels(
     day: TimeAgoRelativeUnitLabels.same(current: 'امروز', past: '{0} روز پیش', future: '{0} روز دیگر'),
     week: TimeAgoRelativeUnitLabels.same(current: 'این هفته', past: '{0} هفته پیش', future: '{0} هفته بعد'),
     month: TimeAgoRelativeUnitLabels.same(current: 'این ماه', past: '{0} ماه پیش', future: '{0} ماه بعد'),
-    quarter:
-        TimeAgoRelativeUnitLabels.same(current: 'سه‌ماههٔ کنونی', past: '{0} سه‌ماههٔ پیش', future: '{0} سه‌ماههٔ بعد'),
+    quarter: TimeAgoRelativeUnitLabels.same(
+      current: 'سه‌ماههٔ کنونی',
+      past: '{0} سه‌ماههٔ پیش',
+      future: '{0} سه‌ماههٔ بعد',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'امسال', past: '{0} سال پیش', future: '{0} سال بعد'),
   ),
   units: _shortNarrowUnits,
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} پیش',
-    future: '{0} بعد',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} پیش', future: '{0} بعد'),
 );
 
 const _narrow = TimeAgoFormatLabels(
@@ -104,19 +85,14 @@ const _narrow = TimeAgoFormatLabels(
     day: TimeAgoRelativeUnitLabels.same(current: 'امروز', past: '{0} روز پیش', future: '{0} روز بعد'),
     week: TimeAgoRelativeUnitLabels.same(current: 'این هفته', past: '{0} هفته پیش', future: '{0} هفته بعد'),
     month: TimeAgoRelativeUnitLabels.same(current: 'این ماه', past: '{0} ماه پیش', future: '{0} ماه بعد'),
-    quarter:
-        TimeAgoRelativeUnitLabels.same(current: 'سه‌ماههٔ کنونی', past: '{0} سه‌ماههٔ پیش', future: '{0} سه‌ماههٔ بعد'),
+    quarter: TimeAgoRelativeUnitLabels.same(
+      current: 'سه‌ماههٔ کنونی',
+      past: '{0} سه‌ماههٔ پیش',
+      future: '{0} سه‌ماههٔ بعد',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'امسال', past: '{0} سال پیش', future: '{0} سال بعد'),
   ),
   units: _shortNarrowUnits,
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} پیش',
-    future: '{0} بعد',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} پیش', future: '{0} بعد'),
 );

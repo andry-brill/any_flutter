@@ -51,14 +51,28 @@ class TabDecoration extends Decoration {
   BoxBorder get border => super.border as BoxBorder;
 
   @override
-  Rect adjustBounds(Rect layoutBounds, TextDirection? textDirection, covariant BoxBorder border, double offset,
-          List<double> sideOffsets) =>
-      Utils.displaceBox(layoutBounds, offset,
-          top: sideOffsets[0], right: sideOffsets[1], bottom: sideOffsets[2], left: sideOffsets[3]);
+  Rect adjustBounds(
+    Rect layoutBounds,
+    TextDirection? textDirection,
+    covariant BoxBorder border,
+    double offset,
+    List<double> sideOffsets,
+  ) => Utils.displaceBox(
+    layoutBounds,
+    offset,
+    top: sideOffsets[0],
+    right: sideOffsets[1],
+    bottom: sideOffsets[2],
+    left: sideOffsets[3],
+  );
 
   @override
   List<Point> buildPoints(
-      Rect bounds, TextDirection? textDirection, covariant BoxBorder border, List<double> sideOffsets) {
+    Rect bounds,
+    TextDirection? textDirection,
+    covariant BoxBorder border,
+    List<double> sideOffsets,
+  ) {
     final resolved = border.resolvedSides;
     final sides = [
       for (var i = 0; i < resolved.length; i++)
@@ -69,11 +83,7 @@ class TabDecoration extends Decoration {
     final bottomLeftCorner = border.bottomLeft ?? border.corners;
     final bottomRightCorner = border.bottomRight ?? border.corners;
 
-    final (leftOffset, rightOffset) = _offsets(
-      bounds.width,
-      bottomLeftCorner,
-      bottomRightCorner,
-    );
+    final (leftOffset, rightOffset) = _offsets(bounds.width, bottomLeftCorner, bottomRightCorner);
 
     final double firstX;
     final double leftX;
@@ -151,11 +161,7 @@ class TabDecoration extends Decoration {
     ];
   }
 
-  (double, double) _offsets(
-    double width,
-    Corner bottomLeft,
-    Corner bottomRight,
-  ) {
+  (double, double) _offsets(double width, Corner bottomLeft, Corner bottomRight) {
     // Inset feet and the body share one width. Reserve half for the body
     // so even two infinite corners leave a nonzero top edge.
     final budget = offsetOutward ? width : width / 2;

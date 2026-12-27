@@ -3,12 +3,7 @@ import 'package:flutter/widgets.dart';
 
 const LocaleConfig locale = LocaleConfig(
   locale: Locale.fromSubtags(languageCode: 'uk'),
-  formats: TimeAgoFormatSet(
-    long: _long,
-    short: _short,
-    narrow: _narrow,
-    mini: null,
-  ),
+  formats: TimeAgoFormatSet(long: _long, short: _short, narrow: _narrow, mini: null),
   calendar: TimeAgoCalendarLabels(
     yesterday: 'учора',
     today: 'сьогодні',
@@ -16,11 +11,7 @@ const LocaleConfig locale = LocaleConfig(
     dateTime: '{1} о {0}',
     relativeDateTime: '{1} о {0}',
   ),
-  now: TimeAgoNowLabels(
-    past: '1 секунду тому',
-    current: 'зараз',
-    future: 'через 1 секунду',
-  ),
+  now: TimeAgoNowLabels(past: '1 секунду тому', current: 'зараз', future: 'через 1 секунду'),
   functions: IntlTimeAgoLocaleFunctions(_localeName),
 );
 
@@ -29,50 +20,95 @@ const _localeName = 'uk';
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels(
-        current: 'зараз',
-        past: TimeAgoPluralLabels(one: '{0} секунду тому', many: '{0} секунд тому', other: '{0} секунди тому'),
-        future: TimeAgoPluralLabels(one: 'через {0} секунду', many: 'через {0} секунд', other: 'через {0} секунди')),
+      current: 'зараз',
+      past: TimeAgoPluralLabels(one: '{0} секунду тому', many: '{0} секунд тому', other: '{0} секунди тому'),
+      future: TimeAgoPluralLabels(one: 'через {0} секунду', many: 'через {0} секунд', other: 'через {0} секунди'),
+    ),
     minute: TimeAgoRelativeUnitLabels(
-        current: 'цієї хвилини',
-        past: TimeAgoPluralLabels(one: '{0} хвилину тому', many: '{0} хвилин тому', other: '{0} хвилини тому'),
-        future: TimeAgoPluralLabels(one: 'через {0} хвилину', many: 'через {0} хвилин', other: 'через {0} хвилини')),
+      current: 'цієї хвилини',
+      past: TimeAgoPluralLabels(one: '{0} хвилину тому', many: '{0} хвилин тому', other: '{0} хвилини тому'),
+      future: TimeAgoPluralLabels(one: 'через {0} хвилину', many: 'через {0} хвилин', other: 'через {0} хвилини'),
+    ),
     hour: TimeAgoRelativeUnitLabels(
-        current: 'цієї години',
-        past: TimeAgoPluralLabels(one: '{0} годину тому', many: '{0} годин тому', other: '{0} години тому'),
-        future: TimeAgoPluralLabels(one: 'через {0} годину', many: 'через {0} годин', other: 'через {0} години')),
+      current: 'цієї години',
+      past: TimeAgoPluralLabels(one: '{0} годину тому', many: '{0} годин тому', other: '{0} години тому'),
+      future: TimeAgoPluralLabels(one: 'через {0} годину', many: 'через {0} годин', other: 'через {0} години'),
+    ),
     day: TimeAgoRelativeUnitLabels(
-        current: 'сьогодні',
-        past: TimeAgoPluralLabels(
-            one: '{0} день тому', few: '{0} дні тому', many: '{0} днів тому', other: '{0} дня тому'),
-        future: TimeAgoPluralLabels(
-            one: 'через {0} день', few: 'через {0} дні', many: 'через {0} днів', other: 'через {0} дня')),
+      current: 'сьогодні',
+      past: TimeAgoPluralLabels(
+        one: '{0} день тому',
+        few: '{0} дні тому',
+        many: '{0} днів тому',
+        other: '{0} дня тому',
+      ),
+      future: TimeAgoPluralLabels(
+        one: 'через {0} день',
+        few: 'через {0} дні',
+        many: 'через {0} днів',
+        other: 'через {0} дня',
+      ),
+    ),
     week: TimeAgoRelativeUnitLabels(
-        current: 'цього тижня',
-        past: TimeAgoPluralLabels(
-            one: '{0} тиждень тому', few: '{0} тижні тому', many: '{0} тижнів тому', other: '{0} тижня тому'),
-        future: TimeAgoPluralLabels(
-            one: 'через {0} тиждень', few: 'через {0} тижні', many: 'через {0} тижнів', other: 'через {0} тижня')),
+      current: 'цього тижня',
+      past: TimeAgoPluralLabels(
+        one: '{0} тиждень тому',
+        few: '{0} тижні тому',
+        many: '{0} тижнів тому',
+        other: '{0} тижня тому',
+      ),
+      future: TimeAgoPluralLabels(
+        one: 'через {0} тиждень',
+        few: 'через {0} тижні',
+        many: 'через {0} тижнів',
+        other: 'через {0} тижня',
+      ),
+    ),
     month: TimeAgoRelativeUnitLabels(
-        current: 'цього місяця',
-        past: TimeAgoPluralLabels(
-            one: '{0} місяць тому', few: '{0} місяці тому', many: '{0} місяців тому', other: '{0} місяця тому'),
-        future: TimeAgoPluralLabels(
-            one: 'через {0} місяць', few: 'через {0} місяці', many: 'через {0} місяців', other: 'через {0} місяця')),
+      current: 'цього місяця',
+      past: TimeAgoPluralLabels(
+        one: '{0} місяць тому',
+        few: '{0} місяці тому',
+        many: '{0} місяців тому',
+        other: '{0} місяця тому',
+      ),
+      future: TimeAgoPluralLabels(
+        one: 'через {0} місяць',
+        few: 'через {0} місяці',
+        many: 'через {0} місяців',
+        other: 'через {0} місяця',
+      ),
+    ),
     quarter: TimeAgoRelativeUnitLabels(
-        current: 'цього кварталу',
-        past: TimeAgoPluralLabels(
-            one: '{0} квартал тому', few: '{0} квартали тому', many: '{0} кварталів тому', other: '{0} кварталу тому'),
-        future: TimeAgoPluralLabels(
-            one: 'через {0} квартал',
-            few: 'через {0} квартали',
-            many: 'через {0} кварталів',
-            other: 'через {0} кварталу')),
+      current: 'цього кварталу',
+      past: TimeAgoPluralLabels(
+        one: '{0} квартал тому',
+        few: '{0} квартали тому',
+        many: '{0} кварталів тому',
+        other: '{0} кварталу тому',
+      ),
+      future: TimeAgoPluralLabels(
+        one: 'через {0} квартал',
+        few: 'через {0} квартали',
+        many: 'через {0} кварталів',
+        other: 'через {0} кварталу',
+      ),
+    ),
     year: TimeAgoRelativeUnitLabels(
-        current: 'цього року',
-        past: TimeAgoPluralLabels(
-            one: '{0} рік тому', few: '{0} роки тому', many: '{0} років тому', other: '{0} року тому'),
-        future: TimeAgoPluralLabels(
-            one: 'через {0} рік', few: 'через {0} роки', many: 'через {0} років', other: 'через {0} року')),
+      current: 'цього року',
+      past: TimeAgoPluralLabels(
+        one: '{0} рік тому',
+        few: '{0} роки тому',
+        many: '{0} років тому',
+        other: '{0} року тому',
+      ),
+      future: TimeAgoPluralLabels(
+        one: 'через {0} рік',
+        few: 'через {0} роки',
+        many: 'через {0} років',
+        other: 'через {0} року',
+      ),
+    ),
   ),
   units: TimeAgoUnitLabels(
     second: TimeAgoPluralLabels(one: '{0} секунду', many: '{0} секунд', other: '{0} секунди'),
@@ -84,16 +120,8 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels(one: '{0} квартал', few: '{0} квартали', many: '{0} кварталів', other: '{0} кварталу'),
     year: TimeAgoPluralLabels(one: '{0} рік', few: '{0} роки', many: '{0} років', other: '{0} року'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} тому',
-    future: 'через {0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} тому', future: 'через {0}'),
 );
 
 const _shortNarrowUnits = TimeAgoUnitLabels(
@@ -119,16 +147,8 @@ const _short = TimeAgoFormatLabels(
     year: TimeAgoRelativeUnitLabels.same(current: 'цьогоріч', past: '{0} р. тому', future: 'через {0} р.'),
   ),
   units: _shortNarrowUnits,
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} тому',
-    future: 'через {0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} тому', future: 'через {0}'),
 );
 
 const _narrow = TimeAgoFormatLabels(
@@ -143,14 +163,6 @@ const _narrow = TimeAgoFormatLabels(
     year: TimeAgoRelativeUnitLabels.same(current: 'цього року', past: '{0} р. тому', future: 'за {0} р.'),
   ),
   units: _shortNarrowUnits,
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} тому',
-    future: 'за {0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} тому', future: 'за {0}'),
 );

@@ -23,12 +23,7 @@ class ThicknessOverride extends ADataPointData<ThicknessOverride> implements ITh
   @override
   final Color? color;
 
-  const ThicknessOverride({
-    this.size,
-    this.gradient,
-    this.align,
-    this.color,
-  });
+  const ThicknessOverride({this.size, this.gradient, this.align, this.color});
 
   @override
   ThicknessOverride lerp(ThicknessOverride next, double t) {
@@ -68,17 +63,11 @@ class ThicknessData implements ILerpTo<ThicknessData> {
     this.align = alignCenter,
   });
 
-  const ThicknessData.inside({
-    required this.size,
-    this.color = const Color(0xFF000000),
-    this.gradient,
-  }) : this.align = alignInside;
+  const ThicknessData.inside({required this.size, this.color = const Color(0xFF000000), this.gradient})
+    : this.align = alignInside;
 
-  const ThicknessData.outside({
-    required this.size,
-    this.color = const Color(0xFF000000),
-    this.gradient,
-  }) : this.align = alignOutside;
+  const ThicknessData.outside({required this.size, this.color = const Color(0xFF000000), this.gradient})
+    : this.align = alignOutside;
 
   static const double alignInside = -1.0;
   static const double alignCenter = 0.0;

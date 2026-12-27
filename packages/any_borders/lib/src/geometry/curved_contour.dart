@@ -8,7 +8,7 @@ class _CurveBand {
   _CurveBand(this.fits, this.rails, this.folded);
 
   late final List<CornerSegment> outline = [
-    for (int i = 0; i < corners.length; i++) ...[...corners[i].segments, ...rails[i]._canonical]
+    for (int i = 0; i < corners.length; i++) ...[...corners[i].segments, ...rails[i]._canonical],
   ];
   // Line-only corners let the entire topology check stay on analytic
   // primitives, including a disk made from two semicircles.
@@ -18,7 +18,7 @@ class _CurveBand {
             for (final s in corners[i].segments)
               if (s.start != s.end) _Span.line(s.start, s.end),
             for (final s in rails[i]._parts) ...s.shortArcs,
-          ]
+          ],
         ]
       : null;
   late final bool crosses = native == null ? _segmentsCross(outline, .00025) : _nativeCross(native!);
@@ -48,7 +48,7 @@ SegmentChain _connect(SegmentChain rail, Offset start, Offset end) {
   return SegmentChain._([
     if ((rail.start - start).distance >= 1e-7) _Span.line(start, rail.start),
     ...rail._parts,
-    if ((rail.end - end).distance >= 1e-7) _Span.line(rail.end, end)
+    if ((rail.end - end).distance >= 1e-7) _Span.line(rail.end, end),
   ]);
 }
 
@@ -122,14 +122,17 @@ class _CurveAllocator {
     if (requested.any((s) => s is _LerpCorner)) {
       final a = resolve([for (final c in requested) c is _LerpCorner ? c.from : c]);
       final b = resolve([for (final c in requested) c is _LerpCorner ? c.to : c]);
-      return resolve(List.generate(count, (i) {
-        final c = requested[i];
-        return c is _LerpCorner ? Corner._lerpResolved(a.corners[i].source, b.corners[i].source, c.t) : c;
-      }));
+      return resolve(
+        List.generate(count, (i) {
+          final c = requested[i];
+          return c is _LerpCorner ? Corner._lerpResolved(a.corners[i].source, b.corners[i].source, c.t) : c;
+        }),
+      );
     }
     final settings = [for (final c in requested) c.copyWith(p: math.max(0, c.p), n: math.max(0, c.n))];
-    if (requested
-        .any((c) => c.p.isNaN || c.n.isNaN || c.p == double.negativeInfinity || c.n == double.negativeInfinity)) {
+    if (requested.any(
+      (c) => c.p.isNaN || c.n.isNaN || c.p == double.negativeInfinity || c.n == double.negativeInfinity,
+    )) {
       throw ArgumentError('Invalid curved corner dimensions.');
     }
     final fits = List<CornerFit?>.filled(count, null);
@@ -227,11 +230,12 @@ class _CurvedContour {
   int get count => source.length;
   int prev(int i) => (i - 1) % count;
   _CurvedContour(this.owner)
-      : source = owner._transition?._chains ??
-            List.generate(owner.count, (i) {
-              final a = owner._points[i], b = owner._points[owner._wrap(i + 1)];
-              return a.segment.resolve(a.point, b.point);
-            });
+    : source =
+          owner._transition?._chains ??
+          List.generate(owner.count, (i) {
+            final a = owner._points[i], b = owner._points[owner._wrap(i + 1)];
+            return a.segment.resolve(a.point, b.point);
+          });
 
   void prepare() {
     final o = owner, transition = o._transition;
@@ -246,10 +250,17 @@ class _CurvedContour {
         throw _UnfitCurve('A contour must enclose a nonzero area.');
       }
       o.sideLength = List.unmodifiable(source.map((s) => s.length));
-      o.frames = List.unmodifiable(List.generate(
+      o.frames = List.unmodifiable(
+        List.generate(
           count,
           (i) => CornerFrame._fromEdges(
-              source[i].start, source[prev(i)]._parts.last.tangent(1), source[i]._parts.first.t, area.sign)));
+            source[i].start,
+            source[prev(i)]._parts.last.tangent(1),
+            source[i]._parts.first.t,
+            area.sign,
+          ),
+        ),
+      );
       if (transition?.fixedPoints ?? false) {
         transition!._frames = o.frames;
         transition._lengths = o.sideLength;
@@ -262,7 +273,13 @@ class _CurvedContour {
       return;
     }
     final allocator = _CurveAllocator(
-        o.frames, source, List.filled(count, null), List.filled(count, null), List.filled(count, 0.0), false);
+      o.frames,
+      source,
+      List.filled(count, null),
+      List.filled(count, null),
+      List.filled(count, 0.0),
+      false,
+    );
     var band = allocator.resolve([for (final p in o._points) p.shape]);
     if (band.crosses || band.folded) {
       final actual = [for (final c in band.corners) c.source];
@@ -298,7 +315,7 @@ class _CurvedContour {
     final s = source[i];
     if (s.isLine) {
       return SegmentChain._([
-        _Span.line(s.start + geometryLeft(s._tangent(0)) * start, s.end + geometryLeft(s._tangent(s.length)) * end)
+        _Span.line(s.start + geometryLeft(s._tangent(0)) * start, s.end + geometryLeft(s._tangent(s.length)) * end),
       ]);
     }
     final parts = <_Span>[];
@@ -313,13 +330,13 @@ class _CurvedContour {
       double value(double t) => j > 0
           ? t * t
           : j < s.pieceCount - 1
-              ? t * (2 - t)
-              : t;
+          ? t * (2 - t)
+          : t;
       double slope(double t) => j > 0
           ? 2 * t
           : j < s.pieceCount - 1
-              ? 2 - 2 * t
-              : 1;
+          ? 2 - 2 * t
+          : 1;
       Offset pos(double t) => p.at(t) + geometryLeft(p.tangent(t)) * (a + (b - a) * value(t));
       Offset vel(double t) =>
           p.tangent(t) * (p.length * (1 - p.k * (a + (b - a) * value(t)))) +
@@ -371,21 +388,31 @@ class _CurvedContour {
     }
     final reference = zero ? o.outerCorners : o.shapeCorners;
     final winding = o.frames.first.winding;
-    final change =
-        List.generate(count, (i) => !zero && o._straightVertices.contains(i) && offsets[prev(i)] != offsets[i]);
+    final change = List.generate(
+      count,
+      (i) => !zero && o._straightVertices.contains(i) && offsets[prev(i)] != offsets[i],
+    );
     final rails = <SegmentChain>[];
     var folded = false;
     for (int i = 0; i < count; i++) {
       final d = offsets[i] * winding, j = (i + 1) % count, s = source[i];
       if (s._parts.any((p) => 1 - p.k * d <= 1e-12)) {
         folded = true;
-        rails.add(SegmentChain._([
-          for (final p in s._parts)
-            if (1 - p.k * d <= 1e-12) _Span(p.center, p.center, p.t, 0, 0) else p.offset(d)
-        ]));
+        rails.add(
+          SegmentChain._([
+            for (final p in s._parts)
+              if (1 - p.k * d <= 1e-12) _Span(p.center, p.center, p.t, 0, 0) else p.offset(d),
+          ]),
+        );
       } else if (change[i] || change[j]) {
-        rails.add(ramp(i, change[i] ? (d + offsets[prev(i)] * winding) / 2 : d,
-            change[j] ? (d + offsets[j] * winding) / 2 : d, d));
+        rails.add(
+          ramp(
+            i,
+            change[i] ? (d + offsets[prev(i)] * winding) / 2 : d,
+            change[j] ? (d + offsets[j] * winding) / 2 : d,
+            d,
+          ),
+        );
       } else {
         rails.add(s._offset(d));
       }
@@ -434,9 +461,10 @@ class _CurvedContour {
     for (int i = 0; i < count; i++) {
       if (starts[i] > ends[i]) folded = true;
       rails[i] = _connect(
-          rails[i]._slice(starts[i], ends[i]),
-          frames[i].backtracking ? rails[i].start : frames[i].vertex,
-          frames[(i + 1) % count].backtracking ? rails[i].end : frames[(i + 1) % count].vertex);
+        rails[i]._slice(starts[i], ends[i]),
+        frames[i].backtracking ? rails[i].start : frames[i].vertex,
+        frames[(i + 1) % count].backtracking ? rails[i].end : frames[(i + 1) % count].vertex,
+      );
     }
     final fixed = List<CornerFit?>.filled(count, null);
     final refs = List<ResolvedCorner?>.filled(count, null);
@@ -477,8 +505,8 @@ class _CurvedContour {
         final derived = useReference
             ? ref
             : zero
-                ? provider.resolveZeroBoundary(ref, previousDistance: dp, nextDistance: dn)
-                : provider.resolveBoundary(ref, previousDistance: dp, nextDistance: dn);
+            ? provider.resolveZeroBoundary(ref, previousDistance: dp, nextDistance: dn)
+            : provider.resolveBoundary(ref, previousDistance: dp, nextDistance: dn);
         if (!useReference &&
             rails[prevIndex].isLine &&
             rails[i].isLine &&
@@ -542,8 +570,10 @@ extension _CurveStrips on _CurvedContour {
     if (simple) {
       return owner.frames.first.winding > 0 ? strip(a, b, left, right) : strip(b, a, right, left);
     }
-    final segments = _stripSegments([...a[i]._range(from, 1), ...left._canonical, ...a[j]._range(0, to)],
-        [...b[i]._range(from, 1), ...right._canonical, ...b[j]._range(0, to)]);
+    final segments = _stripSegments(
+      [...a[i]._range(from, 1), ...left._canonical, ...a[j]._range(0, to)],
+      [...b[i]._range(from, 1), ...right._canonical, ...b[j]._range(0, to)],
+    );
     if (!_segmentsCross(segments, .00025)) {
       return _curveArea(segments) >= 0 ? strip(a, b, left, right) : strip(b, a, right, left);
     }
@@ -559,8 +589,17 @@ extension _CurveStrips on _CurvedContour {
     final list = rail._canonical;
     for (int i = 0; i < list.length; i++) {
       final s = list[i];
-      pieces.add(CornerSegment(s.start, s.control1, s.control2, s.end,
-          from: i / list.length, to: (i + 1) / list.length, isLine: s.isLine));
+      pieces.add(
+        CornerSegment(
+          s.start,
+          s.control1,
+          s.control2,
+          s.end,
+          from: i / list.length,
+          to: (i + 1) / list.length,
+          isLine: s.isLine,
+        ),
+      );
     }
     return _resolved(anchor.source, anchor.frame, pieces);
   }

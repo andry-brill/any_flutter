@@ -22,12 +22,13 @@ Contour _box(
     dash: Dash(pattern: pattern, phase: phase, cap: cap, flow: flow),
   );
   return BoxDecoration(
-      border: BoxBorder(
-    sides: side,
-    corners: corners,
-    breaks: breaks,
-    profiles: BoxBorderProfiles(top: profile),
-  )).buildContour(size, TextDirection.ltr);
+    border: BoxBorder(
+      sides: side,
+      corners: corners,
+      breaks: breaks,
+      profiles: BoxBorderProfiles(top: profile),
+    ),
+  ).buildContour(size, TextDirection.ltr);
 }
 
 Path _mask(Contour c) => c.regions(backgroundMerge: false).regions.single.$2;
@@ -57,11 +58,13 @@ void main() {
 
     test('$flow fits the whole zigzag, including dashes across vertices', () {
       // Eight 25 px slopes make ten repeats of [8, 12].
-      final c = _box(flow,
-          size: const Size(160, 90),
-          pattern: const [8, 12],
-          width: 2,
-          profile: const ZigZagProfile(count: 4, depth: 15));
+      final c = _box(
+        flow,
+        size: const Size(160, 90),
+        pattern: const [8, 12],
+        width: 2,
+        profile: const ZigZagProfile(count: 4, depth: 15),
+      );
       final path = _mask(c);
       expect(c.count, 11);
       for (int i = 0; i < 8; i++) {
@@ -76,8 +79,12 @@ void main() {
 
     test('$flow handles short edges and preserves intentional breaks', () {
       for (final cap in DashCap.values) {
-        final c = _box(flow,
-            size: const Size(26, 90), cap: cap, breaks: const [BoxBreak.vertical(ends: StraightSideEnd(trim: 3))]);
+        final c = _box(
+          flow,
+          size: const Size(26, 90),
+          cap: cap,
+          breaks: const [BoxBreak.vertical(ends: StraightSideEnd(trim: 3))],
+        );
         final path = _mask(c);
         for (final y in [0.0, 90.0]) {
           for (double x = .5; x < 26; x++) {
@@ -97,9 +104,11 @@ void main() {
 
     test('$flow cuts a break out of a corner dash without moving later dashes', () {
       final uncut = _box(flow, cap: DashCap.round);
-      final cut = _box(flow, cap: DashCap.round, breaks: const [
-        BoxBreak.vertical(position: .03, ends: StraightSideEnd(trim: 2)),
-      ]);
+      final cut = _box(
+        flow,
+        cap: DashCap.round,
+        breaks: const [BoxBreak.vertical(position: .03, ends: StraightSideEnd(trim: 2))],
+      );
       final before = _mask(uncut), after = _mask(cut);
       expect(before.contains(const Offset(5, 0)), isTrue);
       expect(after.contains(const Offset(5, 0)), isFalse);
@@ -114,10 +123,7 @@ void main() {
   }
 
   test('solid corners cover the fitted turn, including noncircular corners', () {
-    for (final corners in const <Corner>[
-      RoundedCorner(radius: 24),
-      BevelCorner(radius: 24),
-    ]) {
+    for (final corners in const <Corner>[RoundedCorner(radius: 24), BevelCorner(radius: 24)]) {
       final centered = _box(DashFlow.fitCorners, corners: corners);
       final solid = _box(DashFlow.solidCorners, corners: corners);
       final short = _mask(centered), full = _mask(solid);

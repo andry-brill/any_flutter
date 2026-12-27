@@ -1,9 +1,11 @@
 import 'dart:convert';
 import 'dart:ui' as ui;
+
 import 'package:any_borders/any_borders.dart';
 import 'package:material_ui/material_ui.dart' hide BoxBorder, BoxDecoration, Decoration;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+
 // Exercise the example package from the root package test suite.
 // ignore: avoid_relative_lib_imports
 import '../example/lib/main.dart' as example;
@@ -26,7 +28,8 @@ class _Images extends CachingAssetBundle {
     }
     // The gallery only needs a single decoded pixel for this test.
     return ByteData.sublistView(
-        base64Decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII='));
+      base64Decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII='),
+    );
   }
 }
 
@@ -162,8 +165,10 @@ void main() {
     await toggle('Box break');
     final box = decoration().border as BoxBorder;
     expect(box.breaks.single.ends, isA<NotchedSideEnd>());
-    expect(box.breaks.single.marker,
-        const SlashMarker(count: 3, overhang: 5, width: 2.5, fill: Side(color: Color(0xffbb4624))));
+    expect(
+      box.breaks.single.marker,
+      const SlashMarker(count: 3, overhang: 5, width: 2.5, fill: Side(color: Color(0xffbb4624))),
+    );
     expect(contour().count, 4);
     expect(contour().regions(backgroundMerge: false).overlays, hasLength(2));
     expect(tester.takeException(), isNull);
@@ -281,8 +286,11 @@ void main() {
       await tester.tapAt(p);
       await tester.pumpAndSettle();
       expect(decoration(first), firstExpanded ? widget.end : widget.begin, reason: 'First row after tapping $p');
-      expect(decoration(otherRow), secondExpanded ? tester.widget<example.E>(otherRow).end : otherBegin,
-          reason: 'Second row after tapping $p');
+      expect(
+        decoration(otherRow),
+        secondExpanded ? tester.widget<example.E>(otherRow).end : otherBegin,
+        reason: 'Second row after tapping $p',
+      );
     }
     await tester.tap(find.text('No horizontal'));
     await tester.pump();

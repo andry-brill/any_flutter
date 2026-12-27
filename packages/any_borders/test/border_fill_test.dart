@@ -1,7 +1,9 @@
 import 'dart:ui' as ui;
+
 import 'package:any_borders/any_borders.dart';
 import 'package:flutter/painting.dart' hide BoxBorder, BoxDecoration;
 import 'package:flutter_test/flutter_test.dart';
+
 import 'support/fill_regressions.dart';
 
 const _background = Color(0xff99bb88);
@@ -18,14 +20,17 @@ void main() {
   for (final corner in [
     const RoundedCorner(radius: 20),
     const BevelCorner(radius: 20),
-    const InverseRoundedCorner(radius: 20)
+    const InverseRoundedCorner(radius: 20),
   ]) {
     test('${corner.runtimeType} uniform border retains its hole after translation', () {
       final c = BoxDecoration(
-              enableCache: false,
-              background: const Background(color: _background),
-              border: BoxBorder(corners: corner, sides: const Side(width: 6, color: _border)))
-          .buildContour(const Size(100, 80), TextDirection.ltr);
+        enableCache: false,
+        background: const Background(color: _background),
+        border: BoxBorder(
+          corners: corner,
+          sides: const Side(width: 6, color: _border),
+        ),
+      ).buildContour(const Size(100, 80), TextDirection.ltr);
       final regions = c.regions(backgroundMerge: false);
       expect(regions.background!.$2.contains(const Offset(50, 40)), isTrue);
       expect(regions.regions.single.$2.contains(const Offset(50, 40)), isFalse);
@@ -38,11 +43,17 @@ void main() {
   test('border painting leaves the solid background visible at the center', () async {
     final recorder = ui.PictureRecorder(), canvas = Canvas(recorder);
     final painter = const BoxDecoration(
-            background: Background(color: _background),
-            border: BoxBorder(corners: RoundedCorner(radius: 20), sides: Side(width: 6, color: _border)))
-        .createBoxPainter();
+      background: Background(color: _background),
+      border: BoxBorder(
+        corners: RoundedCorner(radius: 20),
+        sides: Side(width: 6, color: _border),
+      ),
+    ).createBoxPainter();
     painter.paint(
-        canvas, const Offset(30, 20), const ImageConfiguration(size: Size(100, 80), textDirection: TextDirection.ltr));
+      canvas,
+      const Offset(30, 20),
+      const ImageConfiguration(size: Size(100, 80), textDirection: TextDirection.ltr),
+    );
     final picture = recorder.endRecording(), image = await picture.toImage(160, 120);
     final bytes = (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!;
     List<int> pixel(int x, int y) => List.generate(4, (i) => bytes.getUint8((y * 160 + x) * 4 + i));

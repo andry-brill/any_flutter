@@ -9,11 +9,13 @@ void main() {
     for (final outward in [true, false]) {
       for (final align in [-1.0, 0.0, 1.0]) {
         final decoration = TabDecoration(
-            offsetOutward: outward,
-            enableCache: false,
-            border: BoxBorder(
-                corners: const RoundedCorner(radius: 18),
-                sides: Side(width: 10, align: align, color: const Color(0xff000000))));
+          offsetOutward: outward,
+          enableCache: false,
+          border: BoxBorder(
+            corners: const RoundedCorner(radius: 18),
+            sides: Side(width: 10, align: align, color: const Color(0xff000000)),
+          ),
+        );
         final c = decoration.buildContour(const Size(100, 70), TextDirection.ltr);
         final inside = 10 * (1 - align) / 2, outside = 10 * (1 + align) / 2;
         final inner = c.pathFor(ShapeBase.innerBorder), outer = c.pathFor(ShapeBase.outerBorder);
@@ -34,10 +36,7 @@ void main() {
       ),
     );
 
-    final points = decoration.points(
-      Offset.zero & const Size(100, 40),
-      TextDirection.ltr,
-    );
+    final points = decoration.points(Offset.zero & const Size(100, 40), TextDirection.ltr);
 
     expect(points[0].point, const Offset(-12, 40));
     expect(points[1].point, const Offset(0, 40));
@@ -56,10 +55,7 @@ void main() {
       ),
     );
 
-    final points = decoration.points(
-      Offset.zero & const Size(100, 40),
-      TextDirection.ltr,
-    );
+    final points = decoration.points(Offset.zero & const Size(100, 40), TextDirection.ltr);
 
     expect(points[0].point, const Offset(0, 40));
     expect(points[1].point, const Offset(12, 40));
@@ -77,10 +73,7 @@ void main() {
       ),
     );
 
-    final points = decoration.points(
-      Offset.zero & const Size(90, 40),
-      TextDirection.ltr,
-    );
+    final points = decoration.points(Offset.zero & const Size(90, 40), TextDirection.ltr);
 
     expect(points[0].point.dx, -60);
     expect(points[1].point.dx, 0);
@@ -92,9 +85,12 @@ void main() {
     const size = Size(100, 60);
     for (final radius in [50.0, 60.0, double.infinity]) {
       final tab = TabDecoration(
-          offsetOutward: false,
-          border:
-              BoxBorder(corners: RoundedCorner(radius: radius), sides: const Side(width: 4, color: Color(0xff224466))));
+        offsetOutward: false,
+        border: BoxBorder(
+          corners: RoundedCorner(radius: radius),
+          sides: const Side(width: 4, color: Color(0xff224466)),
+        ),
+      );
       final c = tab.buildContour(size, null);
       expect(c.count, 6);
       expect(c.segmentAt(2).length, 50);
@@ -106,9 +102,13 @@ void main() {
   test('oversized asymmetric inset feet scale together inside fitted bounds', () {
     const size = Size(160, 100);
     const tab = TabDecoration(
-        offsetOutward: false,
-        border: BoxBorder(
-            ratio: 1, bottomLeft: RoundedCorner.elliptical(p: 80), bottomRight: RoundedCorner.elliptical(n: 20)));
+      offsetOutward: false,
+      border: BoxBorder(
+        ratio: 1,
+        bottomLeft: RoundedCorner.elliptical(p: 80),
+        bottomRight: RoundedCorner.elliptical(n: 20),
+      ),
+    );
     final points = tab.points(Offset.zero & size, null);
     expect(points[0].point.dx, 30);
     expect(points[1].point.dx, 70);
@@ -125,15 +125,9 @@ void main() {
       ),
     );
 
-    final points = decoration.points(
-      Offset.zero & const Size(100, 40),
-      TextDirection.ltr,
-    );
+    final points = decoration.points(Offset.zero & const Size(100, 40), TextDirection.ltr);
 
-    final contour = decoration.buildContour(
-      const Size(100, 40),
-      TextDirection.ltr,
-    );
+    final contour = decoration.buildContour(const Size(100, 40), TextDirection.ltr);
 
     expect(points, hasLength(6));
     expect(points.first.point, points[1].point);
@@ -142,16 +136,8 @@ void main() {
   });
 
   test('lerp moves the collapsed outward tab foot continuously', () {
-    const collapsed = TabDecoration(
-      border: BoxBorder(
-        bottomLeft: RoundedCorner.elliptical(p: 0, n: 0),
-      ),
-    );
-    const expanded = TabDecoration(
-      border: BoxBorder(
-        bottomLeft: RoundedCorner.elliptical(p: 20, n: 0),
-      ),
-    );
+    const collapsed = TabDecoration(border: BoxBorder(bottomLeft: RoundedCorner.elliptical(p: 0, n: 0)));
+    const expanded = TabDecoration(border: BoxBorder(bottomLeft: RoundedCorner.elliptical(p: 20, n: 0)));
 
     final points = Point.lerp(
       collapsed.points(Offset.zero & const Size(100, 40), TextDirection.ltr),

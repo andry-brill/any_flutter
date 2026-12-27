@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'dart:ui';
+
 import '../utils.dart';
 import '../geometry/core.dart';
 import '../geometry/math.dart';
@@ -18,9 +19,10 @@ class BevelCorner extends Corner {
       BevelCorner.elliptical(p: p ?? this.p, n: n ?? this.n, converter: converter ?? this.converter);
   @override
   BevelCorner lerpTo(covariant BevelCorner other, double t) => copyWith(
-      p: lerpDouble(p, other.p, t),
-      n: lerpDouble(n, other.n, t),
-      converter: Utils.pickLerp(converter, other.converter, t));
+    p: lerpDouble(p, other.p, t),
+    n: lerpDouble(n, other.n, t),
+    converter: Utils.pickLerp(converter, other.converter, t),
+  );
   @override
   bool operator ==(Object other) =>
       other is BevelCorner && p == other.p && n == other.n && converter == other.converter;
@@ -55,10 +57,12 @@ class BevelCornerGeometry extends CornerGeometry implements CurvedCornerGeometry
     }
     if (p > previous.length + 1e-8 || n > next.length + 1e-8) return null;
     return CornerFit(
-        resolved(source?.source ?? setting, frame, [CornerSegment.line(context.previousPoint(p), context.nextPoint(n))],
-            parameters: setting.copyWith(p: p, n: n)),
-        p,
-        n);
+      resolved(source?.source ?? setting, frame, [
+        CornerSegment.line(context.previousPoint(p), context.nextPoint(n)),
+      ], parameters: setting.copyWith(p: p, n: n)),
+      p,
+      n,
+    );
   }
 
   const BevelCornerGeometry();
@@ -108,8 +112,9 @@ class BevelCornerGeometry extends CornerGeometry implements CurvedCornerGeometry
     final sharp = resolveDegenerate(corner, frame);
     if (sharp != null) return sharp;
     final u = frame.previousRay, v = frame.nextRay, p = math.max(0.0, corner.p), n = math.max(0.0, corner.n);
-    return resolved(corner, frame, [CornerSegment.line(frame.vertex + u * p, frame.vertex + v * n)],
-        parameters: corner);
+    return resolved(corner, frame, [
+      CornerSegment.line(frame.vertex + u * p, frame.vertex + v * n),
+    ], parameters: corner);
   }
 
   @override
@@ -132,13 +137,11 @@ class BevelCornerGeometry extends CornerGeometry implements CurvedCornerGeometry
     final p = (constant + prevDistance - geometryDot(normal, origin)) / geometryDot(normal, frame.previousRay);
     final n = (constant + nextDistance - geometryDot(normal, origin)) / geometryDot(normal, frame.nextRay);
     final params = corner.copyWith(p: math.max(0, p), n: math.max(0, n));
-    return resolved(
-        source.source,
-        shifted,
-        [
-          CornerSegment.line(
-              shifted.vertex + frame.previousRay * math.max(0, p), shifted.vertex + frame.nextRay * math.max(0, n))
-        ],
-        parameters: params);
+    return resolved(source.source, shifted, [
+      CornerSegment.line(
+        shifted.vertex + frame.previousRay * math.max(0, p),
+        shifted.vertex + frame.nextRay * math.max(0, n),
+      ),
+    ], parameters: params);
   }
 }

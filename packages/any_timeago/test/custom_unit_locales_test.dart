@@ -25,22 +25,10 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('reviewed custom-unit locale steps', () {
     test('English includes fortnight, decade, and century', () {
-      expect(
-        _format(en.fortnight, en.locale, 1),
-        '1 fortnight ago',
-      );
-      expect(
-        _format(en.fortnight, en.locale, 2),
-        '2 fortnights ago',
-      );
-      expect(
-        _format(en.decade, en.locale, 2),
-        '2 decades ago',
-      );
-      expect(
-        _format(en.century, en.locale, -2),
-        'in 2 centuries',
-      );
+      expect(_format(en.fortnight, en.locale, 1), '1 fortnight ago');
+      expect(_format(en.fortnight, en.locale, 2), '2 fortnights ago');
+      expect(_format(en.decade, en.locale, 2), '2 decades ago');
+      expect(_format(en.century, en.locale, -2), 'in 2 centuries');
     });
 
     test('English regional locales share decade and century steps', () {
@@ -84,12 +72,7 @@ void main() {
     });
 
     test('decade labels cover reviewed locales in both directions', () {
-      final cases = <(
-        TimeAgoStep,
-        LocaleConfig,
-        String,
-        String,
-      )>[
+      final cases = <(TimeAgoStep, LocaleConfig, String, String)>[
         (fr.decade, fr.locale, 'il y a 2 décennies', 'dans 2 décennies'),
         (es.decade, es.locale, 'hace 2 décadas', 'dentro de 2 décadas'),
         (it.decade, it.locale, '2 decadi fa', 'tra 2 decadi'),
@@ -100,14 +83,8 @@ void main() {
       ];
 
       for (final (step, locale, past, future) in cases) {
-        expect(
-          _format(step, locale, 2),
-          past,
-        );
-        expect(
-          _format(step, locale, -2),
-          future,
-        );
+        expect(_format(step, locale, 2), past);
+        expect(_format(step, locale, -2), future);
       }
     });
 
@@ -123,30 +100,14 @@ void main() {
       ];
 
       for (final (step, locale, expected) in cases) {
-        expect(
-          _format(
-            step,
-            locale,
-            2,
-            directional: false,
-          ),
-          expected,
-        );
+        expect(_format(step, locale, 2, directional: false), expected);
       }
     });
 
     test('long, short, narrow, and mini resolve reviewed widths', () {
-      final cases = <(
-        TimeAgoStep,
-        LocaleConfig,
-        List<String>,
-      )>[
+      final cases = <(TimeAgoStep, LocaleConfig, List<String>)>[
         (en.decade, en.locale, ['2 decades', '2 dec', '2dec', '2dec']),
-        (
-          fr.decade,
-          fr.locale,
-          ['2 décennies', '2 déc.', '2déc.', '2déc.'],
-        ),
+        (fr.decade, fr.locale, ['2 décennies', '2 déc.', '2déc.', '2déc.']),
         (es.decade, es.locale, ['2 décadas', '2 déc.', '2déc', '2déc']),
         (it.decade, it.locale, ['2 decadi', '2 dec.', '2dec.', '2dec.']),
         (pt.decade, pt.locale, ['2 décadas', '2 déc.', '2 déc.', '2 déc.']),
@@ -157,16 +118,7 @@ void main() {
 
       for (final (step, locale, expected) in cases) {
         for (var i = 0; i < TimeAgoFormat.values.length; i++) {
-          expect(
-            _format(
-              step,
-              locale,
-              2,
-              format: TimeAgoFormat.values[i],
-              directional: false,
-            ),
-            expected[i],
-          );
+          expect(_format(step, locale, 2, format: TimeAgoFormat.values[i], directional: false), expected[i]);
         }
       }
     });
@@ -181,10 +133,7 @@ String _format(
   bool directional = true,
 }) {
   return durationAgo(
-    Duration(
-          microseconds: step.unit!.microseconds * step.unitMultiplier * amount.abs(),
-        ) *
-        amount.sign,
+    Duration(microseconds: step.unit!.microseconds * step.unitMultiplier * amount.abs()) * amount.sign,
     locale: locale,
     format: format,
     directional: directional,

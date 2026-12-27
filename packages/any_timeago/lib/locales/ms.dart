@@ -3,12 +3,7 @@ import 'package:flutter/widgets.dart';
 
 const LocaleConfig locale = LocaleConfig(
   locale: Locale.fromSubtags(languageCode: 'ms'),
-  formats: TimeAgoFormatSet(
-    long: _long,
-    short: _short,
-    narrow: _narrow,
-    mini: null,
-  ),
+  formats: TimeAgoFormatSet(long: _long, short: _short, narrow: _narrow, mini: null),
   calendar: TimeAgoCalendarLabels(
     yesterday: 'semalam',
     today: 'hari ini',
@@ -16,11 +11,7 @@ const LocaleConfig locale = LocaleConfig(
     dateTime: '{1} pada {0}',
     relativeDateTime: '{1} pada {0}',
   ),
-  now: TimeAgoNowLabels(
-    past: '1 saat lalu',
-    current: 'sekarang',
-    future: 'dalam 1 saat',
-  ),
+  now: TimeAgoNowLabels(past: '1 saat lalu', current: 'sekarang', future: 'dalam 1 saat'),
   functions: IntlTimeAgoLocaleFunctions(_localeName),
 );
 
@@ -29,14 +20,20 @@ const _localeName = 'ms';
 const _long = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
     second: TimeAgoRelativeUnitLabels.same(current: 'sekarang', past: '{0} saat lalu', future: 'dalam {0} saat'),
-    minute:
-        TimeAgoRelativeUnitLabels.same(current: 'pada minit ini', past: '{0} minit lalu', future: 'dalam {0} minit'),
+    minute: TimeAgoRelativeUnitLabels.same(
+      current: 'pada minit ini',
+      past: '{0} minit lalu',
+      future: 'dalam {0} minit',
+    ),
     hour: TimeAgoRelativeUnitLabels.same(current: 'jam ini', past: '{0} jam lalu', future: 'dalam {0} jam'),
     day: TimeAgoRelativeUnitLabels.same(current: 'hari ini', past: '{0} hari lalu', future: 'dalam {0} hari'),
     week: TimeAgoRelativeUnitLabels.same(current: 'minggu ini', past: '{0} minggu lalu', future: 'dalam {0} minggu'),
     month: TimeAgoRelativeUnitLabels.same(current: 'bulan ini', past: '{0} bulan lalu', future: 'dalam {0} bulan'),
     quarter: TimeAgoRelativeUnitLabels.same(
-        current: 'suku tahun ini', past: '{0} suku tahun lalu', future: 'dalam {0} suku tahun'),
+      current: 'suku tahun ini',
+      past: '{0} suku tahun lalu',
+      future: 'dalam {0} suku tahun',
+    ),
     year: TimeAgoRelativeUnitLabels.same(current: 'tahun ini', past: '{0} tahun lalu', future: 'dalam {0} tahun'),
   ),
   units: TimeAgoUnitLabels(
@@ -49,16 +46,8 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} suku tahun'),
     year: TimeAgoPluralLabels.same('{0} tahun'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} lalu',
-    future: 'dalam {0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} lalu', future: 'dalam {0}'),
 );
 
 const _short = TimeAgoFormatLabels(
@@ -82,16 +71,8 @@ const _short = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} suku thn'),
     year: TimeAgoPluralLabels.same('{0} thn'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} lalu',
-    future: 'dlm {0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} lalu', future: 'dlm {0}'),
 );
 
 const _narrow = TimeAgoFormatLabels(
@@ -115,14 +96,6 @@ const _narrow = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0} suku thn'),
     year: TimeAgoPluralLabels.same('{0} thn'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} lalu',
-    future: 'dlm {0}',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} lalu', future: 'dlm {0}'),
 );

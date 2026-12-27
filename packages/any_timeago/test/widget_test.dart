@@ -5,9 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('provider defaults and explicit overrides are resolved', (
-    tester,
-  ) async {
+  testWidgets('provider defaults and explicit overrides are resolved', (tester) async {
     late BuildContext captured;
     await tester.pumpWidget(
       TimeAgoProvider(
@@ -38,36 +36,22 @@ void main() {
 
     expect(find.text('2m ago'), findsOneWidget);
     expect(find.text('2 minuti'), findsOneWidget);
-    expect(
-      captured.durationAgo(const Duration(hours: 1)),
-      '1h ago',
-    );
+    expect(captured.durationAgo(const Duration(hours: 1)), '1h ago');
   });
 
-  testWidgets('provider steps and multi-units allow explicit overrides', (
-    tester,
-  ) async {
+  testWidgets('provider steps and multi-units allow explicit overrides', (tester) async {
     await tester.pumpWidget(
       TimeAgoProvider(
         locale: en.locale,
         steps: TimeAgoSteps.precise,
-        multiUnits: const <TimeAgoUnit>[
-          TimeAgoUnit.hour,
-          TimeAgoUnit.minute,
-        ],
+        multiUnits: const <TimeAgoUnit>[TimeAgoUnit.hour, TimeAgoUnit.minute],
         child: const Directionality(
           textDirection: TextDirection.ltr,
           child: Column(
             children: <Widget>[
               TimeAgoText.duration(duration: Duration(seconds: 45)),
-              TimeAgoText.duration(
-                duration: Duration(hours: 2, minutes: 3, seconds: 4),
-                multi: true,
-              ),
-              TimeAgoText.duration(
-                duration: Duration(seconds: 45),
-                steps: TimeAgoSteps.fromMinute,
-              ),
+              TimeAgoText.duration(duration: Duration(hours: 2, minutes: 3, seconds: 4), multi: true),
+              TimeAgoText.duration(duration: Duration(seconds: 45), steps: TimeAgoSteps.fromMinute),
               TimeAgoText.duration(
                 duration: Duration(hours: 2, minutes: 3, seconds: 4),
                 multi: true,
@@ -85,13 +69,8 @@ void main() {
     expect(find.text('7,384 seconds ago'), findsOneWidget);
   });
 
-  testWidgets('step and multi-unit provider changes rebuild descendants', (
-    tester,
-  ) async {
-    Widget build({
-      required List<TimeAgoStep> steps,
-      required List<TimeAgoUnit> units,
-    }) {
+  testWidgets('step and multi-unit provider changes rebuild descendants', (tester) async {
+    Widget build({required List<TimeAgoStep> steps, required List<TimeAgoUnit> units}) {
       return TimeAgoProvider(
         locale: en.locale,
         steps: steps,
@@ -101,38 +80,23 @@ void main() {
           child: Column(
             children: <Widget>[
               TimeAgoText.duration(duration: Duration(seconds: 45)),
-              TimeAgoText.duration(
-                duration: Duration(hours: 2, minutes: 3),
-                multi: true,
-              ),
+              TimeAgoText.duration(duration: Duration(hours: 2, minutes: 3), multi: true),
             ],
           ),
         ),
       );
     }
 
-    await tester.pumpWidget(
-      build(
-        steps: TimeAgoSteps.precise,
-        units: const <TimeAgoUnit>[TimeAgoUnit.hour],
-      ),
-    );
+    await tester.pumpWidget(build(steps: TimeAgoSteps.precise, units: const <TimeAgoUnit>[TimeAgoUnit.hour]));
     expect(find.text('45 seconds ago'), findsOneWidget);
     expect(find.text('2 hours ago'), findsOneWidget);
 
-    await tester.pumpWidget(
-      build(
-        steps: TimeAgoSteps.fromMinute,
-        units: const <TimeAgoUnit>[TimeAgoUnit.minute],
-      ),
-    );
+    await tester.pumpWidget(build(steps: TimeAgoSteps.fromMinute, units: const <TimeAgoUnit>[TimeAgoUnit.minute]));
     expect(find.text('1 minute ago'), findsOneWidget);
     expect(find.text('123 minutes ago'), findsOneWidget);
   });
 
-  testWidgets('nested unfrozen providers share their parent scheduler', (
-    tester,
-  ) async {
+  testWidgets('nested unfrozen providers share their parent scheduler', (tester) async {
     late TimeAgoProviderData outer;
     late TimeAgoProviderData inner;
     await tester.pumpWidget(
@@ -162,9 +126,7 @@ void main() {
     expect(inner.locale, same(it.locale));
   });
 
-  testWidgets('context exposes matching single, multi, and result APIs', (
-    tester,
-  ) async {
+  testWidgets('context exposes matching single, multi, and result APIs', (tester) async {
     final now = DateTime.utc(2026);
     final time = now.subtract(const Duration(minutes: 2, seconds: 3));
     late BuildContext captured;
@@ -187,39 +149,19 @@ void main() {
     expect(captured.timeAgo(time), '2 minutes ago');
     expect(captured.timeAgoMulti(time), '2 minutes and 3 seconds ago');
     expect(captured.timeAgoResult(time).text, '2 minutes ago');
-    expect(
-      captured.timeAgoMultiResult(time).text,
-      '2 minutes and 3 seconds ago',
-    );
-    expect(
-      captured.durationAgo(const Duration(minutes: 2)),
-      '2 minutes ago',
-    );
-    expect(
-      captured.durationAgoMulti(const Duration(minutes: 2)),
-      '2 minutes ago',
-    );
-    expect(
-      captured.durationAgoResult(const Duration(minutes: 2)).nextUpdate,
-      isA<TimeAgoUpdateNever>(),
-    );
-    expect(
-      captured.durationAgoMultiResult(const Duration(minutes: 2)).nextUpdate,
-      isA<TimeAgoUpdateNever>(),
-    );
+    expect(captured.timeAgoMultiResult(time).text, '2 minutes and 3 seconds ago');
+    expect(captured.durationAgo(const Duration(minutes: 2)), '2 minutes ago');
+    expect(captured.durationAgoMulti(const Duration(minutes: 2)), '2 minutes ago');
+    expect(captured.durationAgoResult(const Duration(minutes: 2)).nextUpdate, isA<TimeAgoUpdateNever>());
+    expect(captured.durationAgoMultiResult(const Duration(minutes: 2)).nextUpdate, isA<TimeAgoUpdateNever>());
   });
 
-  testWidgets('cutoff defaults and explicit overrides are resolved', (
-    tester,
-  ) async {
+  testWidgets('cutoff defaults and explicit overrides are resolved', (tester) async {
     late BuildContext captured;
     await tester.pumpWidget(
       TimeAgoProvider(
         locale: en.locale,
-        cutoffStep: const TimeAgoStep.unit(
-          TimeAgoUnit.hour,
-          cutoffAmount: 1,
-        ),
+        cutoffStep: const TimeAgoStep.unit(TimeAgoUnit.hour, cutoffAmount: 1),
         child: Directionality(
           textDirection: TextDirection.ltr,
           child: Builder(
@@ -230,10 +172,7 @@ void main() {
                   TimeAgoText.duration(duration: Duration(hours: 2)),
                   TimeAgoText.duration(
                     duration: Duration(hours: 2),
-                    cutoffStep: TimeAgoStep.unit(
-                      TimeAgoUnit.hour,
-                      cutoffAmount: 3,
-                    ),
+                    cutoffStep: TimeAgoStep.unit(TimeAgoUnit.hour, cutoffAmount: 3),
                   ),
                 ],
               );
@@ -245,20 +184,14 @@ void main() {
 
     expect(find.text('1+ hours ago'), findsOneWidget);
     expect(find.text('2 hours ago'), findsOneWidget);
-    expect(
-      captured.durationAgo(const Duration(hours: 2)),
-      '1+ hours ago',
-    );
+    expect(captured.durationAgo(const Duration(hours: 2)), '1+ hours ago');
   });
 
   testWidgets('cutoff provider changes notify descendants', (tester) async {
     Widget build(int cutoffAmount) {
       return TimeAgoProvider(
         locale: en.locale,
-        cutoffStep: TimeAgoStep.unit(
-          TimeAgoUnit.hour,
-          cutoffAmount: cutoffAmount,
-        ),
+        cutoffStep: TimeAgoStep.unit(TimeAgoUnit.hour, cutoffAmount: cutoffAmount),
         child: const Directionality(
           textDirection: TextDirection.ltr,
           child: TimeAgoText.duration(duration: Duration(hours: 2)),
@@ -285,9 +218,7 @@ void main() {
     expect(error.toString(), contains('has no locale'));
   });
 
-  testWidgets('missing providers report useful direct and extension errors', (
-    tester,
-  ) async {
+  testWidgets('missing providers report useful direct and extension errors', (tester) async {
     late BuildContext captured;
     await tester.pumpWidget(
       Directionality(
@@ -303,13 +234,7 @@ void main() {
 
     expect(
       () => TimeAgoProvider.of(captured),
-      throwsA(
-        isA<FlutterError>().having(
-          (error) => error.toString(),
-          'message',
-          contains('No TimeAgoProvider found'),
-        ),
-      ),
+      throwsA(isA<FlutterError>().having((error) => error.toString(), 'message', contains('No TimeAgoProvider found'))),
     );
     expect(
       () => captured.durationAgo(const Duration(minutes: 1)),
@@ -323,9 +248,7 @@ void main() {
     );
   });
 
-  testWidgets('widgets reject steps and units from the incompatible mode', (
-    tester,
-  ) async {
+  testWidgets('widgets reject steps and units from the incompatible mode', (tester) async {
     await tester.pumpWidget(
       const Directionality(
         textDirection: TextDirection.ltr,
@@ -356,9 +279,7 @@ void main() {
     expect(error.toString(), contains('units is only valid when multi is true'));
   });
 
-  testWidgets('future grammar resolves from provider and can be overridden', (
-    tester,
-  ) async {
+  testWidgets('future grammar resolves from provider and can be overridden', (tester) async {
     late BuildContext captured;
     await tester.pumpWidget(
       TimeAgoProvider(
@@ -372,10 +293,7 @@ void main() {
               return Column(
                 children: <Widget>[
                   TimeAgoText.duration(duration: Duration.zero),
-                  TimeAgoText.duration(
-                    duration: Duration.zero,
-                    future: false,
-                  ),
+                  TimeAgoText.duration(duration: Duration.zero, future: false),
                 ],
               );
             },
@@ -387,15 +305,10 @@ void main() {
     expect(find.text('in a moment'), findsOneWidget);
     expect(find.text('now'), findsOneWidget);
     expect(captured.durationAgo(Duration.zero), 'in a moment');
-    expect(
-      captured.durationAgo(Duration.zero, future: false),
-      'now',
-    );
+    expect(captured.durationAgo(Duration.zero, future: false), 'now');
   });
 
-  testWidgets('renderer exposes complete results and follows update deadlines', (
-    tester,
-  ) async {
+  testWidgets('renderer exposes complete results and follows update deadlines', (tester) async {
     var now = DateTime(2026, 1, 1, 12);
     final time = now.subtract(const Duration(seconds: 29));
     final scheduler = TimeAgoScheduler(clock: () => now);
@@ -435,9 +348,7 @@ void main() {
     scheduler.dispose();
   });
 
-  testWidgets('renderer subscribes only while updates are requested', (
-    tester,
-  ) async {
+  testWidgets('renderer subscribes only while updates are requested', (tester) async {
     var now = DateTime(2026);
     final scheduler = TimeAgoScheduler(clock: () => now);
     var live = false;
@@ -515,9 +426,7 @@ void main() {
     scheduler.dispose();
   });
 
-  testWidgets('autoUpdate reconnects and disconnects at runtime', (
-    tester,
-  ) async {
+  testWidgets('autoUpdate reconnects and disconnects at runtime', (tester) async {
     final base = DateTime.now();
     var now = base;
     final scheduler = TimeAgoScheduler(clock: () => now);
@@ -529,10 +438,7 @@ void main() {
         scheduler: scheduler,
         child: Directionality(
           textDirection: TextDirection.ltr,
-          child: TimeAgoText(
-            time: time,
-            autoUpdate: autoUpdate,
-          ),
+          child: TimeAgoText(time: time, autoUpdate: autoUpdate),
         ),
       );
     }
@@ -565,10 +471,7 @@ void main() {
         scheduler: scheduler,
         child: Directionality(
           textDirection: TextDirection.ltr,
-          child: TimeAgoText(
-            time: to.subtract(const Duration(seconds: 29)),
-            to: to,
-          ),
+          child: TimeAgoText(time: to.subtract(const Duration(seconds: 29)), to: to),
         ),
       ),
     );
@@ -580,9 +483,7 @@ void main() {
     scheduler.dispose();
   });
 
-  testWidgets('live multi-unit text crosses a component boundary', (
-    tester,
-  ) async {
+  testWidgets('live multi-unit text crosses a component boundary', (tester) async {
     var now = DateTime(2026, 1, 1, 12);
     final scheduler = TimeAgoScheduler(clock: () => now);
     await tester.pumpWidget(
@@ -594,10 +495,7 @@ void main() {
           child: TimeAgoText(
             time: now.subtract(const Duration(minutes: 2, seconds: 3)),
             multi: true,
-            units: const <TimeAgoUnit>[
-              TimeAgoUnit.minute,
-              TimeAgoUnit.second,
-            ],
+            units: const <TimeAgoUnit>[TimeAgoUnit.minute, TimeAgoUnit.second],
           ),
         ),
       ),
@@ -613,10 +511,7 @@ void main() {
   testWidgets('custom fallback polling remains bounded by an exact step transition', (tester) async {
     var now = DateTime(2026, 1, 1, 12);
     final time = now.subtract(const Duration(seconds: 1));
-    final scheduler = TimeAgoScheduler(
-      clock: () => now,
-      unknownUpdateInterval: const Duration(seconds: 10),
-    );
+    final scheduler = TimeAgoScheduler(clock: () => now, unknownUpdateInterval: const Duration(seconds: 10));
     await tester.pumpWidget(
       TimeAgoProvider(
         locale: en.locale,
@@ -626,13 +521,8 @@ void main() {
           child: TimeAgoText(
             time: time,
             steps: <TimeAgoStep>[
-              TimeAgoStep.custom(
-                formatter: (context) => 'custom ${context.absoluteDuration.inSeconds}',
-              ),
-              TimeAgoStep.custom(
-                minTime: const Duration(seconds: 25),
-                formatter: (_) => 'boundary',
-              ),
+              TimeAgoStep.custom(formatter: (context) => 'custom ${context.absoluteDuration.inSeconds}'),
+              TimeAgoStep.custom(minTime: const Duration(seconds: 25), formatter: (_) => 'boundary'),
             ],
           ),
         ),
@@ -658,15 +548,10 @@ void main() {
     scheduler.dispose();
   });
 
-  testWidgets('live text enters and exits a cutoff at exact boundaries', (
-    tester,
-  ) async {
+  testWidgets('live text enters and exits a cutoff at exact boundaries', (tester) async {
     var now = DateTime(2026, 1, 1, 12);
     final scheduler = TimeAgoScheduler(clock: () => now);
-    const cutoff = TimeAgoStep.unit(
-      TimeAgoUnit.hour,
-      cutoffAmount: 2,
-    );
+    const cutoff = TimeAgoStep.unit(TimeAgoUnit.hour, cutoffAmount: 2);
     await tester.pumpWidget(
       TimeAgoProvider(
         locale: en.locale,
@@ -675,14 +560,8 @@ void main() {
           textDirection: TextDirection.ltr,
           child: Column(
             children: <Widget>[
-              TimeAgoText(
-                time: now.subtract(const Duration(hours: 2)),
-                cutoffStep: cutoff,
-              ),
-              TimeAgoText(
-                time: now.add(const Duration(hours: 2, seconds: 1)),
-                cutoffStep: cutoff,
-              ),
+              TimeAgoText(time: now.subtract(const Duration(hours: 2)), cutoffStep: cutoff),
+              TimeAgoText(time: now.add(const Duration(hours: 2, seconds: 1)), cutoffStep: cutoff),
             ],
           ),
         ),
@@ -725,9 +604,7 @@ void main() {
     expect(find.text('1 hour ago'), findsOneWidget);
   });
 
-  testWidgets('builder duration is one-shot and scheduler disposes cleanly', (
-    tester,
-  ) async {
+  testWidgets('builder duration is one-shot and scheduler disposes cleanly', (tester) async {
     var builds = 0;
     await tester.pumpWidget(
       Directionality(
@@ -749,12 +626,8 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('fallback functions resolve through provider and overrides', (
-    tester,
-  ) async {
-    final locale = en.locale.copyWith(
-      functions: const IntlTimeAgoLocaleFunctions('zz_ZZ'),
-    );
+  testWidgets('fallback functions resolve through provider and overrides', (tester) async {
+    final locale = en.locale.copyWith(functions: const IntlTimeAgoLocaleFunctions('zz_ZZ'));
     const providerFallback = _PrefixedEnTimeAgoLocaleFunctions('P');
     const widgetFallback = _PrefixedEnTimeAgoLocaleFunctions('W');
     const contextFallback = _PrefixedEnTimeAgoLocaleFunctions('C');
@@ -771,18 +644,11 @@ void main() {
               captured = context;
               return Column(
                 children: <Widget>[
-                  TimeAgoText.duration(
-                    duration: const Duration(minutes: 2),
-                  ),
-                  TimeAgoText.duration(
-                    duration: const Duration(minutes: 2),
-                    fallbackFunctions: widgetFallback,
-                  ),
+                  TimeAgoText.duration(duration: const Duration(minutes: 2)),
+                  TimeAgoText.duration(duration: const Duration(minutes: 2), fallbackFunctions: widgetFallback),
                   TimeAgoProvider(
                     locale: locale,
-                    child: const TimeAgoText.duration(
-                      duration: Duration(minutes: 3),
-                    ),
+                    child: const TimeAgoText.duration(duration: Duration(minutes: 3)),
                   ),
                 ],
               );
@@ -795,13 +661,7 @@ void main() {
     expect(find.text('P2 minutes ago'), findsOneWidget);
     expect(find.text('W2 minutes ago'), findsOneWidget);
     expect(find.text('P3 minutes ago'), findsOneWidget);
-    expect(
-      captured.durationAgo(
-        const Duration(minutes: 4),
-        fallbackFunctions: contextFallback,
-      ),
-      'C4 minutes ago',
-    );
+    expect(captured.durationAgo(const Duration(minutes: 4), fallbackFunctions: contextFallback), 'C4 minutes ago');
   });
 }
 

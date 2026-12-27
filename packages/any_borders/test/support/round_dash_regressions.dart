@@ -13,12 +13,13 @@ BoxDecoration _example(double phase, bool mixed, {DashFlow flow = DashFlow.conti
     align: 0,
     color: _red,
     dash: Dash(
-        pattern: const [18, 14],
-        phase: phase,
-        // Reproduce the original phase-sensitive cuts at exact distances.
-        resizing: flow.usesPhase ? const {} : const {DashResize.dashes},
-        cap: DashCap.round,
-        flow: flow),
+      pattern: const [18, 14],
+      phase: phase,
+      // Reproduce the original phase-sensitive cuts at exact distances.
+      resizing: flow.usesPhase ? const {} : const {DashResize.dashes},
+      cap: DashCap.round,
+      flow: flow,
+    ),
   );
   final vertical = mixed ? horizontal.copyWith(gradient: const LinearGradient(colors: [_blue, _blue])) : horizontal;
   return BoxDecoration(
@@ -28,12 +29,14 @@ BoxDecoration _example(double phase, bool mixed, {DashFlow flow = DashFlow.conti
       right: vertical,
       left: vertical,
       corners: const RoundedCorner(radius: 18),
-      profiles: const BoxBorderProfiles(top: SegmentProfile(Biarc(startTangent: tangent, endTangent: tangent))),
+      profiles: const BoxBorderProfiles(
+        top: SegmentProfile(Biarc(startTangent: tangent, endTangent: tangent)),
+      ),
       breaks: const [
         BoxBreak.horizontal(
           ends: ZigZagSideEnd(trim: 13.8, depth: 3),
           marker: SlashMarker.doubleSlash(overhang: 5, width: 2.5),
-        )
+        ),
       ],
     ),
   );
@@ -67,10 +70,11 @@ Contour _neck() {
           point: vertices[i],
           shape: RoundedCorner(radius: i == 1 ? 18 : 0),
           side: Side(
-              width: 12,
-              align: Side.alignInside,
-              color: i.isEven ? _red : _blue,
-              dash: const Dash(pattern: [18, 14], resizing: {}, phase: 27, cap: DashCap.round)),
+            width: 12,
+            align: Side.alignInside,
+            color: i.isEven ? _red : _blue,
+            dash: const Dash(pattern: [18, 14], resizing: {}, phase: 27, cap: DashCap.round),
+          ),
         ),
     ],
   );
@@ -166,18 +170,21 @@ Future<int> checkRoundDashRegressions() async {
   // throw or silently lose the cap while leaving the dash body intact.
   for (final (phase, x) in const [(5.0, 105.0), (15.0, 75.0), (28.0, 65.0)]) {
     final tooth = Side(
-        width: 10,
-        align: 0,
-        color: _red,
-        dash: Dash(pattern: const [18, 14], resizing: const {}, phase: phase, cap: DashCap.round));
+      width: 10,
+      align: 0,
+      color: _red,
+      dash: Dash(pattern: const [18, 14], resizing: const {}, phase: phase, cap: DashCap.round),
+    );
     final zigzag = BoxDecoration(
-        border: BoxBorder(
-      sides: tooth,
-      corners: const RoundedCorner(radius: 18),
-      profiles: const BoxBorderProfiles(top: ZigZagProfile(count: 6, depth: 10)),
-    ));
+      border: BoxBorder(
+        sides: tooth,
+        corners: const RoundedCorner(radius: 18),
+        profiles: const BoxBorderProfiles(top: ZigZagProfile(count: 6, depth: 10)),
+      ),
+    );
     final renderer = zigzag.resolveRenderer(
-        const ImageConfiguration(size: Size(120, 78), textDirection: TextDirection.ltr, devicePixelRatio: 3));
+      const ImageConfiguration(size: Size(120, 78), textDirection: TextDirection.ltr, devicePixelRatio: 3),
+    );
     try {
       await verify('zigzag phase=$phase', (canvas) => renderer.paint(canvas, Offset.zero), {
         Offset(x, 5): _red,
@@ -189,15 +196,19 @@ Future<int> checkRoundDashRegressions() async {
   }
   final neck = _neck();
   final regions = neck.regions(backgroundMerge: false).regions;
-  await verify('split neck', (canvas) {
-    for (final (side, path) in regions) {
-      canvas.drawPath(path, Paint()..color = side.color!);
-    }
-  }, {
-    const Offset(149, 8.2): _red,
-    const Offset(151.7, 10.9): _blue,
-    const Offset(30, 30): null,
-    const Offset(130, 30): null,
-  });
+  await verify(
+    'split neck',
+    (canvas) {
+      for (final (side, path) in regions) {
+        canvas.drawPath(path, Paint()..color = side.color!);
+      }
+    },
+    {
+      const Offset(149, 8.2): _red,
+      const Offset(151.7, 10.9): _blue,
+      const Offset(30, 30): null,
+      const Offset(130, 30): null,
+    },
+  );
   return checks;
 }

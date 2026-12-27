@@ -7,10 +7,7 @@ part of '../contour.dart';
 /// outline for that frame.
 class DecorationTween extends Tween<Decoration> {
   _DecorationTransition? _prepared;
-  DecorationTween({
-    required Decoration super.begin,
-    required Decoration super.end,
-  });
+  DecorationTween({required Decoration super.begin, required Decoration super.end});
 
   @override
   Decoration lerp(double t) {
@@ -22,12 +19,7 @@ class DecorationTween extends Tween<Decoration> {
     if (prepared == null || prepared.begin != begin || prepared.end != end) {
       prepared = _prepared = _DecorationTransition(begin!, end!);
     }
-    return _TweenDecoration(
-      prepared: prepared,
-      beginDecoration: begin!,
-      endDecoration: end!,
-      t: t,
-    );
+    return _TweenDecoration(prepared: prepared, beginDecoration: begin!, endDecoration: end!, t: t);
   }
 }
 
@@ -43,45 +35,23 @@ class _TweenDecoration extends Decoration {
     required this.endDecoration,
     required this.t,
   }) : super.multi(
-          borders: List<Border>.generate(
-            math.max(beginDecoration.borders.length, endDecoration.borders.length),
-            (index) {
-              final a = index < beginDecoration.borders.length
-                  ? beginDecoration.borders[index]
-                  : endDecoration.borders[index];
-              final b = index < endDecoration.borders.length ? endDecoration.borders[index] : a;
-              return _TweenBorder(index, a, lerpDouble(a.offset, b.offset, t)!);
-            },
-            growable: false,
-          ),
-          primaryBorderIndex: Utils.pickLerp(
-            beginDecoration.primaryBorderIndex,
-            endDecoration.primaryBorderIndex,
-            t,
-          ),
-          background: Background.lerp(
-            beginDecoration.background,
-            endDecoration.background,
-            t,
-          ),
-          shadows: Shadow.lerpList(
-            beginDecoration.shadows,
-            endDecoration.shadows,
-            t,
-          ),
-          clipBase: Utils.pickLerp(
-            beginDecoration.clipBase,
-            endDecoration.clipBase,
-            t,
-          ),
-          shadowBase: Utils.pickLerp(
-            beginDecoration.shadowBase,
-            endDecoration.shadowBase,
-            t,
-          ),
-          enableCache: false,
-          offset: lerpDouble(beginDecoration.offset, endDecoration.offset, t)!,
-        );
+         borders: List<Border>.generate(math.max(beginDecoration.borders.length, endDecoration.borders.length), (
+           index,
+         ) {
+           final a = index < beginDecoration.borders.length
+               ? beginDecoration.borders[index]
+               : endDecoration.borders[index];
+           final b = index < endDecoration.borders.length ? endDecoration.borders[index] : a;
+           return _TweenBorder(index, a, lerpDouble(a.offset, b.offset, t)!);
+         }, growable: false),
+         primaryBorderIndex: Utils.pickLerp(beginDecoration.primaryBorderIndex, endDecoration.primaryBorderIndex, t),
+         background: Background.lerp(beginDecoration.background, endDecoration.background, t),
+         shadows: Shadow.lerpList(beginDecoration.shadows, endDecoration.shadows, t),
+         clipBase: Utils.pickLerp(beginDecoration.clipBase, endDecoration.clipBase, t),
+         shadowBase: Utils.pickLerp(beginDecoration.shadowBase, endDecoration.shadowBase, t),
+         enableCache: false,
+         offset: lerpDouble(beginDecoration.offset, endDecoration.offset, t)!,
+       );
 
   @override
   _LayerRecipe _recipe(_ConstructionContext context) {
@@ -110,12 +80,22 @@ class _TweenDecoration extends Decoration {
         final bFits = br != null && br > 0;
         if (!aFits && !bFits) return null;
         return lerpDouble(
-            aFits ? ar : available.width / available.height, bFits ? br : available.width / available.height, t);
+          aFits ? ar : available.width / available.height,
+          bFits ? br : available.width / available.height,
+          t,
+        );
       },
       (bounds, values) {
         final (left, right) = split(values);
         final transition = prepared.layer(
-            bounds, direction, index, left, right, () => from.build(bounds, left), () => to.build(bounds, right));
+          bounds,
+          direction,
+          index,
+          left,
+          right,
+          () => from.build(bounds, left),
+          () => to.build(bounds, right),
+        );
         return transition.sample(t);
       },
     );
@@ -139,12 +119,7 @@ class _TweenDecoration extends Decoration {
   }
 
   @override
-  int get hashCode => Object.hash(
-        super.hashCode,
-        beginDecoration,
-        endDecoration,
-        t,
-      );
+  int get hashCode => Object.hash(super.hashCode, beginDecoration, endDecoration, t);
 }
 
 // A sampled tween carries explicit layer identity even when endpoint borders
@@ -155,14 +130,14 @@ class _TweenBorder extends Border {
   final Border source;
 
   _TweenBorder(this.index, this.source, double offset)
-      : super(
-          sides: source.sides,
-          corners: source.corners,
-          outerCorners: source.outerCorners,
-          innerCorners: source.innerCorners,
-          ratio: source.ratio,
-          offset: offset,
-        );
+    : super(
+        sides: source.sides,
+        corners: source.corners,
+        outerCorners: source.outerCorners,
+        innerCorners: source.innerCorners,
+        ratio: source.ratio,
+        offset: offset,
+      );
 
   @override
   List<Side> get resolvedSides => source.resolvedSides;
@@ -182,8 +157,15 @@ class _DecorationTransition {
   final _layers = <int, ((Rect, TextDirection?, List<double>, List<double>), ContourTransition)>{};
   _DecorationTransition(this.begin, this.end);
 
-  ContourTransition layer(Rect bounds, TextDirection? direction, int index, List<double> fromSideOffsets,
-      List<double> toSideOffsets, ContourSample Function() buildFrom, ContourSample Function() buildTo) {
+  ContourTransition layer(
+    Rect bounds,
+    TextDirection? direction,
+    int index,
+    List<double> fromSideOffsets,
+    List<double> toSideOffsets,
+    ContourSample Function() buildFrom,
+    ContourSample Function() buildTo,
+  ) {
     final cached = _layers[index];
     if (cached != null &&
         cached.$1.$1 == bounds &&
@@ -201,9 +183,8 @@ class _DecorationTransition {
     // Bounds preparation has already consumed every scalar/side adjustment.
     var a = buildFrom();
     var b = buildTo();
-    ContourSample withoutWidths(ContourSample sample) => ContourSample([
-          for (final p in sample.points) p.withoutWidth(),
-        ]);
+    ContourSample withoutWidths(ContourSample sample) =>
+        ContourSample([for (final p in sample.points) p.withoutWidth()]);
     if (!hasBegin) a = withoutWidths(a);
     if (!hasEnd) b = withoutWidths(b);
     final result = ContourTransition(a, b, reusePointContext: cached == null);

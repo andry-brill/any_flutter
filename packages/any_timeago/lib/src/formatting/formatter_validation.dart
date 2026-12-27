@@ -6,11 +6,7 @@ void validateStandaloneCutoff(TimeAgoStep? cutoffStep) {
     return;
   }
   if (cutoffStep.cutoffAmount == null) {
-    throw ArgumentError.value(
-      cutoffStep,
-      'cutoffStep',
-      'A standalone cutoff step must define cutoffAmount.',
-    );
+    throw ArgumentError.value(cutoffStep, 'cutoffStep', 'A standalone cutoff step must define cutoffAmount.');
   }
   _validateStepConfiguration(cutoffStep, 'cutoffStep');
   _validateCutoffStep(cutoffStep, 'cutoffStep');
@@ -45,28 +41,16 @@ void _validateStepConfiguration(TimeAgoStep step, String name) {
     );
   }
   if (step.granularity != null && step.granularity! <= 0) {
-    throw ArgumentError.value(
-      step.granularity,
-      '$name.granularity',
-      'Granularity must be greater than zero.',
-    );
+    throw ArgumentError.value(step.granularity, '$name.granularity', 'Granularity must be greater than zero.');
   }
 }
 
 void _validateCutoffStep(TimeAgoStep step, String name) {
   if (step.cutoffAmount! <= 0) {
-    throw ArgumentError.value(
-      step.cutoffAmount,
-      '$name.cutoffAmount',
-      'Cutoff amount must be greater than zero.',
-    );
+    throw ArgumentError.value(step.cutoffAmount, '$name.cutoffAmount', 'Cutoff amount must be greater than zero.');
   }
   if (step.unit == null || step.unit == TimeAgoUnit.now) {
-    throw ArgumentError.value(
-      step.unit,
-      '$name.unit',
-      'A cutoff step must use a numeric unit.',
-    );
+    throw ArgumentError.value(step.unit, '$name.unit', 'A cutoff step must use a numeric unit.');
   }
 }
 
@@ -79,26 +63,14 @@ void validateMultiUnits(List<TimeAgoUnit> units) {
   for (var index = 0; index < units.length; index++) {
     final unit = units[index];
     if (unit == TimeAgoUnit.now) {
-      throw ArgumentError.value(
-        unit,
-        'units[$index]',
-        'The now unit is only valid in single-unit step lists.',
-      );
+      throw ArgumentError.value(unit, 'units[$index]', 'The now unit is only valid in single-unit step lists.');
     }
     if (!seen.add(unit)) {
-      throw ArgumentError.value(
-        unit,
-        'units[$index]',
-        'Multi-unit values must be unique.',
-      );
+      throw ArgumentError.value(unit, 'units[$index]', 'Multi-unit values must be unique.');
     }
     final rank = unit.index;
     if (rank >= previousRank) {
-      throw ArgumentError.value(
-        units,
-        'units',
-        'Multi-unit values must be ordered largest to smallest.',
-      );
+      throw ArgumentError.value(units, 'units', 'Multi-unit values must be ordered largest to smallest.');
     }
     previousRank = rank;
   }

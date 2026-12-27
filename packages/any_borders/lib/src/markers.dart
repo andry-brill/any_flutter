@@ -39,19 +39,8 @@ class SlashMarker extends _StrokeMarker {
   /// is `\` on the top and bottom and `/` on the left and right.
   final bool flip;
 
-  const SlashMarker({
-    this.count = 1,
-    this.flip = false,
-    super.width,
-    super.overhang,
-    super.fill,
-  });
-  const SlashMarker.doubleSlash({
-    this.flip = false,
-    super.width,
-    super.overhang,
-    super.fill,
-  }) : count = 2;
+  const SlashMarker({this.count = 1, this.flip = false, super.width, super.overhang, super.fill});
+  const SlashMarker.doubleSlash({this.flip = false, super.width, super.overhang, super.fill}) : count = 2;
 
   @override
   void validate() {
@@ -63,11 +52,12 @@ class SlashMarker extends _StrokeMarker {
 
   @override
   SlashMarker lerpTo(covariant SlashMarker other, double t) => SlashMarker(
-      count: t < .5 ? count : other.count,
-      flip: t < .5 ? flip : other.flip,
-      width: lerpDouble(width, other.width, t)!,
-      overhang: lerpDouble(overhang, other.overhang, t)!,
-      fill: lerpFill(other, t));
+    count: t < .5 ? count : other.count,
+    flip: t < .5 ? flip : other.flip,
+    width: lerpDouble(width, other.width, t)!,
+    overhang: lerpDouble(overhang, other.overhang, t)!,
+    fill: lerpFill(other, t),
+  );
 
   @override
   Path buildPath(SideFrame frame) {
@@ -83,7 +73,7 @@ class SlashMarker extends _StrokeMarker {
         frame.at(x - shift - w, -h),
         frame.at(x - shift + w, -h),
         frame.at(x + shift + w, h),
-        frame.at(x + shift - w, h)
+        frame.at(x + shift - w, h),
       ], true);
     }
     return path;
@@ -102,19 +92,19 @@ class ZigZagMarker extends _StrokeMarker {
 
   @override
   ZigZagMarker lerpTo(covariant ZigZagMarker other, double t) => ZigZagMarker(
-      width: lerpDouble(width, other.width, t)!,
-      overhang: lerpDouble(overhang, other.overhang, t)!,
-      fill: lerpFill(other, t));
+    width: lerpDouble(width, other.width, t)!,
+    overhang: lerpDouble(overhang, other.overhang, t)!,
+    fill: lerpFill(other, t),
+  );
 
   @override
   Path buildPath(SideFrame frame) {
     final h = frame.width / 2 + overhang, w = width / 2;
     final shift = math.min(h * .45, _span(frame) * .2);
     final line = [(0.0, -h), (shift, -h / 3), (-shift, h / 3), (0.0, h)];
-    return Path()
-      ..addPolygon([
-        for (final (x, y) in line) frame.at(x - w, y),
-        for (final (x, y) in line.reversed) frame.at(x + w, y),
-      ], true);
+    return Path()..addPolygon([
+      for (final (x, y) in line) frame.at(x - w, y),
+      for (final (x, y) in line.reversed) frame.at(x + w, y),
+    ], true);
   }
 }

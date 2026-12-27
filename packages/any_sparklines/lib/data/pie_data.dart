@@ -2,6 +2,7 @@ import 'dart:collection';
 import 'dart:ui';
 
 import 'package:any_sparklines/interfaces/pie_offset.dart';
+
 import '../interfaces/chart_border.dart';
 import '../interfaces/chart_flip.dart';
 import '../interfaces/chart_insets.dart';
@@ -124,8 +125,8 @@ class PieData
     this.border,
     this.borderRadius,
     this.pointStyle,
-  })  : rotation = ChartRotation.d90,
-        flip = ChartFlip.acrossY;
+  }) : rotation = ChartRotation.d90,
+       flip = ChartFlip.acrossY;
 
   PieData copyWith({
     bool? visible,

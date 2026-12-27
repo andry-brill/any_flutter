@@ -34,6 +34,10 @@ void checkOwner(String directory, {bool private = false}) {
   final spec = manifest(directory);
   final prefix = directory == '.' ? '' : '$directory/';
   require((spec['publish_to'] == 'none') == private, 'Wrong publish_to in ${prefix}pubspec.yaml.');
+  require(!spec.containsKey('dependency_overrides'), 'Keep overrides out of ${prefix}pubspec.yaml.');
+  if (directory != '.') {
+    require(spec['resolution'] == 'workspace', 'Set resolution: workspace in ${prefix}pubspec.yaml.');
+  }
   require(
     spec['dev_dependencies']?['lints'] == manifest('.')['dev_dependencies']['lints'],
     'Align lints in $directory.',
@@ -46,12 +50,19 @@ void checkOwner(String directory, {bool private = false}) {
   final environment = spec['environment'];
   final current = Version.parse(Platform.version.split(' ').first);
   require(VersionConstraint.parse(environment['sdk']).allows(current), '$directory must support Dart $current.');
-  if (private && directory != '.') {
+  if (!private) {
+    checkLibrarySdk(directory, environment, flutter: spec['dependencies']?['flutter'] != null);
+  } else if (directory != '.') {
     require(
       environment['flutter'] == '>=$flutterPin' && environment['sdk'] == manifest('.')['environment']['sdk'],
       'Align the development SDK constraints for $directory with the root.',
     );
   }
+}
+
+void checkLibrarySdk(String directory, Map environment, {required bool flutter}) {
+  require(environment['sdk'] == '>=3.13.7 <4.0.0', 'Align the Dart SDK constraint in $directory.');
+  require(environment['flutter'] == (flutter ? '>=3.47.9' : null), 'Check the Flutter SDK constraint in $directory.');
 }
 
 void checkPackage(Package p, Set<String> tracked) {
@@ -120,18 +131,34 @@ void checkPackage(Package p, Set<String> tracked) {
   }
 }
 
-void checkTrackedFiles(Set<String> files, Iterable<String> apps) {
-  final locks = {'pubspec.lock', 'tool/screenshots/pubspec.lock', for (final app in apps) '$app/pubspec.lock'};
-  final overrides = {
-    'packages/any_layout/pubspec_overrides.yaml',
-    'packages/any_layout/example/pubspec_overrides.yaml',
-  };
+void checkTrackedFiles(Set<String> files, Iterable<String> workspace) {
+  require(files.contains('pubspec.lock'), 'Track the root workspace lockfile.');
+  final members = workspace.map((dir) => path.posix.join(dir, 'pubspec.yaml')).map(path.posix.normalize).toSet();
   for (final file in files) {
-    if (path.basename(file) == 'pubspec.lock') require(locks.remove(file), 'Unexpected library lockfile $file.');
-    if (file.endsWith('pubspec_overrides.yaml')) require(overrides.contains(file), 'Unexpected override $file.');
+    switch (path.basename(file)) {
+      case 'pubspec.yaml':
+        require(members.remove(file), 'Missing workspace member for $file.');
+      case 'pubspec.lock':
+        require(file == 'pubspec.lock', 'Unexpected nested lockfile $file.');
+      case 'pubspec_overrides.yaml':
+        throw StateError('Unexpected override $file.');
+    }
     require(!file.contains('/.github/workflows/'), 'Move $file to the repository workflows.');
   }
-  require(locks.isEmpty, 'Missing application lockfiles: ${locks.join(', ')}.');
+  require(members.isEmpty, 'Untracked workspace manifests: ${members.join(', ')}.');
+}
+
+Iterable<String> workspaceDirectories() {
+  // Let Pub expand the globs, including nested examples and the site.
+  final result = Process.runSync(Platform.resolvedExecutable, [
+    'pub',
+    'workspace',
+    'list',
+    '--json',
+  ], stdoutEncoding: utf8);
+  if (result.exitCode != 0) throw StateError(result.stderr.toString());
+  final members = jsonDecode(result.stdout as String)['packages'] as List;
+  return members.map((member) => path.posix.joinAll(path.split(path.relative(member['path']))));
 }
 
 void checkMetadata() {
@@ -139,12 +166,12 @@ void checkMetadata() {
   if (git.exitCode != 0) throw StateError(git.stderr.toString());
   final files = (git.stdout as String).split('\x00').where((file) => file.isNotEmpty).toSet();
   final entries = packages;
-  checkTrackedFiles(files, entries.expand((p) => p.apps));
+  checkTrackedFiles(files, workspaceDirectories());
   checkOwner('.', private: true);
   checkOwner('tool/screenshots', private: true);
   for (final p in entries) {
     checkPackage(p, files);
   }
   checkLinks({for (final file in files.where((file) => file.endsWith('.md'))) file: read(file)}, files);
-  print('Verified ${entries.length} packages, their apps, lockfiles and documentation links.');
+  print('Verified the workspace, ${entries.length} libraries, their apps and documentation links.');
 }

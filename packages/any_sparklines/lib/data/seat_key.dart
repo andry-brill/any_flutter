@@ -10,13 +10,8 @@ class SeatKey {
   final Object? area;
   final Set<Object> tags;
 
-  SeatKey({
-    required this.label,
-    required this.row,
-    required this.column,
-    this.area,
-    Set<Object> tags = const {},
-  }) : tags = Set<Object>.unmodifiable(tags);
+  SeatKey({required this.label, required this.row, required this.column, this.area, Set<Object> tags = const {}})
+    : tags = Set<Object>.unmodifiable(tags);
 
   @override
   bool operator ==(Object other) =>
@@ -40,11 +35,11 @@ class SeatSelector {
     Set<int> columns = const {},
     Set<Object?> areas = const {},
     Set<Set<Object>> tags = const {},
-  })  : labels = Set<String>.unmodifiable(labels),
-        rows = Set<int>.unmodifiable(rows),
-        columns = Set<int>.unmodifiable(columns),
-        areas = Set<Object?>.unmodifiable(areas),
-        tags = Set<Set<Object>>.unmodifiable(tags.map((group) => Set<Object>.unmodifiable(group)));
+  }) : labels = Set<String>.unmodifiable(labels),
+       rows = Set<int>.unmodifiable(rows),
+       columns = Set<int>.unmodifiable(columns),
+       areas = Set<Object?>.unmodifiable(areas),
+       tags = Set<Set<Object>>.unmodifiable(tags.map((group) => Set<Object>.unmodifiable(group)));
 
   bool matches(SeatKey key) {
     if (labels.isNotEmpty && !labels.contains(key.label)) return false;

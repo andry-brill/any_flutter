@@ -3,11 +3,7 @@ import 'package:flutter/widgets.dart';
 
 const LocaleConfig locale = LocaleConfig(
   locale: Locale.fromSubtags(languageCode: 'ko'),
-  formats: TimeAgoFormatSet(
-    long: _long,
-    short: _short,
-    mini: _mini,
-  ),
+  formats: TimeAgoFormatSet(long: _long, short: _short, mini: _mini),
   calendar: TimeAgoCalendarLabels(
     yesterday: '어제',
     today: '오늘',
@@ -15,11 +11,7 @@ const LocaleConfig locale = LocaleConfig(
     dateTime: '{1} {0}',
     relativeDateTime: '{1} {0}',
   ),
-  now: TimeAgoNowLabels(
-    past: '1초 전',
-    current: '지금',
-    future: '1초 후',
-  ),
+  now: TimeAgoNowLabels(past: '1초 전', current: '지금', future: '1초 후'),
   functions: IntlTimeAgoLocaleFunctions(_localeName),
 );
 
@@ -46,16 +38,8 @@ const _long = TimeAgoFormatLabels(
     quarter: TimeAgoPluralLabels.same('{0}분기'),
     year: TimeAgoPluralLabels.same('{0}년'),
   ),
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} 전',
-    future: '{0} 후',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} 전', future: '{0} 후'),
 );
 
 const _short = TimeAgoFormatLabels(
@@ -70,16 +54,8 @@ const _short = TimeAgoFormatLabels(
     year: TimeAgoRelativeUnitLabels.same(current: '올해', past: '{0}년 전', future: '{0}년 후'),
   ),
   units: _compactUnits,
-  list: TimeAgoListPatterns(
-    pair: '{0}, {1}',
-    start: '{0}, {1}',
-    middle: '{0}, {1}',
-    end: '{0}, {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} 전',
-    future: '{0} 후',
-  ),
+  list: TimeAgoListPatterns(pair: '{0}, {1}', start: '{0}, {1}', middle: '{0}, {1}', end: '{0}, {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} 전', future: '{0} 후'),
 );
 
 const _compactUnits = TimeAgoUnitLabels(
@@ -95,33 +71,41 @@ const _compactUnits = TimeAgoUnitLabels(
 
 const _mini = TimeAgoFormatLabels(
   relative: TimeAgoRelativeLabels(
-    second:
-        TimeAgoRelativeUnitLabels(past: TimeAgoPluralLabels.same('{0}초 전'), future: TimeAgoPluralLabels.same('{0}초 후')),
-    minute:
-        TimeAgoRelativeUnitLabels(past: TimeAgoPluralLabels.same('{0}분 전'), future: TimeAgoPluralLabels.same('{0}분 후')),
+    second: TimeAgoRelativeUnitLabels(
+      past: TimeAgoPluralLabels.same('{0}초 전'),
+      future: TimeAgoPluralLabels.same('{0}초 후'),
+    ),
+    minute: TimeAgoRelativeUnitLabels(
+      past: TimeAgoPluralLabels.same('{0}분 전'),
+      future: TimeAgoPluralLabels.same('{0}분 후'),
+    ),
     hour: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('{0}시간 전'), future: TimeAgoPluralLabels.same('{0}시간 후')),
-    day:
-        TimeAgoRelativeUnitLabels(past: TimeAgoPluralLabels.same('{0}일 전'), future: TimeAgoPluralLabels.same('{0}일 후')),
-    week:
-        TimeAgoRelativeUnitLabels(past: TimeAgoPluralLabels.same('{0}주 전'), future: TimeAgoPluralLabels.same('{0}주 후')),
+      past: TimeAgoPluralLabels.same('{0}시간 전'),
+      future: TimeAgoPluralLabels.same('{0}시간 후'),
+    ),
+    day: TimeAgoRelativeUnitLabels(
+      past: TimeAgoPluralLabels.same('{0}일 전'),
+      future: TimeAgoPluralLabels.same('{0}일 후'),
+    ),
+    week: TimeAgoRelativeUnitLabels(
+      past: TimeAgoPluralLabels.same('{0}주 전'),
+      future: TimeAgoPluralLabels.same('{0}주 후'),
+    ),
     month: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('{0}개월 전'), future: TimeAgoPluralLabels.same('{0}개월 후')),
+      past: TimeAgoPluralLabels.same('{0}개월 전'),
+      future: TimeAgoPluralLabels.same('{0}개월 후'),
+    ),
     quarter: TimeAgoRelativeUnitLabels(
-        past: TimeAgoPluralLabels.same('{0}분기 전'), future: TimeAgoPluralLabels.same('{0}분기 후')),
-    year:
-        TimeAgoRelativeUnitLabels(past: TimeAgoPluralLabels.same('{0}년 전'), future: TimeAgoPluralLabels.same('{0}년 후')),
+      past: TimeAgoPluralLabels.same('{0}분기 전'),
+      future: TimeAgoPluralLabels.same('{0}분기 후'),
+    ),
+    year: TimeAgoRelativeUnitLabels(
+      past: TimeAgoPluralLabels.same('{0}년 전'),
+      future: TimeAgoPluralLabels.same('{0}년 후'),
+    ),
   ),
   units: _compactUnits,
-  list: TimeAgoListPatterns(
-    pair: '{0} {1}',
-    start: '{0} {1}',
-    middle: '{0} {1}',
-    end: '{0} {1}',
-  ),
-  direction: TimeAgoDirectionPatterns(
-    past: '{0} 전',
-    future: '{0} 후',
-  ),
+  list: TimeAgoListPatterns(pair: '{0} {1}', start: '{0} {1}', middle: '{0} {1}', end: '{0} {1}'),
+  direction: TimeAgoDirectionPatterns(past: '{0} 전', future: '{0} 후'),
   now: '지금',
 );
