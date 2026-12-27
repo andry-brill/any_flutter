@@ -293,30 +293,6 @@ void main() {
     expect(b.globalColorDomain, a.globalColorDomain);
   });
 
-  test('prepared layout, standalone presentation and isolate layout agree', () async {
-    final tree = _promote(_domainTree());
-    final engine = TreemapLayoutEngine<String>();
-    const viewport = TreemapBounds.fromLTWH(0, 0, 600, 400);
-    const config = TreemapLayoutConfig<String>(maxVisibleDepth: 1);
-    final sync = engine.layout(tree: tree, viewport: viewport, config: config);
-    final asynchronous = await engine.layoutAsync(
-      tree: tree,
-      viewport: viewport,
-      config: config,
-      fallbackToSynchronous: false,
-    );
-    expect(asynchronous.nodes.map((n) => n.key), sync.nodes.map((n) => n.key));
-    expect(asynchronous.nodes.map((n) => n.bounds), sync.nodes.map((n) => n.bounds));
-    expect(sync.nodes.map((n) => n.key).toSet(), {const TreemapKey.source('a'), const TreemapKey.source('sixty')});
-    final state = TreemapPresentationState.fromData(data: TreemapData.fromTree(tree), targetSnapshot: sync);
-    final scale = state.resolveColorScale(
-      TreemapColorScale.interpolated(colors: const [Colors.blue, Colors.red], fallback: Colors.grey),
-    );
-    expect(scale.minimum, 10);
-    expect(scale.maximum, 60);
-    expect(state.details.containsKey(const TreemapKey.source('b')), isFalse);
-  });
-
   testWidgets('charts and breadcrumbs share only prepared identities', (tester) async {
     final tree = _promote<String>(
       TreemapNode<String>(
@@ -370,5 +346,31 @@ void main() {
     expect(capture.visual.presentation.hoveredKey, const TreemapKey.source('sixty'));
     expect(capture.visual.presentation.details.containsKey(const TreemapKey.source('b')), isFalse);
     expect(tester.takeException(), isNull);
+  });
+}
+
+void registerIsolateTests() {
+  test('prepared layout, standalone presentation and isolate layout agree', () async {
+    final tree = _promote(_domainTree());
+    final engine = TreemapLayoutEngine<String>();
+    const viewport = TreemapBounds.fromLTWH(0, 0, 600, 400);
+    const config = TreemapLayoutConfig<String>(maxVisibleDepth: 1);
+    final sync = engine.layout(tree: tree, viewport: viewport, config: config);
+    final asynchronous = await engine.layoutAsync(
+      tree: tree,
+      viewport: viewport,
+      config: config,
+      fallbackToSynchronous: false,
+    );
+    expect(asynchronous.nodes.map((n) => n.key), sync.nodes.map((n) => n.key));
+    expect(asynchronous.nodes.map((n) => n.bounds), sync.nodes.map((n) => n.bounds));
+    expect(sync.nodes.map((n) => n.key).toSet(), {const TreemapKey.source('a'), const TreemapKey.source('sixty')});
+    final state = TreemapPresentationState.fromData(data: TreemapData.fromTree(tree), targetSnapshot: sync);
+    final scale = state.resolveColorScale(
+      TreemapColorScale.interpolated(colors: const [Colors.blue, Colors.red], fallback: Colors.grey),
+    );
+    expect(scale.minimum, 10);
+    expect(scale.maximum, 60);
+    expect(state.details.containsKey(const TreemapKey.source('b')), isFalse);
   });
 }

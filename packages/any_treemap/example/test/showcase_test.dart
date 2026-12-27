@@ -454,14 +454,15 @@ void main() {
     final store = ShowcaseStore();
     addTearDown(store.dispose);
     await app(tester, store);
+    // Prime the actual asset outside the fake clock. Build the dialog before
+    // letting its FutureBuilder receive the result from the real event loop.
+    final source = await tester.runAsync(() => rootBundle.loadString('lib/showcase/spending.dart'));
     await tester.tap(find.text('View code'));
-    await tester.pumpAndSettle();
+    await tester.pump();
     expect(find.byType(SourceDialog), findsOneWidget);
-    // Asset loads complete outside the fake test clock.
-    await tester.runAsync(() async {
-      await rootBundle.loadString('lib/showcase/spending.dart');
-    });
+    await tester.runAsync(() => Future<void>.delayed(Duration.zero));
     await tester.pumpAndSettle();
+    expect(find.text(source!), findsOneWidget);
     expect(find.textContaining('Widget spendingChart'), findsOneWidget);
     await tester.tap(find.byTooltip('Close source'));
     await tester.pumpAndSettle();

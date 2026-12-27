@@ -5,8 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'support/pump_app.dart';
 
-const _title = TextStyle(fontFamily: 'Ahem', fontSize: 20, height: 1);
-const _value = TextStyle(fontFamily: 'Ahem', fontSize: 10, height: 1);
+const _title = TextStyle(fontFamily: 'FlutterTest', fontSize: 20, height: 1);
+const _value = TextStyle(fontFamily: 'FlutterTest', fontSize: 10, height: 1);
 const _base = TreemapLabelConfig<String>(
   titleStyle: _title,
   valueStyle: _value,

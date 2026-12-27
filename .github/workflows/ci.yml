@@ -17,6 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       packages: ${{ steps.discover.outputs.packages }}
+      web: ${{ steps.discover.outputs.web }}
     steps:
       - uses: actions/checkout@v6
       - uses: subosito/flutter-action@v2
@@ -44,6 +45,8 @@ jobs:
           cache: true
       - run: dart pub get --enforce-lockfile
       - run: dart run tool/check.dart ${{ matrix.package.name }}
+      - name: Validate publication archive
+        run: dart run tool/check.dart ${{ matrix.package.name }} --archives
       - run: git diff --exit-code
       - uses: actions/upload-artifact@v7
         if: failure()
@@ -74,21 +77,22 @@ jobs:
           path: tool/screenshots/build/previews/
           if-no-files-found: ignore
 
-  text-chrome:
-    timeout-minutes: 15
+  web:
+    needs: repository
+    name: ${{ matrix.package }} web (${{ matrix.mode }})
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(needs.repository.outputs.web) }}
+        mode: [debug, release]
+    timeout-minutes: 25
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: packages/any_text
     steps:
       - uses: actions/checkout@v6
       - uses: subosito/flutter-action@v2
         with:
           flutter-version-file: .fvmrc
           cache: true
-      - run: flutter pub get --no-example
-      - run: flutter test --no-pub --platform chrome
-      - run: flutter pub get --enforce-lockfile
-        working-directory: packages/any_text/example
-      - run: flutter test --no-pub --platform chrome
-        working-directory: packages/any_text/example
+      - run: dart pub get --enforce-lockfile
+      - name: Check CanvasKit and Skwasm in Chrome
+        run: dart run tool/check_web.dart ${{ matrix.package }} --${{ matrix.mode }}

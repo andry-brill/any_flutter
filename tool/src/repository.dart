@@ -2,9 +2,39 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:path/path.dart' as path;
+import 'package:pub_semver/pub_semver.dart';
 import 'package:yaml/yaml.dart';
 
 const repository = 'https://github.com/andry-brill/any_flutter';
+List<String> get webPackages => [
+  for (final package in packages)
+    if (!package.pure) package.name,
+];
+
+// These suites explicitly load fonts and source files from the app bundle.
+const assetSuites = {
+  'any_treemap': {'example/test/showcase_test.dart'},
+};
+
+// Only the native package jobs have a filesystem, isolates and the reference
+// rasterizer for our goldens. Keep this list explicit and checked for stale paths.
+const nativeSuites = {
+  'any_borders': {
+    'test/coincident_golden_test.dart',
+    'test/corner_gallery_test.dart',
+    'test/gallery_golden_test.dart',
+    'test/geometry_fixtures_test.dart',
+  },
+  'any_layout': {'test/grid_golden_test.dart'},
+  'any_treemap': {
+    'test/golden_test.dart',
+    'test/isolate_test.dart',
+    'test/layout_strategy_regression_test.dart',
+    'test/source_test.dart',
+    'example/test/showcase_golden_test.dart',
+    'example/test/recipes_golden_test.dart',
+  },
+};
 
 String get flutterPin => jsonDecode(File('.fvmrc').readAsStringSync())['flutter'] as String;
 
@@ -18,13 +48,20 @@ class Package {
 
   bool get pure => spec['environment']['flutter'] == null;
   String get version => spec['version'] as String;
-  String get minimum => pure ? flutterPin : (spec['environment']['flutter'] as String).replaceFirst('>=', '');
+  String get minimum {
+    final constraint = VersionConstraint.parse(spec['environment'][pure ? 'sdk' : 'flutter'] as String);
+    if (constraint is! VersionRange || !constraint.includeMin || constraint.min == null) {
+      throw StateError('$name needs an inclusive SDK minimum for the consumer check.');
+    }
+    return constraint.min.toString();
+  }
 
   Iterable<String> get apps =>
       ['example', 'site'].map((app) => '$directory/$app').where((app) => File('$app/pubspec.yaml').existsSync());
 
   Map<String, String> get matrix => {
     'name': name,
+    'sdk': pure ? 'dart' : 'flutter',
     'minimum': minimum,
     'runner': const {'any_treemap', 'any_layout', 'any_borders', 'any_text'}.contains(name)
         ? 'windows-latest'

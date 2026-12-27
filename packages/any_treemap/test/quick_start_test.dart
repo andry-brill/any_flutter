@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:any_treemap/src/painters/tile_painter.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -51,20 +49,6 @@ class ProductTreemap extends StatelessWidget {
 
 void main() {
   testWidgets('the documented quick start compiles and reuses its prepared geometry', (tester) async {
-    final readme = File('README.md')
-        .readAsStringSync()
-        .replaceAll('\r\n', '\n')
-        .split('## Quick start')
-        .last
-        .split('```dart\n')[1]
-        .split('\n```')
-        .first;
-    final compiled = File('test/quick_start_test.dart')
-        .readAsStringSync()
-        .replaceAll('\r\n', '\n')
-        .split('// README example begins\n')[1]
-        .split('\n// README example ends')[0];
-    expect(compiled.trim(), readme.trim());
     Future<void> pump() async {
       await tester.pumpWidget(
         Directionality(

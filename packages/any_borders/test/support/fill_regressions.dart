@@ -1,7 +1,6 @@
 import 'dart:ui' as ui;
 
 import 'package:any_borders/any_borders.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart' hide BoxBorder, BoxDecoration, Shadow;
 
 // Shared by the native regression test and the standalone browser check.
@@ -98,7 +97,6 @@ Future<int> checkSideFillRegressions() async {
           border: BoxBorder(corners: corner, top: sides[0], right: sides[1], bottom: sides[2], left: sides[3]));
       final contour = decoration.buildContour(const Size(100, 80), TextDirection.ltr);
       final outer = contour.pathFor(ShapeBase.outerBorder), inner = contour.pathFor(ShapeBase.innerBorder);
-      final regionPaths = contour.regions(backgroundMerge: false).regions.map((r) => r.$2).toList();
       final topBounds =
           contour.regions(backgroundMerge: false).regions.singleWhere((r) => r.$1 == sides[0]).$2.getBounds();
       for (final dpr in [1, 2, 3]) {
@@ -170,14 +168,6 @@ Future<int> checkSideFillRegressions() async {
                 ];
                 final safelyInside = neighborhood.every((q) => outer.contains(q) && !inner.contains(q));
                 if (!safelyInside) continue;
-                // CanvasKit has a pre-existing DPR-3 diagonal seam deficit in
-                // both grouped and direct rendering (e.g. alpha 111 vs 128).
-                // The full-image comparison above preserves those seam pixels.
-                // Assert analytic alpha in side interiors on web, and across
-                // the whole seam on native, using the unchanged six-level bound.
-                if (kIsWeb && !regionPaths.any((path) => neighborhood.every(path.contains))) {
-                  continue;
-                }
                 final alpha = bytes.getUint8((y * image.width + x) * 4 + 3);
                 if ((alpha - 128).abs() > 6) {
                   throw StateError('$corner $mode seam DPR $dpr at $p: alpha=$alpha');

@@ -291,7 +291,9 @@ void main() {
       throwsA(isA<TreemapLayoutException>()),
     );
   });
+}
 
+void registerIsolateTests() {
   test('all configurable built-ins work in isolates without fallback', () async {
     for (final strategy in layoutStrategies) {
       final configured = withLayoutAxis(strategy, TreemapAxis.vertical);

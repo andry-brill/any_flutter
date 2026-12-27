@@ -4,7 +4,7 @@ import 'dart:ui';
 import 'package:any_sparklines/any_sparklines.dart';
 import 'package:any_sparklines/data/layout_data.dart';
 import 'package:any_sparklines/data/pie_slice_data.dart';
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('pie data bounds exclude all visual lengths', () {

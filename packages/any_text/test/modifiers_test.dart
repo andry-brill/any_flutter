@@ -150,7 +150,7 @@ void main() {
     }
     final before = observed.length;
     final box = tester.renderObject<RenderBox>(find.byType(text.Text));
-    expect(box.getMaxIntrinsicWidth(double.infinity), ahemWidth(98));
+    expect(box.getMaxIntrinsicWidth(double.infinity), 98);
     box.getDryLayout(const BoxConstraints(maxWidth: 80));
     expect(observed, List.filled(before, 'a'));
     expect(before, greaterThan(0));
@@ -199,7 +199,7 @@ void main() {
     await pumpText(tester, text.Text(pair), loose: true);
     final box = tester.renderObject<RenderBox>(find.byType(text.Text));
     // Two letters, two separating spaces, and five decorated characters.
-    expect(box.getMaxIntrinsicWidth(double.infinity), ahemWidth(9 * 14));
+    expect(box.getMaxIntrinsicWidth(double.infinity), 9 * 14);
     expect(calls, ['zzokz']);
     expect(find.semantics.byLabel('Go  ok'), findsOne);
 

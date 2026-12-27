@@ -74,15 +74,29 @@ counts each demo's own tests. Sparklines also has a separate site.
   runnable examples, assets, licenses and overview files. The separate site,
   test fixtures, local overrides and lockfiles stayed out of the archives.
   Actionlint passed all three workflows.
-- All 51 Text tests and its three demo tests passed in Chrome. On Windows a
-  temporary copy of the pinned test runner served CanvasKit using URL path
-  separators. CI runs these suites on Linux. Ahem is loaded explicitly on the
-  web. Only nonzero browser font advances allow 0.001 logical pixels of rounding.
+- All 51 Text tests and three demo tests passed on both CanvasKit and Skwasm.
+  The original Windows run needed a temporary copy of Flutter's test server
+  with URL path separators. The [Linux web checks](development.md#canvaskit-and-skwasm-in-chrome)
+  serve the build directly. The suites use the bundled `FlutterTest` font
+  and compare widths exactly.
 - Two Borders comparisons reported success despite creating difference images.
   Passing PNG bytes to the matcher exposed both failures. The original import,
   consolidated code and newer SDK produced identical ticket and gem renders.
   After reviewing the edge differences, only those two fixtures were refreshed.
   All 521 tests then passed on both SDKs with exact image comparisons.
+
+## Browser coverage after migration
+
+The [Linux web checks](development.md#canvaskit-and-skwasm-in-chrome) ran
+1,447 library tests and 88 application tests on **each** of CanvasKit and
+Skwasm. Both renderers also passed Borders' release painting checks.
+
+The full native Flutter run covered the same 1,535 tests plus 82 checks
+that need files, isolates or reference images. Those 82 comprise 25 Borders
+checks, two Layout goldens, 14 Treemap library checks and 41 Treemap example
+goldens. The Treemap README comparison now runs separately from its widget
+test, accounting for one additional test since migration. Layout Engine
+keeps its 199 standalone Dart tests.
 
 ## Release boundaries
 

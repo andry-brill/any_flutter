@@ -82,7 +82,7 @@ void main() {
     for (final direction in TextDirection.values) {
       await pumpText(tester, pair, direction: direction, loose: true);
       final box = tester.renderObject<RenderBox>(find.byType(text.Text));
-      expect(box.getMaxIntrinsicWidth(double.infinity), ahemWidth(20 + 24 + 2 * 16 + 10));
+      expect(box.getMaxIntrinsicWidth(double.infinity), 20 + 24 + 2 * 16 + 10);
       expect(box.getDryLayout(const BoxConstraints()).width, box.getMaxIntrinsicWidth(double.infinity));
       expect(box.getDryLayout(box.constraints), box.size);
       expect(find.semantics.byLabel('AB  C'), findsOne);

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Preserve holes in combined paths across renderers. Fix missing round dash
+  caps on zigzag borders when clipping returns an empty path.
+- Retry rejected geometry operations before their operands are discarded.
+  Keep translucent solid sides at the same opacity across bevel joins.
+
 ## 4.0.0
 
 ### Breaking changes since 3.3.0

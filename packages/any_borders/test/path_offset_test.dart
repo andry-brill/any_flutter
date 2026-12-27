@@ -252,7 +252,9 @@ void main() {
                   sides: Side(width: 3, align: 0, color: _color)))
           .buildContour(_size, null);
       final expected = Path.combine(
-          PathOperation.xor, contour.pathFor(ShapeBase.outerBorder), contour.pathFor(ShapeBase.innerBorder));
+          PathOperation.xor, contour.pathFor(ShapeBase.outerBorder), contour.pathFor(ShapeBase.innerBorder))
+        ..fillType = PathFillType.evenOdd;
+      expect(expected.contains(_size.center(Offset.zero)), isFalse);
       final actual = contour.regions(backgroundMerge: false).regions.single.$2;
       _sameArea(actual, expected);
       expect(work[GeometryWork.boolean], greaterThan(0));

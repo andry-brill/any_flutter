@@ -41,23 +41,6 @@ void main() {
     expect(TreemapGeometryDiagnostics.validate(snapshot), isEmpty);
   });
 
-  test('optional isolate layout preserves keys and geometry', () async {
-    final engine = TreemapLayoutEngine<String>();
-    final synchronous = engine.layout(
-      tree: TreemapNormalizer.normalize(_tree()),
-      viewport: const TreemapBounds.fromLTWH(0, 0, 200, 100),
-    );
-    final isolated = await engine.layoutAsync(
-      tree: TreemapNormalizer.normalize(_tree()),
-      viewport: const TreemapBounds.fromLTWH(0, 0, 200, 100),
-      fallbackToSynchronous: false,
-    );
-    expect(isolated.index.keys, unorderedEquals(synchronous.index.keys));
-    for (final key in synchronous.index.keys) {
-      expect(isolated.index[key]!.bounds, synchronous.index[key]!.bounds);
-    }
-  });
-
   testWidgets('a fromRecords node uses the standard chart contract', (tester) async {
     final records = [(region: 'North', item: 'A', value: 3.0), (region: 'South', item: 'B', value: 2.0)];
     TreemapGeometrySnapshot<String>? snapshot;
@@ -96,5 +79,24 @@ void main() {
       tooltip.copyWith(placement: TreemapTooltipPlacement.left),
     );
     expect(const TreemapAppearance(color: Colors.blue), const TreemapAppearance(color: Colors.blue));
+  });
+}
+
+void registerIsolateTests() {
+  test('optional isolate layout preserves keys and geometry', () async {
+    final engine = TreemapLayoutEngine<String>();
+    final synchronous = engine.layout(
+      tree: TreemapNormalizer.normalize(_tree()),
+      viewport: const TreemapBounds.fromLTWH(0, 0, 200, 100),
+    );
+    final isolated = await engine.layoutAsync(
+      tree: TreemapNormalizer.normalize(_tree()),
+      viewport: const TreemapBounds.fromLTWH(0, 0, 200, 100),
+      fallbackToSynchronous: false,
+    );
+    expect(isolated.index.keys, unorderedEquals(synchronous.index.keys));
+    for (final key in synchronous.index.keys) {
+      expect(isolated.index[key]!.bounds, synchronous.index[key]!.bounds);
+    }
   });
 }

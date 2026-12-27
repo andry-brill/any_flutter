@@ -1,14 +1,14 @@
+import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'demo_palette.dart';
 import 'showcase/location.dart';
 import 'showcase/router.dart';
 import 'showcase/store.dart';
-import 'showcase/url_strategy_stub.dart' if (dart.library.js_interop) 'showcase/url_strategy_web.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  configureUrlStrategy();
+  usePathUrlStrategy();
   runApp(const TreemapExampleApp());
 }
 

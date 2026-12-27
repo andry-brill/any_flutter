@@ -8,7 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'support/pump_app.dart';
 
-const _style = TextStyle(fontFamily: 'Ahem', height: 1, color: Colors.white);
+const _style = TextStyle(fontFamily: 'FlutterTest', height: 1, color: Colors.white);
 const _leaf = TreemapKey.source('leaf');
 final _tree = TreemapNormalizer.normalize(
   TreemapNode<String>(

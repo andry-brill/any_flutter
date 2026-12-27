@@ -30,8 +30,8 @@ final _tree = TreemapNormalizer.normalize(
   ),
 );
 const _parent = TreemapKey.source('parent');
-const _title = TextStyle(fontFamily: 'Ahem', fontSize: 20, height: 1);
-const _value = TextStyle(fontFamily: 'Ahem', fontSize: 10, height: 1);
+const _title = TextStyle(fontFamily: 'FlutterTest', fontSize: 20, height: 1);
+const _value = TextStyle(fontFamily: 'FlutterTest', fontSize: 10, height: 1);
 const _padding = EdgeInsets.fromLTRB(4, 2, 4, 3);
 
 final class _CaptureTiles implements TreemapTileLayer<String> {
@@ -301,7 +301,7 @@ void main() {
           parentLabels: const TreemapParentLabelConfig(),
           config: const TreemapLabelConfig(
             padding: _padding,
-            titleStyle: TextStyle(fontFamily: 'Ahem', fontSize: 30, height: 1),
+            titleStyle: TextStyle(fontFamily: 'FlutterTest', fontSize: 30, height: 1),
             valueStyle: _value,
           ),
         ),

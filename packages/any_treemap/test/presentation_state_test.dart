@@ -288,7 +288,11 @@ void main() {
     );
     final buildsAfterLayout = tiles.builds;
     await tester.pumpAndSettle();
-    expect(find.text('domain 40.0 60.0'), findsOneWidget);
+    const minimum = 40.0, maximum = 60.0;
+    final scale = tiles.visual.presentation.resolveColorScale(_scale);
+    expect(scale.minimum, minimum);
+    expect(scale.maximum, maximum);
+    expect(find.text('domain $minimum $maximum'), findsOneWidget);
     expect(tiles.builds, buildsAfterLayout);
     expect(tiles.visual.presentation.displayedSnapshot, same(tiles.visual.presentation.displayedSnapshot!));
   });

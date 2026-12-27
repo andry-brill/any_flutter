@@ -67,6 +67,7 @@ void checkPackage(Package p, Set<String> tracked) {
     'analysis_options.yaml',
     '.pubignore',
     'screenshots/overview.png',
+    if (p.pure) 'tool/core_smoke.dart' else 'test/release.dart',
     if (p.pure) 'example/main.dart' else 'example/lib/main.dart',
   ]) {
     require(tracked.contains('$dir/$file'), 'Track $dir/$file.');
@@ -112,7 +113,7 @@ void checkPackage(Package p, Set<String> tracked) {
       appSpec['name'] == '${p.name}_${path.basename(app)}' && appSpec['dependencies'][p.name]?['path'] == '..',
       'Check the application name and local dependency in $app.',
     );
-    for (final file in ['web/index.html', 'lib/main.dart', 'lib/demo_palette.dart']) {
+    for (final file in ['web/index.html', 'lib/main.dart', 'lib/demo_palette.dart', 'test/release.dart']) {
       require(tracked.contains('$app/$file'), 'Track $app/$file.');
     }
     require(tracked.any((f) => f.startsWith('$app/test/') && f.endsWith('_test.dart')), 'Missing app tests in $app.');

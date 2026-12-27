@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Identify invalid `gapBefore` values in Flex and Wrap assertion messages
+  even when the compiler omits the original expression.
+
 ## 1.0.0
 
 ### Added

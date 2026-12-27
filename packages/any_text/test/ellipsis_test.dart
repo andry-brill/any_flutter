@@ -47,7 +47,7 @@ void main() {
     for (final (limit, expected) in [(41.0, 0.0), (42.0, 42.0), (57.0, 56.0)]) {
       await pumpText(tester, sample, width: limit, loose: true);
       final width = tester.getSize(find.byType(text.Text)).width;
-      expect(width, ahemWidth(expected));
+      expect(width, expected);
     }
     await pumpText(
       tester,

@@ -172,50 +172,6 @@ void main() {
       bitmap.dispose();
     });
   }
-
-  test('layered rounded, bevel, and scoop rendering and clipping', () async {
-    final recorder = ui.PictureRecorder();
-    final canvas = Canvas(recorder)..drawColor(_white, BlendMode.src);
-    const shapes = <Corner>[RoundedCorner(radius: 18), BevelCorner(radius: 18), InverseRoundedCorner(radius: 18)];
-    for (var row = 0; row < 2; row++) {
-      for (var col = 0; col < 3; col++) {
-        final origin = Offset(20.0 + 160 * col, 24.0 + 120 * row);
-        const size = Size(120, 64);
-        final shape = shapes[col];
-        final decoration = BoxDecoration.multi(
-          primaryBorderIndex: row == 0 ? 0 : 1,
-          borders: [
-            BoxBorder(corners: shape, sides: const Side(width: 8, align: Side.alignOutside, color: Color(0xFF153F4F))),
-            BoxBorder(
-                corners: shape,
-                sides: const Side(
-                    width: 4,
-                    align: Side.alignOutside,
-                    gradient: LinearGradient(colors: [Color(0xFF63DCC6), Color(0xFF3696DD)]))),
-            BoxBorder(corners: shape, sides: const Side(width: 2, align: Side.alignOutside, color: Color(0xFFFFFFFF))),
-          ],
-          background: const Background(color: Color(0xFFE6F3F1)),
-        );
-        final painter = decoration.createBoxPainter(() {});
-        painter.paint(canvas, origin, const ImageConfiguration(size: size, textDirection: TextDirection.ltr));
-        painter.dispose();
-        if (row == 1) {
-          canvas.save();
-          canvas.clipPath(decoration.getClipPath(origin & size, TextDirection.ltr));
-          for (var x = 0; x < 120; x += 12) {
-            canvas.drawRect(Rect.fromLTWH(origin.dx + x, origin.dy, 6, 64), Paint()..color = const Color(0xFF9DDCCF));
-          }
-          canvas.restore();
-        }
-      }
-    }
-    final picture = recorder.endRecording();
-    final image = await picture.toImage(480, 240);
-    picture.dispose();
-    await expectLater((await image.toByteData(format: ui.ImageByteFormat.png))!.buffer.asUint8List(),
-        matchesGoldenFile('goldens/multi_borders.png'));
-    image.dispose();
-  });
 }
 
 class _BoundsGradient extends LinearGradient {
@@ -288,4 +244,50 @@ class _TrackingImagePainter implements DecorationImagePainter {
 
   @override
   void dispose() => events.add('dispose');
+}
+
+void registerGoldenTests() {
+  test('layered rounded, bevel, and scoop rendering and clipping', () async {
+    final recorder = ui.PictureRecorder();
+    final canvas = Canvas(recorder)..drawColor(_white, BlendMode.src);
+    const shapes = <Corner>[RoundedCorner(radius: 18), BevelCorner(radius: 18), InverseRoundedCorner(radius: 18)];
+    for (var row = 0; row < 2; row++) {
+      for (var col = 0; col < 3; col++) {
+        final origin = Offset(20.0 + 160 * col, 24.0 + 120 * row);
+        const size = Size(120, 64);
+        final shape = shapes[col];
+        final decoration = BoxDecoration.multi(
+          primaryBorderIndex: row == 0 ? 0 : 1,
+          borders: [
+            BoxBorder(corners: shape, sides: const Side(width: 8, align: Side.alignOutside, color: Color(0xFF153F4F))),
+            BoxBorder(
+                corners: shape,
+                sides: const Side(
+                    width: 4,
+                    align: Side.alignOutside,
+                    gradient: LinearGradient(colors: [Color(0xFF63DCC6), Color(0xFF3696DD)]))),
+            BoxBorder(corners: shape, sides: const Side(width: 2, align: Side.alignOutside, color: Color(0xFFFFFFFF))),
+          ],
+          background: const Background(color: Color(0xFFE6F3F1)),
+        );
+        final painter = decoration.createBoxPainter(() {});
+        painter.paint(canvas, origin, const ImageConfiguration(size: size, textDirection: TextDirection.ltr));
+        painter.dispose();
+        if (row == 1) {
+          canvas.save();
+          canvas.clipPath(decoration.getClipPath(origin & size, TextDirection.ltr));
+          for (var x = 0; x < 120; x += 12) {
+            canvas.drawRect(Rect.fromLTWH(origin.dx + x, origin.dy, 6, 64), Paint()..color = const Color(0xFF9DDCCF));
+          }
+          canvas.restore();
+        }
+      }
+    }
+    final picture = recorder.endRecording();
+    final image = await picture.toImage(480, 240);
+    picture.dispose();
+    await expectLater((await image.toByteData(format: ui.ImageByteFormat.png))!.buffer.asUint8List(),
+        matchesGoldenFile('goldens/multi_borders.png'));
+    image.dispose();
+  });
 }

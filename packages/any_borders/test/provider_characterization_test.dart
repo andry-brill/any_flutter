@@ -122,7 +122,9 @@ void main() {
       expect(() => _expectSnapshot(pair.$1, pair.$2, 'structure'), throwsA(isA<TestFailure>()));
     }
   });
+}
 
+void registerFixtureTests() {
   test('canonical geometry, ownership and work characterization', () {
     final actual = <String, Object>{};
     void capture(String name, List<Contour> Function() build) {

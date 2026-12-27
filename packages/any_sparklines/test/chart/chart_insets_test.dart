@@ -5,7 +5,7 @@ import 'package:any_sparklines/any_sparklines.dart';
 import 'package:any_sparklines/chart/chart_insets.dart';
 import 'package:any_sparklines/chart/sparklines_painter.dart';
 import 'package:any_sparklines/data/layout_data.dart';
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 const _dimensions = LayoutData(
   minX: 0,

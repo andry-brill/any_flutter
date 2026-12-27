@@ -543,7 +543,7 @@ class _IntervalPaint {
   }
 
   Path _withClippedCaps(Path body, Path area, List<_Span> arcs) {
-    Path join({required bool flatten}) {
+    Path buildCaps({required bool flatten}) {
       final caps = Path();
       for (final arc in arcs) {
         caps.moveTo(arc.a.dx, arc.a.dy);
@@ -561,21 +561,26 @@ class _IntervalPaint {
         }
         caps.close();
       }
-      final ends = _combinePaths(PathOperation.intersect, caps, area);
-      final result = _combinePaths(PathOperation.union, body, ends);
-      // CanvasKit defers PathOps until the result is read.
-      if (kIsWeb) result.getBounds();
-      return result;
+      return caps;
     }
 
+    Path clip(Path caps) => _combinePaths(PathOperation.intersect, caps, area);
+    Path join(Path ends) => _combinePaths(PathOperation.union, body, ends);
+
+    final caps = buildCaps(flatten: false);
     try {
-      return join(flatten: false);
-    } catch (error) {
-      // A conic tangent to a short rail can fail even after operand
-      // normalization. CanvasKit reports a binding error for a null path.
-      if (!kIsWeb && error is! StateError) rethrow;
-      return join(flatten: true);
+      // Evaluate both operations. A failed tangent intersection can silently
+      // return an empty path, leaving a valid-looking union of just the body.
+      final ends = clip(caps);
+      if (!ends.getBounds().isEmpty) {
+        final result = join(ends);
+        if (!result.getBounds().isEmpty) return result;
+      }
+    } on StateError {
+      // A tangent conic can still be rejected after the path operation's
+      // algebraic retries. Rebuild the caps from bounded chords below.
     }
+    return join(clip(buildCaps(flatten: true)));
   }
 
   void _roundCap(Path path, _Span arc, int i, bool start) {

@@ -1,11 +1,103 @@
+import 'dart:io';
+
+import 'package:pub_semver/pub_semver.dart';
 import 'package:test/test.dart';
 
+import '../tool/check.dart' show PackageCheck, packageChecks, withPackageSources;
 import '../tool/src/catalogue.dart';
 import '../tool/src/links.dart';
 import '../tool/src/metadata.dart';
 import '../tool/src/repository.dart';
 
 void main() {
+  test('development, compatibility, archive and release commands are mutually exclusive', () {
+    final names = packages.map((p) => p.name);
+    final all = packageChecks(['--all'])!;
+    expect(all.mode, PackageCheck.development);
+    expect(all.selected.map((p) => p.name), names);
+    final archives = packageChecks(['--archives'])!;
+    expect(archives.mode, PackageCheck.archives);
+    expect(archives.selected.map((p) => p.name), names);
+    expect(packageChecks(['--all', '--upgrade'])!.mode, PackageCheck.upgrade);
+    for (final mode in PackageCheck.values) {
+      final checks = packageChecks(['any_text', if (mode != PackageCheck.development) '--${mode.name}'])!;
+      expect(checks.mode, mode);
+      expect(checks.selected.single.name, 'any_text');
+    }
+    expect(packageChecks(['unknown']), isNull);
+    expect(packageChecks(['any_text', '--archive']), isNull);
+    expect(packageChecks(['--all', '--upgrade', '--release']), isNull);
+    expect(packageChecks(['any_text', '--archives', '--upgrade']), isNull);
+  });
+
+  test('an upgrade uses current sources without changing the checkout or its application lock', () async {
+    final layout = Package('packages/any_layout');
+    final original = File('${layout.directory}/example/pubspec.lock');
+    final contents = original.readAsBytesSync();
+    late Directory scratch;
+    await withPackageSources(layout, (root, copy) async {
+      scratch = Directory(root);
+      expect(Directory('$root/.git').existsSync(), isFalse);
+      expect(Directory('${copy.directory}/.dart_tool').existsSync(), isFalse);
+      expect(Directory('${copy.directory}/example/build').existsSync(), isFalse);
+      expect(File('${copy.directory}/pubspec.lock').existsSync(), isFalse);
+      expect(copy.apps.single, '${copy.directory}/example');
+      for (final file in [
+        'analysis_options.yaml',
+        'tool/consumer.dart',
+        'packages/any_layout_engine/lib/any_layout_engine.dart',
+        '${layout.directory}/lib/any_layout.dart',
+        '${layout.directory}/pubspec_overrides.yaml',
+        '${layout.directory}/example/pubspec_overrides.yaml',
+        '${layout.directory}/example/test/release.dart',
+      ]) {
+        expect(File('$root/$file').readAsBytesSync(), File(file).readAsBytesSync(), reason: file);
+      }
+      final lock = File('${copy.directory}/example/pubspec.lock');
+      expect(lock.readAsBytesSync(), contents);
+      lock.writeAsStringSync('changed by upgrade');
+      expect(original.readAsBytesSync(), contents);
+    });
+    expect(scratch.existsSync(), isFalse);
+    expect(original.readAsBytesSync(), contents);
+  });
+
+  test('isolated checks propagate errors and remove temporary files on failure', () async {
+    late Directory scratch;
+    final failure = StateError('failed validation');
+    await expectLater(
+      withPackageSources(Package('packages/any_layout'), (root, copy) async {
+        scratch = Directory(root);
+        File('${copy.directory}/example/pubspec.lock').writeAsStringSync('temporary');
+        throw failure;
+      }),
+      throwsA(same(failure)),
+    );
+    expect(scratch.existsSync(), isFalse);
+  });
+
+  test('hosted Layout validation excludes the engine and both local overrides', () async {
+    await withPackageSources(Package('packages/any_layout'), (root, copy) async {
+      expect(Directory('$root/packages/any_layout_engine').existsSync(), isFalse);
+      expect(File('${copy.directory}/pubspec_overrides.yaml').existsSync(), isFalse);
+      expect(File('${copy.apps.single}/pubspec_overrides.yaml').existsSync(), isFalse);
+      expect(File('${copy.directory}/lib/any_layout.dart').existsSync(), isTrue);
+    }, hosted: true);
+  });
+
+  test('minimum consumer jobs use the declared SDK independently of the development pin', () {
+    for (final package in packages) {
+      final environment = package.spec['environment'];
+      final isFlutter = environment['flutter'] != null;
+      final constraint = VersionConstraint.parse(environment[isFlutter ? 'flutter' : 'sdk'] as String);
+      final job = package.matrix;
+      final minimum = Version.parse(job['minimum']!);
+      expect(job['sdk'], isFlutter ? 'flutter' : 'dart', reason: package.name);
+      expect(constraint.allows(minimum), isTrue, reason: package.name);
+      expect(constraint.allowsAny(VersionRange(max: minimum)), isFalse, reason: package.name);
+    }
+  });
+
   test('the catalogue can be refreshed without changing the surrounding text', () {
     final sample = 'Before\n$start\nold\n$end\nAfter';
     final updated = updateCatalogue(sample, packages);

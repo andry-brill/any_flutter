@@ -7,7 +7,7 @@ import 'package:any_sparklines/renderers/bar_chart_renderer.dart';
 import 'package:any_sparklines/renderers/between_line_renderer.dart';
 import 'package:any_sparklines/renderers/line_chart_renderer.dart';
 import 'package:any_sparklines/renderers/pie_chart_renderer.dart';
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 ChartTransform _transform() {
   const dimensions = LayoutData(

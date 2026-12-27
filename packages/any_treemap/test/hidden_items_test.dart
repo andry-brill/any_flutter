@@ -323,13 +323,16 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('A 1.0'), findsOneWidget);
-    expect(find.text('B 1.0'), findsOneWidget);
+    const hiddenWeight = 1.0;
+    expect(first.hiddenItems.value.totalWeight, hiddenWeight);
+    expect(find.text('A $hiddenWeight'), findsOneWidget);
+    expect(find.text('B $hiddenWeight'), findsOneWidget);
     rebuild(() => current = second);
     await tester.pumpAndSettle();
     expect(first.hiddenItems.value, const TreemapHiddenItemsState<String>.empty());
     expect(second.hiddenItems.value.items, hasLength(1));
-    expect(find.text('A 1.0'), findsOneWidget);
+    expect(second.hiddenItems.value.totalWeight, hiddenWeight);
+    expect(find.text('A $hiddenWeight'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
     await tester.pumpAndSettle();
     expect(second.hiddenItems.value, const TreemapHiddenItemsState<String>.empty());

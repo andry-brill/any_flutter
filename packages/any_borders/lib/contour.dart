@@ -557,7 +557,18 @@ class _DecorationPainter extends BoxPainter {
         // Accumulate their premultiplied colors before compositing the layer;
         // source-over on each mask separately creates translucent seams.
         final bounds = regions.map((r) => r.$2.getBounds()).reduce((a, b) => a.expandToInclude(b));
-        canvas.saveLayer(bounds, Paint());
+        final opacity = _sharedSideOpacity(regions);
+        if (opacity != null) {
+          // Rasterize the partitioned outline once, including its hole.
+          // Independent masks can overlap or leave gaps at shared bevels.
+          final mask = Path()..fillType = PathFillType.evenOdd;
+          for (final region in regions) {
+            mask.addPath(region.$2, Offset.zero);
+          }
+          canvas.save();
+          canvas.clipPath(mask);
+        }
+        canvas.saveLayer(bounds, Paint()..colorFilter = opacity);
         assert(diagnostics.record(diagnostics.GeometryWork.layer));
         for (final region in regions) {
           final fill = region.$1, path = region.$2, bounds = path.getBounds();
@@ -577,6 +588,7 @@ class _DecorationPainter extends BoxPainter {
           canvas.restore();
         }
         canvas.restore();
+        if (opacity != null) canvas.restore();
       } else {
         for (final region in regions) {
           _paintRegion(canvas, region.$1, region.$2, configuration, reference(region.$2));
@@ -595,6 +607,25 @@ class _DecorationPainter extends BoxPainter {
     }
     _imagePainters.clear();
     super.dispose();
+  }
+
+  // For solid, antialiased sides at one translucent opacity, the outline
+  // clip determines coverage. Keep the unpremultiplied color mix from the
+  // additive layer and set only its alpha, in the matrix's 0–255 units.
+  static ColorFilter? _sharedSideOpacity(List<(Fill, Path)> regions) {
+    final alpha = regions.first.$1.color?.a;
+    if (alpha == null || alpha <= 0 || alpha >= 1) return null;
+    for (final (fill, _) in regions) {
+      if (fill is! Side || fill.color?.a != alpha || fill.gradient != null || fill.image != null || !fill.isAntiAlias) {
+        return null;
+      }
+    }
+    return ColorFilter.matrix(<double>[
+      ...const [1, 0, 0, 0, 0],
+      ...const [0, 1, 0, 0, 0],
+      ...const [0, 0, 1, 0, 0],
+      ...[0, 0, 0, 0, 255 * alpha],
+    ]);
   }
 
   void _paintRegion(

@@ -169,7 +169,9 @@ void main() {
     }
     expect(to.index[_parent]!.copyWith(headerBounds: null).headerBounds, isNull);
   });
+}
 
+void registerIsolateTests() {
   test('internal header request produces identical isolate geometry', () async {
     final engine = TreemapLayoutEngine<String>();
     const config = TreemapLayoutConfig<String>(levelPadding: TreemapInsets.all(4));

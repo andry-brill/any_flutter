@@ -1,5 +1,6 @@
 import 'package:any_treemap/any_treemap.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:flutter/services.dart';
 
 /// Copy this file into your app and supply these functions to core configs.
 Widget cupertinoTreemapBreadcrumb(
@@ -76,42 +77,48 @@ class CupertinoTreemapBreadcrumbItem extends StatelessWidget {
     return Semantics(
       selected: isCurrent,
       enabled: enabled,
-      child: CupertinoButton(
-        padding: padding,
-        onPressed: enabled ? onPressed : null,
-        child: AnimatedContainer(
-          duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : animationDuration,
-          curve: animationCurve,
-          decoration: BoxDecoration(
-            border: Border(
-              bottom: indicatorWidth == 0
-                  ? BorderSide.none
-                  : BorderSide(
-                      color: CupertinoDynamicColor.resolve(
-                        isCurrent ? indicatorColor ?? theme.primaryColor : inactiveIndicatorColor,
-                        context,
-                      ),
-                      width: indicatorWidth,
-                    ),
-            ),
-          ),
-          child: Text(
-            label,
-            semanticsLabel: semanticLabel ?? label,
-            maxLines: maxLines,
-            overflow: overflow,
-            style:
-                textStyle ??
-                theme.textTheme.textStyle.copyWith(
-                  fontWeight: isCurrent ? FontWeight.w600 : FontWeight.normal,
-                  decoration: TextDecoration.none,
-                  color: enabled || isCurrent
-                      ? theme.primaryColor
-                      : CupertinoDynamicColor.resolve(
-                          isCurrent ? CupertinoColors.label : CupertinoColors.inactiveGray,
+      child: Shortcuts(
+        shortcuts: const {
+          SingleActivator(LogicalKeyboardKey.enter): ActivateIntent(),
+          SingleActivator(LogicalKeyboardKey.numpadEnter): ActivateIntent(),
+        },
+        child: CupertinoButton(
+          padding: padding,
+          onPressed: enabled ? onPressed : null,
+          child: AnimatedContainer(
+            duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : animationDuration,
+            curve: animationCurve,
+            decoration: BoxDecoration(
+              border: Border(
+                bottom: indicatorWidth == 0
+                    ? BorderSide.none
+                    : BorderSide(
+                        color: CupertinoDynamicColor.resolve(
+                          isCurrent ? indicatorColor ?? theme.primaryColor : inactiveIndicatorColor,
                           context,
                         ),
-                ),
+                        width: indicatorWidth,
+                      ),
+              ),
+            ),
+            child: Text(
+              label,
+              semanticsLabel: semanticLabel ?? label,
+              maxLines: maxLines,
+              overflow: overflow,
+              style:
+                  textStyle ??
+                  theme.textTheme.textStyle.copyWith(
+                    fontWeight: isCurrent ? FontWeight.w600 : FontWeight.normal,
+                    decoration: TextDecoration.none,
+                    color: enabled || isCurrent
+                        ? theme.primaryColor
+                        : CupertinoDynamicColor.resolve(
+                            isCurrent ? CupertinoColors.label : CupertinoColors.inactiveGray,
+                            context,
+                          ),
+                  ),
+            ),
           ),
         ),
       ),

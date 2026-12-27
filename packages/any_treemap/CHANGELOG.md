@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Fixed Enter and numeric keypad Enter activation for the example's Cupertino breadcrumb button.
 - Updated the example, package guide and repository links for the Any Flutter collection.
 
 ## 6.0.0

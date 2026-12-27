@@ -8,15 +8,27 @@ import 'src/repository.dart';
 
 final dart = Platform.resolvedExecutable;
 
+enum PackageCheck { development, upgrade, archives, release }
+
+({List<Package> selected, PackageCheck mode})? packageChecks(List<String> args) {
+  final selection = switch (args) {
+    ['--archives'] => ('--all', PackageCheck.archives),
+    [final name] => (name, PackageCheck.development),
+    [final name, '--upgrade'] => (name, PackageCheck.upgrade),
+    [final name, '--archives'] => (name, PackageCheck.archives),
+    [final name, '--release'] => (name, PackageCheck.release),
+    _ => null,
+  };
+  if (selection == null) return null;
+  final (name, mode) = selection;
+  final selected = packages.where((p) => name == '--all' || name == p.name).toList();
+  return selected.isEmpty ? null : (selected: selected, mode: mode);
+}
+
 Future<void> main(List<String> args) async {
-  if (args.contains('--matrix')) {
+  if (args.length == 1 && args.single == '--matrix') {
     print('packages=${jsonEncode(packages.map((p) => p.matrix).toList())}');
-    return;
-  }
-  if (args.length == 1 && args.single == '--archives') {
-    for (final p in packages) {
-      await checkArchive(p.directory, p.pure ? dart : flutter);
-    }
+    print('web=${jsonEncode(webPackages)}');
     return;
   }
   if (args.isEmpty) {
@@ -29,16 +41,40 @@ Future<void> main(List<String> args) async {
     await run('.', dart, ['run', 'tool/update_readme.dart', '--check']);
     return;
   }
-  final selected = args.first == '--all' ? packages : [packages.singleWhere((p) => p.name == args.first)];
-  for (final p in selected) {
-    await validate(p, upgrade: args.contains('--upgrade'), release: args.contains('--release'));
+  final checks = packageChecks(args);
+  if (checks == null) {
+    stderr.writeln(
+      'Usage: dart run tool/check.dart [--matrix|--archives|<name|--all> [--upgrade|--archives|--release]]',
+    );
+    exitCode = 64;
+    return;
+  }
+  for (final p in checks.selected) {
+    switch (checks.mode) {
+      case PackageCheck.archives:
+        await checkArchive(p.directory, p.pure ? dart : flutter);
+      case PackageCheck.upgrade:
+        await withPackageSources(p, (root, copy) => validate(copy, root: root, upgrade: true));
+      case PackageCheck.release:
+        await validate(p, release: true);
+        await checkArchive(p.directory, p.pure ? dart : flutter);
+        await checkRelease(p);
+      case PackageCheck.development:
+        await validate(p);
+    }
   }
 }
 
 Future<void> format(String owner) async {
-  final git = await Process.run('git', ['ls-files', '--', '*.dart'], workingDirectory: owner);
+  final git = await Process.run(
+    'git',
+    ['ls-files', '-z', '--', '*.dart'],
+    workingDirectory: owner,
+    stdoutEncoding: utf8,
+  );
   if (git.exitCode != 0) throw StateError(git.stderr.toString());
-  final files = const LineSplitter().convert(git.stdout as String).where((f) {
+  final files = (git.stdout as String).split('\x00').where((f) {
+    if (f.isEmpty || !File('$owner/$f').existsSync()) return false;
     if (owner == '.' && (f.startsWith('packages/') || f.startsWith('tool/screenshots/'))) return false;
     if (f == 'test/fixtures/taffy/fixtures.g.dart') return false;
     return !['example', 'site'].any((d) => f.startsWith('$d/') && File('$owner/$d/pubspec.yaml').existsSync());
@@ -46,7 +82,7 @@ Future<void> format(String owner) async {
   if (files.isNotEmpty) await run(owner, dart, ['format', '--output=none', '--set-exit-if-changed', ...files]);
 }
 
-Future<void> validate(Package p, {required bool upgrade, required bool release}) async {
+Future<void> validate(Package p, {String root = '.', bool upgrade = false, bool release = false}) async {
   final dir = p.directory;
   final sdk = p.pure ? dart : flutter;
   final get = upgrade ? 'upgrade' : 'get';
@@ -58,15 +94,17 @@ Future<void> validate(Package p, {required bool upgrade, required bool release})
     await run(dir, dart, ['run', 'tool/import_taffy.dart', '--verify']);
     await run(dir, dart, ['run', '--enable-asserts', 'example/main.dart']);
   }
-  if (p.name == 'any_treemap') {
+  if (p.pure || p.name == 'any_treemap') {
     final exe = Platform.isWindows ? 'core-smoke.exe' : 'core-smoke';
     Directory('$dir/build').createSync();
     await run(dir, dart, ['run', 'tool/core_smoke.dart']);
     await run(dir, dart, ['compile', 'exe', 'tool/core_smoke.dart', '-o', 'build/$exe']);
     await run(dir, path.absolute('$dir/build/$exe'), []);
+  }
+  if (p.name == 'any_treemap') {
     await run(dir, dart, ['run', 'benchmark/layout_benchmark.dart', '--verify']);
   }
-  // The bundled dartdoc in Flutter 3.47.9 crashes while parsing SDK doc imports.
+  // Use the repository's locked dartdoc for consistent SDK import handling.
   if (!upgrade) {
     await run('.', dart, [
       'run',
@@ -85,13 +123,69 @@ Future<void> validate(Package p, {required bool upgrade, required bool release})
     if (Directory('$app/test').existsSync()) await run(app, flutter, ['test', '--no-pub', '-r', 'expanded']);
     await run(app, flutter, ['build', 'web', '--no-pub']);
   }
-  await run('.', dart, ['tool/consumer.dart', p.name, if (upgrade) '--downgrade', if (release) '--hosted']);
-  if (!upgrade) await checkArchive(dir, sdk);
-  if (release) await checkRelease(p);
+  await run(root, dart, ['tool/consumer.dart', p.name, if (upgrade) '--downgrade', if (release) '--hosted']);
 }
 
 Future<void> checkArchive(String directory, String sdk) =>
     run(directory, sdk, ['pub', 'publish', '--dry-run'], logArchive: true);
+
+/// Pub may rewrite app locks and generate build output. Copy working files,
+/// including staged additions and edits, without copying any repository state.
+Future<void> withPackageSources(
+  Package package,
+  Future<void> Function(String root, Package copy) check, {
+  bool hosted = false,
+}) async {
+  final files = await Process.run('git', [
+    'ls-files',
+    '-z',
+    '--cached',
+    if (!hosted) ...['--others', '--exclude-standard'],
+    '--',
+    'analysis_options.yaml',
+    'tool/consumer.dart',
+    package.directory,
+    if (!hosted && package.name == 'any_layout') 'packages/any_layout_engine',
+  ], stdoutEncoding: utf8);
+  if (files.exitCode != 0) throw StateError(files.stderr.toString());
+  final temp = await Directory.systemTemp.createTemp(hosted ? 'any_release_' : 'any_upgrade_');
+  try {
+    for (final file in (files.stdout as String).split('\x00')) {
+      if (file.isEmpty || (hosted && file.endsWith('/pubspec_overrides.yaml'))) continue;
+      if (!hosted && FileSystemEntity.typeSync(file, followLinks: false) == FileSystemEntityType.notFound) continue;
+      final target = File('${temp.path}/$file');
+      await target.parent.create(recursive: true);
+      await File(file).copy(target.path);
+    }
+    final copy = Package('${temp.path}/${package.directory}');
+    try {
+      await check(temp.path, copy);
+    } catch (_) {
+      await _saveGoldenDiffs(copy);
+      rethrow;
+    }
+  } finally {
+    await temp.delete(recursive: true);
+  }
+}
+
+Future<void> _saveGoldenDiffs(Package package) async {
+  Directory? output;
+  for (final owner in [package.directory, ...package.apps]) {
+    final failures = Directory('$owner/test/failures');
+    if (!failures.existsSync()) continue;
+    for (final file in failures.listSync(recursive: true, followLinks: false).whereType<File>()) {
+      if (output == null) {
+        final parent = await Directory('build/validation-failures').create(recursive: true);
+        output = await parent.createTemp('${package.name}-');
+      }
+      final target = File(path.join(output.path, path.relative(file.path, from: package.directory)));
+      await target.parent.create(recursive: true);
+      await file.copy(target.path);
+    }
+  }
+  if (output != null) stderr.writeln('Saved golden differences in ${output.path}');
+}
 
 Future<void> checkRelease(Package p) async {
   final tag = Platform.environment['GITHUB_REF'];
@@ -110,23 +204,10 @@ Future<void> checkRelease(Package p) async {
   }
   // Only the two known local engine overrides may be present in development.
   if (p.name == 'any_layout') {
-    final temp = await Directory.systemTemp.createTemp('any_release_');
-    try {
-      final paths = await Process.run('git', ['ls-files', '--', p.directory]);
-      if (paths.exitCode != 0) throw StateError(paths.stderr.toString());
-      for (final file in const LineSplitter().convert(paths.stdout as String)) {
-        if (file.endsWith('/pubspec_overrides.yaml')) continue;
-        final target = File('${temp.path}/$file');
-        await target.parent.create(recursive: true);
-        await File(file).copy(target.path);
-      }
-      await File('analysis_options.yaml').copy('${temp.path}/analysis_options.yaml');
-      final clean = '${temp.path}/${p.directory}';
-      await run(clean, flutter, ['pub', 'get', '--no-example']);
-      await run(clean, flutter, ['test', '--no-pub', '-r', 'expanded']);
-      await checkArchive(clean, flutter);
-    } finally {
-      await temp.delete(recursive: true);
-    }
+    await withPackageSources(p, (_, copy) async {
+      await run(copy.directory, flutter, ['pub', 'get', '--no-example']);
+      await run(copy.directory, flutter, ['test', '--no-pub', '-r', 'expanded']);
+      await checkArchive(copy.directory, flutter);
+    }, hosted: true);
   }
 }

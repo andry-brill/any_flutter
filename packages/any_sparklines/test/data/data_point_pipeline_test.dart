@@ -2,7 +2,7 @@ import 'dart:math';
 import 'dart:ui';
 
 import 'package:any_sparklines/any_sparklines.dart';
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 List<DataPoint> pointList(double x, double y, double dy) => [DataPoint(x: x, y: y, dy: dy)];
 

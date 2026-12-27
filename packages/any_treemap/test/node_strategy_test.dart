@@ -319,7 +319,9 @@ void main() {
       }
     });
   }
+}
 
+void registerIsolateTests() {
   test('async and sync strategies retain source and hidden membership', () async {
     final engine = TreemapLayoutEngine<String>();
     final source = tree([99999999, .00001]);

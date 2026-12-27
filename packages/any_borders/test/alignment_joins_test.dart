@@ -166,7 +166,9 @@ void main() {
       }
     }
   });
+}
 
+void registerGoldenTests() {
   for (final (name, alignment) in [
     ('inside', Side.alignInside),
     ('middle', Side.alignCenter),

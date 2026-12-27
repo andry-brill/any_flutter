@@ -1,6 +1,6 @@
 import 'dart:ui';
 import 'package:any_sparklines/any_sparklines.dart';
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 enum _SeatTag { vip, window, aisle, accessible }
 

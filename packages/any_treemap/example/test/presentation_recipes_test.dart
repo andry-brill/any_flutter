@@ -120,6 +120,11 @@ void main() {
         await tester.sendKeyEvent(LogicalKeyboardKey.space);
         await tester.pumpAndSettle();
         expect(activations, 3);
+        if (design == _Design.cupertino) {
+          await tester.sendKeyEvent(LogicalKeyboardKey.numpadEnter);
+          await tester.pumpAndSettle();
+          expect(activations, 4);
+        }
         expect(tester.takeException(), isNull);
       } finally {
         semantics.dispose();
@@ -163,7 +168,11 @@ void main() {
       expect(DefaultTextStyle.of(details).style.color, isNotNull);
       expect(tester.takeException(), isNull);
     });
+  }
+}
 
+void registerGoldenTests() {
+  for (final design in _Design.values) {
     for (final brightness in Brightness.values) {
       testWidgets('${design.name} ${brightness.name} recipe visual contract', (tester) async {
         await tester.binding.setSurfaceSize(const Size(600, 300));

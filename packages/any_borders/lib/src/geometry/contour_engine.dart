@@ -1098,17 +1098,27 @@ class _SweepArea {
   }
 }
 
-// PathOps produces disjoint result contours. Explicit parity preserves holes
-// on CanvasKit versions that incorrectly copy the first operand's fill rule.
+// PathOps produces non-overlapping contours. Use parity to preserve holes
+// regardless of the fill rule inherited from the first operand.
 Path _combinePaths(PathOperation operation, Path a, Path b) {
   Path combine(PathOperation op, Path a, Path b) {
     assert(diagnostics.record(diagnostics.GeometryWork.boolean));
-    return Path.combine(op, a, b);
+    try {
+      // Materialize deferred operations here, while both operands are still
+      // available for the same algebraic retries as an eager failure.
+      return Path.combine(op, a, b)
+        ..fillType = PathFillType.evenOdd
+        ..getBounds();
+    } catch (error) {
+      // A rejected path can surface as a foreign binding error. Preserve
+      // ordinary Dart exceptions and errors, including StateError.
+      if (error is Error || error is Exception) rethrow;
+      throw StateError('Could not combine paths with $op: $error');
+    }
   }
 
-  Path result;
   try {
-    result = combine(operation, a, b);
+    return combine(operation, a, b);
   } on StateError {
     // Coincident-edge sorting in PathOps can be operand-order sensitive.
     // Retry the algebraically identical operation, preserving every curve.
@@ -1118,24 +1128,18 @@ Path _combinePaths(PathOperation operation, Path a, Path b) {
       _ => operation,
     };
     try {
-      result = combine(reversed, b, a);
+      return combine(reversed, b, a);
     } on StateError {
-      // Most operands do not need native normalization. On a rejected
+      // Most operands do not need normalization. On a rejected
       // coincident-edge batch, simplify the same filled operands and retry;
       // union with empty changes neither the area nor the ownership policy.
       final normalizedA = combine(PathOperation.union, Path(), a);
       final normalizedB = combine(PathOperation.union, Path(), b);
-      if (kIsWeb) {
-        normalizedA.fillType = PathFillType.evenOdd;
-        normalizedB.fillType = PathFillType.evenOdd;
-      }
       try {
-        result = combine(operation, normalizedA, normalizedB);
+        return combine(operation, normalizedA, normalizedB);
       } on StateError {
-        result = combine(reversed, normalizedB, normalizedA);
+        return combine(reversed, normalizedB, normalizedA);
       }
     }
   }
-  if (kIsWeb) result.fillType = PathFillType.evenOdd;
-  return result;
 }

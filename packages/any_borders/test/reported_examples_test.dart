@@ -67,7 +67,7 @@ void main() {
                 .every((p) => p.outer != null && p.inner != null),
             isTrue);
         final outer = c.pathFor(ShapeBase.outerBorder), inner = c.pathFor(ShapeBase.innerBorder);
-        final expected = Path.combine(PathOperation.xor, outer, inner);
+        final expected = Path.combine(PathOperation.xor, outer, inner)..fillType = PathFillType.evenOdd;
         final regions = c.regions(backgroundMerge: false).regions.map((r) => r.$2).toList();
         for (var x = -24.73; x < 225; x += 4) {
           for (var y = -80.31; y < 125; y += 4) {
@@ -79,6 +79,9 @@ void main() {
       }
     }
   });
+}
+
+void registerGoldenTests() {
   for (final dpr in [1, 2, 3]) {
     test('reported authored examples at DPR $dpr', () async {
       final recorder = ui.PictureRecorder(), canvas = Canvas(recorder)..scale(dpr.toDouble());

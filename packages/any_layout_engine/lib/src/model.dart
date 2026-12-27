@@ -76,7 +76,10 @@ class FlexChild {
        assert(grow >= 0 && grow < double.infinity),
        assert(shrink >= 0),
        assert(weight > 0 && weight < double.infinity),
-       assert(gapBefore == null || gapBefore >= 0 && gapBefore < double.infinity);
+       assert(
+         gapBefore == null || gapBefore >= 0 && gapBefore < double.infinity,
+         'gapBefore must be finite and non-negative',
+       );
   final Dimension basis;
   final double grow, shrink;
 
@@ -176,7 +179,10 @@ class WrapChild {
   const WrapChild({this.span = 1, this.flex = 1, this.gapBefore, this.isOverflow = false})
     : assert(span > 0),
       assert(flex > 0 && flex < double.infinity),
-      assert(gapBefore == null || gapBefore >= 0 && gapBefore < double.infinity);
+      assert(
+        gapBefore == null || gapBefore >= 0 && gapBefore < double.infinity,
+        'gapBefore must be finite and non-negative',
+      );
 
   final int span;
 

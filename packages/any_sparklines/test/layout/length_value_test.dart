@@ -2,7 +2,7 @@ import 'package:any_sparklines/any_sparklines.dart';
 import 'package:any_sparklines/chart/sparklines_painter.dart';
 import 'package:any_sparklines/data/layout_data.dart';
 import 'package:any_sparklines/interfaces/length_value.dart' show Lp;
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 ChartTransform _transform({
   IChartLayout layout = const RelativeLayout(

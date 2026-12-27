@@ -162,8 +162,8 @@ Future<int> checkRoundDashRegressions() async {
     }
   }
 
-  // These caps meet short diagonal rails tangentially. PathOps can
-  // reject different intersections on CanvasKit and the native engine.
+  // These caps meet short diagonal rails tangentially. A failed clip can
+  // throw or silently lose the cap while leaving the dash body intact.
   for (final (phase, x) in const [(5.0, 105.0), (15.0, 75.0), (28.0, 65.0)]) {
     final tooth = Side(
         width: 10,

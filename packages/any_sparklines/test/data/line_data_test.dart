@@ -1,6 +1,6 @@
 import 'dart:ui';
 import 'package:any_sparklines/any_sparklines.dart';
-import 'package:test/test.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   const points = [DataPoint(x: 1.0, y: 2.0, dy: 0.0)];

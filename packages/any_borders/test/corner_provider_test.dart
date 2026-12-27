@@ -89,37 +89,6 @@ void main() {
     expect(outer.first.traits, same(CornerTraits.none));
     expect(calls, hasLength(prepared + 1));
   });
-  test('core dependency closure excludes concrete corners, ends, markers and composition', () {
-    final visited = <String>{};
-    final root = Directory.current.uri;
-    void inspect(Uri uri) {
-      if (!visited.add(uri.toString())) return;
-      final file = File.fromUri(uri);
-      final text = file.readAsStringSync();
-      expect(
-          text,
-          isNot(matches(RegExp(r'\b(?:(?:RoundedCorner|BevelCorner|InverseRoundedCorner)(?:Geometry)?|'
-              r'(?:Rounded|Straight|Slanted|ZigZag)SideEnd|(?:Slash|ZigZag)Marker)\b'))),
-          reason: file.path);
-      for (final match in RegExp(r'''(?:import|export|part)\s+['"]([^'"]+)['"]''').allMatches(text)) {
-        final target = match[1]!;
-        if (target.startsWith('dart:')) continue;
-        if (target.startsWith('package:') && !target.startsWith('package:any_borders/')) {
-          continue;
-        }
-        final next = target.startsWith('package:any_borders/')
-            ? root.resolve('lib/${target.substring('package:any_borders/'.length)}')
-            : uri.resolve(target);
-        expect(next.path, isNot(contains('/corners/')));
-        expect(next.path, isNot(endsWith('/contour.dart')));
-        expect(next.path, isNot(endsWith('/any_borders.dart')));
-        inspect(next);
-      }
-    }
-
-    inspect(root.resolve('lib/src/geometry/core.dart'));
-    expect(visited.length, greaterThan(5));
-  });
 
   test('custom segments and metadata use no inherited eligibility', () {
     final c = mixedContour(const NotchCorner()).shapeCorners.first;
@@ -168,5 +137,39 @@ void main() {
     final tween = DecorationTween(begin: decoration(a), end: decoration(b));
     final mid = tween.lerp(.5).buildContour(const Size(100, 80), TextDirection.ltr);
     expect((mid.shapeCorners.first.source as NotchCorner).bend, .375);
+  });
+}
+
+void registerFixtureTests() {
+  test('core dependency closure excludes concrete corners, ends, markers and composition', () {
+    final visited = <String>{};
+    final root = Directory.current.uri;
+    void inspect(Uri uri) {
+      if (!visited.add(uri.toString())) return;
+      final file = File.fromUri(uri);
+      final text = file.readAsStringSync();
+      expect(
+          text,
+          isNot(matches(RegExp(r'\b(?:(?:RoundedCorner|BevelCorner|InverseRoundedCorner)(?:Geometry)?|'
+              r'(?:Rounded|Straight|Slanted|ZigZag)SideEnd|(?:Slash|ZigZag)Marker)\b'))),
+          reason: file.path);
+      for (final match in RegExp(r'''(?:import|export|part)\s+['"]([^'"]+)['"]''').allMatches(text)) {
+        final target = match[1]!;
+        if (target.startsWith('dart:')) continue;
+        if (target.startsWith('package:') && !target.startsWith('package:any_borders/')) {
+          continue;
+        }
+        final next = target.startsWith('package:any_borders/')
+            ? root.resolve('lib/${target.substring('package:any_borders/'.length)}')
+            : uri.resolve(target);
+        expect(next.path, isNot(contains('/corners/')));
+        expect(next.path, isNot(endsWith('/contour.dart')));
+        expect(next.path, isNot(endsWith('/any_borders.dart')));
+        inspect(next);
+      }
+    }
+
+    inspect(root.resolve('lib/src/geometry/core.dart'));
+    expect(visited.length, greaterThan(5));
   });
 }

@@ -24,7 +24,7 @@ jobs:
 
   minimum:
     needs: discover
-    name: Consumer on ${{ matrix.package.minimum }} · ${{ matrix.package.name }}
+    name: Consumer on ${{ matrix.package.sdk }} ${{ matrix.package.minimum }} · ${{ matrix.package.name }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -32,7 +32,12 @@ jobs:
         package: ${{ fromJSON(needs.discover.outputs.packages) }}
     steps:
       - uses: actions/checkout@v6
-      - uses: subosito/flutter-action@v2
+      - if: matrix.package.sdk == 'dart'
+        uses: dart-lang/setup-dart@v1
+        with:
+          sdk: ${{ matrix.package.minimum }}
+      - if: matrix.package.sdk == 'flutter'
+        uses: subosito/flutter-action@v2
         with:
           flutter-version: ${{ matrix.package.minimum }}
           cache: true
@@ -59,5 +64,7 @@ jobs:
         if: failure()
         with:
           name: ${{ matrix.package.name }}-stable-diffs
-          path: packages/${{ matrix.package.name }}/**/test/failures/
+          path: |
+            packages/${{ matrix.package.name }}/**/test/failures/
+            build/validation-failures/${{ matrix.package.name }}-*/
           if-no-files-found: ignore

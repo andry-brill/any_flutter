@@ -75,11 +75,14 @@ void main() {
         ),
       ),
     );
-    expect(find.text('Group: 7.0'), findsOneWidget);
-    expect(find.text('Alpha: 4.0'), findsNothing);
+    // The builders interpolate doubles directly. Check the exact label
+    // produced by Dart for each independently specified weight.
+    const groupWeight = 7.0, alphaWeight = 4.0, betaWeight = 3.0;
+    expect(find.text('Group: $groupWeight'), findsOneWidget);
+    expect(find.text('Alpha: $alphaWeight'), findsNothing);
     expect(find.semantics.byLabel('Alpha'), findsNothing);
     final groupSemantics = find.semantics.byLabel('Group').evaluate().single.getSemanticsData();
-    expect(groupSemantics.value, '7.0');
+    expect(groupSemantics.value, groupWeight.toString());
     expect(groupSemantics.hint, 'Level 2. Activate to drill down.');
     expect(groupSemantics.hasAction(SemanticsAction.tap), isTrue);
     expect(groupSemantics.hasAction(SemanticsAction.expand), isTrue);
@@ -88,18 +91,18 @@ void main() {
     await mouse.addPointer(location: const Offset(700, 500));
     await mouse.moveTo(_centerOf(tester, snapshot, 'group'));
     await tester.pump();
-    expect(find.text('Tooltip Group: 7.0'), findsOneWidget);
+    expect(find.text('Tooltip Group: $groupWeight'), findsOneWidget);
     await mouse.removePointer();
     await tester.tapAt(_centerOf(tester, snapshot, 'group'));
     await tester.pumpAndSettle();
     expect(controller.focusKey, const TreemapKey.source('group'));
     expect(snapshot.nodes.single.key, const TreemapKey.source('subgroup'));
-    expect(find.text('Subgroup: 7.0'), findsOneWidget);
+    expect(find.text('Subgroup: $groupWeight'), findsOneWidget);
     await tester.tapAt(_centerOf(tester, snapshot, 'subgroup'));
     await tester.pumpAndSettle();
     expect(controller.focusKey, const TreemapKey.source('subgroup'));
-    expect(find.text('Alpha: 4.0'), findsOneWidget);
-    expect(find.text('Beta: 3.0'), findsOneWidget);
+    expect(find.text('Alpha: $alphaWeight'), findsOneWidget);
+    expect(find.text('Beta: $betaWeight'), findsOneWidget);
     await tester.tapAt(_centerOf(tester, snapshot, 'a'));
     await tester.pumpAndSettle();
     expect(controller.focusKey, const TreemapKey.source('subgroup'));
@@ -108,7 +111,7 @@ void main() {
     expect(controller.focusKey, const TreemapKey.source('group'));
     controller.zoomOut();
     await tester.pumpAndSettle();
-    expect(find.text('Group: 7.0'), findsOneWidget);
+    expect(find.text('Group: $groupWeight'), findsOneWidget);
   });
 
   testWidgets('keyboard activation drills into successive boundary branches', (tester) async {

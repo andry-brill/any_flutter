@@ -163,7 +163,7 @@ void main() {
     expect(outgoing.properties.onFocus, isNull);
   });
   testWidgets('exact width, active paragraph lifetime and font invalidation', (tester) async {
-    const style = TextStyle(fontFamily: 'Ahem', fontSize: 10);
+    const style = TextStyle(fontFamily: 'FlutterTest', fontSize: 10);
     final cache = TreemapTextLayoutCache();
     TextPainter measure(TreemapTextLayoutCache c, double width) => c.layout(
       text: 'abcd',
@@ -444,7 +444,7 @@ void main() {
                   maxLines: 2,
                   padding: EdgeInsets.zero,
                   showValue: false,
-                  titleStyle: TextStyle(fontFamily: 'Ahem', fontSize: 10),
+                  titleStyle: TextStyle(fontFamily: 'FlutterTest', fontSize: 10),
                 ),
               ),
             ),

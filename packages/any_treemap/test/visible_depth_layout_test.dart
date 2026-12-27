@@ -173,7 +173,9 @@ void main() {
     controller.zoomOut();
     expect(controller.focusKey, const TreemapKey.source('root'));
   });
+}
 
+void registerIsolateTests() {
   test('isolate layout applies the same focus-relative cutoff', () async {
     final root = _tree();
     final engine = TreemapLayoutEngine<String>();

@@ -296,6 +296,15 @@ void main() {
     expect(snapshot.hiddenItems.length, 500);
     expect(context.previewCount, lessThanOrEqualTo(3));
   });
+  test('nearest rank percentiles retain the original sample ordering', () {
+    final samples = List.generate(50, (i) => 50 - i);
+    expect(percentile(samples, .5), 25);
+    expect(percentile(samples, .95), 48);
+    expect(samples.first, 50);
+  });
+}
+
+void registerIsolateTests() {
   test('isolate returns original identities and reserves requests in call order', () async {
     final keys = List.generate(6, (_) => _Collision()), payload = Object();
     final tree = TreemapNormalizer.normalize(
@@ -370,11 +379,5 @@ void main() {
     final fallback = await engine.layoutAsync(tree: unsendable, viewport: viewport);
     expect(fallback.revision, 6);
     expect(fallback.nodes.single.node!.data, same(port));
-  });
-  test('nearest rank percentiles retain the original sample ordering', () {
-    final samples = List.generate(50, (i) => 50 - i);
-    expect(percentile(samples, .5), 25);
-    expect(percentile(samples, .95), 48);
-    expect(samples.first, 50);
   });
 }

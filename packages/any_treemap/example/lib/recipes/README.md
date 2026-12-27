@@ -159,5 +159,6 @@ decoration and inherited text style to implement your own design language.
 Choose Sales, then change Appearance → Design. Toggle banded colors, dark theme,
 and shared RTL/text/reduced-motion Checks to compare behavior. Storage also uses
 native breadcrumbs. The custom Flutter-only recipe is reference-only, covered
-by `example/test/presentation_recipes_test.dart`. These files are independent of
-showcase settings; copy them instead of importing example-package internals.
+by `example/test/presentation_recipes_test.dart` and the visual checks in
+`example/test/recipes_golden_test.dart`. The recipes are independent of showcase
+settings. Copy them instead of importing example-package internals.
