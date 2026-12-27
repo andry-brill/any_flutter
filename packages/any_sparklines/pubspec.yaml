@@ -1,0 +1,34 @@
+name: any_sparklines
+description: Feature-rich and highly optimized sparklines for Flutter
+
+topics:
+  - chart
+  - charts
+  - pie
+  - graphs
+  - visualization
+
+homepage: https://github.com/andry-brill/a-sparklines
+repository: https://github.com/andry-brill/a-sparklines
+issue_tracker: https://github.com/andry-brill/a-sparklines/issues
+
+screenshots:
+  - description: 'any-sparklines examples'
+    path: example/web/example.png
+
+version: 3.0.2
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+  flutter: ">=3.10.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  vector_math: ^2.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  test: ^1.30.0
+  flutter_lints: ^6.0.0
