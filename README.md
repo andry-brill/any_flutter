@@ -49,9 +49,9 @@ The libraries require Dart 3.13.7 or later in the 3.x series.
 Flutter libraries also require Flutter 3.47.9 or later. The layout engine works with Dart alone.
 
 The [Pub workspace](https://dart.dev/tools/pub/workspaces) shares one
-[lockfile](pubspec.lock) across all libraries, demos and tools. Use
-[FVM](https://fvm.app/) to install [Flutter 3.50.3](.fvmrc) with Dart 3.14.3.
-Run these commands once from the repository root.
+[lockfile](pubspec.lock) across all libraries, demos and tools. Development and the main CI
+workflow use [Flutter 3.50.4](.fvmrc) with Dart 3.14.4. Run [FVM](https://fvm.app/) from the
+repository root so the workspace follows the pin even when your default Flutter SDK changes.
 
 ```sh
 fvm install

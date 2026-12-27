@@ -8,8 +8,11 @@
   even for engine development. Include every library, example app and site with `resolution: workspace`.
 - Track only the root [lockfile](pubspec.lock). Never commit overrides or nested locks.
   For dependency changes run `fvm flutter pub get` and review the diff.
-- Use [the SDK pin](.fvmrc) as the minimum for tools and apps. Keep library minimums aligned independently.
-  Test consumers and update [checks](tool/src/metadata.dart), docs and changelogs when raising minimums.
+- Use [Flutter 3.50.4](.fvmrc) and its bundled Dart 3.14.4 for development. Keep the root Dart minimum and
+  the private apps’ Dart and Flutter minimums aligned with this pin. Refresh the lockfile and docs when it changes.
+- Libraries require Dart 3.13.7 or later in the 3.x series. Flutter libraries also require Flutter 3.47.9 or later.
+  Keep these minimums independent of the development pin. When raising them, test consumers and update
+  [checks](tool/src/metadata.dart), docs and changelogs together.
 
 ## Development conventions
 
@@ -110,6 +113,7 @@ without root or library dev dependencies. Use standalone Dart for the engine.
 
 - [CI](.github/workflows/ci.yml) always runs repository checks and every package's archive and Git diff checks.
   Use the [shared setup](.github/actions/setup/action.yml) for pinned jobs, including engine development.
+  It verifies Flutter against [`.fvmrc`](.fvmrc) before resolving the locked workspace.
 - On PRs, validate changed packages and all dependents, including package READMEs, examples and sites.
   Keep separate debug and release browser jobs for affected Flutter packages. Root `README.md` and `AGENTS.md`
   edits alone need no additional validation. Use `CI result` as the stable check for branch protection.

@@ -7,5 +7,13 @@ runs:
       with:
         flutter-version-file: .fvmrc
         cache: true
-    - shell: pwsh
-      run: flutter pub get --enforce-lockfile
+    - name: Verify the Flutter pin and resolve the workspace
+      shell: pwsh
+      run: |
+        $pin = (Get-Content -Raw -LiteralPath .fvmrc | ConvertFrom-Json).flutter
+        $sdk = flutter --version --machine | ConvertFrom-Json
+        if ($sdk.flutterVersion -ne $pin) {
+          throw "Expected Flutter $pin, got $($sdk.flutterVersion)"
+        }
+        Write-Host "Flutter $($sdk.flutterVersion) with Dart $($sdk.dartSdkVersion)"
+        flutter pub get --enforce-lockfile
