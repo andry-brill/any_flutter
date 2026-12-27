@@ -99,8 +99,7 @@ void main() {
     expect(points[5].point.dx, 120);
   });
 
-  test('skips collapsed bottom tab points while keeping point count stable',
-      () {
+  test('resolves collapsed tab feet while keeping all authored points', () {
     const decoration = AnyTabDecoration(
       border: AnyBoxBorder(
         bottomLeft: RoundedCorner.elliptical(p: 0, n: 0),
@@ -119,13 +118,12 @@ void main() {
     );
 
     expect(points, hasLength(6));
-    expect(points.first.skip, isTrue);
-    expect(points.last.skip, isTrue);
+    expect(points.first.point, points[1].point);
+    expect(points.last.point, points[4].point);
     expect(contour.count, 4);
   });
 
-  test('lerp keeps collapsed outward tab point when only one side skips it',
-      () {
+  test('lerp moves the collapsed outward tab foot continuously', () {
     const collapsed = AnyTabDecoration(
       border: AnyBoxBorder(
         bottomLeft: RoundedCorner.elliptical(p: 0, n: 0),
@@ -144,7 +142,6 @@ void main() {
     )!;
 
     expect(points, hasLength(6));
-    expect(points[0].skip, isFalse);
     expect(points[0].point, const Offset(-15, 40));
   });
 

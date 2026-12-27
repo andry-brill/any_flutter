@@ -123,7 +123,7 @@ class _TweenDecoration extends AnyDecoration {
         final (left, right) = split(values);
         final transition = prepared.layer(bounds, direction, index, left, right,
             () => from.build(bounds, left), () => to.build(bounds, right));
-        return AnyContourSample.animated(transition, t);
+        return transition.sample(t);
       },
     );
   }
@@ -231,8 +231,10 @@ class _DecorationTransition {
                 shape: p.shape,
                 outer: p.outer,
                 inner: p.inner,
-                side: p.side.copyWith(width: 0),
-                skip: p.skip)
+                segment: p.segment,
+                boxEdge: p.boxEdge,
+                marker: p.marker,
+                side: p.side.copyWith(width: 0))
         ]);
     if (!hasBegin) a = withoutWidths(a);
     if (!hasEnd) b = withoutWidths(b);

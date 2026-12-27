@@ -11,12 +11,6 @@ class AnyContourSample {
       : _points = List.unmodifiable(points),
         _transition = null,
         _t = 0;
-  factory AnyContourSample.animated(
-          AnyContourTransition transition, double t) =>
-      transition.compatible
-          ? AnyContourSample._animated(transition, t)
-          : transition.endpoint(t);
-
   AnyContourSample._animated(AnyContourTransition transition, double t)
       : _points = null,
         _transition = transition,
@@ -35,18 +29,12 @@ class AnyContourSample {
           required AnyShapeBase backgroundBase,
           required AnyShapeBase clipBase,
           required AnyShapeBase shadowBase}) =>
-      _transition != null
-          ? _transition.build(_t,
-              background: background,
-              backgroundBase: backgroundBase,
-              clipBase: clipBase,
-              shadowBase: shadowBase)
-          : AnyContour(
-              points: points,
-              background: background,
-              backgroundBase: backgroundBase,
-              clipBase: clipBase,
-              shadowBase: shadowBase);
+      AnyContour._resolved(points,
+          _transition?.needsPreparation == true ? _transition : null, _t,
+          background: background,
+          backgroundBase: backgroundBase,
+          clipBase: clipBase,
+          shadowBase: shadowBase);
 }
 
 /// Internal bridge used by the decoration tween. Not exported by public facades.
@@ -55,23 +43,24 @@ class AnyContourSample {
 class AnyContourTransition {
   final AnyContourSample fromSample, toSample;
   late final List<AnyPoint> from = fromSample.points, to = toSample.points;
-  late final List<AnyPoint> _from = from.where((p) => !p.skip).toList();
-  late final List<AnyPoint> _to = to.where((p) => !p.skip).toList();
-  late final bool compatible = _matches((a, b) => a.skip == b.skip);
-  late final bool fixedPoints =
-      compatible && _matches((a, b) => a.skip || a.point == b.point);
+  // Match authored vertices before compacting any endpoint or live frame.
+  late final bool compatible = from.length == to.length;
+  late final bool fixedPoints = compatible &&
+      _matches((a, b) => a.point == b.point && a.segment == b.segment);
   late final bool fixedSource =
-      fixedPoints && _matches((a, b) => a.skip || a.shape == b.shape);
+      fixedPoints && _matches((a, b) => a.shape == b.shape);
   late final bool changesBoundaries = compatible &&
       (fromSample.hasBoundaryTransitions ||
           toSample.hasBoundaryTransitions ||
           !_matches((a, b) =>
-              a.skip ||
-              ((a.outer == null) == (b.outer == null) &&
-                  (a.inner == null) == (b.inner == null))));
+              (a.outer == null) == (b.outer == null) &&
+              (a.inner == null) == (b.inner == null)));
   // A changing context cannot amortize source preparation. A subsequent cache
   // hit enables it again; boundary morphs still prepare whenever required.
   bool reusePointContext;
+  bool get needsPreparation => reusePointContext || changesBoundaries;
+  List<AnySegmentChain>? _chains;
+  _CurveBand? _fixedBand;
   List<AnyCornerFrame>? _frames;
   List<double>? _lengths;
   List<AnyCorner>? _normalizedFrom, _normalizedTo;
@@ -85,10 +74,12 @@ class AnyContourTransition {
   AnyContourTransition(this.fromSample, this.toSample,
       {this.reusePointContext = true});
 
+  AnyContourSample sample(double t) =>
+      compatible ? AnyContourSample._animated(this, t) : endpoint(t);
+
   AnyContourSample endpoint(double t) => t < 0.5 ? fromSample : toSample;
 
   bool _matches(bool Function(AnyPoint, AnyPoint) predicate) {
-    if (from.length != to.length) return false;
     for (var i = 0; i < from.length; i++) {
       if (!predicate(from[i], to[i])) return false;
     }
@@ -97,33 +88,27 @@ class AnyContourTransition {
 
   List<AnyPoint> points(double t) => AnyPoint.lerp(from, to, t)!;
 
-  AnyContour build(double t,
-          {required AnyFill? background,
-          required AnyShapeBase backgroundBase,
-          required AnyShapeBase clipBase,
-          required AnyShapeBase shadowBase}) =>
-      AnyContour._animated(this, t,
-          background: background,
-          backgroundBase: backgroundBase,
-          clipBase: clipBase,
-          shadowBase: shadowBase);
-
-  List<AnyCorner> normalizeSources(
-      List<AnyCornerFrame> frames, List<double> lengths, double t) {
-    _normalizedFrom ??=
-        _normalizeSettings(_from.map((p) => p.shape).toList(), frames, lengths);
+  List<AnyCorner> normalizeSources(List<AnyCornerFrame> frames,
+      List<double> lengths, List<int>? owners, double t) {
+    // Fixed point coordinates imply identical owners in both endpoints.
+    List<AnyCorner> normalize(List<AnyPoint> points) => _normalizeSettings(
+        List.generate(frames.length, (i) => points[owners?[i] ?? i].shape),
+        frames,
+        lengths);
+    _normalizedFrom ??= normalize(from);
     if (fixedSource) return _normalizedFrom!;
-    _normalizedTo ??=
-        _normalizeSettings(_to.map((p) => p.shape).toList(), frames, lengths);
+    _normalizedTo ??= normalize(to);
     return _normalizeSettings(
         List.generate(
-            _from.length,
+            frames.length,
             (i) => AnyCorner._lerpResolved(
                 _normalizedFrom![i], _normalizedTo![i], t)),
         frames,
         lengths);
   }
 
+  // Boundary caches use authored indices. Each endpoint can have different
+  // neighbors, and a missing vertex has no resolved corner to interpolate.
   bool overridesCorner(int i, AnyShapeBase base) {
     if (!changesBoundaries) return false;
     if (base == AnyShapeBase.zeroBorder) base = AnyShapeBase.outerBorder;
@@ -133,30 +118,39 @@ class AnyContourTransition {
   bool _overridesCorner(int i, AnyShapeBase base) {
     final changes = switch (base) {
       AnyShapeBase.outerBorder =>
-        (_from[i].outer == null) != (_to[i].outer == null),
+        (from[i].outer == null) != (to[i].outer == null),
       AnyShapeBase.innerBorder =>
-        (_from[i].inner == null) != (_to[i].inner == null),
+        (from[i].inner == null) != (to[i].inner == null),
       _ => false,
     };
     bool sampledBoundary(AnyContourSample sample) =>
         sample.hasBoundaryTransitions &&
         (sample._geometry._boundaryFallback(base) != null ||
             (sample._geometry._transition?.overridesCorner(i, base) ?? false));
-    return changes || sampledBoundary(fromSample) || sampledBoundary(toSample);
+    return (changes ||
+            sampledBoundary(fromSample) ||
+            sampledBoundary(toSample)) &&
+        _begin._resolvedIndex(i) != null &&
+        _end._resolvedIndex(i) != null;
   }
 
   // A discrete boundary retains both its local curves and topology-correct
   // filled area. Selecting authored point descriptors would lose nested samples.
   // Zero boundaries follow the outer boundary's policy but keep their own curves.
-  AnyContour? boundaryFallback(AnyShapeBase base, double t) {
+  AnyContour? boundaryFallback(AnyShapeBase base, double t, List<int>? owners) {
     if (!changesBoundaries || base == AnyShapeBase.shapeBorder) return null;
     if (base == AnyShapeBase.zeroBorder) base = AnyShapeBase.outerBorder;
+    // Never substitute a complete boundary indexed by different vertices.
+    if (!listEquals(owners, _begin._owners) ||
+        !listEquals(owners, _end._owners)) {
+      return null;
+    }
     final supported = _supported.putIfAbsent(base, () {
       // Reversal profiles can morph directly on the live offsets, even on a
       // contracted boundary whose raw outline contains a discarded fold.
       var needsOutline = false;
-      for (var i = 0; i < _from.length; i++) {
-        if (overridesCorner(i, base) &&
+      for (var i = 0; i < _begin.count; i++) {
+        if (overridesCorner(_begin._authoredIndex(i), base) &&
             !(_begin.frames[i].backtracking && _end.frames[i].backtracking)) {
           needsOutline = true;
           break;
@@ -171,7 +165,7 @@ class AnyContourTransition {
         if (explicit.any((v) => v) || c._directBand(base)) return true;
         try {
           return _combinePaths(
-                  PathOperation.xor, c._areaFor(base), _outline(corners))
+                  PathOperation.xor, c._areaFor(base), c._outlineFor(corners))
               .computeMetrics()
               .isEmpty;
         } on StateError {
@@ -188,16 +182,18 @@ class AnyContourTransition {
       int i, AnyShapeBase base, AnyCornerFrame frame, double t) {
     if (frame.backtracking || !overridesCorner(i, base)) return null;
     final track = _tracks.putIfAbsent((base, i), () {
-      final a = _begin._corners(base)[i], b = _end._corners(base)[i];
+      final ai = _begin._resolvedIndex(i)!, bi = _end._resolvedIndex(i)!;
+      final a = _begin._corners(base)[ai], b = _end._corners(base)[bi];
       // A saved discrete boundary may be anchored to a different frame than
       // its sample's interpolated source/widths. Express its complete curves
       // in the current endpoint frame so a later retarget starts exactly there.
       if (_begin._boundaryFallback(base) != null ||
           _end._boundaryFallback(base) != null) {
-        AnyCornerFrame reference(AnyContour c) => c.frames[i].shifted(
-            c._offsetForBase(c._wrap(i - 1), base), c._offsetForBase(i, base));
+        AnyCornerFrame reference(AnyContour c, int index) =>
+            c.frames[index].shifted(c._offsetForBase(c._wrap(index - 1), base),
+                c._offsetForBase(index, base));
         return _SegmentCornerTransition(a, b,
-            fromFrame: reference(_begin), toFrame: reference(_end));
+            fromFrame: reference(_begin, ai), toFrame: reference(_end, bi));
       }
       final first = a.source.geometry, second = b.source.geometry;
       return first.prepareTransition(a, b) ??

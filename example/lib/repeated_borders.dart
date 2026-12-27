@@ -48,21 +48,17 @@ class _RepeatedBordersExampleState extends State<RepeatedBordersExample> {
       ),
       corners: const RoundedCorner(radius: 4),
       profiles: const AnyBoxBorderProfiles(
-        horizontal: AnyZigZagProfile(
+        horizontal: AnyWaveProfile(
           count: 5,
           depth: 2,
           startClearance: 4,
           endClearance: 4,
-          fitToBounds: true,
-          corners: RoundedCorner.infinity(),
         ),
-        vertical: AnyZigZagProfile(
+        vertical: AnyWaveProfile(
           count: 3,
           depth: 2,
           startClearance: 4,
           endClearance: 4,
-          fitToBounds: true,
-          corners: RoundedCorner.infinity(),
         ),
       ),
     ),

@@ -35,6 +35,7 @@ const webPort = server.address().port;
 const profile = await mkdtemp(join(tmpdir(), 'a-borders-chrome-'));
 const chrome = spawn(process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', [
   `--user-data-dir=${profile}`, '--remote-debugging-port=0', '--no-first-run',
+  ...(process.env.PROFILE_HEADLESS ? ['--headless=new'] : []),
   '--no-default-browser-check', '--window-size=1100,820', '--disable-background-timer-throttling',
   '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows',
   '--disable-features=CalculateNativeWinOcclusion', 'about:blank'], { stdio: 'ignore' });

@@ -1,7 +1,18 @@
 // Internal, assertion-only diagnostics. Deliberately not exported by the package.
 import 'dart:async';
 
-enum GeometryWork { fit, flatten, boolean, assembly, layer }
+enum GeometryWork {
+  fit,
+  flatten,
+  boolean,
+  assembly,
+  layer,
+  curves,
+  curveFit,
+  distanceMap,
+  intervals,
+  marker
+}
 
 class GeometryDiagnostics {
   static final Object _key = Object();

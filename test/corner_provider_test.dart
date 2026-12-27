@@ -98,7 +98,9 @@ void main() {
     expect(outer.first.traits, same(AnyCornerTraits.none));
     expect(calls, hasLength(prepared + 1));
   });
-  test('core dependency closure excludes concrete corners and composition', () {
+  test(
+      'core dependency closure excludes concrete corners, ends, markers and composition',
+      () {
     final visited = <String>{};
     final root = Directory.current.uri;
     void inspect(Uri uri) {
@@ -108,7 +110,8 @@ void main() {
       expect(
           text,
           isNot(matches(RegExp(
-              r'\b(?:RoundedCorner|BevelCorner|InverseRoundedCorner)(?:Geometry)?\b'))),
+              r'\b(?:(?:RoundedCorner|BevelCorner|InverseRoundedCorner)(?:Geometry)?|'
+              r'(?:Rounded|Straight|Slanted|ZigZag)SideEnd|(?:Slash|ZigZag)Marker)\b'))),
           reason: file.path);
       for (final match
           in RegExp(r'''(?:import|export|part)\s+['"]([^'"]+)['"]''')

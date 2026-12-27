@@ -356,8 +356,8 @@ void main() {
       final zero = AnyTabDecoration(
           offsetOutward: outward,
           border: _border([8, -6, -4, 3])).points(Offset.zero & _size, null);
-      expect(zero.first.skip, isTrue);
-      expect(zero.last.skip, isTrue);
+      expect(zero.first.point, zero[1].point);
+      expect(zero.last.point, zero[4].point);
       final layers = AnyTabDecoration.multi(offsetOutward: outward, borders: [
         _border([0, 0, 0, 0]),
         _border([8, -6, -4, 3]),

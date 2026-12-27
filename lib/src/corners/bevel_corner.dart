@@ -37,7 +37,50 @@ class BevelCorner extends AnyCorner {
 }
 
 /// Geometry implementation for [BevelCorner].
-class BevelCornerGeometry extends AnyCornerGeometry {
+class BevelCornerGeometry extends AnyCornerGeometry
+    implements AnyCurvedCornerGeometry {
+  @override
+  AnyCornerFit? fitCurved(AnyCornerFitContext context) {
+    final setting = context.settings as BevelCorner;
+    final retainDimensions = setting.converter == CornerConverter.equal;
+    final parallel = setting.converter == CornerConverter.preserveRatio;
+    final frame = context.frame;
+    final previous = context.previous, next = context.next;
+    var p = setting.p, n = setting.n;
+    final source = context.reference;
+    final dimensions = source?.parameters ?? source?.source;
+    if (source != null &&
+        !retainDimensions &&
+        dimensions!.p > 0 &&
+        dimensions.n > 0) {
+      final normal =
+          geometryLeft(geometryUnit(source.end - source.start)) * frame.winding;
+      var dp = context.previousDistance, dn = context.nextDistance;
+      if (parallel) {
+        dp = dn = (dp / dimensions.n + dn / dimensions.p) /
+            (1 / dimensions.n + 1 / dimensions.p);
+      }
+      final left = source.start + normal * dp, right = source.end + normal * dn;
+      final dir = geometryLeft(normal);
+      final a = previous.lineContact(left, dir, fromEnd: true);
+      final b = next.lineContact(right, dir);
+      p = a ?? 0;
+      n = b ?? 0;
+    }
+    if (p > previous.length + 1e-8 || n > next.length + 1e-8) return null;
+    return AnyCornerFit(
+        resolved(
+            source?.source ?? setting,
+            frame,
+            [
+              AnyCornerSegment.line(
+                  context.previousPoint(p), context.nextPoint(n))
+            ],
+            parameters: setting.copyWith(p: p, n: n)),
+        p,
+        n);
+  }
+
   const BevelCornerGeometry();
 
   @override

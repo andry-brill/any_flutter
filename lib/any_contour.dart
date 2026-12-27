@@ -15,7 +15,10 @@ import 'src/geometry_diagnostics.dart' as diagnostics;
 import 'src/geometry/core.dart';
 import 'src/corners/rounded_corner.dart';
 
-export 'src/geometry/core.dart' hide AnyContourTransition, AnyContourSample;
+export 'src/geometry/core.dart'
+    hide AnyContourTransition, AnyContourSample, AnyBoxEdgeInfo;
+export 'src/side_ends.dart';
+export 'src/markers.dart';
 export 'src/corners/corner_converter.dart';
 export 'src/corners/rounded_corner.dart';
 export 'src/corners/bevel_corner.dart';
@@ -239,6 +242,8 @@ abstract class AnyDecoration extends Decoration {
 
   /// Build a layer's points from raw layout [bounds], applying offsets and
   /// ratio fitting exactly once. Nonzero rectangle origins are preserved.
+  /// Includes all authored vertices for interpolation, even when consecutive
+  /// points coincide. [AnyContour] resolves them when constructing geometry.
   @nonVirtual
   List<AnyPoint> points(Rect bounds, TextDirection? textDirection,
       {int? borderIndex}) {
@@ -367,15 +372,17 @@ abstract class AnyDecoration extends Decoration {
     AnyCorner? outer,
     AnyCorner? inner,
     AnySide? side,
-    bool skip = false,
+    AnySegment segment = const AnyLine(),
+    AnyMarker? marker,
   }) {
     return AnyPoint(
       point: point,
+      segment: segment,
+      marker: marker,
       shape: shape ?? border.corners,
       outer: outer ?? border.outerCorners,
       inner: inner ?? border.innerCorners,
       side: side ?? border.sides,
-      skip: skip,
     );
   }
 
@@ -512,10 +519,13 @@ class _AnyDecorationPainter extends BoxPainter {
         decoration.buildContours(size, configuration.textDirection);
     final contour = contours[decoration.primaryBorderIndex];
     final layerRegions = contours
-        .map((layer) => layer.shiftedRegions(
-              offset: topLeft,
-              backgroundMerge: contours.length == 1 && innerShadows.isEmpty,
-            ))
+        .map((layer) => topLeft == Offset.zero
+            ? layer.regions(
+                backgroundMerge: contours.length == 1 && innerShadows.isEmpty)
+            : layer.shiftedRegions(
+                offset: topLeft,
+                backgroundMerge: contours.length == 1 && innerShadows.isEmpty,
+              ))
         .toList(growable: false);
     final regions = layerRegions[decoration.primaryBorderIndex];
 
@@ -544,7 +554,22 @@ class _AnyDecorationPainter extends BoxPainter {
     }
 
     for (final layer in layerRegions) {
+      if (layer.regions.length == 1 &&
+          layer.overlays.isEmpty &&
+          layer.fillReferences == null) {
+        final region = layer.regions.first;
+        if (region.$1.hasFill) {
+          _paintRegion(canvas, region.$1, region.$2, configuration);
+        }
+        continue;
+      }
       final regions = layer.regions.where((r) => r.$1.hasFill).toList();
+      Path? reference(Path path) {
+        if (layer.fillReferences == null) return null;
+        final i = layer.regions.indexWhere((e) => identical(e.$2, path));
+        return i < 0 ? null : layer.fillReferences![i];
+      }
+
       final combineCoverage = regions.length > 1 &&
           regions.every((r) =>
               r.$1.blendMode == null || r.$1.blendMode == BlendMode.srcOver);
@@ -565,7 +590,8 @@ class _AnyDecorationPainter extends BoxPainter {
               fill.image == null) {
             // A built-in base fill is one draw: accumulate its premultiplied
             // coverage directly. Images/custom fills retain grouped rendering.
-            final paint = fill.createBasePaint(path, configuration);
+            final paint =
+                fill.createBasePaint(reference(path) ?? path, configuration);
             if (paint != null) {
               canvas.drawPath(path, paint..blendMode = BlendMode.plus);
             }
@@ -573,14 +599,18 @@ class _AnyDecorationPainter extends BoxPainter {
           }
           canvas.saveLayer(bounds, Paint()..blendMode = BlendMode.plus);
           assert(diagnostics.record(diagnostics.GeometryWork.layer));
-          _paintRegion(canvas, fill, path, configuration);
+          _paintRegion(canvas, fill, path, configuration, reference(path));
           canvas.restore();
         }
         canvas.restore();
       } else {
         for (final region in regions) {
-          _paintRegion(canvas, region.$1, region.$2, configuration);
+          _paintRegion(canvas, region.$1, region.$2, configuration,
+              reference(region.$2));
         }
+      }
+      for (final overlay in layer.overlays) {
+        _paintRegion(canvas, overlay.$1, overlay.$2, configuration);
       }
     }
   }
@@ -598,14 +628,16 @@ class _AnyDecorationPainter extends BoxPainter {
     Canvas canvas,
     AnyFill fill,
     Path path,
-    ImageConfiguration configuration,
-  ) {
+    ImageConfiguration configuration, [
+    Path? reference,
+  ]) {
     final imagePainter = painterOf(fill);
     if (imagePainter != null) {
-      imagePainter.paint(canvas, path.getBounds(), path, configuration);
+      imagePainter.paint(
+          canvas, (reference ?? path).getBounds(), path, configuration);
     }
 
-    final paint = fill.createBasePaint(path, configuration);
+    final paint = fill.createBasePaint(reference ?? path, configuration);
     if (paint != null) {
       canvas.drawPath(path, paint);
     }

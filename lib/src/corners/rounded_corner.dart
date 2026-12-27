@@ -41,7 +41,8 @@ class RoundedCorner extends AnyCorner {
 }
 
 /// Geometry implementation for [RoundedCorner].
-class RoundedCornerGeometry extends AnyCornerGeometry {
+class RoundedCornerGeometry extends AnyCornerGeometry
+    implements AnyCurvedCornerGeometry {
   const RoundedCornerGeometry();
 
   @override
@@ -160,6 +161,150 @@ class RoundedCornerGeometry extends AnyCornerGeometry {
         center: boundary.center,
         circleRadius: boundary.circleRadius,
         tolerance: boundary.tolerance);
+  }
+
+  @override
+  AnyCornerFit? fitCurved(AnyCornerFitContext context) =>
+      context.settings.p == context.settings.n
+          ? _fitCircle(context)
+          : _fitEllipse(context);
+
+  // The original affine fillet can be reused exactly when the rays through
+  // its two contacts agree on the same virtual vertex.
+  (Offset, AnyCornerFrame)? _contactEquation(
+      AnyCornerFitContext context, double p, double n) {
+    final settings = context.settings, frame = context.frame;
+    final u = context.previousTangent(p), v = context.nextTangent(n);
+    final f = AnyCornerFrame.fromEdges(frame.vertex, u, v, frame.winding);
+    if (f.parallel || f.convexity != frame.convexity) return null;
+    final c = f.cotangentHalfAngle;
+    final a = context.previousPoint(p) + u * (settings.p * c);
+    final b = context.nextPoint(n) - v * (settings.n * c);
+    return (a - b, AnyCornerFrame.fromEdges((a + b) / 2, u, v, frame.winding));
+  }
+
+  AnyCornerFit? _roundAt(AnyCornerFitContext context, double p, double n) {
+    final settings = context.settings, frame = context.frame;
+    final eq = _contactEquation(context, p, n);
+    if (eq == null ||
+        eq.$1.distance >
+            1e-7 * math.max(1.0, math.max(settings.p, settings.n))) {
+      return null;
+    }
+    final c = settings.geometry.resolve(settings, eq.$2);
+    if ((c.start - context.previousPoint(p)).distance > c.tolerance / 4 ||
+        (c.end - context.nextPoint(n)).distance > c.tolerance / 4) {
+      return null;
+    }
+    return AnyCornerFit(
+        resolved(context.reference?.source ?? settings, frame, c.segments,
+            center: c.center,
+            circleRadius: c.circleRadius,
+            parameters: settings,
+            tolerance: c.tolerance),
+        p,
+        n);
+  }
+
+  // A circular fillet is the intersection of the two loci of centers.
+  // Test finite arc extents after projection to avoid the far circle root.
+  AnyCornerFit? _fitCircle(AnyCornerFitContext context) {
+    final settings = context.settings, frame = context.frame;
+    final previous = context.previous, next = context.next;
+    final r = settings.p, d = frame.convexity * frame.winding * r;
+    AnyCornerFit? best;
+    double cost = double.infinity;
+    for (int i = previous.pieceCount - 1; i >= 0; i--) {
+      final a = previous.pieceAt(i),
+          base = previous.length - previous.pieceStart(i + 1);
+      if (base > cost) break;
+      final aa = a.offset(d);
+      if (aa == null) continue;
+      for (int j = 0; j < next.pieceCount; j++) {
+        final b = next.pieceAt(j);
+        if (base + next.pieceStart(j) > cost) break;
+        final bb = b.offset(d);
+        if (bb == null) continue;
+        for (final center in aa.supportIntersections(bb)) {
+          final u = aa.fractionAt(center), v = bb.fractionAt(center);
+          if (u == null || v == null) continue;
+          final p = base + a.length * (1 - u);
+          final n = next.pieceStart(j) + b.length * v;
+          if (p + n >= cost) continue;
+          final fit = _roundAt(context, p, n);
+          if (fit != null) {
+            best = fit;
+            cost = p + n;
+          }
+        }
+      }
+    }
+    return best;
+  }
+
+  AnyCornerFit? _fitEllipse(AnyCornerFitContext context) {
+    final settings = context.settings, frame = context.frame;
+    final previous = context.previous, next = context.next;
+    final scale = frame.cotangentHalfAngle;
+    for (int i = previous.pieceCount - 1; i >= 0; i--) {
+      final a = previous.pieceAt(i);
+      final lo = previous.length - previous.pieceStart(i + 1),
+          hi = lo + a.length;
+      for (int j = 0; j < next.pieceCount; j++) {
+        final b = next.pieceAt(j),
+            min = next.pieceStart(j),
+            max = min + b.length;
+        // The contact tangents rotate by -k dp and k dn. Differentiate
+        // tan(|turn|/2) on this primitive pair, keeping its turn sign.
+        AnyCornerFit? solve(double p, double n) {
+          for (var it = 0; it < 22; it++) {
+            final eq = _contactEquation(context, p, n);
+            if (eq == null) break;
+            final e = eq.$1, f = eq.$2;
+            if (e.distance < 1e-8) return _roundAt(context, p, n);
+            final u = -f.previousRay, v = f.nextRay, c = f.cotangentHalfAngle;
+            final deriv = f.convexity * f.winding * (1 + c * c) / 2;
+            final w = (u * settings.p + v * settings.n) * deriv;
+            final dx =
+                -u + (w - geometryLeft(u) * (settings.p * c)) * a.curvature;
+            final dy =
+                -v + (w + geometryLeft(v) * (settings.n * c)) * b.curvature;
+            final det = geometryCross(dx, dy);
+            if (det.abs() < 1e-13) break;
+            final dp = -geometryCross(e, dy) / det,
+                dn = -geometryCross(dx, e) / det;
+            var step = 1.0;
+            while (step > 1e-6) {
+              final x = (p + dp * step).clamp(lo, hi),
+                  y = (n + dn * step).clamp(min, max);
+              final trial = _contactEquation(context, x, y);
+              if (trial != null &&
+                  trial.$1.distanceSquared < e.distanceSquared) {
+                p = x;
+                n = y;
+                break;
+              }
+              step *= .5;
+            }
+            if (step <= 1e-6) break;
+          }
+          return null;
+        }
+
+        final seed = solve((settings.p * scale).clamp(lo, hi),
+            (settings.n * scale).clamp(min, max));
+        if (seed != null) return seed;
+        // Subdivide the angular domain when a tangent is parallel or the
+        // straight seed points at the wrong branch.
+        for (final f in const [.5, .125, .875]) {
+          for (final g in const [.5, .125, .875]) {
+            final hit = solve(lo + a.length * f, min + b.length * g);
+            if (hit != null) return hit;
+          }
+        }
+      }
+    }
+    return null;
   }
 }
 

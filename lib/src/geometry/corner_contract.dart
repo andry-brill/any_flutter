@@ -30,6 +30,11 @@ abstract class AnyCornerGeometry {
   /// parallel frames, infinity and proportional scaling before construction.
   double contactScale(AnyCorner corner, AnyCornerFrame frame) => 1;
   bool get retainsSingleZeroExtent => false;
+
+  /// A provider can derive curved offsets directly from its saved state.
+  /// In that case the allocator passes the reference to fitCurved without
+  /// first constructing an intermediate boundary on straight rays.
+  bool usesCurvedReference(AnyResolvedCorner reference) => false;
   AnyResolvedCorner resolve(AnyCorner corner, AnyCornerFrame frame);
 
   /// Optional specialization for a transition between resolved boundaries.

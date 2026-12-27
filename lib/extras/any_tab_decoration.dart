@@ -115,7 +115,6 @@ class AnyTabDecoration extends AnyDecoration {
         shape: bottomLeftCorner,
         outer: border.outerBottomLeft,
         inner: border.innerBottomLeft,
-        skip: firstPoint == leftBottomPoint,
         side: sides[2],
       ),
       point(
@@ -156,7 +155,6 @@ class AnyTabDecoration extends AnyDecoration {
         shape: bottomRightCorner,
         outer: border.outerBottomRight,
         inner: border.innerBottomRight,
-        skip: rightBottomPoint == lastPoint,
         side: sides[2],
       ),
     ];

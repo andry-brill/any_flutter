@@ -7,6 +7,12 @@ import '../utils.dart';
 import '../geometry_diagnostics.dart' as diagnostics;
 import 'math.dart';
 
+part 'segments.dart';
+part 'curved_fitting.dart';
+part 'curved_contour.dart';
+part 'border_effects.dart';
+part 'dash_fit.dart';
+part 'interval_paint.dart';
 part 'corner_contract.dart';
 part 'corner_curves.dart';
 part 'contour_engine.dart';
@@ -53,6 +59,13 @@ class AnySide with MAnyFill {
   /// constructed directly from points does not apply it again.
   final double offset;
 
+  /// Optional dash pattern measured along the fitted source path.
+  final AnyDash? dash;
+
+  /// Optional paint trims measured from the fitted side's two ends.
+  /// These include the owned parts of the corners and leave dash phase intact.
+  final AnySideEnd? start, end;
+
   /// Solid color used as the side base fill.
   @override
   final Color? color;
@@ -77,6 +90,9 @@ class AnySide with MAnyFill {
     this.width = 0.0,
     this.align = alignInside,
     this.offset = 0.0,
+    this.dash,
+    this.start,
+    this.end,
     this.color,
     this.gradient,
     this.image,
@@ -89,6 +105,12 @@ class AnySide with MAnyFill {
     double? width,
     double? align,
     double? offset,
+    AnyDash? dash,
+    bool clearDash = false,
+    AnySideEnd? start,
+    AnySideEnd? end,
+    bool clearStart = false,
+    bool clearEnd = false,
     Color? color,
     Gradient? gradient,
     DecorationImage? image,
@@ -97,6 +119,9 @@ class AnySide with MAnyFill {
   }) {
     return AnySide(
       width: width ?? this.width,
+      dash: clearDash ? null : dash ?? this.dash,
+      start: clearStart ? null : start ?? this.start,
+      end: clearEnd ? null : end ?? this.end,
       align: align ?? this.align,
       offset: offset ?? this.offset,
       color: color ?? this.color,
@@ -111,6 +136,9 @@ class AnySide with MAnyFill {
   bool operator ==(Object other) {
     return other is AnySide &&
         other.width == width &&
+        other.dash == dash &&
+        other.start == start &&
+        other.end == end &&
         other.align == align &&
         other.offset == offset &&
         other.color == color &&
@@ -123,6 +151,9 @@ class AnySide with MAnyFill {
   @override
   int get hashCode => Object.hash(
         width,
+        dash,
+        start,
+        end,
         align,
         offset,
         color,
@@ -133,8 +164,15 @@ class AnySide with MAnyFill {
       );
 
   static AnySide lerp(AnySide a, AnySide b, double t) {
+    if (identical(a, b) && a.runtimeType == AnySide) return a;
     return AnySide(
       width: lerpDouble(a.width, b.width, t)!,
+      dash:
+          identical(a.dash, b.dash) ? a.dash : AnyDash._lerp(a.dash, b.dash, t),
+      start: identical(a.start, b.start)
+          ? a.start
+          : AnySideEnd.lerp(a.start, b.start, t),
+      end: identical(a.end, b.end) ? a.end : AnySideEnd.lerp(a.end, b.end, t),
       align: lerpDouble(a.align, b.align, t)!,
       offset: lerpDouble(a.offset, b.offset, t)!,
       color: Color.lerp(a.color, b.color, t),
@@ -148,10 +186,10 @@ class AnySide with MAnyFill {
 
 /// One source point in an `AnyDecoration` contour.
 ///
-/// The point defines a vertex of the contour. Its required [shape] and optional
-/// [outer] and [inner]
-/// corners describe how the contour bends at this point, while [side] describes
-/// the border segment painted from this point to the next point.
+/// [shape], [outer] and [inner] describe the corner. [side] and [segment]
+/// describe the outgoing edge. Interpolation keeps all authored points.
+/// When consecutive points coincide, the last in traversal order supplies
+/// the corner, marker and outgoing edge, including across the closing join.
 class AnyPoint {
   /// Corner of the source shape, independent of side widths and alignment.
   final AnyCorner shape;
@@ -169,14 +207,17 @@ class AnyPoint {
   /// Vertex position in local decoration coordinates.
   final Offset point;
 
+  /// Outgoing geometry from this point to the next active vertex.
+  final AnySegment segment;
+
+  /// Optional overlay on the resolved join, independent of side trims.
+  final AnyMarker? marker;
+
+  @internal
+  final AnyBoxEdgeInfo? boxEdge;
+
   /// Side painted from this point to the next contour point.
   final AnySide side;
-
-  /// Whether this point should be ignored when building the contour geometry.
-  ///
-  /// This lets decorations keep a stable point list for interpolation while
-  /// avoiding zero-length sides when a point collapses onto a neighbor.
-  final bool skip;
 
   /// Creates a contour point with explicit geometry and side data.
   const AnyPoint({
@@ -184,8 +225,10 @@ class AnyPoint {
     this.outer,
     this.inner,
     required this.point,
+    this.segment = const AnyLine(),
+    this.boxEdge,
+    this.marker,
     required this.side,
-    this.skip = false,
   });
 
   /// Linearly interpolates two point lists for `AnyDecorationTween`.
@@ -206,26 +249,86 @@ class AnyPoint {
     return List<AnyPoint>.generate(a.length, (index) {
       final pa = a[index];
       final pb = b[index];
+      final from = pa.point, to = pb.point;
 
       return AnyPoint(
-        point: Offset.lerp(pa.point, pb.point, t)!,
+        // Prepared frames cache the first sample. Keep each fixed coordinate
+        // exact, even when the other axis is moving.
+        point: from == to
+            ? from
+            : Offset(
+                lerpDouble(from.dx, to.dx, t)!, lerpDouble(from.dy, to.dy, t)!),
+        segment: identical(pa.segment, pb.segment)
+            ? pa.segment
+            : _lerpSegment(a, b, index, t),
+        marker: identical(pa.marker, pb.marker)
+            ? pa.marker
+            : AnyMarker.lerp(pa.marker, pb.marker, t),
+        boxEdge: identical(pa.boxEdge, pb.boxEdge)
+            ? pa.boxEdge
+            : AnyBoxEdgeInfo._lerp(pa.boxEdge, pb.boxEdge, t),
         shape: AnyCorner.lerp(pa.shape, pb.shape, t),
         outer: lerpOptional(pa.outer, pb.outer),
         inner: lerpOptional(pa.inner, pb.inner),
         side: AnySide.lerp(pa.side, pb.side, t),
-        skip: AnyUtils.pickLerp(pa.skip, pb.skip, t),
       );
     }, growable: false);
   }
+
+  static AnySegment _lerpSegment(
+      List<AnyPoint> a, List<AnyPoint> b, int i, double t) {
+    final j = (i + 1) % a.length;
+    final from = a[j].point - a[i].point, to = b[j].point - b[i].point;
+    return AnySegment._lerp(
+        a[i].segment, b[i].segment, from, to, Offset.lerp(from, to, t)!, t);
+  }
+}
+
+// A vertex survives exactly when it owns a nonzero outgoing edge. Keep
+// authored indices so a tween can follow the same corner across a collapse.
+// The common case needs neither an index list nor a second point list.
+List<int>? _pointOwners(List<AnyPoint> points) {
+  final n = points.length;
+  if (n < 2) return null;
+  List<int>? owners;
+  for (int i = 0; i < n; i++) {
+    final a = points[i].point, b = points[i + 1 == n ? 0 : i + 1].point;
+    if (_coincident(a, b)) {
+      owners ??= List.generate(i, (j) => j);
+    } else if (owners != null) {
+      // A tolerance-sized displacement can expose another zero-length edge.
+      while (owners.isNotEmpty && _coincident(points[owners.last].point, a)) {
+        owners.removeLast();
+      }
+      owners.add(i);
+    }
+  }
+  if (owners == null) return null;
+  if (owners.isEmpty) {
+    throw ArgumentError('A contour must enclose a nonzero area.');
+  }
+  while (owners.length > 1 &&
+      _coincident(points[owners.last].point, points[owners.first].point)) {
+    owners.removeLast();
+  }
+  return owners;
 }
 
 class AnyRegions {
   final (AnyFill, Path)? background;
   final List<(AnyFill, Path)> regions;
 
+  /// Markers are composited in paint order after disjoint border coverage.
+  final List<(AnyFill, Path)> overlays;
+
+  /// Uncut paint coordinates for pattern fills, indexed like [regions].
+  final List<Path>? fillReferences;
+
   const AnyRegions({
     this.background,
     this.regions = const [],
+    this.overlays = const [],
+    this.fillReferences,
   });
 
   AnyRegions withOffset(Offset offset) {
@@ -233,6 +336,14 @@ class AnyRegions {
       background: background == null
           ? null
           : (background!.$1, background!.$2.shift(offset)),
+      overlays: overlays.isEmpty
+          ? const []
+          : [
+              for (final overlay in overlays)
+                (overlay.$1, overlay.$2.shift(offset))
+            ],
+      fillReferences:
+          fillReferences?.map((p) => p.shift(offset)).toList(growable: false),
       regions: regions
           .map((el) => (el.$1, el.$2.shift(offset)))
           .toList(growable: false),
@@ -251,30 +362,62 @@ class AnyContour {
   final AnyContourTransition? _transition;
   final double _progress;
   AnyContour(
-      {required this.background,
-      required this.backgroundBase,
-      required this.clipBase,
-      required this.shadowBase,
+      {required AnyFill? background,
+      required AnyShapeBase backgroundBase,
+      required AnyShapeBase clipBase,
+      required AnyShapeBase shadowBase,
       required List<AnyPoint> points})
-      : _transition = null,
-        _progress = 0 {
-    _prepareGeometry(points.where((p) => !p.skip).toList());
-  }
+      : this._resolved(List<AnyPoint>.of(points, growable: false), null, 0,
+            background: background,
+            backgroundBase: backgroundBase,
+            clipBase: clipBase,
+            shadowBase: shadowBase);
 
-  AnyContour._animated(AnyContourTransition transition, double progress,
+  AnyContour._resolved(
+      List<AnyPoint> authored, this._transition, this._progress,
       {required this.background,
       required this.backgroundBase,
       required this.clipBase,
       required this.shadowBase})
-      : _transition = transition.compatible &&
-                (transition.reusePointContext || transition.changesBoundaries)
-            ? transition
-            : null,
-        _progress = progress {
-    _prepareGeometry(
-        transition.points(progress).where((p) => !p.skip).toList());
+      : _owners = _pointOwners(authored) {
+    final owners = _owners;
+    _prepareGeometry(owners == null
+        ? authored
+        : [
+            for (final i in owners) authored[i],
+          ]);
   }
 
+  final List<int>? _owners;
+  int _authoredIndex(int i) => _owners?[i] ?? i;
+
+  // Only boundary transitions need the inverse lookup on a collapsed endpoint.
+  late final _indices = {for (final (i, owner) in _owners!.indexed) owner: i};
+  int? _resolvedIndex(int owner) => _owners == null ? owner : _indices[owner];
+
+  _CurvedContour? _curved;
+  bool _hasEffects = false;
+
+  /// Untrimmed geometry, measured in logical pixels. Straight contours only
+  /// allocate a chain on explicit inspection or when effects are requested.
+  AnySegmentChain segmentAt(int i) =>
+      _curved?.source[i] ??
+      AnySegmentChain._(
+          [_Span.line(_points[i].point, _points[_wrap(i + 1)].point)]);
+
+  /// Arc length consumed at each end, in traversal order.
+  ({double start, double end}) trimsAt(int side,
+      {AnyShapeBase base = AnyShapeBase.shapeBorder}) {
+    final corners = _corners(base);
+    final fits = _curved?.boundaries[corners]?.fits;
+    return (
+      start: fits?[side].nextConsumed ?? corners[side].nextExtent,
+      end: fits?[_wrap(side + 1)].previousConsumed ??
+          corners[_wrap(side + 1)].previousExtent
+    );
+  }
+
+  /// Number of vertices after resolving consecutive coincident points.
   late final int count;
   late final List<AnySide> sides;
   late final List<AnyCornerFrame> frames;
@@ -336,9 +479,10 @@ class AnyContour {
   Path shiftedClipPath(Offset offset) => clipPath.shift(offset);
   Path shiftedShadowPath(Offset offset) => shadowPath.shift(offset);
 
-  AnyRegions regions({required bool backgroundMerge}) => backgroundMerge
-      ? _regionsMerged ??= _buildRegions(true)
-      : _regionsSeparate ??= _buildRegions(false);
+  AnyRegions regions({required bool backgroundMerge}) =>
+      backgroundMerge && !_hasEffects
+          ? _regionsMerged ??= _buildRegions(true)
+          : _regionsSeparate ??= _buildRegions(false);
   AnyRegions shiftedRegions(
           {required Offset offset, required bool backgroundMerge}) =>
       regions(backgroundMerge: backgroundMerge).withOffset(offset);

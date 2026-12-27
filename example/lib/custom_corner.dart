@@ -34,8 +34,27 @@ class NotchCorner extends AnyCorner {
 }
 
 /// Uses only public contracts. No engine registration or changes are needed.
-class NotchCornerGeometry extends AnyCornerGeometry {
+class NotchCornerGeometry extends AnyCornerGeometry
+    implements AnyCurvedCornerGeometry {
   const NotchCornerGeometry();
+
+  // Walk the two sides by physical distance. The notch retains its cut
+  // lengths when the border moves to a concentric or a parallel side.
+  @override
+  AnyCornerFit? fitCurved(AnyCornerFitContext context) {
+    final corner = context.settings as NotchCorner;
+    if (corner.p > context.previous.length || corner.n > context.next.length) {
+      return null;
+    }
+    final a = context.previousPoint(corner.p), b = context.nextPoint(corner.n);
+    final v = context.frame.vertex;
+    final bend = v + (a - v + (b - v)) * corner.bend;
+    return AnyCornerFit(
+        resolved(corner, context.frame, _facets(a, bend, b),
+            parameters: corner),
+        corner.p,
+        corner.n);
+  }
 
   @override
   AnyCornerTraits traitsFor(

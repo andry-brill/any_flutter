@@ -6,6 +6,7 @@ import 'package:any_borders/extras/any_tab_decoration.dart';
 import 'package:flutter/material.dart';
 import 'alignment_figures.dart';
 import 'corner_inspector.dart';
+import 'curved_borders.dart';
 import 'custom_corner.dart';
 import 'example_animation.dart';
 import 'repeated_borders.dart';
@@ -243,17 +244,13 @@ List<Widget> examples() {
           sides: AnySide(color: greenD, width: 5, align: AnySide.alignInside),
           corners: RoundedCorner(radius: 16),
           profiles: AnyBoxBorderProfiles(
-            horizontal: AnyZigZagProfile(
-              fitToBounds: true,
-              corners: RoundedCorner.infinity(),
+            horizontal: AnyWaveProfile(
               count: 7,
               depth: 3,
               startClearance: 16,
               endClearance: 16,
             ),
-            vertical: AnyZigZagProfile(
-              fitToBounds: true,
-              corners: RoundedCorner.infinity(),
+            vertical: AnyWaveProfile(
               count: 3,
               depth: 3,
               startClearance: 16,
@@ -271,17 +268,13 @@ List<Widget> examples() {
           sides: AnySide(color: greenD, width: 2, align: AnySide.alignInside),
           corners: RoundedCorner(radius: 16),
           profiles: AnyBoxBorderProfiles(
-            horizontal: AnyZigZagProfile(
-              fitToBounds: true,
-              corners: RoundedCorner.infinity(),
+            horizontal: AnyWaveProfile(
               count: 7,
               depth: 5,
               startClearance: 16,
               endClearance: 16,
             ),
-            vertical: AnyZigZagProfile(
-              fitToBounds: true,
-              corners: RoundedCorner.infinity(),
+            vertical: AnyWaveProfile(
               count: 3,
               depth: 5,
               startClearance: 16,
@@ -421,11 +414,9 @@ List<E> buildShadows(
 
   AnyBoxBorderProfiles axisProfiles(Axis axis, double depth) {
     if (!profileAxes) return const AnyBoxBorderProfiles();
-    final profile = AnyZigZagProfile(
+    final profile = AnyWaveProfile(
       count: axis == Axis.horizontal ? 7 : 3,
       depth: depth,
-      fitToBounds: true,
-      corners: const RoundedCorner.infinity(),
       startClearance: 16,
       endClearance: 16,
     );
@@ -846,6 +837,11 @@ class _ExamplePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Any Borders'), actions: [
+        IconButton(
+            tooltip: 'Curves and breaks',
+            icon: const Icon(Icons.timeline),
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(
+                builder: (_) => const CurvedBorders()))),
         TextButton.icon(
             icon: const Icon(Icons.architecture),
             label: const Text('Inspect corners'),

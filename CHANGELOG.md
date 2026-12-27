@@ -1,3 +1,25 @@
+## Unreleased
+
+### Breaking changes since 3.3.0
+
+- Removed `skip` from `AnyPoint` and `AnyDecoration.point()`. Consecutive
+  coincident points merge after interpolation. The last point supplies the
+  corner and outgoing side. Omit an unused point or move it onto the next
+  point to keep its slot for animation.
+- Removed `AnyZigZagProfile.fitToBounds`. For `fitToBounds: true`, switch to
+  `AnyWaveProfile` and drop `corners: RoundedCorner.infinity()`. For
+  `fitToBounds: false`, keep `AnyZigZagProfile` and remove the flag.
+
+### Added
+
+- Draw curved sides with `AnyArc` and `AnyBiarc` in custom contours and box
+  profiles, with support for corner fitting, offsets and subcurves.
+- Use `AnyDash` for dashed borders with flat or round caps, corner fitting
+  and configurable resizing of dashes, gaps and corner portions.
+- Trim and style either end of a side with `AnySideEnd`, add markers to
+  `AnyPoint`, or use `AnyBoxBreak` for matching gaps on opposite sides.
+  Custom ends and markers can extend `AnySideEnd` and `AnyMarker`.
+
 ## 3.3.0
 
 - Straight-through (0°) joins now keep the border continuous when adjacent

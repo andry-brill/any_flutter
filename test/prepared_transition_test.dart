@@ -76,6 +76,23 @@ void main() {
         _CountingGeometry.boundaries = _CountingGeometry.preparations = 0;
   });
 
+  test('fixed box vertices stay exact regardless of the first sample', () {
+    final e = gallery
+        .examples()
+        .whereType<gallery.E>()
+        .singleWhere((e) => e.title == 'No horizontal');
+    const bounds = Size(200, 120);
+    // First ticks at 16,667 and 16,670 microseconds of a two-second tween.
+    for (final first in [.0083335, .008335]) {
+      final tween = AnyDecorationTween(begin: e.begin, end: e.end);
+      for (final t in [first, .25, .5, .75]) {
+        final c = tween.lerp(t).buildContour(bounds, TextDirection.ltr);
+        expect(c.frames[2].vertex, const Offset(200, 120));
+        expect(c.sideLength, [200, 120, 200, 120]);
+      }
+    }
+  });
+
   test('No horizontal has continuous analytic radii and exact endpoints', () {
     final e = gallery
         .examples()

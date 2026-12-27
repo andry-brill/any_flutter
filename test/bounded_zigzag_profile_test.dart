@@ -13,20 +13,10 @@ AnyBoxDecoration wave(double depth, {double align = -1}) => AnyBoxDecoration(
         corners: const RoundedCorner(radius: 16),
         sides: AnySide(width: 3, align: align, color: const Color(0xff000000)),
         profiles: AnyBoxBorderProfiles(
-          horizontal: AnyZigZagProfile(
-              fitToBounds: true,
-              corners: const RoundedCorner.infinity(),
-              count: 7,
-              depth: depth,
-              startClearance: 16,
-              endClearance: 16),
-          vertical: AnyZigZagProfile(
-              fitToBounds: true,
-              corners: const RoundedCorner.infinity(),
-              count: 3,
-              depth: depth,
-              startClearance: 16,
-              endClearance: 16),
+          horizontal: AnyWaveProfile(
+              count: 7, depth: depth, startClearance: 16, endClearance: 16),
+          vertical: AnyWaveProfile(
+              count: 3, depth: depth, startClearance: 16, endClearance: 16),
         ),
       ),
     );
@@ -117,7 +107,7 @@ void main() {
     }
   });
 
-  test('shallow fitted zigzags use circular fillets', () {
+  test('shallow waves use circular fillets', () {
     final source = wave(5)
         .buildContour(const Size(200, 100), null)
         .shapeCorners
@@ -131,18 +121,15 @@ void main() {
     }
   });
 
-  test('deep fitted zigzags remain ordered and reflect for outset placement',
-      () {
+  test('deep waves remain ordered and reflect for outset placement', () {
     for (final placement in [AnyEdgePlacement.inset, AnyEdgePlacement.outset]) {
       final d = AnyBoxDecoration(
           border: AnyBoxBorder(
         profiles: AnyBoxBorderProfiles(
-            top: AnyZigZagProfile(
+            top: AnyWaveProfile(
           count: 4,
           depth: 24,
           placement: placement,
-          fitToBounds: true,
-          corners: const RoundedCorner.infinity(),
         )),
       ));
       final c = d.buildContour(const Size(80, 100), null);
@@ -164,92 +151,35 @@ void main() {
 
   test('wave validation, collapse and value semantics', () {
     for (final p in [
-      const AnyZigZagProfile(count: 2, depth: 5, fitToBounds: true),
-      const AnyZigZagProfile(
-          count: 2,
-          depth: 5,
-          fitToBounds: true,
-          corners: RoundedCorner(radius: 10)),
-      const AnyZigZagProfile(
-          count: 2,
-          depth: 5,
-          fitToBounds: true,
-          corners: RoundedCorner.infinity(converter: CornerConverter.equal)),
-      const AnyZigZagProfile(
-          count: 2,
-          depth: 5,
-          fitToBounds: true,
-          placement: AnyEdgePlacement.center,
-          corners: RoundedCorner.infinity()),
-      const AnyZigZagProfile(
-          fitToBounds: true,
-          corners: RoundedCorner.infinity(),
-          count: 0,
-          depth: 5),
-      const AnyZigZagProfile(
-          fitToBounds: true,
-          corners: RoundedCorner.infinity(),
-          count: 2,
-          depth: -1),
-      const AnyZigZagProfile(
-          fitToBounds: true,
-          corners: RoundedCorner.infinity(),
-          count: 2,
-          depth: double.nan),
-      const AnyZigZagProfile(
-          fitToBounds: true,
-          corners: RoundedCorner.infinity(),
-          count: 2,
-          depth: 5,
-          startClearance: double.infinity),
+      const AnyWaveProfile(
+        count: 2,
+        depth: 5,
+        placement: AnyEdgePlacement.center,
+      ),
+      const AnyWaveProfile(count: 0, depth: 5),
+      const AnyWaveProfile(count: 2, depth: -1),
+      const AnyWaveProfile(count: 2, depth: double.nan),
+      const AnyWaveProfile(count: 2, depth: 5, startClearance: double.infinity),
     ]) {
       expect(() => p.buildPoints(100, const AnySide()), throwsArgumentError);
     }
     expect(
-        const AnyZigZagProfile(
-                fitToBounds: true,
-                corners: RoundedCorner.infinity(),
-                count: 2,
-                depth: 0)
+        const AnyWaveProfile(count: 2, depth: 0)
             .buildPoints(100, const AnySide()),
         isEmpty);
     expect(
-        const AnyZigZagProfile(
-                fitToBounds: true,
-                corners: RoundedCorner.infinity(),
-                count: 2,
-                depth: 5,
-                startClearance: 100)
+        const AnyWaveProfile(count: 2, depth: 5, startClearance: 100)
             .buildPoints(100, const AnySide()),
         isEmpty);
+    expect(AnyWaveProfile(count: 2, depth: 5),
+        const AnyWaveProfile(count: 2, depth: 5));
+    expect(const AnyWaveProfile(count: 2, depth: 5),
+        isNot(const AnyWaveProfile(count: 2, depth: 6)));
     expect(
-        AnyZigZagProfile(
-            fitToBounds: true,
-            corners: const RoundedCorner.infinity(),
-            count: 2,
-            depth: 5),
-        const AnyZigZagProfile(
-            fitToBounds: true,
-            corners: RoundedCorner.infinity(),
-            count: 2,
-            depth: 5));
-    expect(
-        const AnyZigZagProfile(
-            fitToBounds: true,
-            corners: RoundedCorner.infinity(),
-            count: 2,
-            depth: 5),
-        isNot(const AnyZigZagProfile(
-            fitToBounds: true,
-            corners: RoundedCorner.infinity(),
-            count: 2,
-            depth: 6)));
-    expect(
-        const AnyZigZagProfile(
-            count: 2,
-            depth: 5,
-            fitToBounds: true,
-            corners: RoundedCorner.infinity()),
+        const AnyWaveProfile(
+          count: 2,
+          depth: 5,
+        ),
         isNot(const AnyZigZagProfile(
             count: 2, depth: 5, corners: RoundedCorner.infinity())));
   });

@@ -1,9 +1,12 @@
 import 'dart:ui';
 
+import 'package:flutter/foundation.dart' show listEquals;
+
 import 'package:any_borders/any_contour.dart';
 
 import 'any_box_border_profiles.dart';
 import 'any_edge_profile.dart';
+import 'src/geometry/core.dart' show AnyBoxEdgeInfo;
 import 'src/utils.dart';
 
 enum AnyBoxShape {
@@ -17,6 +20,9 @@ enum AnyBoxShape {
 class AnyBoxBorder extends AnyBorder {
   /// Geometry profiles applied to the fitted edges by [AnyBoxDecoration].
   final AnyBoxBorderProfiles profiles;
+
+  /// Paint-only gaps across opposing edges of the fitted box.
+  final List<AnyBoxBreak> breaks;
 
   /// Side used for the left edge.
   final AnySide? left;
@@ -75,6 +81,7 @@ class AnyBoxBorder extends AnyBorder {
     super.sides,
     super.offset,
     this.profiles = const AnyBoxBorderProfiles(),
+    this.breaks = const [],
     this.left,
     this.top,
     this.right,
@@ -117,6 +124,7 @@ class AnyBoxBorder extends AnyBorder {
 
     return other is AnyBoxBorder &&
         other.profiles == profiles &&
+        listEquals(other.breaks, breaks) &&
         other.left == left &&
         other.top == top &&
         other.right == right &&
@@ -141,7 +149,9 @@ class AnyBoxBorder extends AnyBorder {
   @override
   int get hashCode => Object.hash(
         super.hashCode,
-        profiles,
+        breaks.isEmpty
+            ? profiles
+            : Object.hash(profiles, Object.hashAll(breaks)),
         left,
         top,
         right,
@@ -250,7 +260,40 @@ class AnyBoxDecoration extends AnyDecoration {
         side: sides[3],
       ),
     ];
+    // The overwhelmingly common box has no profile points to expand.
+    if (identical(border.profiles, const AnyBoxBorderProfiles()) &&
+        border.breaks.isEmpty) {
+      return vertices;
+    }
     final profiles = border.profiles.resolvedProfiles;
+    for (int i = 0; i < 4; i++) {
+      final p = vertices[i], profile = profiles[i];
+      if (profile is! AnyWholeEdgeProfile &&
+          border.breaks.isEmpty &&
+          p.side.dash == null &&
+          p.side.start == null &&
+          p.side.end == null) {
+        continue;
+      }
+      final edge = vertices[(i + 1) % 4].point - p.point;
+      final segment = profile is AnyWholeEdgeProfile
+          ? _localSegment(profile.firstSegment(edge.distance, p.side), edge)
+          : p.segment;
+      vertices[i] = AnyPoint(
+          point: p.point,
+          shape: p.shape,
+          side: p.side,
+          marker: p.marker,
+          outer: p.outer,
+          inner: p.inner,
+          segment: segment,
+          boxEdge: border.breaks.isNotEmpty ||
+                  p.side.dash != null ||
+                  p.side.start != null ||
+                  p.side.end != null
+              ? AnyBoxEdgeInfo(bounds, i, border.breaks)
+              : null);
+    }
     return [
       for (var i = 0; i < vertices.length; i++) ...[
         vertices[i],
@@ -258,6 +301,15 @@ class AnyBoxDecoration extends AnyDecoration {
             vertices[i], vertices[(i + 1) % vertices.length], profiles[i]),
       ],
     ];
+  }
+
+  AnySegment _localSegment(AnySegment segment, Offset edge) {
+    if (segment is! AnyBiarc) return segment;
+    final u = edge / edge.distance, v = Offset(-u.dy, u.dx);
+    Offset map(Offset t) => u * t.dx + v * t.dy;
+    return AnyBiarc(
+        startTangent: map(segment.startTangent),
+        endTangent: map(segment.endTangent));
   }
 
   Iterable<AnyPoint> _profilePoints(
@@ -270,10 +322,12 @@ class AnyBoxDecoration extends AnyDecoration {
       yield AnyPoint(
         point: start.point + tangent * p.point.dx + inward * p.point.dy,
         side: p.side,
+        segment: _localSegment(p.segment, edge),
+        boxEdge: start.boxEdge,
+        marker: p.marker,
         shape: p.shape,
         outer: p.outer,
         inner: p.inner,
-        skip: p.skip,
       );
     }
   }

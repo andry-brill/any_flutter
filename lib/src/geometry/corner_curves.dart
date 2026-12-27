@@ -19,6 +19,12 @@ class AnyCornerFrame {
       required this.nextNormal,
       required this.winding})
       : _turnEdges = null;
+
+  /// Construct a frame from the two unit tangents in traversal order.
+  AnyCornerFrame.fromEdges(
+      Offset vertex, Offset incoming, Offset outgoing, double winding)
+      : this._fromEdges(vertex, incoming, outgoing, winding);
+
   AnyCornerFrame._fromEdges(
       this.vertex, Offset incoming, this.nextRay, this.winding,
       {AnyCornerFrame? turnEdges})

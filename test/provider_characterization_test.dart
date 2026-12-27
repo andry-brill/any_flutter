@@ -171,7 +171,13 @@ void main() {
       });
       actual[name] = {
         'geometry': data,
-        'work': {for (final kind in GeometryWork.values) kind.name: work[kind]},
+        // Keep the original fixture schema. Any feature work in a legacy
+        // case is a regression and must show up as an unexpected key.
+        'work': {
+          for (final kind in GeometryWork.values)
+            if (kind.index <= GeometryWork.layer.index || work[kind] != 0)
+              kind.name: work[kind],
+        },
       };
     }
 

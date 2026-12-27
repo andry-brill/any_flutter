@@ -7,6 +7,8 @@ import 'package:flutter_test/flutter_test.dart';
 // Exercise the example package from the root package test suite.
 // ignore: avoid_relative_lib_imports
 import '../example/lib/main.dart' as example;
+// ignore: avoid_relative_lib_imports
+import '../example/lib/curved_borders.dart' show NotchedSideEnd;
 // Exercise the example package from the root package test suite.
 // ignore: avoid_relative_lib_imports
 import '../example/lib/repeated_borders.dart';
@@ -17,7 +19,13 @@ class _Images extends CachingAssetBundle {
     if (key == 'AssetManifest.bin') {
       return const StandardMessageCodec().encodeMessage(<String, Object>{})!;
     }
-    // The animation test needs a decoded asset, not the demo's marble pixels.
+    if (key == 'AssetManifest.bin.json') {
+      // Flutter Web wraps the same binary manifest in a base64 JSON string.
+      final bytes = await load('AssetManifest.bin');
+      return const JSONMessageCodec()
+          .encodeMessage(base64Encode(Uint8List.sublistView(bytes)))!;
+    }
+    // The gallery only needs a single decoded pixel for this test.
     return ByteData.sublistView(base64Decode(
         'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII='));
   }
@@ -40,6 +48,133 @@ class _RotationCanvas extends Fake implements Canvas {
 }
 
 void main() {
+  testWidgets('curve example can change geometry, caps and marker visibility',
+      (tester) async {
+    await tester.binding.setSurfaceSize(const Size(1200, 740));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(
+        DefaultAssetBundle(bundle: _Images(), child: const example.MyApp()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Curves and breaks'));
+    await tester.pumpAndSettle();
+    final preview = find.byKey(const ValueKey('border-preview'));
+    AnyDecoration decoration() =>
+        tester.widget<DecoratedBox>(preview).decoration as AnyDecoration;
+    AnyContour contour() =>
+        decoration().buildContour(const Size(340, 188), TextDirection.ltr);
+    expect(contour().segmentAt(0).pieceCount, 2);
+    for (final type in ['Line', 'Arc', 'Biarc']) {
+      await tester.tap(find.text(type));
+      await tester.pumpAndSettle();
+      expect(contour().segmentAt(0).isLine, type == 'Line');
+      expect(tester.takeException(), isNull);
+    }
+    for (final label in ['Round caps', 'Markers']) {
+      await tester.ensureVisible(find.text(label));
+      await tester.tap(find.text(label));
+      await tester.pumpAndSettle();
+    }
+    final c = contour();
+    expect(c.sides.first.dash!.cap, AnyDashCap.round);
+    expect(c.regions(backgroundMerge: false).overlays, isEmpty);
+
+    final menu = find.byType(DropdownButton<AnyDashFlow>);
+    Slider phase() => tester.widget<Slider>(find.byType(Slider).at(1));
+    FilterChip chip(String label) =>
+        tester.widget<FilterChip>(find.widgetWithText(FilterChip, label));
+    Future<void> toggle(String label) async {
+      await tester.ensureVisible(find.text(label));
+      await tester.tap(find.text(label));
+      await tester.pumpAndSettle();
+    }
+
+    expect(chip('Corners').onSelected, isNull);
+    expect(chip('Dash length').selected, isTrue);
+    await toggle('Dash length');
+    expect(contour().sides.first.dash!.resizing, isEmpty);
+    phase().onChanged!(14.1);
+    await tester.pumpAndSettle();
+    for (final (label, mode) in const [
+      ('Fit corners', AnyDashFlow.fitCorners),
+      ('Solid corners', AnyDashFlow.solidCorners),
+      ('Restart per side', AnyDashFlow.restartPerSide),
+      ('Continuous', AnyDashFlow.continuous),
+    ]) {
+      await tester.ensureVisible(menu);
+      await tester.tap(menu);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(label).last);
+      await tester.pumpAndSettle();
+      expect(contour().sides.first.dash!.flow, mode);
+      expect(phase().onChanged != null, mode.usesPhase);
+      expect(phase().value, 14.1);
+      if (mode == AnyDashFlow.fitCorners) {
+        // Entering a corner flow with no targets restores the default.
+        expect(chip('Dash length').selected, isTrue);
+        expect(chip('Dash length').onSelected, isNull);
+        await toggle('Gap length');
+        await toggle('Corners');
+        expect(contour().sides.first.dash!.resizing, DashResize.values.toSet());
+        await toggle('Dash length');
+        await toggle('Gap length');
+        expect(contour().sides.first.dash!.resizing, {DashResize.corners});
+        expect(chip('Corners').onSelected, isNull);
+      } else if (mode == AnyDashFlow.solidCorners) {
+        expect(chip('Corners').selected, isTrue);
+        await toggle('Gap length');
+        expect(contour().sides.first.dash!.resizing,
+            {DashResize.corners, DashResize.gaps});
+      } else {
+        expect(chip('Corners').selected, isFalse);
+        expect(chip('Corners').onSelected, isNull);
+        expect(chip('Gap length').selected, isTrue);
+      }
+      expect(tester.takeException(), isNull);
+    }
+    await tester.ensureVisible(find.text('Dashes'));
+    await tester.tap(find.text('Dashes'));
+    await tester.pumpAndSettle();
+    expect(tester.widget<DropdownButton<AnyDashFlow>>(menu).onChanged, isNull);
+    expect(contour().sides.first.dash, isNull);
+    expect(chip('Gap length').onSelected, isNull);
+
+    await toggle('Markers');
+    await toggle('Point trims');
+    expect(contour().count, 6);
+    expect(contour().regions(backgroundMerge: false).overlays, hasLength(2));
+    await toggle('Zigzag');
+    await toggle('Wave');
+    await toggle('Double slash');
+    await toggle('Dot');
+    final sliders = tester.widgetList<Slider>(find.byType(Slider)).toList();
+    sliders[2].onChanged!(9);
+    sliders[3].onChanged!(20);
+    await tester.pumpAndSettle();
+    final split = contour();
+    expect(split.sides[1].end, const ZigZagSideEnd.wave(trim: 9, depth: 5));
+    expect(split.sides[2].start, const ZigZagSideEnd.wave(trim: 20, depth: 5));
+    final marker = split.regions(backgroundMerge: false).overlays.first.$2;
+    expect(marker.getBounds().center, const Offset(340, 94));
+    await toggle('Wave');
+    await toggle('Notch');
+    await toggle('Dot');
+    await toggle('Triple slash');
+    expect(contour().sides[1].end, const NotchedSideEnd(trim: 9));
+    await toggle('Box break');
+    final box = decoration().border as AnyBoxBorder;
+    expect(box.breaks.single.ends, isA<NotchedSideEnd>());
+    expect(
+        box.breaks.single.marker,
+        const SlashMarker(
+            count: 3,
+            overhang: 5,
+            width: 2.5,
+            fill: AnySide(color: Color(0xffbb4624))));
+    expect(contour().count, 4);
+    expect(contour().regions(backgroundMerge: false).overlays, hasLength(2));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('repeated borders fill a row and animate on its own tap',
       (tester) async {
     await tester.binding.setSurfaceSize(const Size(1200, 700));
