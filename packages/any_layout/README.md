@@ -150,6 +150,10 @@ At 240 px wide, the title and button get 120 px each. At 168 px, their first all
 
 `layout.Shrinkable` uses `layout.FlexShrink.auto` with a zero main-axis minimum and a loose fit by default. When several shrinkable children compete for space, they divide their combined allocation by `flex` weight, up to each child's preferred size. A tight fit also uses `flex` to grow into surplus space.
 
+In a bounded row, each shrinkable child without a declared size first gets the same loose maximum after fixed siblings, margins and gaps. Flex uses the widths the children report to divide the space, then offers smaller allocations where needed. If a control switches to a compact label or icon and takes less than its share, the other children can reclaim the difference. A `LayoutBuilder` may run more than once during this process.
+
+A plain `Center` fills a finite offer. Use `Center(widthFactor: 1)` in a row or `Center(heightFactor: 1)` in a column to let the child return spare space to a `layout.Spacer`. In a wrapping Flex the first offer allows a whole line because siblings may wrap. On an unbounded axis, give controls that require a finite maximum a `maxMain`.
+
 If the sizes are known, `adaptive: layout.AdaptiveSize(expanded: 120, compact: 48, threshold: 96)` lets the parent budget for the expanded control before switching it to compact. At the threshold the expanded form still fits. Keep declared sizes in sync with the child's content and text scale.
 
 ## Wrap
@@ -328,6 +332,17 @@ Grid exposes `RenderLayoutBox.resolvedPlacements` in source order after layout. 
 - **Scrolling and positioning.** Flex, Grid and Wrap lay out in-flow boxes in horizontal writing modes, including RTL. Use Flutter scroll views or slivers for scrolling and lazy lists, and `Stack` for independently positioned children.
 
 Use Flutter keys on children that can reorder to preserve their state and focus. Full constructor signatures and defaults are in the [widget source](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout/lib/src/layout.dart).
+
+### Measuring Flex performance
+
+The [Flutter benchmark](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout/example/benchmark/flex_layout.dart) alternates wide and narrow constraints on mounted widgets. It includes text, fixed boxes, a responsive builder, both example toolbars and nested rows. Run each command separately from `packages/any_layout/example` and read the median microseconds per resize in the console.
+
+```sh
+fvm flutter run --release -d chrome -t benchmark/flex_layout.dart
+fvm flutter run --release -d chrome --wasm -t benchmark/flex_layout.dart
+```
+
+The timer covers layout and any callbacks it triggers. It excludes initial widget construction and painting. The [Dart engine benchmarks](https://github.com/andry-brill/any_flutter/tree/main/packages/any_layout_engine#benchmarks) measure full solves on in-memory trees.
 
 ## License
 

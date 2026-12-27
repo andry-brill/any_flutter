@@ -150,6 +150,36 @@ void main() {
     expect(result[child].offer.key, calls.single.key);
     expect(result[root].rect.width, 36);
   });
+  test('a live leaf inside a column in a row always receives a full layout request', () {
+    final tree = LayoutTree(), live = <LayoutInput>[];
+    final leaf = tree.leaf(
+      style: const NodeStyle(height: Dimension.px(12), minHeight: zero),
+      measure: (input) {
+        if (input.preferredAxis != null) throw UnsupportedMeasurement('Requires a full layout');
+        if (input.query == QueryKind.live) live.add(input);
+        return Measurement(input.x.constrain(30), 12);
+      },
+    );
+    final column = tree.flex(
+      layout: const FlexStyle(axis: LayoutAxis.vertical, align: AlignmentMode.start),
+      children: [leaf],
+    );
+    final row = tree.flex(
+      layout: const FlexStyle(align: AlignmentMode.start),
+      children: [column],
+    );
+    LayoutResult solve(QueryKind query) =>
+        computeLayout(tree, row, LayoutInput(x: const AxisOffer.tight(80), query: query));
+    final result = solve(QueryKind.live);
+    expect((result[leaf].rect.width, result[leaf].rect.height), (30, 12));
+    expect(result[column].rect.width, 30);
+    expect(live.last.key, result[leaf].offer.key);
+    final saved = List.of(live);
+    expect(() => solve(QueryKind.dry), throwsA(isA<UnsupportedMeasurement>()));
+    expect(live, saved);
+    expect(solve(QueryKind.live)[row].rect.height, 12);
+  });
+
   test('fixed leaf skips dry probes and commits the final live offer', () {
     final tree = LayoutTree(), calls = <LayoutInput>[];
     final leaf = tree.leaf(

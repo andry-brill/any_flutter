@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Give each `Shrinkable` a loose first offer based on the available line space, then redistribute space using the sizes children report. Use `Center(widthFactor: 1)` in a row or `Center(heightFactor: 1)` in a column for content-sized buttons.
+- Measure Flex children during live layout, reserve dry measurement for predictions and reuse matching layouts when resizing nested rows.
+
 ## 1.0.0
 
 ### Added

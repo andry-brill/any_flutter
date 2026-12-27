@@ -425,6 +425,10 @@ abstract interface class LayoutHost {
   /// Returns the settings for laying out [node]'s children, or null for a leaf.
   ContainerStyle? containerStyle(Object node);
   List<Object> children(Object node);
+
+  /// Measures a leaf under the supplied constraints. A Flex may measure a
+  /// child more than once as space is allocated. Live measurements may lay
+  /// out the child. Dry measurements must leave visible geometry untouched.
   Measurement measure(Object node, LayoutInput input);
 }
 

@@ -45,7 +45,9 @@ String _toolbar(int columns, {required bool compacts}) {
     final node = tree.leaf(
       style: NodeStyle(
         minWidth: flexible ? const Dimension.px(3) : auto,
-        flex: FlexChild(shrink: flexible ? FlexShrink.auto : 0, gapBefore: 1),
+        // The full label and its brackets have a known width in cells.
+        // Allocate from that width before selecting a compact presentation.
+        flex: FlexChild(basis: Dimension.px(label.length + 2.0), shrink: flexible ? FlexShrink.auto : 0, gapBefore: 1),
       ),
       measure: (input) {
         final offer = input.x.constrain(label.length + 2);

@@ -2,6 +2,121 @@ import 'package:any_layout_engine/any_layout_engine.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('both peers see the space left after fixed content, margins and gaps before one compacts', () {
+    for (final query in QueryKind.values) {
+      for (final reverse in [false, true]) {
+        final tree = LayoutTree();
+        final labelOffers = <double>[], actionOffers = <double>[];
+        Object button(List<double> offers, double Function(double) width) => tree.leaf(
+          style: const NodeStyle(
+            minWidth: zero,
+            margin: Edges(start: Dimension.px(2), end: Dimension.px(3)),
+            flex: FlexChild(shrink: FlexShrink.auto),
+          ),
+          measure: (input) {
+            expect(input.query, query);
+            expect(input.x.min, 0);
+            offers.add(input.x.max);
+            return Measurement(input.x.constrain(width(input.x.max)), 20);
+          },
+        );
+        final label = button(labelOffers, (_) => 160);
+        final action = button(actionOffers, (width) => width < 110 ? 40 : 120);
+        final fixed = tree.leaf(
+          style: const NodeStyle(width: Dimension.px(24), flex: FlexChild(shrink: 0)),
+        );
+        final row = tree.flex(
+          layout: const FlexStyle(gap: 8),
+          children: reverse ? [fixed, action, label] : [label, action, fixed],
+        );
+        final result = computeLayout(tree, row, LayoutInput.tight(width: 250, height: 20, query: query));
+        expect(labelOffers.first, 200);
+        expect(actionOffers, [200, 100]);
+        expect([result[label].rect.width, result[action].rect.width, result[fixed].rect.width], [160, 40, 24]);
+      }
+    }
+  });
+
+  test('a wrapping Flex reserves no width for a sibling on another line', () {
+    final tree = LayoutTree(), offers = <double>[];
+    final fixed = tree.leaf(
+      style: const NodeStyle(width: Dimension.px(70), height: Dimension.px(10), flex: FlexChild(shrink: 0)),
+    );
+    final button = tree.leaf(
+      style: const NodeStyle(
+        minWidth: zero,
+        margin: Edges(end: Dimension.px(4)),
+        flex: FlexChild(shrink: FlexShrink.auto),
+      ),
+      measure: (input) {
+        offers.add(input.x.max);
+        return Measurement(input.x.constrain(80), 10);
+      },
+    );
+    final row = tree.flex(
+      layout: const FlexStyle(wrap: Wrapping.wrap, gap: 6, align: AlignmentMode.start),
+      children: [fixed, button],
+    );
+    final result = computeLayout(tree, row, LayoutInput.tight(width: 100, height: 20));
+    expect(offers, [96]);
+    expect([result[button].rect.x, result[button].rect.width], [0, 80]);
+    expect(result[button].rect.y, greaterThan(0));
+  });
+
+  test('Flex measures the basis and allocation in the requested mode', () {
+    for (final query in QueryKind.values) {
+      for (final bounded in [false, true]) {
+        final tree = LayoutTree(), offers = <LayoutInput>[];
+        final button = tree.leaf(
+          style: NodeStyle(
+            minWidth: zero,
+            flex: FlexChild(shrink: bounded ? FlexShrink.auto : 1, looseAllocation: true),
+          ),
+          measure: (input) {
+            offers.add(input);
+            return Measurement(input.x.constrain(400), 20);
+          },
+        );
+        final title = tree.leaf(
+          style: const NodeStyle(
+            minWidth: zero,
+            flex: FlexChild(basis: Dimension.px(100)),
+          ),
+        );
+        final row = tree.flex(children: [button, title]);
+        final result = computeLayout(tree, row, LayoutInput.tight(width: 200, height: 20, query: query));
+        expect(offers.map((i) => i.query), [query, query]);
+        expect(offers.first.x.max, bounded ? 200 : double.infinity);
+        // The unbounded 400:100 basis must survive until the numeric split.
+        final expected = bounded ? 200 * 2 / 3 : 160.0;
+        expect(offers.last.x.max, closeTo(expected, 1e-9));
+        expect(result[button].rect.width, closeTo(expected, 1e-9));
+        expect(result[title].rect.width, closeTo(200 - expected, 1e-9));
+      }
+    }
+  });
+
+  test('an auto item still measures its full natural size on an unbounded axis', () {
+    for (final query in QueryKind.values) {
+      final tree = LayoutTree(), offers = <LayoutInput>[];
+      final child = tree.leaf(
+        style: const NodeStyle(
+          minWidth: zero,
+          flex: FlexChild(shrink: FlexShrink.auto),
+        ),
+        measure: (input) {
+          offers.add(input);
+          return Measurement(input.x.constrain(400), 20);
+        },
+      );
+      final row = tree.flex(children: [child]);
+      final result = computeLayout(tree, row, LayoutInput(query: query));
+      expect(offers.single.x.max, double.infinity);
+      expect(offers.single.query, query);
+      expect(result[child].rect.width, 400);
+    }
+  });
+
   test('a mixed line refits minima, then reopens the title when the button releases', () {
     for (final release in [false, true]) {
       final tree = LayoutTree(), offers = <double>[];

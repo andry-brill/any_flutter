@@ -103,6 +103,8 @@ For example, take three items that each start at 224 units. With 108 fewer units
 
 Set `FlexChild(shrink: FlexShrink.auto)` on a child to let it return unused space on its Flex line. The first calculation uses a shrink factor of one for auto children and applies each child's minimum and maximum. Multiple auto children split their combined shortage budget by finite `weight`, up to their preferred sizes. Positive surplus follows the ordinary grow factors.
 
+On a bounded line, each auto child without a declared starting size first gets the same loose maximum after fixed siblings, margins and gaps. With wrapping, each item can use the full line less its own margins. On an unbounded axis, the first offer stays unbounded. If the full label width is known, set `basis` to that width so the child chooses its presentation after allocation.
+
 A loose auto child reports the width or height it actually takes. Flex holds that extent for this solve and redistributes the rest. For example, two items preferring 120 px get initial targets of 50 px in a 100 px row. A 60 px title minimum leaves 40 px for the auto action. If the action takes 24 px, the title gets 76 px. [Runnable example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout_engine/example/main.dart)
 
 An auto child can declare `AdaptiveSize(expanded: 96, compact: 24, threshold: 72)` to reserve enough room for its expanded presentation whenever feasible. Equality with the threshold keeps it expanded. If a switch is necessary, Flex selects one compact control at a time and favors keeping earlier controls expanded when either choice fits. Bounds and presentation choices apply per line in rows, columns and wrapped layouts.
@@ -141,6 +143,7 @@ For collapsible natural runs, set `maxRuns` and optionally mark the last child w
 - **Geometry.** `computeLayout` returns an immutable `LayoutResult`. Look up a node by ID for its parent-relative `rect`, local `overflow` bounds, and final content `offer`. To align text, request an alphabetic or ideographic baseline and return its offset from the top of the leaf’s content box. For pixel snapping, pass `round: true` and the device’s `pixelRatio` to `computeLayout`.
 - **Grid placements.** The Grid result exposes `columns`, `rows` and `placements` in source order. Each `GridItemPlacement` has a zero-based child index, one-based logical row and column, and both spans. Use `cellBounds` for the allocated area including internal gaps and `bounds` for the aligned child. Both are physical rectangles relative to the Grid, including in RTL.
 - **Existing render trees.** Implement `LayoutHost` to use your own node IDs directly. Supply the box style with `style(node)`, the child layout settings with `containerStyle(node)` (`null` for leaves), the ordered child IDs with `children(node)`, and leaf measurements with `measure(node, input)`.
+- **Custom hosts.** Implement `LayoutHost` to supply nodes and measurements. Flex uses the requested mode for both initial and allocated sizes. A live solve can measure a child more than once, and a matching first layout can be final. Automatic content minimums can still require an intrinsic query.
 
 The engine covers in-flow boxes in horizontal writing modes, with LTR and RTL directions. The host owns text shaping, painting, scrolling, and any layout that requires positioned descendants.
 

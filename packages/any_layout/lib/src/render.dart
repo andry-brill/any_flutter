@@ -15,11 +15,8 @@ import 'package:flutter/rendering.dart'
         RenderAbstractViewport,
         RenderBox,
         RenderBoxContainerDefaultsMixin,
-        RenderConstrainedBox,
         RenderObject,
         RenderObjectVisitor,
-        RenderPadding,
-        RenderParagraph,
         Size,
         TextBaseline;
 import 'package:flutter/widgets.dart' show RenderAbstractLayoutBuilderMixin;
@@ -95,6 +92,25 @@ class RenderLayoutBox extends RenderBox
   }
 
   NodeLayout? _geometry;
+  // Each stretching ancestor may need a different cross size. Only cache
+  // natural sizes requested by a containing Flex, never offsets or children.
+  Map<BoxConstraints, Size>? _natural;
+
+  void _rememberNaturalSize(BoxConstraints bounds) {
+    final sizes = _natural ??= {};
+    // Bound retained offers by the nesting depth even during continuous drags.
+    if (sizes.isNotEmpty && sizes.length >= depth && !sizes.containsKey(bounds)) {
+      sizes.remove(sizes.keys.first);
+    }
+    sizes[bounds] = size;
+  }
+
+  @override
+  void markNeedsLayout() {
+    _natural = null;
+    super.markNeedsLayout();
+  }
+
   List<double> get resolvedColumns => _geometry?.columns ?? const [];
   List<double> get resolvedRows => _geometry?.rows ?? const [];
 
@@ -172,8 +188,9 @@ class RenderLayoutBox extends RenderBox
     TextBaseline? baseline,
     IntrinsicSize width = IntrinsicSize.none,
     IntrinsicSize height = IntrinsicSize.none,
+    _DrySizes? cache,
   }) {
-    final host = _Host(this, QueryKind.dry);
+    final host = _Host(this, QueryKind.dry, cache);
     final otherGridBaseline =
         _config.style is GridStyle && baseline != null && baseline != (_config.baseline ?? TextBaseline.alphabetic);
     // A different requested baseline must use the cell's position from the
@@ -319,8 +336,16 @@ class RenderLayoutBox extends RenderBox
   }
 }
 
+// Nested boxes call _measureDry directly so UnsupportedMeasurement can cross
+// the whole tree. Share predictions for this solve in place of getDryLayout's
+// cache, including when an ancestor retries with a narrower allocation.
+typedef _DrySizes = Map<(RenderLayoutBox, BoxConstraints, TextBaseline?, IntrinsicSize, IntrinsicSize), Measurement>;
+
+BoxConstraints _constraints(LayoutInput input) =>
+    BoxConstraints(minWidth: input.x.min, maxWidth: input.x.max, minHeight: input.y.min, maxHeight: input.y.max);
+
 class _Host implements LayoutHost {
-  _Host(this.parent, this.query) : _layout = parent._config.style {
+  _Host(this.parent, this.query, [this._drySizes]) : _layout = parent._config.style {
     final style = _layout;
     int? previous;
     for (var child = parent.firstChild; child != null; child = parent.childAfter(child)) {
@@ -363,7 +388,8 @@ class _Host implements LayoutHost {
   }
   final RenderLayoutBox parent;
   final QueryKind query;
-  final _livePreferred = <RenderBox>{};
+  _DrySizes? _drySizes;
+  final _looseChildren = <RenderBox>{};
   final ContainerStyle _layout;
   final ordered = <RenderBox>[];
   final styles = <Object, NodeStyle>{};
@@ -374,22 +400,8 @@ class _Host implements LayoutHost {
   @override
   List<Object> children(Object node) => node == parent ? ordered : const [];
 
-  // Flutter has no capability flag for dry layout. A live Flex can ask these
-  // boxes for their preferred extent without imposing that API on custom boxes
-  // or on a LayoutBuilder hidden behind a proxy.
-  bool _canPredict(RenderBox box) {
-    if (box is RenderParagraph) return box.firstChild == null;
-    if (box is RenderConstrainedBox) return box.child == null || _canPredict(box.child!);
-    if (box is RenderPadding) return box.child == null || _canPredict(box.child!);
-    if (box is RenderLayoutBox) {
-      for (var child = box.firstChild; child != null; child = box.childAfter(child)) {
-        if (!_canPredict(child)) return false;
-      }
-      return true;
-    }
-    return false;
-  }
-
+  // Intrinsic queries and Grid contributions can encounter a live-only
+  // descendant behind a proxy. Flex basis measurements never need this walk.
   bool _hasLayoutOnlyDescendant(RenderObject object) {
     if (object is RenderAbstractLayoutBuilderMixin || object is RenderAbstractViewport) return true;
     var found = false;
@@ -402,23 +414,33 @@ class _Host implements LayoutHost {
   @override
   Measurement measure(Object node, LayoutInput input) {
     final child = node as RenderBox;
-    final constraints = BoxConstraints(
-      minWidth: input.x.min,
-      maxWidth: input.x.max,
-      minHeight: input.y.min,
-      maxHeight: input.y.max,
-    );
+    final constraints = _constraints(input);
     final baseline = input.preferredAxis == null ? _nativeBaseline(input.baseline) : null;
     if (input.query == QueryKind.live) {
-      child.layout(constraints, parentUsesSize: true);
-      // Stretch can make the final layout tight after a loose auto offer.
+      if (child is RenderLayoutBox &&
+          _layout is FlexStyle &&
+          (_layout.axis == LayoutAxis.horizontal ? !constraints.hasBoundedWidth : !constraints.hasBoundedHeight)) {
+        // On a bounded line an unbounded measurement is only a preliminary
+        // size. The final allocation always lays out the actual child. On
+        // an unbounded line this may be the final layout, so never skip it.
+        final bounded = _layout.axis == LayoutAxis.horizontal
+            ? parent.constraints.hasBoundedWidth
+            : parent.constraints.hasBoundedHeight;
+        final cached = child._natural?[constraints];
+        if (bounded && cached != null && constraints != child.constraints) {
+          _looseChildren.add(child);
+          return Measurement(cached.width, cached.height);
+        }
+        child.layout(constraints, parentUsesSize: true);
+        child._rememberNaturalSize(constraints);
+      } else {
+        child.layout(constraints, parentUsesSize: true);
+      }
+      // A final allocation or stretch can tighten a previously loose offer.
       // Register the geometry dependency so a child-only change reaches the
       // parent even across that relayout boundary. A null baseline counts.
-      final flex = styles[child]!.flex;
-      final needsGeometry =
-          baseline != null ||
-          _livePreferred.contains(child) ||
-          constraints.isTight && flex.shrink == FlexShrink.auto && flex.looseAllocation;
+      if (_layout is FlexStyle && !constraints.isTight) _looseChildren.add(child);
+      final needsGeometry = baseline != null || constraints.isTight && _looseChildren.contains(child);
       final distance = needsGeometry
           ? child.getDistanceToBaseline(baseline ?? TextBaseline.alphabetic, onlyReal: true)
           : null;
@@ -440,10 +462,9 @@ class _Host implements LayoutHost {
         );
       }
     }
-    if (input.preferredAxis != null && query == QueryKind.live && !_canPredict(child)) {
-      _livePreferred.add(child);
-      // A custom box can implement intrinsic widths/heights independently of
-      // dry layout. For an intrinsic contribution the engine needs just that axis.
+    if (input.preferredAxis != null && query == QueryKind.live) {
+      // An automatic content minimum is an intrinsic query, independent of
+      // the live measurements of the natural and allocated sizes.
       final horizontal = input.preferredAxis == LayoutAxis.horizontal;
       final axis = horizontal ? input.x : input.y;
       if (axis.intrinsic != IntrinsicSize.none && !_hasLayoutOnlyDescendant(child)) {
@@ -469,15 +490,16 @@ class _Host implements LayoutHost {
     if (child is RenderAbstractLayoutBuilderMixin<BoxConstraints, RenderBox>) {
       throw UnsupportedMeasurement('LayoutBuilder requires live layout or declared size and baseline metrics.');
     }
-    // A containing engine solve can retry unsupported contributions during live
-    // layout. Preserve that signal across nested layout widgets before crossing
-    // Flutter's public dry-query boundary.
-    if (child is RenderLayoutBox &&
-        (input.preferredAxis == null ||
-            input.x.intrinsic != IntrinsicSize.none ||
-            input.y.intrinsic != IntrinsicSize.none ||
-            query == QueryKind.dry && !_canPredict(child))) {
-      return child._measureDry(constraints, baseline: baseline, width: input.x.intrinsic, height: input.y.intrinsic);
+    if (child is RenderLayoutBox) {
+      final sizes = _drySizes ??= {};
+      final width = input.x.intrinsic, height = input.y.intrinsic;
+      return sizes.putIfAbsent((
+        child,
+        constraints,
+        baseline,
+        width,
+        height,
+      ), () => child._measureDry(constraints, baseline: baseline, width: width, height: height, cache: sizes));
     }
     var probe = constraints;
     if (input.x.intrinsic != IntrinsicSize.none && !probe.hasTightWidth) {

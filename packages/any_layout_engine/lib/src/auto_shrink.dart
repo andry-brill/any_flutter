@@ -90,6 +90,7 @@ void _resolveAutoLine(_FlexPass pass, List<_Item> items, double budget) {
     _Item? released;
     for (final i in peers.reversed) {
       if (!i.flex.looseAllocation) continue;
+      if (i.frame != null && pass.length(i.frame!) == i.target) continue;
       i.frame = pass.child(i, limit: i.target, minimum: i.minimum, crossTight: pass.fixedCross(i));
       if (pass.length(i.frame!) + 1e-8 < i.target) {
         released = i;

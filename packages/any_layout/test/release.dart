@@ -3,9 +3,62 @@ import 'dart:async';
 import 'package:any_layout/any_layout.dart' as layout;
 import 'package:flutter/widgets.dart';
 
-/// Negative gaps assert in debug. Check the documented release fallback as
-/// well as the one-pixel boundary between an exact fit and a second RTL run.
+/// Exercise live sizing, spacing and wrapping with assertions disabled.
 Future<void> checkLibrary() async {
+  await _checkButtons(widthFactor: 1);
+  await _checkButtons(widthFactor: null);
+  await _checkGapsAndWrapping();
+}
+
+Future<void> _checkButtons({required double? widthFactor}) async {
+  final natural = GlobalKey(), responsive = GlobalKey();
+  for (final width in [200.0, 100.0, 200.0]) {
+    await _show(
+      layout.Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          layout.Shrinkable(
+            child: SizedBox(
+              key: natural,
+              height: 24,
+              child: Center(widthFactor: widthFactor, child: const SizedBox(width: 80)),
+            ),
+          ),
+          const layout.Spacer(),
+          layout.Shrinkable(
+            child: Padding(
+              key: responsive,
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              child: LayoutBuilder(
+                builder: (_, bounds) {
+                  if (!bounds.hasBoundedWidth) throw StateError('Unbounded responsive action');
+                  return SizedBox(width: bounds.maxWidth < 52 ? 16 : 52, height: 24);
+                },
+              ),
+            ),
+          ),
+        ],
+      ),
+      width,
+    );
+    final first = natural.currentContext!.findRenderObject() as RenderBox;
+    final second = responsive.currentContext!.findRenderObject() as RenderBox;
+    final expected = width == 100
+        ? (76.0, 24.0)
+        : widthFactor == null
+        ? (140.0, 60.0)
+        : (80.0, 60.0);
+    if ((first.size.width, second.size.width) != expected) {
+      throw StateError(
+        'Unexpected button sizes at $width with widthFactor $widthFactor: ${first.size}, ${second.size}',
+      );
+    }
+  }
+}
+
+// Negative gaps assert in debug. Check the documented release fallback as
+// well as the one-pixel boundary between an exact fit and a second RTL run.
+Future<void> _checkGapsAndWrapping() async {
   final wrap = GlobalKey(), row = GlobalKey(), second = GlobalKey();
   await _show(
     layout.Row(

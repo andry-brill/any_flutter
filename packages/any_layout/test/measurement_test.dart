@@ -93,6 +93,35 @@ class _BaselineReader extends SingleChildRenderObjectWidget {
   _Reader createRenderObject(BuildContext context) => _Reader();
 }
 
+class _FiniteAction extends LeafRenderObjectWidget {
+  const _FiniteAction(this.axis, this.offers);
+  final Axis axis;
+  final List<(bool, double)> offers;
+
+  @override
+  RenderBox createRenderObject(BuildContext context) => _FiniteBox(axis, offers);
+}
+
+class _FiniteBox extends RenderBox {
+  _FiniteBox(this.axis, this.offers);
+  final Axis axis;
+  final List<(bool, double)> offers;
+
+  Size _measure(BoxConstraints constraints, {required bool dry}) {
+    final limit = axis == Axis.horizontal ? constraints.maxWidth : constraints.maxHeight;
+    if (!limit.isFinite) throw StateError('This control requires a finite offer.');
+    offers.add((dry, limit));
+    final extent = limit < 100 ? 0.0 : 120.0;
+    return constraints.constrain(axis == Axis.horizontal ? Size(extent, 16) : Size(16, extent));
+  }
+
+  @override
+  void performLayout() => size = _measure(constraints, dry: false);
+
+  @override
+  Size computeDryLayout(BoxConstraints constraints) => _measure(constraints, dry: true);
+}
+
 class _Reader extends RenderProxyBox {
   double? alphabetic, ideographic;
   @override
@@ -104,6 +133,147 @@ class _Reader extends RenderProxyBox {
 }
 
 void main() {
+  for (final axis in Axis.values) {
+    testWidgets('a custom ${axis.name} control gets a bounded offer and can return zero', (t) async {
+      final row = axis == Axis.horizontal, offers = <(bool, double)>[];
+      final k = GlobalKey();
+      final flex = layout.Flex(
+        key: k,
+        direction: axis,
+        gapBetween: (_, _) => 8,
+        children: [
+          layout.Shrinkable(
+            child: Padding(
+              key: const ValueKey('action'),
+              padding: const EdgeInsets.all(4),
+              child: _FiniteAction(axis, offers),
+            ),
+          ),
+          const layout.Spacer(),
+          const layout.FlexItem(shrink: 0, child: SizedBox.square(dimension: 40)),
+        ],
+      );
+      Widget sized(double extent) => frame(flex, width: row ? extent : 40, height: row ? 40 : extent);
+      double extent() => row ? t.getSize(key('action')).width : t.getSize(key('action')).height;
+      await t.pumpWidget(sized(200));
+      expect(offers, [(false, 144.0)]);
+      expect(extent(), 128);
+      final box = t.renderObject<layout.RenderLayoutBox>(find.byKey(k));
+      final prediction = box.getDryLayout(BoxConstraints.tight(row ? const Size(140, 40) : const Size(40, 140)));
+      expect(offers.last, (true, 84.0));
+      expect(extent(), 128);
+      await t.pumpWidget(sized(140));
+      expect(offers, [(false, 144.0), (true, 84.0), (false, 84.0)]);
+      expect(extent(), 8);
+      expect(box.size, prediction);
+    });
+
+    for (final (factor, wide) in [(1.0, 88.0), (null, 138.0)]) {
+      testWidgets('a decorated ${axis.name} action with Center factor $factor resizes and restores', (t) async {
+        final row = axis == Axis.horizontal;
+        final counts = Counts(), k = GlobalKey();
+        final flex = layout.Flex(
+          key: k,
+          direction: axis,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            layout.Shrinkable(
+              child: DecoratedBox(
+                key: const ValueKey('button'),
+                decoration: const BoxDecoration(color: Color(0xff000000)),
+                child: Padding(
+                  padding: const EdgeInsets.all(4),
+                  child: Center(
+                    widthFactor: row ? factor : null,
+                    heightFactor: row ? null : factor,
+                    child: _Probe(counts, 80, axis: axis, key: const ValueKey('label')),
+                  ),
+                ),
+              ),
+            ),
+            const layout.Spacer(),
+            const SizedBox.square(dimension: 12),
+          ],
+        );
+        Widget sized(double extent) => frame(
+          UnconstrainedBox(constrainedAxis: axis, child: flex),
+          width: row ? extent : 32,
+          height: row ? 32 : extent,
+        );
+        double extent(String id) => row ? t.getSize(key(id)).width : t.getSize(key(id)).height;
+        await t.pumpWidget(sized(150));
+        expect(extent('button'), wide);
+        expect(extent('label'), 80);
+        expect(counts.live, 1);
+        expect(counts.dry, 0);
+        final box = t.renderObject<layout.RenderLayoutBox>(find.byKey(k));
+        final dry = box.getDryLayout(
+          row ? const BoxConstraints.tightFor(width: 70) : const BoxConstraints.tightFor(height: 70),
+        );
+        expect(extent('button'), wide);
+        expect(extent('label'), 80);
+        expect(counts.live, 1);
+        expect(counts.dry, greaterThan(0));
+        final queries = counts.dry;
+        await t.pumpWidget(sized(70));
+        expect(extent('button'), 58);
+        expect(extent('label'), 50);
+        expect(box.size, dry);
+        expect(counts.live, 2);
+        expect(counts.dry, queries);
+        await t.pumpWidget(sized(150));
+        expect(extent('button'), wide);
+        expect(extent('label'), 80);
+        expect(counts.live, 3);
+        expect(counts.intrinsic, 0);
+        expect(dry, row ? const Size(70, 28) : const Size(28, 70));
+      });
+    }
+  }
+
+  for (final fit in FlexFit.values) {
+    testWidgets('nested shrinkable rows with $fit reuse natural measurements on the way down', (t) async {
+      const depth = 10;
+      final counts = Counts(), k = GlobalKey();
+      var visits = 0;
+      Widget content = _Probe(counts, 160, key: const ValueKey('leaf'));
+      for (var i = 0; i < depth; i++) {
+        content = layout.Row(
+          key: i == depth - 1 ? k : null,
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          gapBetween: (_, _) {
+            visits++;
+            return 0;
+          },
+          children: [
+            layout.Shrinkable(fit: fit, child: content),
+            const SizedBox.square(dimension: 4),
+          ],
+        );
+      }
+      await t.pumpWidget(frame(content, width: 240));
+      final wide = Size(fit == FlexFit.tight ? 200 : 160, 10);
+      expect(t.getSize(key('leaf')), wide);
+      expect(visits, fit == FlexFit.tight ? 2 * depth - 1 : depth);
+      final initial = fit == FlexFit.tight ? 2 : 1;
+      expect(counts.live, initial);
+      expect(counts.dry, 0);
+      final box = t.renderObject<layout.RenderLayoutBox>(find.byKey(k));
+      visits = 0;
+      final predicted = box.getDryLayout(const BoxConstraints.tightFor(width: 128));
+      expect(counts.live, initial);
+      expect(t.getSize(key('leaf')), wide);
+      expect(visits, lessThanOrEqualTo(2 * depth));
+      visits = 0;
+      await t.pumpWidget(frame(content, width: 128));
+      expect(t.getSize(key('leaf')), const Size(88, 20));
+      expect(box.size, predicted);
+      expect(visits, lessThanOrEqualTo(2 * depth));
+      expect(counts.live - initial, inInclusiveRange(1, 2));
+    });
+  }
+
   testWidgets('vertical dry offers leave mounted column geometry intact over 160/80/160', (t) async {
     final k = GlobalKey(), counts = Counts();
     Widget column(double h) => frame(
@@ -129,6 +299,137 @@ void main() {
       expect(box.size, prediction);
     }
   });
+  testWidgets('cached natural sizes never replace the final layout of a nested row', (t) async {
+    final width = ValueNotifier(160.0);
+    addTearDown(width.dispose);
+    var visits = 0;
+    final content = layout.Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        layout.FlexItem(
+          minMain: 0,
+          child: layout.Row(
+            key: const ValueKey('inner'),
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            gapBetween: (_, _) {
+              visits++;
+              return 0;
+            },
+            children: [
+              layout.FlexItem(
+                minMain: 0,
+                child: ValueListenableBuilder<double>(
+                  valueListenable: width,
+                  builder: (_, value, _) => tile('label', value),
+                ),
+              ),
+              tile('tail', 4),
+            ],
+          ),
+        ),
+        tile('fixed', 40),
+      ],
+    );
+    Widget sized(double limit) => frame(
+      OverflowBox(minWidth: 0, maxWidth: limit, alignment: Alignment.topLeft, child: content),
+      width: 260,
+      height: 30,
+    );
+    void check(double extent) {
+      expect(t.getSize(key('inner')).width, extent);
+      expect(t.getSize(key('label')).width, extent - 4);
+      expect(t.getTopLeft(key('tail')).dx, extent - 4);
+      expect(t.getTopLeft(key('fixed')).dx, extent);
+    }
+
+    await t.pumpWidget(sized(140));
+    check(100);
+    expect(visits, 2);
+    visits = 0;
+    await t.pumpWidget(sized(160));
+    check(120);
+    expect(visits, 1);
+    await t.pumpWidget(sized(double.infinity));
+    check(164);
+    await t.pumpWidget(sized(140));
+    check(100);
+    width.value = 56;
+    await t.pump();
+    check(60);
+  });
+
+  testWidgets('nested stretch reuses each cross size and invalidates it on a child-only update', (t) async {
+    const depth = 10;
+    final width = ValueNotifier(160.0);
+    addTearDown(width.dispose);
+    var visits = 0;
+    Widget content = ValueListenableBuilder<double>(
+      valueListenable: width,
+      builder: (_, value, _) => tile('leaf', value, 12),
+    );
+    for (var i = 0; i < depth; i++) {
+      content = layout.Row(
+        mainAxisSize: MainAxisSize.min,
+        gapBetween: (_, _) {
+          visits++;
+          return 0;
+        },
+        children: [
+          layout.Shrinkable(child: content),
+          tile('tail$i', 4, 12.0 + i),
+        ],
+      );
+    }
+    for (final available in [240.0, 128.0]) {
+      visits = 0;
+      await t.pumpWidget(frame(content, width: available));
+      expect(visits, lessThanOrEqualTo(depth * (depth + 1) ~/ 2));
+      expect(t.getSize(key('leaf')), Size(available == 240 ? 160 : 88, 21));
+    }
+    for (final value in [40.0, 160.0]) {
+      width.value = value;
+      await t.pump();
+      final actual = value == 40 ? 40.0 : 88.0;
+      expect(t.getSize(key('leaf')), Size(actual, 21));
+      expect(t.getTopLeft(key('tail9')).dx, actual + 36);
+    }
+  });
+
+  testWidgets('auto children that need finite constraints keep their bound through wrappers', (t) async {
+    for (final action in <Widget>[
+      const SizedBox(width: double.infinity),
+      const Row(children: [Expanded(child: SizedBox())]),
+      LayoutBuilder(
+        builder: (_, c) {
+          expect(c.hasBoundedWidth, isTrue);
+          return SizedBox(width: c.maxWidth);
+        },
+      ),
+    ]) {
+      await t.pumpWidget(
+        frame(
+          layout.Row(
+            children: [
+              layout.Shrinkable(
+                child: Padding(
+                  key: const ValueKey('action'),
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: action,
+                ),
+              ),
+              layout.FlexItem(shrink: 0, child: tile('fixed', 40)),
+            ],
+          ),
+          width: 140,
+          height: 24,
+        ),
+      );
+      expect(t.getSize(key('action')), const Size(100, 24));
+      expect(t.getTopLeft(key('fixed')).dx, 100);
+    }
+  });
+
   testWidgets('an opaque speculative query reports unsupported and the next live solve succeeds', (t) async {
     final k = GlobalKey();
     Widget row(double w) => frame(

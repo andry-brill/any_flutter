@@ -8,7 +8,7 @@ part 'auto_shrink.dart';
 part 'grid.dart';
 part 'wrap.dart';
 
-/// Solves [root] synchronously. Only hypothetical measurements are memoized.
+/// Solves [root] synchronously. Measurement caches are local to this solve.
 /// Rounding snaps absolute border edges to device pixels at [pixelRatio].
 LayoutResult computeLayout(
   LayoutHost host,
@@ -176,7 +176,8 @@ class _Solver {
   }
 
   double extent(Object node, LayoutInput input, FlowDirection dir, LayoutAxis axis, {LayoutAxis? ignorePreferredAxis}) {
-    assert(input.query == QueryKind.dry);
+    // An extent is just a preliminary dimension. Live and dry offers have
+    // separate keys, and the final frame still solves the whole subtree.
     final key = (node, input.key, dir, axis, ignorePreferredAxis);
     final cached = _extents[key];
     if (cached != null) return cached;
@@ -221,7 +222,10 @@ class _Solver {
         x = AxisOffer.tight(x.constrain(y.exact! * ratio), basis: x.basis);
       }
     }
-    final offer = LayoutInput(x: x, y: y, query: input.query, baseline: input.baseline, preferredAxis: requestedAxis);
+    // A container may stop after sizing one axis. A live leaf still needs
+    // a full layout request, even inside a perpendicular Flex.
+    final preferred = container == null && input.query == QueryKind.live ? null : requestedAxis;
+    final offer = LayoutInput(x: x, y: y, query: input.query, baseline: input.baseline, preferredAxis: preferred);
     if (requestedAxis != null && (requestedAxis == LayoutAxis.horizontal ? x : y).exact != null) {
       return _Frame(node, (x.exact ?? 0) + dx, (y.exact ?? 0) + dy, offer);
     }

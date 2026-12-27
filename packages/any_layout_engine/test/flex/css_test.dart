@@ -11,6 +11,89 @@ class _CountingTree extends LayoutTree {
 }
 
 void main() {
+  test('an unbounded row allocates its nested row before resolving percentage widths', () {
+    final tree = LayoutTree();
+    final fixed = tree.leaf(
+      style: const NodeStyle(width: Dimension.px(100), minWidth: zero),
+    );
+    final relative = tree.leaf(
+      style: const NodeStyle(width: Dimension.percent(.5), minWidth: zero),
+    );
+    final row = tree.flex(children: [fixed, relative]);
+    final outer = tree.flex(children: [row]);
+    for (final query in QueryKind.values) {
+      final result = computeLayout(tree, outer, LayoutInput(query: query));
+      expect(result[row].rect.width, 100);
+      expect(result[row].offer.x.exact, 100);
+      expect(result[fixed].rect.width, closeTo(200 / 3, 1e-9));
+      expect(result[relative].rect.x, closeTo(200 / 3, 1e-9));
+      expect(result[relative].rect.width, closeTo(100 / 3, 1e-9));
+    }
+  });
+
+  test('ordinary Flex sizing and stretch use live measurements without a speculative probe', () {
+    final tree = LayoutTree(), offers = <LayoutInput>[];
+    final label = tree.leaf(
+      style: const NodeStyle(minWidth: zero),
+      measure: (input) {
+        offers.add(input);
+        return Measurement(input.x.constrain(120), input.y.constrain(12));
+      },
+    );
+    final icon = tree.leaf(
+      style: const NodeStyle(width: Dimension.px(20), height: Dimension.px(30), flex: FlexChild(shrink: 0)),
+    );
+    final row = tree.flex(children: [label, icon]);
+    for (final query in QueryKind.values) {
+      offers.clear();
+      final result = computeLayout(tree, row, LayoutInput(x: const AxisOffer.tight(80), query: query));
+      expect(offers.map((i) => i.query), everyElement(query));
+      expect(offers.first.x.max, double.infinity);
+      expect(offers.length, inInclusiveRange(2, 3));
+      expect(offers[1].x.exact, 60);
+      expect((result[label].rect.width, result[label].rect.height), (60, 30));
+      expect(result[icon].rect.x, 60);
+      if (query == QueryKind.live) expect(offers.last.key, result[label].offer.key);
+    }
+  });
+
+  test('bounded rows propagate size requests without laying out every subtree at every level', () {
+    for (final depth in [8, 16, 32]) {
+      final tree = _CountingTree(), offers = <LayoutInput>[];
+      const flexible = NodeStyle(minWidth: zero);
+      final label = tree.leaf(
+        style: flexible,
+        measure: (input) {
+          offers.add(input);
+          return Measurement(input.x.constrain(160), 10);
+        },
+      );
+      var root = label;
+      for (var level = 0; level < depth; level++) {
+        root = tree.flex(
+          style: flexible,
+          layout: const FlexStyle(align: AlignmentMode.start),
+          children: [
+            root,
+            tree.leaf(
+              style: const NodeStyle(width: Dimension.px(1), minWidth: zero, flex: FlexChild(shrink: 0)),
+            ),
+          ],
+        );
+      }
+      for (final query in QueryKind.values) {
+        tree.visits = 0;
+        offers.clear();
+        final result = computeLayout(tree, root, LayoutInput(x: const AxisOffer.tight(80), query: query));
+        expect(result.nodes.length, 2 * depth + 1);
+        expect(result[label].rect.width, 80 - depth);
+        expect(offers.map((i) => i.query), everyElement(query));
+        expect(offers.last.key, result[label].offer.key);
+        expect(tree.visits, lessThanOrEqualTo(3 * depth), reason: 'Container visits at depth $depth');
+      }
+    }
+  });
+
   test('nested auto-sized rows measure and place descendants with bounded work per node', () {
     for (final depth in [5, 8, 12]) {
       final tree = _CountingTree();

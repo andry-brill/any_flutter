@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Measure initial and allocated Flex sizes in the requested mode through `LayoutHost`. A live solve may call a leaf more than once with different constraints.
+- Give auto-shrinking children a loose first offer based on the available line space. Set `basis` to the full content size when a control should wait until allocation to select a compact presentation.
 - Identify invalid `gapBefore` values in Flex and Wrap assertion messages
   even when the compiler omits the original expression.
 
