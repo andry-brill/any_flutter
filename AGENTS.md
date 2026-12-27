@@ -1,145 +1,174 @@
 # Any Flutter contributor guide
 
+Work from the root by default. Keep shared rules here and package-specific guidance in API docs, READMEs and tests.
+
+[Commands](#commands) · [Web tests](#web-tests) · [Screenshots](#screenshot-generation) · [Release checklist](#release-checklist)
+
 ## Repository and SDK
 
-Work from the repository root. Follow this guide and the closest package's
-`AGENTS.md`. Libraries under `packages/` are independently released. Layout
-depends on Layout Engine. Borders, Compact Format, Sparklines, Text, Timeago
-and Treemap have independent public APIs. The seven Flutter examples and
-Sparklines site are private apps. The engine has a standalone Dart example.
+Use FVM with [`.fvmrc`](.fvmrc). After checkout, run `fvm install` and `fvm dart pub get --enforce-lockfile`.
 
-- Use the Flutter release in `.fvmrc` via FVM. Run `fvm install` and
-  `fvm dart pub get --enforce-lockfile` in the root after checkout.
-- The private root package owns tools only. Resolve each library and app in its
-  own directory. Retain existing minimum SDKs unless a compatibility change
-  is explicitly intended, tested and documented. Never add Flutter to the engine.
-  Derive minimum consumer jobs from library manifests, using Dart for the
-  engine and Flutter for the other libraries. Keep these jobs independent
-  of the development pin.
-- Keep separate resolutions while published SDK floors preclude Pub workspaces.
-  Commit the root and application lockfiles. Ignore library lockfiles. Refresh
-  committed locks deliberately with the pinned SDK and review the differences.
-- Use hosted constraints between libraries and `path: ..` from an app to its
-  parent. Layout and its example have checked-in engine overrides for local
-  development. Keep every other temporary override untracked. Validate a clean
-  hosted resolution before releasing Layout. Release the engine first.
+- The private root owns tools only. Resolve libraries and apps separately until SDK minimums allow Pub workspaces.
+- Preserve library SDK minimums unless changes are deliberate, tested and documented.
+  Private apps, including screenshot tooling, require the pinned SDK as their minimum.
+- Commit and enforce root and app lockfiles. Ignore library locks. Update them deliberately with the pinned SDK and review changes.
 
 ## Package conventions
 
-- Keep `lib/<name>.dart`, `test/`, a useful `example/`, `LICENSE`,
-  `CHANGELOG.md`, `README.md`, `pubspec.yaml`, `analysis_options.yaml`,
-  `.pubignore` and `screenshots/overview.png`. Add `benchmark/`, `tool/` or
-  guides when useful. Place new implementation details under `lib/src/`.
-- Preserve supported imports and behavior. Avoid dependencies for presentation
-  in runtime libraries. Import only public entry points from sibling packages.
-  Keep all notices for third-party code, fonts and fixtures.
-- Keep libraries and examples platform independent. Prefer shared SDK APIs
-  and base rendering fallbacks on the operation's result or failure. Use the
-  same assertions on every renderer that runs a shared test.
-- Order manifest fields as name, description, version, homepage, repository,
-  issue tracker, topics, screenshots, environment, dependencies, development
-  dependencies and Flutter assets. Point the repository at the package directory
-  on main and issues at the shared tracker. Name apps `<name>_example` and
-  `<name>_site` and set `publish_to: none`. Use the pinned development
-  SDK as the minimum for private apps, including the screenshot renderer.
-- Inherit root analysis options using `package:lints/core.yaml` and declare
-  `lints` directly. Use the pinned Dart formatter with 120 columns and automatic
-  commas where the language version supports them. Format explicit edited Dart
-  files with `fvm dart format`. Leave generated Taffy fixtures to their importer.
-  Do not mask analyzer findings with broad suppressions.
+- Follow the [required layout](tool/src/metadata.dart). Keep helpers private in `lib/src/` and examples runnable.
+- Order pubspec fields as name, description, version, homepage, repository, issue tracker, topics, screenshots,
+  environment, dependencies, dev dependencies and Flutter assets. Link the package directory on main and shared tracker.
+- Name apps `<name>_example` or `<name>_site` and set `publish_to: none`.
+- Declare `lints` directly and inherit [root settings](analysis_options.yaml) using `package:lints/core.yaml`. Never
+  mask findings with broad suppressions. Pass edited files explicitly to `fvm dart format` (120 columns, automatic
+  commas where supported). Regenerate fixtures through importers, preserving line endings.
 
-## Documentation and demos
+## Architecture and dependencies
 
-- Start each README with the package name, relevant badges, one concise
-  introductory paragraph, a descriptive overview image, related packages and
-  navigation. Include installation, a working quick start, the example,
-  feature guidance and the Community License. Link advanced topics, migrations
-  and benchmarks when relevant. Use checkout instructions for unpublished
-  packages. Check package links in GitHub and pub.dev contexts.
-- Keep catalogue descriptions in package introductions. Run
-  `fvm dart run tool/update_readme.dart` after changing them or the catalogue.
-  Use relative paths in the root gallery. Do not hand-edit generated sections.
-  List each package once in `tool/src/catalogue.dart`. Update `sourceOnly`
-  and package badges together after a first publication. Keep the first Dart
-  block under Quick start self-contained and import the public entry point.
-  CI compiles it in a fresh project at the minimum SDK.
-- Share example colors, readable typography, spacing and surfaces. Change
-  the palette in `tool/palette.dart`, run `fvm dart run tool/palette.dart`
-  and commit the generated copies with the apps. Keep
-  meaningful chart and accessibility colors. Use deterministic data, fixed
-  locale, clock, text scale and viewport for documentation. Retain the original
-  Treemap fixture and use default Spending for its overview. Bundle fonts
-  with their licenses where needed.
-- Regenerate documentation images from actual demos or calculated engine
-  geometry. Inspect every changed image at full size and at catalogue size.
-  Keep images small, use descriptive pubspec captions, and keep regression
-  goldens separate. Follow the [capture workflow](doc/development.md#package-overviews)
-  on the pinned Windows SDK. Never automatically accept golden failures.
+- Preserve supported imports and behavior. Use hosted constraints and only public entry points between libraries.
+  Apps reference parents via `path: ..`. Keep temporary overrides untracked.
+- Prefer SDK APIs. Keep pure Dart libraries independent of Flutter. Add runtime dependencies only for library
+  functionality. Retain third-party notices for code, fonts and fixtures.
+- Keep libraries and demos platform independent. Base rendering fallbacks on operation results or failures.
+  Match dry and actual layout under identical constraints. Release owned resources on replacement and disposal.
 
-## Validation and release
+## Documentation
 
-- Run local development checks directly in the working repository. Never create
-  temporary Git repositories, clones, worktrees or commits for validation.
-  Preserve working-tree changes, staged files and committed lockfiles. When
-  dependency resolution, consumer tests or cross-platform execution need
-  isolation, use disposable non-Git directories or containers. Clean them up
-  automatically on success and failure. Never suppress validation warnings
-  to obtain a passing result.
-- Run `fvm dart run tool/check.dart` from the root. Check affected packages
-  and all dependents. Include Layout when the engine changes. Update tests
-  alongside behavior and cover demo interaction in the app's own tests.
-  Stage new files for the tracked-file checks. Keep workflows under
-  `.github/workflows/` and the package matrix in `tool/src/repository.dart`.
-  Use `fvm dart run tool/check.dart <name>` for one package or `--all` for all.
-- Keep compatibility and publication checks separate from development checks.
-  Run `fvm dart run tool/check.dart --all --upgrade` for isolated dependency
-  upgrades and lower-bound consumers. Use the SDK compatibility workflow for
-  the minimum SDKs and latest stable. Run archive validation from a clean
-  checkout or in CI. Keep it mandatory for every package in CI and for releases.
-- In Flutter libraries run `fvm flutter pub get --no-example`, then
-  `fvm flutter analyze --no-pub` and `fvm flutter test --no-pub`. In each app
-  resolve with `--enforce-lockfile`, analyze, run its tests and build web
-  separately. In the engine use `fvm dart pub get`, `fvm dart analyze`,
-  `fvm dart test`, `fvm dart run tool/import_taffy.dart --verify` and
-  `fvm dart run --enable-asserts example/main.dart`. The package check runs
-  `tool/core_smoke.dart` in JIT and compiled AOT for Layout Engine and Treemap.
-- Preserve platform checks, benchmark budgets, core smoke tests and exact
-  pixel comparisons. Review golden differences on the pinned Windows runner.
-  In plain Dart tests with a Flutter binding, compare encoded PNG bytes so
-  asynchronous image matcher failures reach the test runner.
-- Run `fvm dart run tool/check_web.dart <name>` on Linux for each affected
-  Flutter library, including Layout when the engine changes. Exercise the
-  library, example and any site on both CanvasKit and Skwasm in debug and
-  release modes. Use `fvm dart run tool/check_web.dart --all` for the full
-  browser matrix. Keep tests and product code platform independent. Keep SDK
-  setup in the runner.
-  New `*_test.dart` files run in Chrome by default. Separate filesystem,
-  isolate and reference golden checks into dedicated native suites listed in
-  `tool/src/repository.dart`. Retain them in the full native runs. List tests
-  that load real app assets in `assetSuites`. Preserve assertions and tolerances.
-- Put release regressions in each Flutter library's `test/release.dart`
-  (`checkLibrary`) and every app's `test/release.dart` (`checkApp`). Check
-  observable results after the app's real startup and an interaction. Use
-  explicit failures that survive compilation. Keep debug assertions, native
-  goldens and all existing test cases. Share deterministic checks across modes
-  where possible. Follow the [browser guide](doc/development.md#canvaskit-and-skwasm-in-chrome).
-- Validate documentation, consumer resolution and package contents before release.
-- Summarize passed tests in a table with one row per target (Native, CanvasKit,
-  Skwasm and any others). State which suites the totals cover. Use the test
-  runner's results and count each test once per target, including golden tests.
-  Exclude retries, individual assertions and pixel comparisons from the totals.
-  Call out failures, skips and any required targets that did not run. Report
-  standalone release regressions as pass or fail for each renderer, separate
-  from the debug test totals. Omit internal counts.
-- Use independent semantic versions and newest-first changelogs with
-  `## Unreleased` for pending changes. Use hyphen bullets, group substantial
-  changes by purpose and document SDK increases, breaking changes and migration
-  steps. Preserve previous releases. Match version headings to the manifest.
-- Keep runnable samples, declared images, assets and notices in the archive.
-  Exclude tests, benchmark data, build output, developer tools, local settings,
-  locks, overrides and the separate site. Inspect `pub publish --dry-run`
-  output using the package's SDK. Fix unexpected files, warnings and links.
-  Recheck archives from a clean checkout with `fvm dart run tool/check.dart --archives`.
-- Never bump a version, tag, publish or push without explicit authorization.
-  Use `<package>-v<version>` for authorized release tags. Keep workflows
-  read-only with respect to releases.
+- Start READMEs with name, badges, concise introduction, descriptive overview image, related packages and navigation.
+- Include installation, Quick start, example, feature guidance and Community License. Link relevant guides, migrations
+  and benchmarks. Document checkout for unpublished packages. Check links on GitHub and pub.dev.
+- The first Quick start Dart block must import the public entry point and compile standalone on the minimum SDK.
+- List each package once in the [catalogue](tool/src/catalogue.dart). After editing introductions, captions or entries,
+  run `fvm dart run tool/update_readme.dart`. Keep gallery paths relative. Never hand-edit generated sections.
+
+### Examples and visual consistency
+
+- From an app directory, run `fvm flutter pub get --enforce-lockfile` then `fvm flutter run -d chrome`.
+- Prefer extending demos. Use realistic, deterministic data, stable keys, focused controls and shared settings and checks.
+  Align example READMEs with the API and distinguish interactive features from reference material.
+- Share readable typography, spacing and surfaces. Preserve meaningful chart colors and accessible contrast.
+  Bundle fonts with licenses.
+- After [palette](tool/palette.dart) edits, run `fvm dart run tool/palette.dart` and commit generated copies.
+
+### Screenshot generation
+
+On Windows, use the pinned SDK in `tool/screenshots`. For verification only, omit the update command.
+
+```sh
+fvm flutter pub get --enforce-lockfile
+fvm flutter test --no-pub --dart-define=UPDATE_OVERVIEWS=true
+fvm flutter test --no-pub
+```
+
+- [Render](tool/screenshots/test/overview_test.dart) real demos or calculated geometry with bundled fonts and fixed
+  data, locale, clock, text scale and viewport.
+- Review `build/previews/` and changed PNGs at full and gallery sizes. Check alignment, labels, contrast and narrow
+  layouts. Keep images small and match descriptive README and pubspec captions.
+- Test reused goldens independently. Never change fixtures just to refresh documentation.
+
+## Validation
+
+Validate working files directly. Preserve staged and unstaged changes and committed lockfiles. Never create temporary
+Git repositories, clones, worktrees or commits for validation. For isolation use disposable non-Git directories or
+containers with automatic cleanup even on failure. Never suppress warnings to pass checks.
+
+### Commands
+
+Stage new files for tracked-file checks. Validate the repository, affected packages and all dependents, including
+Flutter consumers' web tests. Separate development, compatibility and publication checks.
+
+| Scope | Run from the root |
+| --- | --- |
+| Repository | `fvm dart run tool/check.dart` |
+| Library and apps | `fvm dart run tool/check.dart <name>` |
+| All packages | `fvm dart run tool/check.dart --all` |
+| Browser matrix | `fvm dart run tool/check_web.dart --all` |
+| Dependency bounds | `fvm dart run tool/check.dart --all --upgrade` |
+| Archives, clean checkout | `fvm dart run tool/check.dart --archives` |
+
+For one package, replace `--all` with its name or put the name before `--archives`.
+
+### Test coverage
+
+- Cover changes with focused tests. Test public contracts and errors in libraries and user interactions in apps.
+  Include resizing, replacement and disposal where relevant.
+- Preserve semantic labels even for shortened content. Check keyboard access, text scaling, RTL, locale, theme
+  and reduced motion for affected UI.
+
+### Native tests
+
+- Use the [package runner](tool/check.dart) for separate analysis and tests, web builds and standalone examples
+  with assertions. Preserve fixture checks, JIT and AOT smoke tests and benchmark budgets in `benchmark/performance.md`.
+- Preserve platform checks and exact pixel comparisons. Never automatically accept goldens. Review differences on
+  Windows with the pinned SDK before updating baselines. In plain Dart tests with Flutter bindings, compare encoded PNG
+  bytes so failures propagate.
+
+### Web tests
+
+On Linux, test affected Flutter libraries and apps on CanvasKit and Skwasm in debug and release.
+Select modes with `--debug` or `--release`. Override `google-chrome` with `CHROME_EXECUTABLE`.
+
+Keep SDK setup in the [runner](tool/check_web.dart). Verify engine and entrypoint. Use a fresh browser per renderer
+and page per file. Fail on fallback, browser errors, missing results, failures, skips or a three-minute suite timeout.
+
+#### Debug tests
+
+Discover `*_test.dart` recursively. Keep identical assertions and tolerances across renderers. In
+[repository.dart](tool/src/repository.dart), register suites loading bundled fonts or source assets in `assetSuites`.
+List dedicated filesystem, isolate and reference golden suites in `nativeSuites` and run them natively.
+
+#### Release regressions
+
+Every Flutter library and app needs [release checks](tool/src/web_release.dart) in `test/release.dart`. Share
+deterministic checks across modes. Preserve tests, assertions and goldens. Throw on release mismatches.
+
+Run `checkLibrary()` before example startup. After the real app's first frame, `checkApp(elements, tap)` must
+use normal hit testing, await completion and verify an observable change.
+
+For manual checks, run `fvm flutter run -d chrome --release -t ../test/<file>.dart` from the example.
+Close it before repeating with `--wasm`. Verify renderers with the runner.
+
+### Dependency compatibility
+
+- Isolate `--upgrade` analysis, tests, builds and downgraded consumers. Preserve original resolutions and checked-in
+  overrides. Save golden differences in `build/validation-failures/`.
+- Test each manifest's minimum Dart or Flutter SDK without root or library dev dependencies. To reproduce locally
+  after root resolution, copy only [`tool/consumer.dart`](tool/consumer.dart) outside the checkout. From the root,
+  run that disposable copy with the minimum SDK's Dart executable and package name.
+
+### Test reporting
+
+Use one table row per target (Native, CanvasKit, Skwasm and others). Name the suites. Count each passing test once per
+target from runner results, including goldens. Exclude retries, assertions and pixels. Report release regressions
+separately as pass/fail per renderer without counts. Flag failures, skips and missing targets.
+
+### CI workflows
+
+Keep workflows in `.github/workflows/` and the matrix in [repository.dart](tool/src/repository.dart). Preserve
+[CI](.github/workflows/ci.yml) coverage, separate browser jobs per mode, mandatory archive and Git diff checks per
+package and [minimum and latest stable SDK checks](.github/workflows/compatibility.yml). Keep
+[release checks](.github/workflows/release-check.yml) read-only without publishing credentials or steps.
+
+## Versioning and changelogs
+
+Use independent semantic versions. Keep newest-first changelogs with `## Unreleased` and hyphen bullets grouped by
+purpose. Document SDK increases, breaking changes and migration steps. Retain previous releases and match the latest
+release heading to the manifest.
+
+### Release checklist
+
+Never bump versions, tag, publish or push without explicit authorization. Tag releases `<package>-v<version>`.
+
+1. Verify API, SDK ranges, dependencies, demo, screenshots, README, migrations, changelog and version availability
+   on pub.dev.
+2. From a clean checkout, verify the package and dependents, [native](#native-tests) and [web](#web-tests) results,
+   consumer resolution and generated `doc/api/`.
+3. Release dependencies first. For packages with overrides, verify a fresh hosted consumer and repeat tests and archive
+   checks without overrides.
+4. Run `--archives` for all packages and `fvm dart run tool/check.dart <name> --release`. With pending changes, leave
+   clean-checkout verification to CI.
+5. Inspect the package SDK's `pub publish --dry-run` output and compressed size. Keep runnable samples, licenses,
+   notices, images and assets. Exclude tests, benchmarks, builds, tools, settings, locks, overrides and sites. Fix
+   warnings, unexpected files and broken links. Verify sources, badges and screenshots on public main.
+6. After release, verify the hosted example, screenshots, license and installation. On first publication update
+   `sourceOnly` and badges together.

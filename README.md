@@ -60,10 +60,11 @@ fvm flutter pub get --enforce-lockfile
 fvm flutter run -d chrome
 ```
 
-See the [development and release guide](doc/development.md) for checks, screenshot
-generation and SDK compatibility. Read the [contributor guide](AGENTS.md)
-before changing a package. Use the [shared issue tracker](https://github.com/andry-brill/any_flutter/issues)
-to report a problem and include the package name and SDK version.
+Read the [contributor guide](AGENTS.md) before changing a package. It covers
+[validation](AGENTS.md#commands), [screenshots](AGENTS.md#screenshot-generation),
+[SDK compatibility](AGENTS.md#dependency-compatibility) and [releases](AGENTS.md#release-checklist).
+Include the package name and SDK version when reporting a problem in the
+[shared issue tracker](https://github.com/andry-brill/any_flutter/issues).
 
 ## License
 
