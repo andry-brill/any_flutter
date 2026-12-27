@@ -1,0 +1,63 @@
+name: SDK compatibility
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    outputs:
+      packages: ${{ steps.matrix.outputs.packages }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: .fvmrc
+          cache: true
+      - run: dart pub get --enforce-lockfile
+      - id: matrix
+        run: dart run tool/check.dart --matrix >> "$GITHUB_OUTPUT"
+
+  minimum:
+    needs: discover
+    name: Consumer on ${{ matrix.package.minimum }} · ${{ matrix.package.name }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(needs.discover.outputs.packages) }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ matrix.package.minimum }}
+          cache: true
+      # Run directly without resolving the newer root development dependencies.
+      - run: dart tool/consumer.dart ${{ matrix.package.name }}
+
+  latest:
+    needs: discover
+    name: Stable and dependency bounds · ${{ matrix.package.name }}
+    runs-on: ${{ matrix.package.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(needs.discover.outputs.packages) }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: dart pub get
+      - run: dart run tool/check.dart ${{ matrix.package.name }} --upgrade
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: ${{ matrix.package.name }}-stable-diffs
+          path: packages/${{ matrix.package.name }}/**/test/failures/
+          if-no-files-found: ignore

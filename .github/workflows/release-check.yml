@@ -1,0 +1,33 @@
+name: Release check
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Package name, for example any_text
+        type: string
+        required: true
+  push:
+    tags: ['any_*-v*']
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version-file: .fvmrc
+          cache: true
+      - run: dart pub get --enforce-lockfile
+      - run: dart run tool/check.dart
+      - name: Check the release candidate against hosted dependencies
+        shell: pwsh
+        env:
+          PACKAGE: ${{ inputs.package }}
+        run: |
+          $name = if ($env:GITHUB_REF_TYPE -eq 'tag') { ($env:GITHUB_REF_NAME -split '-v')[0] } else { $env:PACKAGE }
+          if ($name -cnotmatch '^any_[a-z_]+$') { throw 'Invalid package name' }
+          dart run tool/check.dart $name --release
