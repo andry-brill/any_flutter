@@ -2,9 +2,12 @@
 
 ## Unreleased
 
+## 2.2.0
+
 - Raised the minimum Flutter SDK from 3.22.0 to 3.47.9 and Dart from 3.3.0 to 3.13.7.
   Upgrade Flutter before updating this package, or keep a compatible earlier release.
-- Updated the example, package guide and repository links for the Any Flutter collection.
+- Refreshed the example and screenshots for relative times, calendar labels and locales.
+- Updated the package guide and links after the move to the Any Flutter repository.
 
 ## 2.1.0
 

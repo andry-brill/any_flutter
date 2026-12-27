@@ -24,7 +24,7 @@ jobs:
           # The PR merge commit and its parents include the exact base for the diff.
           fetch-depth: 2
       - uses: ./.github/actions/setup
-      - name: Run repository checks and validate documentation links
+      - name: Check repository, changelogs, install commands and documentation links
         run: dart run tool/check.dart
       - id: discover
         env:

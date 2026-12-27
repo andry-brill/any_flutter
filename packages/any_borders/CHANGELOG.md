@@ -2,18 +2,12 @@
 
 ## Unreleased
 
-- Raised the minimum Flutter SDK from 3.35.0 to 3.47.9 and Dart from 3.3.0 to 3.13.7.
-  Upgrade Flutter before updating this package, or keep a compatible earlier release.
-- Preserve holes in combined paths across renderers. Fix missing round dash
-  caps on zigzag borders when clipping returns an empty path.
-- Retry rejected geometry operations before their operands are discarded.
-  Keep translucent solid sides at the same opacity across bevel joins.
-
 ## 4.0.0
 
 ### Breaking changes since 3.3.0
 
-- Requires Flutter 3.35.0 or later for `vector_math` 2.2.0 compatibility.
+- Raised the minimum Flutter SDK from 3.22.0 to 3.47.9 and Dart from 3.3.0 to 3.13.7.
+  Upgrade Flutter before migrating to 4.0.0.
 - Removed the `Any` prefix from types. For example, `AnyBoxDecoration`
   becomes `BoxDecoration` and `MAnyFill` becomes `MFill`.
   The main import stays `package:any_borders/any_borders.dart`.
@@ -50,6 +44,15 @@
 
 - Inset `TabDecoration` feet now share at most half the fitted width.
   Large or infinite bottom corners no longer collapse the tab body.
+- Combined paths preserve holes across renderers. Rejected geometry operations
+  retry before their operands are discarded.
+- Round dash caps on zigzag borders remain visible when clipping returns an empty path.
+- Translucent solid sides keep the same opacity across bevel joins.
+
+### Examples and documentation
+
+- Updated the example, screenshots and package guide for the new API and moved
+  the project to the Any Flutter repository.
 
 ## 3.3.0
 

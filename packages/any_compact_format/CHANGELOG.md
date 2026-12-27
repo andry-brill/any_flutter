@@ -2,7 +2,10 @@
 
 ## Unreleased
 
-- Updated the example, package guide and repository links for the Any Flutter collection.
+## 1.0.1
+
+- Refreshed the example and screenshots for compact numbers, scientific notation and units.
+- Updated the package guide and links after the move to the Any Flutter repository.
 
 ## 1.0.0
 

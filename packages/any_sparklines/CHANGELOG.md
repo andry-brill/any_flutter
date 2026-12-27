@@ -2,16 +2,20 @@
 
 ## Unreleased
 
+## 3.1.0
+
 - Raised the minimum Flutter SDK from 3.10.0 to 3.47.9 and Dart from 3.0.0 to 3.13.7.
   Upgrade Flutter before updating this package, or keep a compatible earlier release.
-- Updated the example, package guide and repository links for the Any Flutter collection.
-- Use matrix operations available in `vector_math` 2.1.4.
+- Lowered the minimum `vector_math` version from 2.2.0 to 2.1.4 by using
+  compatible matrix operations for chart layout and insets.
+- Redesigned the example, playground and chart previews. Updated the package
+  guide and links after the move to the Any Flutter repository.
 
 ## 3.0.2
 
 - Replaced broad Material imports in the core library with focused `widgets.dart`, `rendering.dart`, `painting.dart`, and `dart:ui` imports, removing the Material dependency without changing the public API.
 - Replaced Material color constants in tests with plain `Color` values and migrated both demo apps to `material_ui`.
-- Moved the package to the repository root, with `example/` for the package demo and `site/` (formerly `sparklines-examples/`) for the web showcase. Updated local dependency paths, CI, and documentation.
+- Moved the package to the repository root, with `example/` for the package demo and `site/` (formerly `sparklines-examples/`) for the web showcase. Updated dependencies, CI and documentation.
 - Added `.pubignore` rules to exclude `site/` and generated files from pub.dev while retaining the package example.
 
 ## 3.0.1

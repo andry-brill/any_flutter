@@ -6,7 +6,7 @@ Draw borders that follow the shape of your Flutter widgets. Style each side and 
 
 ![Six borders showing side alignment, mixed corners, layers, gradients, image fills and shadows](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_borders/screenshots/overview.png)
 
-**Related packages** · [any_layout](https://github.com/andry-brill/any_flutter/tree/main/packages/any_layout) · [any_sparklines](https://pub.dev/packages/any_sparklines) · [Full collection](https://github.com/andry-brill/any_flutter)
+**Related packages** · [any_layout](https://pub.dev/packages/any_layout) · [any_sparklines](https://pub.dev/packages/any_sparklines) · [Full collection](https://github.com/andry-brill/any_flutter)
 
 [Quick start](#quick-start) · [Example](#example) · [Border configuration](#border-configuration) · [Curves and profiles](#curves-and-profiles) · [Dashes](#dashes) · [Breaks and markers](#breaks-and-markers) · [Animation](#animation) · [Extending the package](#extending-the-package)
 
@@ -14,15 +14,11 @@ Draw borders that follow the shape of your Flutter widgets. Style each side and 
 
 This version of `any_borders` requires Flutter 3.47.9 or later and Dart `>=3.13.7 <4.0.0`.
 
-This README covers the upcoming 4.0.0 API. For the published API, see the [3.3.0 guide](https://pub.dev/packages/any_borders/versions/3.3.0). Use a local checkout of [Any Flutter](https://github.com/andry-brill/any_flutter). If your app and the checkout share a parent directory, add the following to your app’s `pubspec.yaml`.
+Run this command in your Flutter application.
 
-```yaml
-dependencies:
-  any_borders:
-    path: ../any_flutter/packages/any_borders
+```sh
+flutter pub add any_borders
 ```
-
-Run `flutter pub get` in your app.
 
 Start with `BoxDecoration`. This card clips its child to the inside of
 the border so a photo can fill the card without covering the stroke.

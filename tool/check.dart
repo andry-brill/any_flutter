@@ -243,6 +243,7 @@ Future<void> checkReleaseVersion(Package p) async {
   if (tag != null && tag.startsWith('refs/tags/') && tag != 'refs/tags/${p.name}-v${p.version}') {
     throw StateError('Release tag does not match the package version.');
   }
+  checkChangelog(p.name, p.version, File('${p.directory}/CHANGELOG.md').readAsStringSync(), release: true);
   final client = HttpClient();
   try {
     final url = Uri.https('pub.dev', '/api/packages/${p.name}/versions/${p.version}');

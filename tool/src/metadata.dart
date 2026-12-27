@@ -14,21 +14,33 @@ void require(bool condition, String problem) {
   if (!condition) throw StateError(problem);
 }
 
-void checkChangelog(String name, String version, String contents) {
-  final titles = const LineSplitter()
-      .convert(contents)
-      .where((line) => line.startsWith('## '))
-      .map((t) => t.substring(3))
-      .toList();
-  if (titles.isNotEmpty && titles.first == 'Unreleased') titles.removeAt(0);
+void checkChangelog(String name, String version, String contents, {bool release = false}) {
+  final sections = contents.replaceAll('\r\n', '\n').split(RegExp(r'^## ', multiLine: true));
   require(
-    contents.startsWith('# Changelog\n') && titles.isNotEmpty && titles.first == version,
-    '$name needs a changelog headed by $version, optionally after Unreleased.',
+    sections.length >= 3 && sections.first.trim() == '# Changelog' && sections[1].startsWith('Unreleased\n'),
+    '$name needs a changelog starting with ## Unreleased.',
   );
+  if (release) {
+    require(sections[1].trim() == 'Unreleased', 'Move pending $name changes into $version before release.');
+  }
+  final titles = sections.skip(2).map((section) => section.split('\n').first);
+  require(titles.first == version, '$name needs a changelog entry for $version after Unreleased.');
+  require(sections[2].contains('\n- '), 'Describe the changes in $name $version.');
   final versions = titles.map(Version.parse).toList();
   for (var i = 1; i < versions.length; i++) {
     require(versions[i] < versions[i - 1], '$name changelog versions must be unique and newest first.');
   }
+}
+
+void checkInstallation(String name, String readme, {required bool pure}) {
+  final command = '${pure ? 'dart' : 'flutter'} pub add $name';
+  final sections = readme.split('## Quick start\n');
+  final quickStart = sections.length == 2 ? sections.last.split('\n## ').first : '';
+  require(quickStart.split('\n').contains(command), 'Include "$command" in the $name Quick start.');
+  require(
+    readme.contains('(https://img.shields.io/pub/v/$name.svg)](https://pub.dev/packages/$name)'),
+    'Link the $name pub.dev badge to its package page.',
+  );
 }
 
 void checkOwner(String directory, {bool private = false}) {
@@ -117,6 +129,7 @@ void checkPackage(Package p, Set<String> tracked) {
   );
   checkScreenshots(spec['screenshots'], dir);
   final readme = _read('$dir/README.md');
+  checkInstallation(p.name, readme, pure: p.pure);
   for (final image in spec['screenshots'] as List) {
     final path = image['path'];
     checkPng(File('$dir/$path'));
@@ -201,7 +214,9 @@ void checkMetadata() {
   final entries = packages;
   checkTrackedFiles(files, workspaceDirectories());
   checkOwner('.', private: true);
+  final catalogue = _read('README.md');
   for (final p in entries) {
+    require(catalogue.contains('](https://pub.dev/packages/${p.name})'), 'Link ${p.name} on pub.dev in README.md.');
     checkPackage(p, files);
   }
   checkLinks({for (final file in files.where((file) => file.endsWith('.md'))) file: _read(file)}, files);

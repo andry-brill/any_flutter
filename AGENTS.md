@@ -15,8 +15,10 @@
 
 - Follow the [package layout](tool/src/metadata.dart) and [pubspec example](packages/any_layout/pubspec.yaml)
   for field order and links. Choose up to five distinct topics. Keep helpers in `lib/src/` and examples runnable.
-- Preserve public imports and behavior. Use hosted constraints and public entry points between libraries.
-  Apps use `<name>_example` or `<name>_site`, `publish_to: none` and `path: ..` for their parent.
+- Preserve public imports and behavior. Use hosted version constraints and public entry points between
+  publishable libraries. Pub resolves compatible workspace members to their working sources.
+- Name private apps `<name>_example` or `<name>_site` and set `publish_to: none`. Use `path: ..` for the
+  parent library and relative paths for sibling libraries so demos always exercise the current code.
 - Keep `any_layout_engine` pure Dart. Prefer SDK APIs. Add runtime dependencies only for library functionality.
   Retain third-party notices for code, fonts and fixtures.
 - Keep rendering portable. Base fallbacks on operation results or failures. Match dry and actual layout under
@@ -26,11 +28,13 @@
 
 ## Documentation and examples
 
-- Package READMEs cover installation (from source if unpublished), examples, features and Community License.
-  Link related packages, migrations and benchmarks. Verify badges and links on GitHub and pub.dev.
-- The first Dart block under `## Quick start` must import the public entry point and compile standalone on the minimum SDK.
+- Package READMEs include CI and pub.dev badges, examples, features and Community License. Link related packages
+  on pub.dev and include relevant migrations and benchmarks. Verify links on GitHub and pub.dev.
+- Document customer installation through pub.dev only. Under `## Quick start` use `flutter pub add <name>` for Flutter
+  libraries and `dart pub add any_layout_engine` for the engine. Keep contributor setup separate.
+  The first Dart block must import the public entry point and compile standalone on the minimum SDK.
 - Update the [catalogue](README.md#charts) manually when adding, renaming, publishing or substantially changing a package.
-  List each once by purpose with a description, image, install link and example. Keep local paths relative.
+  List each once by purpose with a description, image, pub.dev link and example. Keep repository paths relative.
 - Extend self-contained demos with realistic fixed data, stable keys, focused controls and shared settings.
   Keep docs accurate, typography and spacing consistent, chart colors meaningful and contrast accessible.
 - Bundle fonts with licenses. Keep `lib/demo_palette.dart` identical across Flutter examples and the site.
@@ -79,8 +83,7 @@ Use `--all` instead of `<name>` for full package, browser and upgrade runs.
 
 Isolate upgrades and run downgraded consumers outside the workspace. For minimum SDKs, copy only
 [consumer.dart](tool/consumer.dart) outside the checkout and run `<minimum-sdk-dart> <copy> <name>` from the root
-without root or library dev dependencies. Use standalone Dart for the engine. Until the engine is published,
-external source installs of `any_layout` need a local engine override.
+without root or library dev dependencies. Use standalone Dart for the engine.
 
 ## Testing and CI
 
@@ -105,7 +108,7 @@ external source installs of `any_layout` need a local engine override.
 - [Compatibility](.github/workflows/compatibility.yml) groups minimum SDK jobs by SDK and version. Run every
   consumer in isolation and report all failures. Keep latest stable and dependency bounds checks per package.
 - Keep [release checks](.github/workflows/release-check.yml) read-only without publishing credentials or steps.
-  Check tag and version availability before package validation.
+  Check the tag, release notes and version availability before package validation.
 
 ### Web tests
 
@@ -121,17 +124,19 @@ external source installs of `any_layout` need a local engine override.
 
 ## Release checklist
 
-Version packages independently using SemVer. Keep newest-first changelogs with `## Unreleased`, grouped hyphen
-bullets and all prior releases. Match the latest version to the manifest. Document SDK increases and breaking
-changes with migration steps. **Never bump versions, tag, publish or push without explicit authorization.**
+Version packages independently using SemVer. **Never bump versions, tag, publish or push without explicit authorization.**
+Keep newest-first changelogs with `## Unreleased` and grouped hyphen bullets. When preparing a release, move all
+pending notes into the version in `pubspec.yaml` and leave `## Unreleased` empty. For a first release, describe the
+complete feature set in one entry. For updates, compare with the last pub.dev release, preserve prior releases
+and document SDK increases and breaking changes with migration steps.
 
 1. Review API, SDKs, dependencies, demo, docs, screenshots, changelog and pub.dev version availability.
 2. Verify native and web results, dependents, consumers and `doc/api/` from a clean checkout. With pending changes,
    leave clean-checkout verification to CI.
-3. Release dependencies first. Verify a fresh hosted consumer. For `any_layout`, repeat tests and archive checks
-   outside the workspace against the published engine.
+3. Release dependencies first. Verify published dependencies in a fresh consumer outside the workspace.
+   For `any_layout`, repeat tests and archive checks against the published engine in isolation.
 4. Run `fvm dart run tool/check.dart --archives` and `fvm dart run tool/check.dart <name> --release`.
    Inspect `pub publish --dry-run` size and contents. Include runnable samples, licenses, notices, images and assets.
    Exclude development files, locks, overrides and sites. Fix warnings and check links, badges and screenshots on main.
 5. Tag authorized releases `<package>-v<version>`. Verify hosted installation, example, screenshots and license.
-   On first publication update [sourceOnly](tool/src/links.dart), badges and catalogue links together.
+   Verify the pub.dev badges and catalogue links after publication.

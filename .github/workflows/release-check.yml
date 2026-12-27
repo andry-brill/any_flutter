@@ -18,9 +18,9 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: ./.github/actions/setup
-      - name: Run repository checks and validate documentation links
+      - name: Check repository, changelogs, install commands and documentation links
         run: dart run tool/check.dart
-      - name: Check the release candidate against hosted dependencies
+      - name: Check release notes, version availability and hosted dependencies
         shell: pwsh
         env:
           PACKAGE: ${{ inputs.package }}

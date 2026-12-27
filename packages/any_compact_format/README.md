@@ -6,7 +6,7 @@ Turn large counts, small decimals and measurements into readable labels. Format 
 
 ![Compact numbers, tiny decimals, large integers, scientific and engineering notation, and SI prefixes](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_compact_format/screenshots/overview.png)
 
-**Related packages** · [any_timeago](https://pub.dev/packages/any_timeago) · [any_text](https://github.com/andry-brill/any_flutter/tree/main/packages/any_text) · [any_sparklines](https://pub.dev/packages/any_sparklines) · [Full collection](https://github.com/andry-brill/any_flutter)
+**Related packages** · [any_timeago](https://pub.dev/packages/any_timeago) · [any_text](https://pub.dev/packages/any_text) · [any_sparklines](https://pub.dev/packages/any_sparklines) · [Full collection](https://github.com/andry-brill/any_flutter)
 
 [Quick start](#quick-start) · [Example](#example) · [Explicit locale configurations](#explicit-locale-configurations) · [Metric units](#metric-units) · [Custom formats](#custom-formats) · [API reference](#api-reference) · [Numeric behavior](#numeric-behavior)
 

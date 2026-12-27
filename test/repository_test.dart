@@ -208,6 +208,7 @@ void main() {
       '../image.png',
       '${rawFiles}image.png',
       '$repository/blob/main/README.md#api-dart',
+      for (final package in packages) 'https://pub.dev/packages/${package.name}',
     ]) {
       check(target);
     }
@@ -215,7 +216,7 @@ void main() {
       '#other',
       '../IMAGE.png',
       '${rawFiles}missing.png',
-      for (final name in sourceOnly) 'https://pub.dev/packages/$name',
+      'https://github.com/andry-brill/any_layout',
     ]) {
       expect(() => check(target), throwsStateError, reason: target);
     }
@@ -250,12 +251,31 @@ void main() {
     expect(() => checkLibrarySdk('app', {...flutter, 'sdk': '^3.13.0'}, flutter: true), throwsStateError);
   });
 
-  test('changelog checks the manifest version and descending history', () {
-    void check(String headings) => checkChangelog('pkg', '1.0.0', '# Changelog\n\n$headings');
-    check('## Unreleased\n\n## 1.0.0\n\n## 0.9.0');
-    expect(() => check('## 0.9.0'), throwsStateError);
-    expect(() => check('## 1.0.0\n\n## 1.1.0'), throwsStateError);
-    expect(() => check('## 1.0.0\n\n## 1.0.0'), throwsStateError);
+  test('changelogs require release notes for the manifest version and descending history', () {
+    const header = '# Changelog\n\n## Unreleased\n\n';
+    const current = '## 1.0.0\n\n### Added\n\n- First feature.\n\n';
+    void check(String text, {bool release = false}) => checkChangelog('pkg', '1.0.0', text, release: release);
+    check('$header${current}## 0.9.0', release: true);
+    check('$header$current'.replaceAll('\n', '\r\n'), release: true);
+    const pending = '$header- Pending change.\n\n$current';
+    check(pending);
+    expect(() => check(pending, release: true), throwsStateError);
+    expect(() => check('# Changelog\n\n$current'), throwsStateError);
+    expect(() => check('${header}## 0.9.0\n\n- Older.'), throwsStateError);
+    expect(() => check('${header}## 1.0.0\n\n## 0.9.0\n\n- Older.'), throwsStateError);
+    expect(() => check('$header${current}## 1.1.0'), throwsStateError);
+    expect(() => check('$header${current}## 1.0.0'), throwsStateError);
+  });
+
+  test('Quick starts use the package badge and the correct SDK installation command', () {
+    const badge = '[![pub package](https://img.shields.io/pub/v/pkg.svg)](https://pub.dev/packages/pkg)';
+    const guide = '$badge\n\n## Quick start\n\n```sh\nflutter pub add pkg\n```\n';
+    checkInstallation('pkg', guide, pure: false);
+    checkInstallation('pkg', guide.replaceFirst('flutter', 'dart'), pure: true);
+    expect(() => checkInstallation('pkg', guide, pure: true), throwsStateError);
+    expect(() => checkInstallation('pkg', guide.replaceFirst(badge, ''), pure: false), throwsStateError);
+    expect(() => checkInstallation('pkg', guide.replaceFirst('add pkg', 'add other'), pure: false), throwsStateError);
+    expect(() => checkInstallation('pkg', guide.replaceFirst('Quick start', 'Example'), pure: false), throwsStateError);
   });
 
   test('screenshots have a thumbnail first, two overviews and distinct captions', () {

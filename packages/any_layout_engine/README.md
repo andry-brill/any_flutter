@@ -1,12 +1,12 @@
 # any_layout_engine
 
-**Available from source** · [![CI](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml/badge.svg)](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml)
+[![pub package](https://img.shields.io/pub/v/any_layout_engine.svg)](https://pub.dev/packages/any_layout_engine) [![CI](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml/badge.svg)](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml)
 
 Compute Flexbox, Grid and Wrap geometry in pure Dart. Supply content measurements from your renderer and get the size and position of each box, including fractional tracks and gaps.
 
 ![Terminal Flex rows shorten the same actions with middle ellipsis or compact labels and icons](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_layout_engine/screenshots/overview.png)
 
-**Related packages** · [any_layout](https://github.com/andry-brill/any_flutter/tree/main/packages/any_layout) · [any_text](https://github.com/andry-brill/any_flutter/tree/main/packages/any_text) · [Full collection](https://github.com/andry-brill/any_flutter)
+**Related packages** · [any_layout](https://pub.dev/packages/any_layout) · [any_text](https://pub.dev/packages/any_text) · [Full collection](https://github.com/andry-brill/any_flutter)
 
 [Quick start](#quick-start) · [Example](#example) · [Building a layout](#building-a-layout) · [Measuring content and reading results](#measuring-content-and-reading-results) · [Benchmarks](#benchmarks) · [Conformance and licensing](#conformance-and-licensing)
 
@@ -14,15 +14,11 @@ Compute Flexbox, Grid and Wrap geometry in pure Dart. Supply content measurement
 
 This library requires Dart 3.13.7 or later in the 3.x series. You can use it without Flutter.
 
-Use a local checkout of [Any Flutter](https://github.com/andry-brill/any_flutter). If your app and the checkout share a parent directory, add the following to your app’s `pubspec.yaml`.
+Run this command in your Dart application.
 
-```yaml
-dependencies:
-  any_layout_engine:
-    path: ../any_flutter/packages/any_layout_engine
+```sh
+dart pub add any_layout_engine
 ```
-
-Run `dart pub get` in your app.
 
 The engine has no runtime package dependencies.
 

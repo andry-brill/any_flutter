@@ -1,6 +1,6 @@
 name: any_sparklines
 description: Draw and animate compact line, scatter, bar and pie charts in Flutter with shared coordinate systems and customizable rendering.
-version: 3.0.2
+version: 3.1.0
 
 homepage: https://github.com/andry-brill/any_flutter
 repository: https://github.com/andry-brill/any_flutter/tree/main/packages/any_sparklines

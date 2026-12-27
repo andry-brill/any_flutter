@@ -6,7 +6,7 @@ Explore a hierarchy as nested rectangles in Flutter. Choose among eight layouts,
 
 ![Monthly spending of $4,020 with group totals, percentages and smaller categories combined as Other](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_treemap/screenshots/overview.png)
 
-**Related packages** · [any_sparklines](https://pub.dev/packages/any_sparklines) · [any_compact_format](https://pub.dev/packages/any_compact_format) · [any_layout](https://github.com/andry-brill/any_flutter/tree/main/packages/any_layout) · [Full collection](https://github.com/andry-brill/any_flutter)
+**Related packages** · [any_sparklines](https://pub.dev/packages/any_sparklines) · [any_compact_format](https://pub.dev/packages/any_compact_format) · [any_layout](https://pub.dev/packages/any_layout) · [Full collection](https://github.com/andry-brill/any_flutter)
 
 [Quick start](#quick-start) · [Example](#example) · [Architecture](#architecture) · [Layout](#layout) · [Appearance and color](#appearance-and-color) · [Interaction, selection, and navigation](#interaction-selection-and-navigation) · [Choosing the right extension point](#choosing-the-right-extension-point)
 

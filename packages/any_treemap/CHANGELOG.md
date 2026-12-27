@@ -2,10 +2,13 @@
 
 ## Unreleased
 
+## 6.1.0
+
 - Raised the minimum Flutter SDK from 3.47.0 to 3.47.9 and Dart from 3.13.0 to 3.13.7.
   Upgrade Flutter before updating this package, or keep a compatible earlier release.
 - Fixed Enter and numeric keypad Enter activation for the example's Cupertino breadcrumb button.
-- Updated the example, package guide and repository links for the Any Flutter collection.
+- Refreshed the example and screenshots. Updated the package guide and links
+  after the move to the Any Flutter repository.
 
 ## 6.0.0
 

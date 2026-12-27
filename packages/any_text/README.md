@@ -1,12 +1,12 @@
 # any_text
 
-**Available from source** · [![CI](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml/badge.svg)](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml)
+[![pub package](https://img.shields.io/pub/v/any_text.svg)](https://pub.dev/packages/any_text) [![CI](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml/badge.svg)](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml)
 
 Give Flutter several ways to display the same information. As a file row narrows, it can drop folders from the path, abbreviate the size and finally shorten the filename in the middle.
 
 ![One stretched file row at six widths, with a shorter path, compact size and middle ellipsis](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_text/screenshots/overview.png)
 
-**Related packages** · [any_layout](https://github.com/andry-brill/any_flutter/tree/main/packages/any_layout) · [any_compact_format](https://pub.dev/packages/any_compact_format) · [any_timeago](https://pub.dev/packages/any_timeago) · [Full collection](https://github.com/andry-brill/any_flutter)
+**Related packages** · [any_layout](https://pub.dev/packages/any_layout) · [any_compact_format](https://pub.dev/packages/any_compact_format) · [any_timeago](https://pub.dev/packages/any_timeago) · [Full collection](https://github.com/andry-brill/any_flutter)
 
 [Quick start](#quick-start) · [Example](#example) · [Choose a presentation](#choose-a-presentation)
 
@@ -14,15 +14,11 @@ Give Flutter several ways to display the same information. As a file row narrows
 
 This version of `any_text` requires Flutter 3.47.9 or later and Dart `>=3.13.7 <4.0.0`.
 
-Use a local checkout of [Any Flutter](https://github.com/andry-brill/any_flutter). If your app and the checkout share a parent directory, add the following to your app’s `pubspec.yaml`.
+Run this command in your Flutter application.
 
-```yaml
-dependencies:
-  any_text:
-    path: ../any_flutter/packages/any_text
+```sh
+flutter pub add any_text
 ```
-
-Run `flutter pub get` in your app.
 
 Import `any_text` as `text` to use `text.Text` alongside Flutter's `Text` in the same file.
 

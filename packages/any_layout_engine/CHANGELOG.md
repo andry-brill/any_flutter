@@ -2,27 +2,36 @@
 
 ## Unreleased
 
-- Defer placement of nested Flex children when percentage sizes or stretch depend on the final allocation. Report randomized benchmarks separately for five fixed seeds.
-- Measure initial and allocated Flex sizes in the requested mode through `LayoutHost`. A live solve may call a leaf more than once with different constraints.
-- Give auto-shrinking children a loose first offer based on the available line space. Set `basis` to the full content size when a control should wait until allocation to select a compact presentation.
-- Identify invalid `gapBefore` values in Flex and Wrap assertion messages
-  even when the compiler omits the original expression.
-
 ## 1.0.0
 
-### Added
+### Layout and measurement
 
-- Added `NodeLayout.placements` with the resolved tracks, span, allocated area and aligned bounds of each Grid child.
+- Added `computeLayout` for synchronous layout in pure Dart. Use `LayoutTree`
+  to build trees or `LayoutHost` to integrate an existing render tree.
+  `NodeStyle` describes dimensions, edges and placement.
+- Added live, dry and intrinsic measurement. Preferred sizes are cached for
+  one solve. A live solve can measure a leaf again under different constraints.
+- `LayoutResult` exposes immutable parent-relative rectangles, overflow bounds,
+  baselines and resolved tracks. Optional rounding snaps edges to device pixels.
 
-- Added horizontal Wrap with bounded natural measurement, independent weighted rows, spans, custom gaps, RTL and measured overflow. Layout results include immutable run geometry and visibility.
+### Flexbox, Grid and Wrap
 
-### Initial implementation (0.1.0 draft)
+- Flexbox supports grow, shrink, wrapping, gaps, alignment and first baselines.
+  Auto-shrinking children receive a loose first offer and return unused space
+  to siblings. Use `basis` or adaptive thresholds to control compact sizing.
+- Nested Flex placement waits for the final allocation when percentage sizes
+  or stretch depend on it.
+- Grid supports explicit and implicit tracks, spans, named areas and dense
+  auto-placement. Size tracks with percentages, fractional shares, intrinsic
+  sizes, `minmax`, fit-content or repeats. `NodeLayout.placements` exposes
+  each child's tracks, span, allocated area and aligned bounds.
+- Horizontal Wrap supports bounded natural measurement, independent weighted
+  rows, spans, custom gaps, RTL and measured overflow. Results include
+  immutable run geometry and visibility.
+- Flex and Wrap assertions identify invalid `gapBefore` values.
 
-Initial release of the pure Dart engine for in-flow Flexbox and Grid.
+### Examples and verification
 
-- Introduced `LayoutTree` for building trees and `LayoutHost` for integrating existing render trees. Leaves, Flex containers, and Grid containers share `NodeStyle` for box dimensions, edges, and child placement.
-- Implemented Flexbox grow and shrink, wrapping, gaps, alignment, and first baselines. Use `FlexChild(shrink: FlexShrink.auto)` on ordinary Flex lines to share space, return unused extent to siblings, and optionally reserve declared expanded or compact sizes. This replaces the draft container-level weighted flag and child roles.
-- Added Grid placement with explicit and implicit tracks, spans, named areas, and dense auto-placement. Track sizing supports percentages, fractional shares, intrinsic sizes, `minmax`, fit-content, and repeating patterns.
-- Added synchronous live, dry, and intrinsic leaf measurements. Preferred-size queries are cached for one solve, so changes in content or constraints take effect on the next layout.
-- `LayoutResult` exposes immutable parent-relative rectangles, overflow bounds, baselines, and resolved track sizes. Optional rounding snaps edges to device pixels.
-- The runnable example checks expected geometry with assertions. The source checkout includes a standalone Flex and Grid benchmark that emits a Markdown table with published Taffy reference times.
+- Added a runnable example with geometry assertions, conformance fixtures
+  and Flex and Grid benchmarks. Randomized results report five fixed seeds
+  separately alongside published Taffy reference times.

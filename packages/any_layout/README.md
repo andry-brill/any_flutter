@@ -1,12 +1,12 @@
 # any_layout
 
-**Available from source** · [![CI](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml/badge.svg)](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml)
+[![pub package](https://img.shields.io/pub/v/any_layout.svg)](https://pub.dev/packages/any_layout) [![CI](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml/badge.svg)](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml)
 
 Arrange Flutter widgets in rows, grids and wrapping groups. Let a label shrink to fit, keep columns aligned across rows, or move items by dragging their handles.
 
 ![A photo toolbar adapts to less space using middle ellipsis, compact labels and icons](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_layout/screenshots/overview.png)
 
-**Related packages** · [any_layout_engine](https://github.com/andry-brill/any_flutter/tree/main/packages/any_layout_engine) · [any_text](https://github.com/andry-brill/any_flutter/tree/main/packages/any_text) · [any_borders](https://pub.dev/packages/any_borders) · [Full collection](https://github.com/andry-brill/any_flutter)
+**Related packages** · [any_layout_engine](https://pub.dev/packages/any_layout_engine) · [any_text](https://pub.dev/packages/any_text) · [any_borders](https://pub.dev/packages/any_borders) · [Full collection](https://github.com/andry-brill/any_flutter)
 
 [Quick start](#quick-start) · [Example](#example) · [Flex](#flex) · [Adaptive controls](#adaptive-controls) · [Wrap](#wrap) · [Grid](#grid) · [Reordering](#reordering) · [Measurement and debugging](#measurement-and-debugging)
 
@@ -14,20 +14,11 @@ Arrange Flutter widgets in rows, grids and wrapping groups. Let a label shrink t
 
 This version of `any_layout` requires Flutter 3.47.9 or later and Dart `>=3.13.7 <4.0.0`.
 
-Use a local checkout of [Any Flutter](https://github.com/andry-brill/any_flutter). If your app and the checkout share a parent directory, add the following to your app’s `pubspec.yaml`.
+Run this command in your Flutter application.
 
-```yaml
-dependencies:
-  any_layout:
-    path: ../any_flutter/packages/any_layout
-
-dependency_overrides:
-  any_layout_engine:
-    path: ../any_flutter/packages/any_layout_engine
+```sh
+flutter pub add any_layout
 ```
-
-Run `flutter pub get` in your app. External apps need the override until the engine is published.
-Inside the Any Flutter workspace, Pub selects the matching local engine automatically.
 
 ### Your first row
 
@@ -60,7 +51,7 @@ Drag **Preview width** to compare two shrinkable Flex rows in `PhotoToolbar`. Th
 - With middle ellipses, **Save all selected photos** shortens first. **Add to album** shortens when space gets tighter.
 - With compact alternatives, the same labels become **Save** and **Add**, then icons. Both keep their full accessible names.
 
-Each `layout.Shrinkable` button fits the label chosen by [any_text](https://github.com/andry-brill/any_flutter/tree/main/packages/any_text). Shorter labels return unused space to the row, so the spacer between the first two buttons can grow again. The second overview shows `CategoryGrid`, where five named areas span three columns and three rows.
+Each `layout.Shrinkable` button fits the label chosen by [any_text](https://pub.dev/packages/any_text). Shorter labels return unused space to the row, so the spacer between the first two buttons can grow again. The second overview shows `CategoryGrid`, where five named areas span three columns and three rows.
 
 The interactive account preview combines a two-column grid with a flex toolbar, wrapping chips and independently weighted rows. Tap the category count to show the remaining chips.
 

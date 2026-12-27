@@ -6,7 +6,7 @@ Show how long ago an event happened in 197 locales. Choose from four label lengt
 
 ![Rounding the same interval two ways, cutoffs, calendar dates, custom decades and multiple time units](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_timeago/screenshots/overview.png)
 
-**Related packages** · [any_compact_format](https://pub.dev/packages/any_compact_format) · [any_text](https://github.com/andry-brill/any_flutter/tree/main/packages/any_text) · [Full collection](https://github.com/andry-brill/any_flutter)
+**Related packages** · [any_compact_format](https://pub.dev/packages/any_compact_format) · [any_text](https://pub.dev/packages/any_text) · [Full collection](https://github.com/andry-brill/any_flutter)
 
 [Quick start](#quick-start) · [Example](#example) · [Showcases](#showcases) · [API](#api) · [Flutter configuration](#flutter-configuration) · [Locale customization](#locale-customization) · [Intl date initialization](#intl-date-initialization) · [Migrations](#migrations)
 

@@ -3,7 +3,6 @@ import 'package:path/path.dart' as path;
 
 import 'repository.dart';
 
-const sourceOnly = {'any_layout', 'any_layout_engine', 'any_text'};
 const rawFiles = 'https://raw.githubusercontent.com/andry-brill/any_flutter/main/';
 
 Iterable<md.Element> _elements(List<md.Node> nodes) sync* {
@@ -48,9 +47,6 @@ void checkLinks(Map<String, String> documents, Set<String> files) {
       } else {
         if (RegExp(r'^https://github.com/andry-brill/any_(?!flutter(?:/|$))').hasMatch(url)) {
           errors.add('${entry.key} links to a previous repository: $url');
-        }
-        if (sourceOnly.any((name) => url == 'https://pub.dev/packages/$name')) {
-          errors.add('${entry.key} links to an unpublished package: $url');
         }
         final prefixes = ['$repository/blob/main/', '$repository/tree/main/', rawFiles].where(url.startsWith);
         if (prefixes.isEmpty) continue;

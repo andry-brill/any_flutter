@@ -9,8 +9,7 @@ The layout engine also runs in pure Dart.
 [Charts](#charts) · [Layout](#layout) · [Text and shapes](#text-and-shapes) · [Numbers and time](#numbers-and-time) · [Development](#development)
 
 Select a package name for its guide or an image for the full-size preview.
-The [Borders guide](packages/any_borders/README.md) covers the upcoming 4.0.0 API.
-See [Borders 3.3.0](https://pub.dev/packages/any_borders/versions/3.3.0) for the published version.
+Each package is versioned independently. Follow its Quick start to install it from pub.dev.
 
 ## Charts
 
@@ -26,7 +25,7 @@ See [Borders 3.3.0](https://pub.dev/packages/any_borders/versions/3.3.0) for the
 | --- | --- |
 | Build responsive Flutter rows, columns, grids and wraps with adaptive sizing, measured overflow and drag reordering. | Calculate Flexbox, Grid and Wrap geometry in pure Dart using measured content, adaptive sizing and fractional coordinates. |
 | [![A photo toolbar adapts to less space using middle ellipsis, compact labels and icons](packages/any_layout/screenshots/overview.png)](packages/any_layout/screenshots/overview.png) | [![Terminal Flex rows shorten the same actions with middle ellipsis or compact labels and icons](packages/any_layout_engine/screenshots/overview.png)](packages/any_layout_engine/screenshots/overview.png) |
-| [Install from source](packages/any_layout/README.md#quick-start) · [Example](packages/any_layout/example/lib/main.dart) | [Install from source](packages/any_layout_engine/README.md#quick-start) · [Example](packages/any_layout_engine/example/main.dart) |
+| [pub.dev](https://pub.dev/packages/any_layout) · [Example](packages/any_layout/example/lib/main.dart) | [pub.dev](https://pub.dev/packages/any_layout_engine) · [Example](packages/any_layout_engine/example/main.dart) |
 
 ## Text and shapes
 
@@ -34,7 +33,7 @@ See [Borders 3.3.0](https://pub.dev/packages/any_borders/versions/3.3.0) for the
 | --- | --- |
 | Fit Flutter text to available space with ordered compact alternatives, stretched pairs and rich start or middle ellipses. | Draw custom Flutter shapes with per-side borders, curved edges, dashes, gradients, shadows and clipping. |
 | [![One stretched file row at six widths, with a shorter path, compact size and middle ellipsis](packages/any_text/screenshots/overview.png)](packages/any_text/screenshots/overview.png) | [![Six borders showing side alignment, mixed corners, layers, gradients, image fills and shadows](packages/any_borders/screenshots/overview.png)](packages/any_borders/screenshots/overview.png) |
-| [Install from source](packages/any_text/README.md#quick-start) · [Example](packages/any_text/example/lib/main.dart) | [pub.dev](https://pub.dev/packages/any_borders) · [Example](packages/any_borders/example/lib/main.dart) |
+| [pub.dev](https://pub.dev/packages/any_text) · [Example](packages/any_text/example/lib/main.dart) | [pub.dev](https://pub.dev/packages/any_borders) · [Example](packages/any_borders/example/lib/main.dart) |
 
 ## Numbers and time
 
@@ -46,10 +45,8 @@ See [Borders 3.3.0](https://pub.dev/packages/any_borders/versions/3.3.0) for the
 
 ## Development
 
-The libraries in this checkout require Dart 3.13.7 or later in the 3.x series.
-Flutter libraries also require Flutter 3.47.9 or later. The layout engine works
-with Dart alone. Each library is versioned and installed independently. See
-its Quick start for installation in your own app.
+The libraries require Dart 3.13.7 or later in the 3.x series.
+Flutter libraries also require Flutter 3.47.9 or later. The layout engine works with Dart alone.
 
 The [Pub workspace](https://dart.dev/tools/pub/workspaces) shares one
 [lockfile](pubspec.lock) across all libraries, demos and tools. Use
