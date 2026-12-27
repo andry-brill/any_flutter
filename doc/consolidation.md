@@ -4,7 +4,7 @@ This record tracks the migration of the eight libraries imported at `15dace9`.
 The ongoing development and release rules live in [AGENTS.md](../AGENTS.md).
 
 - [x] 1. Record the initial checks for each library and application.
-- [ ] 2. Pin the development SDK, standardize manifests and define archive and lockfile policies.
+- [x] 2. Pin the development SDK, standardize manifests and define archive and lockfile policies.
 - [ ] 3. Apply the core lint set and format maintained Dart sources.
 - [ ] 4. Move validation to root workflows and exercise consumer compatibility.
 - [ ] 5. Standardize package documentation, navigation and changelogs.

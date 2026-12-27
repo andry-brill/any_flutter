@@ -1,8 +1,17 @@
 name: any_text
-description: Adaptive Flutter text with ordered compact alternatives, stretched pairs, rich start and middle ellipsis, and native text measurement.
+description: Fit Flutter text to available space with ordered compact alternatives, stretched pairs and rich start or middle ellipses.
 version: 1.0.0
-repository: https://github.com/spendly-eu/spendly/tree/mvp/client/packages/any_text
-issue_tracker: https://github.com/spendly-eu/spendly/issues
+
+homepage: https://github.com/andry-brill/any_flutter
+repository: https://github.com/andry-brill/any_flutter/tree/main/packages/any_text
+issue_tracker: https://github.com/andry-brill/any_flutter/issues
+
+topics:
+  - text
+  - typography
+  - ellipsis
+  - responsive
+  - accessibility
 
 environment:
   sdk: '>=3.13.7 <4.0.0'

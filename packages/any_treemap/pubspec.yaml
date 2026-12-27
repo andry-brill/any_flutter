@@ -1,5 +1,10 @@
 name: any_treemap
-description: A composable Flutter treemap with immutable hierarchical data, multiple layouts, drill-down interaction, and replaceable visual layers.
+description: Explore hierarchical data in Flutter with eight treemap layouts, drill-down navigation, legends, tooltips and replaceable visual layers.
+version: 6.0.0
+
+homepage: https://github.com/andry-brill/any_flutter
+repository: https://github.com/andry-brill/any_flutter/tree/main/packages/any_treemap
+issue_tracker: https://github.com/andry-brill/any_flutter/issues
 
 topics:
   - treemap
@@ -8,15 +13,9 @@ topics:
   - hierarchy
   - graph
 
-homepage: https://github.com/andry-brill/a-treemap
-repository: https://github.com/andry-brill/a-treemap
-issue_tracker: https://github.com/andry-brill/a-treemap/issues
-
 screenshots:
-  - description: 'any-treemap examples'
+  - description: any-treemap examples
     path: example/web/example.png
-
-version: 6.0.0
 
 environment:
   sdk: '>=3.13.0 <4.0.0'

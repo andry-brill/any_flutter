@@ -1,14 +1,10 @@
 name: any_compact_format
-description: Compact number formatting for Flutter with exact decimal scaling, customizable locales, scientific notation, file sizes, and metric units.
+description: Format compact numbers, scientific notation, file sizes and metric units in Flutter with exact decimal scaling and localized patterns.
 version: 1.0.0
 
-repository: https://github.com/andry-brill/a-compact-format
-homepage: https://github.com/andry-brill/a-compact-format
-issue_tracker: https://github.com/andry-brill/a-compact-format/issues
-
-screenshots:
-  - description: 'any-compact-format examples'
-    path: example/web/screenshot.png
+homepage: https://github.com/andry-brill/any_flutter
+repository: https://github.com/andry-brill/any_flutter/tree/main/packages/any_compact_format
+issue_tracker: https://github.com/andry-brill/any_flutter/issues
 
 topics:
   - compact
@@ -17,14 +13,20 @@ topics:
   - units
   - localization
 
+screenshots:
+  - description: any-compact-format examples
+    path: example/web/screenshot.png
+
 environment:
   sdk: '>=3.13.7 <4.0.0'
   flutter: '>=3.47.9'
+
 dependencies:
   flutter:
     sdk: flutter
   intl: ^0.20.3
   decimal: ^3.2.6
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

@@ -1,15 +1,27 @@
 name: any_layout
-description: Engine-backed Flutter Flex and Grid widgets with auto shrink, adaptive controls, intrinsic tracks and native render-box measurement.
+description: Build responsive Flutter rows, columns, grids and wraps with adaptive sizing, measured overflow and drag reordering.
 version: 1.0.0
-repository: https://github.com/spendly-eu/spendly/tree/mvp/client/packages/any_layout
-issue_tracker: https://github.com/spendly-eu/spendly/issues
+
+homepage: https://github.com/andry-brill/any_flutter
+repository: https://github.com/andry-brill/any_flutter/tree/main/packages/any_layout
+issue_tracker: https://github.com/andry-brill/any_flutter/issues
+
+topics:
+  - layout
+  - grid
+  - flexbox
+  - wrap
+  - responsive
+
 environment:
   sdk: '>=3.13.7 <4.0.0'
   flutter: '>=3.47.9'
+
 dependencies:
   flutter:
     sdk: flutter
   any_layout_engine: ^1.0.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter

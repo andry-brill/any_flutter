@@ -1,10 +1,21 @@
 name: any_layout_engine
-description: Pure Dart in-flow Flexbox and Grid layout with synchronous host measurement, adaptive child sizing and fractional geometry.
+description: Calculate Flexbox, Grid and Wrap geometry in pure Dart using measured content, adaptive sizing and fractional coordinates.
 version: 1.0.0
-repository: https://github.com/spendly-eu/spendly/tree/mvp/client/packages/any_layout_engine
-issue_tracker: https://github.com/spendly-eu/spendly/issues
+
+homepage: https://github.com/andry-brill/any_flutter
+repository: https://github.com/andry-brill/any_flutter/tree/main/packages/any_layout_engine
+issue_tracker: https://github.com/andry-brill/any_flutter/issues
+
+topics:
+  - layout
+  - grid
+  - flexbox
+  - geometry
+  - algorithm
+
 environment:
   sdk: '>=3.13.7 <4.0.0'
+
 dev_dependencies:
   crypto: ^3.0.7
   lints: ^6.0.0

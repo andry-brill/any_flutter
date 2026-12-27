@@ -1,0 +1,25 @@
+# Keep the runnable example and the files it loads.
+/.dart_tool/
+/build/
+/coverage/
+/doc/api/
+/test/
+/benchmark/
+/tool/
+/site/
+/analysis_options.yaml
+/AGENTS.md
+/pubspec.lock
+/pubspec_overrides.yaml
+/example/.dart_tool/
+/example/build/
+/example/coverage/
+/example/test/
+/example/benchmark/
+/example/tool/
+/example/integration_test/
+/example/test_driver/
+/example/integration_response_data.json
+/example/analysis_options.yaml
+/example/pubspec.lock
+/example/pubspec_overrides.yaml

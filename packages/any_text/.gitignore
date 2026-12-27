@@ -1,7 +1,0 @@
-/.dart_tool/
-/build/
-/doc/api/
-**/.dart_tool/
-**/build/
-**/.flutter-plugins-dependencies
-**/integration_response_data.json
