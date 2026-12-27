@@ -46,6 +46,7 @@ class _FlexPass {
   bool get flipCross => (style.wrap == Wrapping.reverse) != (!row && style.direction == FlowDirection.rtl);
   double length(_Frame f) => row ? f.w : f.h;
   double breadth(_Frame f) => row ? f.h : f.w;
+  double allocated(_Item i) => i.frame == null ? i.target : length(i.frame!);
   AlignmentMode alignment(_Item item) => item.flex.align ?? style.align;
   bool stretch(_Item item) =>
       alignment(item) == AlignmentMode.stretch &&
@@ -82,11 +83,19 @@ class _FlexPass {
     );
   }
 
-  _Frame child(_Item i, {double limit = double.infinity, bool tight = false, double minimum = 0, double? crossTight}) {
+  _Frame child(
+    _Item i, {
+    double limit = double.infinity,
+    bool tight = false,
+    double minimum = 0,
+    double? crossTight,
+    bool naturalFlex = false,
+  }) {
     return solver.solve(
       i.id,
       childInput(i, limit: limit, tight: tight, minimum: minimum, crossTight: crossTight, query: input.query),
       style.direction,
+      naturalFlex: naturalFlex,
     );
   }
 
@@ -110,45 +119,32 @@ class _FlexPass {
   }
 
   double basis(_Item i, {double limit = double.infinity}) {
-    // A bounded line will allocate the child again. Propagate size requests
-    // through nested containers without placing every subtree at every level.
-    final container = solver.host.containerStyle(i.id);
-    if (!i.autoShrink && container != null && (main.max.isFinite || input.preferredAxis != null)) {
-      return preferred(i, style.axis, crossTight: fixedCross(i));
-    }
-    final frame = child(i, limit: limit, crossTight: fixedCross(i));
-    final extent = length(frame);
-    // A shrink-wrapped line need not tighten every descendant on the way
-    // down. Keep its measurement when the allocation is unchanged.
     final natural = main.max.isInfinite && !i.autoShrink && i.flex.grow == 0;
     final shrinkWrapped = main.min == 0 && style.wrap == Wrapping.none && (i.autoShrink || main.max.isInfinite);
     final loose = i.autoShrink && i.flex.looseAllocation;
-    if ((natural || loose || shrinkWrapped) &&
-        extent >= i.minimum &&
-        extent <= i.maximum &&
-        (loose || container == null || canKeepNaturalSize(i, container, frame))) {
+    final reusable = natural || loose || shrinkWrapped;
+    final container = solver.host.containerStyle(i.id);
+    final fixed = fixedCross(i);
+    // A parallel line with independent dimensions can keep its natural
+    // layout. Relative sizes and stretch may depend on the final allocation.
+    if (!loose && container != null) {
+      final independent =
+          container is FlexStyle &&
+          container.axis == style.axis &&
+          container.wrap == Wrapping.none &&
+          i.style.aspectRatio == null &&
+          !i.style.width.fraction &&
+          !i.style.height.fraction;
+      if (!reusable || input.preferredAxis != null || !independent) {
+        return preferred(i, style.axis, limit: limit, crossTight: fixed);
+      }
+    }
+    final frame = child(i, limit: limit, crossTight: fixed, naturalFlex: !loose && container != null);
+    final extent = length(frame);
+    if (reusable && frame.offer.preferredAxis == null && extent >= i.minimum && extent <= i.maximum) {
       i.frame = frame;
     }
     return extent;
-  }
-
-  // Even an unchanged target can establish a new percentage basis. Only a
-  // simple parallel line can keep its natural layout under a tight allocation.
-  bool canKeepNaturalSize(_Item i, ContainerStyle container, _Frame frame) {
-    if (container is! FlexStyle || container.axis != style.axis || container.wrap != Wrapping.none) return false;
-    if (i.style.aspectRatio != null) return false;
-    bool relative(Edges e) => e.start.fraction || e.end.fraction || e.top.fraction || e.bottom.fraction;
-    for (final child in frame.children) {
-      final s = solver.host.style(child.id);
-      if (s.flex.basis.fraction || s.flex.shrink == FlexShrink.auto) return false;
-      if (row) {
-        if (s.width.fraction || s.minWidth.fraction || s.maxWidth.fraction) return false;
-        if (relative(s.margin) || relative(s.padding) || relative(s.border)) return false;
-      } else if (s.height.fraction || s.minHeight.fraction || s.maxHeight.fraction) {
-        return false;
-      }
-    }
-    return true;
   }
 
   double stretched(_Item i, double available) {
@@ -274,12 +270,44 @@ class _FlexPass {
   }
 }
 
-_Frame _flex(_Solver solver, Object id, FlexStyle style, LayoutInput input, LayoutAxis? requestedAxis) {
+// A definite allocation can resolve a percentage or bound an auto child's
+// first offer even when the allocated length equals the natural length.
+bool _needsAllocation(NodeStyle s, LayoutAxis axis) {
+  if (s.flex.basis.fraction || s.flex.shrink == FlexShrink.auto) return true;
+  if (axis == LayoutAxis.vertical) return s.height.fraction || s.minHeight.fraction || s.maxHeight.fraction;
+  bool relative(Edges e) => e.start.fraction || e.end.fraction || e.top.fraction || e.bottom.fraction;
+  return s.width.fraction ||
+      s.minWidth.fraction ||
+      s.maxWidth.fraction ||
+      relative(s.margin) ||
+      relative(s.padding) ||
+      relative(s.border);
+}
+
+_Frame _flex(
+  _Solver solver,
+  Object id,
+  FlexStyle style,
+  LayoutInput input,
+  LayoutAxis? requestedAxis,
+  bool naturalFlex,
+) {
   final gap = resolveGap(style.gap, 'gap');
   final lineGap = resolveGap(style.lineGap, 'lineGap');
+  final ids = solver.host.children(id);
+  if (naturalFlex && ids.any((child) => _needsAllocation(solver.host.style(child), style.axis))) {
+    requestedAxis = style.axis;
+    input = LayoutInput(
+      x: input.x,
+      y: input.y,
+      query: input.query,
+      baseline: input.baseline,
+      preferredAxis: requestedAxis,
+    );
+  }
   final pass = _FlexPass(solver, style, input), lines = <_Line>[];
   var line = _Line(), used = 0.0, hasContent = false;
-  final candidates = solver.host.children(id).map(pass.item).toList();
+  final candidates = ids.map(pass.item).toList();
   // A loose offer is an upper bound. In a shrink-wrapped line the actual
   // child sizes determine the extent, even for a preferred-size query.
   final shrinkWrap = pass.main.exact == null && candidates.any((i) => i.flex.looseAllocation);
@@ -328,8 +356,18 @@ _Frame _flex(_Solver solver, Object id, FlexStyle style, LayoutInput input, Layo
     for (final i in l.items) {
       if (i.frame != null && (i.flex.looseAllocation || pass.length(i.frame!) == i.target)) continue;
       final fixed = pass.fixedCross(i), tight = !i.flex.looseAllocation;
-      if (requestedAxis != null && pass.alignment(i) != AlignmentMode.baseline) {
-        i.measuredCross = pass.preferred(i, requestedAxis, limit: i.target, tight: tight, crossTight: fixed);
+      // A stretched subtree may need a different cross size once its siblings
+      // have been measured. Defer placement until the line size is known.
+      if ((requestedAxis != null && pass.alignment(i) != AlignmentMode.baseline) ||
+          (tight && fixed == null && pass.stretch(i) && solver.host.containerStyle(i.id) is FlexStyle)) {
+        i.frame = null;
+        i.measuredCross = pass.preferred(
+          i,
+          pass.row ? LayoutAxis.vertical : LayoutAxis.horizontal,
+          limit: i.target,
+          tight: tight,
+          crossTight: fixed,
+        );
       } else {
         i.frame = pass.child(i, limit: i.target, tight: tight, crossTight: fixed);
       }
@@ -349,10 +387,7 @@ _Frame _flex(_Solver solver, Object id, FlexStyle style, LayoutInput input, Layo
   if (shrinkWrap) {
     final occupied = lines.fold(
       0.0,
-      (largest, l) => math.max(
-        largest,
-        _sum(l.items.map((i) => (i.frame == null ? i.target : pass.length(i.frame!)) + i.gap + i.margins)),
-      ),
+      (largest, l) => math.max(largest, _sum(l.items.map((i) => pass.allocated(i) + i.gap + i.margins))),
     );
     main = pass.main.constrain(occupied);
   }
@@ -369,16 +404,23 @@ _Frame _flex(_Solver solver, Object id, FlexStyle style, LayoutInput input, Layo
     } else if (style.alignContent == AlignmentMode.stretch && spareCross > 0) {
       l.cross += spareCross / lines.length;
     }
-    final free = main - _sum(l.items.map((i) => pass.length(i.frame!) + i.margins + i.gap));
+    final free = main - _sum(l.items.map((i) => pass.allocated(i) + i.margins + i.gap));
     final autos = l.items.fold(0, (n, i) => n + (i.autoStart ? 1 : 0) + (i.autoEnd ? 1 : 0));
     final autoSpace = autos == 0 ? 0.0 : _nonneg(free) / autos;
     final spacing = _spacing(style.justify, autoSpace > 0 ? 0 : free, l.items.length);
     var cursor = spacing.lead;
     for (final i in l.items) {
-      var f = i.frame!;
       final avail = _nonneg(l.cross - i.marginCrossStart - i.marginCrossEnd);
-      if (pass.stretch(i) && pass.breadth(f) != pass.stretched(i, avail)) {
-        f = i.frame = pass.child(i, limit: pass.length(f), tight: true, crossTight: pass.stretched(i, avail));
+      var f = i.frame;
+      if (f == null || pass.stretch(i) && pass.breadth(f) != pass.stretched(i, avail)) {
+        final size = pass.stretched(i, avail);
+        // An unchanged cross size must stay indefinite for percentage children.
+        f = i.frame = pass.child(
+          i,
+          limit: pass.allocated(i),
+          tight: true,
+          crossTight: i.measuredCross == size ? null : size,
+        );
       }
       final c = pass.breadth(f), m = pass.length(f), extra = avail - c;
       final double alignOffset;

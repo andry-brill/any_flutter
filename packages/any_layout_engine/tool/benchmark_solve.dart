@@ -24,10 +24,13 @@ enum _Shape {
 }
 
 const _samples = 5;
+// Keep the original tree first. Other seeds exercise different placements of
+// fixed and percentage dimensions, including near the root of a deep tree.
+const _seeds = [12345, 0, 1, 2, 5];
 
-({LayoutTree tree, Object root, LayoutInput input}) _build(_Shape shape, int target) {
+({LayoutTree tree, Object root, LayoutInput input}) _build(_Shape shape, int target, int seed) {
   final tree = LayoutTree();
-  final random = Random(12345);
+  final random = Random(seed);
   Dimension dimension() {
     final roll = random.nextDouble();
     if (roll < .2) return auto;
@@ -113,8 +116,8 @@ int _timeSolve(LayoutTree tree, Object root, LayoutInput input, int nodes, {void
   return watch.elapsedMicroseconds;
 }
 
-void _measure(SendPort port, _Shape shape, int target) {
-  final (:tree, :root, :input) = _build(shape, target);
+void _measure(SendPort port, _Shape shape, int target, int seed) {
+  final (:tree, :root, :input) = _build(shape, target, seed);
   final size = _dimensions(tree, root);
   port.send(size);
   for (var i = 0; i <= _samples; i++) {
@@ -263,16 +266,17 @@ Future<({int nodes, int depth, List<_Samples> samples})> _collect(
 String _ratio(double? timeMs, double? referenceMs) =>
     timeMs == null || referenceMs == null || referenceMs == 0 ? '—' : '${(timeMs / referenceMs).toStringAsFixed(2)}×';
 
-Future<void> _report(_Shape shape, int target, double? referenceMs, Duration limit) async {
+Future<void> _report(_Shape shape, int target, int? seed, double? referenceMs, Duration limit) async {
+  final name = seed == null ? shape.label : '${shape.label} (seed $seed)';
   final (:nodes, :depth, :samples) = await _collect(
-    '${shape.name} $target',
-    (port) => _measure(port, shape, target),
+    '$name $target',
+    (port) => _measure(port, shape, target, seed ?? _seeds.first),
     limit,
   );
   final size = shape == _Shape.grid ? '$target × $target' : _count(target);
   final time = samples.single;
   stdout.writeln(
-    '| ${shape.label} | $size | ${_count(nodes)} | $depth | ${time.display(limit)} | ${referenceMs ?? '—'} | ${_ratio(time.medianMs, referenceMs)} |',
+    '| $name | $size | ${_count(nodes)} | $depth | ${time.display(limit)} | ${referenceMs ?? '—'} | ${_ratio(time.medianMs, referenceMs)} |',
   );
 }
 
@@ -307,9 +311,17 @@ Future<void> main(List<String> args) async {
   stderr.writeln('Dart ${Platform.version}. One warm-up, $_samples measured layouts, ${limit.inSeconds}s per solve.');
   stdout.writeln('| Workload | Target | Actual nodes | Depth | Dart median (ms) | Taffy (ms) | Dart / Taffy |');
   stdout.writeln('| --- | ---: | ---: | ---: | ---: | ---: | ---: |');
-  for (final shape in _Shape.values) {
-    for (final entry in shape.referenceMs.entries) {
-      await _report(shape, entry.key, entry.value, limit);
+  for (final seed in _seeds) {
+    for (final shape in _Shape.values) {
+      final randomized = switch (shape) {
+        _Shape.wide || _Shape.deepRandom || _Shape.grid => true,
+        _Shape.hugeNested || _Shape.deepAuto || _Shape.superDeep => false,
+      };
+      if (!randomized && seed != _seeds.first) continue;
+      for (final entry in shape.referenceMs.entries) {
+        final reference = seed == _seeds.first ? entry.value : null;
+        await _report(shape, entry.key, randomized ? seed : null, reference, limit);
+      }
     }
   }
   stdout.writeln();

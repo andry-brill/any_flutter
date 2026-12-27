@@ -11,6 +11,77 @@ class _CountingTree extends LayoutTree {
 }
 
 void main() {
+  test('a stretched row places its descendants only after the line height is known', () {
+    for (final width in [const Dimension.px(100), const Dimension.percent(.5)]) {
+      final tree = LayoutTree(), calls = <LayoutInput>[];
+      final leaf = tree.leaf(
+        style: const NodeStyle(width: Dimension.px(100), height: Dimension.px(10)),
+        measure: (input) {
+          calls.add(input);
+          return const Measurement(100, 10);
+        },
+      );
+      final row = tree.flex(
+        style: NodeStyle(width: width),
+        children: [leaf],
+      );
+      final tall = tree.leaf(
+        style: const NodeStyle(width: Dimension.px(20), height: Dimension.px(50)),
+      );
+      final root = tree.flex(children: [row, tall]);
+      for (final query in QueryKind.values) {
+        calls.clear();
+        final result = computeLayout(tree, root, LayoutInput(query: query));
+        expect(result[row].rect.height, 50);
+        expect(result[leaf].rect.height, 10);
+        expect(result[tall].rect.x, 100);
+        if (query == QueryKind.live) {
+          expect(calls.single.key, result[leaf].offer.key);
+          expect(calls.single.y.basis, 50);
+        } else {
+          expect(calls, isEmpty);
+        }
+      }
+    }
+  });
+
+  test('a percentage sibling does not cause a second layout of a definite subtree', () {
+    for (final axis in LayoutAxis.values) {
+      final tree = _CountingTree(), calls = <LayoutInput>[];
+      final line = FlexStyle(axis: axis, align: AlignmentMode.start);
+      final row = axis == LayoutAxis.horizontal;
+      NodeStyle extent(Dimension value) =>
+          row ? NodeStyle(width: value, minWidth: zero) : NodeStyle(height: value, minHeight: zero);
+      final fixed = extent(const Dimension.px(100));
+      final leaf = tree.leaf(
+        style: fixed,
+        measure: (input) {
+          calls.add(input);
+          return const Measurement(100, 100);
+        },
+      );
+      var branch = leaf;
+      const depth = 12;
+      for (var i = 0; i < depth; i++) {
+        branch = tree.flex(style: fixed, layout: line, children: [branch]);
+      }
+      final relative = tree.leaf(style: extent(const Dimension.percent(.5)));
+      final inner = tree.flex(layout: line, children: [branch, relative]);
+      final root = tree.flex(layout: line, children: [inner]);
+      for (final query in QueryKind.values) {
+        tree.visits = 0;
+        calls.clear();
+        final result = computeLayout(tree, root, LayoutInput(query: query));
+        final rect = result[relative].rect;
+        expect(row ? rect.x : rect.y, closeTo(200 / 3, 1e-9));
+        expect(row ? rect.width : rect.height, closeTo(100 / 3, 1e-9));
+        expect(calls.single.query, query);
+        expect(calls.single.key, result[leaf].offer.key);
+        expect(tree.visits, lessThanOrEqualTo(depth + 3));
+      }
+    }
+  });
+
   test('an unbounded row allocates its nested row before resolving percentage widths', () {
     final tree = LayoutTree();
     final fixed = tree.leaf(

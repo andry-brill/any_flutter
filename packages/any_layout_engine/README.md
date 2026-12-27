@@ -149,7 +149,7 @@ The engine covers in-flow boxes in horizontal writing modes, with LTR and RTL di
 
 ## Benchmarks
 
-The tables report native ahead-of-time (AOT) timings from an Intel Core i7-10870H on Windows on December 11, 2026. Each Dart time is the median of five full layouts after one warm-up for that configuration. Each solve produces a fresh snapshot with rounded geometry. Tree construction and validation run outside the timer.
+The tables report native ahead-of-time (AOT) timings from an Intel Core i7-10870H on Windows on December 11, 2026. The randomized workloads in these tables used seed `12345`. Each Dart time is the median of five full layouts after one warm-up for that configuration. Each solve produces a fresh snapshot with rounded geometry. Tree construction and validation run outside the timer.
 
 ### Flex and Grid workloads
 
@@ -205,6 +205,8 @@ dart run tool/benchmark_solve.dart
 To use the same compilation mode as the tables above, run `dart compile exe tool/benchmark_solve.dart`, then launch the executable at the path Dart prints. The compiler defaults to the current platform. [Dart compilation options](https://dart.dev/tools/dart-compile)
 
 The benchmark writes both Markdown tables to standard output and sampling information to standard error. Append `> benchmark-tables.md` to the run command to save the tables. An optional positive integer argument sets the timeout in seconds per solve (default 30). [Benchmark source](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout_engine/tool/benchmark_solve.dart)
+
+Wide Flex, deep Flex with random sizes and wide Grid run separately for seeds `12345`, `0`, `1`, `2` and `5`. Each seed changes the mix and placement of dimensions or tracks. Compare the same workload, target and seed across builds. A percentage near the root can affect an entire subtree, even when the node count is unchanged. Only the original workloads include published reference times.
 
 ## Conformance and licensing
 

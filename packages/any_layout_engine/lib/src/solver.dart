@@ -191,6 +191,7 @@ class _Solver {
     FlowDirection inherited, {
     LayoutAxis? requestedAxis,
     LayoutAxis? ignorePreferredAxis,
+    bool naturalFlex = false,
   }) {
     final style = host.style(node);
     final container = host.containerStyle(node);
@@ -232,7 +233,7 @@ class _Solver {
     final _Frame f;
     switch (container) {
       case FlexStyle flex:
-        f = _flex(this, node, flex, offer, requestedAxis);
+        f = _flex(this, node, flex, offer, requestedAxis, naturalFlex);
       case GridStyle grid:
         f = _grid(this, node, grid, offer, requestedAxis);
       case WrapStyle wrap:
