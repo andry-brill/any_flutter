@@ -6,7 +6,9 @@ Draw compact line, scatter, bar and pie charts in Flutter. Combine several serie
 
 ![Line, area, pie, bar and scatter charts with custom point markers](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_sparklines/screenshots/overview.png)
 
-**Related packages** · [any_treemap](https://pub.dev/packages/any_treemap) · [any_compact_format](https://pub.dev/packages/any_compact_format) · [any_borders](https://pub.dev/packages/any_borders) · [Full collection](https://github.com/andry-brill/any_flutter)
+**Any packages** · [any_borders](https://pub.dev/packages/any_borders) · [any_compact_format](https://pub.dev/packages/any_compact_format) · [any_layout](https://pub.dev/packages/any_layout) · [any_sparklines](https://pub.dev/packages/any_sparklines) · [any_text](https://pub.dev/packages/any_text) · [any_timeago](https://pub.dev/packages/any_timeago) · [any_treemap](https://pub.dev/packages/any_treemap)
+
+**License** · [Full terms](https://pub.dev/packages/any_sparklines/license) · Free for non-commercial use. For commercial use, please become a [sponsor](https://github.com/sponsors/andry-brill).
 
 [Quick start](#quick-start) · [Example](#example) · [Core concepts](#core-concepts) · [Line charts](#line-charts) · [Bar charts](#bar-charts) · [Pie charts](#pie-charts) · [DataPoint pipeline](#datapoint-pipeline) · [Widget options](#widget-options)
 
@@ -380,8 +382,6 @@ Charts implement `ILerpTo` for smooth transitions when data changes.
 
 Custom `ISparklinesData` implementations must expose `ChartInsets get padding`, implement `Iterable<DataPoint>`, and report `supportsPointExtents`. Use `IterableMixin<DataPoint>` to implement iteration from an existing point list. Return `const ChartInsets()` and `false` to opt out of local insets and automatic point-extent fitting.
 
-## License
+---
 
-The [Community License](https://github.com/andry-brill/any_flutter/blob/main/packages/any_sparklines/LICENSE) permits non-commercial use. Commercial use requires an active paid monthly GitHub Sponsors subscription.
-
-[Changelog](https://github.com/andry-brill/any_flutter/blob/main/packages/any_sparklines/CHANGELOG.md) · [Source](https://github.com/andry-brill/any_flutter/tree/main/packages/any_sparklines) · [Report an issue](https://github.com/andry-brill/any_flutter/issues)
+[Changelog](https://github.com/andry-brill/any_flutter/blob/main/packages/any_sparklines/CHANGELOG.md) · [Source](https://github.com/andry-brill/any_flutter/tree/main/packages/any_sparklines) · [Report an issue](https://github.com/andry-brill/any_flutter/issues) · [Full collection](https://github.com/andry-brill/any_flutter)

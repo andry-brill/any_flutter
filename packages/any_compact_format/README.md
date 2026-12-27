@@ -6,7 +6,9 @@ Turn large counts, small decimals and measurements into readable labels. Format 
 
 ![Compact numbers, tiny decimals, large integers, scientific and engineering notation, and SI prefixes](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_compact_format/screenshots/overview.png)
 
-**Related packages** · [any_timeago](https://pub.dev/packages/any_timeago) · [any_text](https://pub.dev/packages/any_text) · [any_sparklines](https://pub.dev/packages/any_sparklines) · [Full collection](https://github.com/andry-brill/any_flutter)
+**Any packages** · [any_borders](https://pub.dev/packages/any_borders) · [any_compact_format](https://pub.dev/packages/any_compact_format) · [any_layout](https://pub.dev/packages/any_layout) · [any_sparklines](https://pub.dev/packages/any_sparklines) · [any_text](https://pub.dev/packages/any_text) · [any_timeago](https://pub.dev/packages/any_timeago) · [any_treemap](https://pub.dev/packages/any_treemap)
+
+**License** · [Full terms](https://pub.dev/packages/any_compact_format/license) · Free for non-commercial use. For commercial use, please become a [sponsor](https://github.com/sponsors/andry-brill).
 
 [Quick start](#quick-start) · [Example](#example) · [Explicit locale configurations](#explicit-locale-configurations) · [Metric units](#metric-units) · [Custom formats](#custom-formats) · [API reference](#api-reference) · [Numeric behavior](#numeric-behavior)
 
@@ -618,8 +620,6 @@ Zero and negative zero normally use localized decimal rendering, bypassing callb
 
 This API returns display strings, not parser input or an exact numeric result. Rounding can discard digits even when the input is exact. Use Decimal/BigInt for exact inputs on native and web; large web int literals and doubles can already have lost precision. The shortest representation of `double.minPositive` is `5e-324`, so its three-significant-digit rendering is based on 5, rather than reconstructing the binary approximation.
 
-## License
+---
 
-The [Community License](https://github.com/andry-brill/any_flutter/blob/main/packages/any_compact_format/LICENSE) permits non-commercial use. Commercial use requires an active paid monthly GitHub Sponsors subscription.
-
-[Changelog](https://github.com/andry-brill/any_flutter/blob/main/packages/any_compact_format/CHANGELOG.md) · [Source](https://github.com/andry-brill/any_flutter/tree/main/packages/any_compact_format) · [Report an issue](https://github.com/andry-brill/any_flutter/issues)
+[Changelog](https://github.com/andry-brill/any_flutter/blob/main/packages/any_compact_format/CHANGELOG.md) · [Source](https://github.com/andry-brill/any_flutter/tree/main/packages/any_compact_format) · [Report an issue](https://github.com/andry-brill/any_flutter/issues) · [Full collection](https://github.com/andry-brill/any_flutter)

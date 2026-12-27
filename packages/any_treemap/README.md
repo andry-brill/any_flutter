@@ -6,7 +6,9 @@ Explore a hierarchy as nested rectangles in Flutter. Choose among eight layouts,
 
 ![Monthly spending of $4,020 with group totals, percentages and smaller categories combined as Other](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_treemap/screenshots/overview.png)
 
-**Related packages** · [any_sparklines](https://pub.dev/packages/any_sparklines) · [any_compact_format](https://pub.dev/packages/any_compact_format) · [any_layout](https://pub.dev/packages/any_layout) · [Full collection](https://github.com/andry-brill/any_flutter)
+**Any packages** · [any_borders](https://pub.dev/packages/any_borders) · [any_compact_format](https://pub.dev/packages/any_compact_format) · [any_layout](https://pub.dev/packages/any_layout) · [any_sparklines](https://pub.dev/packages/any_sparklines) · [any_text](https://pub.dev/packages/any_text) · [any_timeago](https://pub.dev/packages/any_timeago) · [any_treemap](https://pub.dev/packages/any_treemap)
+
+**License** · [Full terms](https://pub.dev/packages/any_treemap/license) · Free for non-commercial use. For commercial use, please become a [sponsor](https://github.com/sponsors/andry-brill).
 
 [Quick start](#quick-start) · [Example](#example) · [Architecture](#architecture) · [Layout](#layout) · [Appearance and color](#appearance-and-color) · [Interaction, selection, and navigation](#interaction-selection-and-navigation) · [Choosing the right extension point](#choosing-the-right-extension-point)
 
@@ -2022,8 +2024,6 @@ For a keyboard-first chart, supply `TreemapSemantics`, set `autofocus` only when
 
 Use `package:any_treemap/treemap_core.dart` for headless data, layout and geometry. See the [benchmark instructions](https://github.com/andry-brill/any_flutter/blob/main/packages/any_treemap/benchmark/performance.md) and [migration guide for 6.0.0](https://github.com/andry-brill/any_flutter/blob/main/packages/any_treemap/CHANGELOG.md#migrating-to-600).
 
-## License
+---
 
-The [Community License](https://github.com/andry-brill/any_flutter/blob/main/packages/any_treemap/LICENSE) permits non-commercial use. Commercial use requires an active paid monthly GitHub Sponsors subscription.
-
-[Changelog](https://github.com/andry-brill/any_flutter/blob/main/packages/any_treemap/CHANGELOG.md) · [Source](https://github.com/andry-brill/any_flutter/tree/main/packages/any_treemap) · [Report an issue](https://github.com/andry-brill/any_flutter/issues)
+[Changelog](https://github.com/andry-brill/any_flutter/blob/main/packages/any_treemap/CHANGELOG.md) · [Source](https://github.com/andry-brill/any_flutter/tree/main/packages/any_treemap) · [Report an issue](https://github.com/andry-brill/any_flutter/issues) · [Full collection](https://github.com/andry-brill/any_flutter)

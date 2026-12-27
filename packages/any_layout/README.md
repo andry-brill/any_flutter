@@ -6,7 +6,9 @@ Arrange Flutter widgets in rows, grids and wrapping groups. Let a label shrink t
 
 ![A photo toolbar adapts to less space using middle ellipsis, compact labels and icons](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_layout/screenshots/overview.png)
 
-**Related packages** · [any_layout_engine](https://pub.dev/packages/any_layout_engine) · [any_text](https://pub.dev/packages/any_text) · [any_borders](https://pub.dev/packages/any_borders) · [Full collection](https://github.com/andry-brill/any_flutter)
+**Any packages** · [any_borders](https://pub.dev/packages/any_borders) · [any_compact_format](https://pub.dev/packages/any_compact_format) · [any_layout](https://pub.dev/packages/any_layout) · [any_sparklines](https://pub.dev/packages/any_sparklines) · [any_text](https://pub.dev/packages/any_text) · [any_timeago](https://pub.dev/packages/any_timeago) · [any_treemap](https://pub.dev/packages/any_treemap)
+
+**License** · [Full terms](https://pub.dev/packages/any_layout/license) · Free for non-commercial use. For commercial use, please become a [sponsor](https://github.com/sponsors/andry-brill).
 
 [Quick start](#quick-start) · [Example](#example) · [Flex](#flex) · [Adaptive controls](#adaptive-controls) · [Wrap](#wrap) · [Grid](#grid) · [Reordering](#reordering) · [Measurement and debugging](#measurement-and-debugging)
 
@@ -339,10 +341,8 @@ fvm flutter run --release -d chrome -t benchmark/flex_layout.dart
 fvm flutter run --release -d chrome --wasm -t benchmark/flex_layout.dart
 ```
 
-The timer covers layout and any callbacks it triggers. It excludes initial widget construction and painting. The [Dart engine benchmarks](https://github.com/andry-brill/any_flutter/tree/main/packages/any_layout_engine#benchmarks) measure full solves on in-memory trees.
+The timer covers layout and any callbacks it triggers. It excludes initial widget construction and painting. The [benchmarks](https://github.com/andry-brill/any_flutter/tree/main/packages/any_layout_engine#benchmarks) for [any_layout_engine](https://pub.dev/packages/any_layout_engine) measure full solves on in-memory trees.
 
-## License
+---
 
-The [Community License](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout/LICENSE) permits non-commercial use. Commercial use requires an active paid monthly GitHub Sponsors subscription.
-
-[Changelog](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout/CHANGELOG.md) · [Source](https://github.com/andry-brill/any_flutter/tree/main/packages/any_layout) · [Report an issue](https://github.com/andry-brill/any_flutter/issues)
+[Changelog](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout/CHANGELOG.md) · [Source](https://github.com/andry-brill/any_flutter/tree/main/packages/any_layout) · [Report an issue](https://github.com/andry-brill/any_flutter/issues) · [Full collection](https://github.com/andry-brill/any_flutter)

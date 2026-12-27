@@ -28,8 +28,13 @@
 
 ## Documentation and examples
 
-- Package READMEs include CI and pub.dev badges, examples, features and Community License. Link related packages
-  on pub.dev and include relevant migrations and benchmarks. Verify links on GitHub and pub.dev.
+- Package READMEs include CI and pub.dev badges, examples, features and relevant migrations and benchmarks.
+  Verify links on GitHub and pub.dev.
+- After the first overview in every package README, use the same **Any packages** line. List all Flutter
+  libraries alphabetically, including the current one, with pub.dev links separated by ·. Update all guides together.
+- Put **License** on the next line. Link **Full terms** to the package's Community License on pub.dev, then use
+  “Free for non-commercial use. For commercial use, please become a [sponsor](https://github.com/sponsors/andry-brill).”
+  Keep third-party credits separate and link the full collection in the footer.
 - Document customer installation through pub.dev only. Under `## Quick start` use `flutter pub add <name>` for Flutter
   libraries and `dart pub add any_layout_engine` for the engine. Keep contributor setup separate.
   The first Dart block must import the public entry point and compile standalone on the minimum SDK.

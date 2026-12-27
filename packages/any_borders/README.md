@@ -6,7 +6,9 @@ Draw borders that follow the shape of your Flutter widgets. Style each side and 
 
 ![Six borders showing side alignment, mixed corners, layers, gradients, image fills and shadows](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_borders/screenshots/overview.png)
 
-**Related packages** · [any_layout](https://pub.dev/packages/any_layout) · [any_sparklines](https://pub.dev/packages/any_sparklines) · [Full collection](https://github.com/andry-brill/any_flutter)
+**Any packages** · [any_borders](https://pub.dev/packages/any_borders) · [any_compact_format](https://pub.dev/packages/any_compact_format) · [any_layout](https://pub.dev/packages/any_layout) · [any_sparklines](https://pub.dev/packages/any_sparklines) · [any_text](https://pub.dev/packages/any_text) · [any_timeago](https://pub.dev/packages/any_timeago) · [any_treemap](https://pub.dev/packages/any_treemap)
+
+**License** · [Full terms](https://pub.dev/packages/any_borders/license) · Free for non-commercial use. For commercial use, please become a [sponsor](https://github.com/sponsors/andry-brill).
 
 [Quick start](#quick-start) · [Example](#example) · [Border configuration](#border-configuration) · [Curves and profiles](#curves-and-profiles) · [Dashes](#dashes) · [Breaks and markers](#breaks-and-markers) · [Animation](#animation) · [Extending the package](#extending-the-package)
 
@@ -581,8 +583,6 @@ flowchart TB
   Painter --> Canvas["Flutter Canvas"]
 ```
 
-## License
+---
 
-The [Community License](https://github.com/andry-brill/any_flutter/blob/main/packages/any_borders/LICENSE) permits non-commercial use. Commercial use requires an active paid monthly GitHub Sponsors subscription.
-
-[Changelog](https://github.com/andry-brill/any_flutter/blob/main/packages/any_borders/CHANGELOG.md) · [Source](https://github.com/andry-brill/any_flutter/tree/main/packages/any_borders) · [Report an issue](https://github.com/andry-brill/any_flutter/issues)
+[Changelog](https://github.com/andry-brill/any_flutter/blob/main/packages/any_borders/CHANGELOG.md) · [Source](https://github.com/andry-brill/any_flutter/tree/main/packages/any_borders) · [Report an issue](https://github.com/andry-brill/any_flutter/issues) · [Full collection](https://github.com/andry-brill/any_flutter)

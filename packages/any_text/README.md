@@ -6,7 +6,9 @@ Give Flutter several ways to display the same information. As a file row narrows
 
 ![One stretched file row at six widths, with a shorter path, compact size and middle ellipsis](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_text/screenshots/overview.png)
 
-**Related packages** · [any_layout](https://pub.dev/packages/any_layout) · [any_compact_format](https://pub.dev/packages/any_compact_format) · [any_timeago](https://pub.dev/packages/any_timeago) · [Full collection](https://github.com/andry-brill/any_flutter)
+**Any packages** · [any_borders](https://pub.dev/packages/any_borders) · [any_compact_format](https://pub.dev/packages/any_compact_format) · [any_layout](https://pub.dev/packages/any_layout) · [any_sparklines](https://pub.dev/packages/any_sparklines) · [any_text](https://pub.dev/packages/any_text) · [any_timeago](https://pub.dev/packages/any_timeago) · [any_treemap](https://pub.dev/packages/any_treemap)
+
+**License** · [Full terms](https://pub.dev/packages/any_text/license) · Free for non-commercial use. For commercial use, please become a [sponsor](https://github.com/sponsors/andry-brill).
 
 [Quick start](#quick-start) · [Example](#example) · [Choose a presentation](#choose-a-presentation)
 
@@ -230,8 +232,6 @@ For non-widget consumers, `text.WhitespaceModifier.collapse.startSequence()` ret
 
 Use `style`, `textAlign`, `textDirection`, `textScaler` and `locale` to override inherited values. Supply unscaled font sizes. Scaling applies once.
 
-## License
+---
 
-The [Community License](https://github.com/andry-brill/any_flutter/blob/main/packages/any_text/LICENSE) permits non-commercial use. Commercial use requires an active paid monthly GitHub Sponsors subscription.
-
-[Changelog](https://github.com/andry-brill/any_flutter/blob/main/packages/any_text/CHANGELOG.md) · [Source](https://github.com/andry-brill/any_flutter/tree/main/packages/any_text) · [Report an issue](https://github.com/andry-brill/any_flutter/issues)
+[Changelog](https://github.com/andry-brill/any_flutter/blob/main/packages/any_text/CHANGELOG.md) · [Source](https://github.com/andry-brill/any_flutter/tree/main/packages/any_text) · [Report an issue](https://github.com/andry-brill/any_flutter/issues) · [Full collection](https://github.com/andry-brill/any_flutter)

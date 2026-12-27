@@ -6,7 +6,9 @@ Show how long ago an event happened in 197 locales. Choose from four label lengt
 
 ![Rounding the same interval two ways, cutoffs, calendar dates, custom decades and multiple time units](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_timeago/screenshots/overview.png)
 
-**Related packages** · [any_compact_format](https://pub.dev/packages/any_compact_format) · [any_text](https://pub.dev/packages/any_text) · [Full collection](https://github.com/andry-brill/any_flutter)
+**Any packages** · [any_borders](https://pub.dev/packages/any_borders) · [any_compact_format](https://pub.dev/packages/any_compact_format) · [any_layout](https://pub.dev/packages/any_layout) · [any_sparklines](https://pub.dev/packages/any_sparklines) · [any_text](https://pub.dev/packages/any_text) · [any_timeago](https://pub.dev/packages/any_timeago) · [any_treemap](https://pub.dev/packages/any_treemap)
+
+**License** · [Full terms](https://pub.dev/packages/any_timeago/license) · Free for non-commercial use. For commercial use, please become a [sponsor](https://github.com/sponsors/andry-brill).
 
 [Quick start](#quick-start) · [Example](#example) · [Showcases](#showcases) · [API](#api) · [Flutter configuration](#flutter-configuration) · [Locale customization](#locale-customization) · [Intl date initialization](#intl-date-initialization) · [Migrations](#migrations)
 
@@ -757,10 +759,10 @@ Classes that `implement TimeAgoLocaleFunctions` must also implement
 `formatTime()`. Classes that extend a bundled locale-functions implementation
 inherit its clock formatting.
 
-## License
-
-The [Community License](https://github.com/andry-brill/any_flutter/blob/main/packages/any_timeago/LICENSE) permits non-commercial use. Commercial use requires an active paid monthly GitHub Sponsors subscription.
+## Acknowledgments
 
 The original implementation drew on the `javascript-time-ago` library.
 
-[Changelog](https://github.com/andry-brill/any_flutter/blob/main/packages/any_timeago/CHANGELOG.md) · [Source](https://github.com/andry-brill/any_flutter/tree/main/packages/any_timeago) · [Report an issue](https://github.com/andry-brill/any_flutter/issues)
+---
+
+[Changelog](https://github.com/andry-brill/any_flutter/blob/main/packages/any_timeago/CHANGELOG.md) · [Source](https://github.com/andry-brill/any_flutter/tree/main/packages/any_timeago) · [Report an issue](https://github.com/andry-brill/any_flutter/issues) · [Full collection](https://github.com/andry-brill/any_flutter)

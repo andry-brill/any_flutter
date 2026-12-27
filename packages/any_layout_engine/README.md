@@ -6,7 +6,9 @@ Compute Flexbox, Grid and Wrap geometry in pure Dart. Supply content measurement
 
 ![Terminal Flex rows shorten the same actions with middle ellipsis or compact labels and icons](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_layout_engine/screenshots/overview.png)
 
-**Related packages** · [any_layout](https://pub.dev/packages/any_layout) · [any_text](https://pub.dev/packages/any_text) · [Full collection](https://github.com/andry-brill/any_flutter)
+**Any packages** · [any_borders](https://pub.dev/packages/any_borders) · [any_compact_format](https://pub.dev/packages/any_compact_format) · [any_layout](https://pub.dev/packages/any_layout) · [any_sparklines](https://pub.dev/packages/any_sparklines) · [any_text](https://pub.dev/packages/any_text) · [any_timeago](https://pub.dev/packages/any_timeago) · [any_treemap](https://pub.dev/packages/any_treemap)
+
+**License** · [Full terms](https://pub.dev/packages/any_layout_engine/license) · Free for non-commercial use. For commercial use, please become a [sponsor](https://github.com/sponsors/andry-brill).
 
 [Quick start](#quick-start) · [Example](#example) · [Building a layout](#building-a-layout) · [Measuring content and reading results](#measuring-content-and-reading-results) · [Benchmarks](#benchmarks) · [Conformance and licensing](#conformance-and-licensing)
 
@@ -224,11 +226,9 @@ fvm dart run tool/import_taffy.dart --verify
 fvm dart test
 ```
 
-## License
-
-The [Community License](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout_engine/LICENSE) permits non-commercial use. Commercial use requires an active paid monthly GitHub Sponsors subscription.
-
 The Taffy and Grid components carry their respective MIT notices. See the [Taffy notice](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout_engine/THIRD_PARTY_LICENSE_TAFFY) and [Grid notice](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout_engine/THIRD_PARTY_LICENSE_GRID).
 The overview uses [Roboto Mono](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout_engine/THIRD_PARTY_LICENSE_ROBOTO_MONO) under the Apache License 2.0.
 
-[Changelog](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout_engine/CHANGELOG.md) · [Source](https://github.com/andry-brill/any_flutter/tree/main/packages/any_layout_engine) · [Report an issue](https://github.com/andry-brill/any_flutter/issues)
+---
+
+[Changelog](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout_engine/CHANGELOG.md) · [Source](https://github.com/andry-brill/any_flutter/tree/main/packages/any_layout_engine) · [Report an issue](https://github.com/andry-brill/any_flutter/issues) · [Full collection](https://github.com/andry-brill/any_flutter)

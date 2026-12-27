@@ -77,6 +77,6 @@ Include the package name and SDK version when reporting a problem in the
 
 ## License
 
-The [Community License](LICENSE) permits non-commercial use. Commercial use
-requires an active paid monthly [GitHub Sponsors subscription](https://github.com/sponsors/andry-brill).
+[Full terms](LICENSE) · Free for non-commercial use. For commercial use, please become a [sponsor](https://github.com/sponsors/andry-brill).
+
 Third-party components and fonts retain their own licenses.
