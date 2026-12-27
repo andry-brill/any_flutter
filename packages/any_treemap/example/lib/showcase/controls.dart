@@ -37,7 +37,7 @@ class DemoControls extends StatelessWidget {
     final demoControls = switch (s.demo) {
       Demo.screenshot => [
         const Text(
-          'The original blue/pink composition: paired opacity scales, '
+          'Blue and green tiles with paired opacity scales, '
           'rounded tiles, and small items grouped into Other. '
           'Use the breadcrumbs to navigate and Appearance to adjust the styling.',
         ),

@@ -1,6 +1,7 @@
 import 'package:any_treemap/any_treemap.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../demo_palette.dart';
 import 'chart_parts.dart';
 import 'data.dart';
 import 'settings.dart';
@@ -73,17 +74,20 @@ Widget spendingBreakdown({required Widget Function(String group, String subtotal
   final total = tree.totals[tree.root.key]!;
 
   Widget category(BuildContext context, TreemapNodeDetails<String> item, Set<TreemapVisualState> states) {
-    final color = item.color! as Color;
-    final foreground = treemapContrastingTextColor(color);
+    final color = item.isAggregate ? DemoColors.tint(DemoColors.green, .16) : item.color! as Color;
+    final accent = item.node?.key == 'groceries' ? DemoColors.green : DemoColors.blue;
     final share = (item.weight / total * 100).toStringAsFixed(1);
-    final (icon, size) = switch (item.node!.key) {
+    final (icon, size) = switch (item.node?.key) {
       'housing' => (Icons.home_rounded, 32.0),
       'groceries' => (Icons.shopping_cart_rounded, 22.0),
       'transport' => (Icons.directions_bus_rounded, 19.0),
-      _ => (null, 17.0),
+      _ => (null, 19.0),
     };
     return DecoratedBox(
-      decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(12)),
+      decoration: BoxDecoration(
+        color: item.weight > total / 3 ? DemoColors.tint(color, .72) : color,
+        borderRadius: BorderRadius.circular(12),
+      ),
       child: Padding(
         padding: const EdgeInsets.all(5),
         child: FittedBox(
@@ -91,14 +95,14 @@ Widget spendingBreakdown({required Widget Function(String group, String subtotal
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (icon != null) Icon(icon, color: foreground, size: size * 2.3),
+              if (icon != null) Icon(icon, color: accent, size: size * 2.3),
               Text(
-                item.label!,
-                style: TextStyle(color: foreground, fontSize: size, fontWeight: FontWeight.w700, height: 1.25),
+                item.label ?? 'Other',
+                style: TextStyle(color: DemoColors.text, fontSize: size, fontWeight: FontWeight.w700, height: 1.25),
               ),
               Text(
                 '${money(item.weight)} · $share%',
-                style: TextStyle(color: foreground, fontSize: size * 0.85, height: 1.3),
+                style: TextStyle(color: DemoColors.text, fontSize: size * 0.85, height: 1.3),
               ),
             ],
           ),
@@ -125,6 +129,9 @@ Widget spendingBreakdown({required Widget Function(String group, String subtotal
           data: TreemapNormalizer.prepare(group.node!),
           layout: TreemapLayoutConfig(
             innerSpacing: 8,
+            // Group small tiles when there is too little room for both lines.
+            minimumArea: 8400,
+            nodeStrategy: const TreemapNodeStrategy.readable(),
             maxVisibleDepth: 1,
             policy: TreemapLayoutPolicy(rootRule: TreemapLayoutRule(strategy: strategy)),
           ),

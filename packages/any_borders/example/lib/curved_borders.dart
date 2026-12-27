@@ -1,15 +1,27 @@
 import 'package:any_borders/any_borders.dart';
 import 'package:material_ui/material_ui.dart' hide Border, BoxBorder, BoxDecoration, Decoration;
 
+import 'demo_palette.dart';
+
 enum _Edge { line, arc, biarc }
 
 enum _End { straight, slanted, zigzag, wave, round, notch }
 
 enum _Symbol { slash, doubleSlash, tripleSlash, zigzag, dot }
 
-const _paper = Background(color: Color(0xffd5f3ee));
+const _paper = Background(color: DemoColors.blueTint);
 const _corner = RoundedCorner(radius: 18);
-const _accent = Side(color: Color(0xffbb4624));
+const _accent = Side(color: DemoColors.green);
+
+Decoration curvedBox(Segment top, Side side, SideEnd end, Marker? marker) => BoxDecoration(
+  background: _paper,
+  border: BoxBorder(
+    sides: side,
+    profiles: BoxBorderProfiles(top: SegmentProfile(top)),
+    corners: _corner,
+    breaks: [BoxBreak.horizontal(ends: end, marker: marker)],
+  ),
+);
 
 /// A custom marker can size itself to the local stroke.
 class DotMarker extends Marker {
@@ -134,7 +146,7 @@ class _CurvedBordersState extends State<CurvedBorders> {
       _Edge.biarc => Biarc(startTangent: tangent, endTangent: tangent),
     };
     final side = Side(
-      color: const Color(0xff005d62),
+      color: DemoColors.blue,
       width: 10,
       align: Side.alignCenter,
       dash: dashed
@@ -150,15 +162,7 @@ class _CurvedBordersState extends State<CurvedBorders> {
     if (pointTrims) {
       return _PointSplit(side, segment, cut(before), cut(after), marker);
     }
-    return BoxDecoration(
-      background: _paper,
-      border: BoxBorder(
-        sides: side,
-        profiles: BoxBorderProfiles(top: SegmentProfile(segment)),
-        corners: _corner,
-        breaks: [BoxBreak.horizontal(ends: cut(gap / 2), marker: marker)],
-      ),
-    );
+    return curvedBox(segment, side, cut(gap / 2), marker);
   }
 
   void _changeFlow(DashFlow? next) {
@@ -220,7 +224,7 @@ class _CurvedBordersState extends State<CurvedBorders> {
                       child: Center(
                         child: Text(
                           'Same shape and clip',
-                          style: TextStyle(color: Color(0xff005d62), fontWeight: FontWeight.w600),
+                          style: TextStyle(color: DemoColors.blue, fontWeight: FontWeight.w600),
                         ),
                       ),
                     ),

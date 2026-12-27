@@ -2,11 +2,13 @@ import 'dart:ui';
 
 import 'package:any_borders/any_borders.dart';
 
+import 'demo_palette.dart';
+
 /// The long edges of the ticket have an inset panel between two outside runs.
 class TicketDecoration extends Decoration {
   const TicketDecoration({
     super.border = const Border(corners: RoundedCorner(radius: 18)),
-    super.background = const Background(color: Color(0xffffedcf), shapeBase: ShapeBase.outerBorder),
+    super.background = const Background(color: Color(0x2926754F), shapeBase: ShapeBase.outerBorder),
   });
 
   @override
@@ -15,9 +17,9 @@ class TicketDecoration extends Decoration {
       width: 12,
       align: Side.alignOutside,
       offset: sideOffsets.single,
-      color: const Color(0xffc37746),
+      color: const Color(0xB826754F),
     );
-    final inside = Side(width: 16, align: Side.alignInside, offset: sideOffsets.single, color: const Color(0xff8d4935));
+    final inside = Side(width: 16, align: Side.alignInside, offset: sideOffsets.single, color: DemoColors.green);
     Point at(double x, double y, Side side, {Corner? corner}) => point(
       Offset(bounds.left + x * bounds.width, bounds.top + y * bounds.height),
       border: border,
@@ -54,7 +56,7 @@ class GemDecoration extends Decoration {
     this.rimWidth = 12,
     this.facetWidth = 9,
     super.border = const Border(corners: RoundedCorner(radius: 12)),
-    super.background = const Background(color: Color(0xffece7fa), shapeBase: ShapeBase.outerBorder),
+    super.background = const Background(color: DemoColors.blueTint, shapeBase: ShapeBase.outerBorder),
   });
 
   @override
@@ -63,15 +65,10 @@ class GemDecoration extends Decoration {
       width: rimWidth,
       align: Side.alignOutside,
       offset: sideOffsets.single,
-      color: const Color(0xff8c80bd),
+      color: const Color(0xB8355CDE),
     );
-    final facet = Side(
-      width: facetWidth,
-      align: Side.alignInside,
-      offset: sideOffsets.single,
-      color: const Color(0xff554878),
-    );
-    final table = Side(width: 10, align: Side.alignCenter, offset: sideOffsets.single, color: const Color(0xffb4a6d9));
+    final facet = Side(width: facetWidth, align: Side.alignInside, offset: sideOffsets.single, color: DemoColors.blue);
+    final table = Side(width: 10, align: Side.alignCenter, offset: sideOffsets.single, color: const Color(0x52355CDE));
     final left = bounds.topLeft + Offset(0, bounds.height * .28);
     final right = bounds.topRight + Offset(0, bounds.height * .28);
     final tip = bounds.bottomCenter;

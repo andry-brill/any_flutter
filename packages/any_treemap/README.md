@@ -4,7 +4,7 @@
 
 Explore a hierarchy as nested rectangles in Flutter. Choose among eight layouts, drill into a category, and customize tiles, labels, legends and tooltips independently.
 
-![Monthly spending by category, with group totals and each category’s share of $4,020](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_treemap/screenshots/overview.png)
+![Monthly spending of $4,020 with group totals, percentages and smaller categories combined as Other](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_treemap/screenshots/overview.png)
 
 **Related packages** · [any_sparklines](https://pub.dev/packages/any_sparklines) · [any_compact_format](https://pub.dev/packages/any_compact_format) · [any_layout](https://github.com/andry-brill/any_flutter/tree/main/packages/any_layout) · [Full collection](https://github.com/andry-brill/any_flutter)
 
@@ -76,14 +76,16 @@ When the source changes, prepare the new root once and pass the resulting `data`
 
 Explore three focused demos: **Spending** for grouping, drill-down, labels and selection, **Sales** for
 hierarchy, growth colors and updates, and **Storage** for layout strategies,
-small items and chart sizing. A fourth **Screenshot** demo restores the original
-blue/pink composition with paired opacity legends. Appearance settings are shared; optional Checks
+small items and chart sizing. A fourth **Screenshot** demo shows blue and green tiles
+with paired opacity legends. Appearance settings are shared; optional Checks
 apply data states, RTL, larger text and reduced motion to any demo.
 
 Copy compact links such as `?demo=sales&period=1`. Browser Back/Forward restores
 completed edits. Old preset links open Spending with a retirement notice.
 See the [example guide and grouped feature tree](https://github.com/andry-brill/any_flutter/blob/main/packages/any_treemap/example/README.md) for live
 controls, reference-only features, source files and screenshot tests.
+
+![Revenue by product in North America with a growth scale, and a storage chart grouping small files as Other](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_treemap/screenshots/overview_2.png)
 
 From the repository root, run the [example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_treemap/example/lib/main.dart) with the following commands.
 

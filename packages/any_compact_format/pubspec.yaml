@@ -14,8 +14,12 @@ topics:
   - localization
 
 screenshots:
-  - description: Compact numbers, scientific notation and measurement conversions alongside their inputs
+  - description: The number 1 234 567 shortened to 1.23M
+    path: screenshots/screenshot.png
+  - description: Compact numbers, tiny decimals, large integers, scientific and engineering notation, and SI prefixes
     path: screenshots/overview.png
+  - description: Sign and precision, rounding, Ukrainian localization, binary file sizes, area and mass conversions
+    path: screenshots/overview_2.png
 
 resolution: workspace
 

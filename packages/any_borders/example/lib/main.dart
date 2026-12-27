@@ -16,7 +16,7 @@ import 'repeated_borders.dart';
 
 List<Widget> examples() {
   const stepsBorder = LinearGradient(colors: [greenD, greenL, greenD]);
-  const stepsBackground = Background(gradient: LinearGradient(colors: [blueD, blueClear, blueD]));
+  const stepsBackground = Background(gradient: LinearGradient(colors: [blueSoft, blueClear, blueSoft]));
   const stepsBreaks = [
     BoxBreak.vertical(
       ends: ZigZagSideEnd(trim: 10),
@@ -257,8 +257,8 @@ List<Widget> examples() {
             vertical: WaveProfile(count: 3, depth: 3, startClearance: 16, endClearance: 16),
           ),
         ),
-        background: Background(color: Color(0xFFFFFFFF)),
-        shadows: [Shadow(color: Color(0x553C716B), blurRadius: 4, offset: Offset(0, 3))],
+        background: Background(color: DemoColors.background),
+        shadows: [Shadow(color: Color(0x6626754F), blurRadius: 5, offset: Offset(0, 4))],
       ),
       end: BoxDecoration(
         border: BoxBorder(
@@ -269,8 +269,8 @@ List<Widget> examples() {
             vertical: WaveProfile(count: 3, depth: 5, startClearance: 16, endClearance: 16),
           ),
         ),
-        background: Background(color: Color(0xFFFFFFFF)),
-        shadows: [Shadow(color: Color(0x553C716B), blurRadius: 10, offset: Offset(8, 8))],
+        background: Background(color: DemoColors.background),
+        shadows: [Shadow(color: Color(0x6626754F), blurRadius: 10, offset: Offset(8, 8))],
       ),
     ),
     // Replace the plain normal-shadow sample; keep the other shadow styles.
@@ -631,14 +631,16 @@ class CrownDecoration extends Decoration {
   }
 }
 
-const greenL = Color(0xFF85AEA8);
-const greenD = Color(0xFF2E685F);
-const blueL = Color(0xFFC1F1FD);
-const blueD = Color(0xFF57B7CF);
-const blueClear = Color(0x0057B7CF);
+// Green at 50% over white, precomposited where a side overlaps its matching fill.
+const greenL = Color(0xFF93BAA7);
+const greenD = DemoColors.green;
+const blueL = Color(0xB8355CDE);
+const blueD = DemoColors.blue;
+const blueSoft = Color(0x80355CDE);
+const blueClear = Color(0x00355CDE);
 
-const alpha33 = Color(0xAA57B7CF);
-const alpha99 = Color(0x882E685F);
+const alpha33 = Color(0xAA355CDE);
+const alpha99 = Color(0x8826754F);
 
 const marbleBlue = const DecorationImage(
   image: AssetImage('images/marble-blue.jpg'),
@@ -660,8 +662,8 @@ const rowLimit = 4;
 const duration = ExampleAnimationRow.duration;
 const curve = ExampleAnimationRow.curve;
 
-const titleStyle = TextStyle(color: DemoColors.ink, fontWeight: FontWeight.w500);
-const headerStyle = TextStyle(color: DemoColors.ink, fontSize: 24, fontWeight: FontWeight.w600);
+const titleStyle = TextStyle(color: DemoColors.text, fontWeight: FontWeight.w500);
+const headerStyle = TextStyle(color: DemoColors.text, fontSize: 24, fontWeight: FontWeight.w600);
 
 class H extends StatelessWidget {
   final String title;
@@ -683,15 +685,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Any Borders examples',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: DemoColors.blue,
-          primary: DemoColors.blue,
-          onSurface: DemoColors.ink,
-        ),
-        useMaterial3: true,
-        scaffoldBackgroundColor: DemoColors.background,
-      ),
+      theme: ThemeData(colorScheme: DemoColors.scheme, useMaterial3: true, scaffoldBackgroundColor: DemoColors.canvas),
       home: const _ExamplePage(),
     );
   }
@@ -856,7 +850,7 @@ class _EState extends State<E> {
               decoration: decoration,
               // The circle can overflow these layout bounds without stretching.
               foregroundDecoration: widget.showLayoutBounds
-                  ? flutter.BoxDecoration(border: flutter.Border.all(color: Colors.black38))
+                  ? flutter.BoxDecoration(border: flutter.Border.all(color: DemoColors.gray.withValues(alpha: .32)))
                   : null,
               child: Center(child: Text(widget.title, style: titleStyle)),
             ),

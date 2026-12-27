@@ -14,8 +14,12 @@ topics:
   - algorithm
 
 screenshots:
-  - description: Shrinkable Flex rows in a console with abbreviated labels and icons above a grid with shared borders
+  - description: Five numbered areas spanning the rows and columns of a terminal grid
+    path: screenshots/screenshot.png
+  - description: Terminal Flex rows shorten the same actions with middle ellipsis or compact labels and icons
     path: screenshots/overview.png
+  - description: A terminal grid with shared edges and wrapped actions before and after expanding four hidden items
+    path: screenshots/overview_2.png
 
 resolution: workspace
 

@@ -4,19 +4,9 @@ import 'package:flutter/painting.dart';
 import '../demo_palette.dart';
 import 'settings.dart';
 
-const categoryColors = [
-  DemoColors.blue,
-  DemoColors.teal,
-  DemoColors.purple,
-  DemoColors.orange,
-  Color(0xFF4D83C4),
-  Color(0xFFB75B85),
-  Color(0xFF477C79),
-  Color(0xFF8C73B8),
-  Color(0xFFC37859),
-  Color(0xFF6E8A48),
-  Color(0xFF6374A7),
-  Color(0xFFA76D8F),
+final categoryColors = [
+  for (final opacity in [.32, .16, .44, .24])
+    for (final color in [DemoColors.blue, DemoColors.green, DemoColors.gray]) DemoColors.tint(color, opacity),
 ];
 
 /// Deterministic demo datasets. Keys survive period changes.
@@ -27,9 +17,9 @@ TreemapNode<String> demoSource(Demo demo, {int period = 0}) => switch (demo) {
   Demo.screenshot => screenshotSource(),
 };
 
-const screenshotColors = [Color(0xFF2962FF), Color(0xFFE6008D)];
+const screenshotColors = [DemoColors.blue, DemoColors.green];
 
-/// The original blue/pink opacity fixture, with real ancestors for breadcrumbs.
+/// Blue and green opacity scales, with real ancestors for breadcrumbs.
 TreemapNode<String> screenshotSource() => TreemapNode(
   key: 'screenshot-root',
   label: 'Level 1',
@@ -39,7 +29,7 @@ TreemapNode<String> screenshotSource() => TreemapNode(
       label: 'Level 2',
       color: const Color(0x00000000),
       children: [
-        for (final (group, name) in ['Blue', 'Pink'].indexed)
+        for (final (group, name) in ['Blue', 'Green'].indexed)
           TreemapNode(
             key: 'screenshot-${name.toLowerCase()}',
             label: name,
@@ -92,7 +82,7 @@ TreemapNode<String> spendingSource() {
               key: '${name.toLowerCase()}-$j',
               label: label,
               weight: amount.toDouble(),
-              color: Color.lerp(categoryColors[i], const Color(0xFFFFFFFF), j * .2),
+              color: Color.lerp(categoryColors[i], DemoColors.background, j * .2),
             ),
         ],
       ),

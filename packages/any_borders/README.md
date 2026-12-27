@@ -4,7 +4,7 @@
 
 Draw borders that follow the shape of your Flutter widgets. Style each side and corner independently, curve or interrupt an edge, and layer fills, shadows and clipping.
 
-![Mixed corners, gradients, shadows, dashed curves and three custom shapes](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_borders/screenshots/overview.png)
+![Six borders showing side alignment, mixed corners, layers, gradients, image fills and shadows](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_borders/screenshots/overview.png)
 
 **Related packages** · [any_layout](https://github.com/andry-brill/any_flutter/tree/main/packages/any_layout) · [any_sparklines](https://pub.dev/packages/any_sparklines) · [Full collection](https://github.com/andry-brill/any_flutter)
 
@@ -59,6 +59,8 @@ with `as borders` and use `borders.BoxDecoration` alongside Flutter's
 ## Example
 
 Compare rounded, beveled and dashed outlines. Tap the examples to see their transitions.
+
+![Arcs, waves, gradient dashes, custom ends and markers, notched corners and a crown changing shape](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_borders/screenshots/overview_2.png)
 
 From the repository root, run the [example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_borders/example/lib/main.dart) with the following commands.
 

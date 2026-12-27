@@ -8,13 +8,13 @@ List<ExampleChart> pieCharts() {
       initialCharts: [
         PieData(
           pies: [DataPoint(x: 72.0, y: pi / 4.0, dy: pi / 2.0)],
-          thickness: ThicknessData(size: Px(18), color: Colors.blue),
+          thickness: ThicknessData(size: Px(18), color: DemoColors.blue),
         ),
       ],
       toggleCharts: [
         PieData(
           pies: [DataPoint(x: 72.0, y: 0, dy: pi / 4.0)],
-          thickness: ThicknessData(size: Px(30), color: Colors.deepOrange),
+          thickness: ThicknessData(size: Px(30), color: DemoColors.green),
         ),
       ],
     ),
@@ -25,14 +25,14 @@ List<ExampleChart> pieCharts() {
         PieData(
           layout: const RelativeLayout.full(),
           pies: [DataPoint(x: 72.0, y: pi / 4.0, dy: pi / 2.0)],
-          thickness: ThicknessData(size: Px(30), color: Colors.blue),
+          thickness: ThicknessData(size: Px(30), color: DemoColors.blue),
         ),
       ],
       toggleCharts: [
         PieData(
           layout: const RelativeLayout.full(),
           pies: [DataPoint(x: 75.0, y: 0, dy: pi / 4.0)],
-          thickness: ThicknessData(size: Px(30), color: Colors.deepOrange),
+          thickness: ThicknessData(size: Px(30), color: DemoColors.green),
         ),
       ],
     ),
@@ -43,14 +43,14 @@ List<ExampleChart> pieCharts() {
         PieData(
           layout: const RelativeLayout.signed(),
           pies: [DataPoint(x: 1.0, y: pi / 4.0, dy: pi / 2.0)],
-          thickness: ThicknessData(size: Dx(0.2), color: Colors.blue),
+          thickness: ThicknessData(size: Dx(0.2), color: DemoColors.blue),
         ),
       ],
       toggleCharts: [
         PieData(
           layout: const RelativeLayout.signed(),
           pies: [DataPoint(x: 1.0, y: 0, dy: pi / 4.0)],
-          thickness: ThicknessData(size: Dx(0.2), color: Colors.deepOrange),
+          thickness: ThicknessData(size: Dx(0.2), color: DemoColors.green),
         ),
       ],
     ),
@@ -65,8 +65,8 @@ List<ExampleChart> pieCharts() {
             DataPoint(x: 100.0, y: 2 * pi / 3.0, dy: pi / 3.0),
           ],
           borderRadius: Px(8.0),
-          pointStyle: CircleDataPointStyle(radius: Px(4), color: Colors.white),
-          thickness: ThicknessData(size: Px(30), color: Colors.blue),
+          pointStyle: CircleDataPointStyle(radius: Px(4), color: DemoColors.background),
+          thickness: ThicknessData(size: Px(30), color: DemoColors.blue),
         ),
         PieData(
           layout: const RelativeLayout(minX: -gridWidth, maxX: gridWidth, minY: -gridHeight, maxY: gridHeight),
@@ -75,7 +75,7 @@ List<ExampleChart> pieCharts() {
             DataPoint(x: 50.0, y: 1.5 * pi / 3.0, dy: pi / 3.0),
           ],
           borderRadius: Px(5.0),
-          thickness: ThicknessData(size: Px(10), color: Colors.pink),
+          thickness: ThicknessData(size: Px(10), color: DemoColors.gray),
         ),
       ],
       toggleCharts: [
@@ -87,8 +87,8 @@ List<ExampleChart> pieCharts() {
             DataPoint(x: 100.0, y: 4 * pi / 3.0, dy: pi / 3.0),
           ],
           borderRadius: Px(8.0),
-          pointStyle: CircleDataPointStyle(radius: Px(4), color: Colors.white),
-          thickness: ThicknessData(size: Px(30), color: Colors.blue),
+          pointStyle: CircleDataPointStyle(radius: Px(4), color: DemoColors.background),
+          thickness: ThicknessData(size: Px(30), color: DemoColors.blue),
         ),
         PieData(
           layout: const RelativeLayout(minX: -gridWidth, maxX: gridWidth, minY: -gridHeight, maxY: gridHeight),
@@ -97,7 +97,7 @@ List<ExampleChart> pieCharts() {
             DataPoint(x: 50.0, y: pi + pi / 6.0, dy: pi - pi / 3.0),
           ],
           borderRadius: Px(5.0),
-          thickness: ThicknessData(size: Px(10), color: Colors.pink),
+          thickness: ThicknessData(size: Px(10), color: DemoColors.gray),
         ),
       ],
     ),
@@ -116,7 +116,7 @@ List<ExampleChart> pieCharts() {
                 IThicknessOverride: ThicknessOverride(
                   size: Px(30),
                   align: ThicknessData.alignOutside,
-                  color: Colors.blue.shade600,
+                  color: DemoColors.blue,
                 ),
               },
             ),
@@ -128,14 +128,18 @@ List<ExampleChart> pieCharts() {
                 IThicknessOverride: ThicknessOverride(
                   size: Px(40),
                   align: ThicknessData.alignOutside,
-                  color: Colors.blue.shade900,
+                  color: DemoColors.darkBlue,
                 ),
               },
             ),
           ],
           borderRadius: Px(4.0),
           padAngle: pi / 90,
-          thickness: ThicknessData(size: Px(20), color: Colors.blue.shade300, align: ThicknessData.alignOutside),
+          thickness: ThicknessData(
+            size: Px(20),
+            color: DemoColors.tint(DemoColors.blue, .32),
+            align: ThicknessData.alignOutside,
+          ),
         ),
       ],
       toggleCharts: [
@@ -151,7 +155,7 @@ List<ExampleChart> pieCharts() {
                 IThicknessOverride: ThicknessOverride(
                   size: Px(30),
                   align: ThicknessData.alignOutside,
-                  color: Colors.blue.shade600,
+                  color: DemoColors.blue,
                 ),
               },
             ),
@@ -163,14 +167,18 @@ List<ExampleChart> pieCharts() {
                 IThicknessOverride: ThicknessOverride(
                   size: Px(40),
                   align: ThicknessData.alignOutside,
-                  color: Colors.blue.shade900,
+                  color: DemoColors.darkBlue,
                 ),
               },
             ),
           ],
           borderRadius: Px(4.0),
           padAngle: pi / 90,
-          thickness: ThicknessData(size: Px(20), color: Colors.blue.shade300, align: ThicknessData.alignOutside),
+          thickness: ThicknessData(
+            size: Px(20),
+            color: DemoColors.tint(DemoColors.blue, .32),
+            align: ThicknessData.alignOutside,
+          ),
         ),
       ],
     ),

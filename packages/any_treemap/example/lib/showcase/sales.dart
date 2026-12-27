@@ -3,13 +3,20 @@ import 'dart:math' as math;
 import 'package:any_treemap/any_treemap.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../demo_palette.dart';
 import '../recipes/material.dart';
 import '../recipes/cupertino.dart';
 import 'chart_parts.dart';
 import 'data.dart';
 import 'settings.dart';
 
-const growthColors = [Color(0xFFB44751), Color(0xFFDCA49D), Color(0xFFE8EAE5), Color(0xFF8BC3AC), Color(0xFF217D68)];
+final growthColors = [
+  DemoColors.blue,
+  DemoColors.tint(DemoColors.blue, .32),
+  DemoColors.tint(DemoColors.gray, .06),
+  DemoColors.tint(DemoColors.green, .32),
+  DemoColors.green,
+];
 
 TreemapColorScale salesScale(TreemapData<String> data, TreemapController<String> controller, SalesOptions o) {
   final fixed = o.domain == GrowthDomain.fixed;
@@ -68,6 +75,7 @@ Widget salesChart(
   Appearance a,
   SalesOptions options, {
   Key? chartKey,
+  TreemapSizing sizing = const TreemapSizing.viewport(height: 420),
 }) => ListenableBuilder(
   listenable: controller,
   builder: (context, _) {
@@ -91,6 +99,7 @@ Widget salesChart(
     );
     return demoChart(
       key: chartKey,
+      sizing: sizing,
       data: data,
       controller: controller,
       appearance: a,

@@ -72,6 +72,31 @@ void main() {
     }
   });
 
+  testWidgets('compact spending cards combine small items without dropping their values', (tester) async {
+    await tester.binding.setSurfaceSize(const Size.square(736));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: spendingBreakdown(
+            groupBuilder: (name, amount, chart) => Padding(
+              key: ValueKey('$name $amount'),
+              padding: const EdgeInsets.fromLTRB(16, 54, 16, 16),
+              child: chart,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    for (final (group, share) in [(r'Everyday $565', r'$245 · 6.1%'), (r'Lifestyle $460', r'$200 · 5.0%')]) {
+      final card = find.byKey(ValueKey(group));
+      expect(find.descendant(of: card, matching: find.text('Other')), findsOneWidget);
+      expect(find.descendant(of: card, matching: find.text(share)), findsOneWidget);
+    }
+  });
+
   for (final demo in Demo.values) {
     testWidgets('${demo.name} animation toggles without resetting navigation', (tester) async {
       final store = ShowcaseStore()..update(ShowcaseSettings(demo: demo));
@@ -190,7 +215,7 @@ void main() {
       expect(node.bounds.height, greaterThanOrEqualTo(48));
       expect(node.aggregateMembers.length, greaterThan(1));
     }
-    for (final group in ['blue', 'pink']) {
+    for (final group in ['blue', 'green']) {
       final first = painter.appearances[TreemapKey.source('screenshot-$group-item-0')]!;
       final second = painter.appearances[TreemapKey.source('screenshot-$group-item-1')]!;
       expect(first.opacity, 1);
@@ -216,7 +241,7 @@ void main() {
       cardKey: const ValueKey('screenshot-narrow'),
     );
     final narrow = tilesOf(tester);
-    for (final group in ['blue', 'pink']) {
+    for (final group in ['blue', 'green']) {
       expect(
         narrow.snapshot.visibleNodes.where((node) => node.parentKey?.sourceKey == 'screenshot-$group').length,
         greaterThan(1),

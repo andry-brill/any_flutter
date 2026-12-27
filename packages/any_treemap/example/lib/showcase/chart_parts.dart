@@ -1,12 +1,16 @@
 import 'package:any_treemap/any_treemap.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../demo_palette.dart';
 import '../recipes/cupertino.dart';
 import '../recipes/material.dart';
 import 'data.dart';
 import 'settings.dart';
 
-TreemapColorScale categoryScale() => TreemapColorScale.exact(const {}, fallback: const Color(0xFF8392B7));
+Color tileTextColor(Color color) =>
+    color.computeLuminance() >= .37 ? DemoColors.text : treemapContrastingTextColor(color);
+
+TreemapColorScale categoryScale() => TreemapColorScale.exact(const {}, fallback: DemoColors.gray);
 
 TreemapBreadcrumbs<String> breadcrumbs(Appearance a) => TreemapBreadcrumbs(
   config: TreemapBreadcrumbsConfig(
@@ -61,20 +65,21 @@ TreemapChart<String> demoChart({
           details.headerBounds != null ||
           (presentation.displayedSnapshot?.visibleNodes.any((node) => node.parentKey == details.key) ?? false);
       if (!expanded) return null;
+      // Keep group fills distinct from the category colors, which start at 16%.
       final dark = Theme.of(context).brightness == Brightness.dark;
       return TreemapAppearance(
         color: dark
-            ? (details.depth.isOdd ? const Color(0xFF272D3B) : const Color(0xFF353D4D))
-            : (details.depth.isOdd ? const Color(0xFFE7EAF2) : const Color(0xFFF3F5FA)),
+            ? (details.depth.isOdd ? DemoColors.darkGray : DemoColors.gray)
+            : (details.depth.isOdd ? DemoColors.tint(DemoColors.gray, .08) : DemoColors.canvas),
         border: states.isEmpty
-            ? BorderSide(width: 1, color: dark ? const Color(0xFF4B566A) : const Color(0xFFCCD2E0))
+            ? BorderSide(width: 1, color: dark ? DemoColors.gray : DemoColors.tint(DemoColors.gray, .32))
             : BorderSide.none,
       );
     },
     style: TreemapStyle(
       tileAppearance: TreemapAppearance(borderRadius: BorderRadius.circular(a.radius)),
-      selectedAppearance: const TreemapAppearance(border: BorderSide(color: Color(0xFFFFD36B), width: 3)),
-      focusedAppearance: const TreemapAppearance(border: BorderSide(color: Color(0xFFFFFFFF), width: 2)),
+      selectedAppearance: const TreemapAppearance(border: BorderSide(color: DemoColors.blue, width: 3)),
+      focusedAppearance: const TreemapAppearance(border: BorderSide(color: DemoColors.darkGray, width: 2)),
     ),
   );
   Widget label(
@@ -91,7 +96,7 @@ TreemapChart<String> demoChart({
           resolvedScale: TreemapPresentationScope.of<String>(context).resolveColorScale(scale),
         )
         .color!;
-    final foreground = treemapContrastingTextColor(color);
+    final foreground = tileTextColor(color);
     final titleStyle = TextStyle(
       inherit: false,
       fontFamily: 'Inter',

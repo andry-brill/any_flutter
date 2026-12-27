@@ -4,7 +4,7 @@
 
 Compute Flexbox, Grid and Wrap geometry in pure Dart. Supply content measurements from your renderer and get the size and position of each box, including fractional tracks and gaps.
 
-![Shrinkable Flex rows in a console with abbreviated labels and icons above a grid with shared borders](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_layout_engine/screenshots/overview.png)
+![Terminal Flex rows shorten the same actions with middle ellipsis or compact labels and icons](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_layout_engine/screenshots/overview.png)
 
 **Related packages** · [any_layout](https://github.com/andry-brill/any_flutter/tree/main/packages/any_layout) · [any_text](https://github.com/andry-brill/any_flutter/tree/main/packages/any_text) · [Full collection](https://github.com/andry-brill/any_flutter)
 
@@ -75,6 +75,10 @@ The [console example](https://github.com/andry-brill/any_flutter/blob/main/packa
 Both Flex rows leave at least one column between actions. Each button reports the width of the label that fits. Any remaining columns go to the spacer between the first two actions. **Share** and the menu stay fixed.
 
 The first row shortens **Save all selected photos** and then **Add to album** with middle ellipses. The second tries **Save** and **Add**, then **↓** and **+**. The grid rounds shared edges to whole columns so the borders meet even when the tracks are fractional.
+
+The second image pairs the console grid with a Wrap layout computed from the same engine. The `+4` action represents four hidden items.
+
+![A terminal grid with shared edges and wrapped actions before and after expanding four hidden items](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_layout_engine/screenshots/overview_2.png)
 
 The repository shares a Pub workspace with Flutter apps. Set it up once at the root, then run the
 console example with Dart. Pass a width from 21 to 240 columns or use the default. Enabling

@@ -23,6 +23,16 @@ void main() {
     expect(label(), 'Go');
   });
 
+  testWidgets('the file row preserves its full description at narrow widths', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Center(child: SizedBox(width: 168, child: travelFileRow)),
+      ),
+    );
+    expect(find.bySemanticsLabel('/Documents/Travel/Summer vacation.pdf, 1 200 MB'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('controls resize, scale and reverse the live samples', (tester) async {
     await tester.pumpWidget(const TextExample());
     final sample = find.byKey(const ValueKey('sample-0'));

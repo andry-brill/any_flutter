@@ -19,7 +19,7 @@ String renderConsole({int? columns}) {
     for (final width in columns == null ? [wide, 26, minColumns] : [columns]) _toolbar(width, compacts: true),
     '',
     'Named grid areas',
-    ..._grid(columns ?? wide),
+    ...renderGrid(columns ?? wide),
   ].join('\n');
 }
 
@@ -82,7 +82,7 @@ String _toolbar(int columns, {required bool compacts}) {
   return line.toString();
 }
 
-List<String> _grid(int columns) {
+List<String> renderGrid(int columns, {bool numbered = false}) {
   const areas = ['Housing Housing Travel', 'Groceries Transport Travel', 'Groceries Savings Savings'];
   final names = areas.expand((line) => line.split(' ')).toSet().toList();
   final tree = LayoutTree();
@@ -113,12 +113,11 @@ List<String> _grid(int columns) {
     for (var y = top + 1; y < bottom; y++) {
       lines[y][left] = lines[y][right] = '│';
     }
-    final text = _middle(names[cell.index], right - left - 1);
+    final text = numbered ? '${cell.index + 1}' : _middle(names[cell.index], right - left - 1);
     lines[(top + bottom) ~/ 2].setAll((left + right + 1 - text.length) ~/ 2, text.split(''));
   }
 
   // Connect neighboring border cells at each corner or junction.
-  const strokes = ' ╴╵┘╶─└┴╷┐│┤┌┬├┼';
   bool border(int x, int y) =>
       x >= 0 && x < columns && y >= 0 && y <= height && strokes.contains(lines[y][x]) && lines[y][x] != ' ';
   for (var y = 0; y <= height; y++) {
@@ -134,3 +133,6 @@ List<String> _grid(int columns) {
   }
   return [for (final line in lines) line.join()];
 }
+
+// Each index is a bit mask for connections to the left, above, right and below.
+const strokes = ' ╴╵┘╶─└┴╷┐│┤┌┬├┼';

@@ -1,8 +1,29 @@
 import 'package:test/test.dart';
 
 import '../example/console.dart';
+import '../tool/screenshots.dart';
 
 void main() {
+  test('the Wrap illustration counts only hidden labels and shows all labels when expanded', () {
+    expect(wrapRows(expanded: false), ['[Home] [Food] [Travel] [Health] [+4]']);
+    expect(wrapRows(expanded: true), [
+      '[Home] [Food] [Travel] [Health] [Savings]',
+      '[Projects] [Bills] [Rent] [Collapse]',
+    ]);
+  });
+
+  test('the thumbnail centers each number between shared grid edges', () {
+    expect(terminalScreenshots()['screenshot']!.single.$2, [
+      '┌───────────┬───┐',
+      '│     1     │   │',
+      '├───┬───────┤ 2 │',
+      '│   │   4   │   │',
+      '│ 3 ├───────┴───┤',
+      '│   │     5     │',
+      '└───┴───────────┘',
+    ]);
+  });
+
   test('default console output shows the two shrinking policies and all five grid areas', () {
     expect(renderConsole(), '''
 Shrinkable Flex with middle ellipsis

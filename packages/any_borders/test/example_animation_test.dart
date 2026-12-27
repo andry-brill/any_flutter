@@ -167,7 +167,7 @@ void main() {
     expect(box.breaks.single.ends, isA<NotchedSideEnd>());
     expect(
       box.breaks.single.marker,
-      const SlashMarker(count: 3, overhang: 5, width: 2.5, fill: Side(color: Color(0xffbb4624))),
+      const SlashMarker(count: 3, overhang: 5, width: 2.5, fill: Side(color: example.greenD)),
     );
     expect(contour().count, 4);
     expect(contour().regions(backgroundMerge: false).overlays, hasLength(2));

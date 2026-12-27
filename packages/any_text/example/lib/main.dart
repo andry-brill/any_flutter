@@ -5,11 +5,54 @@ import 'demo_palette.dart';
 
 void main() => runApp(const TextExample());
 
-const _ink = DemoColors.ink;
+const _ink = DemoColors.text;
 const _accent = DemoColors.blue;
-const _muted = DemoColors.secondary;
-const _paper = DemoColors.background;
+const _muted = DemoColors.gray;
+final _paper = DemoColors.canvas;
 const _highlight = TextStyle(fontWeight: FontWeight.bold, color: _accent);
+
+// Keep the size visible as the path shortens, then compact the size and filename.
+const _fileName = TextSpan(text: 'Summer vacation');
+const _file = TextSpan(
+  children: [
+    _fileName,
+    TextSpan(
+      text: '.pdf',
+      style: TextStyle(color: _muted),
+    ),
+  ],
+);
+const _folder = TextSpan(
+  children: [
+    TextSpan(
+      text: 'Travel/',
+      style: TextStyle(color: _muted),
+    ),
+    _file,
+  ],
+);
+const _path = TextSpan(
+  children: [
+    TextSpan(
+      text: '/Documents/',
+      style: TextStyle(color: _muted),
+    ),
+    _folder,
+  ],
+);
+const _size = text.TextContent.plain('1 200 MB', style: _highlight);
+const _shortSize = text.TextContent.plain('1.2 GB', style: _highlight);
+const travelFileRow = text.Text(
+  text.TextContent.stretched(text.TextContent.rich(_path), _size),
+  compacts: [
+    text.TextContent.stretched(text.TextContent.rich(_folder), _size),
+    text.TextContent.stretched(text.TextContent.rich(_file), _size),
+    text.TextContent.stretched(text.TextContent.rich(_file), _shortSize),
+    text.TextContent.stretched(text.TextContent.rich(_fileName), _shortSize),
+  ],
+  ellipsis: text.TextEllipsis.middle,
+  semanticsLabel: '/Documents/Travel/Summer vacation.pdf, 1 200 MB',
+);
 
 class _HighlightUppercase extends text.TextModifier {
   const _HighlightUppercase() : super(priority: text.ModifierPriority.styling);
@@ -25,12 +68,14 @@ class _HighlightUppercase extends text.TextModifier {
 class TextExample extends StatelessWidget {
   const TextExample({super.key});
 
+  static const examples = _SpecimenState.examples;
+
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: 'any_text · Type specimen',
     debugShowCheckedModeBanner: false,
     theme: ThemeData(
-      colorScheme: ColorScheme.fromSeed(seedColor: _accent, primary: _accent, onSurface: _ink),
+      colorScheme: DemoColors.scheme,
       scaffoldBackgroundColor: _paper,
       sliderTheme: const SliderThemeData(trackHeight: 4),
     ),
@@ -68,6 +113,7 @@ class _SpecimenState extends State<_Specimen> {
         ],
       ),
     ),
+    ('Adaptive file row', travelFileRow),
     (
       'Stretched pair',
       text.Text(
@@ -166,7 +212,7 @@ class _SpecimenState extends State<_Specimen> {
                         if (uppercase) const text.UppercaseModifier(),
                         if (padded) const text.PadModifier(minCharacters: 4, character: '·'),
                       ],
-                      style: const TextStyle(backgroundColor: DemoColors.sky),
+                      style: const TextStyle(backgroundColor: DemoColors.blueTint),
                     ),
                   ),
                 ];
@@ -234,7 +280,7 @@ class _SpecimenState extends State<_Specimen> {
                           final (title, sample) = samples[i];
                           return DecoratedBox(
                             decoration: BoxDecoration(
-                              color: DemoColors.surface,
+                              color: DemoColors.background,
                               borderRadius: BorderRadius.circular(14),
                             ),
                             child: Padding(
@@ -269,8 +315,8 @@ class _SpecimenState extends State<_Specimen> {
                                     width: width,
                                     child: DecoratedBox(
                                       decoration: const BoxDecoration(
-                                        color: Color(0xffeff4ff),
-                                        border: Border.symmetric(vertical: BorderSide(color: DemoColors.sky)),
+                                        color: DemoColors.blueTint,
+                                        border: Border.symmetric(vertical: BorderSide(color: DemoColors.blueTint)),
                                       ),
                                       child: Padding(
                                         padding: const EdgeInsets.symmetric(vertical: 10),

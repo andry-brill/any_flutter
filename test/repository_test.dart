@@ -4,6 +4,7 @@ import 'package:pub_semver/pub_semver.dart';
 import 'package:test/test.dart';
 
 import '../tool/check.dart' show PackageCheck, changedFiles, packageChecks, withPackageSources;
+import '../tool/screenshots.dart' show installScreenshots;
 import '../tool/src/links.dart';
 import '../tool/src/metadata.dart';
 import '../tool/src/repository.dart';
@@ -257,6 +258,60 @@ void main() {
     expect(() => check('## 1.0.0\n\n## 1.0.0'), throwsStateError);
   });
 
+  test('screenshots have a thumbnail first, two overviews and distinct captions', () {
+    final images = [
+      for (final file in screenshotFiles) {'path': 'screenshots/$file', 'description': 'An example of $file'},
+    ];
+    checkScreenshots(images, 'pkg');
+    for (final invalid in [
+      null,
+      images.skip(1).toList(),
+      images.reversed.toList(),
+      [...images, images.last],
+      [images.first, images[1], images[1]],
+      for (final caption in [null, ' ', 'x' * 161, images.first['description']])
+        [
+          images.first,
+          images[1],
+          {...images.last, 'description': caption},
+        ],
+    ]) {
+      expect(() => checkScreenshots(invalid, 'pkg'), throwsStateError);
+    }
+  });
+
+  test('an incomplete, invalid or oversized capture preserves the previous images', () {
+    final temp = Directory.systemTemp.createTempSync('screenshots-');
+    addTearDown(() => temp.deleteSync(recursive: true));
+    final output = Directory('${temp.path}/output')..createSync();
+    final destination = Directory('${temp.path}/screenshots')..createSync();
+    for (final file in screenshotFiles) {
+      File('${destination.path}/$file').writeAsStringSync('previous');
+      File('packages/any_layout/screenshots/$file').copySync('${output.path}/$file');
+    }
+    final last = File('${output.path}/overview_2.png');
+    void checkFailure() {
+      expect(() => installScreenshots(output, destination), throwsStateError);
+      for (final file in screenshotFiles) {
+        expect(File('${destination.path}/$file').readAsStringSync(), 'previous');
+      }
+    }
+
+    last.deleteSync();
+    checkFailure();
+    last.writeAsStringSync('invalid');
+    checkFailure();
+    last.openSync(mode: FileMode.write)
+      ..truncateSync(4 * 1024 * 1024)
+      ..closeSync();
+    checkFailure();
+    File('packages/any_layout/screenshots/overview_2.png').copySync(last.path);
+    installScreenshots(output, destination);
+    for (final file in screenshotFiles) {
+      checkPng(File('${destination.path}/$file'));
+    }
+  });
+
   test('archive checks require licenses and samples and reject development files', () {
     const directory = 'packages/any_layout_engine';
     const contents = '''
@@ -273,7 +328,9 @@ void main() {
 ├── lib
 │   └── any_layout_engine.dart
 └── screenshots
-    └── overview.png
+    ├── screenshot.png
+    ├── overview.png
+    └── overview_2.png
 ''';
     inspectArchive(directory, contents);
     expect(archiveEntries('├── example\n│   └── main.dart (1 KB)\n'), contains('example/main.dart'));
@@ -287,7 +344,7 @@ void main() {
       'THIRD_PARTY_LICENSE_ROBOTO_MONO',
       'main.dart',
       'console.dart',
-      'overview.png',
+      ...screenshotFiles,
     ]) {
       expect(() => inspectArchive(directory, contents.replaceFirst(file, '')), throwsStateError);
     }

@@ -15,14 +15,7 @@ class LayoutExample extends StatelessWidget {
   Widget build(BuildContext context) => MaterialApp(
     debugShowCheckedModeBanner: false,
     title: 'Account overview',
-    theme: ThemeData(
-      scaffoldBackgroundColor: DemoColors.background,
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: DemoColors.blue,
-        primary: DemoColors.blue,
-        onSurface: DemoColors.ink,
-      ),
-    ),
+    theme: ThemeData(scaffoldBackgroundColor: DemoColors.canvas, colorScheme: DemoColors.scheme),
     home: const _Preview(),
   );
 }
@@ -102,26 +95,11 @@ class _PreviewState extends State<_Preview> {
                     },
                   ),
                   Text('Drag to change priority', style: theme.textTheme.titleMedium),
-                  layout.ReorderableGrid(
-                    onReorder: reorder(priorities, setState),
-                    columns: const [layout.Track.fr(1), layout.Track.fr(1), layout.Track.maxContent()],
-                    rowGap: unit / 2,
-                    columnGap: unit / 2,
-                    children: [
-                      movable(priorities.first),
-                      movable(priorities[1]),
-                      layout.GridPlacement(columnSpan: 2, child: movable(priorities.last)),
-                      layout.GridPlacement(
-                        columnStart: 3,
-                        rowStart: 1,
-                        rowSpan: 2,
-                        child: IconButton(
-                          tooltip: 'Reset priorities',
-                          onPressed: () => setState(() => priorities.setAll(0, originalPriorities)),
-                          icon: const Icon(Icons.restart_alt),
-                        ),
-                      ),
-                    ],
+                  priorityGrid(
+                    priorities,
+                    unit,
+                    reorder(priorities, setState),
+                    () => setState(() => priorities.setAll(0, originalPriorities)),
                   ),
                 ],
               ),
@@ -179,20 +157,20 @@ class PhotoToolbar extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.all(5),
-      decoration: BoxDecoration(color: DemoColors.background, borderRadius: BorderRadius.circular(14)),
+      decoration: BoxDecoration(color: DemoColors.canvas, borderRadius: BorderRadius.circular(14)),
       child: layout.Row(
         gapBetween: (_, _) => 8,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          action('Save all selected photos', 'Save', Icons.save_alt_rounded, DemoColors.blue, DemoColors.surface),
+          action('Save all selected photos', 'Save', Icons.save_alt_rounded, DemoColors.blue, DemoColors.onText),
           const layout.Spacer(),
-          action('Add to album', 'Add', Icons.add_rounded, DemoColors.sky, DemoColors.ink),
+          action('Add to album', 'Add', Icons.add_rounded, DemoColors.tint(DemoColors.blue, .16), DemoColors.text),
           layout.FlexItem(
             shrink: 0,
             child: _ToolbarButton(
               key: const ValueKey('Share'),
-              color: DemoColors.surface,
-              child: Text('Share', style: style.copyWith(color: DemoColors.ink)),
+              color: DemoColors.background,
+              child: Text('Share', style: style.copyWith(color: DemoColors.text)),
             ),
           ),
           const layout.FlexItem(
@@ -200,7 +178,7 @@ class PhotoToolbar extends StatelessWidget {
             child: SizedBox.square(
               key: ValueKey('More actions'),
               dimension: 44,
-              child: Icon(Icons.more_horiz_rounded, semanticLabel: 'More actions', color: DemoColors.ink),
+              child: Icon(Icons.more_horiz_rounded, semanticLabel: 'More actions', color: DemoColors.text),
             ),
           ),
         ],
@@ -241,21 +219,21 @@ class CategoryGrid extends StatelessWidget {
   static const rows = [_unit, _unit, _unit];
   static const gap = 12.0;
   static final categories = [
-    (name: 'Housing', icon: Icons.home_rounded, fill: DemoColors.blue, ink: DemoColors.surface),
-    (name: 'Travel', icon: Icons.flight_rounded, fill: DemoColors.sky, ink: DemoColors.ink),
+    (name: 'Housing', icon: Icons.home_rounded, fill: DemoColors.tint(DemoColors.blue, .32), ink: DemoColors.text),
+    (name: 'Travel', icon: Icons.flight_rounded, fill: DemoColors.tint(DemoColors.blue, .16), ink: DemoColors.text),
     (
       name: 'Groceries',
       icon: Icons.shopping_basket_rounded,
-      fill: DemoColors.teal.withValues(alpha: .16),
-      ink: DemoColors.ink,
+      fill: DemoColors.tint(DemoColors.green, .16),
+      ink: DemoColors.text,
     ),
     (
       name: 'Transport',
       icon: Icons.directions_bus_rounded,
-      fill: DemoColors.orange.withValues(alpha: .18),
-      ink: DemoColors.ink,
+      fill: DemoColors.tint(DemoColors.gray, .16),
+      ink: DemoColors.text,
     ),
-    (name: 'Savings', icon: Icons.savings_rounded, fill: DemoColors.purple, ink: DemoColors.surface),
+    (name: 'Savings', icon: Icons.savings_rounded, fill: DemoColors.tint(DemoColors.green, .32), ink: DemoColors.text),
   ];
 
   @override
@@ -312,7 +290,7 @@ class _AccountPreviewState extends State<AccountPreview> {
     final theme = Theme.of(context), unit = theme.textTheme.bodyLarge!.fontSize!;
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: DemoColors.surface,
+        color: DemoColors.background,
         border: Border.all(color: DemoColors.divider),
         borderRadius: BorderRadius.circular(unit),
       ),
@@ -387,30 +365,7 @@ class _AccountPreviewState extends State<AccountPreview> {
             ),
             layout.GridPlacement(
               columnSpan: 2,
-              child: layout.Wrap(
-                maxRuns: 1,
-                expanded: expanded,
-                spacing: unit / 2,
-                runSpacing: unit / 2,
-                overflowBuilder: (_, hidden) => TextButton(
-                  key: const ValueKey('toggle-categories'),
-                  onPressed: () => setState(() => expanded = !expanded),
-                  child: Text(expanded ? 'Collapse' : '+$hidden'),
-                ),
-                children: [
-                  for (final name in [
-                    'Housing',
-                    'Groceries',
-                    'Transport',
-                    'Entertainment',
-                    'Utilities',
-                    'Health',
-                    'Savings',
-                    'Travel',
-                  ])
-                    Chip(label: Text(name, overflow: TextOverflow.ellipsis)),
-                ],
-              ),
+              child: categoryWrap(expanded, unit, () => setState(() => expanded = !expanded)),
             ),
           ],
         ),
@@ -418,3 +373,47 @@ class _AccountPreviewState extends State<AccountPreview> {
     );
   }
 }
+
+Widget priorityGrid(List<String> priorities, double unit, ReorderCallback onReorder, VoidCallback onReset) =>
+    layout.ReorderableGrid(
+      onReorder: onReorder,
+      columns: const [layout.Track.fr(1), layout.Track.fr(1), layout.Track.maxContent()],
+      rowGap: unit / 2,
+      columnGap: unit / 2,
+      children: [
+        movable(priorities.first),
+        movable(priorities[1]),
+        layout.GridPlacement(columnSpan: 2, child: movable(priorities.last)),
+        layout.GridPlacement(
+          columnStart: 3,
+          rowStart: 1,
+          rowSpan: 2,
+          child: IconButton(tooltip: 'Reset priorities', onPressed: onReset, icon: const Icon(Icons.restart_alt)),
+        ),
+      ],
+    );
+
+Widget categoryWrap(bool expanded, double unit, VoidCallback toggle) => layout.Wrap(
+  maxRuns: 1,
+  expanded: expanded,
+  spacing: unit / 2,
+  runSpacing: unit / 2,
+  overflowBuilder: (_, hidden) => TextButton(
+    key: const ValueKey('toggle-categories'),
+    onPressed: toggle,
+    child: Text(expanded ? 'Collapse' : '+$hidden'),
+  ),
+  children: [
+    for (final name in [
+      'Housing',
+      'Groceries',
+      'Transport',
+      'Entertainment',
+      'Utilities',
+      'Health',
+      'Savings',
+      'Travel',
+    ])
+      Chip(label: Text(name, overflow: TextOverflow.ellipsis)),
+  ],
+);

@@ -4,7 +4,7 @@
 
 Turn large counts, small decimals and measurements into readable labels. Format localized numbers, file sizes and metric units with exact decimal scaling and configurable rounding.
 
-![Compact numbers, scientific notation and measurement conversions alongside their inputs](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_compact_format/screenshots/overview.png)
+![Compact numbers, tiny decimals, large integers, scientific and engineering notation, and SI prefixes](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_compact_format/screenshots/overview.png)
 
 **Related packages** · [any_timeago](https://pub.dev/packages/any_timeago) · [any_text](https://github.com/andry-brill/any_flutter/tree/main/packages/any_text) · [any_sparklines](https://pub.dev/packages/any_sparklines) · [Full collection](https://github.com/andry-brill/any_flutter)
 
@@ -47,6 +47,8 @@ Rounding makes the displayed result approximate. Keep the original value for cal
 ## Example
 
 The [example app](https://github.com/andry-brill/any_flutter/blob/main/packages/any_compact_format/example/lib/main.dart) compares notation presets, file sizes, and metric units. Explore positive/negative values, exponents −36…+36, tiny decimals, large BigInts, and rounding boundaries. Controls select sample sets, locale, precision, and rounding.
+
+![Sign and precision, rounding, Ukrainian localization, binary file sizes, area and mass conversions](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_compact_format/screenshots/overview_2.png)
 
 From the repository root, run the [example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_compact_format/example/lib/main.dart) with the following commands.
 

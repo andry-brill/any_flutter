@@ -66,6 +66,28 @@ void checkLibrarySdk(String directory, Map environment, {required bool flutter})
   require(environment['flutter'] == (flutter ? '>=3.47.9' : null), 'Check the Flutter SDK constraint in $directory.');
 }
 
+void checkScreenshots(Object? entries, String directory) {
+  if (entries is! List || entries.length != screenshotFiles.length) {
+    throw StateError('List all three screenshots in $directory/pubspec.yaml.');
+  }
+  final descriptions = <String>{};
+  for (final (i, name) in screenshotFiles.indexed) {
+    final entry = entries[i];
+    final path = 'screenshots/$name';
+    if (entry is! Map || entry['path'] != path) {
+      throw StateError('Expected $path at position ${i + 1} in $directory/pubspec.yaml.');
+    }
+    final description = entry['description'];
+    require(
+      description is String &&
+          description.trim().isNotEmpty &&
+          description.length <= 160 &&
+          descriptions.add(description.trim()),
+      'Give $directory/$path a distinct caption of 1–160 characters.',
+    );
+  }
+}
+
 void checkPackage(Package p, Set<String> tracked) {
   final dir = p.directory;
   final spec = p.spec;
@@ -78,7 +100,8 @@ void checkPackage(Package p, Set<String> tracked) {
     'pubspec.yaml',
     'analysis_options.yaml',
     '.pubignore',
-    'screenshots/overview.png',
+    for (final name in screenshotFiles) 'screenshots/$name',
+    if (p.pure) 'tool/screenshots.dart',
     if (p.pure) 'tool/core_smoke.dart' else 'test/release.dart',
     if (p.pure) 'example/main.dart' else 'example/lib/main.dart',
   ]) {
@@ -92,13 +115,18 @@ void checkPackage(Package p, Set<String> tracked) {
         spec['issue_tracker'] == '$repository/issues',
     'Check name and repository metadata in $dir/pubspec.yaml.',
   );
-  final image = spec['screenshots'].first;
-  require(
-    image['path'] == 'screenshots/overview.png' &&
-        (image['description'] as String).trim().isNotEmpty &&
-        File('$dir/${image['path']}').lengthSync() < 4 * 1024 * 1024,
-    'Check the overview and its caption in $dir.',
-  );
+  checkScreenshots(spec['screenshots'], dir);
+  final readme = _read('$dir/README.md');
+  for (final image in spec['screenshots'] as List) {
+    final path = image['path'];
+    checkPng(File('$dir/$path'));
+    if (path != 'screenshots/screenshot.png') {
+      require(
+        readme.contains('![${image['description']}]($rawFiles$dir/$path)'),
+        'Match the $path link and caption in $dir/README.md.',
+      );
+    }
+  }
   if (p.pure) {
     require(spec['dependencies']?['flutter'] == null, 'Keep Flutter out of ${p.name}.');
   } else {
@@ -123,7 +151,13 @@ void checkPackage(Package p, Set<String> tracked) {
       appSpec['name'] == '${p.name}_${path.basename(app)}' && appSpec['dependencies'][p.name]?['path'] == '..',
       'Check the application name and local dependency in $app.',
     );
-    for (final file in ['web/index.html', 'lib/main.dart', 'lib/demo_palette.dart', 'test/release.dart']) {
+    for (final file in [
+      'web/index.html',
+      'lib/main.dart',
+      'lib/demo_palette.dart',
+      'test/release.dart',
+      'tool/screenshots.dart',
+    ]) {
       require(tracked.contains('$app/$file'), 'Track $app/$file.');
     }
     require(tracked.any((f) => f.startsWith('$app/test/') && f.endsWith('_test.dart')), 'Missing app tests in $app.');

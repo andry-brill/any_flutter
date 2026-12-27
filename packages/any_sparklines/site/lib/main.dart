@@ -39,15 +39,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Sparklines Examples',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        scaffoldBackgroundColor: DemoColors.background,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: DemoColors.blue,
-          primary: DemoColors.blue,
-          onSurface: DemoColors.ink,
-        ),
-        useMaterial3: true,
-      ),
+      theme: ThemeData(scaffoldBackgroundColor: DemoColors.canvas, colorScheme: DemoColors.scheme, useMaterial3: true),
       home: const MyHomePage(title: 'Sparklines Examples'),
     );
   }
@@ -154,7 +146,7 @@ class _MyHomePageState extends State<MyHomePage> with SingleTickerProviderStateM
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: DemoColors.background,
         shadowColor: Colors.transparent,
         title: Text(widget.title),
         elevation: 0,
@@ -175,9 +167,9 @@ class _MyHomePageState extends State<MyHomePage> with SingleTickerProviderStateM
           Container(
             padding: const EdgeInsets.all(16.0),
             decoration: BoxDecoration(
-              color: DemoColors.surface,
+              color: DemoColors.background,
               boxShadow: [
-                BoxShadow(color: Colors.black.withValues(alpha: 0.1), blurRadius: 4, offset: const Offset(0, 2)),
+                BoxShadow(color: DemoColors.gray.withValues(alpha: 0.1), blurRadius: 4, offset: const Offset(0, 2)),
               ],
             ),
             child: Column(

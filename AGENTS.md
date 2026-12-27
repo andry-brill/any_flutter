@@ -33,14 +33,27 @@
   List each once by purpose with a description, image, install link and example. Keep local paths relative.
 - Extend self-contained demos with realistic fixed data, stable keys, focused controls and shared settings.
   Keep docs accurate, typography and spacing consistent, chart colors meaningful and contrast accessible.
-- Bundle fonts with licenses. Update shared colors manually in every app's `lib/demo_palette.dart`,
-  `web/index.html` (`theme-color`) and any `web/manifest.json` (`theme_color`, `background_color`).
+- Bundle fonts with licenses. Keep `lib/demo_palette.dart` identical across Flutter examples and the site.
+  Use blue `#355CDE` for primary actions, green `#26754F` for success and gray `#5F6878` for secondary text.
+  Prefer these colors for marks. Layer them over white at 6% for the canvas, 16% for borders,
+  32% for fills and 72% for secondary marks.
+  Use dark gray `#343943` for text and white for cards and text on solid colors. Reserve dark blue `#1A3281`
+  and dark green `#12412A` for small details that need more contrast.
+- Match `web/index.html` (`theme-color`) and any `web/manifest.json` (`theme_color`) to primary blue.
+  Use the canvas color `#F3F5FD` for `background_color`.
 
 ### Package screenshots
 
-Refresh `screenshots/overview.png` manually when the features shown change. Use real demos or console output
-with fixed data. Review the 1200 × 1200 PNG at full and gallery sizes. Match README and catalogue alt text
-to the pubspec caption. Keep test goldens independent.
+Run `fvm dart run tool/screenshots.dart <name>` after a featured demo changes, or use `--all` for shared changes.
+Keep compositions in `example/tool/screenshots.dart`, with the Sparklines site supplying its second overview and
+the pure Dart engine supplying terminal rows in `tool/screenshots.dart`. Use real demos, fixed data, licensed fonts
+and settled frames. Keep generation manual and [rendering](tool/src/capture.dart) separate from test goldens.
+
+Track three 1200 × 1200 PNGs in each package’s `screenshots/` and list them in this order in `pubspec.yaml`.
+Reserve `screenshot.png` for one example recognizable at 96 and 160 px on pub.dev. Show main features in
+`overview.png` and additional features in `overview_2.png`. Embed both overviews in the package README with
+matching captions. Review at full and README sizes. Follow [Sparklines](packages/any_sparklines/screenshots/overview.png)
+for the light canvas, white cards, 48 px margins, 21 px gaps and 30 px radii. Keep labels short and give them room.
 
 ## Commands
 

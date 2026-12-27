@@ -1,13 +1,14 @@
 import 'package:any_treemap/any_treemap.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../demo_palette.dart';
 import '../recipes/cupertino.dart';
 import '../recipes/material.dart';
 import 'chart_parts.dart';
 import 'data.dart';
 import 'settings.dart';
 
-/// A compact reproduction of the original screenshot, without dashboard chrome.
+/// Two compact opacity scales with a shared breadcrumb trail.
 Widget screenshotChart(
   TreemapData<String> data,
   TreemapController<String> controller,
@@ -49,8 +50,8 @@ Widget screenshotChart(
       ),
     );
     return material
-        ? MaterialTreemapScaleLegend(title: group == 0 ? 'Blue' : 'Pink', child: bar)
-        : CupertinoTreemapScaleLegend(title: group == 0 ? 'Blue' : 'Pink', child: bar);
+        ? MaterialTreemapScaleLegend(title: group == 0 ? 'Blue' : 'Green', child: bar)
+        : CupertinoTreemapScaleLegend(title: group == 0 ? 'Blue' : 'Green', child: bar);
   }
 
   return LayoutBuilder(
@@ -74,7 +75,7 @@ Widget screenshotChart(
             ),
             byParentKey: const {
               'screenshot-blue': TreemapLayoutRule(strategy: TreemapLayoutStrategy.squarified()),
-              'screenshot-pink': TreemapLayoutRule(strategy: TreemapLayoutStrategy.squarified()),
+              'screenshot-green': TreemapLayoutRule(strategy: TreemapLayoutStrategy.squarified()),
             },
           ),
         ),
@@ -91,7 +92,15 @@ Widget screenshotChart(
                     decoration: TextDecoration.none,
                   ),
                   titleFormatter: (details) => details.isAggregate ? 'Other...' : details.label ?? '',
-                  colorResolver: (_) => a.dark ? const Color(0xFFFFFFFF) : const Color(0xCC000000),
+                  colorResolver: (tile) {
+                    final color = tile.color ?? DemoColors.background;
+                    return tileTextColor(
+                      Color.alphaBlend(
+                        color.withValues(alpha: color.a * tile.opacity),
+                        Theme.of(context).colorScheme.surface,
+                      ),
+                    );
+                  },
                 ),
               )
             : null,

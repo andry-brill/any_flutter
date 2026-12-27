@@ -25,7 +25,7 @@ final bigPie = PieData(
       y: pi / 3.0,
       dy: pi / 6.0,
       data: {
-        IThicknessOverride: ThicknessOverride(size: Dx(40), align: ThicknessData.alignOutside, color: chartDarkColor),
+        IThicknessOverride: ThicknessOverride(size: Dx(40), align: ThicknessData.alignOutside, color: chartMainColor),
       },
     ),
   ],
@@ -54,7 +54,7 @@ final bigPieT = PieData(
       y: 2 * pi / 3.0,
       dy: pi / 3.0,
       data: {
-        IThicknessOverride: ThicknessOverride(size: Dx(40), align: ThicknessData.alignOutside, color: chartDarkColor),
+        IThicknessOverride: ThicknessOverride(size: Dx(40), align: ThicknessData.alignOutside, color: chartMainColor),
       },
     ),
   ],
@@ -94,7 +94,7 @@ final smallPie = PieData(
       x: 80.0,
       y: pi - pi / 3.0,
       dy: pi / 3.0,
-      data: {IThicknessOverride: ThicknessOverride(color: chartDarkColor)},
+      data: {IThicknessOverride: ThicknessOverride(color: chartMainColor)},
     ),
   ],
   borderRadius: Dx(6.0),
@@ -132,7 +132,7 @@ final smallPieT = PieData(
       x: 80.0,
       y: pi / 6.0,
       dy: pi - pi / 6.0,
-      data: {IThicknessOverride: ThicknessOverride(color: chartDarkColor)},
+      data: {IThicknessOverride: ThicknessOverride(color: chartMainColor)},
     ),
   ],
   borderRadius: Dx(6.0),
@@ -269,7 +269,7 @@ final lineTop = LineData(
 final lineBottom = LineData(
   origin: const Offset(150, -150),
   lineType: CurvedLineData(isStrokeCapRound: true, isStrokeJoinRound: true, smoothness: 1.0),
-  thickness: ThicknessData(size: Dx(5), color: chartDarkColor),
+  thickness: ThicknessData(size: Dx(5), color: chartSecondaryColor),
   line: [DataPoint(x: -140, dy: 20), DataPoint(x: -100, dy: 80), DataPoint(x: -50, dy: 40), DataPoint(x: -10, dy: 90)],
 );
 
@@ -290,7 +290,7 @@ final lineTopT = LineData(
 final lineBottomT = LineData(
   origin: const Offset(150, -150),
   lineType: CurvedLineData(isStrokeCapRound: true, isStrokeJoinRound: true, smoothness: 1.0),
-  thickness: ThicknessData(size: Dx(5), color: chartDarkColor),
+  thickness: ThicknessData(size: Dx(5), color: chartSecondaryColor),
   line: [DataPoint(x: -140, dy: 90), DataPoint(x: -100, dy: 20), DataPoint(x: -50, dy: 100), DataPoint(x: -10, dy: 20)],
 );
 
@@ -301,11 +301,11 @@ final betweenT = BetweenLineData(
   areaColor: chartPaleColor,
 );
 
-const DataPointDataMap barsData = {IThicknessOverride: ThicknessOverride(color: chartMainColor)};
+const DataPointDataMap barsData = {IThicknessOverride: ThicknessOverride(color: chartSecondaryColor)};
 
 final bars = BarData(
   origin: const Offset(-150, 100),
-  thickness: ThicknessData(size: Dx(12), color: chartDarkColor),
+  thickness: ThicknessData(size: Dx(12), color: chartMainColor),
   borderRadius: Dx(4),
   bars: [
     DataPoint(x: 10, dy: 50),
@@ -324,7 +324,7 @@ final bars = BarData(
 
 final barsT = BarData(
   origin: const Offset(-150, 100),
-  thickness: ThicknessData(size: Dx(12), color: chartDarkColor),
+  thickness: ThicknessData(size: Dx(12), color: chartMainColor),
   borderRadius: Dx(4),
   bars: [
     DataPoint(x: 10, y: 40, dy: 10),
@@ -341,7 +341,7 @@ final barsT = BarData(
   ],
 );
 
-const chairAvailableStyle = ChairDataPointStyle(size: Dx(0.72), backColor: chartDarkColor, baseColor: chartLightColor);
+const chairAvailableStyle = ChairDataPointStyle(size: Dx(0.72), backColor: chartMainColor, baseColor: chartLightColor);
 
 const chairBookedStyle = ChairDataPointStyle(size: Dx(0.72), backColor: bookedDarkColor, baseColor: bookedLightColor);
 
@@ -371,7 +371,7 @@ final chairSeats = DataPointPipeline()
 
 final chairSeatChart = LineData.scatter(points: chairSeats);
 
-const circleFirstBlockStyle = CircleDataPointStyle(radius: Dx(0.28), color: chartDarkColor);
+const circleFirstBlockStyle = CircleDataPointStyle(radius: Dx(0.28), color: chartSecondaryColor);
 
 const circleSecondBlockStyle = CircleDataPointStyle(radius: Dx(0.28), color: chartMainColor);
 
@@ -413,7 +413,7 @@ final circleSeats = DataPointPipeline()
 
 final circleSeatChart = LineData.scatter(points: circleSeats);
 
-const userDarkStyle = UserDataPointStyle(height: Dx(0.78), color: chartDarkColor);
+const userDarkStyle = UserDataPointStyle(height: Dx(0.78), color: chartMainColor);
 
 const userLightStyle = UserDataPointStyle(height: Dx(0.78), color: chartLightColor);
 
@@ -452,7 +452,7 @@ const weightedScatterSource = [
 ];
 
 const weightedScatterMinStyle = CircleDataPointStyle(radius: Vmin(2.5), color: chartSoftColor);
-const weightedScatterMaxStyle = CircleDataPointStyle(radius: Vmin(8.0), color: chartDarkColor);
+const weightedScatterMaxStyle = CircleDataPointStyle(radius: Vmin(8.0), color: chartMainColor);
 
 final weightedScatter = DataPointPipeline()
     .rescaleZ()
@@ -606,15 +606,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Sparklines Example',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        scaffoldBackgroundColor: DemoColors.background,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: chartMainColor,
-          primary: DemoColors.blue,
-          onSurface: DemoColors.ink,
-        ),
-        useMaterial3: true,
-      ),
+      theme: ThemeData(scaffoldBackgroundColor: DemoColors.canvas, colorScheme: DemoColors.scheme, useMaterial3: true),
       home: const _ExamplePage(),
     );
   }
@@ -627,15 +619,15 @@ class _ExamplePage extends StatefulWidget {
   State<_ExamplePage> createState() => _ExamplePageState();
 }
 
-const chartDarkColor = Color(0xff213E9D);
-const chartSecondaryColor = DemoColors.teal;
+const chartDarkColor = DemoColors.darkBlue;
+const chartSecondaryColor = DemoColors.green;
 const chartMainColor = DemoColors.blue;
-const chartLightColor = Color(0xff729CFF);
-const chartSoftColor = Color(0xff93C8E9);
-const chartPaleColor = DemoColors.sky;
-const bookedDarkColor = Color(0xff9e9e9e);
-const bookedColor = Color(0xffbdbdbd);
-const bookedLightColor = Color(0xffbdbdbd);
+const chartLightColor = Color(0xB8355CDE);
+const chartSoftColor = Color(0x52355CDE);
+const chartPaleColor = DemoColors.blueTint;
+const bookedDarkColor = DemoColors.gray;
+const bookedColor = Color(0x665F6878);
+const bookedLightColor = bookedColor;
 const frameColor = DemoColors.divider;
 
 class ChairDataPointStyle extends ADataPointData<ChairDataPointStyle> implements IDataPointStyle {

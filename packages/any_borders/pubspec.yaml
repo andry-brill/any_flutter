@@ -14,8 +14,12 @@ topics:
   - gradient
 
 screenshots:
-  - description: Mixed corners, gradients, shadows, dashed curves and three custom shapes
+  - description: Blue dashed border with a curved top edge and green markers at the breaks
+    path: screenshots/screenshot.png
+  - description: Six borders showing side alignment, mixed corners, layers, gradients, image fills and shadows
     path: screenshots/overview.png
+  - description: Arcs, waves, gradient dashes, custom ends and markers, notched corners and a crown changing shape
+    path: screenshots/overview_2.png
 
 resolution: workspace
 

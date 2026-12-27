@@ -64,16 +64,16 @@ class _TreemapExampleAppState extends State<TreemapExampleApp> {
   Widget build(BuildContext context) => MaterialApp.router(
     debugShowCheckedModeBanner: false,
     theme: ThemeData(
-      colorSchemeSeed: const Color(0xFF5061A7),
+      colorScheme: DemoColors.scheme,
       useMaterial3: true,
       fontFamily: 'Inter',
-      scaffoldBackgroundColor: DemoColors.background,
+      scaffoldBackgroundColor: DemoColors.canvas,
     ),
     darkTheme: ThemeData(
       brightness: Brightness.dark,
       fontFamily: 'Inter',
-      scaffoldBackgroundColor: const Color(0xFF11151E),
-      colorSchemeSeed: const Color(0xFF5061A7),
+      scaffoldBackgroundColor: DemoColors.darkGray,
+      colorSchemeSeed: DemoColors.blue,
       useMaterial3: true,
     ),
     themeMode: _dark ? ThemeMode.dark : ThemeMode.light,

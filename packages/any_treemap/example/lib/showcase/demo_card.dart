@@ -2,6 +2,7 @@ import 'package:any_treemap/any_treemap.dart';
 import 'package:cupertino_ui/cupertino_ui.dart' as cupertino;
 import 'package:material_ui/material_ui.dart';
 
+import '../demo_palette.dart';
 import 'data.dart';
 import 'sales.dart';
 import 'screenshot.dart';
@@ -111,7 +112,7 @@ class _DemoCardState extends State<DemoCard> {
     content = cupertino.CupertinoTheme(
       data: cupertino.CupertinoThemeData(
         brightness: a.dark ? Brightness.dark : Brightness.light,
-        primaryColor: const Color(0xFF355CDE),
+        primaryColor: DemoColors.blue,
         textTheme: const cupertino.CupertinoTextThemeData(
           textStyle: TextStyle(fontFamily: 'Inter', fontSize: 14, decoration: TextDecoration.none),
         ),

@@ -14,8 +14,12 @@ topics:
   - graph
 
 screenshots:
-  - description: Monthly spending by category, with group totals and each category’s share of $4,020
+  - description: Four tiles sized by spending on home, food, everyday expenses and lifestyle
+    path: screenshots/screenshot.png
+  - description: Monthly spending of $4,020 with group totals, percentages and smaller categories combined as Other
     path: screenshots/overview.png
+  - description: Revenue by product in North America with a growth scale, and a storage chart grouping small files as Other
+    path: screenshots/overview_2.png
 
 resolution: workspace
 

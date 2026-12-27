@@ -38,8 +38,8 @@ class CompactExampleApp extends StatelessWidget {
     child: MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        scaffoldBackgroundColor: DemoColors.background,
-        colorScheme: ColorScheme.fromSeed(seedColor: DemoColors.blue, primary: DemoColors.blue),
+        scaffoldBackgroundColor: DemoColors.canvas,
+        colorScheme: DemoColors.scheme,
         fontFamily: 'Noto Sans',
       ),
       title: 'any_compact_format',
@@ -150,7 +150,7 @@ class CompactExampleApp extends StatelessWidget {
     ),
   ];
 
-  /// The opening tables and the README gallery share these examples in reading order.
+  /// The README gallery features a selection of these examples.
   static List<({String feature, String preset, String input, String result})> get examples => [
     for (final sample in _samples)
       (
@@ -168,10 +168,10 @@ class _FeatureShowcase extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final samples = CompactExampleApp.examples;
-    const accent = DemoColors.sky;
+    const accent = DemoColors.blueTint;
     const background = DemoColors.background;
-    const ink = DemoColors.ink;
-    const secondary = DemoColors.secondary;
+    const ink = DemoColors.text;
+    const secondary = DemoColors.gray;
     const radius = BorderRadius.all(Radius.circular(14));
     const side = BorderSide(color: DemoColors.divider);
     Widget text(String value, {double size = 20, bool bold = false, Color color = ink}) => Text(
@@ -193,7 +193,10 @@ class _FeatureShowcase extends StatelessWidget {
           ),
       ],
     );
-    Widget result(String value) => FittedBox(fit: BoxFit.scaleDown, child: text(value, size: 28, bold: true));
+    Widget result(String value) => FittedBox(
+      fit: BoxFit.scaleDown,
+      child: text(value, size: 28, bold: true, color: DemoColors.blue),
+    );
     Widget cell(Widget child, double height, {bool fit = false}) => SizedBox(
       height: height,
       child: Padding(

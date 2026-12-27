@@ -2,9 +2,9 @@ Roboto Mono Medium, version 2.000985
 Copyright 2015 Google Inc. All Rights Reserved.
 Licensed under the Apache License, Version 2.0.
 
-The package overview in screenshots/overview.png uses glyphs rasterized at 27 px
-from RobotoMono-Medium.ttf bundled with Dart DevTools in Dart 3.14.3.
-The arrow and box drawing characters are custom strokes in the same 16 by 36 cells.
+The three images in screenshots/ use RobotoMono-Medium.ttf bundled with
+Dart DevTools in Dart 3.14.3. The grid lines use custom strokes and
+the arrow uses Inter from the Treemap example.
 
                                  Apache License
                            Version 2.0, January 2004

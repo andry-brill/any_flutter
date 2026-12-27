@@ -14,8 +14,12 @@ topics:
   - accessibility
 
 screenshots:
+  - description: An adaptive date shortens from Wed, 16 Dec 2026 to 16 Dec
+    path: screenshots/screenshot.png
   - description: One stretched file row at six widths, with a shorter path, compact size and middle ellipsis
     path: screenshots/overview.png
+  - description: Start, middle and end ellipsis on the same filename, styled spans, combined modifiers and multiline text
+    path: screenshots/overview_2.png
 
 resolution: workspace
 

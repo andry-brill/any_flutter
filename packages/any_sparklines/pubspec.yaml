@@ -14,8 +14,12 @@ topics:
   - visualization
 
 screenshots:
+  - description: Blue and green progress rings around eight rounded slices, six filled in blue
+    path: screenshots/screenshot.png
   - description: Line, area, pie, bar and scatter charts with custom point markers
     path: screenshots/overview.png
+  - description: Combined lines and bars, stacked bars, three flowing lines with variable widths and pie slices of different thicknesses
+    path: screenshots/overview_2.png
 
 resolution: workspace
 

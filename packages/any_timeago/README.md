@@ -4,7 +4,7 @@
 
 Show how long ago an event happened in 197 locales. Choose from four label lengths, control rounding and calendar cutoffs, and keep live timestamps synchronized.
 
-![Relative times in several languages across the long, short, narrow and mini formats](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_timeago/screenshots/overview.png)
+![Rounding the same interval two ways, cutoffs, calendar dates, custom decades and multiple time units](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_timeago/screenshots/overview.png)
 
 **Related packages** · [any_compact_format](https://pub.dev/packages/any_compact_format) · [any_text](https://github.com/andry-brill/any_flutter/tree/main/packages/any_text) · [Full collection](https://github.com/andry-brill/any_flutter)
 
@@ -34,6 +34,8 @@ void main() {
 ## Example
 
 Compare the same interval across languages and label lengths, then explore live timestamps and custom units.
+
+![Relative times in six languages across the long, short, narrow and mini formats](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_timeago/screenshots/overview_2.png)
 
 From the repository root, run the [example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_timeago/example/lib/main.dart) with the following commands.
 

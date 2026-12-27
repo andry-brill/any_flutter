@@ -17,7 +17,7 @@ See [Borders 3.3.0](https://pub.dev/packages/any_borders/versions/3.3.0) for the
 | [any_sparklines](packages/any_sparklines/README.md) | [any_treemap](packages/any_treemap/README.md) |
 | --- | --- |
 | Draw and animate compact line, scatter, bar and pie charts in Flutter with shared coordinate systems and customizable rendering. | Explore hierarchical data in Flutter with eight treemap layouts, drill-down navigation, legends, tooltips and replaceable visual layers. |
-| [![Line, area, pie, bar and scatter charts with custom point markers](packages/any_sparklines/screenshots/overview.png)](packages/any_sparklines/screenshots/overview.png) | [![Monthly spending by category, with group totals and each category’s share of $4,020](packages/any_treemap/screenshots/overview.png)](packages/any_treemap/screenshots/overview.png) |
+| [![Line, area, pie, bar and scatter charts with custom point markers](packages/any_sparklines/screenshots/overview.png)](packages/any_sparklines/screenshots/overview.png) | [![Monthly spending of $4,020 with group totals, percentages and smaller categories combined as Other](packages/any_treemap/screenshots/overview.png)](packages/any_treemap/screenshots/overview.png) |
 | [pub.dev](https://pub.dev/packages/any_sparklines) · [Example](packages/any_sparklines/example/lib/main.dart) · [Playground](packages/any_sparklines/site/README.md) | [pub.dev](https://pub.dev/packages/any_treemap) · [Example](packages/any_treemap/example/lib/main.dart) |
 
 ## Layout
@@ -25,7 +25,7 @@ See [Borders 3.3.0](https://pub.dev/packages/any_borders/versions/3.3.0) for the
 | [any_layout](packages/any_layout/README.md) | [any_layout_engine](packages/any_layout_engine/README.md) |
 | --- | --- |
 | Build responsive Flutter rows, columns, grids and wraps with adaptive sizing, measured overflow and drag reordering. | Calculate Flexbox, Grid and Wrap geometry in pure Dart using measured content, adaptive sizing and fractional coordinates. |
-| [![Shrinkable Flex rows with middle ellipses and compact labels above five named grid areas](packages/any_layout/screenshots/overview.png)](packages/any_layout/screenshots/overview.png) | [![Shrinkable Flex rows in a console with abbreviated labels and icons above a grid with shared borders](packages/any_layout_engine/screenshots/overview.png)](packages/any_layout_engine/screenshots/overview.png) |
+| [![A photo toolbar adapts to less space using middle ellipsis, compact labels and icons](packages/any_layout/screenshots/overview.png)](packages/any_layout/screenshots/overview.png) | [![Terminal Flex rows shorten the same actions with middle ellipsis or compact labels and icons](packages/any_layout_engine/screenshots/overview.png)](packages/any_layout_engine/screenshots/overview.png) |
 | [Install from source](packages/any_layout/README.md#quick-start) · [Example](packages/any_layout/example/lib/main.dart) | [Install from source](packages/any_layout_engine/README.md#quick-start) · [Example](packages/any_layout_engine/example/main.dart) |
 
 ## Text and shapes
@@ -33,7 +33,7 @@ See [Borders 3.3.0](https://pub.dev/packages/any_borders/versions/3.3.0) for the
 | [any_text](packages/any_text/README.md) | [any_borders](packages/any_borders/README.md) |
 | --- | --- |
 | Fit Flutter text to available space with ordered compact alternatives, stretched pairs and rich start or middle ellipses. | Draw custom Flutter shapes with per-side borders, curved edges, dashes, gradients, shadows and clipping. |
-| [![One stretched file row at six widths, with a shorter path, compact size and middle ellipsis](packages/any_text/screenshots/overview.png)](packages/any_text/screenshots/overview.png) | [![Mixed corners, gradients, shadows, dashed curves and three custom shapes](packages/any_borders/screenshots/overview.png)](packages/any_borders/screenshots/overview.png) |
+| [![One stretched file row at six widths, with a shorter path, compact size and middle ellipsis](packages/any_text/screenshots/overview.png)](packages/any_text/screenshots/overview.png) | [![Six borders showing side alignment, mixed corners, layers, gradients, image fills and shadows](packages/any_borders/screenshots/overview.png)](packages/any_borders/screenshots/overview.png) |
 | [Install from source](packages/any_text/README.md#quick-start) · [Example](packages/any_text/example/lib/main.dart) | [pub.dev](https://pub.dev/packages/any_borders) · [Example](packages/any_borders/example/lib/main.dart) |
 
 ## Numbers and time
@@ -41,7 +41,7 @@ See [Borders 3.3.0](https://pub.dev/packages/any_borders/versions/3.3.0) for the
 | [any_compact_format](packages/any_compact_format/README.md) | [any_timeago](packages/any_timeago/README.md) |
 | --- | --- |
 | Format compact numbers, scientific notation, file sizes and metric units in Flutter with exact decimal scaling and localized patterns. | Format relative times in 197 locales with custom rounding, calendar labels and synchronized live updates in Flutter. |
-| [![Compact numbers, scientific notation and measurement conversions alongside their inputs](packages/any_compact_format/screenshots/overview.png)](packages/any_compact_format/screenshots/overview.png) | [![Relative times in several languages across the long, short, narrow and mini formats](packages/any_timeago/screenshots/overview.png)](packages/any_timeago/screenshots/overview.png) |
+| [![Compact numbers, tiny decimals, large integers, scientific and engineering notation, and SI prefixes](packages/any_compact_format/screenshots/overview.png)](packages/any_compact_format/screenshots/overview.png) | [![Rounding the same interval two ways, cutoffs, calendar dates, custom decades and multiple time units](packages/any_timeago/screenshots/overview.png)](packages/any_timeago/screenshots/overview.png) |
 | [pub.dev](https://pub.dev/packages/any_compact_format) · [Example](packages/any_compact_format/example/lib/main.dart) | [pub.dev](https://pub.dev/packages/any_timeago) · [Example](packages/any_timeago/example/lib/main.dart) |
 
 ## Development

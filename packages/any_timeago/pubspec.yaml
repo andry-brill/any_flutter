@@ -14,8 +14,12 @@ topics:
   - duration
 
 screenshots:
-  - description: Relative times in several languages across the long, short, narrow and mini formats
+  - description: The phrase 3 minutes ago shortened to 3m
+    path: screenshots/screenshot.png
+  - description: Rounding the same interval two ways, cutoffs, calendar dates, custom decades and multiple time units
     path: screenshots/overview.png
+  - description: Relative times in six languages across the long, short, narrow and mini formats
+    path: screenshots/overview_2.png
 
 resolution: workspace
 

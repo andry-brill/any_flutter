@@ -4,7 +4,7 @@ final blueLine = [dpI(-6, 8), dpI(-3, -3), dpI(0, 0), dpI(3, 7), dpI(6, 2), dpI(
 
 final blueLineMod = [dpI(-6, 4), dpI(-3, 1), dpI(0, -2), dpI(3, 6), dpI(6, 10), dpI(9, 1), dpI(12, 5), dpI(15, 0)];
 
-final orangeLine = [
+final greenLine = [
   dpI(-6, 8),
   dpI(-4, -3),
   dpI(-2, 5),
@@ -18,7 +18,7 @@ final orangeLine = [
   dpI(16, 10),
 ];
 
-final orangeLineMod = [
+final greenLineMod = [
   dpI(-6, 4),
   dpI(-4, 0),
   dpI(-2, -1),
@@ -32,17 +32,19 @@ final orangeLineMod = [
   dpI(16, 0),
 ];
 
-const thickness1 = ThicknessData(size: Px(4), color: Colors.blue);
-const thickness2 = ThicknessData(size: Px(4), color: Colors.deepOrange);
+const thickness1 = ThicknessData(size: Px(4), color: DemoColors.blue);
+const thickness2 = ThicknessData(size: Px(4), color: DemoColors.green);
+
+final _greenAccent = DemoColors.green.withValues(alpha: .72);
 
 final initialCharts = [
   LineData(line: blueLine, thickness: thickness1),
-  LineData(line: orangeLine, thickness: thickness2),
+  LineData(line: greenLine, thickness: thickness2),
 ];
 
 final toggleCharts = [
   LineData(line: blueLineMod, thickness: thickness1),
-  LineData(line: orangeLineMod, thickness: thickness2),
+  LineData(line: greenLineMod, thickness: thickness2),
 ];
 
 final lineBase = ExampleChart(title: 'BASE', initialCharts: initialCharts, toggleCharts: toggleCharts);
@@ -95,7 +97,7 @@ List<ExampleChart> lineCharts() {
       subtitle: 'Fill under the line with a vertical gradient from line color to transparent.',
       modifier: (c) => c.copyWith(
         areaGradient: LinearGradient(
-          colors: [c.thickness.color, Colors.white],
+          colors: [c.thickness.color, DemoColors.background],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
         ),
@@ -106,7 +108,7 @@ List<ExampleChart> lineCharts() {
       subtitle: 'Horizontal then vertical segments; step occurs midway between each pair of points.',
       modifier: (c) => c.copyWith(
         lineType: const SteppedLineData.middle(),
-        pointStyle: CircleDataPointStyle(radius: Px(2), color: Color(0xFF272727)),
+        pointStyle: CircleDataPointStyle(radius: Px(2), color: DemoColors.gray),
       ),
     ),
     lineFull.modify(
@@ -116,9 +118,9 @@ List<ExampleChart> lineCharts() {
         // origin: Offset(-20, 10),
         rotation: ChartRotation.d90,
         lineType: const SteppedLineData.end(isStrokeCapRound: true, isStrokeJoinRound: true),
-        pointStyle: CircleDataPointStyle(radius: Px(2), color: Color(0xFF272727)),
+        pointStyle: CircleDataPointStyle(radius: Px(2), color: DemoColors.gray),
         areaGradient: LinearGradient(
-          colors: [c.thickness.color.withValues(alpha: 0.5), Colors.white.withValues(alpha: 0.0)],
+          colors: [c.thickness.color.withValues(alpha: 0.5), DemoColors.background.withValues(alpha: 0.0)],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
         ),
@@ -129,9 +131,9 @@ List<ExampleChart> lineCharts() {
       modifier: (c) => c.copyWith(
         lineType: const SteppedLineData.end(isStrokeCapRound: true, isStrokeJoinRound: true),
         rotation: ChartRotation.d180,
-        pointStyle: CircleDataPointStyle(radius: Px(2), color: Color(0xFF272727)),
+        pointStyle: CircleDataPointStyle(radius: Px(2), color: DemoColors.gray),
         areaGradient: LinearGradient(
-          colors: [c.thickness.color.withValues(alpha: 0.5), Colors.white.withValues(alpha: 0.0)],
+          colors: [c.thickness.color.withValues(alpha: 0.5), DemoColors.background.withValues(alpha: 0.0)],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
         ),
@@ -142,9 +144,9 @@ List<ExampleChart> lineCharts() {
       modifier: (c) => c.copyWith(
         lineType: const SteppedLineData.end(isStrokeCapRound: true, isStrokeJoinRound: true),
         rotation: ChartRotation.d270,
-        pointStyle: CircleDataPointStyle(radius: Px(2), color: Color(0xFF272727)),
+        pointStyle: CircleDataPointStyle(radius: Px(2), color: DemoColors.gray),
         areaGradient: LinearGradient(
-          colors: [c.thickness.color.withValues(alpha: 0.5), Colors.white.withValues(alpha: 0.0)],
+          colors: [c.thickness.color.withValues(alpha: 0.5), DemoColors.background.withValues(alpha: 0.0)],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
         ),
@@ -154,9 +156,9 @@ List<ExampleChart> lineCharts() {
       title: 'Stepped (end) with transform',
       modifier: (c) => c.copyWith(
         lineType: const SteppedLineData.end(isStrokeCapRound: true, isStrokeJoinRound: true),
-        pointStyle: CircleDataPointStyle(radius: Px(2), color: Color(0xFF272727)),
+        pointStyle: CircleDataPointStyle(radius: Px(2), color: DemoColors.gray),
         areaGradient: LinearGradient(
-          colors: [c.thickness.color.withValues(alpha: 0.5), Colors.white.withValues(alpha: 0.0)],
+          colors: [c.thickness.color.withValues(alpha: 0.5), DemoColors.background.withValues(alpha: 0.0)],
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
         ),
@@ -328,27 +330,27 @@ List<ExampleChart> lineCharts() {
             DataPoint(
               x: xI(0),
               dy: yI(4),
-              data: {IThicknessOverride: ThicknessOverride(size: Px(8), color: Colors.pink)},
+              data: {IThicknessOverride: ThicknessOverride(size: Px(8), color: DemoColors.gray)},
             ),
             DataPoint(
               x: xI(2),
               dy: yI(8),
-              data: {IThicknessOverride: ThicknessOverride(size: Px(24), color: Colors.purpleAccent)},
+              data: {IThicknessOverride: ThicknessOverride(size: Px(24), color: _greenAccent)},
             ),
             DataPoint(
               x: xI(6),
               dy: yI(2),
-              data: {IThicknessOverride: ThicknessOverride(size: Px(16), color: Colors.pink)},
+              data: {IThicknessOverride: ThicknessOverride(size: Px(16), color: DemoColors.gray)},
             ),
             DataPoint(
               x: xI(8),
               dy: yI(5),
-              data: {IThicknessOverride: ThicknessOverride(size: Px(24), color: Colors.purpleAccent)},
+              data: {IThicknessOverride: ThicknessOverride(size: Px(24), color: _greenAccent)},
             ),
             DataPoint(
               x: xI(10),
               dy: yI(7),
-              data: {IThicknessOverride: ThicknessOverride(size: Px(8), color: Colors.pink)},
+              data: {IThicknessOverride: ThicknessOverride(size: Px(8), color: DemoColors.gray)},
             ),
           ],
           thickness: thickness1,
@@ -360,27 +362,27 @@ List<ExampleChart> lineCharts() {
             DataPoint(
               x: xI(0),
               dy: yI(4),
-              data: {IThicknessOverride: ThicknessOverride(size: Px(8), color: Colors.pink)},
+              data: {IThicknessOverride: ThicknessOverride(size: Px(8), color: DemoColors.gray)},
             ),
             DataPoint(
               x: xI(2),
               dy: yI(8),
-              data: {IThicknessOverride: ThicknessOverride(size: Px(24), color: Colors.purpleAccent)},
+              data: {IThicknessOverride: ThicknessOverride(size: Px(24), color: _greenAccent)},
             ),
             DataPoint(
               x: xI(6),
               dy: yI(2),
-              data: {IThicknessOverride: ThicknessOverride(size: Px(16), color: Colors.pink)},
+              data: {IThicknessOverride: ThicknessOverride(size: Px(16), color: DemoColors.gray)},
             ),
             DataPoint(
               x: xI(8),
               dy: yI(5),
-              data: {IThicknessOverride: ThicknessOverride(size: Px(24), color: Colors.purpleAccent)},
+              data: {IThicknessOverride: ThicknessOverride(size: Px(24), color: _greenAccent)},
             ),
             DataPoint(
               x: xI(10),
               dy: yI(7),
-              data: {IThicknessOverride: ThicknessOverride(size: Px(8), color: Colors.pink)},
+              data: {IThicknessOverride: ThicknessOverride(size: Px(8), color: DemoColors.gray)},
             ),
           ],
           thickness: thickness1,
@@ -400,13 +402,13 @@ List<ExampleChart> lineCharts() {
             DataPoint(
               x: xI(2),
               dy: yI(8),
-              data: {IThicknessOverride: ThicknessOverride(color: Colors.pink)},
+              data: {IThicknessOverride: ThicknessOverride(color: DemoColors.gray)},
             ),
             DataPoint(x: xI(6), dy: yI(2)),
             DataPoint(
               x: xI(8),
               dy: yI(5),
-              data: {IThicknessOverride: ThicknessOverride(color: Colors.purpleAccent)},
+              data: {IThicknessOverride: ThicknessOverride(color: _greenAccent)},
             ),
             DataPoint(x: xI(10), dy: yI(7)),
           ],
@@ -420,13 +422,13 @@ List<ExampleChart> lineCharts() {
             DataPoint(
               x: xI(2),
               dy: yI(2),
-              data: {IThicknessOverride: ThicknessOverride(color: Colors.purpleAccent)},
+              data: {IThicknessOverride: ThicknessOverride(color: _greenAccent)},
             ),
             DataPoint(x: xI(6), dy: yI(8)),
             DataPoint(
               x: xI(8),
               dy: yI(2),
-              data: {IThicknessOverride: ThicknessOverride(color: Colors.pink)},
+              data: {IThicknessOverride: ThicknessOverride(color: DemoColors.gray)},
             ),
             DataPoint(x: xI(10), dy: yI(9)),
           ],
@@ -447,13 +449,13 @@ List<ExampleChart> lineCharts() {
             DataPoint(
               x: xI(2),
               dy: yI(8),
-              data: {IThicknessOverride: ThicknessOverride(color: Colors.pink)},
+              data: {IThicknessOverride: ThicknessOverride(color: DemoColors.gray)},
             ),
             DataPoint(x: xI(6), dy: yI(2)),
             DataPoint(
               x: xI(8),
               dy: yI(5),
-              data: {IThicknessOverride: ThicknessOverride(color: Colors.purpleAccent)},
+              data: {IThicknessOverride: ThicknessOverride(color: _greenAccent)},
             ),
             DataPoint(x: xI(10), dy: yI(7)),
           ],
@@ -467,13 +469,13 @@ List<ExampleChart> lineCharts() {
             DataPoint(
               x: xI(2),
               dy: yI(2),
-              data: {IThicknessOverride: ThicknessOverride(color: Colors.purpleAccent)},
+              data: {IThicknessOverride: ThicknessOverride(color: _greenAccent)},
             ),
             DataPoint(x: xI(6), dy: yI(8)),
             DataPoint(
               x: xI(8),
               dy: yI(2),
-              data: {IThicknessOverride: ThicknessOverride(color: Colors.pink)},
+              data: {IThicknessOverride: ThicknessOverride(color: DemoColors.gray)},
             ),
             DataPoint(x: xI(10), dy: yI(9)),
           ],
@@ -545,13 +547,13 @@ List<ExampleChart> lineCharts() {
             DataPoint(
               x: xI(2),
               dy: yI(8),
-              data: {IThicknessOverride: ThicknessOverride(size: Px(8), color: Colors.pink)},
+              data: {IThicknessOverride: ThicknessOverride(size: Px(8), color: DemoColors.gray)},
             ),
             DataPoint(x: xI(6), dy: yI(2)),
             DataPoint(
               x: xI(8),
               dy: yI(5),
-              data: {IThicknessOverride: ThicknessOverride(size: Px(16), color: Colors.deepOrange)},
+              data: {IThicknessOverride: ThicknessOverride(size: Px(16), color: DemoColors.green)},
             ),
             DataPoint(x: xI(10), dy: yI(7)),
           ],
@@ -565,7 +567,7 @@ List<ExampleChart> lineCharts() {
             DataPoint(
               x: xI(2),
               dy: yI(2),
-              data: {IThicknessOverride: ThicknessOverride(size: Px(16), color: Colors.deepOrange)},
+              data: {IThicknessOverride: ThicknessOverride(size: Px(16), color: DemoColors.green)},
             ),
             DataPoint(
               x: xI(6),
@@ -575,7 +577,7 @@ List<ExampleChart> lineCharts() {
             DataPoint(
               x: xI(8),
               dy: yI(2),
-              data: {IThicknessOverride: ThicknessOverride(size: Px(8), color: Colors.pink)},
+              data: {IThicknessOverride: ThicknessOverride(size: Px(8), color: DemoColors.gray)},
             ),
             DataPoint(x: xI(10), dy: yI(9)),
           ],

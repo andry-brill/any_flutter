@@ -2,6 +2,7 @@ import 'package:any_timeago/any_timeago.dart';
 import 'package:any_timeago/locales/en.dart' as en;
 import 'package:any_timeago/locales/es.dart' as es;
 import 'package:any_timeago/locales/fr.dart' as fr;
+import 'package:any_timeago/locales/ja.dart' as ja;
 import 'package:any_timeago/locales/pl.dart' as pl;
 import 'package:any_timeago/locales/sv.dart' as sv;
 import 'package:any_timeago/steps/intl_twitter.dart' as twitter;
@@ -25,14 +26,7 @@ class TimeAgoExample extends StatelessWidget {
       child: MaterialApp(
         title: 'any_timeago',
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          scaffoldBackgroundColor: DemoColors.background,
-          colorScheme: ColorScheme.fromSeed(
-            seedColor: DemoColors.blue,
-            primary: DemoColors.blue,
-            onSurface: DemoColors.ink,
-          ),
-        ),
+        theme: ThemeData(scaffoldBackgroundColor: DemoColors.canvas, colorScheme: DemoColors.scheme),
         home: const _ExamplePage(),
       ),
     );
@@ -269,7 +263,7 @@ class _ShowcaseRow {
   final String? explanation;
 }
 
-const _tableAccent = DemoColors.sky;
+const _tableAccent = DemoColors.blueTint;
 const _tableRadius = BorderRadius.all(Radius.circular(12));
 const _tableBorderSide = BorderSide(color: DemoColors.divider);
 const _tableBorder = TableBorder(
@@ -290,7 +284,7 @@ Widget _roundedTable(Table table) {
 class FormatShowcase extends StatelessWidget {
   const FormatShowcase({super.key});
 
-  /// The app and the README gallery show the same localized examples.
+  /// The README gallery features a selection of these localized examples.
   static List<({String language, String feature, Map<String, String> formats})> get examples {
     final rows = <_FormatShowcaseRow>[
       _FormatShowcaseRow(
@@ -302,6 +296,11 @@ class FormatShowcase extends StatelessWidget {
         language: 'English',
         feature: 'Future',
         valueFor: (format) => durationAgo(const Duration(hours: -2), locale: en.locale, format: format),
+      ),
+      _FormatShowcaseRow(
+        language: 'Japanese',
+        feature: 'Future',
+        valueFor: (format) => durationAgo(const Duration(hours: -2), locale: ja.locale, format: format),
       ),
       _FormatShowcaseRow(
         language: 'Polish',
@@ -444,7 +443,14 @@ class FormatShowcase extends StatelessWidget {
                     ],
                   ),
                 ),
-                for (final value in row.formats.values) cell(SelectableText(value, textAlign: TextAlign.center)),
+                for (final value in row.formats.values)
+                  cell(
+                    SelectableText(
+                      value,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: DemoColors.blue, fontWeight: FontWeight.w600),
+                    ),
+                  ),
               ],
             ),
         ],

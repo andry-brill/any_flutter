@@ -46,6 +46,8 @@ const progress = text.Text(
 
 Change the width, text scale and reading direction. The last sample combines uppercase and padding modifiers.
 
+![Start, middle and end ellipsis on the same filename, styled spans, combined modifiers and multiline text](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_text/screenshots/overview_2.png)
+
 From the repository root, run the [example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_text/example/lib/main.dart) with the following commands.
 
 ```sh

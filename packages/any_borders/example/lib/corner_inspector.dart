@@ -3,6 +3,8 @@ import 'dart:math' as math;
 import 'package:any_borders/any_borders.dart';
 import 'package:material_ui/material_ui.dart' hide BoxBorder, BoxDecoration;
 
+import 'demo_palette.dart';
+
 /// Inspect the canonical curves used by both complete paths and side fills.
 class CornerInspector extends StatefulWidget {
   const CornerInspector({super.key});
@@ -130,7 +132,7 @@ class _InspectorPainter extends CustomPainter {
     required this.reflex,
     required this.reported,
   });
-  static const blue = Color(0xff1565c0), orange = Color(0xffd45b15), green = Color(0xff14825c);
+  static const blue = DemoColors.blue, gray = DemoColors.gray, green = DemoColors.green;
   void label(Canvas canvas, String text, Offset point, Color color) {
     final painter = TextPainter(
       text: TextSpan(
@@ -184,7 +186,7 @@ class _InspectorPainter extends CustomPainter {
       canvas.scale(1.6);
       canvas.translate(-105, -55);
       for (final entry in [
-        (ShapeBase.outerBorder, orange, c.outerCorners),
+        (ShapeBase.outerBorder, gray, c.outerCorners),
         (ShapeBase.innerBorder, green, c.innerCorners),
         (ShapeBase.shapeBorder, blue, c.shapeCorners),
       ]) {
@@ -199,8 +201,8 @@ class _InspectorPainter extends CustomPainter {
           drawCorner(canvas, corner, entry.$2);
         }
       }
-      label(canvas, 'top: 20 centered', const Offset(45, -37), orange);
-      label(canvas, 'bottom: 40 centered', const Offset(35, 140), orange);
+      label(canvas, 'top: 20 centered', const Offset(45, -37), gray);
+      label(canvas, 'bottom: 40 centered', const Offset(35, 140), gray);
     } else {
       canvas.translate(-70, reflex ? 35 : -55);
       final theta = angle * math.pi / 180 * (reflex ? -1 : 1),
@@ -225,11 +227,11 @@ class _InspectorPainter extends CustomPainter {
             previousDistance: width * (1 - align) / 2,
             nextDistance: nextWidth * (1 - align) / 2,
           );
-      canvas.drawLine(Offset.zero, u * 210, Paint()..color = Colors.black26);
-      canvas.drawLine(Offset.zero, v * 210, Paint()..color = Colors.black26);
-      label(canvas, 'previous', u * 220, Colors.black87);
-      label(canvas, 'next', v * 220, Colors.black87);
-      for (final entry in [(outer, orange), (inner, green), (source, blue)]) {
+      canvas.drawLine(Offset.zero, u * 210, Paint()..color = DemoColors.gray.withValues(alpha: .32));
+      canvas.drawLine(Offset.zero, v * 210, Paint()..color = DemoColors.gray.withValues(alpha: .32));
+      label(canvas, 'previous', u * 220, DemoColors.text);
+      label(canvas, 'next', v * 220, DemoColors.text);
+      for (final entry in [(outer, gray), (inner, green), (source, blue)]) {
         drawCorner(canvas, entry.$1, entry.$2);
       }
       label(

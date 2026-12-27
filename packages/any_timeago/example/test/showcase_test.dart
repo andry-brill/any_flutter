@@ -13,13 +13,14 @@ void main() {
     expect(find.text('3 min ago'), findsOneWidget);
     expect(find.text('3m ago'), findsOneWidget);
     expect(find.text('3m'), findsOneWidget);
-    for (final language in ['English', 'Polish', 'Swedish', 'Spanish', 'French']) {
+    for (final language in ['English', 'Japanese', 'Polish', 'Swedish', 'Spanish', 'French']) {
       expect(find.text(language), findsWidgets);
     }
     final examples = FormatShowcase.examples;
     expect(examples.map((example) => (example.language, example.feature)), [
       ('English', 'Past'),
       ('English', 'Future'),
+      ('Japanese', 'Future'),
       ('Polish', 'Future'),
       ('English', 'Cutoff'),
       ('Swedish', 'Cutoff'),

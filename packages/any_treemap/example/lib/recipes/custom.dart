@@ -2,6 +2,9 @@ import 'package:any_treemap/any_treemap.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+// The custom recipe can be copied without the example's Material theme.
+const _fallbackTextColor = Color(0xFF343943);
+
 /// A complete recipe using only design-neutral Flutter APIs.
 Widget customTreemapBreadcrumb(
   BuildContext context,
@@ -20,7 +23,7 @@ Widget customTreemapLegendTitle(BuildContext context, String title) =>
 Widget customTreemapLegendLabel(BuildContext context, TreemapLegendEntry entry) => Text(entry.label);
 
 Widget customTreemapLegendPointer(BuildContext context, Color color, double fraction) =>
-    TreemapLegendPointer(color: DefaultTextStyle.of(context).style.color ?? const Color(0xFF202020));
+    TreemapLegendPointer(color: DefaultTextStyle.of(context).style.color ?? _fallbackTextColor);
 
 Widget customTreemapTooltip(BuildContext context, Widget child) => TreemapTooltipContainer(
   child: DefaultTextStyle(
@@ -54,7 +57,7 @@ class _CustomBreadcrumbState extends State<CustomTreemapBreadcrumbItem> {
   @override
   Widget build(BuildContext context) {
     final enabled = !widget.isCurrent && widget.onPressed != null;
-    final color = DefaultTextStyle.of(context).style.color ?? const Color(0xFF202020);
+    final color = DefaultTextStyle.of(context).style.color ?? _fallbackTextColor;
     return FocusableActionDetector(
       focusNode: _focusNode,
       enabled: enabled,

@@ -14,8 +14,12 @@ topics:
   - responsive
 
 screenshots:
-  - description: Shrinkable Flex rows with middle ellipses and compact labels above five named grid areas
+  - description: Five icons in a grid with tiles spanning different rows and columns
+    path: screenshots/screenshot.png
+  - description: A photo toolbar adapts to less space using middle ellipsis, compact labels and icons
     path: screenshots/overview.png
+  - description: Named grid areas, collapsed and expanded category chips, and a change in priority order
+    path: screenshots/overview_2.png
 
 resolution: workspace
 

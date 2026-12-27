@@ -44,6 +44,8 @@ const trend = SparklinesChart(
 
 Open the chart gallery or explore individual settings in the [interactive showcase](https://github.com/andry-brill/any_flutter/blob/main/packages/any_sparklines/site/README.md).
 
+![Combined lines and bars, stacked bars, three flowing lines with variable widths and pie slices of different thicknesses](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_sparklines/screenshots/overview_2.png)
+
 From the repository root, run the [example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_sparklines/example/lib/main.dart) with the following commands.
 
 ```sh

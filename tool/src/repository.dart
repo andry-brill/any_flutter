@@ -1,11 +1,34 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:path/path.dart' as path;
 import 'package:pub_semver/pub_semver.dart';
 import 'package:yaml/yaml.dart';
 
 const repository = 'https://github.com/andry-brill/any_flutter';
+const screenshotFiles = ['screenshot.png', 'overview.png', 'overview_2.png'];
+
+void checkPng(File file) {
+  if (!file.existsSync() || file.lengthSync() >= 4 * 1024 * 1024) {
+    throw StateError('Missing or oversized screenshot: ${file.path}');
+  }
+  final input = file.openSync();
+  try {
+    final header = ByteData.sublistView(input.readSync(24));
+    if (header.lengthInBytes != 24 ||
+        header.getUint32(0) != 0x89504e47 ||
+        header.getUint32(4) != 0x0d0a1a0a ||
+        header.getUint32(12) != 0x49484452 ||
+        header.getUint32(16) != 1200 ||
+        header.getUint32(20) != 1200) {
+      throw StateError('Expected a 1200 × 1200 PNG: ${file.path}');
+    }
+  } finally {
+    input.closeSync();
+  }
+}
+
 List<String> get webPackages => [
   for (final package in packages)
     if (!package.pure) package.name,
@@ -182,7 +205,7 @@ void inspectArchive(String directory, String output) {
     'LICENSE',
     'pubspec.yaml',
     'lib/${path.basename(directory)}.dart',
-    'screenshots/overview.png',
+    for (final name in screenshotFiles) 'screenshots/$name',
     if (app) ...[
       'example/pubspec.yaml',
       'example/lib/main.dart',

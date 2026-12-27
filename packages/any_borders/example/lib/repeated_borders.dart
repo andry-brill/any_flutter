@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:any_borders/any_borders.dart';
 import 'package:material_ui/material_ui.dart' hide BoxBorder, BoxDecoration;
 
+import 'demo_palette.dart';
 import 'example_animation.dart';
 
 /// One full gallery row, painted with a single retained decoration renderer.
@@ -16,8 +17,8 @@ class RepeatedBordersExample extends StatefulWidget {
   State<RepeatedBordersExample> createState() => _RepeatedBordersExampleState();
 }
 
-const greenD = Color(0xFF2E685F);
-const blueD = Color(0xFF57B7CF);
+const greenD = DemoColors.green;
+const blueD = DemoColors.blue;
 
 class _RepeatedBordersExampleState extends State<RepeatedBordersExample> {
   final _repaint = ValueNotifier<int>(0);
@@ -76,7 +77,7 @@ class _RepeatedBordersExampleState extends State<RepeatedBordersExample> {
         const SizedBox(height: 16),
         RepaintBoundary(
           child: ColoredBox(
-            color: Colors.white,
+            color: DemoColors.background,
             child: SizedBox(
               height: 300,
               child: ClipRect(
