@@ -1,0 +1,457 @@
+{
+  "baseline": "956c606",
+  "platform": "Windows x64, Flutter 3.47.9, Dart 3.13.7, flutter test --no-pub",
+  "straight": {
+    "harness": "straight_geometry.dart on each revision, five paired runs alternating order, each sample is the median of seven warmed batches. Percent changes compare the two medians. Cached paint records a picture without rasterization.",
+    "rows": [
+      {
+        "case": "rounded box",
+        "beforeUs": [
+          85.323,
+          94.07,
+          78.119,
+          74.466,
+          79.177
+        ],
+        "afterUs": [
+          67.046,
+          71.2,
+          64.979,
+          77.254,
+          75.38
+        ],
+        "beforeMedianUs": 79.177,
+        "afterMedianUs": 71.2,
+        "changePercent": -10.075
+      },
+      {
+        "case": "bevel box",
+        "beforeUs": [
+          24.106,
+          38.631,
+          30.097,
+          26.73,
+          25.404
+        ],
+        "afterUs": [
+          21.254,
+          24.399,
+          23.661,
+          25.806,
+          31.546
+        ],
+        "beforeMedianUs": 26.73,
+        "afterMedianUs": 24.399,
+        "changePercent": -8.722
+      },
+      {
+        "case": "circular scoop",
+        "beforeUs": [
+          203.687,
+          213.226,
+          218.616,
+          223.437,
+          198.554
+        ],
+        "afterUs": [
+          189.676,
+          199.751,
+          212.503,
+          221.641,
+          203.957
+        ],
+        "beforeMedianUs": 213.226,
+        "afterMedianUs": 203.957,
+        "changePercent": -4.347
+      },
+      {
+        "case": "distinct side fills",
+        "beforeUs": [
+          128.65,
+          126.124,
+          132.22,
+          161.321,
+          126.877
+        ],
+        "afterUs": [
+          125.346,
+          124.173,
+          130.186,
+          173.693,
+          127.489
+        ],
+        "beforeMedianUs": 128.65,
+        "afterMedianUs": 127.489,
+        "changePercent": -0.903
+      },
+      {
+        "case": "authored boundaries",
+        "beforeUs": [
+          82.003,
+          79.061,
+          87.873,
+          88.037,
+          83.074
+        ],
+        "afterUs": [
+          70.901,
+          79.369,
+          78.73,
+          111.33,
+          78.489
+        ],
+        "beforeMedianUs": 83.074,
+        "afterMedianUs": 78.73,
+        "changePercent": -5.229
+      },
+      {
+        "case": "triangle",
+        "beforeUs": [
+          91.834,
+          92.211,
+          108.084,
+          111.056,
+          95.999
+        ],
+        "afterUs": [
+          90.164,
+          91.156,
+          92.537,
+          131.779,
+          94.137
+        ],
+        "beforeMedianUs": 95.999,
+        "afterMedianUs": 92.537,
+        "changePercent": -3.606
+      },
+      {
+        "case": "concave polygon",
+        "beforeUs": [
+          80.579,
+          63.667,
+          70.863,
+          75.81,
+          71.893
+        ],
+        "afterUs": [
+          68.816,
+          70.444,
+          64.963,
+          109.314,
+          70.997
+        ],
+        "beforeMedianUs": 71.893,
+        "afterMedianUs": 70.444,
+        "changePercent": -2.015
+      },
+      {
+        "case": "persistent tween",
+        "beforeUs": [
+          48.194,
+          48.179,
+          46.371,
+          56.439,
+          44.669
+        ],
+        "afterUs": [
+          44.612,
+          46.989,
+          45.546,
+          70.035,
+          46.146
+        ],
+        "beforeMedianUs": 48.179,
+        "afterMedianUs": 46.146,
+        "changePercent": -4.219
+      },
+      {
+        "case": "cached geometry",
+        "beforeUs": [
+          1.897,
+          1.991,
+          1.764,
+          2.544,
+          1.938
+        ],
+        "afterUs": [
+          0.057,
+          0.062,
+          0.053,
+          0.079,
+          0.051
+        ],
+        "beforeMedianUs": 1.938,
+        "afterMedianUs": 0.057,
+        "changePercent": -97.065
+      },
+      {
+        "case": "cached paint",
+        "beforeUs": [
+          11.485,
+          13.201,
+          13.388,
+          15.852,
+          11.749
+        ],
+        "afterUs": [
+          5.569,
+          5.533,
+          5.419,
+          7.299,
+          5.508
+        ],
+        "beforeMedianUs": 13.201,
+        "afterMedianUs": 5.533,
+        "changePercent": -58.089
+      }
+    ],
+    "thresholdPercent": 5,
+    "largestChangePercent": -0.903
+  },
+  "curves": {
+    "harness": "curved_geometry.dart, two warm-up batches, median of five batches of 60 fresh contours. Times in microseconds. Work counts for one invocation in debug mode.",
+    "cases": [
+      {
+        "name": "4 arcs",
+        "prepare": 81.683,
+        "regions": 320.317,
+        "work": {
+          "curves": 1
+        }
+      },
+      {
+        "name": "16 arcs",
+        "prepare": 56.317,
+        "regions": 359.783,
+        "work": {
+          "curves": 1
+        }
+      },
+      {
+        "name": "64 arcs",
+        "prepare": 135.5,
+        "regions": 1274.433,
+        "work": {
+          "curves": 1
+        }
+      },
+      {
+        "name": "arc",
+        "prepare": 132.217,
+        "regions": 403.017,
+        "work": {
+          "curves": 1,
+          "curveFit": 6
+        }
+      },
+      {
+        "name": "biarc",
+        "prepare": 72.95,
+        "regions": 290.45,
+        "work": {
+          "curves": 1,
+          "curveFit": 6
+        }
+      },
+      {
+        "name": "dense dashes",
+        "prepare": 86.167,
+        "regions": 948.867,
+        "work": {
+          "curves": 1,
+          "curveFit": 6,
+          "distanceMap": 1,
+          "intervals": 160
+        }
+      },
+      {
+        "name": "linked gaps",
+        "prepare": 90.95,
+        "regions": 597,
+        "work": {
+          "curves": 1,
+          "curveFit": 6,
+          "distanceMap": 1,
+          "marker": 2,
+          "boolean": 2,
+          "intervals": 4
+        }
+      },
+      {
+        "name": "width tween",
+        "prepare": 41.95,
+        "regions": 294.733,
+        "work": {
+          "curves": 1,
+          "curveFit": 6
+        }
+      }
+    ]
+  },
+  "gallery": {
+    "harness": "animation_geometry.dart and prepared_animation.dart with SETTLED_GEOMETRY_BENCHMARK=true. One 22-example gallery run per revision.",
+    "before": {
+      "freshMs": 80.589,
+      "persistentMs": 79.231
+    },
+    "after": {
+      "freshMs": 79.139,
+      "persistentMs": 80.207
+    }
+  },
+  "browser": {
+    "harness": "Chrome 159 headless, Flutter web CanvasKit profile builds of browser_animation.dart. Six pairs, eight seconds of warm-up before each eight-second trace. Baseline ran first in pairs 1–3 and second in pairs 4–6. Animation callback time includes framework work. The scene uses existing gallery examples.",
+    "runs": [
+      {
+        "variant": "before",
+        "run": 1,
+        "seconds": 8.016,
+        "animationCallbacks": 481,
+        "medianCallbackMs": 4.173,
+        "p95CallbackMs": 7.858
+      },
+      {
+        "variant": "after",
+        "run": 1,
+        "seconds": 8.016,
+        "animationCallbacks": 481,
+        "medianCallbackMs": 3.646,
+        "p95CallbackMs": 4.683
+      },
+      {
+        "variant": "before",
+        "run": 2,
+        "seconds": 8.016,
+        "animationCallbacks": 480,
+        "medianCallbackMs": 3.493,
+        "p95CallbackMs": 4.59
+      },
+      {
+        "variant": "after",
+        "run": 2,
+        "seconds": 8.013,
+        "animationCallbacks": 480,
+        "medianCallbackMs": 3.801,
+        "p95CallbackMs": 4.881
+      },
+      {
+        "variant": "before",
+        "run": 3,
+        "seconds": 8.015,
+        "animationCallbacks": 481,
+        "medianCallbackMs": 3.605,
+        "p95CallbackMs": 4.892
+      },
+      {
+        "variant": "after",
+        "run": 3,
+        "seconds": 8.002,
+        "animationCallbacks": 480,
+        "medianCallbackMs": 3.962,
+        "p95CallbackMs": 4.837
+      },
+      {
+        "variant": "after",
+        "run": 4,
+        "seconds": 8.014,
+        "animationCallbacks": 481,
+        "medianCallbackMs": 3.947,
+        "p95CallbackMs": 6.349
+      },
+      {
+        "variant": "before",
+        "run": 4,
+        "seconds": 8.008,
+        "animationCallbacks": 480,
+        "medianCallbackMs": 3.791,
+        "p95CallbackMs": 4.683
+      },
+      {
+        "variant": "after",
+        "run": 5,
+        "seconds": 8.002,
+        "animationCallbacks": 479,
+        "medianCallbackMs": 4.201,
+        "p95CallbackMs": 6.469
+      },
+      {
+        "variant": "before",
+        "run": 5,
+        "seconds": 8.013,
+        "animationCallbacks": 480,
+        "medianCallbackMs": 3.641,
+        "p95CallbackMs": 4.594
+      },
+      {
+        "variant": "after",
+        "run": 6,
+        "seconds": 8.013,
+        "animationCallbacks": 480,
+        "medianCallbackMs": 3.913,
+        "p95CallbackMs": 4.78
+      },
+      {
+        "variant": "before",
+        "run": 6,
+        "seconds": 8.015,
+        "animationCallbacks": 480,
+        "medianCallbackMs": 3.86,
+        "p95CallbackMs": 4.848
+      }
+    ],
+    "coverage": {
+      "curvedBorderChecks": 105,
+      "borderHoleChecks": 90,
+      "multiFillChecks": 254400,
+      "pathOffsetChecks": 174,
+      "transitionChecks": 58812,
+      "devicePixelRatios": [
+        1,
+        2,
+        3
+      ],
+      "failed": 0
+    },
+    "medians": {
+      "baselineFirst": {
+        "before": {
+          "medianMs": 3.605,
+          "p95Ms": 4.892,
+          "callbacksPerSecond": 59.9659
+        },
+        "after": {
+          "medianMs": 3.801,
+          "p95Ms": 4.837,
+          "callbacksPerSecond": 59.9642
+        },
+        "changePercent": 5.4369
+      },
+      "featureFirst": {
+        "before": {
+          "medianMs": 3.791,
+          "p95Ms": 4.683,
+          "callbacksPerSecond": 59.9101
+        },
+        "after": {
+          "medianMs": 3.947,
+          "p95Ms": 6.349,
+          "callbacksPerSecond": 59.9276
+        },
+        "changePercent": 4.115
+      },
+      "combined": {
+        "before": {
+          "medianMs": 3.716,
+          "p95Ms": 4.7655,
+          "callbacksPerSecond": 59.938
+        },
+        "after": {
+          "medianMs": 3.93,
+          "p95Ms": 4.859,
+          "callbacksPerSecond": 59.9459
+        },
+        "changePercent": 5.7589
+      }
+    }
+  }
+}
