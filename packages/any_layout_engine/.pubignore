@@ -1,0 +1,8 @@
+/.dart_tool/
+/build/
+/doc/
+/test/
+/tool/
+/plan.md
+/pubspec.lock
+/analysis_options.yaml

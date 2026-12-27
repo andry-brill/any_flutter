@@ -1,0 +1,17 @@
+name: any_layout
+description: Engine-backed Flutter Flex and Grid widgets with auto shrink, adaptive controls, intrinsic tracks and native render-box measurement.
+version: 1.0.0
+repository: https://github.com/spendly-eu/spendly/tree/mvp/client/packages/any_layout
+issue_tracker: https://github.com/spendly-eu/spendly/issues
+environment:
+  sdk: '>=3.13.7 <4.0.0'
+  flutter: '>=3.47.9'
+dependencies:
+  flutter:
+    sdk: flutter
+  any_layout_engine: ^1.0.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  dartdoc: ^9.0.11

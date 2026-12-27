@@ -1,0 +1,3 @@
+*.xml -text
+*.json text eol=lf
+*.dart text eol=lf

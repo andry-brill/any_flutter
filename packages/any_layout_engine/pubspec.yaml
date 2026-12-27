@@ -1,0 +1,12 @@
+name: any_layout_engine
+description: Pure Dart in-flow Flexbox and Grid layout with synchronous host measurement, adaptive child sizing and fractional geometry.
+version: 1.0.0
+repository: https://github.com/spendly-eu/spendly/tree/mvp/client/packages/any_layout_engine
+issue_tracker: https://github.com/spendly-eu/spendly/issues
+environment:
+  sdk: '>=3.13.7 <4.0.0'
+dev_dependencies:
+  crypto: ^3.0.7
+  lints: ^6.0.0
+  test: ^1.31.0
+  xml: ^7.0.1

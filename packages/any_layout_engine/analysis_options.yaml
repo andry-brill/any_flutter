@@ -1,0 +1,6 @@
+include: package:lints/recommended.yaml
+analyzer:
+  exclude: [build/**, doc/**]
+formatter:
+  page_width: 256
+  trailing_commas: automate
