@@ -72,15 +72,21 @@ _flutter.loader.load({config: {renderer: new URLSearchParams(location.search).ge
     entrypoint?.deleteSync();
   }
 
-  for (final renderer in ['canvaskit', 'skwasm']) {
-    stdout.writeln('Running $app/$target with $renderer');
+  await checkRenderers('$app/$output', tests: tests);
+}
+
+Future<void> checkRenderers(String directory, {List<String>? tests}) async {
+  Future<void> runRenderer(String renderer) async {
+    stdout.writeln('Running $directory with $renderer');
     try {
-      await checkRenderer('$app/$output', renderer, tests: tests);
+      await checkRenderer(directory, renderer, tests: tests);
     } catch (error, stack) {
       stderr.writeln('[$renderer] $error\n$stack');
       exitCode = 1;
     }
   }
+
+  await Future.wait([runRenderer('canvaskit'), runRenderer('skwasm')]);
 }
 
 Future<void> checkRenderer(
@@ -162,7 +168,7 @@ Future<void> _runSuites(Chrome chrome, String url, String renderer, List<String>
       if (event.type == 'error' || event.type == 'assert') {
         finish('Chrome error: $message');
       } else if (report != null) {
-        stdout.writeln(message);
+        stdout.writeln('[$renderer] $message');
         final summary = report.add(message);
         if (summary != null) finish(summary);
       } else if (message == releaseSuccess || message.startsWith('FAIL:')) {

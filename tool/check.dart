@@ -25,10 +25,44 @@ enum PackageCheck { development, upgrade, archives, release }
   return selected.isEmpty ? null : (selected: selected, mode: mode);
 }
 
+/// Compare the tested merge tree to its base. Disable rename detection so
+/// both owners of a moved file are selected, including the deleted path.
+List<String>? changedFiles(String? base) {
+  if (base == null || !RegExp(r'^[0-9a-f]{40}$').hasMatch(base)) return null;
+  try {
+    final args = ['diff', '--no-renames', '--name-only', '-z', base, 'HEAD', '--'];
+    final diff = Process.runSync('git', args, stdoutEncoding: utf8);
+    if (diff.exitCode == 0) return (diff.stdout as String).split('\x00').where((file) => file.isNotEmpty).toList();
+  } on ProcessException catch (error) {
+    stderr.writeln(error);
+  } on FormatException catch (error) {
+    stderr.writeln(error);
+  }
+  return null;
+}
+
 Future<void> main(List<String> args) async {
+  // The Windows Pub launcher treats an unhandled Dart error (255) as an
+  // outdated snapshot and can retry the entire command through FVM.
+  try {
+    await _runChecks(args);
+  } catch (error, stack) {
+    stderr.writeln('$error\n$stack');
+    exitCode = 1;
+  }
+}
+
+Future<void> _runChecks(List<String> args) async {
   if (args.length == 1 && args.single == '--matrix') {
-    print('packages=${jsonEncode(packages.map((p) => p.matrix).toList())}');
-    print('web=${jsonEncode(webPackages)}');
+    final base = Platform.environment['CI_PR_BASE'];
+    final changes = changedFiles(base);
+    if (base != null && base.isNotEmpty && changes == null) {
+      stderr.writeln('Cannot determine the PR changes. Running full CI.');
+    }
+    final matrix = ciMatrix(packages, changes);
+    for (final entry in matrix.entries) {
+      print('${entry.key}=${jsonEncode(entry.value)}');
+    }
     return;
   }
   if (args.isEmpty) {
@@ -37,8 +71,6 @@ Future<void> main(List<String> args) async {
     await run('.', dart, ['analyze', 'test']);
     await run('.', dart, ['test', '-r', 'expanded']);
     checkMetadata();
-    await run('.', dart, ['run', 'tool/palette.dart', '--check']);
-    await run('.', dart, ['run', 'tool/update_readme.dart', '--check']);
     return;
   }
   final checks = packageChecks(args);
@@ -56,9 +88,10 @@ Future<void> main(List<String> args) async {
       case PackageCheck.upgrade:
         await withPackageSources(p, (root, copy) => validate(copy, root: root, upgrade: true));
       case PackageCheck.release:
+        await checkReleaseVersion(p);
         await validate(p, release: true);
         await checkArchive(p.directory, p.pure ? dart : flutter);
-        await checkRelease(p);
+        if (p.name == 'any_layout') await checkHostedLayout(p);
       case PackageCheck.development:
         await validate(p);
     }
@@ -75,7 +108,7 @@ Future<void> format(String owner) async {
   if (git.exitCode != 0) throw StateError(git.stderr.toString());
   final files = (git.stdout as String).split('\x00').where((f) {
     if (f.isEmpty || !File('$owner/$f').existsSync()) return false;
-    if (owner == '.' && (f.startsWith('packages/') || f.startsWith('tool/screenshots/'))) return false;
+    if (owner == '.' && f.startsWith('packages/')) return false;
     if (f == 'test/fixtures/taffy/fixtures.g.dart') return false;
     return !['example', 'site'].any((d) => f.startsWith('$d/') && File('$owner/$d/pubspec.yaml').existsSync());
   }).toList();
@@ -94,12 +127,7 @@ Future<void> validate(Package p, {String root = '.', bool upgrade = false, bool 
   await run(dir, sdk, ['test', if (!p.pure) '--no-pub', '-r', 'expanded']);
   if (p.name == 'any_layout_engine') {
     await run(dir, dart, ['run', 'tool/import_taffy.dart', '--verify']);
-    if (upgrade) {
-      await run(dir, dart, ['run', '--enable-asserts', 'example/main.dart']);
-    } else {
-      // Also checks the PNG generated from the example's actual output.
-      await run('.', dart, ['run', 'tool/console_overview.dart']);
-    }
+    await run(dir, dart, ['run', '--enable-asserts', 'example/main.dart']);
   }
   if (p.pure || p.name == 'any_treemap') {
     final exe = Platform.isWindows ? 'core-smoke.exe' : 'core-smoke';
@@ -210,7 +238,7 @@ Future<void> _saveGoldenDiffs(Package package) async {
   if (output != null) stderr.writeln('Saved golden differences in ${output.path}');
 }
 
-Future<void> checkRelease(Package p) async {
+Future<void> checkReleaseVersion(Package p) async {
   final tag = Platform.environment['GITHUB_REF'];
   if (tag != null && tag.startsWith('refs/tags/') && tag != 'refs/tags/${p.name}-v${p.version}') {
     throw StateError('Release tag does not match the package version.');
@@ -225,12 +253,11 @@ Future<void> checkRelease(Package p) async {
   } finally {
     client.close();
   }
-  // The workspace normally satisfies Layout's hosted constraint locally.
-  if (p.name == 'any_layout') {
-    await withPackageSources(p, (_, copy) async {
-      await run(copy.directory, flutter, ['pub', 'get', '--no-example']);
-      await run(copy.directory, flutter, ['test', '--no-pub', '-r', 'expanded']);
-      await checkArchive(copy.directory, flutter);
-    }, hosted: true);
-  }
 }
+
+// The workspace normally satisfies Layout's hosted constraint locally.
+Future<void> checkHostedLayout(Package p) => withPackageSources(p, (_, copy) async {
+  await run(copy.directory, flutter, ['pub', 'get', '--no-example']);
+  await run(copy.directory, flutter, ['test', '--no-pub', '-r', 'expanded']);
+  await checkArchive(copy.directory, flutter);
+}, hosted: true);

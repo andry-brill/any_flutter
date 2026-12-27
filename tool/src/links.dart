@@ -1,8 +1,10 @@
 import 'package:markdown/markdown.dart' as md;
 import 'package:path/path.dart' as path;
 
-import 'catalogue.dart';
 import 'repository.dart';
+
+const sourceOnly = {'any_layout', 'any_layout_engine', 'any_text'};
+const rawFiles = 'https://raw.githubusercontent.com/andry-brill/any_flutter/main/';
 
 Iterable<md.Element> _elements(List<md.Node> nodes) sync* {
   for (final node in nodes.whereType<md.Element>()) {

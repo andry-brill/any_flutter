@@ -12,39 +12,49 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       packages: ${{ steps.matrix.outputs.packages }}
+      minimum: ${{ steps.matrix.outputs.minimum }}
     steps:
       - uses: actions/checkout@v6
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version-file: .fvmrc
-          cache: true
-      - run: flutter pub get --enforce-lockfile
+      - uses: ./.github/actions/setup
       - id: matrix
         run: dart run tool/check.dart --matrix >> "$GITHUB_OUTPUT"
 
   minimum:
     needs: discover
-    name: Consumer on ${{ matrix.package.sdk }} ${{ matrix.package.minimum }} · ${{ matrix.package.name }}
+    name: Consumers on ${{ matrix.group.sdk }} ${{ matrix.group.version }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        package: ${{ fromJSON(needs.discover.outputs.packages) }}
+        group: ${{ fromJSON(needs.discover.outputs.minimum) }}
     steps:
       - uses: actions/checkout@v6
-      - if: matrix.package.sdk == 'dart'
+      - if: matrix.group.sdk == 'dart'
         uses: dart-lang/setup-dart@v1
         with:
-          sdk: ${{ matrix.package.minimum }}
-      - if: matrix.package.sdk == 'flutter'
+          sdk: ${{ matrix.group.version }}
+      - if: matrix.group.sdk == 'flutter'
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: ${{ matrix.package.minimum }}
+          flutter-version: ${{ matrix.group.version }}
           cache: true
       # Keep the older SDK outside the workspace, even if a package config exists.
-      - run: |
+      - name: Check each consumer independently
+        env:
+          PACKAGES: ${{ join(matrix.group.packages, ' ') }}
+        run: |
           cp tool/consumer.dart "$RUNNER_TEMP/consumer.dart"
-          dart "$RUNNER_TEMP/consumer.dart" ${{ matrix.package.name }}
+          test -n "$PACKAGES"
+          failed=0
+          for package in $PACKAGES; do
+            echo "::group::$package"
+            if ! dart "$RUNNER_TEMP/consumer.dart" "$package"; then
+              echo "::error::Minimum SDK check failed for $package"
+              failed=1
+            fi
+            echo "::endgroup::"
+          done
+          exit "$failed"
 
   latest:
     needs: discover

@@ -4,7 +4,7 @@ import 'dart:math';
 import 'package:any_treemap/treemap_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../benchmark/baseline.dart' show percentile;
+import '../benchmark/layout_benchmark.dart' show percentile;
 import 'support/layout_strategies.dart';
 
 const viewport = TreemapBounds.fromLTWH(5, 7, 400, 200);
@@ -300,6 +300,10 @@ void main() {
     final samples = List.generate(50, (i) => 50 - i);
     expect(percentile(samples, .5), 25);
     expect(percentile(samples, .95), 48);
+    expect(percentile(samples, 0), 1);
+    expect(percentile(samples, 1), 50);
+    expect(() => percentile([], .5), throwsArgumentError);
+    expect(() => percentile(samples, double.nan), throwsRangeError);
     expect(samples.first, 50);
   });
 }

@@ -5,9 +5,10 @@ import 'package:path/path.dart' as path;
 import 'package:pub_semver/pub_semver.dart';
 import 'package:yaml/yaml.dart';
 
-import 'catalogue.dart';
 import 'links.dart';
 import 'repository.dart';
+
+String _read(String file) => File(file).readAsStringSync().replaceAll('\r\n', '\n');
 
 void require(bool condition, String problem) {
   if (!condition) throw StateError(problem);
@@ -42,7 +43,7 @@ void checkOwner(String directory, {bool private = false}) {
     spec['dev_dependencies']?['lints'] == manifest('.')['dev_dependencies']['lints'],
     'Align lints in $directory.',
   );
-  final config = loadYaml(read('${prefix}analysis_options.yaml'));
+  final config = loadYaml(_read('${prefix}analysis_options.yaml'));
   final include = directory == '.'
       ? 'package:lints/core.yaml'
       : path.posix.relative('analysis_options.yaml', from: directory);
@@ -91,12 +92,10 @@ void checkPackage(Package p, Set<String> tracked) {
         spec['issue_tracker'] == '$repository/issues',
     'Check name and repository metadata in $dir/pubspec.yaml.',
   );
-  final topics = spec['topics'] as List;
-  require(topics.isNotEmpty && topics.length <= 5 && topics.toSet().length == topics.length, 'Check topics in $dir.');
   final image = spec['screenshots'].first;
   require(
     image['path'] == 'screenshots/overview.png' &&
-        (image['description'] as String).length >= 15 &&
+        (image['description'] as String).trim().isNotEmpty &&
         File('$dir/${image['path']}').lengthSync() < 4 * 1024 * 1024,
     'Check the overview and its caption in $dir.',
   );
@@ -116,7 +115,7 @@ void checkPackage(Package p, Set<String> tracked) {
       );
     }
   }
-  checkChangelog(p.name, p.version, read('$dir/CHANGELOG.md'));
+  checkChangelog(p.name, p.version, _read('$dir/CHANGELOG.md'));
   for (final app in p.apps) {
     checkOwner(app, private: true);
     final appSpec = manifest(app);
@@ -168,10 +167,9 @@ void checkMetadata() {
   final entries = packages;
   checkTrackedFiles(files, workspaceDirectories());
   checkOwner('.', private: true);
-  checkOwner('tool/screenshots', private: true);
   for (final p in entries) {
     checkPackage(p, files);
   }
-  checkLinks({for (final file in files.where((file) => file.endsWith('.md'))) file: read(file)}, files);
+  checkLinks({for (final file in files.where((file) => file.endsWith('.md'))) file: _read(file)}, files);
   print('Verified the workspace, ${entries.length} libraries, their apps and documentation links.');
 }

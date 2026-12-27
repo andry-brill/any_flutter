@@ -1,0 +1,11 @@
+name: Set up Flutter workspace
+description: Install the pinned SDK and resolve all workspace members from the root lockfile.
+runs:
+  using: composite
+  steps:
+    - uses: subosito/flutter-action@v2
+      with:
+        flutter-version-file: .fvmrc
+        cache: true
+    - shell: pwsh
+      run: flutter pub get --enforce-lockfile

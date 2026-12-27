@@ -59,13 +59,66 @@ class Package {
   Iterable<String> get apps =>
       ['example', 'site'].map((app) => '$directory/$app').where((app) => File('$app/pubspec.yaml').existsSync());
 
-  Map<String, String> get matrix => {
-    'name': name,
-    'sdk': pure ? 'dart' : 'flutter',
-    'minimum': minimum,
-    'runner': const {'any_treemap', 'any_layout', 'any_borders', 'any_text'}.contains(name)
-        ? 'windows-latest'
-        : 'ubuntu-latest',
+  String get runner => const {'any_treemap', 'any_layout', 'any_borders', 'any_text'}.contains(name)
+      ? 'windows-latest'
+      : 'ubuntu-latest';
+
+  Set<String> get dependencies => {
+    for (final owner in [spec, ...apps.map(manifest)])
+      for (final section in ['dependencies', 'dev_dependencies']) ...?(owner[section] as Map?)?.keys.cast<String>(),
+  };
+}
+
+/// Only narrow PRs with known owners. A manifest change can also remove an
+/// edge from the graph, so the current manifests alone would be insufficient.
+Set<String> affectedPackages(List<String>? changes, Map<String, Set<String>> dependencies) {
+  final all = dependencies.keys.toSet();
+  if (changes == null || changes.isEmpty) return all;
+  final affected = <String>{};
+  for (final file in changes) {
+    if (file == 'README.md' || file == 'AGENTS.md') continue;
+    final parts = file.split('/');
+    if (parts.length < 3 || parts.first != 'packages' || !all.contains(parts[1])) return all;
+    if (const {
+      'pubspec.yaml',
+      'pubspec.lock',
+      'pubspec_overrides.yaml',
+      'analysis_options.yaml',
+    }.contains(parts.last)) {
+      return all;
+    }
+    affected.add(parts[1]);
+  }
+  // Follow reverse dependencies transitively, including imports from apps.
+  var previousSize = -1;
+  while (previousSize != affected.length) {
+    previousSize = affected.length;
+    for (final entry in dependencies.entries) {
+      if (entry.value.any(affected.contains)) affected.add(entry.key);
+    }
+  }
+  return affected;
+}
+
+Map<String, List<Object>> ciMatrix(List<Package> libraries, List<String>? changes) {
+  final affected = affectedPackages(changes, {for (final p in libraries) p.name: p.dependencies});
+  final groups = <(String, String), List<String>>{};
+  for (final p in libraries) {
+    final key = (p.pure ? 'dart' : 'flutter', p.minimum);
+    (groups[key] ??= []).add(p.name);
+  }
+  return {
+    // Every package still runs archive and Git diff checks.
+    'packages': [
+      for (final p in libraries) {'name': p.name, 'runner': p.runner, 'validate': affected.contains(p.name)},
+    ],
+    'web': [
+      for (final p in libraries)
+        if (!p.pure && affected.contains(p.name)) p.name,
+    ],
+    'minimum': [
+      for (final entry in groups.entries) {'sdk': entry.key.$1, 'version': entry.key.$2, 'packages': entry.value},
+    ],
   };
 }
 

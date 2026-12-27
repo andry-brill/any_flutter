@@ -3,8 +3,7 @@ import 'dart:io';
 import 'package:pub_semver/pub_semver.dart';
 import 'package:test/test.dart';
 
-import '../tool/check.dart' show PackageCheck, packageChecks, withPackageSources;
-import '../tool/src/catalogue.dart';
+import '../tool/check.dart' show PackageCheck, changedFiles, packageChecks, withPackageSources;
 import '../tool/src/links.dart';
 import '../tool/src/metadata.dart';
 import '../tool/src/repository.dart';
@@ -28,6 +27,17 @@ void main() {
     expect(packageChecks(['any_text', '--archive']), isNull);
     expect(packageChecks(['--all', '--upgrade', '--release']), isNull);
     expect(packageChecks(['any_text', '--archives', '--upgrade']), isNull);
+  });
+
+  test('a mismatched release tag fails before validation with a normal CLI failure code', () async {
+    final result = await Process.run(
+      Platform.resolvedExecutable,
+      ['tool/check.dart', 'any_layout', '--release'],
+      environment: {'GITHUB_REF': 'refs/tags/any_layout-vinvalid'},
+    );
+    expect(result.exitCode, 1);
+    expect(result.stderr, contains('Release tag does not match'));
+    expect(result.stdout, isEmpty);
   });
 
   test('an upgrade resolves a focused workspace without changing the checkout or its lock', () async {
@@ -114,30 +124,78 @@ void main() {
     });
   });
 
-  test('minimum consumer jobs use the declared SDK independently of the development pin', () {
-    for (final package in packages) {
+  test('PRs keep every archive job and select native and web checks for owners and consumers', () {
+    final libraries = packages;
+    void check(List<String>? files, List<String> expected) {
+      final matrix = ciMatrix(libraries, files);
+      final jobs = matrix['packages']!.cast<Map>();
+      expect(jobs.map((job) => job['name']), libraries.map((p) => p.name), reason: '$files');
+      expect(
+        jobs.where((job) => job['validate']).map((job) => job['name']),
+        unorderedEquals(expected),
+        reason: '$files',
+      );
+      expect(matrix['web'], unorderedEquals(expected.where(webPackages.contains)), reason: '$files');
+    }
+
+    check(['README.md', 'AGENTS.md'], []);
+    check(['packages/any_timeago/README.md'], ['any_timeago']);
+    check(['packages/any_layout_engine/lib/engine.dart'], ['any_layout_engine', 'any_layout']);
+    check(['packages/any_text/lib/text.dart'], ['any_text', 'any_layout']);
+    check(['packages/any_layout/example/lib/main.dart'], ['any_layout']);
+    check(
+      ['packages/any_sparklines/site/web/index.html', 'packages/any_borders/test/a_test.dart'],
+      ['any_borders', 'any_sparklines'],
+    );
+    final all = libraries.map((p) => p.name).toList();
+    check(null, all);
+    check([], all);
+    for (final file in [
+      'tool/check.dart',
+      '.github/workflows/ci.yml',
+      '.fvmrc',
+      'pubspec.lock',
+      'packages/any_text/example/pubspec.yaml',
+      'packages/any_text/pubspec.yaml',
+      'packages/any_text/analysis_options.yaml',
+      'packages/removed/lib/old.dart',
+      'other.md',
+    ]) {
+      check(['packages/any_timeago/lib/main.dart', file], all);
+    }
+  });
+
+  test('dependent selection follows transitive dependencies and terminates on cycles', () {
+    final dependencies = {
+      'app': {'wrapper'},
+      'wrapper': {'library', 'app'},
+      'library': <String>{},
+      'other': <String>{},
+    };
+    expect(affectedPackages(['packages/library/lib/main.dart'], dependencies), {'app', 'wrapper', 'library'});
+  });
+
+  test('missing or unusable PR bases cannot narrow the matrix', () {
+    for (final base in [null, '', 'HEAD', '0' * 40]) {
+      expect(changedFiles(base), isNull);
+    }
+  });
+
+  test('minimum consumer jobs group each library once at its exact declared minimum', () {
+    final libraries = packages;
+    final jobs = ciMatrix(libraries, null)['minimum']!.cast<Map>();
+    expect(jobs.expand((job) => job['packages'] as List), unorderedEquals(libraries.map((p) => p.name)));
+    expect(jobs.map((job) => (job['sdk'], job['version'])).toSet(), hasLength(jobs.length));
+    for (final package in libraries) {
       final environment = package.spec['environment'];
       final isFlutter = environment['flutter'] != null;
       final constraint = VersionConstraint.parse(environment[isFlutter ? 'flutter' : 'sdk'] as String);
-      final job = package.matrix;
-      final minimum = Version.parse(job['minimum']!);
+      final job = jobs.singleWhere((job) => job['packages'].contains(package.name));
+      final minimum = Version.parse(job['version']);
       expect(job['sdk'], isFlutter ? 'flutter' : 'dart', reason: package.name);
       expect(constraint.allows(minimum), isTrue, reason: package.name);
       expect(constraint.allowsAny(VersionRange(max: minimum)), isFalse, reason: package.name);
     }
-  });
-
-  test('the catalogue can be refreshed without changing the surrounding text', () {
-    final sample = 'Before\n$start\nold\n$end\nAfter';
-    final updated = updateCatalogue(sample, packages);
-    expect(updated, startsWith('Before\n$start'));
-    expect(updated, endsWith('$end\nAfter'));
-    expect(updateCatalogue(updated, packages), updated);
-    for (final p in packages) {
-      expect(updated, contains('${p.directory}/screenshots/overview.png'));
-    }
-    expect(() => updateCatalogue('No markers', packages), throwsFormatException);
-    expect(() => updateCatalogue(sample, packages.sublist(1)), throwsStateError);
   });
 
   test('local, raw, GitHub and heading links resolve against versioned files', () {
@@ -156,7 +214,7 @@ void main() {
       '#other',
       '../IMAGE.png',
       '${rawFiles}missing.png',
-      'https://pub.dev/packages/any_layout_engine',
+      for (final name in sourceOnly) 'https://pub.dev/packages/$name',
     ]) {
       expect(() => check(target), throwsStateError, reason: target);
     }
@@ -172,7 +230,6 @@ void main() {
     for (final file in [
       'library/pubspec.lock',
       'example/pubspec.lock',
-      'tool/screenshots/pubspec.lock',
       'pubspec_overrides.yaml',
       'test/pubspec_overrides.yaml',
       'lib/.github/workflows/ci.yml',
@@ -207,6 +264,7 @@ void main() {
 ├── CHANGELOG.md
 ├── LICENSE
 ├── THIRD_PARTY_LICENSE_GRID
+├── THIRD_PARTY_LICENSE_ROBOTO_MONO
 ├── THIRD_PARTY_LICENSE_TAFFY
 ├── pubspec.yaml
 ├── example
@@ -224,7 +282,13 @@ void main() {
       () => inspectArchive(directory, contents.replaceFirst('├── LICENSE', '├── LICENSE.extra')),
       throwsStateError,
     );
-    for (final file in ['THIRD_PARTY_LICENSE_GRID', 'main.dart', 'console.dart', 'overview.png']) {
+    for (final file in [
+      'THIRD_PARTY_LICENSE_GRID',
+      'THIRD_PARTY_LICENSE_ROBOTO_MONO',
+      'main.dart',
+      'console.dart',
+      'overview.png',
+    ]) {
       expect(() => inspectArchive(directory, contents.replaceFirst(file, '')), throwsStateError);
     }
     for (final file in ['site', 'test', 'pubspec.lock', 'pubspec_overrides.yaml', 'tool']) {

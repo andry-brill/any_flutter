@@ -28,7 +28,6 @@ dependencies:
     sdk: flutter
 
 dev_dependencies:
-  dartdoc: ^9.0.11
   flutter_test:
     sdk: flutter
   lints: ^6.0.0

@@ -2,7 +2,14 @@ import 'dart:io';
 
 import 'package:any_treemap/treemap_core.dart';
 
-import 'baseline.dart' as baseline;
+int percentile(List<int> samples, double fraction) {
+  if (samples.isEmpty) throw ArgumentError.value(samples, 'samples');
+  if (!fraction.isFinite || fraction < 0 || fraction > 1) {
+    throw RangeError.range(fraction, 0, 1, 'fraction');
+  }
+  final sorted = [...samples]..sort();
+  return sorted[(fraction * sorted.length).ceil().clamp(1, sorted.length) - 1];
+}
 
 final class _Result {
   const _Result(this.name, this.samples, this.memoryDeltaBytes);
@@ -10,8 +17,6 @@ final class _Result {
   final String name;
   final List<int> samples;
   final int memoryDeltaBytes;
-
-  int percentile(double fraction) => baseline.percentile(samples, fraction);
 }
 
 TreemapNode<int> _flat(int count, {int revision = 0}) => TreemapNode(
@@ -60,9 +65,13 @@ _Result _measure(String name, int runs, void Function(int run) body) {
   return _Result(name, samples, memoryDelta < 0 ? 0 : memoryDelta);
 }
 
-Future<void> main(List<String> arguments) async {
-  if (arguments.contains('--baseline')) return baseline.runBaseline(arguments);
-  final verify = arguments.contains('--verify');
+void main(List<String> arguments) {
+  final verify = arguments.length == 1 && arguments.single == '--verify';
+  if (arguments.isNotEmpty && !verify) {
+    stderr.writeln('Usage: dart run benchmark/layout_benchmark.dart [--verify]');
+    exitCode = 64;
+    return;
+  }
   const viewport = TreemapBounds.fromLTWH(0, 0, 1600, 900);
   final results = <_Result>[];
 
@@ -134,8 +143,8 @@ Future<void> main(List<String> arguments) async {
   var failed = false;
   stdout.writeln('scenario,p50_us,p95_us,rss_delta_bytes,budget_us');
   for (final result in results) {
-    final p50 = result.percentile(.5);
-    final p95 = result.percentile(.95);
+    final p50 = percentile(result.samples, .5);
+    final p95 = percentile(result.samples, .95);
     final budget = p95BudgetsUs[result.name]!;
     stdout.writeln('${result.name},$p50,$p95,${result.memoryDeltaBytes},$budget');
     if (verify && (p95 > budget || result.memoryDeltaBytes > memoryBudget)) {

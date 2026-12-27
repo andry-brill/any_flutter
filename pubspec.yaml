@@ -9,11 +9,9 @@ workspace:
   - packages/*
   - packages/*/example
   - packages/*/site
-  - tool/screenshots
 
 dependencies:
   browser_launcher: ^1.2.0
-  image: ^4.13.1
   markdown: ^7.3.0
   path: ^1.9.1
   pub_semver: ^2.2.0

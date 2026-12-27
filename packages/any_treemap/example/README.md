@@ -132,8 +132,7 @@ fvm flutter test --no-pub test/showcase_golden_test.dart
 ```
 
 Review any differences on Windows before using `--update-goldens` for an intentional change.
-`test/goldens/spending-material.png` covers
-the interactive Spending demo. The [overview renderer](../../../tool/screenshots/test/overview_test.dart)
-uses the same spending data to draw the package image separately. Tests load the same
+`test/goldens/spending-material.png` covers the interactive Spending demo.
+Maintain the [package overview](../screenshots/overview.png) separately from the goldens. Tests load the same
 bundled [Inter font](https://github.com/google/fonts/tree/main/ofl/inter) as the
 app, under its [SIL Open Font License](assets/fonts/OFL.txt).
