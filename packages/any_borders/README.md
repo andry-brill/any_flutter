@@ -1,29 +1,26 @@
 # any_borders
 
-[![Tests](https://github.com/andry-brill/a-borders/actions/workflows/test.yml/badge.svg)](https://github.com/andry-brill/a-borders/actions/workflows/test.yml)
+[![pub package](https://img.shields.io/pub/v/any_borders.svg)](https://pub.dev/packages/any_borders) [![CI](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml/badge.svg)](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml)
 
-Draw solid, dashed or split borders anywhere Flutter accepts a `Decoration`.
-Style each side and corner independently, curve the edges, or define your
-own shape. Combine border layers with gradients, images, shadows and clipping.
+Draw borders that follow the shape of your Flutter widgets. Style each side and corner independently, curve or interrupt an edge, and layer fills, shadows and clipping.
 
-[Quick start](#quick-start) · [Curves and profiles](#curves-and-profiles) ·
-[Dashes](#dashes) · [Breaks and markers](#breaks-and-markers) ·
-[Animation](#animation) · [Extensions](#extending-the-package) ·
-[Paths and canvas](#working-with-paths-and-canvas) · [Flow diagram](#how-the-core-works)
+![Rounded, dashed, split and curved borders with shadows and custom corners](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_borders/example/web/screenshot.png)
 
-![Flutter gallery of border styles and custom shapes](https://raw.githubusercontent.com/andry-brill/a-borders/main/example/web/screenshot.png)
+**Related packages** · [any_layout](https://github.com/andry-brill/any_flutter/tree/main/packages/any_layout) · [any_sparklines](https://pub.dev/packages/any_sparklines) · [Full collection](https://github.com/andry-brill/any_flutter)
+
+[Quick start](#quick-start) · [Example](#example) · [Border configuration](#border-configuration) · [Curves and profiles](#curves-and-profiles) · [Dashes](#dashes) · [Breaks and markers](#breaks-and-markers) · [Animation](#animation) · [Extending the package](#extending-the-package)
 
 ## Quick start
 
-Add the package to your Flutter app with `flutter pub add any_borders`.
+This README covers the upcoming 4.0.0 API. For the published API, see the [3.3.0 guide](https://pub.dev/packages/any_borders/versions/3.3.0). Use a local checkout of [Any Flutter](https://github.com/andry-brill/any_flutter). If your app and the checkout share a parent directory, add the following to your app’s `pubspec.yaml`.
 
-To explore the [example app](https://github.com/andry-brill/a-borders/blob/main/example/lib/main.dart), start at the repository root.
-
-```sh
-cd example
-flutter pub get
-flutter run
+```yaml
+dependencies:
+  any_borders:
+    path: ../any_flutter/packages/any_borders
 ```
+
+Run `flutter pub get` in your app.
 
 Start with `BoxDecoration`. This card clips its child to the inside of
 the border so a photo can fill the card without covering the stroke.
@@ -56,6 +53,18 @@ The examples use `hide` to avoid clashes with Flutter's built-in types.
 If you need both sets of types, import `package:any_borders/any_borders.dart`
 with `as borders` and use `borders.BoxDecoration` alongside Flutter's
 `BoxDecoration`.
+
+## Example
+
+Compare rounded, beveled and dashed outlines. Tap the examples to see their transitions.
+
+From the repository root, run the [example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_borders/example/lib/main.dart) with the following commands.
+
+```sh
+cd packages/any_borders/example
+flutter pub get
+flutter run -d chrome
+```
 
 ## Border configuration
 
@@ -318,7 +327,7 @@ Markers inherit the outgoing fill unless you supply `fill`. Adding a point
 can change corner fitting. Use a paired box break to preserve the original
 box corners.
 
-Try both approaches in [Curves and breaks](https://github.com/andry-brill/a-borders/blob/main/example/lib/curved_borders.dart).
+Try both approaches in [Curves and breaks](https://github.com/andry-brill/any_flutter/blob/main/packages/any_borders/example/lib/curved_borders.dart).
 
 ## Animation
 
@@ -354,9 +363,9 @@ and outgoing side, including across the closing join.
 
 | Rounded crown | Ticket | Cut gem |
 | --- | --- | --- |
-| ![Crown with rounded points](https://raw.githubusercontent.com/andry-brill/a-borders/main/test/goldens/rounded_crown.png) | ![Ticket with inset edges](https://raw.githubusercontent.com/andry-brill/a-borders/main/test/goldens/alignment_ticket.png) | ![Gem with different stroke alignments](https://raw.githubusercontent.com/andry-brill/a-borders/main/test/goldens/alignment_gem.png) |
+| ![Crown with rounded points](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_borders/test/goldens/rounded_crown.png) | ![Ticket with inset edges](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_borders/test/goldens/alignment_ticket.png) | ![Gem with different stroke alignments](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_borders/test/goldens/alignment_gem.png) |
 
-See the [ticket and gem decorations](https://github.com/andry-brill/a-borders/blob/main/example/lib/alignment_figures.dart)
+See the [ticket and gem decorations](https://github.com/andry-brill/any_flutter/blob/main/packages/any_borders/example/lib/alignment_figures.dart)
 for examples with changing widths and alignments along a straight edge.
 
 ### Custom decorations
@@ -456,13 +465,13 @@ point, also implement `WholeEdgeProfile` and override `firstSegment`.
   Size it with `frame.width` or `frame.gap`. In `frame.at(x, y)`, the origin
   is the center of the stroke, x follows the side and y points inward.
 
-See [NotchedSideEnd and DotMarker](https://github.com/andry-brill/a-borders/blob/main/example/lib/curved_borders.dart) for
+See [NotchedSideEnd and DotMarker](https://github.com/andry-brill/any_flutter/blob/main/packages/any_borders/example/lib/curved_borders.dart) for
 complete implementations. Override `lerpTo` to animate custom settings.
 
 ### Custom corners
 
 Use your own corner wherever you would use `RoundedCorner`. The
-[NotchCorner example](https://github.com/andry-brill/a-borders/blob/main/example/lib/custom_corner.dart) covers straight
+[NotchCorner example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_borders/example/lib/custom_corner.dart) covers straight
 and curved sides.
 
 1. Extend `Corner` with immutable settings, `copyWith` and `lerpTo`.
@@ -496,7 +505,7 @@ const tab = TabDecoration(
 
 | Inside | Center | Outside |
 | --- | --- | --- |
-| ![Inside tab border](https://raw.githubusercontent.com/andry-brill/a-borders/main/test/goldens/tab_inside.png) | ![Centered tab border](https://raw.githubusercontent.com/andry-brill/a-borders/main/test/goldens/tab_middle.png) | ![Outside tab border](https://raw.githubusercontent.com/andry-brill/a-borders/main/test/goldens/tab_outside.png) |
+| ![Inside tab border](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_borders/test/goldens/tab_inside.png) | ![Centered tab border](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_borders/test/goldens/tab_middle.png) | ![Outside tab border](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_borders/test/goldens/tab_outside.png) |
 
 ## Working with paths and canvas
 
@@ -522,7 +531,7 @@ Offset topMidpoint(Size size) {
   or `null` if an arc would collapse.
 - Inspect `shapeCorners`, `outerCorners` and `innerCorners` for contact points
   and tangents. Use `contour.pathFor(ShapeBase.innerBorder)` for a Flutter
-  `Path`. See the [corner inspector](https://github.com/andry-brill/a-borders/blob/main/example/lib/corner_inspector.dart).
+  `Path`. See the [corner inspector](https://github.com/andry-brill/any_flutter/blob/main/packages/any_borders/example/lib/corner_inspector.dart).
 
 ### Repeated painting
 
@@ -545,7 +554,7 @@ void paintBadges(Canvas canvas, DecorationRenderer renderer) {
 Call `renderer.dispose()` when finished or before replacing it after a
 decoration or configuration change. For images, pass `onChanged` to
 `resolveRenderer` to request a repaint when a frame loads.
-See the [repeated painting example](https://github.com/andry-brill/a-borders/blob/main/example/lib/repeated_borders.dart).
+See the [repeated painting example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_borders/example/lib/repeated_borders.dart).
 
 ## How the core works
 
@@ -571,10 +580,8 @@ flowchart TB
   Painter --> Canvas["Flutter Canvas"]
 ```
 
----
+## License
 
-Other packages by the author include
-[any_compact_format](https://pub.dev/packages/any_compact_format),
-[any_sparklines](https://pub.dev/packages/any_sparklines),
-[any_timeago](https://pub.dev/packages/any_timeago) and
-[any_treemap](https://pub.dev/packages/any_treemap).
+The [Community License](https://github.com/andry-brill/any_flutter/blob/main/packages/any_borders/LICENSE) permits non-commercial use. Commercial use requires an active paid monthly GitHub Sponsors subscription.
+
+[Changelog](https://github.com/andry-brill/any_flutter/blob/main/packages/any_borders/CHANGELOG.md) · [Source](https://github.com/andry-brill/any_flutter/tree/main/packages/any_borders) · [Report an issue](https://github.com/andry-brill/any_flutter/issues)

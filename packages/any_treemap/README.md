@@ -1,51 +1,24 @@
 # any_treemap
 
-[![CI](https://github.com/andry-brill/a-treemap/actions/workflows/ci.yml/badge.svg)](https://github.com/andry-brill/a-treemap/actions/workflows/ci.yml)
+[![pub package](https://img.shields.io/pub/v/any_treemap.svg)](https://pub.dev/packages/any_treemap) [![CI](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml/badge.svg)](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml)
 
-A composable Flutter treemap for immutable hierarchical data. It separates data, geometry, interaction, and presentation so an application can use the included design-independent layers, replace only one layer, or consume the layout engine without rendering a chart.
+Explore a hierarchy as nested rectangles in Flutter. Choose among eight layouts, drill into a category, and customize tiles, labels, legends and tooltips independently.
 
-The package includes eight layout algorithms, branch-specific layout rules, responsive aggregation, typed selection and navigation, keyboard support, color scales, legends, breadcrumbs, tooltips, canvas or widget labels, and keyed geometry transitions.
+![Monthly spending grouped by category in the default Spending demo](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_treemap/example/web/example.png)
 
-![App Screenshot](https://raw.githubusercontent.com/andry-brill/a-treemap/main/example/web/example.png)
+**Related packages** · [any_sparklines](https://pub.dev/packages/any_sparklines) · [any_compact_format](https://pub.dev/packages/any_compact_format) · [any_layout](https://github.com/andry-brill/any_flutter/tree/main/packages/any_layout) · [Full collection](https://github.com/andry-brill/any_flutter)
 
-> You might also like my other packages: [any_borders](https://pub.dev/packages/any_borders), [any_compact_format](https://pub.dev/packages/any_compact_format), [any_sparklines](https://pub.dev/packages/any_sparklines), and [any_timeago](https://pub.dev/packages/any_timeago).
-
-For the upgrade from 5.0.0, see [Migrating to 6.0.0](CHANGELOG.md#migrating-to-600).
-
-To measure layout and profile rendering in Chrome, follow the [benchmark instructions](benchmark/performance.md).
-
-## Requirements and installation
-
-`any_treemap` requires Dart 3.13 or later and Flutter 3.47 or later.
-
-```console
-flutter pub add any_treemap
-```
-
-Flutter applications import the widget library. Dart CLI and AOT programs use `package:any_treemap/treemap_core.dart` for data, layout and geometry.
-
-```dart
-import 'package:any_treemap/any_treemap.dart';
-```
-
-## Examples
-
-Run `flutter pub get` and `flutter run -d chrome` from `example`.
-
-Explore three focused demos: **Spending** for grouping, drill-down, labels and selection, **Sales** for
-hierarchy, growth colors and updates, and **Storage** for layout strategies,
-small items and chart sizing. A fourth **Screenshot** demo restores the original
-blue/pink composition with paired opacity legends. Appearance settings are shared; optional Checks
-apply data states, RTL, larger text and reduced motion to any demo.
-
-Copy compact links such as `?demo=sales&period=1`. Browser Back/Forward restores
-completed edits. Old preset links open Spending with a retirement notice.
-See the [example guide and grouped feature tree](example/README.md) for live
-controls, reference-only features, source files and screenshot tests.
+[Quick start](#quick-start) · [Example](#example) · [Architecture](#architecture) · [Layout](#layout) · [Appearance and color](#appearance-and-color) · [Interaction, selection, and navigation](#interaction-selection-and-navigation) · [Choosing the right extension point](#choosing-the-right-extension-point)
 
 ## Quick start
 
-A chart always needs a prepared hierarchy and a tile layer. Prepare it once when data changes and reuse it across builds. Colors are explicit: the package does not silently choose a palette or fallback color.
+Run this command in your Flutter application.
+
+```sh
+flutter pub add any_treemap
+```
+
+A chart always needs a prepared hierarchy and a tile layer. Prepare it once when data changes and reuse it across builds. Choose a color scale and a fallback color explicitly.
 
 ```dart
 import 'package:any_treemap/any_treemap.dart';
@@ -97,6 +70,27 @@ When the source changes, prepare the new root once and pass the resulting `data`
 
 `TreemapChart` needs finite width and height. Put it in `SizedBox`, `Expanded`, or another bounded parent. Empty, all-zero and all-hidden views display centered issue names by default; a zero-sized chart has no visible content.
 
+## Example
+
+Explore three focused demos: **Spending** for grouping, drill-down, labels and selection, **Sales** for
+hierarchy, growth colors and updates, and **Storage** for layout strategies,
+small items and chart sizing. A fourth **Screenshot** demo restores the original
+blue/pink composition with paired opacity legends. Appearance settings are shared; optional Checks
+apply data states, RTL, larger text and reduced motion to any demo.
+
+Copy compact links such as `?demo=sales&period=1`. Browser Back/Forward restores
+completed edits. Old preset links open Spending with a retirement notice.
+See the [example guide and grouped feature tree](https://github.com/andry-brill/any_flutter/blob/main/packages/any_treemap/example/README.md) for live
+controls, reference-only features, source files and screenshot tests.
+
+From the repository root, run the [example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_treemap/example/lib/main.dart) with the following commands.
+
+```sh
+cd packages/any_treemap/example
+flutter pub get
+flutter run -d chrome
+```
+
 ## Architecture
 
 The rendering pipeline has four separate responsibilities:
@@ -112,21 +106,21 @@ This separation lets an application replace labels without reimplementing naviga
 flowchart TD
     Source["Source hierarchy<br/>TreemapNode"] --> Prepare["Validation and indexing<br/>TreemapNormalizer.normalize"]
     Prepare --> Tree["Prepared source and global extrema<br/>TreemapNormalizedTree"]
-    Tree --> Controller["Navigation and uncontrolled selection<br/>TreemapController Â· TreemapFocus"]
-    Tree --> Coordinator["Chart update pipeline<br/>TreemapChart Â· TreemapChartCoordinator (internal)"]
+    Tree --> Controller["Navigation and uncontrolled selection<br/>TreemapController · TreemapFocus"]
+    Tree --> Coordinator["Chart update pipeline<br/>TreemapChart · TreemapChartCoordinator (internal)"]
     Controller --> Coordinator
     LabelInputs["Parent label configuration and base typography<br/>TreemapLabelConfig + TreemapParentLabelConfig"] --> Metrics["Input-side single-line metrics<br/>TreemapLabelLayer.resolveParentHeaderHeight"]
     Metrics -->|Resolved numeric height| Coordinator
-    Inputs["Configuration, viewport and transient commands<br/>TreemapLayoutConfig Â· TreemapInteractionConfig<br/>TreemapSelectionConfig Â· TreemapActions"] --> Coordinator
-    Coordinator -->|Internal geometry request| Target["Target layout and visible domain<br/>TreemapLayoutEngine Â· TreemapGeometrySnapshot"]
-    Target --> Frame["Interaction reconciliation and displayed frame<br/>TreemapGeometryTransition Â· TreemapPresentationProjector (internal)"]
+    Inputs["Configuration, viewport and transient commands<br/>TreemapLayoutConfig · TreemapInteractionConfig<br/>TreemapSelectionConfig · TreemapActions"] --> Coordinator
+    Coordinator -->|Internal geometry request| Target["Target layout and visible domain<br/>TreemapLayoutEngine · TreemapGeometrySnapshot"]
+    Target --> Frame["Interaction reconciliation and displayed frame<br/>TreemapGeometryTransition · TreemapPresentationProjector (internal)"]
     Frame --> Presentation["Immutable output<br/>TreemapPresentationState"]
-    Presentation --> Visual["Rendering context and shared appearances<br/>TreemapVisualContext Â· TreemapAppearanceResolver"]
+    Presentation --> Visual["Rendering context and shared appearances<br/>TreemapVisualContext · TreemapAppearanceResolver"]
     TileSource["Declared tile appearance source<br/>TreemapTileLayer.appearance"] --> Visual
     LabelOverrides["Label state and per-node typography<br/>TreemapLabelConfig.resolveStyles"] --> Views
-    Visual --> Views["Visual and surrounding layers<br/>TreemapTiles Â· TreemapCanvasLabels Â· TreemapTooltip<br/>TreemapSemantics Â· TreemapLegendView Â· TreemapBreadcrumbsView"]
-    Presentation --> Observers["Published output<br/>TreemapPresentationScope Â· onPresentationChanged"]
-    Commands["Navigation and selection commands<br/>TreemapActions Â· TreemapController"] --> Controller
+    Visual --> Views["Visual and surrounding layers<br/>TreemapTiles · TreemapCanvasLabels · TreemapTooltip<br/>TreemapSemantics · TreemapLegendView · TreemapBreadcrumbsView"]
+    Presentation --> Observers["Published output<br/>TreemapPresentationScope · onPresentationChanged"]
+    Commands["Navigation and selection commands<br/>TreemapActions · TreemapController"] --> Controller
 ```
 
 Source binding updates the controller's navigation and selection inputs. Computed layout, color domains and transient interaction stay downstream; commands start the next update through their owning handler.
@@ -198,7 +192,7 @@ The mappers receive the first record in a group. The class describes group nodes
 
 - `sourceKey` - the original `K` for a source identity; null for an aggregate identity.
 - `aggregateParent` - parent identity used to scope a generated aggregate.
-- `memberKeys` - immutable unordered set of source keys. An aggregateâ€™s identity combines its source parent with this set and survives weight and ordering changes.
+- `memberKeys` - immutable unordered set of source keys. An aggregate’s identity combines its source parent with this set and survives weight and ordering changes.
 - `isSource` - true when the key wraps caller data.
 - `isAggregate` - true when the layout engine generated the identity.
 
@@ -218,8 +212,8 @@ final tree = TreemapNormalizer.normalize(
 );
 ```
 
-For `All â†’ [A â†’ [Ten, Thirty], B â†’ [Sixty]]`, promotion produces
-`All â†’ [A â†’ [Ten, Thirty], Sixty]`. The container root and sibling order are
+For `All → [A → [Ten, Thirty], B → [Sixty]]`, promotion produces
+`All → [A → [Ten, Thirty], Sixty]`. The container root and sibling order are
 preserved. The promoted child retains its own key, weight, labels, color and
 payload; parent metadata is discarded, even when the child's fields are null.
 The input remains untouched. Eligibility counts all source children, including
@@ -229,7 +223,7 @@ The returned tree contains only the resulting hierarchy. Removed keys have no
 aliases or hidden ancestry; navigation, selection, breadcrumbs, parent/depth
 layout rules and global color bounds all use the prepared nodes. Prepare again
 when data or the promotion policy changes. See the
-[promotion tests](test/single_child_promotion_test.dart) for focused examples.
+[promotion tests](https://github.com/andry-brill/any_flutter/blob/main/packages/any_treemap/test/single_child_promotion_test.dart) for focused examples.
 
 **`TreemapNormalizedTree<K>`** - validated, indexed representation returned by `TreemapNormalizer`.
 
@@ -688,7 +682,7 @@ final snapshot = await TreemapLayoutEngine<String>().layoutAsync(
 );
 ```
 
-Every request reserves a revision on the calling engine. Concurrent requests may finish in a different order. Isolate results refer to the original source keys, nodes, and payloads. See the [runnable Dart CLI example](tool/core_smoke.dart).
+Every request reserves a revision on the calling engine. Concurrent requests may finish in a different order. Isolate results refer to the original source keys, nodes, and payloads. See the [runnable Dart CLI example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_treemap/tool/core_smoke.dart).
 
 **`TreemapFocus<K>`** - identifies the source branch or generated aggregate whose children should fill the viewport.
 
@@ -960,7 +954,7 @@ The layer supplies positioning but no clipping or styling. Choose it for images,
 - `clipBehavior` - clips to the allocated content box; defaults to `Clip.hardEdge`.
 - `appearance` - optional background declaration for labels; the layer paints no background.
 
-The layer starts with width `region.width * widthFactor` and height `region.height * heightFactor`, applies `aspect` when supplied, then checks `minimumSize` against the final dimensions and wraps content in a centered `SizedBox`. For a 200 Ã— 100 available region with both factors 0.5, `aspect: 1` produces a 50 Ã— 50 box. It allocates space without automatically scaling the child's internal content. Use `FittedBox` inside the builder to scale an icon or image. The cutoff affects only the widget, leaving tile geometry, aggregation and hit testing unchanged. Top- and bottom-aligned canvas labels reserve space automatically; centered content uses the remaining body by default.
+The layer starts with width `region.width * widthFactor` and height `region.height * heightFactor`, applies `aspect` when supplied, then checks `minimumSize` against the final dimensions and wraps content in a centered `SizedBox`. For a 200 × 100 available region with both factors 0.5, `aspect: 1` produces a 50 × 50 box. It allocates space without automatically scaling the child's internal content. Use `FittedBox` inside the builder to scale an icon or image. The cutoff affects only the widget, leaving tile geometry, aggregation and hit testing unchanged. Top- and bottom-aligned canvas labels reserve space automatically; centered content uses the remaining body by default.
 
 ```dart
 TreemapChart<String>(
@@ -1277,7 +1271,7 @@ ordinary full-tile labels. The current root/focus is not given an extra wrapper.
 - `colorScale` - required scale for category, numeric, or missing color inputs.
 - `style` - base and state-specific `TreemapStyle`; defaults to `TreemapStyle()`.
 - `nodeStyleResolver` receives the build context, details, and visual states. Its results are shared within a frame and build context.
-- `localNodeStyleResolver` takes only details and visual states. Settled charts reuse its results until the nodeâ€™s state, geometry, style or scale changes. Choose one style callback.
+- `localNodeStyleResolver` takes only details and visual states. Settled charts reuse its results until the node’s state, geometry, style or scale changes. Choose one style callback.
 - `resolve(context, details, states, {resolvedScale})` - returns one complete `TreemapAppearance` or throws when neither a color nor gradient remains. Custom layers can pass a chart-resolved or standalone-resolved scale; standard tiles and labels do this automatically.
 
 Resolution starts with a direct source `Color`, otherwise sends the source color value or resolved weight through `colorScale`. It then merges base, hovered, selected, focused, and node-specific appearances in that order.
@@ -1485,7 +1479,7 @@ omitted arguments are preserved. It supports value equality and hashing.
 
 `TreemapLabelConfig` also accepts `hoverStyle`, `selectedStyle`, `focusedStyle`,
 and a final `nodeStyleResolver(context, details, states)` returning
-`TreemapLabelStyle?`. Resolution is **base â†’ hovered â†’ selected â†’ focused â†’
+`TreemapLabelStyle?`. Resolution is **base → hovered → selected → focused →
 per-node**. Null results or null individual styles preserve the preceding value.
 Each supplied `TextStyle` replaces the entire preceding style, without merging.
 All four override fields support explicit null resets in `copyWith`.
@@ -1531,7 +1525,7 @@ Return an iterable of these values when text belongs on canvas but built-in titl
 For two labels plus a value, return three entries in display order. With
 `spacing: 6`, the renderer inserts two 6 px gaps. Automatic available-space
 reservation includes those 12 px along with all three measured blocks and
-vertical padding. The [label spacing tests](test/title_value_spacing_test.dart)
+vertical padding. The [label spacing tests](https://github.com/andry-brill/any_flutter/blob/main/packages/any_treemap/test/title_value_spacing_test.dart)
 cover custom lines together with available-space reservations.
 
 ### Migrating labels and appearance to 3.0.0
@@ -1803,7 +1797,7 @@ screenshot compositions use the same primitive.
 
 ## Surrounding grid
 
-**`TreemapSurroundingGrid<K>`** - strict, direction-aware 3Ã—3 composition whose center is always the treemap viewport.
+**`TreemapSurroundingGrid<K>`** - strict, direction-aware 3×3 composition whose center is always the treemap viewport.
 
 - `topStart`, `topCenter`, `topEnd` - content in the top row.
 - `middleStart`, `middleEnd` - side content beside the treemap. `middleStartExtent` and `middleEndExtent` optionally fix their widths; occupied sides require these widths in viewport mode.
@@ -1849,11 +1843,11 @@ The current item has no navigation action. Ancestor items invoke `onNavigate`; b
 - `ellipsisMaximumChildren` - positive number of trailing widgets retained in ellipsis mode; defaults to `5`.
 - `overflowIndicatorBuilder` - builds the marker shown before retained content.
 
-Builders own complete widgets, including semantics, focus, keyboard and pointer interaction. The core retains neutral separator and wrapper defaults. Copy a [Material, Cupertino, or custom recipe](example/lib/recipes/README.md) for ready-to-use item builders. The old Material-based `TreemapBreadcrumbItem` is no longer exported.
+Builders own complete widgets, including semantics, focus, keyboard and pointer interaction. The core retains neutral separator and wrapper defaults. Copy a [Material, Cupertino, or custom recipe](https://github.com/andry-brill/any_flutter/blob/main/packages/any_treemap/example/lib/recipes/README.md) for ready-to-use item builders. The old Material-based `TreemapBreadcrumbItem` is no longer exported.
 
 **`TreemapBreadcrumbSeparator`** - standard centered separator between adjacent breadcrumb items.
 
-- `label` - separator text; defaults to `â€º`.
+- `label` - separator text; defaults to `›`.
 - `dimension` - square reserved extent; defaults to 16 pixels.
 - `textStyle` - separator style; defaults to a compact 16-pixel style.
 
@@ -1939,7 +1933,7 @@ The legend config determines whether these colors came from continuous sampling 
 
 **`TreemapLegendPointer`** - standard text-glyph marker for the current value on a color bar.
 
-- `symbol` - marker glyph; defaults to `â–¼`.
+- `symbol` - marker glyph; defaults to `▼`.
 - `dimension` - square reserved extent; defaults to 18 pixels.
 - `color` - required explicit marker color; `textStyle.color` takes precedence.
 - `textStyle` - optional additional text styling.
@@ -2017,16 +2011,14 @@ For a keyboard-first chart, supply `TreemapSemantics`, set `autofocus` only when
 | External navigation/selection controls | `TreemapController` |
 | Custom accessibility tree | `TreemapSemanticsLayer` |
 | One custom composition around the viewport | `TreemapSurroundingLayer` |
-| Breadcrumbs, legends, or controls in a strict 3Ã—3 grid | `TreemapSurroundingGrid` |
+| Breadcrumbs, legends, or controls in a strict 3×3 grid | `TreemapSurroundingGrid` |
 
-## Validation
+## Performance and migration
 
-CI runs on `windows-latest` with pinned Flutter **3.47.3** and the latest stable
-Flutter. It runs package and example analysis/tests, verifies layout benchmark
-budgets, builds the example for the web, and checks a package publication dry run.
-Pushes, pull requests, and manual runs use the same workflow.
+Use `package:any_treemap/treemap_core.dart` for headless data, layout and geometry. See the [benchmark instructions](https://github.com/andry-brill/any_flutter/blob/main/packages/any_treemap/benchmark/performance.md) and [migration guide for 6.0.0](https://github.com/andry-brill/any_flutter/blob/main/packages/any_treemap/CHANGELOG.md#migrating-to-600).
 
-All goldens use Flutter's standard pixel-exact comparator with **zero tolerance**.
-Generate and review golden updates on Windows with the pinned Flutter version.
-Inspect the failure images before updating a baseline; when upgrading Flutter,
-update the CI pin and review any resulting visual changes together.
+## License
+
+The [Community License](https://github.com/andry-brill/any_flutter/blob/main/packages/any_treemap/LICENSE) permits non-commercial use. Commercial use requires an active paid monthly GitHub Sponsors subscription.
+
+[Changelog](https://github.com/andry-brill/any_flutter/blob/main/packages/any_treemap/CHANGELOG.md) · [Source](https://github.com/andry-brill/any_flutter/tree/main/packages/any_treemap) · [Report an issue](https://github.com/andry-brill/any_flutter/issues)

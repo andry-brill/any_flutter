@@ -1,12 +1,14 @@
 # Changelog
 
-## Unreleased
+## 1.0.0
+
+### Added
 
 - Added `NodeLayout.placements` with the resolved tracks, span, allocated area and aligned bounds of each Grid child.
 
 - Added horizontal Wrap with bounded natural measurement, independent weighted rows, spans, custom gaps, RTL and measured overflow. Layout results include immutable run geometry and visibility.
 
-## 0.1.0
+### Initial implementation (0.1.0 draft)
 
 Initial release of the pure Dart engine for in-flow Flexbox and Grid.
 

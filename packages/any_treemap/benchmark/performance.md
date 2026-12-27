@@ -7,7 +7,7 @@ a 1,000-level hierarchy, and 30-frame keyed animated updates.
 
 Layout, resize and focus runs share prepared immutable trees. Preparation includes validation, indexes, normalized branch totals and global color extrema.
 
-Run locally from the repository root:
+Run these commands from `packages/any_treemap` with the pinned SDK.
 
 ```console
 dart run benchmark/layout_benchmark.dart

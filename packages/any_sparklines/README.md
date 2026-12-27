@@ -1,14 +1,54 @@
-# Sparklines
+# any_sparklines
 
-[![Tests](https://github.com/andry-brill/a-sparklines/actions/workflows/test.yml/badge.svg)](https://github.com/andry-brill/a-sparklines/actions/workflows/test.yml)
+[![pub package](https://img.shields.io/pub/v/any_sparklines.svg)](https://pub.dev/packages/any_sparklines) [![CI](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml/badge.svg)](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml)
 
-Feature-rich, highly optimized sparklines for Flutter. Line, scatter, bar, pie, and between-line charts with shared layouts, animation, and flexible styling.
+Draw compact line, scatter, bar and pie charts in Flutter. Combine several series on a shared coordinate system, animate changes and customize the way each point is drawn.
 
-![App Screenshot](https://raw.githubusercontent.com/andry-brill/a-sparklines/main/example/web/example.png)
+![Line, area, pie, bar and scatter charts with custom point markers](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_sparklines/example/web/example.png)
 
-> You might also like my other packages: [any_borders](https://pub.dev/packages/any_borders), [any_compact_format](https://pub.dev/packages/any_compact_format), [any_timeago](https://pub.dev/packages/any_timeago), and [any_treemap](https://pub.dev/packages/any_treemap).
+**Related packages** · [any_treemap](https://pub.dev/packages/any_treemap) · [any_compact_format](https://pub.dev/packages/any_compact_format) · [any_borders](https://pub.dev/packages/any_borders) · [Full collection](https://github.com/andry-brill/any_flutter)
 
----
+[Quick start](#quick-start) · [Example](#example) · [Core concepts](#core-concepts) · [Line charts](#line-charts) · [Bar charts](#bar-charts) · [Pie charts](#pie-charts) · [DataPoint pipeline](#datapoint-pipeline) · [Widget options](#widget-options)
+
+## Quick start
+
+Run this command in your Flutter application.
+
+```sh
+flutter pub add any_sparklines
+```
+
+Give the chart a size and normalized coordinates. The series below fits a small dashboard tile.
+
+```dart
+import 'package:any_sparklines/any_sparklines.dart';
+
+const trend = SparklinesChart(
+  width: 160,
+  height: 48,
+  layout: RelativeLayout.normalized(),
+  charts: [
+    LineData(line: [
+      DataPoint(x: 0, dy: 0.25),
+      DataPoint(x: 0.35, dy: 0.8),
+      DataPoint(x: 0.7, dy: 0.4),
+      DataPoint(x: 1, dy: 0.9),
+    ]),
+  ],
+);
+```
+
+## Example
+
+Open the chart gallery or explore individual settings in the [interactive showcase](https://github.com/andry-brill/any_flutter/blob/main/packages/any_sparklines/site/README.md).
+
+From the repository root, run the [example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_sparklines/example/lib/main.dart) with the following commands.
+
+```sh
+cd packages/any_sparklines/example
+flutter pub get
+flutter run -d chrome
+```
 
 ## Core concepts
 
@@ -334,3 +374,9 @@ Charts implement `ILerpTo` for smooth transitions when data changes.
 - **ILengthValue** — Custom visual units; implement `resolve(ILengthContext)`.
 
 Custom `ISparklinesData` implementations must expose `ChartInsets get padding`, implement `Iterable<DataPoint>`, and report `supportsPointExtents`. Use `IterableMixin<DataPoint>` to implement iteration from an existing point list. Return `const ChartInsets()` and `false` to opt out of local insets and automatic point-extent fitting.
+
+## License
+
+The [Community License](https://github.com/andry-brill/any_flutter/blob/main/packages/any_sparklines/LICENSE) permits non-commercial use. Commercial use requires an active paid monthly GitHub Sponsors subscription.
+
+[Changelog](https://github.com/andry-brill/any_flutter/blob/main/packages/any_sparklines/CHANGELOG.md) · [Source](https://github.com/andry-brill/any_flutter/tree/main/packages/any_sparklines) · [Report an issue](https://github.com/andry-brill/any_flutter/issues)

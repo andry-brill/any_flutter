@@ -1,35 +1,60 @@
 # any_compact_format
 
-[![Tests](https://github.com/andry-brill/a-compact-format/actions/workflows/test.yml/badge.svg)](https://github.com/andry-brill/a-compact-format/actions/workflows/test.yml)
+[![pub package](https://img.shields.io/pub/v/any_compact_format.svg)](https://pub.dev/packages/any_compact_format) [![CI](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml/badge.svg)](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml)
 
-Compact numeric presentation for Flutter, using one exact decimal engine for locale patterns, custom intervals and mathematical notations. 
-Rounding makes the displayed result approximate; retain original values for calculations and tooltips.
+Turn large counts, small decimals and measurements into readable labels. Format localized numbers, file sizes and metric units with exact decimal scaling and configurable rounding.
 
-![App Screenshot](https://raw.githubusercontent.com/andry-brill/a-compact-format/main/example/web/screenshot.png)
+![Compact numbers, scientific notation and measurement conversions alongside their inputs](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_compact_format/example/web/screenshot.png)
+
+**Related packages** · [any_timeago](https://pub.dev/packages/any_timeago) · [any_text](https://github.com/andry-brill/any_flutter/tree/main/packages/any_text) · [any_sparklines](https://pub.dev/packages/any_sparklines) · [Full collection](https://github.com/andry-brill/any_flutter)
+
+[Quick start](#quick-start) · [Example](#example) · [Explicit locale configurations](#explicit-locale-configurations) · [Metric units](#metric-units) · [Custom formats](#custom-formats) · [API reference](#api-reference) · [Numeric behavior](#numeric-behavior)
 
 ## Quick start
+
+Run this command in your Flutter application.
+
+```sh
+flutter pub add any_compact_format
+```
 
 ```dart
 import 'package:any_compact_format/any_compact_format.dart';
 
-// English `localizedCompact` by default
-compactFormat(1234567); // 1.23M
-compactFormat(1e-36); // 0.000000000000000000000000000000000001
-compactFormat(BigInt.from(10).pow(36)); // 1000000000000000000000000T
+void main() {
+  // English `localizedCompact` by default
+  compactFormat(1234567); // 1.23M
+  compactFormat(1e-36); // 0.000000000000000000000000000000000001
+  compactFormat(BigInt.from(10).pow(36)); // 1000000000000000000000000T
 
-final natural = CompactFormatOptions(format: narrowNatural);
-compactFormat(1234567, options: natural); // 1.23M
-compactFormat(1e-36, options: natural); // 0.0₃₅1
-compactFormat(BigInt.from(10).pow(36), options: natural); // 10³⁶0
+  final natural = CompactFormatOptions(format: narrowNatural);
+  compactFormat(1234567, options: natural); // 1.23M
+  compactFormat(1e-36, options: natural); // 0.0₃₅1
+  compactFormat(BigInt.from(10).pow(36), options: natural); // 10³⁶0
 
-// Measurements: input in m² and grams. File sizes: input in bytes.
-compactFormat(1500000, options: CompactFormatOptions(format: areaMetric)); // 1.5 km²
-compactFormat(0.0000025, options: CompactFormatOptions(format: massMetric)); // 2.5 µg
-compactFormat(1536, options: CompactFormatOptions(format: fileSizeBinary)); // 1.5 KiB
-compactFormat(1536, options: CompactFormatOptions(format: fileSizeDecimal)); // 1.54 kB
+  // Measurements: input in m² and grams. File sizes: input in bytes.
+  compactFormat(1500000, options: CompactFormatOptions(format: areaMetric)); // 1.5 km²
+  compactFormat(0.0000025, options: CompactFormatOptions(format: massMetric)); // 2.5 µg
+  compactFormat(1536, options: CompactFormatOptions(format: fileSizeBinary)); // 1.5 KiB
+  compactFormat(1536, options: CompactFormatOptions(format: fileSizeDecimal)); // 1.54 kB
+}
 ```
 
-> You might also like my other packages: [any_borders](https://pub.dev/packages/any_borders), [any_sparklines](https://pub.dev/packages/any_sparklines), [any_timeago](https://pub.dev/packages/any_timeago), and [any_treemap](https://pub.dev/packages/any_treemap).
+Rounding makes the displayed result approximate. Keep the original value for calculations and tooltips.
+
+## Example
+
+The [example app](https://github.com/andry-brill/any_flutter/blob/main/packages/any_compact_format/example/lib/main.dart) compares notation presets, file sizes, and metric units. Explore positive/negative values, exponents −36…+36, tiny decimals, large BigInts, and rounding boundaries. Controls select sample sets, locale, precision, and rounding.
+
+From the repository root, run the [example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_compact_format/example/lib/main.dart) with the following commands.
+
+```sh
+cd packages/any_compact_format/example
+flutter pub get
+flutter run -d chrome
+```
+
+## Number formats
 
 Inputs support `num`, `Decimal` and `BigInt`.
 
@@ -167,12 +192,6 @@ void main() {
   print(compactFormat(1234.56789, options: standalone)); // 1234.568
   print(compactFormat(1e-36, options: standalone)); // 0
 }
-```
-
-## Installation
-
-```sh
-flutter pub add any_compact_format
 ```
 
 ## Explicit locale configurations
@@ -594,36 +613,8 @@ Zero and negative zero normally use localized decimal rendering, bypassing callb
 
 This API returns display strings, not parser input or an exact numeric result. Rounding can discard digits even when the input is exact. Use Decimal/BigInt for exact inputs on native and web; large web int literals and doubles can already have lost precision. The shortest representation of `double.minPositive` is `5e-324`, so its three-significant-digit rendering is based on 5, rather than reconstructing the binary approximation.
 
-## Example
-
-The [example app](example/lib/main.dart) compares notation presets, file sizes, and metric units. Explore positive/negative values, exponents −36…+36, tiny decimals, large BigInts, and rounding boundaries. Controls select sample sets, locale, precision, and rounding.
-
-From the `example` directory:
-
-```sh
-flutter pub get
-flutter run -d chrome
-```
-
-## Development
-
-From the package directory:
-
-```sh
-flutter pub get
-flutter analyze lib test
-flutter test
-```
-
-From `example`:
-
-```sh
-flutter pub get
-flutter analyze
-flutter test
-flutter build web
-```
-
 ## License
 
-See [LICENSE](LICENSE) for usage terms.
+The [Community License](https://github.com/andry-brill/any_flutter/blob/main/packages/any_compact_format/LICENSE) permits non-commercial use. Commercial use requires an active paid monthly GitHub Sponsors subscription.
+
+[Changelog](https://github.com/andry-brill/any_flutter/blob/main/packages/any_compact_format/CHANGELOG.md) · [Source](https://github.com/andry-brill/any_flutter/tree/main/packages/any_compact_format) · [Report an issue](https://github.com/andry-brill/any_flutter/issues)

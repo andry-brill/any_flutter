@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Updated the example, package guide and repository links for the Any Flutter collection.
+
 ## 1.0.0
 
 - Configurable final fallback rendering through `CompactFormatOptions.fallbackFormatter`, inherited by providers.

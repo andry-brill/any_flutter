@@ -1,11 +1,15 @@
-## Unreleased
+# Changelog
+
+## 1.0.0
+
+### Added
 
 - Added `ReorderableWrap`, `ReorderableWrap.columns` and `ReorderableGrid`. Use keyed `ReorderableItem` children and a `ReorderableDragStartListener` on each handle. Ordinary children keep their slots.
 - Exposed immutable Grid cell and child bounds through `RenderLayoutBox.resolvedPlacements`. Drag targets use the current layout in both text directions.
 - Added `Wrap` for content-sized runs and measured overflow actions. Hidden children retain state while leaving painting, hit testing, semantics and focus traversal.
 - Added `Wrap.columns` with independent row weights, `Expanded` and `WrapItem` spans. Read visible placements from `RenderLayoutBox.resolvedRuns`.
 
-## 0.1.0
+### Initial implementation (0.1.0 draft)
 
 Initial Flutter adapter for any_layout_engine 0.1.0 with Flex, Row, Column, Grid and placement metadata.
 

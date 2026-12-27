@@ -1,21 +1,25 @@
-# Sparklines Site
+# Sparklines playground
 
-Web Flutter project demonstrating examples of the sparklines library.
+Explore line, bar, pie and combined charts. Change the available space or toggle
+the data to compare how chart layouts respond.
 
 ## Getting Started
 
-This project uses the local `any_sparklines` package at the repository root as a dependency. The `site/` directory is excluded from publication to pub.dev by the root `.pubignore`.
+This app uses the [local library](../README.md). Its [publication rules](../.pubignore)
+keep the playground out of the package archive. For a single-page gallery, open
+the [package example](../example/lib/main.dart).
 
 ## Running
 
 From this directory, run:
 
 ```bash
-flutter run -d chrome
+fvm flutter pub get --enforce-lockfile
+fvm flutter run -d chrome
 ```
 
 Or build for web:
 
 ```bash
-flutter build web
+fvm flutter build web --no-pub
 ```

@@ -1,3 +1,5 @@
+# Changelog
+
 ## 4.0.0
 
 ### Breaking changes since 3.3.0
@@ -399,23 +401,23 @@ extension guidance.
 
 ## 1.1.2
 
-* Added `offsetOutward` to `AnyTabDecoration` to choose between outward and inward tab offsets.
+- Added `offsetOutward` to `AnyTabDecoration` to choose between outward and inward tab offsets.
 
 ## 1.1.1
 
-* Added `AnyTabDecoration` extras decoration.
-* Added skipped contour points so decorations can keep stable point lists while avoiding collapsed zero-length sides.
+- Added `AnyTabDecoration` extras decoration.
+- Added skipped contour points so decorations can keep stable point lists while avoiding collapsed zero-length sides.
 
 ## 1.1.0
 
-* Migrated `AnyDecoration` to use a single `AnyBorder`.
-* Migrated `AnyBoxDecoration` to configure sides, corners, ratio, and shape through `AnyBoxBorder`.
-* Refactored cache
+- Migrated `AnyDecoration` to use a single `AnyBorder`.
+- Migrated `AnyBoxDecoration` to configure sides, corners, ratio, and shape through `AnyBoxBorder`.
+- Refactored cache
 
 ## 1.0.1
 
-* Updated README.md
+- Updated README.md
 
 ## 1.0.0
 
-* Initial release
+- Initial release

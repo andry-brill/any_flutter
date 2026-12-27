@@ -1,3 +1,5 @@
+# Changelog
+
 ## 1.0.0
 
 - Resolve context-dependent labels with `TextSource` and `TextSource.builder` in primary, compact and stretched content.

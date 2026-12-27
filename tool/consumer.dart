@@ -28,14 +28,21 @@ Future<void> main(List<String> args) async {
         },
     };
     File('${app.path}/pubspec.yaml').writeAsStringSync(jsonEncode(manifest));
-    final source = "import 'package:$name/$name.dart';\n";
+    final readme = File('${package.path}/README.md').readAsStringSync().replaceAll('\r\n', '\n');
+    final quickStart = readme.split('## Quick start\n')[1].split('\n## ')[0];
+    final sample = quickStart.split('```dart\n')[1].split('\n```')[0];
+    if (!sample.contains("import 'package:$name/$name.dart'")) {
+      throw StateError('The $name quick start must use the public entry point.');
+    }
     if (engine) {
-      File('${app.path}/main.dart').writeAsStringSync(File('${package.path}/example/main.dart').readAsStringSync());
+      File('${app.path}/main.dart').writeAsStringSync(sample);
     } else {
       Directory('${app.path}/test').createSync();
+      File('${app.path}/test/quick_start.dart').writeAsStringSync(sample);
       File('${app.path}/test/import_test.dart').writeAsStringSync(
-        "${source}import 'package:flutter_test/flutter_test.dart';\n"
-        "void main() { test('compile the public $name entry point', () {}); }\n",
+        "import 'quick_start.dart' as sample;\n"
+        "import 'package:flutter_test/flutter_test.dart';\n"
+        "void main() { test('compile the $name quick start', () {}); }\n",
       );
     }
     final tool = engine

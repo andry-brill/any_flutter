@@ -1,20 +1,30 @@
 # any_layout
 
-Use `layout.Row` and `layout.Column` when children share space along one axis, `layout.Grid` when several rows need the same column widths, and `layout.Wrap` when children flow onto new lines or rows divide their space independently. The package uses `any_layout_engine` to allocate space and position children. Flutter measures and paints the actual widgets, including text, controls and your own render boxes.
+**Available from source** · [![CI](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml/badge.svg)](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml)
 
-[Get started](#get-started) · [Flex](#flex) · [Adaptive controls](#adaptive-controls) · [Wrap](#wrap) · [Grid](#grid) · [Reordering](#reordering) · [Measurement and debugging](#measurement-and-debugging)
+Arrange Flutter widgets in rows, grids and wrapping groups. Let a label shrink to fit, keep columns aligned across rows, or move items by dragging their handles.
 
-## Get started
+![An account dashboard at wide and narrow widths, with chips and controls reflowing](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_layout/screenshots/overview.png)
 
-### Install
+**Related packages** · [any_layout_engine](https://github.com/andry-brill/any_flutter/tree/main/packages/any_layout_engine) · [any_text](https://github.com/andry-brill/any_flutter/tree/main/packages/any_text) · [any_borders](https://pub.dev/packages/any_borders) · [Full collection](https://github.com/andry-brill/any_flutter)
 
-Run this command from your Flutter app directory.
+[Quick start](#quick-start) · [Example](#example) · [Flex](#flex) · [Adaptive controls](#adaptive-controls) · [Wrap](#wrap) · [Grid](#grid) · [Reordering](#reordering) · [Measurement and debugging](#measurement-and-debugging)
 
-```sh
-flutter pub add any_layout
+## Quick start
+
+Use a local checkout of [Any Flutter](https://github.com/andry-brill/any_flutter). If your app and the checkout share a parent directory, add the following to your app’s `pubspec.yaml`.
+
+```yaml
+dependencies:
+  any_layout:
+    path: ../any_flutter/packages/any_layout
+
+dependency_overrides:
+  any_layout_engine:
+    path: ../any_flutter/packages/any_layout_engine
 ```
 
-Pub installs `any_layout_engine` automatically as a dependency.
+Run `flutter pub get` in your app. The local override selects the matching engine until it is published.
 
 ### Your first row
 
@@ -40,9 +50,17 @@ Widget balanceRow(String name, String amount) => layout.Row(
 
 When migrating a Flutter flex layout, switch the parent and its sizing widgets together. Use `layout.Flex`, `layout.Row` or `layout.Column` with the package's `layout.Expanded`, `layout.Flexible` and `layout.Spacer`. Content such as `Text`, `Icon` and `Padding` comes from Flutter as usual.
 
-### Example app
+## Example
 
-The account preview combines a two-column grid with a flex toolbar, wrapping chips and independently weighted rows. Drag **Preview width** to reflow the content, then tap the category count to show the remaining chips. [Example source](example/lib/main.dart)
+The account preview combines a two-column grid with a flex toolbar, wrapping chips and independently weighted rows. Drag **Preview width** to reflow the content, then tap the category count to show the remaining chips. [Example source](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout/example/lib/main.dart)
+
+From the repository root, run the [example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout/example/lib/main.dart) with the following commands.
+
+```sh
+cd packages/any_layout/example
+flutter pub get
+flutter run -d chrome
+```
 
 ## Flex
 
@@ -302,8 +320,10 @@ Grid exposes `RenderLayoutBox.resolvedPlacements` in source order after layout. 
 - **Inspect geometry.** After layout, use a `GlobalKey` on the container and read its `layout.RenderLayoutBox` with `findRenderObject()`. `resolvedColumns` and `resolvedRows` expose grid track sizes. `overflowBounds` gives the local bounds including overflow. Later grid children paint on top and receive hits first where cells overlap. Set `clipBehavior: Clip.hardEdge` to clip painting to the container.
 - **Scrolling and positioning.** Flex, Grid and Wrap lay out in-flow boxes in horizontal writing modes, including RTL. Use Flutter scroll views or slivers for scrolling and lazy lists, and `Stack` for independently positioned children.
 
-Use Flutter keys on children that can reorder to preserve their state and focus. Full constructor signatures and defaults are in the [widget source](lib/src/layout.dart).
+Use Flutter keys on children that can reorder to preserve their state and focus. Full constructor signatures and defaults are in the [widget source](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout/lib/src/layout.dart).
 
 ## License
 
-The Community License permits non-commercial use. Commercial use requires an active paid monthly GitHub Sponsors subscription. [License](LICENSE) · [Changelog](CHANGELOG.md)
+The [Community License](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout/LICENSE) permits non-commercial use. Commercial use requires an active paid monthly GitHub Sponsors subscription.
+
+[Changelog](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout/CHANGELOG.md) · [Source](https://github.com/andry-brill/any_flutter/tree/main/packages/any_layout) · [Report an issue](https://github.com/andry-brill/any_flutter/issues)

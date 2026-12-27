@@ -1,17 +1,45 @@
 # any_timeago
 
-[![Tests](https://github.com/andry-brill/a-timeago/actions/workflows/test.yml/badge.svg)](https://github.com/andry-brill/a-timeago/actions/workflows/test.yml)
+[![pub package](https://img.shields.io/pub/v/any_timeago.svg)](https://pub.dev/packages/any_timeago) [![CI](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml/badge.svg)](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml)
 
-Feature-rich relative-time formatting for Flutter, with four presentation
-formats and 197 localizations. Customize steps, per-step rounding, granularity,
-cutoffs, and multi-unit output. Includes ready-made inherited configuration and
-synchronized, live-updating widgets.
+Show how long ago an event happened in 197 locales. Choose from four label lengths, control rounding and calendar cutoffs, and keep live timestamps synchronized.
 
-![App Screenshot](https://raw.githubusercontent.com/andry-brill/a-timeago/main/example/web/screenshot.png)
+![Relative times in several languages across the long, short, narrow and mini formats](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_timeago/example/web/screenshot.png)
 
-The core implementation was initially based on the `javascript-time-ago` library.
+**Related packages** · [any_compact_format](https://pub.dev/packages/any_compact_format) · [any_text](https://github.com/andry-brill/any_flutter/tree/main/packages/any_text) · [Full collection](https://github.com/andry-brill/any_flutter)
 
-> You might also like my other packages: [any_borders](https://pub.dev/packages/any_borders), [any_compact_format](https://pub.dev/packages/any_compact_format), [any_sparklines](https://pub.dev/packages/any_sparklines), and [any_treemap](https://pub.dev/packages/any_treemap).
+[Quick start](#quick-start) · [Example](#example) · [Showcases](#showcases) · [API](#api) · [Flutter configuration](#flutter-configuration) · [Locale customization](#locale-customization) · [Intl date initialization](#intl-date-initialization) · [Migrations](#migrations)
+
+## Quick start
+
+Run this command in your Flutter application.
+
+```sh
+flutter pub add any_timeago
+```
+
+Import a locale and pass it to the formatter.
+
+```dart
+import 'package:any_timeago/any_timeago.dart';
+import 'package:any_timeago/locales/en.dart' as en;
+
+void main() {
+  print(durationAgo(const Duration(minutes: 3), locale: en.locale));
+}
+```
+
+## Example
+
+Compare the same interval across languages and label lengths, then explore live timestamps and custom units.
+
+From the repository root, run the [example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_timeago/example/lib/main.dart) with the following commands.
+
+```sh
+cd packages/any_timeago/example
+flutter pub get
+flutter run -d chrome
+```
 
 ## Showcases
 
@@ -28,7 +56,7 @@ required arguments.
   - Mini: `timeAgo(..., format: TimeAgoFormat.mini)`
     - `3m`
 - 197 localizations
-  - Norwegian: `timeAgo(..., locale: nb.locale)` 
+  - Norwegian: `timeAgo(..., locale: nb.locale)`
     - `for 3 minutter siden`
   - Italian: `timeAgo(..., locale: it.locale)`
     - `3 minuti fa`
@@ -295,7 +323,7 @@ const cappedSteps = [
 ];
 ```
 
-When several cutoffs apply, the earliest boundary wins. 
+When several cutoffs apply, the earliest boundary wins.
 Custom step formatters receive `TimeAgoStepContext.isCutoff == true` and the capped `amount`.
 
 ### Multi-unit output
@@ -723,3 +751,11 @@ calendar: const TimeAgoCalendarLabels(
 Classes that `implement TimeAgoLocaleFunctions` must also implement
 `formatTime()`. Classes that extend a bundled locale-functions implementation
 inherit its clock formatting.
+
+## License
+
+The [Community License](https://github.com/andry-brill/any_flutter/blob/main/packages/any_timeago/LICENSE) permits non-commercial use. Commercial use requires an active paid monthly GitHub Sponsors subscription.
+
+The original implementation drew on the `javascript-time-ago` library.
+
+[Changelog](https://github.com/andry-brill/any_flutter/blob/main/packages/any_timeago/CHANGELOG.md) · [Source](https://github.com/andry-brill/any_flutter/tree/main/packages/any_timeago) · [Report an issue](https://github.com/andry-brill/any_flutter/issues)

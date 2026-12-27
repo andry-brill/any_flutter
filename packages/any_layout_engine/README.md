@@ -1,16 +1,30 @@
 # any_layout_engine
 
-Compute the size and position of every box in a tree using Flexbox, Grid and Wrap. The engine handles layout in pure Dart. Your renderer supplies the size of content such as text and images, then uses the resulting rectangles to draw it. Flutter applications can use the companion `any_layout` widget package.
+**Available from source** · [![CI](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml/badge.svg)](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml)
+
+Compute Flexbox, Grid and Wrap geometry in pure Dart. Supply content measurements from your renderer and get the size and position of each box, including fractional tracks and gaps.
+
+![Computed grid tracks, gaps and child rectangles at two available widths](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_layout_engine/screenshots/overview.png)
+
+**Related packages** · [any_layout](https://github.com/andry-brill/any_flutter/tree/main/packages/any_layout) · [any_text](https://github.com/andry-brill/any_flutter/tree/main/packages/any_text) · [Full collection](https://github.com/andry-brill/any_flutter)
+
+[Quick start](#quick-start) · [Example](#example) · [Building a layout](#building-a-layout) · [Measuring content and reading results](#measuring-content-and-reading-results) · [Benchmarks](#benchmarks) · [Conformance and licensing](#conformance-and-licensing)
 
 ## Quick start
 
-The engine has no runtime package dependencies. The package manifest lists the supported Dart SDK range. [pubspec.yaml](pubspec.yaml)
+Use a local checkout of [Any Flutter](https://github.com/andry-brill/any_flutter). If your app and the checkout share a parent directory, add the following to your app’s `pubspec.yaml`.
 
-```sh
-dart pub add any_layout_engine
+```yaml
+dependencies:
+  any_layout_engine:
+    path: ../any_flutter/packages/any_layout_engine
 ```
 
-This example puts a measured title in the first Grid column. A Flex row takes the remaining width and centers its icon vertically. The assertions check the column sizes, the icon’s position relative to its row, and the effect of narrowing the Grid. Run it from the package directory with `dart run --enable-asserts example/main.dart`. [Runnable example](example/main.dart)
+Run `dart pub get` in your app.
+
+The engine has no runtime package dependencies.
+
+This example puts a measured title in the first Grid column. A Flex row takes the remaining width and centers its icon vertically. The assertions check the column sizes, the icon’s position relative to its row, and the effect of narrowing the Grid. Run it from the package directory with `dart run --enable-asserts example/main.dart`. [Runnable example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout_engine/example/main.dart)
 
 ```dart
 import 'package:any_layout_engine/any_layout_engine.dart';
@@ -52,6 +66,18 @@ void main() {
 }
 ```
 
+## Example
+
+Run the [standalone example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout_engine/example/main.dart) with assertions enabled to check the measured boxes at two widths.
+
+From the repository root, run the [example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout_engine/example/main.dart) with the following commands.
+
+```sh
+cd packages/any_layout_engine
+dart pub get
+dart run --enable-asserts example/main.dart
+```
+
 ## Building a layout
 
 Use `LayoutTree` to build from the leaves up. Each call to `leaf`, `flex`, `grid` or `wrap` returns a node ID. Pass child IDs to their parent in layout order and keep the IDs whose geometry you want to read.
@@ -70,7 +96,7 @@ Set `NodeStyle.flex` to a `FlexChild` to control basis, growth, shrinkage, or an
 
 Set `FlexChild(shrink: FlexShrink.auto)` on a child to let it return unused space on its Flex line. The first calculation uses a shrink factor of one for auto children and applies each child's minimum and maximum. Multiple auto children split their combined shortage budget by finite `weight`, up to their preferred sizes. Positive surplus follows the ordinary grow factors.
 
-A loose auto child reports the width or height it actually takes. Flex holds that extent for this solve and redistributes the rest. For example, two items preferring 120 px get initial targets of 50 px in a 100 px row. A 60 px title minimum leaves 40 px for the auto action. If the action takes 24 px, the title gets 76 px. [Runnable example](example/main.dart)
+A loose auto child reports the width or height it actually takes. Flex holds that extent for this solve and redistributes the rest. For example, two items preferring 120 px get initial targets of 50 px in a 100 px row. A 60 px title minimum leaves 40 px for the auto action. If the action takes 24 px, the title gets 76 px. [Runnable example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout_engine/example/main.dart)
 
 An auto child can declare `AdaptiveSize(expanded: 96, compact: 24, threshold: 72)` to reserve enough room for its expanded presentation whenever feasible. Equality with the threshold keeps it expanded. If a switch is necessary, Flex selects one compact control at a time and favors keeping earlier controls expanded when either choice fits. Bounds and presentation choices apply per line in rows, columns and wrapped layouts.
 
@@ -168,11 +194,11 @@ dart run tool/benchmark_solve.dart
 
 To use the same compilation mode as the tables above, run `dart compile exe tool/benchmark_solve.dart`, then launch the executable at the path Dart prints. The compiler defaults to the current platform. [Dart compilation options](https://dart.dev/tools/dart-compile)
 
-The benchmark writes both Markdown tables to standard output and sampling information to standard error. Append `> benchmark-tables.md` to the run command to save the tables. An optional positive integer argument sets the timeout in seconds per solve (default 30). [Benchmark source](tool/benchmark_solve.dart)
+The benchmark writes both Markdown tables to standard output and sampling information to standard error. Append `> benchmark-tables.md` to the run command to save the tables. An optional positive integer argument sets the timeout in seconds per solve (default 30). [Benchmark source](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout_engine/tool/benchmark_solve.dart)
 
 ## Conformance and licensing
 
-Flexbox line sizing and Grid placement and track sizing follow Taffy v0.16.1. The conformance suite checks node geometry and resolved tracks against 124 upstream fixtures covering both text directions and box-sizing modes. Auto shrink with size feedback is specific to this engine. The pointwise Grid track functions come from a fork of `flutter_layout_grid`. [Pinned Taffy source](https://github.com/DioxusLabs/taffy/tree/d0ab9cf7344d702d2d24774d31e5237bde989c14) · [Fixture manifest](test/fixtures/taffy/manifest.json)
+Flexbox line sizing and Grid placement and track sizing follow Taffy v0.16.1. The conformance suite checks node geometry and resolved tracks against 124 upstream fixtures covering both text directions and box-sizing modes. Auto shrink with size feedback is specific to this engine. The pointwise Grid track functions come from a fork of `flutter_layout_grid`. [Pinned Taffy source](https://github.com/DioxusLabs/taffy/tree/d0ab9cf7344d702d2d24774d31e5237bde989c14) · [Fixture manifest](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout_engine/test/fixtures/taffy/manifest.json)
 
 From the package directory in a source checkout, verify the fixture import and run the tests.
 
@@ -181,4 +207,10 @@ dart run tool/import_taffy.dart --verify
 dart test
 ```
 
-The package is distributed under the Community License. The Taffy and Grid components carry their respective MIT notices. [Package license](LICENSE) · [Taffy notice](THIRD_PARTY_LICENSE_TAFFY) · [Grid notice](THIRD_PARTY_LICENSE_GRID)
+## License
+
+The [Community License](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout_engine/LICENSE) permits non-commercial use. Commercial use requires an active paid monthly GitHub Sponsors subscription.
+
+The Taffy and Grid components carry their respective MIT notices. See the [Taffy notice](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout_engine/THIRD_PARTY_LICENSE_TAFFY) and [Grid notice](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout_engine/THIRD_PARTY_LICENSE_GRID).
+
+[Changelog](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout_engine/CHANGELOG.md) · [Source](https://github.com/andry-brill/any_flutter/tree/main/packages/any_layout_engine) · [Report an issue](https://github.com/andry-brill/any_flutter/issues)

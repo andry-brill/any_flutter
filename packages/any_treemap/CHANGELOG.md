@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Updated the example, package guide and repository links for the Any Flutter collection.
+
 ## 6.0.0
 
 - Added non-severe `allItemsHidden` presentation issues when a non-zero layout

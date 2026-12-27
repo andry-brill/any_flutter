@@ -1,6 +1,26 @@
 # any_text
 
-Give Flutter several ways to display the same information. A wide row can show **Completed tasks** and **128 of 150** at opposite edges. As the row narrows, it can switch to **Done** and **128/150**, then a single **85%** label. The widget measures the actual text with the current fonts and scale.
+**Available from source** · [![CI](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml/badge.svg)](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml)
+
+Give Flutter several ways to display the same information. A wide row can show “Completed tasks” and “128 of 150”, then switch to “Done” and “128/150” or just “85%” as space narrows.
+
+![The same labels at several widths with compact alternatives and rich ellipses](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_text/screenshots/overview.png)
+
+**Related packages** · [any_layout](https://github.com/andry-brill/any_flutter/tree/main/packages/any_layout) · [any_compact_format](https://pub.dev/packages/any_compact_format) · [any_timeago](https://pub.dev/packages/any_timeago) · [Full collection](https://github.com/andry-brill/any_flutter)
+
+[Quick start](#quick-start) · [Example](#example) · [Choose a presentation](#choose-a-presentation)
+
+## Quick start
+
+Use a local checkout of [Any Flutter](https://github.com/andry-brill/any_flutter). If your app and the checkout share a parent directory, add the following to your app’s `pubspec.yaml`.
+
+```yaml
+dependencies:
+  any_text:
+    path: ../any_flutter/packages/any_text
+```
+
+Run `flutter pub get` in your app.
 
 Import `any_text` as `text` to use `text.Text` alongside Flutter's `Text` in the same file.
 
@@ -20,23 +40,14 @@ const progress = text.Text(
 );
 ```
 
-## Install and try it
+## Example
 
-The package requires Flutter 3.47.9 and Dart 3.13.7 or later within Dart 3. Flutter is the only direct runtime dependency.
+Change the width, text scale and reading direction. The last sample combines uppercase and padding modifiers.
 
-For a local checkout, point your app's dependency at the package directory.
-
-```yaml
-dependencies:
-  any_text:
-    path: ../any_text
-```
-
-Run `flutter pub get` in the app. Once the package is published, use `flutter pub add any_text` for the hosted version.
-
-The interactive example in `example/lib/main.dart` has sliders for available width and text scale and a switch for right-to-left text. The final sample lets you combine uppercase and padding. Run the following from `example/`.
+From the repository root, run the [example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_text/example/lib/main.dart) with the following commands.
 
 ```sh
+cd packages/any_text/example
 flutter pub get
 flutter run -d chrome
 ```
@@ -218,19 +229,8 @@ For non-widget consumers, `text.WhitespaceModifier.collapse.startSequence()` ret
 
 Use `style`, `textAlign`, `textDirection`, `textScaler` and `locale` to override inherited values. Supply unscaled font sizes. Scaling applies once.
 
-## Release checks
-
-From the package root, resolve the locked dependencies, analyze, run tests and generate API documentation.
-
-```sh
-flutter pub get --no-example --enforce-lockfile
-flutter analyze --no-pub
-flutter test --no-pub
-dart run dartdoc
-```
-
-From `example/`, run `flutter pub get --enforce-lockfile`, `flutter analyze --no-pub`, `flutter test --no-pub` and `flutter build web --no-pub`. Check the native Windows and Linux Chrome CI jobs. Review the version, changelog and archive from `flutter pub publish --dry-run` in the package root before release.
-
 ## License
 
-See the Community License in the package's `LICENSE` file for terms including commercial use.
+The [Community License](https://github.com/andry-brill/any_flutter/blob/main/packages/any_text/LICENSE) permits non-commercial use. Commercial use requires an active paid monthly GitHub Sponsors subscription.
+
+[Changelog](https://github.com/andry-brill/any_flutter/blob/main/packages/any_text/CHANGELOG.md) · [Source](https://github.com/andry-brill/any_flutter/tree/main/packages/any_text) · [Report an issue](https://github.com/andry-brill/any_flutter/issues)
