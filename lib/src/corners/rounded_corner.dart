@@ -7,7 +7,7 @@ import 'corner_converter.dart';
 
 /// A circular fillet when p == n, including at non-right-angle vertices.
 /// Elliptical settings scale the two rays of the unit circular fillet.
-class RoundedCorner extends AnyCorner {
+class RoundedCorner extends Corner {
   final CornerConverter converter;
   const RoundedCorner(
       {double radius = 0, this.converter = CornerConverter.base})
@@ -17,7 +17,7 @@ class RoundedCorner extends AnyCorner {
   const RoundedCorner.infinity({this.converter = CornerConverter.base})
       : super(p: double.infinity, n: double.infinity);
   @override
-  AnyCornerGeometry get geometry => const RoundedCornerGeometry();
+  CornerGeometry get geometry => const RoundedCornerGeometry();
 
   @override
   RoundedCorner copyWith({double? p, double? n, CornerConverter? converter}) =>
@@ -29,7 +29,7 @@ class RoundedCorner extends AnyCorner {
   RoundedCorner lerpTo(covariant RoundedCorner other, double t) => copyWith(
       p: lerpDouble(p, other.p, t),
       n: lerpDouble(n, other.n, t),
-      converter: AnyUtils.pickLerp(converter, other.converter, t));
+      converter: Utils.pickLerp(converter, other.converter, t));
   @override
   bool operator ==(Object other) =>
       other is RoundedCorner &&
@@ -41,13 +41,12 @@ class RoundedCorner extends AnyCorner {
 }
 
 /// Geometry implementation for [RoundedCorner].
-class RoundedCornerGeometry extends AnyCornerGeometry
-    implements AnyCurvedCornerGeometry {
+class RoundedCornerGeometry extends CornerGeometry
+    implements CurvedCornerGeometry {
   const RoundedCornerGeometry();
 
   @override
-  AnyCornerTransition? prepareTransition(
-      AnyResolvedCorner from, AnyResolvedCorner to) {
+  CornerTransition? prepareTransition(ResolvedCorner from, ResolvedCorner to) {
     // Only exact built-in descriptors opt into this shortcut. Custom providers
     // can supply their own transition; derived non-descriptor curves use the
     // shared canonical segment route.
@@ -62,34 +61,33 @@ class RoundedCornerGeometry extends AnyCornerGeometry
   }
 
   @override
-  double contactScale(AnyCorner corner, AnyCornerFrame frame) =>
+  double contactScale(Corner corner, CornerFrame frame) =>
       frame.cotangentHalfAngle;
   @override
   bool get retainsSingleZeroExtent => false;
 
   @override
-  AnyCornerTraits traitsFor(
-      AnyCorner source, AnyCorner? parameters, double? radius) {
-    if (source.runtimeType != RoundedCorner) return AnyCornerTraits.none;
+  CornerTraits traitsFor(Corner source, Corner? parameters, double? radius) {
+    if (source.runtimeType != RoundedCorner) return CornerTraits.none;
     // The usual source/parameter pair is owned by this provider. Keep that
     // constant result local, without another provider dispatch per curve.
     if (parameters?.runtimeType == RoundedCorner) {
       return source.p == 0 && source.n == 0
-          ? AnyCornerTraits.sharpRectangle
-          : AnyCornerTraits.rectangle;
+          ? CornerTraits.sharpRectangle
+          : CornerTraits.rectangle;
     }
     final direct = parameters != null || radius != null && radius > 0;
-    if (!direct) return AnyCornerTraits.none;
+    if (!direct) return CornerTraits.none;
     final sharp = source.p == 0 && source.n == 0;
     final rectangle = parameters != null &&
         parameters.geometry.isRectangularDescriptor(parameters);
     return rectangle
-        ? (sharp ? AnyCornerTraits.sharpRectangle : AnyCornerTraits.rectangle)
-        : (sharp ? AnyCornerTraits.sharpDirect : AnyCornerTraits.direct);
+        ? (sharp ? CornerTraits.sharpRectangle : CornerTraits.rectangle)
+        : (sharp ? CornerTraits.sharpDirect : CornerTraits.direct);
   }
 
   @override
-  AnyResolvedCorner resolve(AnyCorner settings, AnyCornerFrame frame) {
+  ResolvedCorner resolve(Corner settings, CornerFrame frame) {
     final corner = settings as RoundedCorner;
     final sharp = resolveDegenerate(corner, frame);
     if (sharp != null) return sharp;
@@ -104,7 +102,7 @@ class RoundedCornerGeometry extends AnyCornerGeometry
     final sweep = geometryAngle(startUnit, endUnit);
     final center = frame.vertex + frame.affine(centerUnit, p, n);
     final contact = frame.cotangentHalfAngle;
-    final curve = AnyCornerCurve((t) {
+    final curve = CornerCurve((t) {
       if (t == 0) return frame.vertex + u * (p * contact);
       if (t == 1) return frame.vertex + v * (n * contact);
       final a = startAngle + sweep * t;
@@ -129,12 +127,12 @@ class RoundedCornerGeometry extends AnyCornerGeometry
   }
 
   @override
-  bool isRectangularDescriptor(AnyCorner corner) =>
+  bool isRectangularDescriptor(Corner corner) =>
       corner.runtimeType == RoundedCorner;
 
   @override
-  AnyResolvedCorner buildBoundary(AnyResolvedCorner source, AnyCorner settings,
-      AnyCornerFrame shifted, double dp, double dn) {
+  ResolvedCorner buildBoundary(ResolvedCorner source, Corner settings,
+      CornerFrame shifted, double dp, double dn) {
     final corner = settings as RoundedCorner;
     final frame = source.frame;
     final converter = corner.converter;
@@ -164,26 +162,26 @@ class RoundedCornerGeometry extends AnyCornerGeometry
   }
 
   @override
-  AnyCornerFit? fitCurved(AnyCornerFitContext context) =>
+  CornerFit? fitCurved(CornerFitContext context) =>
       context.settings.p == context.settings.n
           ? _fitCircle(context)
           : _fitEllipse(context);
 
   // The original affine fillet can be reused exactly when the rays through
   // its two contacts agree on the same virtual vertex.
-  (Offset, AnyCornerFrame)? _contactEquation(
-      AnyCornerFitContext context, double p, double n) {
+  (Offset, CornerFrame)? _contactEquation(
+      CornerFitContext context, double p, double n) {
     final settings = context.settings, frame = context.frame;
     final u = context.previousTangent(p), v = context.nextTangent(n);
-    final f = AnyCornerFrame.fromEdges(frame.vertex, u, v, frame.winding);
+    final f = CornerFrame.fromEdges(frame.vertex, u, v, frame.winding);
     if (f.parallel || f.convexity != frame.convexity) return null;
     final c = f.cotangentHalfAngle;
     final a = context.previousPoint(p) + u * (settings.p * c);
     final b = context.nextPoint(n) - v * (settings.n * c);
-    return (a - b, AnyCornerFrame.fromEdges((a + b) / 2, u, v, frame.winding));
+    return (a - b, CornerFrame.fromEdges((a + b) / 2, u, v, frame.winding));
   }
 
-  AnyCornerFit? _roundAt(AnyCornerFitContext context, double p, double n) {
+  CornerFit? _roundAt(CornerFitContext context, double p, double n) {
     final settings = context.settings, frame = context.frame;
     final eq = _contactEquation(context, p, n);
     if (eq == null ||
@@ -196,7 +194,7 @@ class RoundedCornerGeometry extends AnyCornerGeometry
         (c.end - context.nextPoint(n)).distance > c.tolerance / 4) {
       return null;
     }
-    return AnyCornerFit(
+    return CornerFit(
         resolved(context.reference?.source ?? settings, frame, c.segments,
             center: c.center,
             circleRadius: c.circleRadius,
@@ -208,11 +206,11 @@ class RoundedCornerGeometry extends AnyCornerGeometry
 
   // A circular fillet is the intersection of the two loci of centers.
   // Test finite arc extents after projection to avoid the far circle root.
-  AnyCornerFit? _fitCircle(AnyCornerFitContext context) {
+  CornerFit? _fitCircle(CornerFitContext context) {
     final settings = context.settings, frame = context.frame;
     final previous = context.previous, next = context.next;
     final r = settings.p, d = frame.convexity * frame.winding * r;
-    AnyCornerFit? best;
+    CornerFit? best;
     double cost = double.infinity;
     for (int i = previous.pieceCount - 1; i >= 0; i--) {
       final a = previous.pieceAt(i),
@@ -242,7 +240,7 @@ class RoundedCornerGeometry extends AnyCornerGeometry
     return best;
   }
 
-  AnyCornerFit? _fitEllipse(AnyCornerFitContext context) {
+  CornerFit? _fitEllipse(CornerFitContext context) {
     final settings = context.settings, frame = context.frame;
     final previous = context.previous, next = context.next;
     final scale = frame.cotangentHalfAngle;
@@ -256,7 +254,7 @@ class RoundedCornerGeometry extends AnyCornerGeometry
             max = min + b.length;
         // The contact tangents rotate by -k dp and k dn. Differentiate
         // tan(|turn|/2) on this primitive pair, keeping its turn sign.
-        AnyCornerFit? solve(double p, double n) {
+        CornerFit? solve(double p, double n) {
           for (var it = 0; it < 22; it++) {
             final eq = _contactEquation(context, p, n);
             if (eq == null) break;

@@ -3,27 +3,27 @@ import 'dart:ui';
 import 'package:any_borders/any_borders.dart';
 
 /// The long edges of the ticket have an inset panel between two outside runs.
-class TicketDecoration extends AnyDecoration {
+class TicketDecoration extends Decoration {
   const TicketDecoration({
-    super.border = const AnyBorder(corners: RoundedCorner(radius: 18)),
-    super.background = const AnyBackground(
-        color: Color(0xffffedcf), shapeBase: AnyShapeBase.outerBorder),
+    super.border = const Border(corners: RoundedCorner(radius: 18)),
+    super.background = const Background(
+        color: Color(0xffffedcf), shapeBase: ShapeBase.outerBorder),
   });
 
   @override
-  List<AnyPoint> buildPoints(Rect bounds, TextDirection? textDirection,
-      AnyBorder border, List<double> sideOffsets) {
-    final outside = AnySide(
+  List<Point> buildPoints(Rect bounds, TextDirection? textDirection,
+      Border border, List<double> sideOffsets) {
+    final outside = Side(
         width: 12,
-        align: AnySide.alignOutside,
+        align: Side.alignOutside,
         offset: sideOffsets.single,
         color: const Color(0xffc37746));
-    final inside = AnySide(
+    final inside = Side(
         width: 16,
-        align: AnySide.alignInside,
+        align: Side.alignInside,
         offset: sideOffsets.single,
         color: const Color(0xff8d4935));
-    AnyPoint at(double x, double y, AnySide side, {AnyCorner? corner}) => point(
+    Point at(double x, double y, Side side, {Corner? corner}) => point(
         Offset(bounds.left + x * bounds.width, bounds.top + y * bounds.height),
         border: border,
         side: side,
@@ -50,40 +50,40 @@ class TicketDecoration extends AnyDecoration {
 }
 
 /// A cut gem with alignment changes along both oblique facets.
-class GemDecoration extends AnyDecoration {
+class GemDecoration extends Decoration {
   final double rimWidth;
   final double facetWidth;
 
   const GemDecoration({
     this.rimWidth = 12,
     this.facetWidth = 9,
-    super.border = const AnyBorder(corners: RoundedCorner(radius: 12)),
-    super.background = const AnyBackground(
-        color: Color(0xffece7fa), shapeBase: AnyShapeBase.outerBorder),
+    super.border = const Border(corners: RoundedCorner(radius: 12)),
+    super.background = const Background(
+        color: Color(0xffece7fa), shapeBase: ShapeBase.outerBorder),
   });
 
   @override
-  List<AnyPoint> buildPoints(Rect bounds, TextDirection? textDirection,
-      AnyBorder border, List<double> sideOffsets) {
-    final rim = AnySide(
+  List<Point> buildPoints(Rect bounds, TextDirection? textDirection,
+      Border border, List<double> sideOffsets) {
+    final rim = Side(
         width: rimWidth,
-        align: AnySide.alignOutside,
+        align: Side.alignOutside,
         offset: sideOffsets.single,
         color: const Color(0xff8c80bd));
-    final facet = AnySide(
+    final facet = Side(
         width: facetWidth,
-        align: AnySide.alignInside,
+        align: Side.alignInside,
         offset: sideOffsets.single,
         color: const Color(0xff554878));
-    final table = AnySide(
+    final table = Side(
         width: 10,
-        align: AnySide.alignCenter,
+        align: Side.alignCenter,
         offset: sideOffsets.single,
         color: const Color(0xffb4a6d9));
     final left = bounds.topLeft + Offset(0, bounds.height * .28);
     final right = bounds.topRight + Offset(0, bounds.height * .28);
     final tip = bounds.bottomCenter;
-    AnyPoint at(Offset p, AnySide side, {AnyCorner? corner}) =>
+    Point at(Offset p, Side side, {Corner? corner}) =>
         point(p, border: border, side: side, shape: corner);
     final facetJoin = border.corners.copyWith(p: 40, n: 40);
     return [

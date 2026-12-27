@@ -4,13 +4,13 @@ import 'package:any_borders/any_borders.dart';
 
 /// A two-segment corner. p/n are edge contact lengths; bend controls the
 /// intermediate point, with 0.5 producing a straight bevel.
-class NotchCorner extends AnyCorner {
+class NotchCorner extends Corner {
   final double bend;
   const NotchCorner({super.p = 20, super.n = 20, this.bend = 1 / 3})
       : assert(bend > 0 && bend <= 0.5);
 
   @override
-  AnyCornerGeometry get geometry => const NotchCornerGeometry();
+  CornerGeometry get geometry => const NotchCornerGeometry();
 
   @override
   NotchCorner copyWith({double? p, double? n, double? bend}) =>
@@ -34,14 +34,14 @@ class NotchCorner extends AnyCorner {
 }
 
 /// Uses only public contracts. No engine registration or changes are needed.
-class NotchCornerGeometry extends AnyCornerGeometry
-    implements AnyCurvedCornerGeometry {
+class NotchCornerGeometry extends CornerGeometry
+    implements CurvedCornerGeometry {
   const NotchCornerGeometry();
 
   // Walk the two sides by physical distance. The notch retains its cut
   // lengths when the border moves to a concentric or a parallel side.
   @override
-  AnyCornerFit? fitCurved(AnyCornerFitContext context) {
+  CornerFit? fitCurved(CornerFitContext context) {
     final corner = context.settings as NotchCorner;
     if (corner.p > context.previous.length || corner.n > context.next.length) {
       return null;
@@ -49,7 +49,7 @@ class NotchCornerGeometry extends AnyCornerGeometry
     final a = context.previousPoint(corner.p), b = context.nextPoint(corner.n);
     final v = context.frame.vertex;
     final bend = v + (a - v + (b - v)) * corner.bend;
-    return AnyCornerFit(
+    return CornerFit(
         resolved(corner, context.frame, _facets(a, bend, b),
             parameters: corner),
         corner.p,
@@ -57,20 +57,19 @@ class NotchCornerGeometry extends AnyCornerGeometry
   }
 
   @override
-  AnyCornerTraits traitsFor(
-          AnyCorner source, AnyCorner? parameters, double? radius) =>
+  CornerTraits traitsFor(Corner source, Corner? parameters, double? radius) =>
       source.p == 0 && source.n == 0
-          ? AnyCornerTraits.sharpDirect
-          : AnyCornerTraits.direct;
+          ? CornerTraits.sharpDirect
+          : CornerTraits.direct;
 
-  List<AnyCornerSegment> _facets(Offset start, Offset bend, Offset end) => [
-        AnyCornerSegment.line(start, bend, to: .5),
-        AnyCornerSegment.line(bend, end, from: .5),
+  List<CornerSegment> _facets(Offset start, Offset bend, Offset end) => [
+        CornerSegment.line(start, bend, to: .5),
+        CornerSegment.line(bend, end, from: .5),
       ];
 
   @override
-  AnyResolvedCorner buildReversal(AnyCorner settings, AnyCornerFrame frame,
-      Offset start, Offset end, double sweep) {
+  ResolvedCorner buildReversal(Corner settings, CornerFrame frame, Offset start,
+      Offset end, double sweep) {
     final corner = settings as NotchCorner;
     final halfChord = (start - end) / 2;
     // The circular tip rises by half the chord length times tan(sweep / 4).
@@ -82,7 +81,7 @@ class NotchCornerGeometry extends AnyCornerGeometry
   }
 
   @override
-  AnyResolvedCorner resolve(AnyCorner settings, AnyCornerFrame frame) {
+  ResolvedCorner resolve(Corner settings, CornerFrame frame) {
     final corner = settings as NotchCorner;
     final sharp = resolveDegenerate(corner, frame);
     if (sharp != null) return sharp;
@@ -97,11 +96,7 @@ class NotchCornerGeometry extends AnyCornerGeometry
   /// This example keeps cut lengths at the shifted side intersection. It is an
   /// authored boundary policy, not a constant-distance offset of the notch.
   @override
-  AnyResolvedCorner buildBoundary(
-          AnyResolvedCorner source,
-          AnyCorner parameters,
-          AnyCornerFrame shifted,
-          double previousDistance,
-          double nextDistance) =>
+  ResolvedCorner buildBoundary(ResolvedCorner source, Corner parameters,
+          CornerFrame shifted, double previousDistance, double nextDistance) =>
       parameters.geometry.resolve(parameters, shifted);
 }

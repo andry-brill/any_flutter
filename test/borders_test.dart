@@ -4,9 +4,9 @@ import 'package:any_borders/any_borders.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('AnyDecoration stores border defaults in AnyBorder', () {
-    const border = AnyBorder(
-      sides: AnySide(width: 4),
+  test('Decoration stores border defaults in Border', () {
+    const border = Border(
+      sides: Side(width: 4),
       corners: RoundedCorner(radius: 12),
       ratio: 2,
     );
@@ -23,23 +23,22 @@ void main() {
     );
   });
 
-  test('AnyBoxDecoration equality is based on AnyBoxBorder and runtimeType',
-      () {
-    const a = AnyBoxDecoration(
-      border: AnyBoxBorder(
-        sides: AnySide(width: 4),
+  test('BoxDecoration equality is based on BoxBorder and runtimeType', () {
+    const a = BoxDecoration(
+      border: BoxBorder(
+        sides: Side(width: 4),
         corners: RoundedCorner(radius: 12),
       ),
     );
-    const b = AnyBoxDecoration(
-      border: AnyBoxBorder(
-        sides: AnySide(width: 4),
+    const b = BoxDecoration(
+      border: BoxBorder(
+        sides: Side(width: 4),
         corners: RoundedCorner(radius: 12),
       ),
     );
-    const c = AnyBoxDecoration(
-      border: AnyBoxBorder(
-        sides: AnySide(width: 8),
+    const c = BoxDecoration(
+      border: BoxBorder(
+        sides: Side(width: 8),
         corners: RoundedCorner(radius: 12),
       ),
     );
@@ -49,14 +48,14 @@ void main() {
     expect(a, isNot(_TestDecoration(border: a.border)));
   });
 
-  test('AnyBorder equality does not mix base and box border types', () {
-    const base = AnyBorder(
-      sides: AnySide(width: 4),
+  test('Border equality does not mix base and box border types', () {
+    const base = Border(
+      sides: Side(width: 4),
       corners: RoundedCorner(radius: 12),
     );
 
-    const box = AnyBoxBorder(
-      sides: AnySide(width: 4),
+    const box = BoxBorder(
+      sides: Side(width: 4),
       corners: RoundedCorner(radius: 12),
     );
 
@@ -65,12 +64,12 @@ void main() {
   });
 }
 
-class _TestDecoration extends AnyDecoration {
+class _TestDecoration extends Decoration {
   const _TestDecoration({super.border});
 
   @override
-  List<AnyPoint> buildPoints(Rect bounds, TextDirection? textDirection,
-      AnyBorder border, List<double> sideOffsets) {
+  List<Point> buildPoints(Rect bounds, TextDirection? textDirection,
+      Border border, List<double> sideOffsets) {
     if (bounds.isEmpty) return const [];
     final side = border.sides.copyWith(offset: sideOffsets.single);
     return [

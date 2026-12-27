@@ -143,27 +143,24 @@ void main() {
       () {
     final f = frame(90),
         segments = [
-          AnyCornerSegment.line(const Offset(0, 10), const Offset(20, 0))
+          CornerSegment.line(const Offset(0, 10), const Offset(20, 0))
         ];
-    final c = AnyResolvedCorner(
+    final c = ResolvedCorner(
         source: const BevelCorner(radius: 10), frame: f, segments: segments);
     segments.clear();
     expect(c.segments, hasLength(1));
     expect(() => c.segments.clear(), throwsUnsupportedError);
     expect(
-        () => AnyResolvedCorner(
+        () => ResolvedCorner(
             source: const RoundedCorner(), frame: f, segments: []),
         throwsArgumentError);
     expect(
-        () => AnyResolvedCorner(
-                source: const RoundedCorner(),
-                frame: f,
-                segments: [
-                  AnyCornerSegment.line(Offset.zero, const Offset(1, 1),
-                      to: 0.5),
-                  AnyCornerSegment.line(const Offset(2, 2), const Offset(3, 3),
-                      from: 0.5)
-                ]),
+        () =>
+            ResolvedCorner(source: const RoundedCorner(), frame: f, segments: [
+              CornerSegment.line(Offset.zero, const Offset(1, 1), to: 0.5),
+              CornerSegment.line(const Offset(2, 2), const Offset(3, 3),
+                  from: 0.5)
+            ]),
         throwsArgumentError);
     final (a, b) = c.segments.single.split(0.371);
     for (var i = 0; i <= 100; i++) {
@@ -178,7 +175,7 @@ void main() {
       'same-type animation crosses taper, normalization and scoop collapse continuously',
       () {
     for (final type in [0, 1, 2]) {
-      AnyCorner corner(double r) => switch (type) {
+      Corner corner(double r) => switch (type) {
             0 => RoundedCorner(radius: r),
             1 => InverseRoundedCorner(radius: r),
             _ => BevelCorner(radius: r)
@@ -188,20 +185,19 @@ void main() {
         (20.0, 20.0, 19.99, 20.01),
         (40.0, 60.0, 4.0, 4.0)
       ]) {
-        AnyBoxDecoration decoration(double r, double width) => AnyBoxDecoration(
-            border: AnyBoxBorder(
-                corners: corner(r), sides: AnySide(width: width, align: 1)));
+        BoxDecoration decoration(double r, double width) => BoxDecoration(
+            border: BoxBorder(
+                corners: corner(r), sides: Side(width: width, align: 1)));
         final begin = decoration(range.$1, range.$3),
             end = decoration(range.$2, range.$4);
-        final tween = AnyDecorationTween(begin: begin, end: end);
+        final tween = DecorationTween(begin: begin, end: end);
         expect(tween.lerp(0), same(begin));
         expect(tween.lerp(1), same(end));
-        AnyResolvedCorner? previous;
+        ResolvedCorner? previous;
         for (var i = 0; i <= 40; i++) {
           final d = tween.lerp(i / 40),
               c = d.buildContour(const Size(100, 100), TextDirection.ltr);
-          expect(
-              c.pathFor(AnyShapeBase.outerBorder).getBounds().isFinite, isTrue);
+          expect(c.pathFor(ShapeBase.outerBorder).getBounds().isFinite, isTrue);
           if (i > 0 && i < 40) {
             expect(d.enableCache, isFalse);
             expect(d.buildContour(const Size(100, 100), TextDirection.ltr),

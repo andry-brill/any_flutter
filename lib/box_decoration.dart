@@ -2,14 +2,14 @@ import 'dart:ui';
 
 import 'package:flutter/foundation.dart' show listEquals;
 
-import 'package:any_borders/any_contour.dart';
+import 'package:any_borders/contour.dart';
 
-import 'any_box_border_profiles.dart';
-import 'any_edge_profile.dart';
-import 'src/geometry/core.dart' show AnyBoxEdgeInfo;
+import 'box_border_profiles.dart';
+import 'edge_profile.dart';
+import 'src/geometry/core.dart' show PointConstruction;
 import 'src/utils.dart';
 
-enum AnyBoxShape {
+enum BoxShape {
   rectangle,
   square,
   circle,
@@ -17,70 +17,70 @@ enum AnyBoxShape {
 }
 
 /// Rectangular border with independent side and corner overrides.
-class AnyBoxBorder extends AnyBorder {
-  /// Geometry profiles applied to the fitted edges by [AnyBoxDecoration].
-  final AnyBoxBorderProfiles profiles;
+class BoxBorder extends Border {
+  /// Geometry profiles applied to the fitted edges by [BoxDecoration].
+  final BoxBorderProfiles profiles;
 
   /// Paint-only gaps across opposing edges of the fitted box.
-  final List<AnyBoxBreak> breaks;
+  final List<BoxBreak> breaks;
 
   /// Side used for the left edge.
-  final AnySide? left;
+  final Side? left;
 
   /// Side used for the top edge.
-  final AnySide? top;
+  final Side? top;
 
   /// Side used for the right edge.
-  final AnySide? right;
+  final Side? right;
 
   /// Side used for the bottom edge.
-  final AnySide? bottom;
+  final Side? bottom;
 
   /// Fallback side used by the top and bottom edges.
-  final AnySide? horizontal;
+  final Side? horizontal;
 
   /// Fallback side used by the left and right edges.
-  final AnySide? vertical;
+  final Side? vertical;
 
   /// Shape corner used at the top-left point.
-  final AnyCorner? topLeft;
+  final Corner? topLeft;
 
   /// Shape corner used at the top-right point.
-  final AnyCorner? topRight;
+  final Corner? topRight;
 
   /// Shape corner used at the bottom-right point.
-  final AnyCorner? bottomRight;
+  final Corner? bottomRight;
 
   /// Shape corner used at the bottom-left point.
-  final AnyCorner? bottomLeft;
+  final Corner? bottomLeft;
 
   /// Explicit outer corner overrides; null derives them from the shape.
-  final AnyCorner? outerTopLeft;
-  final AnyCorner? outerTopRight;
-  final AnyCorner? outerBottomRight;
-  final AnyCorner? outerBottomLeft;
+  final Corner? outerTopLeft;
+  final Corner? outerTopRight;
+  final Corner? outerBottomRight;
+  final Corner? outerBottomLeft;
 
   /// Inner corner used at the top-left point.
-  final AnyCorner? innerTopLeft;
+  final Corner? innerTopLeft;
 
   /// Inner corner used at the top-right point.
-  final AnyCorner? innerTopRight;
+  final Corner? innerTopRight;
 
   /// Inner corner used at the bottom-right point.
-  final AnyCorner? innerBottomRight;
+  final Corner? innerBottomRight;
 
   /// Inner corner used at the bottom-left point.
-  final AnyCorner? innerBottomLeft;
+  final Corner? innerBottomLeft;
 
-  const AnyBoxBorder({
+  const BoxBorder({
     double? ratio,
-    AnyBoxShape shape = AnyBoxShape.rectangle,
-    AnyCorner? corners,
+    BoxShape shape = BoxShape.rectangle,
+    Corner? corners,
     super.outerCorners,
     super.innerCorners,
     super.sides,
     super.offset,
-    this.profiles = const AnyBoxBorderProfiles(),
+    this.profiles = const BoxBorderProfiles(),
     this.breaks = const [],
     this.left,
     this.top,
@@ -101,17 +101,17 @@ class AnyBoxBorder extends AnyBorder {
     this.innerBottomRight,
     this.innerBottomLeft,
   }) : super(
-          corners: shape == AnyBoxShape.circle || shape == AnyBoxShape.pill
+          corners: shape == BoxShape.circle || shape == BoxShape.pill
               ? const RoundedCorner.infinity()
               : corners,
-          ratio: shape == AnyBoxShape.circle || shape == AnyBoxShape.square
+          ratio: shape == BoxShape.circle || shape == BoxShape.square
               ? 1.0
               : ratio,
         );
 
   /// Whole-side fallbacks in top, right, bottom, left construction order.
   @override
-  List<AnySide> get resolvedSides => List<AnySide>.unmodifiable([
+  List<Side> get resolvedSides => List<Side>.unmodifiable([
         top ?? horizontal ?? sides,
         right ?? vertical ?? sides,
         bottom ?? horizontal ?? sides,
@@ -122,7 +122,7 @@ class AnyBoxBorder extends AnyBorder {
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
 
-    return other is AnyBoxBorder &&
+    return other is BoxBorder &&
         other.profiles == profiles &&
         listEquals(other.breaks, breaks) &&
         other.left == left &&
@@ -173,10 +173,10 @@ class AnyBoxBorder extends AnyBorder {
       );
 }
 
-/// Rectangular [AnyDecoration] with independent side and corner overrides.
-class AnyBoxDecoration extends AnyDecoration {
-  const AnyBoxDecoration({
-    AnyBoxBorder border = const AnyBoxBorder(),
+/// Rectangular [Decoration] with independent side and corner overrides.
+class BoxDecoration extends Decoration {
+  const BoxDecoration({
+    BoxBorder border = const BoxBorder(),
     super.shadows,
     super.clipBase,
     super.shadowBase,
@@ -185,8 +185,8 @@ class AnyBoxDecoration extends AnyDecoration {
     super.offset,
   }) : super(border: border);
 
-  const AnyBoxDecoration.multi({
-    required List<AnyBoxBorder> borders,
+  const BoxDecoration.multi({
+    required List<BoxBorder> borders,
     super.primaryBorderIndex,
     super.shadows,
     super.clipBase,
@@ -197,27 +197,27 @@ class AnyBoxDecoration extends AnyDecoration {
   }) : super.multi(borders: borders);
 
   @override
-  List<AnyBoxBorder> get borders => super.borders.cast<AnyBoxBorder>();
+  List<BoxBorder> get borders => super.borders.cast<BoxBorder>();
 
   @override
-  AnyBoxBorder get border => super.border as AnyBoxBorder;
+  BoxBorder get border => super.border as BoxBorder;
 
   @override
   Rect adjustBounds(
           Rect layoutBounds,
           TextDirection? textDirection,
-          covariant AnyBoxBorder border,
+          covariant BoxBorder border,
           double offset,
           List<double> sideOffsets) =>
-      AnyUtils.displaceBox(layoutBounds, offset,
+      Utils.displaceBox(layoutBounds, offset,
           top: sideOffsets[0],
           right: sideOffsets[1],
           bottom: sideOffsets[2],
           left: sideOffsets[3]);
 
   @override
-  List<AnyPoint> buildPoints(Rect bounds, TextDirection? textDirection,
-      covariant AnyBoxBorder border, List<double> sideOffsets) {
+  List<Point> buildPoints(Rect bounds, TextDirection? textDirection,
+      covariant BoxBorder border, List<double> sideOffsets) {
     final resolved = border.resolvedSides;
     final sides = [
       for (var i = 0; i < resolved.length; i++)
@@ -261,14 +261,14 @@ class AnyBoxDecoration extends AnyDecoration {
       ),
     ];
     // The overwhelmingly common box has no profile points to expand.
-    if (identical(border.profiles, const AnyBoxBorderProfiles()) &&
+    if (identical(border.profiles, const BoxBorderProfiles()) &&
         border.breaks.isEmpty) {
       return vertices;
     }
     final profiles = border.profiles.resolvedProfiles;
     for (int i = 0; i < 4; i++) {
       final p = vertices[i], profile = profiles[i];
-      if (profile is! AnyWholeEdgeProfile &&
+      if (profile is! WholeEdgeProfile &&
           border.breaks.isEmpty &&
           p.side.dash == null &&
           p.side.start == null &&
@@ -276,23 +276,10 @@ class AnyBoxDecoration extends AnyDecoration {
         continue;
       }
       final edge = vertices[(i + 1) % 4].point - p.point;
-      final segment = profile is AnyWholeEdgeProfile
+      final segment = profile is WholeEdgeProfile
           ? _localSegment(profile.firstSegment(edge.distance, p.side), edge)
           : p.segment;
-      vertices[i] = AnyPoint(
-          point: p.point,
-          shape: p.shape,
-          side: p.side,
-          marker: p.marker,
-          outer: p.outer,
-          inner: p.inner,
-          segment: segment,
-          boxEdge: border.breaks.isNotEmpty ||
-                  p.side.dash != null ||
-                  p.side.start != null ||
-                  p.side.end != null
-              ? AnyBoxEdgeInfo(bounds, i, border.breaks)
-              : null);
+      vertices[i] = p.forBoxEdge(bounds, i, border.breaks, segment);
     }
     return [
       for (var i = 0; i < vertices.length; i++) ...[
@@ -303,32 +290,26 @@ class AnyBoxDecoration extends AnyDecoration {
     ];
   }
 
-  AnySegment _localSegment(AnySegment segment, Offset edge) {
-    if (segment is! AnyBiarc) return segment;
+  Segment _localSegment(Segment segment, Offset edge) {
+    if (segment is! Biarc) return segment;
     final u = edge / edge.distance, v = Offset(-u.dy, u.dx);
     Offset map(Offset t) => u * t.dx + v * t.dy;
-    return AnyBiarc(
+    return Biarc(
         startTangent: map(segment.startTangent),
         endTangent: map(segment.endTangent));
   }
 
-  Iterable<AnyPoint> _profilePoints(
-      AnyPoint start, AnyPoint end, AnyEdgeProfile profile) sync* {
+  Iterable<Point> _profilePoints(
+      Point start, Point end, EdgeProfile profile) sync* {
     final edge = end.point - start.point;
     final tangent = edge / edge.distance;
     // Box traversal is clockwise in screen coordinates.
     final inward = Offset(-tangent.dy, tangent.dx);
     for (final p in profile.buildPoints(edge.distance, start.side)) {
-      yield AnyPoint(
-        point: start.point + tangent * p.point.dx + inward * p.point.dy,
-        side: p.side,
-        segment: _localSegment(p.segment, edge),
-        boxEdge: start.boxEdge,
-        marker: p.marker,
-        shape: p.shape,
-        outer: p.outer,
-        inner: p.inner,
-      );
+      yield p.inBoxProfile(
+          start,
+          start.point + tangent * p.point.dx + inward * p.point.dy,
+          _localSegment(p.segment, edge));
     }
   }
 
@@ -336,9 +317,9 @@ class AnyBoxDecoration extends AnyDecoration {
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
 
-    return other is AnyBoxDecoration && super == other;
+    return other is BoxDecoration && super == other;
   }
 
   @override
-  int get hashCode => Object.hash(super.hashCode, AnyBoxDecoration);
+  int get hashCode => Object.hash(super.hashCode, BoxDecoration);
 }

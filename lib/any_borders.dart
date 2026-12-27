@@ -1,9 +1,13 @@
+/// Flutter decorations with independently styled sides, corners and fills.
+///
+/// Use [BoxDecoration] for boxes or extend [Decoration] to define a custom
+/// contour. Import this library with a prefix to keep Flutter's names available.
 library any_borders;
 
-export 'any_contour.dart';
-export 'any_box_decoration.dart';
-export 'any_box_border_profiles.dart';
-export 'any_edge_profile.dart';
-export 'any_decoration_cache.dart';
-export 'any_fill.dart';
-export 'any_shadow.dart';
+export 'box_border_profiles.dart';
+export 'box_decoration.dart';
+export 'contour.dart';
+export 'decoration_cache.dart';
+export 'edge_profile.dart';
+export 'fill.dart';
+export 'shadow.dart';

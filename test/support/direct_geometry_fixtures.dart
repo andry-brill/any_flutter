@@ -4,60 +4,59 @@ import 'package:any_borders/any_borders.dart';
 typedef GeometryFixture = ({
   String name,
   bool ordinary,
-  AnyContour Function() build
+  Contour Function() build
 });
 
 List<GeometryFixture> directGeometryFixtures() {
-  GeometryFixture box(String name, AnyBoxBorder border,
-          {bool ordinary = true}) =>
+  GeometryFixture box(String name, BoxBorder border, {bool ordinary = true}) =>
       (
         name: name,
         ordinary: ordinary,
-        build: () => AnyBoxDecoration(enableCache: false, border: border)
+        build: () => BoxDecoration(enableCache: false, border: border)
             .buildContour(const Size(200, 120), TextDirection.ltr)
       );
   GeometryFixture polygon(
-          String name, List<Offset> points, AnyCorner corner, double width,
+          String name, List<Offset> points, Corner corner, double width,
           {bool ordinary = true}) =>
       (
         name: name,
         ordinary: ordinary,
-        build: () => AnyContour(
+        build: () => Contour(
                 background: null,
-                backgroundBase: AnyShapeBase.shapeBorder,
-                clipBase: AnyShapeBase.shapeBorder,
-                shadowBase: AnyShapeBase.shapeBorder,
+                backgroundBase: ShapeBase.shapeBorder,
+                clipBase: ShapeBase.shapeBorder,
+                shadowBase: ShapeBase.shapeBorder,
                 points: [
                   for (var i = 0; i < points.length; i++)
-                    AnyPoint(
+                    Point(
                         point: points[i],
                         shape: corner,
-                        side: AnySide(
+                        side: Side(
                             width: width,
                             align: -1,
                             color: Color(0xff224466 + i * 0x110011)))
                 ])
       );
-  const side = AnySide(width: 8, align: 0, color: Color(0xff224466));
+  const side = Side(width: 8, align: 0, color: Color(0xff224466));
   return [
     box('rounded box',
-        const AnyBoxBorder(corners: RoundedCorner(radius: 24), sides: side)),
+        const BoxBorder(corners: RoundedCorner(radius: 24), sides: side)),
     box('bevel box',
-        const AnyBoxBorder(corners: BevelCorner(radius: 24), sides: side)),
+        const BoxBorder(corners: BevelCorner(radius: 24), sides: side)),
     box(
         'circular scoop',
-        const AnyBoxBorder(
+        const BoxBorder(
             corners: InverseRoundedCorner(radius: 24), sides: side)),
     box(
         'distinct side fills',
-        const AnyBoxBorder(
+        const BoxBorder(
             corners: RoundedCorner(radius: 24),
             sides: side,
-            top: AnySide(width: 8, color: Color(0xff992233)),
-            right: AnySide(width: 8, color: Color(0xff229933)))),
+            top: Side(width: 8, color: Color(0xff992233)),
+            right: Side(width: 8, color: Color(0xff229933)))),
     box(
         'authored boundaries',
-        const AnyBoxBorder(
+        const BoxBorder(
             corners: RoundedCorner(radius: 20),
             sides: side,
             outerCorners: RoundedCorner(radius: 28),
@@ -81,22 +80,22 @@ List<GeometryFixture> directGeometryFixtures() {
         4),
     box(
         'elliptical offset',
-        const AnyBoxBorder(
+        const BoxBorder(
             corners: InverseRoundedCorner.elliptical(p: 30, n: 16),
             sides: side),
         ordinary: false),
     box(
         'unequal scoop offsets',
-        const AnyBoxBorder(
+        const BoxBorder(
             corners: InverseRoundedCorner(radius: 24),
             sides: side,
-            top: AnySide(width: 16, align: 0, color: Color(0xff224466))),
+            top: Side(width: 16, align: 0, color: Color(0xff224466))),
         ordinary: false),
     box(
         'collapsed rounded interior',
-        const AnyBoxBorder(
+        const BoxBorder(
             corners: RoundedCorner(radius: 24),
-            sides: AnySide(width: 80, align: -1, color: Color(0xff224466))),
+            sides: Side(width: 80, align: -1, color: Color(0xff224466))),
         ordinary: false),
     polygon(
         'split neck',

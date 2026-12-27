@@ -1,18 +1,18 @@
-import 'any_edge_profile.dart';
+import 'edge_profile.dart';
 
-/// Edge profiles for AnyBoxDecoration, with the same fallback order as sides.
-/// Null inherits; [AnyStraightProfile] explicitly disables an inherited profile.
-class AnyBoxBorderProfiles {
-  final AnyEdgeProfile all;
-  final AnyEdgeProfile? horizontal;
-  final AnyEdgeProfile? vertical;
-  final AnyEdgeProfile? top;
-  final AnyEdgeProfile? right;
-  final AnyEdgeProfile? bottom;
-  final AnyEdgeProfile? left;
+/// Edge profiles for BoxDecoration, with the same fallback order as sides.
+/// Null inherits; [StraightProfile] explicitly disables an inherited profile.
+class BoxBorderProfiles {
+  final EdgeProfile all;
+  final EdgeProfile? horizontal;
+  final EdgeProfile? vertical;
+  final EdgeProfile? top;
+  final EdgeProfile? right;
+  final EdgeProfile? bottom;
+  final EdgeProfile? left;
 
-  const AnyBoxBorderProfiles({
-    this.all = const AnyStraightProfile(),
+  const BoxBorderProfiles({
+    this.all = const StraightProfile(),
     this.horizontal,
     this.vertical,
     this.top,
@@ -22,7 +22,7 @@ class AnyBoxBorderProfiles {
   });
 
   /// Profiles in top, right, bottom, left construction order.
-  List<AnyEdgeProfile> get resolvedProfiles => List.unmodifiable([
+  List<EdgeProfile> get resolvedProfiles => List.unmodifiable([
         top ?? horizontal ?? all,
         right ?? vertical ?? all,
         bottom ?? horizontal ?? all,
@@ -31,7 +31,7 @@ class AnyBoxBorderProfiles {
 
   @override
   bool operator ==(Object other) =>
-      other is AnyBoxBorderProfiles &&
+      other is BoxBorderProfiles &&
       other.all == all &&
       other.horizontal == horizontal &&
       other.vertical == vertical &&

@@ -1,25 +1,25 @@
-part of '../../any_edge_profile.dart';
+part of '../../edge_profile.dart';
 
 // A fully rounded zigzag repeat occupies a straight contour vertex. Its fitted
 // circular arcs and normal offsets use the existing corner-provider API.
-class _FittedZigZagCorner extends AnyCorner {
+class _FittedZigZagCorner extends Corner {
   final double depth;
   const _FittedZigZagCorner(
       {required super.p, required super.n, required this.depth});
 
   @override
-  AnyCornerGeometry get geometry => const _FittedZigZagGeometry();
+  CornerGeometry get geometry => const _FittedZigZagGeometry();
 
   @override
-  AnyCorner copyWith({double? p, double? n}) =>
+  Corner copyWith({double? p, double? n}) =>
       _FittedZigZagCorner(p: p ?? this.p, n: n ?? this.n, depth: depth);
 
   @override
-  AnyCorner operator *(double factor) =>
+  Corner operator *(double factor) =>
       _FittedZigZagCorner(p: p * factor, n: n * factor, depth: depth * factor);
 
   @override
-  AnyCorner lerpTo(covariant _FittedZigZagCorner other, double t) =>
+  Corner lerpTo(covariant _FittedZigZagCorner other, double t) =>
       _FittedZigZagCorner(
           p: lerpDouble(p, other.p, t)!,
           n: lerpDouble(n, other.n, t)!,
@@ -38,7 +38,7 @@ class _FittedZigZagCorner extends AnyCorner {
 
 class _FittedZigZagState {
   final _FittedZigZagCorner corner;
-  final AnyCornerFrame frame;
+  final CornerFrame frame;
   final double previousDistance, nextDistance;
   const _FittedZigZagState(this.corner, this.frame,
       [this.previousDistance = 0, this.nextDistance = 0]);
@@ -100,7 +100,7 @@ class _FittedZigZagState {
     );
   }
 
-  AnyCornerCurve offsetCurve(int quarter) => AnyCornerCurve((t) {
+  CornerCurve offsetCurve(int quarter) => CornerCurve((t) {
         final (point, velocity, _) = sample(t, quarter);
         final normal = Offset(-velocity.dy, velocity.dx) *
             (frame.winding / velocity.distance);
@@ -122,15 +122,15 @@ class _FittedZigZagState {
       });
 }
 
-class _FittedZigZagGeometry extends AnyCornerGeometry {
+class _FittedZigZagGeometry extends CornerGeometry {
   const _FittedZigZagGeometry();
 
   @override
-  AnyResolvedCorner resolve(AnyCorner settings, AnyCornerFrame frame) {
+  ResolvedCorner resolve(Corner settings, CornerFrame frame) {
     final corner = settings as _FittedZigZagCorner;
     if (corner.p <= 0 || corner.n <= 0) {
       return resolved(
-          corner, frame, [AnyCornerSegment.line(frame.vertex, frame.vertex)],
+          corner, frame, [CornerSegment.line(frame.vertex, frame.vertex)],
           parameters: corner);
     }
     final state = _FittedZigZagState(corner, frame);
@@ -147,7 +147,7 @@ class _FittedZigZagGeometry extends AnyCornerGeometry {
   }
 
   @override
-  AnyResolvedCorner resolveBoundary(AnyResolvedCorner source,
+  ResolvedCorner resolveBoundary(ResolvedCorner source,
       {required double previousDistance, required double nextDistance}) {
     if (previousDistance == 0 && nextDistance == 0) return source;
     final shifted = source.frame.shifted(previousDistance, nextDistance);
@@ -170,17 +170,13 @@ class _FittedZigZagGeometry extends AnyCornerGeometry {
   }
 
   @override
-  AnyResolvedCorner buildBoundary(
-          AnyResolvedCorner source,
-          AnyCorner parameters,
-          AnyCornerFrame shifted,
-          double previousDistance,
-          double nextDistance) =>
+  ResolvedCorner buildBoundary(ResolvedCorner source, Corner parameters,
+          CornerFrame shifted, double previousDistance, double nextDistance) =>
       resolveBoundary(source,
           previousDistance: previousDistance, nextDistance: nextDistance);
 
   @override
-  AnyResolvedCorner resolveZeroBoundary(AnyResolvedCorner outer,
+  ResolvedCorner resolveZeroBoundary(ResolvedCorner outer,
           {required double previousDistance, required double nextDistance}) =>
       resolveBoundary(outer,
           previousDistance: previousDistance, nextDistance: nextDistance);

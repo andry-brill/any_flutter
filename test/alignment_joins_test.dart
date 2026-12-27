@@ -2,7 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:any_borders/any_borders.dart';
-import 'package:flutter/painting.dart';
+import 'package:flutter/painting.dart' hide Border, Decoration;
 import 'package:flutter_test/flutter_test.dart';
 
 // Exercise the same decorations shown in the example gallery.
@@ -14,7 +14,7 @@ import 'corner_matrix_test.dart' show contour;
 
 const size = Size(200, 100);
 
-AnyDecoration example(String title, {bool end = false}) {
+Decoration example(String title, {bool end = false}) {
   final item = gallery
       .examples()
       .whereType<gallery.E>()
@@ -25,7 +25,7 @@ AnyDecoration example(String title, {bool end = false}) {
 void near(Offset a, Offset b, {double tolerance = .001}) =>
     expect((a - b).distance, lessThan(tolerance));
 
-void expectTangentJoin(List<AnyResolvedCorner> band, int i) {
+void expectTangentJoin(List<ResolvedCorner> band, int i) {
   final c = band[i], n = band.length;
   final incoming = c.start - band[(i - 1) % n].end;
   final outgoing = band[(i + 1) % n].start - c.end;
@@ -34,7 +34,7 @@ void expectTangentJoin(List<AnyResolvedCorner> band, int i) {
   near(c.tangentAt(1), outgoing / outgoing.distance);
 }
 
-Future<void> golden(String name, AnyDecoration decoration, Size layout,
+Future<void> golden(String name, Decoration decoration, Size layout,
     Offset origin, Size viewport) async {
   const dpr = 2.0;
   final recorder = ui.PictureRecorder(), canvas = Canvas(recorder)..scale(dpr);
@@ -89,8 +89,8 @@ void main() {
     ('Cut gem', const Size(152, 100), [3, 4, 6, 7])
   ]) {
     test('$name animates its straight-through joins from rounded to bevel', () {
-      final tween = AnyDecorationTween(
-          begin: example(name), end: example(name, end: true));
+      final tween =
+          DecorationTween(begin: example(name), end: example(name, end: true));
       for (final t in [0.0, .25, .5, .75, 1.0]) {
         final c = tween.lerp(t).buildContour(layout, null);
         final paints = c.regions(backgroundMerge: false).regions;
@@ -116,7 +116,7 @@ void main() {
             final widths = [c.sides[i - 1].width, c.sides[i].width];
             expect(widths, unorderedEquals([12 - 6 * t, 9 + 15 * t]));
             expect([c.sides[i - 1].align, c.sides[i].align],
-                unorderedEquals([AnySide.alignInside, AnySide.alignOutside]));
+                unorderedEquals([Side.alignInside, Side.alignOutside]));
           }
           near(c.zeroCorners[i].start, c.frames[i].vertex);
           near(c.zeroCorners[i].end, c.frames[i].vertex);
@@ -139,11 +139,11 @@ void main() {
     });
 
     test('$name background covers the interior at every sampled frame', () {
-      final tween = AnyDecorationTween(
-          begin: example(name), end: example(name, end: true));
+      final tween =
+          DecorationTween(begin: example(name), end: example(name, end: true));
       for (final t in [0.0, .25, .5, .75, 1.0]) {
         final c = tween.lerp(t).buildContour(layout, TextDirection.ltr);
-        final inner = c.pathFor(AnyShapeBase.innerBorder);
+        final inner = c.pathFor(ShapeBase.innerBorder);
         final fill = c.regions(backgroundMerge: true).background!.$2;
         final bounds = inner.getBounds();
         for (var y = bounds.top + .37; y < bounds.bottom; y++) {
@@ -164,7 +164,7 @@ void main() {
     for (final radius in [0.0, double.infinity]) {
       final c = contour([
         for (final (i, p) in points.indexed)
-          AnyPoint(
+          Point(
               point: p.point,
               side: p.side,
               shape:
@@ -190,9 +190,9 @@ void main() {
   });
 
   for (final (name, alignment) in [
-    ('inside', AnySide.alignInside),
-    ('middle', AnySide.alignCenter),
-    ('outside', AnySide.alignOutside)
+    ('inside', Side.alignInside),
+    ('middle', Side.alignCenter),
+    ('outside', Side.alignOutside)
   ]) {
     test(
         'golden tab with $name border',
@@ -238,7 +238,7 @@ void main() {
   // Keep the rounded endpoint that originally exposed gaps at the shoulders
   // and tip, alongside the current beveled gallery endpoint.
   const roundedGem = GemDecoration(
-      border: AnyBorder(
+      border: Border(
           corners: RoundedCorner(radius: 22),
           outerCorners: RoundedCorner(radius: 28),
           innerCorners: RoundedCorner(radius: 10)));

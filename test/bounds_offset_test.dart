@@ -2,20 +2,21 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:any_borders/any_borders.dart';
-import 'package:any_borders/any_extras.dart';
+import 'package:any_borders/extras.dart';
 import 'package:any_borders/src/geometry_diagnostics.dart';
-import 'package:flutter/painting.dart';
+import 'package:flutter/painting.dart'
+    hide Border, BoxBorder, BoxDecoration, BoxShape, Decoration, Shadow;
 import 'package:flutter_test/flutter_test.dart';
 
 const _layout = Size(24, 14);
 const _circleBounds = Rect.fromLTRB(0, -5, 24, 19);
 
-AnyBoxDecoration _circle(double vertical, {double horizontal = 0}) =>
-    AnyBoxDecoration(
-        border: AnyBoxBorder(
-            shape: AnyBoxShape.circle,
-            horizontal: AnySide(offset: vertical),
-            vertical: AnySide(offset: horizontal)));
+BoxDecoration _circle(double vertical, {double horizontal = 0}) =>
+    BoxDecoration(
+        border: BoxBorder(
+            shape: BoxShape.circle,
+            horizontal: Side(offset: vertical),
+            vertical: Side(offset: horizontal)));
 
 void _rectNear(Rect actual, Rect expected) {
   expect(actual.left, closeTo(expected.left, 1e-5));
@@ -24,7 +25,7 @@ void _rectNear(Rect actual, Rect expected) {
   expect(actual.bottom, closeTo(expected.bottom, 1e-5));
 }
 
-class _RawShape extends AnyDecoration {
+class _RawShape extends Decoration {
   final int slotCount;
   final bool verticalScalar;
   final bool invalidBounds;
@@ -39,14 +40,14 @@ class _RawShape extends AnyDecoration {
 
   @override
   List<double> sideOffsetsForBorder(
-      Rect bounds, TextDirection? direction, AnyBorder border) {
+      Rect bounds, TextDirection? direction, Border border) {
     discovered.add(bounds);
     return List.filled(slotCount,
         verticalScalar ? 0 : bounds.width / 10 + border.sides.offset);
   }
 
   @override
-  Rect adjustBounds(Rect bounds, TextDirection? direction, AnyBorder border,
+  Rect adjustBounds(Rect bounds, TextDirection? direction, Border border,
       double offset, List<double> slots) {
     if (invalidBounds) return const Rect.fromLTRB(0, 0, double.infinity, 10);
     if (verticalScalar) {
@@ -57,8 +58,8 @@ class _RawShape extends AnyDecoration {
   }
 
   @override
-  List<AnyPoint> buildPoints(Rect bounds, TextDirection? direction,
-      AnyBorder border, List<double> slots) {
+  List<Point> buildPoints(Rect bounds, TextDirection? direction, Border border,
+      List<double> slots) {
     builds++;
     return [
       for (final vertex in [
@@ -90,10 +91,10 @@ class _RejectOffsets extends _RawShape {
   const _RejectOffsets({super.offset});
   @override
   List<double> sideOffsetsForBorder(
-          Rect bounds, TextDirection? direction, AnyBorder border) =>
+          Rect bounds, TextDirection? direction, Border border) =>
       const [];
   @override
-  Rect adjustBounds(Rect bounds, TextDirection? direction, AnyBorder border,
+  Rect adjustBounds(Rect bounds, TextDirection? direction, Border border,
       double offset, List<double> slots) {
     if (offset != 0) {
       throw UnsupportedError('Only zero bounds adjustments are supported.');
@@ -130,8 +131,8 @@ class _ImagePainter implements DecorationImagePainter {
   void dispose() {}
 }
 
-Future<List<int>> _paintBytes(AnyDecoration decoration, Size size,
-    Offset origin, int dpr, bool clip) async {
+Future<List<int>> _paintBytes(
+    Decoration decoration, Size size, Offset origin, int dpr, bool clip) async {
   final recorder = ui.PictureRecorder();
   final canvas = Canvas(recorder)..scale(dpr.toDouble());
   final painter = decoration.createBoxPainter();
@@ -155,7 +156,7 @@ Future<List<int>> _paintBytes(AnyDecoration decoration, Size size,
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(() {
-    AnyDecorationCache.clear();
+    DecorationCache.clear();
     _RawShape.discovered.clear();
     _RawShape.builds = 0;
   });
@@ -192,9 +193,8 @@ void main() {
   test(
       'asymmetric adjustments move the fitted center; insets constrain both axes',
       () {
-    const topOnly = AnyBoxDecoration(
-        border:
-            AnyBoxBorder(shape: AnyBoxShape.circle, top: AnySide(offset: 14)));
+    const topOnly = BoxDecoration(
+        border: BoxBorder(shape: BoxShape.circle, top: Side(offset: 14)));
     _rectNear(topOnly.buildContour(_layout, null).clipPath.getBounds(),
         const Rect.fromLTRB(0, -12, 24, 12));
     _rectNear(_circle(-2).buildContour(_layout, null).clipPath.getBounds(),
@@ -209,33 +209,30 @@ void main() {
 
   test('rectangles, pills, squares and explicit ratios fit adjusted bounds',
       () {
-    for (final shape in AnyBoxShape.values) {
-      final d = AnyBoxDecoration(
-          border:
-              AnyBoxBorder(shape: shape, horizontal: const AnySide(offset: 7)));
-      final expected =
-          shape == AnyBoxShape.circle || shape == AnyBoxShape.square
-              ? _circleBounds
-              : const Rect.fromLTRB(0, -7, 24, 21);
+    for (final shape in BoxShape.values) {
+      final d = BoxDecoration(
+          border: BoxBorder(shape: shape, horizontal: const Side(offset: 7)));
+      final expected = shape == BoxShape.circle || shape == BoxShape.square
+          ? _circleBounds
+          : const Rect.fromLTRB(0, -7, 24, 21);
       _rectNear(d.buildContour(_layout, null).clipPath.getBounds(), expected);
     }
     for (final ratio in <double?>[null, 0, -1, 2]) {
-      final d = AnyBoxDecoration(
-          border:
-              AnyBoxBorder(ratio: ratio, horizontal: const AnySide(offset: 7)));
+      final d = BoxDecoration(
+          border: BoxBorder(ratio: ratio, horizontal: const Side(offset: 7)));
       _rectNear(
           d.buildContour(_layout, null).clipPath.getBounds(),
           ratio == 2
               ? const Rect.fromLTRB(0, 1, 24, 13)
               : const Rect.fromLTRB(0, -7, 24, 21));
     }
-    const combined = AnyBoxDecoration(
+    const combined = BoxDecoration(
         offset: 3,
-        border: AnyBoxBorder(
+        border: BoxBorder(
             offset: -1,
-            shape: AnyBoxShape.circle,
-            horizontal: AnySide(offset: 5),
-            vertical: AnySide(offset: -2)));
+            shape: BoxShape.circle,
+            horizontal: Side(offset: 5),
+            vertical: Side(offset: -2)));
     _rectNear(combined.buildContour(_layout, null).clipPath.getBounds(),
         _circleBounds);
   });
@@ -243,17 +240,16 @@ void main() {
   test(
       'layers fit independently and all primary boundary selectors follow the fitted source',
       () {
-    for (final base in AnyShapeBase.values) {
-      final d = AnyBoxDecoration.multi(
+    for (final base in ShapeBase.values) {
+      final d = BoxDecoration.multi(
           primaryBorderIndex: 1,
           clipBase: base,
           shadowBase: base,
           background:
-              AnyBackground(shapeBase: base, color: const Color(0xff123456)),
+              Background(shapeBase: base, color: const Color(0xff123456)),
           borders: const [
-            AnyBoxBorder(shape: AnyBoxShape.square),
-            AnyBoxBorder(
-                shape: AnyBoxShape.circle, horizontal: AnySide(offset: 7))
+            BoxBorder(shape: BoxShape.square),
+            BoxBorder(shape: BoxShape.circle, horizontal: Side(offset: 7))
           ]);
       final layers = d.buildContours(_layout, null);
       _rectNear(
@@ -273,17 +269,17 @@ void main() {
       'width and alignment extend the fitted source without consuming fit space',
       () {
     for (final align in [-1.0, 0.0, 1.0]) {
-      final d = AnyBoxDecoration(
+      final d = BoxDecoration(
           enableCache: false,
-          border: AnyBoxBorder(
-              shape: AnyBoxShape.circle,
-              sides: AnySide(width: 4, align: align),
-              horizontal: AnySide(offset: 7, width: 4, align: align)));
+          border: BoxBorder(
+              shape: BoxShape.circle,
+              sides: Side(width: 4, align: align),
+              horizontal: Side(offset: 7, width: 4, align: align)));
       final c = d.buildContour(_layout, null);
-      _rectNear(c.pathFor(AnyShapeBase.shapeBorder).getBounds(), _circleBounds);
-      _rectNear(c.pathFor(AnyShapeBase.outerBorder).getBounds(),
+      _rectNear(c.pathFor(ShapeBase.shapeBorder).getBounds(), _circleBounds);
+      _rectNear(c.pathFor(ShapeBase.outerBorder).getBounds(),
           _circleBounds.inflate(2 * (1 + align)));
-      _rectNear(c.pathFor(AnyShapeBase.innerBorder).getBounds(),
+      _rectNear(c.pathFor(ShapeBase.innerBorder).getBounds(),
           _circleBounds.deflate(2 * (1 - align)));
       final general = GeometryDiagnostics(forceGeneralRegions: true).run(
           () => d.buildContour(_layout, null).regions(backgroundMerge: false));
@@ -303,14 +299,14 @@ void main() {
       'exhausted available bounds never build points or revive through border width',
       () {
     for (final v in [-7.0, -8.0, -100.0]) {
-      final c = AnyBoxDecoration(
-              border: AnyBoxBorder(
-                  shape: AnyBoxShape.circle,
-                  sides: const AnySide(width: 40, align: 1),
-                  horizontal: AnySide(offset: v, width: 40, align: 1)))
+      final c = BoxDecoration(
+              border: BoxBorder(
+                  shape: BoxShape.circle,
+                  sides: const Side(width: 40, align: 1),
+                  horizontal: Side(offset: v, width: 40, align: 1)))
           .buildContour(_layout, null);
       expect(c.count, 0);
-      for (final base in AnyShapeBase.values) {
+      for (final base in ShapeBase.values) {
         expect(c.pathFor(base).computeMetrics(), isEmpty);
       }
     }
@@ -322,7 +318,7 @@ void main() {
       'custom hooks use raw discovery, reject unsupported layouts and validate results',
       () {
     const raw = Rect.fromLTWH(10, 20, 24, 14);
-    const d = _RawShape(border: AnyBorder(ratio: 1));
+    const d = _RawShape(border: Border(ratio: 1));
     final points = d.points(raw, TextDirection.rtl);
     expect(_RawShape.discovered, [raw]);
     expect(points.first.side.offset, 2.4);
@@ -344,16 +340,16 @@ void main() {
           throwsArgumentError);
     }
     expect(
-        () => const AnyBoxDecoration(offset: 1e308)
+        () => const BoxDecoration(offset: 1e308)
             .points(const Rect.fromLTWH(1e308, 0, 10, 10), null),
         throwsArgumentError);
     // Nonfinite unused defaults are replaced by finite selected sides.
-    const unused = AnyBoxDecoration(
-        border: AnyBoxBorder(
-            shape: AnyBoxShape.circle,
-            sides: AnySide(offset: double.infinity),
-            horizontal: AnySide(offset: 7),
-            vertical: AnySide()));
+    const unused = BoxDecoration(
+        border: BoxBorder(
+            shape: BoxShape.circle,
+            sides: Side(offset: double.infinity),
+            horizontal: Side(offset: 7),
+            vertical: Side()));
     _rectNear(
         unused.buildContour(_layout, null).clipPath.getBounds(), _circleBounds);
   });
@@ -364,7 +360,7 @@ void main() {
     final a = _circle(0), b = _circle(10);
     for (final reverse in [false, true]) {
       final tween =
-          AnyDecorationTween(begin: reverse ? b : a, end: reverse ? a : b);
+          DecorationTween(begin: reverse ? b : a, end: reverse ? a : b);
       expect(tween.lerp(0), same(tween.begin));
       expect(tween.lerp(1), same(tween.end));
       for (final u in [0.0, .25, .49999, .5, .50001, .75, 1.0]) {
@@ -383,7 +379,7 @@ void main() {
     final a = _circle(0), b = _circle(-14);
     for (final reverse in [false, true]) {
       final tween =
-          AnyDecorationTween(begin: reverse ? b : a, end: reverse ? a : b);
+          DecorationTween(begin: reverse ? b : a, end: reverse ? a : b);
       for (final u in [.1, .49999, .5, .50001, .9]) {
         final c = tween.lerp(reverse ? 1 - u : u).buildContour(_layout, null);
         if (u >= .5) {
@@ -397,13 +393,11 @@ void main() {
 
   test('ratio interpolation uses adjusted aspect for unconstrained endpoints',
       () {
-    const a =
-        AnyBoxDecoration(border: AnyBoxBorder(horizontal: AnySide(offset: 7)));
-    const b = AnyBoxDecoration(
-        border: AnyBoxBorder(ratio: 1, horizontal: AnySide(offset: 7)));
-    final c = AnyDecorationTween(begin: a, end: b)
-        .lerp(.5)
-        .buildContour(_layout, null);
+    const a = BoxDecoration(border: BoxBorder(horizontal: Side(offset: 7)));
+    const b =
+        BoxDecoration(border: BoxBorder(ratio: 1, horizontal: Side(offset: 7)));
+    final c =
+        DecorationTween(begin: a, end: b).lerp(.5).buildContour(_layout, null);
     final ratio = (24 / 28 + 1) / 2;
     _rectNear(
         c.clipPath.getBounds(),
@@ -414,17 +408,15 @@ void main() {
   test(
       'nested samples retain ratio recipes and discover slots from each raw layout',
       () {
-    final first = AnyDecorationTween(
-        begin: const _RawShape(border: AnyBorder(ratio: 1)),
-        end: const _RawShape(
-            border: AnyBorder(ratio: 2, sides: AnySide(offset: 4))));
+    final first = DecorationTween(
+        begin: const _RawShape(border: Border(ratio: 1)),
+        end: const _RawShape(border: Border(ratio: 2, sides: Side(offset: 4))));
     final saved = first.lerp(.25);
-    final retargeted = AnyDecorationTween(
+    final retargeted = DecorationTween(
         begin: saved,
-        end: const _RawShape(
-            border: AnyBorder(ratio: 3, sides: AnySide(offset: 8))));
+        end: const _RawShape(border: Border(ratio: 3, sides: Side(offset: 8))));
     final middle = retargeted.lerp(.5);
-    first.end = const _RawShape(border: AnyBorder(ratio: 10));
+    first.end = const _RawShape(border: Border(ratio: 10));
     for (final size in [_layout, const Size(40, 20)]) {
       final raw = const Offset(8, 11) & size;
       _RawShape.discovered.clear();
@@ -455,11 +447,11 @@ void main() {
   test(
       'prepared geometry reuses equal fitted contexts despite different scalar adjustments',
       () {
-    final tween = AnyDecorationTween(
+    final tween = DecorationTween(
         begin: const _RawShape(
-            verticalScalar: true, offset: 7, border: AnyBorder(ratio: 1)),
+            verticalScalar: true, offset: 7, border: Border(ratio: 1)),
         end: const _RawShape(
-            verticalScalar: true, offset: 20, border: AnyBorder(ratio: 1)));
+            verticalScalar: true, offset: 20, border: Border(ratio: 1)));
     for (final t in [.125, .25, .5, .75]) {
       _rectNear(tween.lerp(t).buildContour(_layout, null).clipPath.getBounds(),
           _circleBounds);
@@ -475,7 +467,7 @@ void main() {
       'shared cache identity includes offsets and matches single/multi construction',
       () {
     final a = _circle(7), b = _circle(8);
-    final sameA = AnyBoxDecoration.multi(borders: a.borders);
+    final sameA = BoxDecoration.multi(borders: a.borders);
     final first = a.buildContours(_layout, null);
     expect(sameA, a);
     expect(sameA.hashCode, a.hashCode);
@@ -489,15 +481,15 @@ void main() {
       'tab helpers use the offset-adjusted ratio-fitted construction rectangle',
       () {
     for (final outward in [true, false]) {
-      final actual = AnyTabDecoration(
+      final actual = TabDecoration(
           offsetOutward: outward,
-          border: const AnyBoxBorder(
+          border: const BoxBorder(
               ratio: 1,
-              horizontal: AnySide(offset: 7),
+              horizontal: Side(offset: 7),
               corners: RoundedCorner(radius: 3)));
-      final reference = AnyTabDecoration(
+      final reference = TabDecoration(
           offsetOutward: outward,
-          border: const AnyBoxBorder(corners: RoundedCorner(radius: 3)));
+          border: const BoxBorder(corners: RoundedCorner(radius: 3)));
       expect(actual.points(Offset.zero & _layout, null).map((p) => p.point),
           reference.points(_circleBounds, null).map((p) => p.point));
     }
@@ -509,21 +501,21 @@ void main() {
     for (final dpr in [1, 2, 3]) {
       for (final clip in [false, true]) {
         for (final style in BlurStyle.values) {
-          AnyBoxDecoration fixture(bool expanded) => AnyBoxDecoration(
-                  border: AnyBoxBorder(
-                      shape: AnyBoxShape.circle,
-                      sides: const AnySide(
+          BoxDecoration fixture(bool expanded) => BoxDecoration(
+                  border: BoxBorder(
+                      shape: BoxShape.circle,
+                      sides: const Side(
                           width: 2, align: 0, color: Color(0xff0033ff)),
-                      horizontal: AnySide(
+                      horizontal: Side(
                           offset: expanded ? 7 : 0,
                           width: 2,
                           align: 0,
                           color: const Color(0xff0033ff))),
-                  background: const AnyBackground(
+                  background: const Background(
                       gradient: LinearGradient(
                           colors: [Color(0xffff3300), Color(0xff33ff00)])),
                   shadows: [
-                    AnyShadow(
+                    Shadow(
                         color: const Color(0x99000000),
                         offset: const Offset(3, 2),
                         blurRadius: 2,
@@ -556,12 +548,12 @@ void main() {
     final tile = await picture.toImage(2, 2);
     picture.dispose();
     try {
-      AnyBoxDecoration fixture(bool expanded) => AnyBoxDecoration(
-          background: AnyBackground(image: _ImageFill(tile)),
-          border: AnyBoxBorder(
-              shape: AnyBoxShape.circle,
-              sides: AnySide(width: 3, image: _ImageFill(tile)),
-              horizontal: AnySide(
+      BoxDecoration fixture(bool expanded) => BoxDecoration(
+          background: Background(image: _ImageFill(tile)),
+          border: BoxBorder(
+              shape: BoxShape.circle,
+              sides: Side(width: 3, image: _ImageFill(tile)),
+              horizontal: Side(
                   offset: expanded ? 7 : 0,
                   width: 3,
                   image: _ImageFill(tile))));
@@ -580,20 +572,20 @@ void main() {
   test(
       'authored corners and unequal widths are resolved on the new fitted bounds',
       () {
-    AnyBoxDecoration fixture(bool expanded) => AnyBoxDecoration(
+    BoxDecoration fixture(bool expanded) => BoxDecoration(
         enableCache: false,
-        border: AnyBoxBorder(
+        border: BoxBorder(
             ratio: expanded ? 1 : null,
             corners: const RoundedCorner(radius: 5),
             outerTopLeft: const BevelCorner(radius: 7),
             innerBottomRight: const RoundedCorner(radius: 2),
-            top: AnySide(offset: expanded ? 7 : 0, width: 2, align: 1),
-            bottom: AnySide(offset: expanded ? 7 : 0, width: 4),
-            right: const AnySide(width: 1),
-            left: const AnySide(width: 3, align: 0)));
+            top: Side(offset: expanded ? 7 : 0, width: 2, align: 1),
+            bottom: Side(offset: expanded ? 7 : 0, width: 4),
+            right: const Side(width: 1),
+            left: const Side(width: 3, align: 0)));
     final actual = fixture(true).buildContour(_layout, null);
     final expected = fixture(false).buildContour(const Size(24, 24), null);
-    for (final base in AnyShapeBase.values) {
+    for (final base in ShapeBase.values) {
       final a = actual.pathFor(base),
           b = expected.pathFor(base).shift(const Offset(0, -5));
       for (var x = -4.3; x < 28; x += 1.3) {
@@ -607,21 +599,20 @@ void main() {
   test(
       'inserted and removed ratio layers keep their endpoint bounds adjustments',
       () {
-    const single = AnyBoxDecoration();
-    const multi = AnyBoxDecoration.multi(primaryBorderIndex: 1, borders: [
-      AnyBoxBorder(),
-      AnyBoxBorder(
-          shape: AnyBoxShape.circle,
-          sides: AnySide(width: 4),
-          horizontal: AnySide(offset: 7, width: 4))
+    const single = BoxDecoration();
+    const multi = BoxDecoration.multi(primaryBorderIndex: 1, borders: [
+      BoxBorder(),
+      BoxBorder(
+          shape: BoxShape.circle,
+          sides: Side(width: 4),
+          horizontal: Side(offset: 7, width: 4))
     ]);
     for (final reverse in [false, true]) {
-      final tween = AnyDecorationTween(
+      final tween = DecorationTween(
           begin: reverse ? multi : single, end: reverse ? single : multi);
       for (final t in [.25, .5, .75]) {
         final c = tween.lerp(t).buildContours(_layout, null)[1];
-        _rectNear(
-            c.pathFor(AnyShapeBase.shapeBorder).getBounds(), _circleBounds);
+        _rectNear(c.pathFor(ShapeBase.shapeBorder).getBounds(), _circleBounds);
         expect(c.sides.first.width, 4 * (reverse ? 1 - t : t));
       }
     }

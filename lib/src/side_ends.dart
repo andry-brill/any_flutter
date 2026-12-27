@@ -4,7 +4,7 @@ import 'dart:ui';
 import 'geometry/core.dart';
 
 /// A flat cut across the fitted side.
-class StraightSideEnd extends AnySideEnd {
+class StraightSideEnd extends SideEnd {
   const StraightSideEnd({required super.trim});
 
   @override
@@ -15,8 +15,8 @@ class StraightSideEnd extends AnySideEnd {
   bool get requiresClipping => false;
 
   @override
-  List<AnyCornerSegment> buildSegments(AnySideFrame frame) =>
-      [AnyCornerSegment.line(frame.outer, frame.inner)];
+  List<CornerSegment> buildSegments(SideFrame frame) =>
+      [CornerSegment.line(frame.outer, frame.inner)];
 
   @override
   bool operator ==(Object other) =>
@@ -63,7 +63,7 @@ class SlantedSideEnd extends StraightSideEnd {
 }
 
 /// A semicircle extending into the gap, compressed for short trims.
-class RoundedSideEnd extends AnySideEnd {
+class RoundedSideEnd extends SideEnd {
   const RoundedSideEnd({required super.trim});
 
   @override
@@ -71,16 +71,16 @@ class RoundedSideEnd extends AnySideEnd {
       RoundedSideEnd(trim: trim ?? this.trim);
 
   @override
-  List<AnyCornerSegment> buildSegments(AnySideFrame frame) {
+  List<CornerSegment> buildSegments(SideFrame frame) {
     final depth = math.min(frame.width / 2, math.min(trim, frame.gap));
     final along = frame.tangent * (frame.isStart ? -depth : depth);
     final across = frame.inner - frame.center;
     final tip = frame.center + along;
     const k = .5522847498307936;
     return [
-      AnyCornerSegment(
+      CornerSegment(
           frame.outer, frame.outer + along * k, tip - across * k, tip),
-      AnyCornerSegment(
+      CornerSegment(
           tip, tip + across * k, frame.inner + along * k, frame.inner),
     ];
   }
@@ -95,7 +95,7 @@ class RoundedSideEnd extends AnySideEnd {
 }
 
 /// A two-bend cut. [rounding] ranges from 0 (sharp) to 1 (smooth).
-class ZigZagSideEnd extends AnySideEnd {
+class ZigZagSideEnd extends SideEnd {
   final double depth, rounding;
   const ZigZagSideEnd({required super.trim, this.depth = 3, this.rounding = 0});
   const ZigZagSideEnd.wave({required super.trim, this.depth = 3})
@@ -128,7 +128,7 @@ class ZigZagSideEnd extends AnySideEnd {
   bool get requiresClipping => false;
 
   @override
-  List<AnyCornerSegment> buildSegments(AnySideFrame frame) {
+  List<CornerSegment> buildSegments(SideFrame frame) {
     final d = depth.clamp(-frame.gap * .45, frame.gap * .45);
     final a = frame.outer, b = frame.inner;
     final p = frame.at(d, -frame.width * .16),
@@ -136,25 +136,25 @@ class ZigZagSideEnd extends AnySideEnd {
     final r = rounding / 2;
     if (r == 0) {
       return [
-        AnyCornerSegment.line(a, p),
-        AnyCornerSegment.line(p, q),
-        AnyCornerSegment.line(q, b)
+        CornerSegment.line(a, p),
+        CornerSegment.line(p, q),
+        CornerSegment.line(q, b)
       ];
     }
     // Express each quadratic bend exactly in the shared cubic format.
-    AnyCornerSegment bend(Offset prev, Offset point, Offset next) {
+    CornerSegment bend(Offset prev, Offset point, Offset next) {
       final u = Offset.lerp(point, prev, r)!, v = Offset.lerp(point, next, r)!;
-      return AnyCornerSegment(
+      return CornerSegment(
           u, Offset.lerp(u, point, 2 / 3)!, Offset.lerp(v, point, 2 / 3)!, v);
     }
 
     final first = bend(a, p, q), last = bend(p, q, b);
     return [
-      AnyCornerSegment.line(a, first.start),
+      CornerSegment.line(a, first.start),
       first,
-      if (first.end != last.start) AnyCornerSegment.line(first.end, last.start),
+      if (first.end != last.start) CornerSegment.line(first.end, last.start),
       last,
-      AnyCornerSegment.line(last.end, b)
+      CornerSegment.line(last.end, b)
     ];
   }
 

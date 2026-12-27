@@ -1,9 +1,9 @@
 part of 'core.dart';
 
-enum AnyDashCap { flat, round }
+enum DashCap { flat, round }
 
 /// Placement of a dash pattern along the fitted contour.
-enum AnyDashFlow {
+enum DashFlow {
   /// Carry the pattern across adjacent sides with matching dashes.
   continuous,
 
@@ -16,7 +16,7 @@ enum AnyDashFlow {
   /// Extend each corner dash to cover the entire fitted turn.
   solidCorners;
 
-  /// Corner fitting fixes the pattern's origin, so [AnyDash.phase] is ignored.
+  /// Corner fitting fixes the pattern's origin, so [Dash.phase] is ignored.
   bool get usesPhase => this == continuous || this == restartPerSide;
 }
 
@@ -29,7 +29,7 @@ enum DashResize {
   gaps,
 
   /// Allow the reserved corner portions to grow in the two corner flows.
-  /// Ignored by [AnyDashFlow.continuous] and [AnyDashFlow.restartPerSide].
+  /// Ignored by [DashFlow.continuous] and [DashFlow.restartPerSide].
   corners,
 }
 
@@ -37,26 +37,26 @@ enum DashResize {
 /// advances into the pattern for continuous and per-side restarts. Both
 /// corner flows ignore phase. Keep [pattern] and [resizing] immutable for
 /// the lifetime of the decoration.
-class AnyDash {
+class Dash {
   final List<double> pattern;
   final double phase;
-  final AnyDashCap cap;
-  final AnyDashFlow flow;
+  final DashCap cap;
+  final DashFlow flow;
 
   /// Fit whole repetitions by resizing the selected lengths proportionally.
   /// An empty set preserves exact distances in the two phase-based flows.
   /// Corner fitting requires at least one target.
   final Set<DashResize> resizing;
 
-  const AnyDash(
+  const Dash(
       {required this.pattern,
       this.phase = 0,
-      this.cap = AnyDashCap.flat,
-      this.flow = AnyDashFlow.continuous,
+      this.cap = DashCap.flat,
+      this.flow = DashFlow.continuous,
       this.resizing = const {DashResize.dashes}});
   @override
   bool operator ==(Object other) =>
-      other is AnyDash &&
+      other is Dash &&
       phase == other.phase &&
       cap == other.cap &&
       flow == other.flow &&
@@ -81,7 +81,7 @@ class AnyDash {
   }
 
   // An ignored target must not restart a continuous pattern at a fill change.
-  bool _samePattern(AnyDash other) {
+  bool _samePattern(Dash other) {
     if (identical(this, other)) return true;
     if (flow != other.flow ||
         cap != other.cap ||
@@ -96,12 +96,12 @@ class AnyDash {
             other.resizing.contains(DashResize.gaps);
   }
 
-  static AnyDash? _lerp(AnyDash? a, AnyDash? b, double t) {
+  static Dash? _lerp(Dash? a, Dash? b, double t) {
     if (a == b) return a;
     if (a == null || b == null || a.pattern.length != b.pattern.length) {
       return t < .5 ? a : b;
     }
-    return AnyDash(
+    return Dash(
         pattern: List.unmodifiable(List.generate(a.pattern.length,
             (i) => lerpDouble(a.pattern[i], b.pattern[i], t)!)),
         phase: lerpDouble(a.phase, b.phase, t)!,
@@ -113,7 +113,7 @@ class AnyDash {
 
 /// Cross-section of a fitted side at a paint end or marker. Local x follows
 /// traversal and y points from the outer to the inner boundary.
-class AnySideFrame {
+class SideFrame {
   final Offset outer, inner, tangent;
 
   /// Removed distance at a cut, or the combined trims at a point marker.
@@ -122,7 +122,7 @@ class AnySideFrame {
 
   /// True at the start of a painted section. Always false for markers.
   final bool isStart;
-  const AnySideFrame._(this.outer, this.inner, this.tangent, this.gap,
+  const SideFrame._(this.outer, this.inner, this.tangent, this.gap,
       this.overhang, this.isStart);
   Offset get center => (outer + inner) / 2;
   double get width => (inner - outer).distance;
@@ -133,9 +133,9 @@ class AnySideFrame {
 /// One paint cut on a fitted side, measured from its corner ownership split.
 /// A zero [trim] preserves the join. Subclasses should implement value equality
 /// and include all of their settings in their hash code.
-abstract class AnySideEnd {
+abstract class SideEnd {
   final double trim;
-  const AnySideEnd({required this.trim});
+  const SideEnd({required this.trim});
 
   /// Signed distances along the outer and inner rails from the cut.
   /// Each is limited to [limit] so neighboring cuts cannot cross.
@@ -143,9 +143,9 @@ abstract class AnySideEnd {
           {required bool isStart, required double limit}) =>
       (outer: 0, inner: 0);
 
-  /// Return a finite, connected chain from [AnySideFrame.outer] to
-  /// [AnySideFrame.inner]. The renderer handles reversed traversal.
-  List<AnyCornerSegment> buildSegments(AnySideFrame frame);
+  /// Return a finite, connected chain from [SideFrame.outer] to
+  /// [SideFrame.inner]. The renderer handles reversed traversal.
+  List<CornerSegment> buildSegments(SideFrame frame);
 
   /// Override only if the cut stays within the untrimmed side on a simple
   /// contour. Complex contours always use the side's ownership mask.
@@ -159,13 +159,13 @@ abstract class AnySideEnd {
     }
   }
 
-  AnySideEnd copyWith({double? trim});
+  SideEnd copyWith({double? trim});
 
   /// Called only for matching types. Override to interpolate extra settings.
-  AnySideEnd lerpTo(covariant AnySideEnd other, double t) =>
+  SideEnd lerpTo(covariant SideEnd other, double t) =>
       (t < .5 ? this : other).copyWith(trim: lerpDouble(trim, other.trim, t)!);
 
-  static AnySideEnd? lerp(AnySideEnd? a, AnySideEnd? b, double t) {
+  static SideEnd? lerp(SideEnd? a, SideEnd? b, double t) {
     if (a == b || t <= 0) return a;
     if (t >= 1) return b;
     if (a == null) return b!.copyWith(trim: b.trim * t);
@@ -178,14 +178,14 @@ abstract class AnySideEnd {
 /// A filled overlay anchored at a resolved point or paired box break.
 /// A null fill inherits the outgoing side's fill. With zero [overhang]
 /// a point marker is clipped to both adjacent, untrimmed side areas.
-abstract class AnyMarker {
+abstract class Marker {
   final double overhang;
-  final AnyFill? fill;
-  const AnyMarker({this.overhang = 0, this.fill});
+  final Fill? fill;
+  const Marker({this.overhang = 0, this.fill});
 
   /// Return a filled path in contour coordinates. The renderer applies the
   /// clip and fill. Implement value equality for reusable marker settings.
-  Path buildPath(AnySideFrame frame);
+  Path buildPath(SideFrame frame);
 
   /// Override only if [buildPath] already bounds the path across the border.
   bool get requiresOverhangClip => true;
@@ -199,20 +199,19 @@ abstract class AnyMarker {
   }
 
   @protected
-  AnyFill? lerpFill(AnyMarker other, double t) {
+  Fill? lerpFill(Marker other, double t) {
     final a = fill, b = other.fill;
-    return a is AnySide && b is AnySide
-        ? AnySide.lerp(a, b, t)
+    return a is Side && b is Side
+        ? Side.lerp(a, b, t)
         : t < .5
             ? a
             : b;
   }
 
   /// Called only for matching types. The default switches at the midpoint.
-  AnyMarker lerpTo(covariant AnyMarker other, double t) =>
-      t < .5 ? this : other;
+  Marker lerpTo(covariant Marker other, double t) => t < .5 ? this : other;
 
-  static AnyMarker? lerp(AnyMarker? a, AnyMarker? b, double t) {
+  static Marker? lerp(Marker? a, Marker? b, double t) {
     if (a == b || t <= 0) return a;
     if (t >= 1) return b;
     if (a == null || b == null || a.runtimeType != b.runtimeType) {
@@ -225,26 +224,26 @@ abstract class AnyMarker {
 /// Horizontal breaks cross left and right. Vertical breaks cross top and
 /// bottom. Position is a fraction of the fitted height or width. Each end
 /// contributes its trim to the nominal gap along that axis.
-class AnyBoxBreak {
+class BoxBreak {
   final Axis axis;
   final double position;
-  final AnySideEnd ends;
-  final AnyMarker? marker;
+  final SideEnd ends;
+  final Marker? marker;
 
-  const AnyBoxBreak(
+  const BoxBreak(
       {required this.axis,
       this.position = .5,
       required this.ends,
       this.marker});
-  const AnyBoxBreak.horizontal(
-      {double position = .5, required AnySideEnd ends, AnyMarker? marker})
+  const BoxBreak.horizontal(
+      {double position = .5, required SideEnd ends, Marker? marker})
       : this(
             axis: Axis.horizontal,
             position: position,
             ends: ends,
             marker: marker);
-  const AnyBoxBreak.vertical(
-      {double position = .5, required AnySideEnd ends, AnyMarker? marker})
+  const BoxBreak.vertical(
+      {double position = .5, required SideEnd ends, Marker? marker})
       : this(
             axis: Axis.vertical,
             position: position,
@@ -263,7 +262,7 @@ class AnyBoxBreak {
 
   @override
   bool operator ==(Object other) =>
-      other is AnyBoxBreak &&
+      other is BoxBreak &&
       axis == other.axis &&
       position == other.position &&
       ends == other.ends &&
@@ -271,17 +270,16 @@ class AnyBoxBreak {
   @override
   int get hashCode => Object.hash(axis, position, ends, marker);
 
-  static AnyBoxBreak _lerp(AnyBoxBreak a, AnyBoxBreak b, double t) {
+  static BoxBreak _lerp(BoxBreak a, BoxBreak b, double t) {
     if (a.axis != b.axis) return t < .5 ? a : b;
-    return AnyBoxBreak(
+    return BoxBreak(
         axis: a.axis,
         position: lerpDouble(a.position, b.position, t)!,
-        ends: AnySideEnd.lerp(a.ends, b.ends, t)!,
-        marker: AnyMarker.lerp(a.marker, b.marker, t));
+        ends: SideEnd.lerp(a.ends, b.ends, t)!,
+        marker: Marker.lerp(a.marker, b.marker, t));
   }
 
-  static List<AnyBoxBreak> _list(
-      List<AnyBoxBreak> a, List<AnyBoxBreak> b, double t) {
+  static List<BoxBreak> _list(List<BoxBreak> a, List<BoxBreak> b, double t) {
     if (identical(a, b) || a.length != b.length || a.isEmpty) {
       return t < .5 ? a : b;
     }
@@ -290,13 +288,48 @@ class AnyBoxBreak {
   }
 }
 
+// Only box construction and layer interpolation need to carry edge ownership.
+// Keep this extension out of the package exports.
 @internal
-class AnyBoxEdgeInfo {
+extension PointConstruction on Point {
+  Point forBoxEdge(
+          Rect bounds, int index, List<BoxBreak> breaks, Segment segment) =>
+      _copy(
+          point,
+          segment,
+          side,
+          breaks.isEmpty &&
+                  side.dash == null &&
+                  side.start == null &&
+                  side.end == null
+              ? null
+              : _BoxEdgeInfo(bounds, index, breaks));
+
+  Point inBoxProfile(Point start, Offset position, Segment segment) =>
+      _copy(position, segment, side, start._boxEdge);
+
+  Point withoutWidth() =>
+      _copy(point, segment, side.copyWith(width: 0), _boxEdge);
+
+  Point _copy(
+          Offset position, Segment segment, Side side, _BoxEdgeInfo? edge) =>
+      Point._(
+          point: position,
+          segment: segment,
+          side: side,
+          shape: shape,
+          outer: outer,
+          inner: inner,
+          marker: marker,
+          boxEdge: edge);
+}
+
+class _BoxEdgeInfo {
   final Rect bounds;
   final int edge;
-  final List<AnyBoxBreak> breaks;
-  const AnyBoxEdgeInfo(this.bounds, this.edge, this.breaks);
-  static AnyBoxEdgeInfo? _lerp(AnyBoxEdgeInfo? a, AnyBoxEdgeInfo? b, double t) {
+  final List<BoxBreak> breaks;
+  const _BoxEdgeInfo(this.bounds, this.edge, this.breaks);
+  static _BoxEdgeInfo? _lerp(_BoxEdgeInfo? a, _BoxEdgeInfo? b, double t) {
     if (a == null || b == null) {
       final edge = a ?? b;
       if (edge == null || edge.breaks.isEmpty || (t < .5 ? a : b) != null) {
@@ -304,25 +337,25 @@ class AnyBoxEdgeInfo {
       }
       // Keep profiles grouped as their trims grow from zero. Only the box
       // break list itself switches at the midpoint.
-      return AnyBoxEdgeInfo(edge.bounds, edge.edge, const []);
+      return _BoxEdgeInfo(edge.bounds, edge.edge, const []);
     }
     if (a.edge != b.edge) return t < .5 ? a : b;
-    return AnyBoxEdgeInfo(
+    return _BoxEdgeInfo(
         Rect.lerp(a.bounds, b.bounds, t)!,
         a.edge,
         a.breaks.isEmpty && b.breaks.isEmpty
             ? const []
-            : AnyBoxBreak._list(a.breaks, b.breaks, t));
+            : BoxBreak._list(a.breaks, b.breaks, t));
   }
 }
 
-void _validateEffects(List<AnyPoint> points) {
+void _validateEffects(List<Point> points) {
   for (final p in points) {
     p.side.dash?.validate();
     p.side.start?.validate();
     p.side.end?.validate();
     p.marker?.validate();
-    for (final b in p.boxEdge?.breaks ?? const <AnyBoxBreak>[]) {
+    for (final b in p._boxEdge?.breaks ?? const <BoxBreak>[]) {
       b.validate();
     }
   }

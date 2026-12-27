@@ -1,22 +1,22 @@
 import 'dart:ui' as ui;
 import 'package:any_borders/any_borders.dart';
-import 'package:flutter/painting.dart';
+import 'package:flutter/painting.dart' hide BoxBorder, BoxDecoration;
 
 /// Independent filled-area/pixel expectations for explicit-to-automatic motion.
 Future<int> checkTransitionRegressions() async {
   const size = Size(200, 100), origin = Offset(40, 20);
   const color = Color(0x80123456);
-  const begin = AnyBoxDecoration(
-      border: AnyBoxBorder(
-          vertical: AnySide(width: 30, align: 1, color: color),
+  const begin = BoxDecoration(
+      border: BoxBorder(
+          vertical: Side(width: 30, align: 1, color: color),
           outerCorners: RoundedCorner(radius: 30),
           innerCorners: RoundedCorner(radius: 30)));
-  const end = AnyBoxDecoration(
-      border: AnyBoxBorder(
-          vertical: AnySide(width: 10, align: 1, color: color),
+  const end = BoxDecoration(
+      border: BoxBorder(
+          vertical: Side(width: 10, align: 1, color: color),
           corners: RoundedCorner(radius: 20),
           innerCorners: RoundedCorner(radius: 20)));
-  final tween = AnyDecorationTween(begin: begin, end: end);
+  final tween = DecorationTween(begin: begin, end: end);
   var checks = 0;
   for (final dpr in [1, 2, 3]) {
     for (final t in [.25, .4999, .5, .5001, .75]) {

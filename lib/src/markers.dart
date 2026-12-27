@@ -3,7 +3,7 @@ import 'dart:ui';
 
 import 'geometry/core.dart';
 
-abstract class _StrokeMarker extends AnyMarker {
+abstract class _StrokeMarker extends Marker {
   final double width;
   const _StrokeMarker({this.width = 2, super.fill, super.overhang});
 
@@ -19,7 +19,7 @@ abstract class _StrokeMarker extends AnyMarker {
     }
   }
 
-  double _span(AnySideFrame f) =>
+  double _span(SideFrame f) =>
       f.gap > 0 ? f.gap : math.max(f.width + 2 * overhang, 6 * width);
 
   @override
@@ -36,9 +36,24 @@ abstract class _StrokeMarker extends AnyMarker {
 /// One or more parallel slashes centered on the resolved join.
 class SlashMarker extends _StrokeMarker {
   final int count;
-  const SlashMarker({this.count = 1, super.width, super.overhang, super.fill});
-  const SlashMarker.doubleSlash({super.width, super.overhang, super.fill})
-      : count = 2;
+
+  /// Mirrors the slant relative to the side. On a clockwise box the default
+  /// is `\` on the top and bottom and `/` on the left and right.
+  final bool flip;
+
+  const SlashMarker({
+    this.count = 1,
+    this.flip = false,
+    super.width,
+    super.overhang,
+    super.fill,
+  });
+  const SlashMarker.doubleSlash({
+    this.flip = false,
+    super.width,
+    super.overhang,
+    super.fill,
+  }) : count = 2;
 
   @override
   void validate() {
@@ -51,16 +66,17 @@ class SlashMarker extends _StrokeMarker {
   @override
   SlashMarker lerpTo(covariant SlashMarker other, double t) => SlashMarker(
       count: t < .5 ? count : other.count,
+      flip: t < .5 ? flip : other.flip,
       width: lerpDouble(width, other.width, t)!,
       overhang: lerpDouble(overhang, other.overhang, t)!,
       fill: lerpFill(other, t));
 
   @override
-  Path buildPath(AnySideFrame frame) {
+  Path buildPath(SideFrame frame) {
     final path = Path();
     final h = frame.width / 2 + overhang, w = width / 2;
     final span = _span(frame);
-    final shift = math.min(h * .45, span * .2);
+    final shift = math.min(h * .45, span * .2) * (flip ? -1 : 1);
     // Keep the group centered and within the gap as the count increases.
     final step = span * .96 / (count + 1);
     for (int i = 0; i < count; i++) {
@@ -77,9 +93,12 @@ class SlashMarker extends _StrokeMarker {
 
   @override
   bool operator ==(Object other) =>
-      other is SlashMarker && super == other && count == other.count;
+      other is SlashMarker &&
+      super == other &&
+      count == other.count &&
+      flip == other.flip;
   @override
-  int get hashCode => Object.hash(super.hashCode, count);
+  int get hashCode => Object.hash(super.hashCode, count, flip);
 }
 
 /// A single filled zigzag centered on the resolved join.
@@ -93,7 +112,7 @@ class ZigZagMarker extends _StrokeMarker {
       fill: lerpFill(other, t));
 
   @override
-  Path buildPath(AnySideFrame frame) {
+  Path buildPath(SideFrame frame) {
     final h = frame.width / 2 + overhang, w = width / 2;
     final shift = math.min(h * .45, _span(frame) * .2);
     final line = [(0.0, -h), (shift, -h / 3), (-shift, h / 3), (0.0, h)];

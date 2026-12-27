@@ -1,12 +1,12 @@
 import 'dart:ui';
 import 'dart:math' as math;
 
-import 'any_contour.dart';
+import 'contour.dart';
 
 part 'src/profiles/bounded_zigzag.dart';
 
 /// Where a profile lies relative to the original box edge.
-enum AnyEdgePlacement {
+enum EdgePlacement {
   inset,
   outset,
 
@@ -25,40 +25,39 @@ enum AnyEdgePlacement {
 /// Builders must be deterministic. Implement value equality and hashing so
 /// decoration caching can distinguish configurations. Keeping point count and
 /// order stable allows the existing decoration tween to interpolate geometry.
-abstract class AnyEdgeProfile {
-  const AnyEdgeProfile();
+abstract class EdgeProfile {
+  const EdgeProfile();
 
-  List<AnyPoint> buildPoints(double length, AnySide side);
+  List<Point> buildPoints(double length, Side side);
 }
 
 /// A whole-edge profile can also replace the first outgoing segment.
-abstract interface class AnyWholeEdgeProfile implements AnyEdgeProfile {
-  AnySegment firstSegment(double length, AnySide side);
+abstract interface class WholeEdgeProfile implements EdgeProfile {
+  Segment firstSegment(double length, Side side);
 }
 
 /// One logical side in local box coordinates. Positive y points inward.
-final class AnySegmentProfile extends AnyEdgeProfile
-    implements AnyWholeEdgeProfile {
-  final AnySegment segment;
-  const AnySegmentProfile(this.segment);
+final class SegmentProfile extends EdgeProfile implements WholeEdgeProfile {
+  final Segment segment;
+  const SegmentProfile(this.segment);
   @override
-  AnySegment firstSegment(double length, AnySide side) => segment;
+  Segment firstSegment(double length, Side side) => segment;
   @override
-  List<AnyPoint> buildPoints(double length, AnySide side) => const [];
+  List<Point> buildPoints(double length, Side side) => const [];
   @override
   bool operator ==(Object other) =>
-      other is AnySegmentProfile && other.segment == segment;
+      other is SegmentProfile && other.segment == segment;
   @override
   int get hashCode => segment.hashCode;
 }
 
 /// An explicit straight edge, also used to override inherited profiles.
 /// Unlike null in a profile fallback, this stops inheritance.
-class AnyStraightProfile extends AnyEdgeProfile {
-  const AnyStraightProfile();
+class StraightProfile extends EdgeProfile {
+  const StraightProfile();
 
   @override
-  List<AnyPoint> buildPoints(double length, AnySide side) => const [];
+  List<Point> buildPoints(double length, Side side) => const [];
 
   @override
   bool operator ==(Object other) => other.runtimeType == runtimeType;
@@ -68,7 +67,7 @@ class AnyStraightProfile extends AnyEdgeProfile {
 }
 
 /// Shared configuration and validation for the built-in repeating profiles.
-abstract class _RepeatedProfile extends AnyEdgeProfile {
+abstract class _RepeatedProfile extends EdgeProfile {
   /// Number of repeats, or alternating lobes for a centered zigzag.
   /// Must be positive.
   final int count;
@@ -77,7 +76,7 @@ abstract class _RepeatedProfile extends AnyEdgeProfile {
   /// Centered profiles use half this distance on each side before rounding.
   final double depth;
 
-  final AnyEdgePlacement placement;
+  final EdgePlacement placement;
 
   /// Straight space before/after the repeated section, in logical units.
   /// Null chooses the profile's automatic spacing. Centered zigzags reserve
@@ -87,13 +86,13 @@ abstract class _RepeatedProfile extends AnyEdgeProfile {
   final double? endClearance;
 
   /// Null derives the boundary from the generated source geometry.
-  final AnyCorner? outerCorners;
-  final AnyCorner? innerCorners;
+  final Corner? outerCorners;
+  final Corner? innerCorners;
 
   const _RepeatedProfile({
     required this.count,
     required this.depth,
-    this.placement = AnyEdgePlacement.inset,
+    this.placement = EdgePlacement.inset,
     this.startClearance = 0,
     this.endClearance = 0,
     this.outerCorners,
@@ -119,8 +118,7 @@ abstract class _RepeatedProfile extends AnyEdgeProfile {
     return length - (startClearance ?? 0) - (endClearance ?? 0);
   }
 
-  double get _displacement =>
-      placement == AnyEdgePlacement.inset ? depth : -depth;
+  double get _displacement => placement == EdgePlacement.inset ? depth : -depth;
 
   @override
   bool operator ==(Object other) =>
@@ -142,8 +140,8 @@ abstract class _RepeatedProfile extends AnyEdgeProfile {
 /// Repeated waves tangent to the original edge at their endpoints.
 /// Each wave reaches the specified depth. Very deep waves stretch vertically
 /// to prevent folds. Placement must be inset or outset.
-class AnyWaveProfile extends _RepeatedProfile {
-  const AnyWaveProfile(
+class WaveProfile extends _RepeatedProfile {
+  const WaveProfile(
       {required super.count,
       required super.depth,
       super.placement,
@@ -153,9 +151,9 @@ class AnyWaveProfile extends _RepeatedProfile {
       super.innerCorners});
 
   @override
-  List<AnyPoint> buildPoints(double length, AnySide side) {
+  List<Point> buildPoints(double length, Side side) {
     final span = _span(length);
-    if (placement == AnyEdgePlacement.center) {
+    if (placement == EdgePlacement.center) {
       throw ArgumentError('A wave requires inset or outset placement.');
     }
     if (span <= 0 || depth == 0) return const [];
@@ -164,7 +162,7 @@ class AnyWaveProfile extends _RepeatedProfile {
         _FittedZigZagCorner(p: pitch / 2, n: pitch / 2, depth: _displacement);
     return [
       for (var i = 0; i < count; i++)
-        AnyPoint(
+        Point(
             point: Offset((startClearance ?? 0) + (i + .5) * pitch, 0),
             side: side,
             shape: shape,
@@ -176,7 +174,7 @@ class AnyWaveProfile extends _RepeatedProfile {
 
 abstract class _CorneredProfile extends _RepeatedProfile {
   /// Source corners for generated vertices only.
-  final AnyCorner corners;
+  final Corner corners;
   const _CorneredProfile(
       {required super.count,
       required super.depth,
@@ -187,7 +185,7 @@ abstract class _CorneredProfile extends _RepeatedProfile {
       super.innerCorners,
       this.corners = const RoundedCorner()});
 
-  AnyPoint _point(double x, double y, AnySide side) => AnyPoint(
+  Point _point(double x, double y, Side side) => Point(
         point: Offset(x, y),
         side: side,
         shape: corners,
@@ -211,8 +209,8 @@ abstract class _CorneredProfile extends _RepeatedProfile {
 /// Centered placement alternates half-depth levels and reserves a quarter-repeat
 /// straight lead at each end so the box corners retain their edge directions.
 /// Zero depth or exhausted clearance produces a straight edge.
-class AnyStepsProfile extends _CorneredProfile {
-  const AnyStepsProfile({
+class StepsProfile extends _CorneredProfile {
+  const StepsProfile({
     required super.count,
     required super.depth,
     super.placement,
@@ -224,12 +222,12 @@ class AnyStepsProfile extends _CorneredProfile {
   });
 
   @override
-  List<AnyPoint> buildPoints(double length, AnySide side) {
+  List<Point> buildPoints(double length, Side side) {
     final span = _span(length);
     if (span <= 0 || depth == 0) return const [];
     final startClearance = this.startClearance ?? 0;
     final pitch = span / count;
-    if (placement == AnyEdgePlacement.center) {
+    if (placement == EdgePlacement.center) {
       final centeredPitch = span / (count + .5);
       final start = startClearance + centeredPitch / 4;
       return [
@@ -266,12 +264,12 @@ class AnyStepsProfile extends _CorneredProfile {
 /// Infinite rounded corners use a common maximum radius that fits the entry,
 /// lobes and exit, rather than fitting each peak independently. Finite corners
 /// and other corner types retain the ordinary contour fitting policy.
-class AnyZigZagProfile extends _CorneredProfile {
+class ZigZagProfile extends _CorneredProfile {
   /// Direction of the first centered lobe, in clockwise edge traversal order.
   /// Has no effect on inset/outset profiles, whose placement sets the direction.
   final bool firstInside;
 
-  const AnyZigZagProfile({
+  const ZigZagProfile({
     required super.count,
     required super.depth,
     super.placement,
@@ -285,15 +283,15 @@ class AnyZigZagProfile extends _CorneredProfile {
 
   @override
   bool operator ==(Object other) =>
-      other is AnyZigZagProfile &&
+      other is ZigZagProfile &&
       firstInside == other.firstInside &&
       super == other;
 
   @override
   int get hashCode => Object.hash(super.hashCode, firstInside);
 
-  AnyCorner? _fitInfinite(
-          AnyCorner? corner, double pitch, double start, double end) =>
+  Corner? _fitInfinite(
+          Corner? corner, double pitch, double start, double end) =>
       corner is RoundedCorner &&
               corner.runtimeType == RoundedCorner &&
               corner.p == double.infinity &&
@@ -307,10 +305,10 @@ class AnyZigZagProfile extends _CorneredProfile {
           : corner;
 
   @override
-  List<AnyPoint> buildPoints(double length, AnySide side) {
+  List<Point> buildPoints(double length, Side side) {
     final span = _span(length);
     if (span <= 0 || depth == 0) return const [];
-    if (placement == AnyEdgePlacement.center) {
+    if (placement == EdgePlacement.center) {
       // Each automatic end reserves one lobe width (half a full wave).
       final automaticEnds =
           (startClearance == null ? 1 : 0) + (endClearance == null ? 1 : 0);
@@ -320,7 +318,7 @@ class AnyZigZagProfile extends _CorneredProfile {
       final shape = _fitInfinite(corners, pitch, start, end)!;
       final outer = _fitInfinite(outerCorners, pitch, start, end);
       final inner = _fitInfinite(innerCorners, pitch, start, end);
-      AnyPoint centeredPoint(double x, double y) => AnyPoint(
+      Point centeredPoint(double x, double y) => Point(
             point: Offset(x, y),
             side: side,
             shape: shape,
@@ -353,7 +351,7 @@ class AnyZigZagProfile extends _CorneredProfile {
 // Keep the layout recipe with an automatic corner. Interpolating just its fitted
 // radius is incorrect: the maximum is nonlinear in depth and would make the end
 // peaks shrink independently midway through a depth animation.
-class _ZigZagRoundedCorner extends AnyCorner {
+class _ZigZagRoundedCorner extends Corner {
   final double pitch, signedDepth, start, end;
   final CornerConverter converter;
 
@@ -386,16 +384,16 @@ class _ZigZagRoundedCorner extends AnyCorner {
   }
 
   @override
-  AnyCornerGeometry get geometry => const _ZigZagRoundedGeometry();
+  CornerGeometry get geometry => const _ZigZagRoundedGeometry();
 
   // Type-changing corner transitions intentionally shrink the actual fitted
   // curve. Such a scaled curve is no longer an automatic-radius recipe.
   @override
-  AnyCorner operator *(double factor) => RoundedCorner.elliptical(
+  Corner operator *(double factor) => RoundedCorner.elliptical(
       p: p * factor, n: n * factor, converter: converter);
 
   @override
-  AnyCorner copyWith({double? p, double? n}) => _ZigZagRoundedCorner(
+  Corner copyWith({double? p, double? n}) => _ZigZagRoundedCorner(
       pitch: pitch,
       signedDepth: signedDepth,
       start: start,
@@ -405,7 +403,7 @@ class _ZigZagRoundedCorner extends AnyCorner {
       n: n ?? this.n);
 
   @override
-  AnyCorner lerpTo(covariant _ZigZagRoundedCorner other, double t) =>
+  Corner lerpTo(covariant _ZigZagRoundedCorner other, double t) =>
       _ZigZagRoundedCorner(
         pitch: lerpDouble(pitch, other.pitch, t)!,
         signedDepth: lerpDouble(signedDepth, other.signedDepth, t)!,
@@ -434,7 +432,7 @@ class _ZigZagRoundedGeometry extends RoundedCornerGeometry {
   const _ZigZagRoundedGeometry();
 
   @override
-  AnyResolvedCorner resolve(AnyCorner settings, AnyCornerFrame frame) {
+  ResolvedCorner resolve(Corner settings, CornerFrame frame) {
     final corner = settings as _ZigZagRoundedCorner;
     final rounded = super.resolve(
         RoundedCorner.elliptical(

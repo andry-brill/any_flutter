@@ -1,24 +1,44 @@
-## Unreleased
+## 4.0.0
 
 ### Breaking changes since 3.3.0
 
+- Requires Flutter 3.35.0 or later for `vector_math` 2.2.0 compatibility.
+- Removed the `Any` prefix from types. For example, `AnyBoxDecoration`
+  becomes `BoxDecoration` and `MAnyFill` becomes `MFill`.
+  The main import stays `package:any_borders/any_borders.dart`.
+  Drop `any_` from other filenames, including `extras.dart` for tabs.
+  Use `as borders` on the package import to distinguish `borders.BoxDecoration`
+  from Flutter's `BoxDecoration`.
 - Removed `skip` from `AnyPoint` and `AnyDecoration.point()`. Consecutive
   coincident points merge after interpolation. The last point supplies the
   corner and outgoing side. Omit an unused point or move it onto the next
   point to keep its slot for animation.
+- When overriding `Decoration.point`, accept and forward `segment` and `marker`.
+  Overrides of `Side.copyWith` also need `dash`, `start`, `end`, `clearDash`,
+  `clearStart` and `clearEnd`. Classes that implement `CornerGeometry` directly
+  must implement `usesCurvedReference`. Extend `CornerGeometry` to inherit
+  the default behavior.
 - Removed `AnyZigZagProfile.fitToBounds`. For `fitToBounds: true`, switch to
-  `AnyWaveProfile` and drop `corners: RoundedCorner.infinity()`. For
-  `fitToBounds: false`, keep `AnyZigZagProfile` and remove the flag.
+  `WaveProfile` and drop `corners: RoundedCorner.infinity()`. For
+  `fitToBounds: false`, use `ZigZagProfile` and remove the flag.
 
 ### Added
 
-- Draw curved sides with `AnyArc` and `AnyBiarc` in custom contours and box
+- Draw curved sides with `Arc` and `Biarc` in custom contours and box
   profiles, with support for corner fitting, offsets and subcurves.
-- Use `AnyDash` for dashed borders with flat or round caps, corner fitting
+  `DecorationTween` interpolates between lines, arcs and biarcs. If an
+  intermediate biarc cannot form a simple outline, the frame uses the
+  nearer endpoint outline.
+- Use `Dash` for dashed borders with flat or round caps, corner fitting
   and configurable resizing of dashes, gaps and corner portions.
-- Trim and style either end of a side with `AnySideEnd`, add markers to
-  `AnyPoint`, or use `AnyBoxBreak` for matching gaps on opposite sides.
-  Custom ends and markers can extend `AnySideEnd` and `AnyMarker`.
+- Trim and style either end of a side with `SideEnd`, add markers to
+  `Point`, or use `BoxBreak` for matching gaps on opposite sides.
+  Custom ends and markers can extend `SideEnd` and `Marker`.
+
+### Fixed
+
+- Inset `TabDecoration` feet now share at most half the fitted width.
+  Large or infinite bottom corners no longer collapse the tab body.
 
 ## 3.3.0
 

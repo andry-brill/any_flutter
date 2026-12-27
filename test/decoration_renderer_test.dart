@@ -2,7 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:any_borders/any_borders.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/painting.dart';
+import 'package:flutter/painting.dart' hide BoxBorder, BoxDecoration, Shadow;
 import 'package:flutter_test/flutter_test.dart';
 
 const _configuration = ImageConfiguration(
@@ -13,11 +13,11 @@ const _configuration = ImageConfiguration(
 
 // Mutable counters and failure injection belong only to this test probe.
 // ignore: must_be_immutable
-class _ProbeDecoration extends AnyBoxDecoration {
+class _ProbeDecoration extends BoxDecoration {
   _ProbeDecoration()
       : super(
           enableCache: false,
-          background: const AnyBackground(color: Color(0xff22aa44)),
+          background: const Background(color: Color(0xff22aa44)),
         );
 
   int paints = 0;
@@ -196,7 +196,7 @@ void main() {
   });
 
   test('requires finite nonnegative size; empty size paints nothing', () async {
-    const decoration = AnyBoxDecoration();
+    const decoration = BoxDecoration();
     for (final size in [
       null,
       const Size(double.infinity, 1),
@@ -219,11 +219,11 @@ void main() {
     for (final dpr in [1, 2]) {
       test('replay matches layered gradients, $style, overflow at DPR $dpr',
           () async {
-        final decoration = AnyBoxDecoration.multi(
+        final decoration = BoxDecoration.multi(
           offset: 2,
-          background: const AnyBackground(color: Color(0x4022aa44)),
+          background: const Background(color: Color(0x4022aa44)),
           shadows: [
-            AnyShadow(
+            Shadow(
               color: const Color(0x60442288),
               blurRadius: 2,
               spreadRadius: const Offset(3, 2),
@@ -232,20 +232,20 @@ void main() {
             ),
           ],
           borders: const [
-            AnyBoxBorder(
-              sides: AnySide(
+            BoxBorder(
+              sides: Side(
                 width: 4,
-                align: AnySide.alignOutside,
+                align: Side.alignOutside,
                 gradient: LinearGradient(
                   begin: AlignmentDirectional.centerStart,
                   end: AlignmentDirectional.centerEnd,
                   colors: [Color(0x80339955), Color(0x40442288)],
                 ),
               ),
-              right: AnySide(width: 6, color: Color(0x60664422)),
+              right: Side(width: 6, color: Color(0x60664422)),
               corners: RoundedCorner(radius: 6),
-              profiles: AnyBoxBorderProfiles(
-                horizontal: AnyZigZagProfile(
+              profiles: BoxBorderProfiles(
+                horizontal: ZigZagProfile(
                   count: 3,
                   depth: 2,
                   startClearance: 8,
@@ -254,8 +254,8 @@ void main() {
                 ),
               ),
             ),
-            AnyBoxBorder(
-              sides: AnySide(
+            BoxBorder(
+              sides: Side(
                 width: 2,
                 color: Color(0x5022aa44),
                 blendMode: BlendMode.multiply,
@@ -300,8 +300,8 @@ void main() {
     // Keep the test's source alive while checking the renderer's own listener.
     final keepAlive = provider.completer.keepAlive();
     var changes = 0;
-    final renderer = AnyBoxDecoration(
-      background: AnyBackground(
+    final renderer = BoxDecoration(
+      background: Background(
         image: DecorationImage(image: provider, fit: BoxFit.fill),
       ),
     ).resolveRenderer(_configuration, onChanged: () => changes++);

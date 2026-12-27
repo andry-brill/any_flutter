@@ -1,36 +1,36 @@
 import 'package:any_borders/any_borders.dart';
-import 'package:flutter/painting.dart';
+import 'package:flutter/painting.dart' hide BoxBorder, BoxDecoration;
 import 'package:flutter_test/flutter_test.dart';
 
-const _flows = [AnyDashFlow.fitCorners, AnyDashFlow.solidCorners];
+const _flows = [DashFlow.fitCorners, DashFlow.solidCorners];
 
-AnyContour _box(
-  AnyDashFlow flow, {
+Contour _box(
+  DashFlow flow, {
   Size size = const Size(170, 116),
   List<double> pattern = const [18, 14],
   double phase = 0,
   double width = 4,
-  AnyDashCap cap = AnyDashCap.flat,
-  AnyCorner corners = const RoundedCorner(),
-  AnyEdgeProfile? profile,
-  List<AnyBoxBreak> breaks = const [],
+  DashCap cap = DashCap.flat,
+  Corner corners = const RoundedCorner(),
+  EdgeProfile? profile,
+  List<BoxBreak> breaks = const [],
 }) {
-  final side = AnySide(
+  final side = Side(
     width: width,
-    align: AnySide.alignCenter,
+    align: Side.alignCenter,
     color: const Color(0xff007070),
-    dash: AnyDash(pattern: pattern, phase: phase, cap: cap, flow: flow),
+    dash: Dash(pattern: pattern, phase: phase, cap: cap, flow: flow),
   );
-  return AnyBoxDecoration(
-      border: AnyBoxBorder(
+  return BoxDecoration(
+      border: BoxBorder(
     sides: side,
     corners: corners,
     breaks: breaks,
-    profiles: AnyBoxBorderProfiles(top: profile),
+    profiles: BoxBorderProfiles(top: profile),
   )).buildContour(size, TextDirection.ltr);
 }
 
-Path _mask(AnyContour c) => c.regions(backgroundMerge: false).regions.single.$2;
+Path _mask(Contour c) => c.regions(backgroundMerge: false).regions.single.$2;
 
 void main() {
   for (final flow in _flows) {
@@ -63,7 +63,7 @@ void main() {
           size: const Size(160, 90),
           pattern: const [8, 12],
           width: 2,
-          profile: const AnyZigZagProfile(count: 4, depth: 15));
+          profile: const ZigZagProfile(count: 4, depth: 15));
       final path = _mask(c);
       expect(c.count, 11);
       for (int i = 0; i < 8; i++) {
@@ -78,10 +78,11 @@ void main() {
     });
 
     test('$flow handles short edges and preserves intentional breaks', () {
-      for (final cap in AnyDashCap.values) {
-        final c = _box(flow, size: const Size(26, 90), cap: cap, breaks: const [
-          AnyBoxBreak.vertical(ends: StraightSideEnd(trim: 3))
-        ]);
+      for (final cap in DashCap.values) {
+        final c = _box(flow,
+            size: const Size(26, 90),
+            cap: cap,
+            breaks: const [BoxBreak.vertical(ends: StraightSideEnd(trim: 3))]);
         final path = _mask(c);
         for (final y in [0.0, 90.0]) {
           for (double x = .5; x < 26; x++) {
@@ -97,7 +98,7 @@ void main() {
       final path = _mask(_box(flow,
           size: const Size(26, 90),
           width: 10,
-          cap: AnyDashCap.round,
+          cap: DashCap.round,
           pattern: const [18, 6]));
       // The two caps would meet only near the center of the stroke.
       expect(path.contains(const Offset(13, -4.5)), isTrue);
@@ -105,9 +106,9 @@ void main() {
 
     test('$flow cuts a break out of a corner dash without moving later dashes',
         () {
-      final uncut = _box(flow, cap: AnyDashCap.round);
-      final cut = _box(flow, cap: AnyDashCap.round, breaks: const [
-        AnyBoxBreak.vertical(position: .03, ends: StraightSideEnd(trim: 2)),
+      final uncut = _box(flow, cap: DashCap.round);
+      final cut = _box(flow, cap: DashCap.round, breaks: const [
+        BoxBreak.vertical(position: .03, ends: StraightSideEnd(trim: 2)),
       ]);
       final before = _mask(uncut), after = _mask(cut);
       expect(before.contains(const Offset(5, 0)), isTrue);
@@ -125,12 +126,12 @@ void main() {
 
   test('solid corners cover the fitted turn, including noncircular corners',
       () {
-    for (final corners in const <AnyCorner>[
+    for (final corners in const <Corner>[
       RoundedCorner(radius: 24),
       BevelCorner(radius: 24),
     ]) {
-      final centered = _box(AnyDashFlow.fitCorners, corners: corners);
-      final solid = _box(AnyDashFlow.solidCorners, corners: corners);
+      final centered = _box(DashFlow.fitCorners, corners: corners);
+      final solid = _box(DashFlow.solidCorners, corners: corners);
       final short = _mask(centered), full = _mask(solid);
       for (final corner in solid.shapeCorners) {
         for (final t in [.1, .4, .6, .9]) {

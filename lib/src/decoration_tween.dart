@@ -1,14 +1,19 @@
-part of '../any_contour.dart';
+part of '../contour.dart';
 
-class AnyDecorationTween extends Tween<AnyDecoration> {
+/// Interpolates layers and authored points by index.
+///
+/// A mismatched point count switches the outline at the midpoint. A biarc
+/// that cannot form a simple intermediate contour uses the nearer endpoint
+/// outline for that frame.
+class DecorationTween extends Tween<Decoration> {
   _DecorationTransition? _prepared;
-  AnyDecorationTween({
-    required AnyDecoration super.begin,
-    required AnyDecoration super.end,
+  DecorationTween({
+    required Decoration super.begin,
+    required Decoration super.end,
   });
 
   @override
-  AnyDecoration lerp(double t) {
+  Decoration lerp(double t) {
     if (t <= 0.0) return begin!;
     if (t >= 1.0) return end!;
     if (identical(begin, end)) return begin!;
@@ -26,9 +31,9 @@ class AnyDecorationTween extends Tween<AnyDecoration> {
   }
 }
 
-class _TweenDecoration extends AnyDecoration {
-  final AnyDecoration beginDecoration;
-  final AnyDecoration endDecoration;
+class _TweenDecoration extends Decoration {
+  final Decoration beginDecoration;
+  final Decoration endDecoration;
   final double t;
   final _DecorationTransition prepared;
 
@@ -38,7 +43,7 @@ class _TweenDecoration extends AnyDecoration {
     required this.endDecoration,
     required this.t,
   }) : super.multi(
-          borders: List<AnyBorder>.generate(
+          borders: List<Border>.generate(
             math.max(
                 beginDecoration.borders.length, endDecoration.borders.length),
             (index) {
@@ -52,27 +57,27 @@ class _TweenDecoration extends AnyDecoration {
             },
             growable: false,
           ),
-          primaryBorderIndex: AnyUtils.pickLerp(
+          primaryBorderIndex: Utils.pickLerp(
             beginDecoration.primaryBorderIndex,
             endDecoration.primaryBorderIndex,
             t,
           ),
-          background: AnyBackground.lerp(
+          background: Background.lerp(
             beginDecoration.background,
             endDecoration.background,
             t,
           ),
-          shadows: AnyShadow.lerpList(
+          shadows: Shadow.lerpList(
             beginDecoration.shadows,
             endDecoration.shadows,
             t,
           ),
-          clipBase: AnyUtils.pickLerp(
+          clipBase: Utils.pickLerp(
             beginDecoration.clipBase,
             endDecoration.clipBase,
             t,
           ),
-          shadowBase: AnyUtils.pickLerp(
+          shadowBase: Utils.pickLerp(
             beginDecoration.shadowBase,
             endDecoration.shadowBase,
             t,
@@ -131,8 +136,8 @@ class _TweenDecoration extends AnyDecoration {
   // Internal sampled decorations compose complete geometry through _recipe.
   // Their public points/buildContour entry points never dispatch this leaf hook.
   @override
-  List<AnyPoint> buildPoints(Rect bounds, TextDirection? direction,
-          AnyBorder border, List<double> sideOffsets) =>
+  List<Point> buildPoints(Rect bounds, TextDirection? direction, Border border,
+          List<double> sideOffsets) =>
       throw UnsupportedError(
           'Use points or buildContour to construct a tween sample.');
 
@@ -159,9 +164,9 @@ class _TweenDecoration extends AnyDecoration {
 // A sampled tween carries explicit layer identity even when endpoint borders
 // are equal or shared instances. Endpoint builders receive their original
 // borders, including custom subclasses, rather than this internal metadata.
-class _TweenBorder extends AnyBorder {
+class _TweenBorder extends Border {
   final int index;
-  final AnyBorder source;
+  final Border source;
 
   _TweenBorder(this.index, this.source, double offset)
       : super(
@@ -174,7 +179,7 @@ class _TweenBorder extends AnyBorder {
         );
 
   @override
-  List<AnySide> get resolvedSides => source.resolvedSides;
+  List<Side> get resolvedSides => source.resolvedSides;
 
   @override
   bool operator ==(Object other) =>
@@ -190,22 +195,22 @@ class _TweenBorder extends AnyBorder {
 // Per-tween, bounded preparation: at most one current point context per layer.
 // Sampled decorations keep their original plan when the Tween is retargeted.
 class _DecorationTransition {
-  final AnyDecoration begin, end;
+  final Decoration begin, end;
   final _layers = <int,
       (
     (Rect, TextDirection?, List<double>, List<double>),
-    AnyContourTransition
+    ContourTransition
   )>{};
   _DecorationTransition(this.begin, this.end);
 
-  AnyContourTransition layer(
+  ContourTransition layer(
       Rect bounds,
       TextDirection? direction,
       int index,
       List<double> fromSideOffsets,
       List<double> toSideOffsets,
-      AnyContourSample Function() buildFrom,
-      AnyContourSample Function() buildTo) {
+      ContourSample Function() buildFrom,
+      ContourSample Function() buildTo) {
     final cached = _layers[index];
     if (cached != null &&
         cached.$1.$1 == bounds &&
@@ -223,23 +228,12 @@ class _DecorationTransition {
     // Bounds preparation has already consumed every scalar/side adjustment.
     var a = buildFrom();
     var b = buildTo();
-    AnyContourSample withoutWidths(AnyContourSample sample) =>
-        AnyContourSample([
-          for (final p in sample.points)
-            AnyPoint(
-                point: p.point,
-                shape: p.shape,
-                outer: p.outer,
-                inner: p.inner,
-                segment: p.segment,
-                boxEdge: p.boxEdge,
-                marker: p.marker,
-                side: p.side.copyWith(width: 0))
+    ContourSample withoutWidths(ContourSample sample) => ContourSample([
+          for (final p in sample.points) p.withoutWidth(),
         ]);
     if (!hasBegin) a = withoutWidths(a);
     if (!hasEnd) b = withoutWidths(b);
-    final result =
-        AnyContourTransition(a, b, reusePointContext: cached == null);
+    final result = ContourTransition(a, b, reusePointContext: cached == null);
     _layers[index] = (key, result);
     return result;
   }

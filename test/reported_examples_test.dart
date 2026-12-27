@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 import 'package:any_borders/any_borders.dart';
-import 'package:flutter/painting.dart';
+import 'package:flutter/painting.dart' hide Decoration;
 import 'package:flutter_test/flutter_test.dart';
 // Exercise the example package from the root package test suite.
 // ignore: avoid_relative_lib_imports
@@ -10,9 +10,9 @@ import '../example/lib/main.dart' as example;
 List<example.E> reportedExamples() => example
     .examples()
     .whereType<example.E>()
-    .where((e) => ['Any corner', 'Back+T+B', 'Crown'].contains(e.title))
+    .where((e) => ['Mixed corners', 'Back+T+B', 'Crown'].contains(e.title))
     .toList();
-AnyContour contour(AnyDecoration d) =>
+Contour contour(Decoration d) =>
     d.buildContour(const Size(200, 100), TextDirection.ltr);
 void near(Offset actual, Offset expected) {
   expect((actual - expected).distance, lessThan(0.001));
@@ -40,12 +40,12 @@ void main() {
         expect((corner.pointAt(i / 20) - point).distance, lessThan(0.001));
         expect(
             c
-                .pathFor(AnyShapeBase.outerBorder)
+                .pathFor(ShapeBase.outerBorder)
                 .contains(center + direction * 19.5),
             isFalse);
         expect(
             c
-                .pathFor(AnyShapeBase.outerBorder)
+                .pathFor(ShapeBase.outerBorder)
                 .contains(center + direction * 20.5),
             isTrue);
       }
@@ -87,15 +87,15 @@ void main() {
       () {
     for (final e in reportedExamples()) {
       for (final t in [0.0, 0.25, 0.5, 0.75, 1.0]) {
-        final d = AnyDecorationTween(begin: e.begin, end: e.end).lerp(t),
+        final d = DecorationTween(begin: e.begin, end: e.end).lerp(t),
             c = contour(d);
         expect(
             d
                 .points(Offset.zero & const Size(200, 100), TextDirection.ltr)
                 .every((p) => p.outer != null && p.inner != null),
             isTrue);
-        final outer = c.pathFor(AnyShapeBase.outerBorder),
-            inner = c.pathFor(AnyShapeBase.innerBorder);
+        final outer = c.pathFor(ShapeBase.outerBorder),
+            inner = c.pathFor(ShapeBase.innerBorder);
         final expected = Path.combine(PathOperation.xor, outer, inner);
         final regions =
             c.regions(backgroundMerge: false).regions.map((r) => r.$2).toList();

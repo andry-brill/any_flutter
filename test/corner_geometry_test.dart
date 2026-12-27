@@ -4,34 +4,32 @@ import 'dart:ui';
 import 'package:any_borders/any_borders.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-AnyContour box(AnyCorner corner,
+Contour box(Corner corner,
         {double previous = 3, double next = 7, double align = 1}) =>
-    AnyBoxDecoration(
+    BoxDecoration(
             enableCache: false,
-            border: AnyBoxBorder(
+            border: BoxBorder(
                 corners: corner,
-                left: AnySide(width: previous, align: align),
-                top: AnySide(width: next, align: align)))
+                left: Side(width: previous, align: align),
+                top: Side(width: next, align: align)))
         .buildContour(const Size(240, 160), TextDirection.ltr);
 
-AnyContour polygon(List<Offset> vertices, AnyCorner corner,
+Contour polygon(List<Offset> vertices, Corner corner,
         {double width = 0,
         double align = 1,
-        AnyShapeBase base = AnyShapeBase.shapeBorder}) =>
-    AnyContour(
+        ShapeBase base = ShapeBase.shapeBorder}) =>
+    Contour(
         points: [
           for (final v in vertices)
-            AnyPoint(
-                point: v,
-                shape: corner,
-                side: AnySide(width: width, align: align))
+            Point(
+                point: v, shape: corner, side: Side(width: width, align: align))
         ],
         background: null,
         backgroundBase: base,
         clipBase: base,
         shadowBase: base);
 
-Offset at(AnyContour contour, AnyResolvedCorner corner, double t,
+Offset at(Contour contour, ResolvedCorner corner, double t,
         {double previous = 0, double next = 0}) =>
     corner.pointAt(t);
 
@@ -43,14 +41,14 @@ void near(Offset actual, Offset expected, [double tolerance = 1e-6]) {
 void main() {
   test('reported mixed-alignment demo uses correct axes and sharp-limit taper',
       () {
-    final c = const AnyBoxDecoration(
-            border: AnyBoxBorder(
+    final c = const BoxDecoration(
+            border: BoxBorder(
                 corners: RoundedCorner(radius: 10),
                 innerCorners: RoundedCorner(radius: 10),
-                left: AnySide(width: 10, align: -1),
-                top: AnySide(width: 20, align: 0),
-                right: AnySide(width: 30, align: 1),
-                bottom: AnySide(width: 40, align: 0)))
+                left: Side(width: 10, align: -1),
+                top: Side(width: 20, align: 0),
+                right: Side(width: 30, align: 1),
+                bottom: Side(width: 40, align: 0)))
         .buildContour(const Size(200, 100), TextDirection.ltr);
     const pairs = [
       (20.0, 10.0),

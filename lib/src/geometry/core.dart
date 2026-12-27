@@ -2,7 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart';
-import '../../any_fill.dart';
+import '../../fill.dart';
 import '../utils.dart';
 import '../geometry_diagnostics.dart' as diagnostics;
 import 'math.dart';
@@ -18,7 +18,7 @@ part 'corner_curves.dart';
 part 'contour_engine.dart';
 part 'contour_transition.dart';
 
-enum AnyShapeBase {
+enum ShapeBase {
   /// Legacy zero-offset boundary derived from the outer border corners.
   zeroBorder,
 
@@ -34,9 +34,9 @@ enum AnyShapeBase {
 
 /// Fill and geometry for one contour side.
 ///
-/// Sides are assigned to [AnyPoint] entries and are painted between that point
+/// Sides are assigned to [Point] entries and are painted between that point
 /// and the next point in the contour.
-class AnySide with MAnyFill {
+class Side with MFill {
   /// Places the full side width inside the source contour.
   static const double alignInside = -1;
 
@@ -55,16 +55,16 @@ class AnySide with MAnyFill {
   /// Signed construction-bounds adjustment added to decoration and border offsets.
   ///
   /// Positive values move outward; negative values move inward. Decoration
-  /// bounds hooks apply this before ratio fitting and point construction. An [AnyContour]
+  /// bounds hooks apply this before ratio fitting and point construction. A [Contour]
   /// constructed directly from points does not apply it again.
   final double offset;
 
   /// Optional dash pattern measured along the fitted source path.
-  final AnyDash? dash;
+  final Dash? dash;
 
   /// Optional paint trims measured from the fitted side's two ends.
   /// These include the owned parts of the corners and leave dash phase intact.
-  final AnySideEnd? start, end;
+  final SideEnd? start, end;
 
   /// Solid color used as the side base fill.
   @override
@@ -86,7 +86,7 @@ class AnySide with MAnyFill {
   @override
   final bool isAntiAlias;
 
-  const AnySide({
+  const Side({
     this.width = 0.0,
     this.align = alignInside,
     this.offset = 0.0,
@@ -101,14 +101,14 @@ class AnySide with MAnyFill {
   })  : assert(width >= 0.0),
         assert(align >= alignInside && align <= alignOutside);
 
-  AnySide copyWith({
+  Side copyWith({
     double? width,
     double? align,
     double? offset,
-    AnyDash? dash,
+    Dash? dash,
     bool clearDash = false,
-    AnySideEnd? start,
-    AnySideEnd? end,
+    SideEnd? start,
+    SideEnd? end,
     bool clearStart = false,
     bool clearEnd = false,
     Color? color,
@@ -117,7 +117,7 @@ class AnySide with MAnyFill {
     BlendMode? blendMode,
     bool? isAntiAlias,
   }) {
-    return AnySide(
+    return Side(
       width: width ?? this.width,
       dash: clearDash ? null : dash ?? this.dash,
       start: clearStart ? null : start ?? this.start,
@@ -134,7 +134,7 @@ class AnySide with MAnyFill {
 
   @override
   bool operator ==(Object other) {
-    return other is AnySide &&
+    return other is Side &&
         other.width == width &&
         other.dash == dash &&
         other.start == start &&
@@ -163,95 +163,103 @@ class AnySide with MAnyFill {
         isAntiAlias,
       );
 
-  static AnySide lerp(AnySide a, AnySide b, double t) {
-    if (identical(a, b) && a.runtimeType == AnySide) return a;
-    return AnySide(
+  static Side lerp(Side a, Side b, double t) {
+    if (identical(a, b) && a.runtimeType == Side) return a;
+    return Side(
       width: lerpDouble(a.width, b.width, t)!,
-      dash:
-          identical(a.dash, b.dash) ? a.dash : AnyDash._lerp(a.dash, b.dash, t),
+      dash: identical(a.dash, b.dash) ? a.dash : Dash._lerp(a.dash, b.dash, t),
       start: identical(a.start, b.start)
           ? a.start
-          : AnySideEnd.lerp(a.start, b.start, t),
-      end: identical(a.end, b.end) ? a.end : AnySideEnd.lerp(a.end, b.end, t),
+          : SideEnd.lerp(a.start, b.start, t),
+      end: identical(a.end, b.end) ? a.end : SideEnd.lerp(a.end, b.end, t),
       align: lerpDouble(a.align, b.align, t)!,
       offset: lerpDouble(a.offset, b.offset, t)!,
       color: Color.lerp(a.color, b.color, t),
       gradient: Gradient.lerp(a.gradient, b.gradient, t),
-      image: AnyUtils.pickLerpNullable(a.image, b.image, t),
-      blendMode: AnyUtils.pickLerpNullable(a.blendMode, b.blendMode, t),
-      isAntiAlias: AnyUtils.pickLerp(a.isAntiAlias, b.isAntiAlias, t),
+      image: Utils.pickLerpNullable(a.image, b.image, t),
+      blendMode: Utils.pickLerpNullable(a.blendMode, b.blendMode, t),
+      isAntiAlias: Utils.pickLerp(a.isAntiAlias, b.isAntiAlias, t),
     );
   }
 }
 
-/// One source point in an `AnyDecoration` contour.
+/// One source point in a `Decoration` contour.
 ///
 /// [shape], [outer] and [inner] describe the corner. [side] and [segment]
 /// describe the outgoing edge. Interpolation keeps all authored points.
 /// When consecutive points coincide, the last in traversal order supplies
 /// the corner, marker and outgoing edge, including across the closing join.
-class AnyPoint {
+class Point {
   /// Corner of the source shape, independent of side widths and alignment.
-  final AnyCorner shape;
+  final Corner shape;
 
   /// Corner used for the outer contour band at this point.
   /// When omitted, it is derived from [shape].
-  final AnyCorner? outer;
+  final Corner? outer;
 
   /// Optional corner used for the inner contour band at this point.
   ///
   /// When null, the contour derives an inner corner directly from [shape]
   /// and the adjacent inside offsets.
-  final AnyCorner? inner;
+  final Corner? inner;
 
   /// Vertex position in local decoration coordinates.
   final Offset point;
 
   /// Outgoing geometry from this point to the next active vertex.
-  final AnySegment segment;
+  final Segment segment;
 
   /// Optional overlay on the resolved join, independent of side trims.
-  final AnyMarker? marker;
+  final Marker? marker;
 
-  @internal
-  final AnyBoxEdgeInfo? boxEdge;
+  final _BoxEdgeInfo? _boxEdge;
 
   /// Side painted from this point to the next contour point.
-  final AnySide side;
+  final Side side;
 
   /// Creates a contour point with explicit geometry and side data.
-  const AnyPoint({
+  const Point({
     required this.shape,
     this.outer,
     this.inner,
     required this.point,
-    this.segment = const AnyLine(),
-    this.boxEdge,
+    this.segment = const Line(),
     this.marker,
     required this.side,
-  });
+  }) : _boxEdge = null;
 
-  /// Linearly interpolates two point lists for `AnyDecorationTween`.
+  Point._({
+    required this.point,
+    required this.side,
+    required this.segment,
+    required this.shape,
+    required this.outer,
+    required this.inner,
+    required this.marker,
+    required _BoxEdgeInfo? boxEdge,
+  }) : _boxEdge = boxEdge;
+
+  /// Linearly interpolates two point lists for `DecorationTween`.
   ///
   /// If the lists have different lengths, one list is picked based on [t]
   /// because point-by-point interpolation is not possible.
-  static List<AnyPoint>? lerp(List<AnyPoint>? a, List<AnyPoint>? b, double t) {
+  static List<Point>? lerp(List<Point>? a, List<Point>? b, double t) {
     if (a == null || b == null) return null;
     if (identical(a, b)) return a;
-    if (a.length != b.length) return AnyUtils.pickLerp(a, b, t);
+    if (a.length != b.length) return Utils.pickLerp(a, b, t);
 
-    AnyCorner? lerpOptional(AnyCorner? a, AnyCorner? b) {
+    Corner? lerpOptional(Corner? a, Corner? b) {
       if (a == null && b == null) return null;
-      if (a == null || b == null) return AnyUtils.pickLerpNullable(a, b, t);
-      return AnyCorner.lerp(a, b, t);
+      if (a == null || b == null) return Utils.pickLerpNullable(a, b, t);
+      return Corner.lerp(a, b, t);
     }
 
-    return List<AnyPoint>.generate(a.length, (index) {
+    return List<Point>.generate(a.length, (index) {
       final pa = a[index];
       final pb = b[index];
       final from = pa.point, to = pb.point;
 
-      return AnyPoint(
+      return Point._(
         // Prepared frames cache the first sample. Keep each fixed coordinate
         // exact, even when the other axis is moving.
         point: from == to
@@ -263,23 +271,22 @@ class AnyPoint {
             : _lerpSegment(a, b, index, t),
         marker: identical(pa.marker, pb.marker)
             ? pa.marker
-            : AnyMarker.lerp(pa.marker, pb.marker, t),
-        boxEdge: identical(pa.boxEdge, pb.boxEdge)
-            ? pa.boxEdge
-            : AnyBoxEdgeInfo._lerp(pa.boxEdge, pb.boxEdge, t),
-        shape: AnyCorner.lerp(pa.shape, pb.shape, t),
+            : Marker.lerp(pa.marker, pb.marker, t),
+        boxEdge: identical(pa._boxEdge, pb._boxEdge)
+            ? pa._boxEdge
+            : _BoxEdgeInfo._lerp(pa._boxEdge, pb._boxEdge, t),
+        shape: Corner.lerp(pa.shape, pb.shape, t),
         outer: lerpOptional(pa.outer, pb.outer),
         inner: lerpOptional(pa.inner, pb.inner),
-        side: AnySide.lerp(pa.side, pb.side, t),
+        side: Side.lerp(pa.side, pb.side, t),
       );
     }, growable: false);
   }
 
-  static AnySegment _lerpSegment(
-      List<AnyPoint> a, List<AnyPoint> b, int i, double t) {
+  static Segment _lerpSegment(List<Point> a, List<Point> b, int i, double t) {
     final j = (i + 1) % a.length;
     final from = a[j].point - a[i].point, to = b[j].point - b[i].point;
-    return AnySegment._lerp(
+    return Segment._lerp(
         a[i].segment, b[i].segment, from, to, Offset.lerp(from, to, t)!, t);
   }
 }
@@ -287,7 +294,7 @@ class AnyPoint {
 // A vertex survives exactly when it owns a nonzero outgoing edge. Keep
 // authored indices so a tween can follow the same corner across a collapse.
 // The common case needs neither an index list nor a second point list.
-List<int>? _pointOwners(List<AnyPoint> points) {
+List<int>? _pointOwners(List<Point> points) {
   final n = points.length;
   if (n < 2) return null;
   List<int>? owners;
@@ -314,25 +321,25 @@ List<int>? _pointOwners(List<AnyPoint> points) {
   return owners;
 }
 
-class AnyRegions {
-  final (AnyFill, Path)? background;
-  final List<(AnyFill, Path)> regions;
+class Regions {
+  final (Fill, Path)? background;
+  final List<(Fill, Path)> regions;
 
   /// Markers are composited in paint order after disjoint border coverage.
-  final List<(AnyFill, Path)> overlays;
+  final List<(Fill, Path)> overlays;
 
   /// Uncut paint coordinates for pattern fills, indexed like [regions].
   final List<Path>? fillReferences;
 
-  const AnyRegions({
+  const Regions({
     this.background,
     this.regions = const [],
     this.overlays = const [],
     this.fillReferences,
   });
 
-  AnyRegions withOffset(Offset offset) {
-    return AnyRegions(
+  Regions withOffset(Offset offset) {
+    return Regions(
       background: background == null
           ? null
           : (background!.$1, background!.$2.shift(offset)),
@@ -354,27 +361,26 @@ class AnyRegions {
 /// Resolved geometry for one border layer. Local corner segments are retained
 /// for inspection; [pathFor] returns the final, topology-correct filled area.
 /// An empty point list represents an exhausted outline and produces empty paths.
-class AnyContour {
-  final AnyShapeBase shadowBase;
-  final AnyShapeBase clipBase;
-  final AnyShapeBase backgroundBase;
-  final AnyFill? background;
-  final AnyContourTransition? _transition;
+class Contour {
+  final ShapeBase shadowBase;
+  final ShapeBase clipBase;
+  final ShapeBase backgroundBase;
+  final Fill? background;
+  final ContourTransition? _transition;
   final double _progress;
-  AnyContour(
-      {required AnyFill? background,
-      required AnyShapeBase backgroundBase,
-      required AnyShapeBase clipBase,
-      required AnyShapeBase shadowBase,
-      required List<AnyPoint> points})
-      : this._resolved(List<AnyPoint>.of(points, growable: false), null, 0,
+  Contour(
+      {required Fill? background,
+      required ShapeBase backgroundBase,
+      required ShapeBase clipBase,
+      required ShapeBase shadowBase,
+      required List<Point> points})
+      : this._resolved(List<Point>.of(points, growable: false), null, 0,
             background: background,
             backgroundBase: backgroundBase,
             clipBase: clipBase,
             shadowBase: shadowBase);
 
-  AnyContour._resolved(
-      List<AnyPoint> authored, this._transition, this._progress,
+  Contour._resolved(List<Point> authored, this._transition, this._progress,
       {required this.background,
       required this.backgroundBase,
       required this.clipBase,
@@ -400,14 +406,14 @@ class AnyContour {
 
   /// Untrimmed geometry, measured in logical pixels. Straight contours only
   /// allocate a chain on explicit inspection or when effects are requested.
-  AnySegmentChain segmentAt(int i) =>
+  SegmentChain segmentAt(int i) =>
       _curved?.source[i] ??
-      AnySegmentChain._(
+      SegmentChain._(
           [_Span.line(_points[i].point, _points[_wrap(i + 1)].point)]);
 
   /// Arc length consumed at each end, in traversal order.
   ({double start, double end}) trimsAt(int side,
-      {AnyShapeBase base = AnyShapeBase.shapeBorder}) {
+      {ShapeBase base = ShapeBase.shapeBorder}) {
     final corners = _corners(base);
     final fits = _curved?.boundaries[corners]?.fits;
     return (
@@ -419,22 +425,22 @@ class AnyContour {
 
   /// Number of vertices after resolving consecutive coincident points.
   late final int count;
-  late final List<AnySide> sides;
-  late final List<AnyCornerFrame> frames;
-  late final List<AnyResolvedCorner> shapeCorners;
-  late final List<AnyPoint> _points;
-  late final List<AnyCorner?> _outerSettings =
+  late final List<Side> sides;
+  late final List<CornerFrame> frames;
+  late final List<ResolvedCorner> shapeCorners;
+  late final List<Point> _points;
+  late final List<Corner?> _outerSettings =
       List.unmodifiable(_points.map((p) => p.outer));
-  late final List<AnyCorner?> _innerSettings =
+  late final List<Corner?> _innerSettings =
       List.unmodifiable(_points.map((p) => p.inner));
   late final _outerOnSourceRays =
-      _resolveBand(_outerSettings, AnyShapeBase.outerBorder);
-  late final List<AnyResolvedCorner> outerCorners = _fitAlignmentJoins(
-      _outerOnSourceRays, _outerSettings, AnyShapeBase.outerBorder);
-  late final List<AnyResolvedCorner> innerCorners = _fitAlignmentJoins(
-      _resolveBand(_innerSettings, AnyShapeBase.innerBorder),
+      _resolveBand(_outerSettings, ShapeBase.outerBorder);
+  late final List<ResolvedCorner> outerCorners = _fitAlignmentJoins(
+      _outerOnSourceRays, _outerSettings, ShapeBase.outerBorder);
+  late final List<ResolvedCorner> innerCorners = _fitAlignmentJoins(
+      _resolveBand(_innerSettings, ShapeBase.innerBorder),
       _innerSettings,
-      AnyShapeBase.innerBorder);
+      ShapeBase.innerBorder);
   late final _straightVertices = {
     for (var i = 0; i < count; i++)
       if (frames[i].parallel &&
@@ -444,33 +450,33 @@ class AnyContour {
           shapeCorners[i].start == shapeCorners[i].end)
         i
   };
-  late final List<AnyResolvedCorner> zeroCorners = _resolveZeroBand();
+  late final List<ResolvedCorner> zeroCorners = _resolveZeroBand();
   late final List<double> sideInsideOffset;
   late final List<double> sideOutsideOffset;
   late final List<double> sideLength;
   late final List<bool> _explicitOuter =
-      _explicitSettings(_outerSettings, AnyShapeBase.outerBorder);
+      _explicitSettings(_outerSettings, ShapeBase.outerBorder);
   late final List<bool> _explicitInner =
-      _explicitSettings(_innerSettings, AnyShapeBase.innerBorder);
-  final Map<AnyShapeBase, Path> _paths = {};
-  final Map<AnyShapeBase, bool> _directBands = {};
-  final Map<List<AnyResolvedCorner>, bool> _simpleBands = Map.identity();
-  final Map<(List<AnyResolvedCorner>, List<AnyResolvedCorner>), bool>
-      _partitions = {};
+      _explicitSettings(_innerSettings, ShapeBase.innerBorder);
+  final Map<ShapeBase, Path> _paths = {};
+  final Map<ShapeBase, bool> _directBands = {};
+  final Map<List<ResolvedCorner>, bool> _simpleBands = Map.identity();
+  final Map<(List<ResolvedCorner>, List<ResolvedCorner>), bool> _partitions =
+      {};
   bool? _directPartition;
   List<Path>? _paintRegions;
-  AnyRegions? _regionsMerged;
-  AnyRegions? _regionsSeparate;
+  Regions? _regionsMerged;
+  Regions? _regionsSeparate;
 
   int _wrap(int index) => index % count;
-  double _offsetForBase(int side, AnyShapeBase base) => switch (base) {
-        AnyShapeBase.innerBorder => sideInsideOffset[side],
-        AnyShapeBase.outerBorder => -sideOutsideOffset[side],
+  double _offsetForBase(int side, ShapeBase base) => switch (base) {
+        ShapeBase.innerBorder => sideInsideOffset[side],
+        ShapeBase.outerBorder => -sideOutsideOffset[side],
         _ => 0,
       };
 
   /// A defensive copy of the final area, including empty or multiple contours.
-  Path pathFor(AnyShapeBase base) => Path.from(_areaFor(base));
+  Path pathFor(ShapeBase base) => Path.from(_areaFor(base));
   Path get clipPath => pathFor(clipBase);
   Path get shadowPath => pathFor(shadowBase);
   Path? get backgroundPath => background == null || !background!.hasFill
@@ -479,11 +485,11 @@ class AnyContour {
   Path shiftedClipPath(Offset offset) => clipPath.shift(offset);
   Path shiftedShadowPath(Offset offset) => shadowPath.shift(offset);
 
-  AnyRegions regions({required bool backgroundMerge}) =>
+  Regions regions({required bool backgroundMerge}) =>
       backgroundMerge && !_hasEffects
           ? _regionsMerged ??= _buildRegions(true)
           : _regionsSeparate ??= _buildRegions(false);
-  AnyRegions shiftedRegions(
+  Regions shiftedRegions(
           {required Offset offset, required bool backgroundMerge}) =>
       regions(backgroundMerge: backgroundMerge).withOffset(offset);
 }

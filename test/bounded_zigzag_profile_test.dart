@@ -2,20 +2,20 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:any_borders/any_borders.dart';
-import 'package:flutter/painting.dart';
+import 'package:flutter/painting.dart' hide BoxBorder, BoxDecoration;
 import 'package:flutter_test/flutter_test.dart';
 // Exercise the example package from the root package test suite.
 // ignore: avoid_relative_lib_imports
 import '../example/lib/main.dart' as gallery;
 
-AnyBoxDecoration wave(double depth, {double align = -1}) => AnyBoxDecoration(
-      border: AnyBoxBorder(
+BoxDecoration wave(double depth, {double align = -1}) => BoxDecoration(
+      border: BoxBorder(
         corners: const RoundedCorner(radius: 16),
-        sides: AnySide(width: 3, align: align, color: const Color(0xff000000)),
-        profiles: AnyBoxBorderProfiles(
-          horizontal: AnyWaveProfile(
+        sides: Side(width: 3, align: align, color: const Color(0xff000000)),
+        profiles: BoxBorderProfiles(
+          horizontal: WaveProfile(
               count: 7, depth: depth, startClearance: 16, endClearance: 16),
-          vertical: AnyWaveProfile(
+          vertical: WaveProfile(
               count: 3, depth: depth, startClearance: 16, endClearance: 16),
         ),
       ),
@@ -28,7 +28,7 @@ void main() {
     final contour = wave(5).buildContour(const Size(200, 100), null);
     const rect = Rect.fromLTWH(0, 0, 200, 100);
     expect(contour.clipPath.getBounds(), rect);
-    expect(contour.pathFor(AnyShapeBase.outerBorder).getBounds(), rect);
+    expect(contour.pathFor(ShapeBase.outerBorder).getBounds(), rect);
     expect(contour.shapeCorners.where((c) => c.frame.parallel), hasLength(20));
     for (final c in contour.shapeCorners) {
       for (var i = 0; i <= 40; i++) {
@@ -91,16 +91,16 @@ void main() {
   });
 
   test('depth animation and retargeting preserve the envelope', () {
-    final tween = AnyDecorationTween(begin: wave(2), end: wave(6));
+    final tween = DecorationTween(begin: wave(2), end: wave(6));
     final saved = tween.lerp(.4);
-    final nested = AnyDecorationTween(begin: saved, end: wave(4));
+    final nested = DecorationTween(begin: saved, end: wave(4));
     for (final size in [const Size(200, 100), const Size(240, 140)]) {
       for (final t in [0.0, .2, .5, .8, 1.0]) {
         for (final d in [tween.lerp(t), nested.lerp(t)]) {
           final c = d.buildContour(size, null);
           expect(c.clipPath.getBounds(), Offset.zero & size);
-          expect(c.pathFor(AnyShapeBase.outerBorder).getBounds(),
-              Offset.zero & size);
+          expect(
+              c.pathFor(ShapeBase.outerBorder).getBounds(), Offset.zero & size);
           expect(c.clipPath.contains(size.center(Offset.zero)), isTrue);
         }
       }
@@ -122,11 +122,11 @@ void main() {
   });
 
   test('deep waves remain ordered and reflect for outset placement', () {
-    for (final placement in [AnyEdgePlacement.inset, AnyEdgePlacement.outset]) {
-      final d = AnyBoxDecoration(
-          border: AnyBoxBorder(
-        profiles: AnyBoxBorderProfiles(
-            top: AnyWaveProfile(
+    for (final placement in [EdgePlacement.inset, EdgePlacement.outset]) {
+      final d = BoxDecoration(
+          border: BoxBorder(
+        profiles: BoxBorderProfiles(
+            top: WaveProfile(
           count: 4,
           depth: 24,
           placement: placement,
@@ -136,7 +136,7 @@ void main() {
       expect(
           c.clipPath.getBounds(),
           Rect.fromLTRB(
-              0, placement == AnyEdgePlacement.inset ? 0 : -24, 80, 100));
+              0, placement == EdgePlacement.inset ? 0 : -24, 80, 100));
       for (final corner in c.shapeCorners.where((c) => c.frame.parallel)) {
         var previousX = corner.start.dx;
         for (var i = 0; i <= 80; i++) {
@@ -151,36 +151,34 @@ void main() {
 
   test('wave validation, collapse and value semantics', () {
     for (final p in [
-      const AnyWaveProfile(
+      const WaveProfile(
         count: 2,
         depth: 5,
-        placement: AnyEdgePlacement.center,
+        placement: EdgePlacement.center,
       ),
-      const AnyWaveProfile(count: 0, depth: 5),
-      const AnyWaveProfile(count: 2, depth: -1),
-      const AnyWaveProfile(count: 2, depth: double.nan),
-      const AnyWaveProfile(count: 2, depth: 5, startClearance: double.infinity),
+      const WaveProfile(count: 0, depth: 5),
+      const WaveProfile(count: 2, depth: -1),
+      const WaveProfile(count: 2, depth: double.nan),
+      const WaveProfile(count: 2, depth: 5, startClearance: double.infinity),
     ]) {
-      expect(() => p.buildPoints(100, const AnySide()), throwsArgumentError);
+      expect(() => p.buildPoints(100, const Side()), throwsArgumentError);
     }
-    expect(
-        const AnyWaveProfile(count: 2, depth: 0)
-            .buildPoints(100, const AnySide()),
+    expect(const WaveProfile(count: 2, depth: 0).buildPoints(100, const Side()),
         isEmpty);
     expect(
-        const AnyWaveProfile(count: 2, depth: 5, startClearance: 100)
-            .buildPoints(100, const AnySide()),
+        const WaveProfile(count: 2, depth: 5, startClearance: 100)
+            .buildPoints(100, const Side()),
         isEmpty);
-    expect(AnyWaveProfile(count: 2, depth: 5),
-        const AnyWaveProfile(count: 2, depth: 5));
-    expect(const AnyWaveProfile(count: 2, depth: 5),
-        isNot(const AnyWaveProfile(count: 2, depth: 6)));
     expect(
-        const AnyWaveProfile(
+        WaveProfile(count: 2, depth: 5), const WaveProfile(count: 2, depth: 5));
+    expect(const WaveProfile(count: 2, depth: 5),
+        isNot(const WaveProfile(count: 2, depth: 6)));
+    expect(
+        const WaveProfile(
           count: 2,
           depth: 5,
         ),
-        isNot(const AnyZigZagProfile(
+        isNot(const ZigZagProfile(
             count: 2, depth: 5, corners: RoundedCorner.infinity())));
   });
 
@@ -189,7 +187,7 @@ void main() {
         .examples()
         .whereType<gallery.E>()
         .singleWhere((e) => e.title == 'Bounded waves');
-    final tween = AnyDecorationTween(begin: example.begin, end: example.end);
+    final tween = DecorationTween(begin: example.begin, end: example.end);
     final recorder = ui.PictureRecorder();
     final canvas = Canvas(recorder)
       ..drawColor(const Color(0xfff4f9fb), BlendMode.src);

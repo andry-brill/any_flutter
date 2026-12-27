@@ -53,7 +53,7 @@ void main() {
     if (settled) {
       for (var warm = 0; warm < 100; warm++) {
         for (final e in examples) {
-          final tween = AnyDecorationTween(begin: e.begin, end: e.end);
+          final tween = DecorationTween(begin: e.begin, end: e.end);
           for (final t in [0.1, 0.3, 0.5, 0.7, 0.9]) {
             final contours = tween
                 .lerp(t)
@@ -71,7 +71,7 @@ void main() {
     for (var pass = 0; pass < 3; pass++) {
       var total = 0;
       for (final (index, e) in examples.indexed) {
-        final tween = AnyDecorationTween(begin: e.begin, end: e.end);
+        final tween = DecorationTween(begin: e.begin, end: e.end);
         var build = 0, regions = 0;
         for (final t in [0.1, 0.3, 0.5, 0.7, 0.9]) {
           final watch = Stopwatch()..start();

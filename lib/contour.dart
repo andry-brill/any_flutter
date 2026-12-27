@@ -4,11 +4,12 @@ import 'dart:ui' show lerpDouble, Picture, PictureRecorder;
 
 import 'package:flutter/animation.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/painting.dart';
+import 'package:flutter/painting.dart' hide Shadow;
+import 'package:flutter/painting.dart' as flutter show Decoration;
 
-import 'any_decoration_cache.dart';
-import 'any_fill.dart';
-import 'any_shadow.dart';
+import 'decoration_cache.dart';
+import 'fill.dart';
+import 'shadow.dart';
 import 'src/utils.dart';
 import 'src/geometry_diagnostics.dart' as diagnostics;
 
@@ -16,7 +17,7 @@ import 'src/geometry/core.dart';
 import 'src/corners/rounded_corner.dart';
 
 export 'src/geometry/core.dart'
-    hide AnyContourTransition, AnyContourSample, AnyBoxEdgeInfo;
+    hide ContourTransition, ContourSample, PointConstruction;
 export 'src/side_ends.dart';
 export 'src/markers.dart';
 export 'src/corners/corner_converter.dart';
@@ -28,10 +29,10 @@ part 'src/decoration_tween.dart';
 part 'src/decoration_construction.dart';
 part 'src/decoration_renderer.dart';
 
-/// Fill painted behind the side regions of an [AnyDecoration].
-class AnyBackground with MAnyFill {
+/// Fill painted behind the side regions of a [Decoration].
+class Background with MFill {
   /// Contour band used to build the background path.
-  final AnyShapeBase shapeBase;
+  final ShapeBase shapeBase;
 
   /// Solid color used as the background base fill.
   @override
@@ -53,24 +54,24 @@ class AnyBackground with MAnyFill {
   @override
   final bool isAntiAlias;
 
-  const AnyBackground({
+  const Background({
     this.color,
     this.gradient,
     this.image,
     this.blendMode,
     this.isAntiAlias = true,
-    this.shapeBase = AnyShapeBase.shapeBorder,
+    this.shapeBase = ShapeBase.shapeBorder,
   });
 
-  AnyBackground copyWith({
-    AnyShapeBase? shapeBase,
+  Background copyWith({
+    ShapeBase? shapeBase,
     Color? color,
     Gradient? gradient,
     DecorationImage? image,
     BlendMode? blendMode,
     bool? isAntiAlias,
   }) {
-    return AnyBackground(
+    return Background(
       shapeBase: shapeBase ?? this.shapeBase,
       color: color ?? this.color,
       gradient: gradient ?? this.gradient,
@@ -82,7 +83,7 @@ class AnyBackground with MAnyFill {
 
   @override
   bool operator ==(Object other) {
-    return other is AnyBackground &&
+    return other is Background &&
         other.shapeBase == shapeBase &&
         other.color == color &&
         other.gradient == gradient &&
@@ -101,56 +102,56 @@ class AnyBackground with MAnyFill {
         isAntiAlias,
       );
 
-  static AnyBackground? lerp(
-    AnyBackground? a,
-    AnyBackground? b,
+  static Background? lerp(
+    Background? a,
+    Background? b,
     double t,
   ) {
     if (a == null && b == null) return null;
-    if (a == null || b == null) return AnyUtils.pickLerpNullable(a, b, t);
+    if (a == null || b == null) return Utils.pickLerpNullable(a, b, t);
 
-    return AnyBackground(
+    return Background(
       color: Color.lerp(a.color, b.color, t),
       gradient: Gradient.lerp(a.gradient, b.gradient, t),
-      image: AnyUtils.pickLerpNullable(a.image, b.image, t),
-      blendMode: AnyUtils.pickLerpNullable(a.blendMode, b.blendMode, t),
-      isAntiAlias: AnyUtils.pickLerp(a.isAntiAlias, b.isAntiAlias, t),
-      shapeBase: AnyUtils.pickLerp(a.shapeBase, b.shapeBase, t),
+      image: Utils.pickLerpNullable(a.image, b.image, t),
+      blendMode: Utils.pickLerpNullable(a.blendMode, b.blendMode, t),
+      isAntiAlias: Utils.pickLerp(a.isAntiAlias, b.isAntiAlias, t),
+      shapeBase: Utils.pickLerp(a.shapeBase, b.shapeBase, t),
     );
   }
 }
 
-/// Base class for borders built for [AnyDecoration].
-class AnyBorder {
-  /// Default side used by [AnyDecoration.point].
-  final AnySide sides;
+/// Base class for borders built for [Decoration].
+class Border {
+  /// Default side used by [Decoration.point].
+  final Side sides;
 
-  /// Default source-shape corner used by [AnyDecoration.point].
-  final AnyCorner corners;
+  /// Default source-shape corner used by [Decoration.point].
+  final Corner corners;
 
   /// Default explicit outer corner; null derives it from the shape.
-  final AnyCorner? outerCorners;
+  final Corner? outerCorners;
 
   /// Default explicit inner corner; null derives it from the shape.
-  final AnyCorner? innerCorners;
+  final Corner? innerCorners;
 
   /// Optional width / height ratio fitted inside offset-adjusted bounds.
   /// Null/nonpositive values use all available bounds.
   final double? ratio;
 
   /// Construction-bounds adjustment before ratio fitting, added to
-  /// [AnyDecoration.offset], in logical units.
+  /// [Decoration.offset], in logical units.
   /// Negative values inset; positive values outset. Must be finite.
   final double offset;
 
-  const AnyBorder({
-    AnySide? sides,
-    AnyCorner? corners,
+  const Border({
+    Side? sides,
+    Corner? corners,
     this.outerCorners,
     this.innerCorners,
     this.ratio,
     this.offset = 0.0,
-  })  : sides = sides ?? const AnySide(),
+  })  : sides = sides ?? const Side(),
         corners = corners ?? const RoundedCorner();
 
   /// Selected sides in a stable logical construction order.
@@ -158,13 +159,13 @@ class AnyBorder {
   /// The base border has one shared side. Shape-specific borders override this
   /// to resolve their side defaults; box borders use top, right, bottom, left.
   /// These slots need not correspond one-to-one with contour points.
-  List<AnySide> get resolvedSides => List<AnySide>.unmodifiable([sides]);
+  List<Side> get resolvedSides => List<Side>.unmodifiable([sides]);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
 
-    return other is AnyBorder &&
+    return other is Border &&
         other.runtimeType == runtimeType &&
         other.ratio == ratio &&
         other.offset == offset &&
@@ -191,7 +192,7 @@ class AnyBorder {
 /// Subclasses define their geometry by overriding [buildPoints]. They must also
 /// override [operator ==] and [hashCode] when they add fields, because contour
 /// caching is keyed by decoration equality.
-abstract class AnyDecoration extends Decoration {
+abstract class Decoration extends flutter.Decoration {
   /// Adjust raw construction bounds before ratio fitting.
   /// Positive offsets expand; negative offsets inset. The scalar [offset]
   /// already combines decoration and border values. Use the supplied current
@@ -201,30 +202,30 @@ abstract class AnyDecoration extends Decoration {
   /// the available area; do not normalize them or fit corners here.
   @protected
   Rect adjustBounds(Rect layoutBounds, TextDirection? textDirection,
-      AnyBorder border, double offset, List<double> sideOffsets) {
+      Border border, double offset, List<double> sideOffsets) {
     if (sideOffsets.length > 1) {
       throw UnsupportedError(
           'Multiple side slots require an adjustBounds override.');
     }
     final side = sideOffsets.isEmpty ? 0.0 : sideOffsets.single;
-    return AnyUtils.displaceBox(layoutBounds, offset,
+    return Utils.displaceBox(layoutBounds, offset,
         top: side, right: side, bottom: side, left: side);
   }
 
   /// Build points from already adjusted, ratio-fitted [bounds].
   /// Never displace these bounds again. Carry current [sideOffsets] in the
-  /// corresponding AnySide metadata, and forward [border] to [point].
+  /// corresponding Side metadata, and forward [border] to [point].
   @protected
-  List<AnyPoint> buildPoints(
+  List<Point> buildPoints(
     Rect bounds,
     TextDirection? textDirection,
-    AnyBorder border,
+    Border border,
     List<double> sideOffsets,
   );
 
   /// Authored side-offset slots for construction-time tween interpolation.
   ///
-  /// Defaults to offsets from the selected border's [AnyBorder.resolvedSides].
+  /// Defaults to offsets from the selected border's [Border.resolvedSides].
   /// Box and tab builders therefore share top, right, bottom, left slots.
   /// Override this when the decoration uses different construction sides or
   /// ordering. Slots must have a stable logical order and are supplied to
@@ -236,16 +237,16 @@ abstract class AnyDecoration extends Decoration {
   List<double> sideOffsetsForBorder(
     Rect bounds,
     TextDirection? textDirection,
-    AnyBorder border,
+    Border border,
   ) =>
       border.resolvedSides.map((side) => side.offset).toList(growable: false);
 
   /// Build a layer's points from raw layout [bounds], applying offsets and
   /// ratio fitting exactly once. Nonzero rectangle origins are preserved.
   /// Includes all authored vertices for interpolation, even when consecutive
-  /// points coincide. [AnyContour] resolves them when constructing geometry.
+  /// points coincide. [Contour] resolves them when constructing geometry.
   @nonVirtual
-  List<AnyPoint> points(Rect bounds, TextDirection? textDirection,
+  List<Point> points(Rect bounds, TextDirection? textDirection,
       {int? borderIndex}) {
     final index = borderIndex ?? primaryBorderIndex;
     _validateBorders();
@@ -262,51 +263,51 @@ abstract class AnyDecoration extends Decoration {
           adjustBounds(layoutBounds, direction, selected, offset, slots),
       (_) => selected.ratio,
       (bounds, slots) =>
-          AnyContourSample(buildPoints(bounds, direction, selected, slots)),
+          ContourSample(buildPoints(bounds, direction, selected, slots)),
     );
   }
 
-  AnyContourSample _construct(
+  ContourSample _construct(
       Rect layoutBounds, TextDirection? direction, int index) {
-    AnyUtils.validateBounds(layoutBounds);
+    Utils.validateBounds(layoutBounds);
     final recipe =
         _ConstructionContext(layoutBounds, direction, index).recipe(this);
     final available =
         recipe.adjust(offset + borders[index].offset, recipe.slots);
-    if (available.isEmpty) return AnyContourSample(const []);
-    final fitted = AnyUtils.fitRatio(available, recipe.ratio(available));
-    if (fitted.isEmpty) return AnyContourSample(const []);
+    if (available.isEmpty) return ContourSample(const []);
+    final fitted = Utils.fitRatio(available, recipe.ratio(available));
+    if (fitted.isEmpty) return ContourSample(const []);
     return recipe.build(fitted, recipe.slots);
   }
 
   /// Fill painted behind side regions.
-  final AnyBackground? background;
+  final Background? background;
 
-  final AnyBorder? _singleBorder;
-  final List<AnyBorder>? _multipleBorders;
+  final Border? _singleBorder;
+  final List<Border>? _multipleBorders;
 
   /// Borders in paint order. Later borders paint over earlier borders.
   /// Lists passed to the const constructor must not be mutated afterwards.
-  List<AnyBorder> get borders =>
+  List<Border> get borders =>
       UnmodifiableListView(_multipleBorders ?? [_singleBorder!]);
 
   /// Border supplying background, clipping, and shadow boundaries.
   final int primaryBorderIndex;
 
   /// Convenience access to the primary border.
-  AnyBorder get border {
+  Border get border {
     _validateBorders();
     return borders[primaryBorderIndex];
   }
 
   /// Shadows painted from [shadowBase].
-  final List<AnyShadow> shadows;
+  final List<Shadow> shadows;
 
   /// Contour band returned by [getClipPath].
-  final AnyShapeBase clipBase;
+  final ShapeBase clipBase;
 
   /// Contour band used as the source path for shadows.
-  final AnyShapeBase shadowBase;
+  final ShapeBase shadowBase;
 
   /// Whether built contours should be cached by decoration, size, and text direction.
   final bool enableCache;
@@ -316,14 +317,14 @@ abstract class AnyDecoration extends Decoration {
   /// Negative values inset; positive values outset. Must be finite.
   final double offset;
 
-  const AnyDecoration({
+  const Decoration({
     this.shadows = const [],
     this.background,
-    this.clipBase = AnyShapeBase.shapeBorder,
-    this.shadowBase = AnyShapeBase.shapeBorder,
+    this.clipBase = ShapeBase.shapeBorder,
+    this.shadowBase = ShapeBase.shapeBorder,
     this.enableCache = true,
     this.offset = 0.0,
-    AnyBorder border = const AnyBorder(),
+    Border border = const Border(),
   })  : _singleBorder = border,
         _multipleBorders = null,
         primaryBorderIndex = 0;
@@ -332,13 +333,13 @@ abstract class AnyDecoration extends Decoration {
   /// [borders] must be nonempty and must not be mutated after construction.
   /// List-dependent validation occurs before point or contour construction,
   /// because Dart const assertions cannot evaluate a list's length.
-  const AnyDecoration.multi({
-    required List<AnyBorder> borders,
+  const Decoration.multi({
+    required List<Border> borders,
     this.primaryBorderIndex = 0,
     this.shadows = const [],
     this.background,
-    this.clipBase = AnyShapeBase.shapeBorder,
-    this.shadowBase = AnyShapeBase.shapeBorder,
+    this.clipBase = ShapeBase.shapeBorder,
+    this.shadowBase = ShapeBase.shapeBorder,
     this.enableCache = true,
     this.offset = 0.0,
   })  : assert(primaryBorderIndex >= 0),
@@ -364,18 +365,18 @@ abstract class AnyDecoration extends Decoration {
     }
   }
 
-  /// Builds an [AnyPoint] using the supplied [border] for missing values.
-  AnyPoint point(
+  /// Builds a [Point] using the supplied [border] for missing values.
+  Point point(
     Offset point, {
-    required AnyBorder border,
-    AnyCorner? shape,
-    AnyCorner? outer,
-    AnyCorner? inner,
-    AnySide? side,
-    AnySegment segment = const AnyLine(),
-    AnyMarker? marker,
+    required Border border,
+    Corner? shape,
+    Corner? outer,
+    Corner? inner,
+    Side? side,
+    Segment segment = const Line(),
+    Marker? marker,
   }) {
-    return AnyPoint(
+    return Point(
       point: point,
       segment: segment,
       marker: marker,
@@ -388,48 +389,48 @@ abstract class AnyDecoration extends Decoration {
 
   // Every entry point constructs from raw layout bounds. Recipes preserve
   // the original raw context through nested tween samples.
-  AnyContour _buildContourForBorder(
+  Contour _buildContourForBorder(
           Rect bounds, TextDirection? textDirection, int index) =>
       _construct(bounds, textDirection, index).contour(
         background: index == primaryBorderIndex ? background : null,
-        backgroundBase: background?.shapeBase ?? AnyShapeBase.shapeBorder,
+        backgroundBase: background?.shapeBase ?? ShapeBase.shapeBorder,
         clipBase: clipBase,
         shadowBase: shadowBase,
       );
 
   /// Builds all contours in paint order, sharing one cache entry.
-  List<AnyContour> buildContours(Size size, TextDirection? textDirection) {
+  List<Contour> buildContours(Size size, TextDirection? textDirection) {
     _validateBorders();
-    late final AnyDecorationCacheKey key;
+    late final DecorationCacheKey key;
     if (enableCache) {
       key = (this, size, textDirection);
-      final cached = AnyDecorationCache.get(key);
+      final cached = DecorationCache.get(key);
       if (cached != null) {
         return cached;
       }
     }
 
-    final contours = List<AnyContour>.unmodifiable(
-      List<AnyContour>.generate(
+    final contours = List<Contour>.unmodifiable(
+      List<Contour>.generate(
           borders.length,
           (index) =>
               _buildContourForBorder(Offset.zero & size, textDirection, index)),
     );
 
     if (enableCache) {
-      AnyDecorationCache.put(key, contours);
-      return AnyDecorationCache.get(key) ?? contours;
+      DecorationCache.put(key, contours);
+      return DecorationCache.get(key) ?? contours;
     }
     return contours;
   }
 
   /// Builds the primary contour. Use [buildContours] to inspect every layer.
-  AnyContour buildContour(Size size, TextDirection? textDirection) =>
+  Contour buildContour(Size size, TextDirection? textDirection) =>
       buildContours(size, textDirection)[primaryBorderIndex];
 
   @override
   BoxPainter createBoxPainter([VoidCallback? onChanged]) {
-    return _AnyDecorationPainter(this, onChanged);
+    return _DecorationPainter(this, onChanged);
   }
 
   /// Records this decoration once for repeated painting at different positions.
@@ -442,11 +443,11 @@ abstract class AnyDecoration extends Decoration {
   /// later: [onChanged] requests a repaint, and the next renderer paint refreshes
   /// its picture. Animated images use the same mechanism for subsequent frames.
   /// A renderer therefore does not represent a promise that images have loaded.
-  AnyDecorationRenderer resolveRenderer(
+  DecorationRenderer resolveRenderer(
     ImageConfiguration configuration, {
     VoidCallback? onChanged,
   }) =>
-      AnyDecorationRenderer._(this, configuration, onChanged);
+      DecorationRenderer._(this, configuration, onChanged);
 
   @override
   Path getClipPath(Rect rect, TextDirection textDirection) {
@@ -458,7 +459,7 @@ abstract class AnyDecoration extends Decoration {
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
 
-    return other is AnyDecoration &&
+    return other is Decoration &&
         other.runtimeType == runtimeType &&
         other.shadowBase == shadowBase &&
         other.clipBase == clipBase &&
@@ -484,14 +485,14 @@ abstract class AnyDecoration extends Decoration {
       );
 }
 
-class _AnyDecorationPainter extends BoxPainter {
-  _AnyDecorationPainter(this.decoration, super.onChanged);
+class _DecorationPainter extends BoxPainter {
+  _DecorationPainter(this.decoration, super.onChanged);
 
-  final AnyDecoration decoration;
+  final Decoration decoration;
   final Map<DecorationImage, DecorationImagePainter> _imagePainters =
       <DecorationImage, DecorationImagePainter>{};
 
-  DecorationImagePainter? painterOf(AnyFill fill) {
+  DecorationImagePainter? painterOf(Fill fill) {
     if (fill.image == null) return null;
     return _imagePainters.putIfAbsent(
       fill.image!,
@@ -504,8 +505,8 @@ class _AnyDecorationPainter extends BoxPainter {
     final size = configuration.size;
     if (size == null || size.isEmpty) return;
 
-    final innerShadows = <AnyShadow>[];
-    final otherShadows = <AnyShadow>[];
+    final innerShadows = <Shadow>[];
+    final otherShadows = <Shadow>[];
     for (final shadow in decoration.shadows) {
       if (!shadow.hasFill) continue;
       if (shadow.style == BlurStyle.inner) {
@@ -586,7 +587,7 @@ class _AnyDecorationPainter extends BoxPainter {
           final fill = region.$1, path = region.$2, bounds = path.getBounds();
           if (bounds.isEmpty) continue;
           if (!diagnostics.legacyPainter &&
-              fill.runtimeType == AnySide &&
+              fill.runtimeType == Side &&
               fill.image == null) {
             // A built-in base fill is one draw: accumulate its premultiplied
             // coverage directly. Images/custom fills retain grouped rendering.
@@ -626,7 +627,7 @@ class _AnyDecorationPainter extends BoxPainter {
 
   void _paintRegion(
     Canvas canvas,
-    AnyFill fill,
+    Fill fill,
     Path path,
     ImageConfiguration configuration, [
     Path? reference,

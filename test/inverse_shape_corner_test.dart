@@ -4,21 +4,21 @@ import 'package:any_borders/any_borders.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'corner_matrix_test.dart' show frame;
 
-AnyContour scoop(
+Contour scoop(
   double width,
   double align, {
-  AnyCorner corner = const InverseRoundedCorner(radius: 20),
+  Corner corner = const InverseRoundedCorner(radius: 20),
   double? nextWidth,
   Size size = const Size(200, 120),
 }) =>
-    AnyBoxDecoration(
+    BoxDecoration(
             enableCache: false,
-            border: AnyBoxBorder(
+            border: BoxBorder(
                 corners: corner,
-                sides: AnySide(width: width, align: align),
+                sides: Side(width: width, align: align),
                 top: nextWidth == null
                     ? null
-                    : AnySide(width: nextWidth, align: align)))
+                    : Side(width: nextWidth, align: align)))
         .buildContour(size, TextDirection.ltr);
 
 void near(Offset a, Offset b, [double tolerance = 0.001]) {
@@ -34,7 +34,7 @@ Offset ellipseNormal(double p, double n, double angle) {
   return g / g.distance;
 }
 
-double distanceToCorner(AnyResolvedCorner corner, Offset point) {
+double distanceToCorner(ResolvedCorner corner, Offset point) {
   var best = double.infinity;
   // Independent closest-point search over the actual cubic segments.
   for (final segment in corner.segments) {
@@ -99,13 +99,13 @@ void main() {
   });
   test('stacked scoops have the requested radial spacing throughout the arc',
       () {
-    final layers = const AnyBoxDecoration.multi(borders: [
-      AnyBoxBorder(
+    final layers = const BoxDecoration.multi(borders: [
+      BoxBorder(
           corners: InverseRoundedCorner(radius: 20),
-          sides: AnySide(width: 8, align: 1)),
-      AnyBoxBorder(
+          sides: Side(width: 8, align: 1)),
+      BoxBorder(
           corners: InverseRoundedCorner(radius: 20),
-          sides: AnySide(width: 3, align: 1)),
+          sides: Side(width: 3, align: 1)),
     ]).buildContours(const Size(200, 120), TextDirection.ltr);
     final outer = layers[0].outerCorners.first,
         middle = layers[1].outerCorners.first;
@@ -147,8 +147,8 @@ void main() {
       () {
     for (final hasOuter in [false, true]) {
       for (final hasInner in [false, true]) {
-        final c = AnyBoxDecoration(
-                border: AnyBoxBorder(
+        final c = BoxDecoration(
+                border: BoxBorder(
                     corners: const InverseRoundedCorner(radius: 20),
                     outerCorners: hasOuter
                         ? const InverseRoundedCorner(radius: 30)
@@ -156,7 +156,7 @@ void main() {
                     innerCorners: hasInner
                         ? const InverseRoundedCorner(radius: 10)
                         : null,
-                    sides: const AnySide(width: 8, align: 0)))
+                    sides: const Side(width: 8, align: 0)))
             .buildContour(const Size(200, 120), TextDirection.ltr);
         near(c.shapeCorners.first.center!, Offset.zero);
         near(c.outerCorners.first.center!,
@@ -172,13 +172,13 @@ void main() {
     }
   });
   test('shrinking scoop arc disappears continuously through radius zero', () {
-    AnyResolvedCorner? previous;
+    ResolvedCorner? previous;
     for (final width in [19.99, 19.999, 20.0, 20.001, 20.01, 25.0, 40.0]) {
       final c = scoop(width, 1), outer = c.outerCorners.first;
       expect(outer.circleRadius, math.max(0, 20 - width));
       near(outer.center!, Offset.zero);
       if (width >= 20) expect(outer.segments.every((s) => s.isLine), isTrue);
-      expect(c.pathFor(AnyShapeBase.outerBorder).getBounds().isFinite, isTrue);
+      expect(c.pathFor(ShapeBase.outerBorder).getBounds().isFinite, isTrue);
       if (previous != null && width <= 20.01) {
         expect((outer.pointAt(0.5) - previous.pointAt(0.5)).distance,
             lessThan(0.02));
@@ -191,9 +191,8 @@ void main() {
       final c = scoop(width, 1,
           corner: const InverseRoundedCorner.elliptical(p: 30, n: 10));
       near(c.outerCorners.first.center!, Offset.zero);
-      expect(c.pathFor(AnyShapeBase.outerBorder).getBounds().isFinite, isTrue);
-      expect(
-          c.pathFor(AnyShapeBase.outerBorder).contains(const Offset(100, 60)),
+      expect(c.pathFor(ShapeBase.outerBorder).getBounds().isFinite, isTrue);
+      expect(c.pathFor(ShapeBase.outerBorder).contains(const Offset(100, 60)),
           isTrue);
     }
   });

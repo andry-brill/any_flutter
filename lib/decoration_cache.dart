@@ -1,22 +1,22 @@
 import 'dart:collection';
 import 'dart:ui';
 
-import 'any_contour.dart';
+import 'contour.dart';
 
-typedef AnyDecorationCacheKey = (AnyDecoration, Size, TextDirection?);
+typedef DecorationCacheKey = (Decoration, Size, TextDirection?);
 
 /// Small shared cache for contours.
-class AnyDecorationCache {
+class DecorationCache {
   static int limit = 1000;
 
-  static final LinkedHashMap<AnyDecorationCacheKey, List<AnyContour>>
-      _contours = LinkedHashMap<AnyDecorationCacheKey, List<AnyContour>>();
+  static final LinkedHashMap<DecorationCacheKey, List<Contour>> _contours =
+      LinkedHashMap<DecorationCacheKey, List<Contour>>();
 
   // The last successful lookup already occupies the most recent LRU slot.
   // Identical decorations can repaint without repeatedly hashing every side.
-  static AnyDecorationCacheKey? _recent;
-  static List<AnyContour>? _value;
-  static List<AnyContour>? get(AnyDecorationCacheKey key) {
+  static DecorationCacheKey? _recent;
+  static List<Contour>? _value;
+  static List<Contour>? get(DecorationCacheKey key) {
     final recent = _recent;
     if (recent != null &&
         identical(recent.$1, key.$1) &&
@@ -34,11 +34,11 @@ class AnyDecorationCache {
     return contour;
   }
 
-  static void put(AnyDecorationCacheKey key, List<AnyContour> contours) {
+  static void put(DecorationCacheKey key, List<Contour> contours) {
     _recent = null;
     _value = null;
     _contours.remove(key);
-    _contours[key] = List<AnyContour>.unmodifiable(contours);
+    _contours[key] = List<Contour>.unmodifiable(contours);
 
     while (_contours.length > limit) {
       _contours.remove(_contours.keys.first);

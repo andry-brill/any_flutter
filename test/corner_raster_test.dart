@@ -1,6 +1,6 @@
 import 'dart:ui' as ui;
 import 'package:any_borders/any_borders.dart';
-import 'package:flutter/painting.dart';
+import 'package:flutter/painting.dart' hide BoxBorder, BoxDecoration;
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -13,23 +13,20 @@ void main() {
         const BevelCorner.elliptical(p: 30, n: 20),
         const InverseRoundedCorner(radius: 20)
       ]) {
-        final decoration = AnyBoxDecoration(
-            border: AnyBoxBorder(
+        final decoration = BoxDecoration(
+            border: BoxBorder(
                 corners: corner,
-                top: const AnySide(
-                    width: 12, align: 0, color: Color(0x80ff0000)),
-                right: const AnySide(
-                    width: 12, align: 0, color: Color(0x8000ff00)),
-                bottom: const AnySide(
-                    width: 12, align: 0, color: Color(0x800000ff)),
-                left: const AnySide(
-                    width: 12, align: 0, color: Color(0x80ffff00))));
+                top: const Side(width: 12, align: 0, color: Color(0x80ff0000)),
+                right:
+                    const Side(width: 12, align: 0, color: Color(0x8000ff00)),
+                bottom:
+                    const Side(width: 12, align: 0, color: Color(0x800000ff)),
+                left:
+                    const Side(width: 12, align: 0, color: Color(0x80ffff00))));
         final c =
             decoration.buildContour(const Size(100, 100), TextDirection.ltr);
-        final ring = Path.combine(
-            PathOperation.difference,
-            c.pathFor(AnyShapeBase.outerBorder),
-            c.pathFor(AnyShapeBase.innerBorder));
+        final ring = Path.combine(PathOperation.difference,
+            c.pathFor(ShapeBase.outerBorder), c.pathFor(ShapeBase.innerBorder));
         final recorder = ui.PictureRecorder(),
             canvas = Canvas(recorder)
               ..scale(dpr.toDouble())

@@ -10,7 +10,7 @@ import '../example/lib/custom_corner.dart';
 class _ConservativeNotch extends NotchCorner {
   const _ConservativeNotch({super.p, super.n, super.bend});
   @override
-  AnyCornerGeometry get geometry => const _ConservativeGeometry();
+  CornerGeometry get geometry => const _ConservativeGeometry();
   @override
   _ConservativeNotch copyWith({double? p, double? n, double? bend}) =>
       _ConservativeNotch(
@@ -20,9 +20,8 @@ class _ConservativeNotch extends NotchCorner {
 class _ConservativeGeometry extends NotchCornerGeometry {
   const _ConservativeGeometry();
   @override
-  AnyCornerTraits traitsFor(
-          AnyCorner source, AnyCorner? parameters, double? radius) =>
-      AnyCornerTraits.none;
+  CornerTraits traitsFor(Corner source, Corner? parameters, double? radius) =>
+      CornerTraits.none;
 }
 
 class _ObservedCorner extends RoundedCorner {
@@ -30,7 +29,7 @@ class _ObservedCorner extends RoundedCorner {
   _ObservedCorner(this.classifications, {super.p = 20, super.n = 20})
       : super.elliptical();
   @override
-  AnyCornerGeometry get geometry => const _ObservedGeometry();
+  CornerGeometry get geometry => const _ObservedGeometry();
   @override
   _ObservedCorner copyWith(
           {double? p, double? n, CornerConverter? converter}) =>
@@ -40,27 +39,26 @@ class _ObservedCorner extends RoundedCorner {
 class _ObservedGeometry extends RoundedCornerGeometry {
   const _ObservedGeometry();
   @override
-  AnyCornerTraits traitsFor(
-      AnyCorner source, AnyCorner? parameters, double? radius) {
+  CornerTraits traitsFor(Corner source, Corner? parameters, double? radius) {
     (source as _ObservedCorner).classifications.add(1);
-    return AnyCornerTraits.none;
+    return CornerTraits.none;
   }
 }
 
-AnyContour mixedContour(AnyCorner custom) => AnyBoxDecoration(
+Contour mixedContour(Corner custom) => BoxDecoration(
     enableCache: false,
-    border: AnyBoxBorder(
+    border: BoxBorder(
       topLeft: custom,
       topRight: const RoundedCorner(radius: 18),
       bottomRight: const BevelCorner(radius: 16),
       bottomLeft: const InverseRoundedCorner(radius: 12),
-      sides: const AnySide(width: 3, color: Color(0xff123456)),
-      top: const AnySide(width: 3, color: Color(0xff987654)),
+      sides: const Side(width: 3, color: Color(0xff123456)),
+      top: const Side(width: 3, color: Color(0xff987654)),
     )).buildContour(const Size(180, 120), TextDirection.ltr);
 
 void main() {
   test('a custom reversal receives its descriptor and displaced contacts', () {
-    const frame = AnyCornerFrame(
+    const frame = CornerFrame(
         vertex: Offset.zero,
         previousRay: Offset(0, -1),
         nextRay: Offset(0, -1),
@@ -82,20 +80,20 @@ void main() {
 
   test('local traits are lazy and memoized on the actual result', () {
     final calls = <int>[];
-    final c = AnyBoxDecoration(
+    final c = BoxDecoration(
             enableCache: false,
-            border: AnyBoxBorder(
+            border: BoxBorder(
                 corners: _ObservedCorner(calls),
-                sides: const AnySide(width: 4, align: 0)))
+                sides: const Side(width: 4, align: 0)))
         .buildContour(const Size(180, 120), TextDirection.ltr);
     final prepared = calls.length;
     final outer = c.outerCorners;
     // Deriving an outer curve also constructs an intermediate rounded curve.
     // Neither needs local classification until the caller requests it.
     expect(calls, hasLength(prepared));
-    expect(outer.first.traits, same(AnyCornerTraits.none));
+    expect(outer.first.traits, same(CornerTraits.none));
     expect(calls, hasLength(prepared + 1));
-    expect(outer.first.traits, same(AnyCornerTraits.none));
+    expect(outer.first.traits, same(CornerTraits.none));
     expect(calls, hasLength(prepared + 1));
   });
   test(
@@ -127,7 +125,7 @@ void main() {
                 'lib/${target.substring('package:any_borders/'.length)}')
             : uri.resolve(target);
         expect(next.path, isNot(contains('/corners/')));
-        expect(next.path, isNot(endsWith('/any_contour.dart')));
+        expect(next.path, isNot(endsWith('/contour.dart')));
         expect(next.path, isNot(endsWith('/any_borders.dart')));
         inspect(next);
       }
@@ -147,12 +145,12 @@ void main() {
     expect(c.source, isA<NotchCorner>());
     expect(c.traits.directCandidate, true);
     expect(c.traits.rectangularBand, false);
-    final rebuilt = AnyResolvedCorner(
+    final rebuilt = ResolvedCorner(
         source: c.source,
         frame: c.frame,
         segments: c.segments,
         parameters: c.parameters);
-    expect(rebuilt.traits, same(AnyCornerTraits.none));
+    expect(rebuilt.traits, same(CornerTraits.none));
   });
 
   test(
@@ -189,8 +187,8 @@ void main() {
     expect((a * .5 as NotchCorner).bend, .25);
     expect((a.lerpTo(b, .5)).bend, .375);
     expect(a.copyWith(bend: .4), isNot(a));
-    AnyBoxDecoration decoration(NotchCorner corner) =>
-        AnyBoxDecoration(border: AnyBoxBorder(corners: corner));
+    BoxDecoration decoration(NotchCorner corner) =>
+        BoxDecoration(border: BoxBorder(corners: corner));
     final first =
         decoration(a).buildContour(const Size(100, 80), TextDirection.ltr);
     expect(first.shapeCorners.first.source, isA<NotchCorner>());
@@ -203,7 +201,7 @@ void main() {
         first,
         isNot(same(decoration(b)
             .buildContour(const Size(100, 80), TextDirection.ltr))));
-    final tween = AnyDecorationTween(begin: decoration(a), end: decoration(b));
+    final tween = DecorationTween(begin: decoration(a), end: decoration(b));
     final mid =
         tween.lerp(.5).buildContour(const Size(100, 80), TextDirection.ltr);
     expect((mid.shapeCorners.first.source as NotchCorner).bend, .375);

@@ -2,6 +2,12 @@ part of 'core.dart';
 
 const _minChord = 1e-12;
 
+// Only geometric failures may switch a tween to an endpoint. Invalid
+// arguments, provider errors and unsupported features must still surface.
+class _UnfitCurve extends ArgumentError {
+  _UnfitCurve(super.message);
+}
+
 bool _coincident(Offset a, Offset b) {
   final dx = a.dx - b.dx;
   if (dx.abs() > _minChord) return false;
@@ -9,13 +15,13 @@ bool _coincident(Offset a, Offset b) {
   return dx * dx + dy * dy <= _minChord * _minChord;
 }
 
-/// Geometry from an [AnyPoint] to the next active point. Directions use the
+/// Geometry from a [Point] to the next active point. Directions use the
 /// contour's coordinates, or the local edge axes in a box profile.
-sealed class AnySegment {
-  const AnySegment();
+sealed class Segment {
+  const Segment();
 
   /// Resolve a side independently of its corner trims and paint.
-  AnySegmentChain resolve(Offset start, Offset end) {
+  SegmentChain resolve(Offset start, Offset end) {
     final chord = end - start;
     if (!chord.distance.isFinite || chord.distance <= _minChord) {
       throw ArgumentError('A segment needs distinct finite endpoints.');
@@ -23,17 +29,17 @@ sealed class AnySegment {
     return _build(start, end);
   }
 
-  AnySegmentChain _build(Offset a, Offset b);
+  SegmentChain _build(Offset a, Offset b);
   (double, double) _headings(Offset chord);
 
-  static AnySegment _lerp(AnySegment a, AnySegment b, Offset from, Offset to,
-      Offset live, double t) {
+  static Segment _lerp(
+      Segment a, Segment b, Offset from, Offset to, Offset live, double t) {
     if (t <= 0 || a == b) return a;
     if (t >= 1) return b;
-    if (a is! AnyBiarc && b is! AnyBiarc) {
-      final angle = lerpDouble(
-          a is AnyArc ? a.sweep : 0.0, b is AnyArc ? b.sweep : 0.0, t)!;
-      return angle == 0 ? const AnyLine() : AnyArc.sweep(angle);
+    if (a is! Biarc && b is! Biarc) {
+      final angle =
+          lerpDouble(a is Arc ? a.sweep : 0.0, b is Arc ? b.sweep : 0.0, t)!;
+      return angle == 0 ? const Line() : Arc.sweep(angle);
     }
     // A collapsed chord has no heading. Use the direction in which the
     // edge opens so a biarc keeps its authored tangents as it grows.
@@ -41,37 +47,37 @@ sealed class AnySegment {
     if (to.distanceSquared <= _minChord * _minChord) to = from;
     if (live.distanceSquared <= _minChord * _minChord) live = from;
     final x = a._headings(from), y = b._headings(to);
-    Offset direction(double start, double end) {
-      final delta = math.atan2(math.sin(end - start), math.cos(end - start));
-      return Offset.fromDirection(live.direction + start + delta * t);
-    }
+    // Headings are signed angles relative to the chord. Keep them on this
+    // branch: wrapping at ±pi can turn a forward bend back through its join.
+    final heading = live.direction;
+    Offset direction(double start, double end) =>
+        Offset.fromDirection(heading + lerpDouble(start, end, t)!);
 
-    return AnyBiarc(
+    return Biarc(
         startTangent: direction(x.$1, y.$1), endTangent: direction(x.$2, y.$2));
   }
 }
 
-final class AnyLine extends AnySegment {
-  const AnyLine();
+final class Line extends Segment {
+  const Line();
   @override
-  bool operator ==(Object other) => other is AnyLine;
+  bool operator ==(Object other) => other is Line;
   @override
   int get hashCode => runtimeType.hashCode;
   @override
-  AnySegmentChain _build(Offset a, Offset b) =>
-      AnySegmentChain._([_Span.line(a, b)]);
+  SegmentChain _build(Offset a, Offset b) => SegmentChain._([_Span.line(a, b)]);
   @override
   (double, double) _headings(Offset chord) => (0, 0);
 }
 
 /// Signed sweep in radians, positive clockwise in Flutter screen coordinates.
 /// [bulge] is tan(sweep/4). Use two half circles for a full circle.
-final class AnyArc extends AnySegment {
+final class Arc extends Segment {
   final double? _bulge, _sweep;
-  const AnyArc({required double bulge})
+  const Arc({required double bulge})
       : _bulge = bulge,
         _sweep = null;
-  const AnyArc.sweep(double radians)
+  const Arc.sweep(double radians)
       : _sweep = radians,
         _bulge = null;
   double get sweep => _sweep ?? 4 * math.atan(_bulge!);
@@ -79,31 +85,35 @@ final class AnyArc extends AnySegment {
   @override
   (double, double) _headings(Offset chord) => (-sweep / 2, sweep / 2);
   @override
-  AnySegmentChain _build(Offset a, Offset b) {
+  SegmentChain _build(Offset a, Offset b) {
     final w = sweep;
     if (!w.isFinite || w.abs() >= 2 * math.pi) {
       throw ArgumentError(
           'Arc sweep must be finite and less than a full turn.');
     }
-    return AnySegmentChain._(_Span.arc(a, b, w).shortArcs);
+    return SegmentChain._(_Span.arc(a, b, w).shortArcs);
   }
 
   @override
-  bool operator ==(Object other) => other is AnyArc && other.sweep == sweep;
+  bool operator ==(Object other) => other is Arc && other.sweep == sweep;
   @override
   int get hashCode => sweep.hashCode;
 }
 
 /// Balanced, tangent-continuous pair of circular arcs. Tangents point in
 /// traversal order. Their magnitudes do not control the shape.
-final class AnyBiarc extends AnySegment {
+///
+/// Provide finite, nonzero tangents. The two arcs must join smoothly with
+/// at most a half turn each. [resolve] throws [ArgumentError] if no such
+/// balanced pair exists.
+final class Biarc extends Segment {
   final Offset startTangent, endTangent;
-  const AnyBiarc({required this.startTangent, required this.endTangent});
+  const Biarc({required this.startTangent, required this.endTangent});
   @override
   (double, double) _headings(Offset chord) =>
       (geometryAngle(chord, startTangent), geometryAngle(chord, endTangent));
   @override
-  AnySegmentChain _build(Offset a, Offset b) {
+  SegmentChain _build(Offset a, Offset b) {
     for (final tangent in [startTangent, endTangent]) {
       if (!tangent.distance.isFinite || tangent.distance == 0) {
         throw ArgumentError('Biarc tangents must be finite and nonzero.');
@@ -122,7 +132,7 @@ final class AnyBiarc extends AnySegment {
       joint = (a + b) / 2;
     } else {
       if (aa < 1e-24 && bb < 0) {
-        throw ArgumentError('The two tangents face away from the chord.');
+        throw _UnfitCurve('The two tangents face away from the chord.');
       }
       final d = bb >= 0 ? l / (root + bb) : l * (root - bb) / aa;
       joint = a + (z + inv * d) / 2;
@@ -134,22 +144,22 @@ final class AnyBiarc extends AnySegment {
         !joint.distance.isFinite ||
         w1.abs() > math.pi + 1e-8 ||
         w2.abs() > math.pi + 1e-8) {
-      throw ArgumentError(
+      throw _UnfitCurve(
           'A simple balanced biarc cannot satisfy these directions.');
     }
     final left = _Span.arc(a, joint, w1), right = _Span.arc(joint, b, w2);
     if ((left.tangent(1) - right.tangent(0)).distance > 1e-7) {
-      throw ArgumentError('The biarc would reverse at its internal joint.');
+      throw _UnfitCurve('The biarc would reverse at its internal joint.');
     }
     if ((left.k - right.k).abs() * l < 1e-12 && (w1 + w2).abs() <= math.pi) {
-      return AnySegmentChain._([_Span.arc(a, b, w1 + w2)]);
+      return SegmentChain._([_Span.arc(a, b, w1 + w2)]);
     }
-    return AnySegmentChain._([left, right]);
+    return SegmentChain._([left, right]);
   }
 
   @override
   bool operator ==(Object other) =>
-      other is AnyBiarc &&
+      other is Biarc &&
       other.startTangent == startTangent &&
       other.endTangent == endTangent;
   @override
@@ -258,16 +268,16 @@ class _Span {
   }
 
   // Only the legacy cubic topology and folded-strip fallback need this view.
-  List<AnyCornerSegment> get canonical => k == 0
-      ? [AnyCornerSegment.line(a, b)]
+  List<CornerSegment> get canonical => k == 0
+      ? [CornerSegment.line(a, b)]
       : _directArc(
-          AnyCornerCurve(at, (u) => tangent(u) * length), sweep, radius, 0.001);
+          CornerCurve(at, (u) => tangent(u) * length), sweep, radius, 0.001);
 }
 
 /// Read-only view of one line or circular arc in a segment chain.
 /// Fractions run from 0 to 1 along the piece. Offset pieces share the
 /// original fraction, including when the two lengths differ.
-extension type const AnySegmentPiece._(_Span _span) {
+extension type const SegmentPiece._(_Span _span) {
   double get length => _span.length;
   double get curvature => _span.k;
   Offset pointAt(double fraction) => _span.at(fraction);
@@ -284,24 +294,24 @@ extension type const AnySegmentPiece._(_Span _span) {
   }
 
   /// Null if the offset reaches or crosses the arc center.
-  AnySegmentPiece? offset(double distance) {
+  SegmentPiece? offset(double distance) {
     if (!distance.isFinite) throw ArgumentError.value(distance, 'distance');
     return 1 - curvature * distance <= 1e-12
         ? null
-        : AnySegmentPiece._(_span.offset(distance));
+        : SegmentPiece._(_span.offset(distance));
   }
 
   /// Intersections of the two infinite supports. Use [fractionAt] on each
   /// piece to select just the contacts within both finite intervals.
-  List<Offset> supportIntersections(AnySegmentPiece other) =>
+  List<Offset> supportIntersections(SegmentPiece other) =>
       _meet(_span, other._span);
 }
 
 /// Immutable physical-distance view of one logical side.
-class AnySegmentChain {
+class SegmentChain {
   final List<_Span> _parts;
   final List<double> _starts;
-  AnySegmentChain._(this._parts) : _starts = _prefix(_parts);
+  SegmentChain._(this._parts) : _starts = _prefix(_parts);
   static List<double> _prefix(List<_Span> parts) {
     final offsets = <double>[0];
     for (final p in parts) {
@@ -311,7 +321,7 @@ class AnySegmentChain {
   }
 
   int get pieceCount => _parts.length;
-  AnySegmentPiece pieceAt(int index) => AnySegmentPiece._(_parts[index]);
+  SegmentPiece pieceAt(int index) => SegmentPiece._(_parts[index]);
 
   /// Distance to the start of the piece. At [pieceCount] returns [length].
   double pieceStart(int index) => _starts[index];
@@ -378,10 +388,10 @@ class AnySegmentChain {
   Offset pointAtDistance(double s) => _point(s.clamp(0.0, length));
   Offset tangentAtDistance(double s) => _tangent(s.clamp(0.0, length));
   Offset normalAtDistance(double s) => geometryLeft(tangentAtDistance(s));
-  AnySegmentChain range(double from, double to) =>
+  SegmentChain range(double from, double to) =>
       _slice(from.clamp(0.0, length), to.clamp(0.0, length));
-  AnySegmentChain reversed() => _slice(length, 0);
-  AnySegmentChain _slice(double from, double to) {
+  SegmentChain reversed() => _slice(length, 0);
+  SegmentChain _slice(double from, double to) {
     if (from == 0 && to == length) return this;
     final low = math.min(from, to), high = math.max(from, to);
     final i = _index(low), j = _index(high);
@@ -390,21 +400,21 @@ class AnySegmentChain {
       final u = m == i ? _u(m, low) : 0.0, v = m == j ? _u(m, high) : 1.0;
       if (v != u || i == j) result.add(_parts[m].slice(u, v));
     }
-    return AnySegmentChain._(
+    return SegmentChain._(
         from <= to ? result : [for (final p in result.reversed) p.slice(1, 0)]);
   }
 
   /// Signed distance along (-tangent.dy, tangent.dx). Returns null if a
   /// piece reaches or passes its center of curvature.
   /// The contour engine resolves those folds using swept areas.
-  AnySegmentChain? offset(double distance) {
+  SegmentChain? offset(double distance) {
     if (!distance.isFinite) throw ArgumentError.value(distance, 'distance');
     if (_parts.any((p) => 1 - p.k * distance <= 1e-12)) return null;
     return _offset(distance);
   }
 
-  AnySegmentChain _offset(double d) =>
-      d == 0 ? this : AnySegmentChain._([for (final p in _parts) p.offset(d)]);
+  SegmentChain _offset(double d) =>
+      d == 0 ? this : SegmentChain._([for (final p in _parts) p.offset(d)]);
   void appendTo(Path path, {bool moveTo = false, bool reverse = false}) {
     if (moveTo) {
       final p = reverse ? end : start;
@@ -421,7 +431,7 @@ class AnySegmentChain {
     }
   }
 
-  late final List<AnyCornerSegment> _canonical = [
+  late final List<CornerSegment> _canonical = [
     for (final p in _parts) ...p.canonical
   ];
 }
@@ -456,7 +466,7 @@ bool _nativeCross(List<_Span> spans) {
 }
 
 bool _inside(double t) => t >= -1e-8 && t <= 1 + 1e-8;
-double? _hitSupport(AnySegmentChain side, bool previous, _Span support) {
+double? _hitSupport(SegmentChain side, bool previous, _Span support) {
   double? best;
   for (var i = 0; i < side.pieceCount; i++) {
     final part = side._parts[i];

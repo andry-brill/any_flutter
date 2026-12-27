@@ -4,20 +4,20 @@ import 'package:any_borders/any_borders.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const dark = Color(0xff2e685f), light = Color(0xff85aea8);
-AnyBoxDecoration authoredBox(AnyCorner shape) => AnyBoxDecoration(
+BoxDecoration authoredBox(Corner shape) => BoxDecoration(
     enableCache: false,
-    border: AnyBoxBorder(
+    border: BoxBorder(
         corners: shape,
         outerCorners: const RoundedCorner(radius: 50),
         innerTopLeft: const RoundedCorner.elliptical(p: 20, n: 30),
         innerTopRight: const RoundedCorner.elliptical(p: 30, n: 20),
         innerBottomRight: const RoundedCorner.elliptical(p: 20, n: 30),
         innerBottomLeft: const RoundedCorner.elliptical(p: 30, n: 20),
-        vertical: const AnySide(width: 30, align: -1, color: dark),
-        horizontal: const AnySide(width: 20, align: 1, color: light)));
-AnyContour build(AnyDecoration d) =>
+        vertical: const Side(width: 30, align: -1, color: dark),
+        horizontal: const Side(width: 20, align: 1, color: light)));
+Contour build(Decoration d) =>
     d.buildContour(const Size(200, 100), TextDirection.ltr);
-Path darkRegion(AnyContour c) => c
+Path darkRegion(Contour c) => c
     .regions(backgroundMerge: false)
     .regions
     .singleWhere((r) => r.$1.color == dark)
@@ -26,12 +26,12 @@ void main() {
   test(
       'a zero-width neighbor leaves the entire authored corner to the painted side',
       () {
-    final c = build(const AnyBoxDecoration(
-        border: AnyBoxBorder(
+    final c = build(const BoxDecoration(
+        border: BoxBorder(
             corners: InverseRoundedCorner(radius: 5),
             outerCorners: RoundedCorner(radius: 20),
             innerCorners: RoundedCorner(radius: 10),
-            left: AnySide(width: 20, align: -1, color: dark))));
+            left: Side(width: 20, align: -1, color: dark))));
     final region = darkRegion(c);
     for (final t in [0.25, 0.5, 0.75, 0.9]) {
       final angle = math.pi + t * math.pi / 2,
@@ -47,11 +47,11 @@ void main() {
     final original = build(d),
         points =
             d.points(Offset.zero & const Size(200, 100), TextDirection.ltr);
-    final reversed = AnyContour(
+    final reversed = Contour(
         points: List.generate(points.length, (i) {
           final old = points.length - 1 - i, p = points[old];
-          AnyCorner swap(AnyCorner c) => c.copyWith(p: c.n, n: c.p);
-          return AnyPoint(
+          Corner swap(Corner c) => c.copyWith(p: c.n, n: c.p);
+          return Point(
               point: p.point,
               shape: swap(p.shape),
               outer: swap(p.outer!),
@@ -59,9 +59,9 @@ void main() {
               side: points[(old - 1) % points.length].side);
         }),
         background: null,
-        backgroundBase: AnyShapeBase.shapeBorder,
-        clipBase: AnyShapeBase.shapeBorder,
-        shadowBase: AnyShapeBase.shapeBorder);
+        backgroundBase: ShapeBase.shapeBorder,
+        clipBase: ShapeBase.shapeBorder,
+        shadowBase: ShapeBase.shapeBorder);
     final a = darkRegion(original), b = darkRegion(reversed);
     for (var x = -20.31; x < 220; x += 3) {
       for (var y = -25.73; y < 125; y += 3) {
@@ -109,20 +109,20 @@ void main() {
       Offset(100, 100),
       Offset(0, 100)
     ];
-    final c = AnyContour(
+    final c = Contour(
         points: [
           for (var i = 0; i < points.length; i++)
-            AnyPoint(
+            Point(
                 point: points[i],
                 shape: const BevelCorner(radius: 20),
                 outer: const BevelCorner(radius: 20),
                 inner: const BevelCorner(radius: 8),
-                side: AnySide(width: 20, align: i == 3 ? -1 : 1, color: dark))
+                side: Side(width: 20, align: i == 3 ? -1 : 1, color: dark))
         ],
         background: null,
-        backgroundBase: AnyShapeBase.shapeBorder,
-        clipBase: AnyShapeBase.shapeBorder,
-        shadowBase: AnyShapeBase.shapeBorder);
+        backgroundBase: ShapeBase.shapeBorder,
+        clipBase: ShapeBase.shapeBorder,
+        shadowBase: ShapeBase.shapeBorder);
     expect(c.outerCorners[3].start, const Offset(100, 110));
     expect(c.outerCorners[3].end, const Offset(100, 110));
     expect(c.innerCorners[3].start, const Offset(100, 90));

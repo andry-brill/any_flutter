@@ -1,7 +1,7 @@
 import 'dart:ui' as ui;
 
 import 'package:any_borders/any_borders.dart';
-import 'package:flutter/painting.dart';
+import 'package:flutter/painting.dart' hide Border, Decoration;
 
 import 'custom_effects.dart';
 
@@ -9,25 +9,25 @@ const _red = Color(0xffcc2244);
 const _blue = Color(0xff2255bb);
 const _green = Color(0xff119944);
 
-class _Split extends AnyDecoration {
-  final AnySideEnd before, after;
+class _Split extends Decoration {
+  final SideEnd before, after;
   final bool dashed;
   const _Split(this.before, this.after, this.dashed)
       : super(enableCache: false);
 
   @override
-  List<AnyPoint> buildPoints(Rect bounds, TextDirection? direction,
-      AnyBorder border, List<double> sideOffsets) {
+  List<Point> buildPoints(Rect bounds, TextDirection? direction, Border border,
+      List<double> sideOffsets) {
     final dash = dashed
-        ? const AnyDash(pattern: [72, 12], resizing: {}, cap: AnyDashCap.round)
+        ? const Dash(pattern: [72, 12], resizing: {}, cap: DashCap.round)
         : null;
-    final side = AnySide(width: 12, align: 0, dash: dash, color: _red);
+    final side = Side(width: 12, align: 0, dash: dash, color: _red);
     return [
       point(bounds.topLeft, border: border, side: side.copyWith(end: before)),
       point(bounds.topCenter,
           border: border,
           side: side.copyWith(start: after, color: _blue),
-          marker: const CircleMarker(3, fill: AnySide(color: _green))),
+          marker: const CircleMarker(3, fill: Side(color: _green))),
       point(bounds.topRight, border: border, side: side),
       point(bounds.bottomRight, border: border, side: side),
       point(bounds.bottomLeft, border: border, side: side),
@@ -49,7 +49,7 @@ class _Split extends AnyDecoration {
 Future<int> checkSideEnds() async {
   int checks = 0;
   for (final cap in ['straight', 'slanted', 'round', 'zigzag', 'wave']) {
-    AnySideEnd end(double trim) => switch (cap) {
+    SideEnd end(double trim) => switch (cap) {
           'straight' => StraightSideEnd(trim: trim),
           'slanted' => SlantedSideEnd(trim: trim, depth: 4),
           'round' => RoundedSideEnd(trim: trim),

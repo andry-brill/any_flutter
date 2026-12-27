@@ -1,13 +1,13 @@
 import 'dart:math' as math;
-import 'dart:ui';
+import 'dart:ui' as ui;
 
 import 'package:flutter/painting.dart';
 import 'package:vector_math/vector_math_64.dart';
 
-import 'any_fill.dart';
+import 'fill.dart';
 import 'src/utils.dart';
 
-class AnyShadow with MAnyFill {
+class Shadow with MFill {
   @override
   final Color? color;
   @override
@@ -31,7 +31,7 @@ class AnyShadow with MAnyFill {
   /// - true:  clip/cutout moves together with the shadow
   final bool offsetClip;
 
-  const AnyShadow({
+  const Shadow({
     this.color,
     this.gradient,
     this.image,
@@ -44,13 +44,13 @@ class AnyShadow with MAnyFill {
     this.offsetClip = false,
   });
 
-  double get blurSigma => Shadow.convertRadiusToSigma(blurRadius);
+  double get blurSigma => ui.Shadow.convertRadiusToSigma(blurRadius);
 
   @override
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
 
-    return other is AnyShadow &&
+    return other is Shadow &&
         other.color == color &&
         other.gradient == gradient &&
         other.image == image &&
@@ -65,24 +65,24 @@ class AnyShadow with MAnyFill {
 
   @override
   int get hashCode => Object.hash(
-    color,
-    gradient,
-    image,
-    blendMode,
-    blurRadius,
-    offset,
-    spreadRadius,
-    style,
-    isAntiAlias,
-    offsetClip,
-  );
+        color,
+        gradient,
+        image,
+        blendMode,
+        blurRadius,
+        offset,
+        spreadRadius,
+        style,
+        isAntiAlias,
+        offsetClip,
+      );
 
   void paint(
-      Canvas canvas,
-      Path path,
-      ImageConfiguration configuration,
-      DecorationImagePainter? Function(AnyFill) painterOf,
-      ) {
+    Canvas canvas,
+    Path path,
+    ImageConfiguration configuration,
+    DecorationImagePainter? Function(Fill) painterOf,
+  ) {
     final geometry = _LazyShadowGeometry(
       path: path,
       blurRadius: blurRadius,
@@ -106,7 +106,6 @@ class AnyShadow with MAnyFill {
       geometry: geometry,
       configuration: configuration,
     );
-
   }
 
   void _paintBaseShadow({
@@ -207,7 +206,7 @@ class AnyShadow with MAnyFill {
 
     final blurPaint = Paint()..isAntiAlias = isAntiAlias;
     if (blurSigma > 0.0) {
-      blurPaint.imageFilter = ImageFilter.blur(
+      blurPaint.imageFilter = ui.ImageFilter.blur(
         sigmaX: blurSigma,
         sigmaY: blurSigma,
         tileMode: TileMode.decal,
@@ -270,7 +269,6 @@ class AnyShadow with MAnyFill {
         break;
 
       case BlurStyle.solid:
-
         void paintSolidOuterImage() {
           _paintImagePath(
             canvas: canvas,
@@ -324,10 +322,10 @@ class AnyShadow with MAnyFill {
   }
 
   Paint? _createConfiguredBasePaint(
-      Path referencePath,
-      ImageConfiguration configuration, {
-        BlurStyle? blurStyle,
-      }) {
+    Path referencePath,
+    ImageConfiguration configuration, {
+    BlurStyle? blurStyle,
+  }) {
     final paint = createBasePaint(referencePath, configuration);
     if (paint == null) return null;
 
@@ -413,28 +411,28 @@ class AnyShadow with MAnyFill {
     );
   }
 
-  static AnyShadow lerp(AnyShadow a, AnyShadow b, double t) {
-    return AnyShadow(
+  static Shadow lerp(Shadow a, Shadow b, double t) {
+    return Shadow(
       color: Color.lerp(a.color, b.color, t),
       gradient: Gradient.lerp(a.gradient, b.gradient, t),
-      image: AnyUtils.pickLerpNullable(a.image, b.image, t),
-      blendMode: AnyUtils.pickLerpNullable(a.blendMode, b.blendMode, t),
-      blurRadius: lerpDouble(a.blurRadius, b.blurRadius, t)!,
+      image: Utils.pickLerpNullable(a.image, b.image, t),
+      blendMode: Utils.pickLerpNullable(a.blendMode, b.blendMode, t),
+      blurRadius: ui.lerpDouble(a.blurRadius, b.blurRadius, t)!,
       offset: Offset.lerp(a.offset, b.offset, t)!,
       spreadRadius: Offset.lerp(a.spreadRadius, b.spreadRadius, t)!,
-      style: AnyUtils.pickLerp(a.style, b.style, t),
-      isAntiAlias: AnyUtils.pickLerp(a.isAntiAlias, b.isAntiAlias, t),
-      offsetClip: AnyUtils.pickLerp(a.offsetClip, b.offsetClip, t),
+      style: Utils.pickLerp(a.style, b.style, t),
+      isAntiAlias: Utils.pickLerp(a.isAntiAlias, b.isAntiAlias, t),
+      offsetClip: Utils.pickLerp(a.offsetClip, b.offsetClip, t),
     );
   }
 
-  static List<AnyShadow> lerpList(
-      List<AnyShadow> a,
-      List<AnyShadow> b,
-      double t,
-      ) {
+  static List<Shadow> lerpList(
+    List<Shadow> a,
+    List<Shadow> b,
+    double t,
+  ) {
     final count = math.max(a.length, b.length);
-    return List<AnyShadow>.generate(count, (index) {
+    return List<Shadow>.generate(count, (index) {
       if (index >= a.length) return b[index];
       if (index >= b.length) return a[index];
       return lerp(a[index], b[index], t);
@@ -443,7 +441,6 @@ class AnyShadow with MAnyFill {
 }
 
 class _LazyShadowGeometry {
-
   final Path path;
   final double blurRadius;
   final Offset spreadRadius;
@@ -470,8 +467,7 @@ class _LazyShadowGeometry {
 
   // Shared clip/cutout base for inner / outer / solid.
   late final Path clipBasePath = offsetClip ? shiftedBasePath : path;
-  late final Rect clipBaseBounds =
-  offsetClip ? shiftedBaseBounds : baseBounds;
+  late final Rect clipBaseBounds = offsetClip ? shiftedBaseBounds : baseBounds;
 
   late final Path outerCutoutPath = clipBasePath;
   late final Rect outerCutoutBounds = clipBaseBounds;
@@ -497,14 +493,14 @@ class _LazyShadowGeometry {
       .getBounds()
       .expandToInclude(innerHolePath.getBounds())
       .inflate(
-    math.max(
-      1.0,
-      blurRadius * 3.0 +
-          offset.distance +
-          math.max(spreadRadius.dx.abs(), spreadRadius.dy.abs()) +
+        math.max(
           1.0,
-    ),
-  );
+          blurRadius * 3.0 +
+              offset.distance +
+              math.max(spreadRadius.dx.abs(), spreadRadius.dy.abs()) +
+              1.0,
+        ),
+      );
 
   late final Path innerInversePath = Path()
     ..fillType = PathFillType.evenOdd
@@ -516,13 +512,13 @@ class _LazyShadowGeometry {
   // - cutout follows offsetClip
   // - fill must fully cover the hole
   late final Path solidCutoutPath = clipBasePath;
-  late final Path solidFillPath =
-  offsetClip ? shiftedBasePath : clipBasePath;
+  late final Path solidFillPath = offsetClip ? shiftedBasePath : clipBasePath;
   late final Rect solidFillBounds =
-  offsetClip ? shiftedBaseBounds : clipBaseBounds;
+      offsetClip ? shiftedBaseBounds : clipBaseBounds;
 
   // Shared image rect for seamless repeating between blurred and sharp parts.
-  late final Rect solidImageBounds = outerSourceBounds.expandToInclude(solidFillBounds);
+  late final Rect solidImageBounds =
+      outerSourceBounds.expandToInclude(solidFillBounds);
 
   Path _shiftIfNeeded(Path source) {
     return offset == Offset.zero ? source : source.shift(offset);
@@ -537,12 +533,12 @@ class _LazyShadowGeometry {
     final width = bounds.width;
     final height = bounds.height;
 
-    if (width <= AnyUtils.epsilon || height <= AnyUtils.epsilon) {
+    if (width <= Utils.epsilon || height <= Utils.epsilon) {
       return path;
     }
 
-    final targetWidth = math.max(AnyUtils.epsilon, width + delta.dx);
-    final targetHeight = math.max(AnyUtils.epsilon, height + delta.dy);
+    final targetWidth = math.max(Utils.epsilon, width + delta.dx);
+    final targetHeight = math.max(Utils.epsilon, height + delta.dy);
 
     final scaleX = targetWidth / width;
     final scaleY = targetHeight / height;

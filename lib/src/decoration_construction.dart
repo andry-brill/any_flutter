@@ -1,4 +1,4 @@
-part of '../any_contour.dart';
+part of '../contour.dart';
 
 // One evaluation owns the raw layout and shares nodes by identity. These caches
 // live only for this construction; prepared geometry remains bounded per tween.
@@ -6,10 +6,10 @@ class _ConstructionContext {
   final Rect bounds;
   final TextDirection? direction;
   final int index;
-  final _recipes = Map<AnyDecoration, _LayerRecipe>.identity();
+  final _recipes = Map<Decoration, _LayerRecipe>.identity();
   _ConstructionContext(this.bounds, this.direction, this.index);
 
-  _LayerRecipe recipe(AnyDecoration decoration) =>
+  _LayerRecipe recipe(Decoration decoration) =>
       _recipes.putIfAbsent(decoration, () => decoration._recipe(this));
 }
 
@@ -29,10 +29,10 @@ class _LayerRecipe {
   final List<double> slots;
   final Rect Function(double, List<double>) _adjust;
   final double? Function(Rect) _ratio;
-  final AnyContourSample Function(Rect, List<double>) _build;
+  final ContourSample Function(Rect, List<double>) _build;
   final _adjusted = <(double, _SlotValues), Rect>{};
   final _ratios = <Rect, double?>{};
-  final _built = <(Rect, _SlotValues), AnyContourSample>{};
+  final _built = <(Rect, _SlotValues), ContourSample>{};
 
   _LayerRecipe(List<double> slots, this._adjust, this._ratio, this._build)
       : slots = List.unmodifiable(slots);
@@ -53,10 +53,10 @@ class _LayerRecipe {
           throw ArgumentError('Effective bounds offsets must be finite.');
         }
         final result = _adjust(offset, values);
-        AnyUtils.validateBounds(result);
+        Utils.validateBounds(result);
         return result;
       });
 
-  AnyContourSample build(Rect bounds, List<double> values) => _built
+  ContourSample build(Rect bounds, List<double> values) => _built
       .putIfAbsent((bounds, _SlotValues(values)), () => _build(bounds, values));
 }

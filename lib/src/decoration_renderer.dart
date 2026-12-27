@@ -1,8 +1,8 @@
-part of '../any_contour.dart';
+part of '../contour.dart';
 
-/// An owned, reusable recording of an [AnyDecoration] at a fixed configuration.
+/// An owned, reusable recording of a [Decoration] at a fixed configuration.
 ///
-/// Obtain one with [AnyDecoration.resolveRenderer], retain it across paints,
+/// Obtain one with [Decoration.resolveRenderer], retain it across paints,
 /// and call [dispose] when finished. Positions are not part of the cache: each
 /// [paint] translates the canvas and replays the same picture. Shadows and
 /// outward borders are preserved outside the configured layout size.
@@ -10,8 +10,8 @@ part of '../any_contour.dart';
 /// This caches drawing commands, not pixels; the engine still rasterizes them.
 /// Image loading and animation invalidate the recording and call [onChanged].
 /// The next paint records the latest content once for all subsequent instances.
-final class AnyDecorationRenderer {
-  AnyDecorationRenderer._(
+final class DecorationRenderer {
+  DecorationRenderer._(
     this.decoration,
     this.configuration,
     this.onChanged,
@@ -37,7 +37,7 @@ final class AnyDecorationRenderer {
     }
   }
 
-  final AnyDecoration decoration;
+  final Decoration decoration;
   final ImageConfiguration configuration;
 
   /// Requests a repaint after an image loads or advances to its next frame.
@@ -64,8 +64,7 @@ final class AnyDecorationRenderer {
       final picture = recorder.endRecording();
       if (_disposed) {
         picture.dispose();
-        throw StateError(
-            'AnyDecorationRenderer was disposed during recording.');
+        throw StateError('DecorationRenderer was disposed during recording.');
       }
       _picture?.dispose();
       _picture = picture;
@@ -83,7 +82,7 @@ final class AnyDecorationRenderer {
   /// their normal painting behavior. Throws after [dispose].
   void paint(Canvas canvas, Offset offset) {
     if (_disposed) {
-      throw StateError('Cannot paint a disposed AnyDecorationRenderer.');
+      throw StateError('Cannot paint a disposed DecorationRenderer.');
     }
     if (_dirty) _record();
     canvas.save();

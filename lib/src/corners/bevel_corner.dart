@@ -6,14 +6,14 @@ import '../geometry/math.dart';
 import 'corner_converter.dart';
 
 /// A straight cut with endpoints p/n units along the previous/next edge rays.
-class BevelCorner extends AnyCorner {
+class BevelCorner extends Corner {
   final CornerConverter converter;
   const BevelCorner({double radius = 0, this.converter = CornerConverter.base})
       : super(p: radius, n: radius);
   const BevelCorner.elliptical(
       {super.p = 0, super.n = 0, this.converter = CornerConverter.base});
   @override
-  AnyCornerGeometry get geometry => const BevelCornerGeometry();
+  CornerGeometry get geometry => const BevelCornerGeometry();
 
   @override
   BevelCorner copyWith({double? p, double? n, CornerConverter? converter}) =>
@@ -25,7 +25,7 @@ class BevelCorner extends AnyCorner {
   BevelCorner lerpTo(covariant BevelCorner other, double t) => copyWith(
       p: lerpDouble(p, other.p, t),
       n: lerpDouble(n, other.n, t),
-      converter: AnyUtils.pickLerp(converter, other.converter, t));
+      converter: Utils.pickLerp(converter, other.converter, t));
   @override
   bool operator ==(Object other) =>
       other is BevelCorner &&
@@ -37,10 +37,10 @@ class BevelCorner extends AnyCorner {
 }
 
 /// Geometry implementation for [BevelCorner].
-class BevelCornerGeometry extends AnyCornerGeometry
-    implements AnyCurvedCornerGeometry {
+class BevelCornerGeometry extends CornerGeometry
+    implements CurvedCornerGeometry {
   @override
-  AnyCornerFit? fitCurved(AnyCornerFitContext context) {
+  CornerFit? fitCurved(CornerFitContext context) {
     final setting = context.settings as BevelCorner;
     final retainDimensions = setting.converter == CornerConverter.equal;
     final parallel = setting.converter == CornerConverter.preserveRatio;
@@ -68,13 +68,12 @@ class BevelCornerGeometry extends AnyCornerGeometry
       n = b ?? 0;
     }
     if (p > previous.length + 1e-8 || n > next.length + 1e-8) return null;
-    return AnyCornerFit(
+    return CornerFit(
         resolved(
             source?.source ?? setting,
             frame,
             [
-              AnyCornerSegment.line(
-                  context.previousPoint(p), context.nextPoint(n))
+              CornerSegment.line(context.previousPoint(p), context.nextPoint(n))
             ],
             parameters: setting.copyWith(p: p, n: n)),
         p,
@@ -84,13 +83,12 @@ class BevelCornerGeometry extends AnyCornerGeometry
   const BevelCornerGeometry();
 
   @override
-  AnyResolvedCorner buildReversal(AnyCorner corner, AnyCornerFrame frame,
-          Offset start, Offset end, double sweep) =>
-      resolved(corner, frame, [AnyCornerSegment.line(start, end)]);
+  ResolvedCorner buildReversal(Corner corner, CornerFrame frame, Offset start,
+          Offset end, double sweep) =>
+      resolved(corner, frame, [CornerSegment.line(start, end)]);
 
   @override
-  AnyCornerTransition? prepareTransition(
-      AnyResolvedCorner from, AnyResolvedCorner to) {
+  CornerTransition? prepareTransition(ResolvedCorner from, ResolvedCorner to) {
     // Only exact built-in descriptors opt into this shortcut. Custom providers
     // can supply their own transition; derived non-descriptor curves use the
     // shared canonical segment route.
@@ -105,31 +103,30 @@ class BevelCornerGeometry extends AnyCornerGeometry
   }
 
   @override
-  double contactScale(AnyCorner corner, AnyCornerFrame frame) => 1;
+  double contactScale(Corner corner, CornerFrame frame) => 1;
   @override
   bool get retainsSingleZeroExtent => true;
 
   @override
-  AnyCornerTraits traitsFor(
-      AnyCorner source, AnyCorner? parameters, double? radius) {
-    if (source.runtimeType != BevelCorner) return AnyCornerTraits.none;
+  CornerTraits traitsFor(Corner source, Corner? parameters, double? radius) {
+    if (source.runtimeType != BevelCorner) return CornerTraits.none;
     if (parameters?.runtimeType == BevelCorner) {
       return source.p == 0 && source.n == 0
-          ? AnyCornerTraits.sharpRectangle
-          : AnyCornerTraits.rectangle;
+          ? CornerTraits.sharpRectangle
+          : CornerTraits.rectangle;
     }
     final direct = parameters != null || radius != null && radius > 0;
-    if (!direct) return AnyCornerTraits.none;
+    if (!direct) return CornerTraits.none;
     final sharp = source.p == 0 && source.n == 0;
     final rectangle = parameters != null &&
         parameters.geometry.isRectangularDescriptor(parameters);
     return rectangle
-        ? (sharp ? AnyCornerTraits.sharpRectangle : AnyCornerTraits.rectangle)
-        : (sharp ? AnyCornerTraits.sharpDirect : AnyCornerTraits.direct);
+        ? (sharp ? CornerTraits.sharpRectangle : CornerTraits.rectangle)
+        : (sharp ? CornerTraits.sharpDirect : CornerTraits.direct);
   }
 
   @override
-  AnyResolvedCorner resolve(AnyCorner settings, AnyCornerFrame frame) {
+  ResolvedCorner resolve(Corner settings, CornerFrame frame) {
     final corner = settings as BevelCorner;
     final sharp = resolveDegenerate(corner, frame);
     if (sharp != null) return sharp;
@@ -138,17 +135,17 @@ class BevelCornerGeometry extends AnyCornerGeometry
         p = math.max(0.0, corner.p),
         n = math.max(0.0, corner.n);
     return resolved(corner, frame,
-        [AnyCornerSegment.line(frame.vertex + u * p, frame.vertex + v * n)],
+        [CornerSegment.line(frame.vertex + u * p, frame.vertex + v * n)],
         parameters: corner);
   }
 
   @override
-  bool isRectangularDescriptor(AnyCorner corner) =>
+  bool isRectangularDescriptor(Corner corner) =>
       corner.runtimeType == BevelCorner;
 
   @override
-  AnyResolvedCorner buildBoundary(AnyResolvedCorner source, AnyCorner settings,
-      AnyCornerFrame shifted, double dp, double dn) {
+  ResolvedCorner buildBoundary(ResolvedCorner source, Corner settings,
+      CornerFrame shifted, double dp, double dn) {
     final corner = settings as BevelCorner;
     final frame = source.frame;
     if (corner.converter == CornerConverter.equal ||
@@ -174,7 +171,7 @@ class BevelCornerGeometry extends AnyCornerGeometry
         source.source,
         shifted,
         [
-          AnyCornerSegment.line(
+          CornerSegment.line(
               shifted.vertex + frame.previousRay * math.max(0, p),
               shifted.vertex + frame.nextRay * math.max(0, n))
         ],

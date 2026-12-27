@@ -3,8 +3,8 @@ import 'dart:ui';
 import 'package:any_borders/any_borders.dart';
 
 /// Public-only test providers record the actual contacts used during painting.
-class RecordingEnd extends AnySideEnd {
-  final List<AnySideFrame> frames;
+class RecordingEnd extends SideEnd {
+  final List<SideFrame> frames;
   const RecordingEnd(this.frames, {required super.trim});
 
   @override
@@ -12,9 +12,9 @@ class RecordingEnd extends AnySideEnd {
       RecordingEnd(frames, trim: trim ?? this.trim);
 
   @override
-  List<AnyCornerSegment> buildSegments(AnySideFrame frame) {
+  List<CornerSegment> buildSegments(SideFrame frame) {
     frames.add(frame);
-    final bend = AnyCornerSegment(
+    final bend = CornerSegment(
         frame.outer, frame.at(2, -2), frame.at(-2, 2), frame.inner);
     final (a, b) = bend.split(.5);
     return [a, b];
@@ -24,35 +24,35 @@ class RecordingEnd extends AnySideEnd {
 class IncompleteEnd extends RecordingEnd {
   IncompleteEnd() : super([], trim: 7);
   @override
-  List<AnyCornerSegment> buildSegments(AnySideFrame frame) =>
-      [AnyCornerSegment.line(frame.outer, frame.center)];
+  List<CornerSegment> buildSegments(SideFrame frame) =>
+      [CornerSegment.line(frame.outer, frame.center)];
 }
 
-class CircleMarker extends AnyMarker {
+class CircleMarker extends Marker {
   final double radius;
   const CircleMarker(this.radius, {super.fill});
 
   @override
-  Path buildPath(AnySideFrame frame) =>
+  Path buildPath(SideFrame frame) =>
       Path()..addOval(Rect.fromCircle(center: frame.center, radius: radius));
 }
 
 class RecordingCircle extends CircleMarker {
-  final List<AnySideFrame> frames;
+  final List<SideFrame> frames;
   const RecordingCircle(this.frames) : super(2);
   @override
-  Path buildPath(AnySideFrame frame) {
+  Path buildPath(SideFrame frame) {
     frames.add(frame);
     return super.buildPath(frame);
   }
 }
 
-class RecordingRect extends AnyMarker {
-  final List<AnySideFrame> frames;
+class RecordingRect extends Marker {
+  final List<SideFrame> frames;
   final Size size;
   const RecordingRect(this.frames, this.size, {super.overhang});
   @override
-  Path buildPath(AnySideFrame frame) {
+  Path buildPath(SideFrame frame) {
     frames.add(frame);
     return Path()
       ..addRect(Rect.fromCenter(

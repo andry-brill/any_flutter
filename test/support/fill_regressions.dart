@@ -2,7 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:any_borders/any_borders.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/painting.dart';
+import 'package:flutter/painting.dart' hide BoxBorder, BoxDecoration, Shadow;
 
 // Shared by the native regression test and the standalone browser check.
 // Use numeric pixel expectations, so neither backend is the other's oracle.
@@ -28,17 +28,17 @@ Future<int> checkFillRegressions() async {
         'image',
         'shadow'
       ]) {
-        final decoration = AnyBoxDecoration(
+        final decoration = BoxDecoration(
           enableCache: false,
-          background: AnyBackground(
+          background: Background(
             color: mode == 'background gradient' ? null : background,
             gradient: mode == 'background gradient'
                 ? const LinearGradient(colors: [background, background])
                 : null,
           ),
-          border: AnyBoxBorder(
+          border: BoxBorder(
             corners: corner,
-            sides: AnySide(
+            sides: Side(
               width: 6,
               color:
                   mode == 'border gradient' || mode == 'image' ? null : border,
@@ -49,7 +49,7 @@ Future<int> checkFillRegressions() async {
             ),
           ),
           shadows: mode == 'shadow'
-              ? const [AnyShadow(color: Color(0xff000000), blurRadius: 4)]
+              ? const [Shadow(color: Color(0xff000000), blurRadius: 4)]
               : const [],
         );
         for (final dpr in [1, 2, 3]) {
@@ -110,7 +110,7 @@ Future<int> checkSideFillRegressions() async {
     for (final mode in ['solid', 'gradient', 'alpha gradient']) {
       final sides = List.generate(4, (i) {
         final rgb = 0x224466 + i * 0x201111;
-        return AnySide(
+        return Side(
             width: 12,
             color: Color(0x80000000 + rgb),
             gradient: mode == 'solid'
@@ -122,9 +122,9 @@ Future<int> checkSideFillRegressions() async {
                         rgb)
                   ]));
       });
-      final decoration = AnyBoxDecoration(
+      final decoration = BoxDecoration(
           enableCache: false,
-          border: AnyBoxBorder(
+          border: BoxBorder(
               corners: corner,
               top: sides[0],
               right: sides[1],
@@ -132,8 +132,8 @@ Future<int> checkSideFillRegressions() async {
               left: sides[3]));
       final contour =
           decoration.buildContour(const Size(100, 80), TextDirection.ltr);
-      final outer = contour.pathFor(AnyShapeBase.outerBorder),
-          inner = contour.pathFor(AnyShapeBase.innerBorder);
+      final outer = contour.pathFor(ShapeBase.outerBorder),
+          inner = contour.pathFor(ShapeBase.innerBorder);
       final regionPaths = contour
           .regions(backgroundMerge: false)
           .regions
@@ -164,9 +164,9 @@ Future<int> checkSideFillRegressions() async {
           // Compare the complete image with the preserved custom-fill grouped
           // route, including CanvasKit's corner-junction coverage quantization.
           final groupedSides = sides.map((s) => _GroupedSide(s)).toList();
-          final grouped = AnyBoxDecoration(
+          final grouped = BoxDecoration(
               enableCache: false,
-              border: AnyBoxBorder(
+              border: BoxBorder(
                   corners: corner,
                   top: groupedSides[0],
                   right: groupedSides[1],
@@ -262,8 +262,8 @@ Future<int> checkSideFillRegressions() async {
   return checks;
 }
 
-class _GroupedSide extends AnySide {
-  _GroupedSide(AnySide s)
+class _GroupedSide extends Side {
+  _GroupedSide(Side s)
       : super(width: s.width, color: s.color, gradient: s.gradient);
 }
 

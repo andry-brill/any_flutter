@@ -1,5 +1,6 @@
 import 'package:any_borders/any_borders.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart'
+    hide Border, BoxBorder, BoxDecoration, Decoration;
 
 enum _Edge { line, arc, biarc }
 
@@ -7,16 +8,16 @@ enum _End { straight, slanted, zigzag, wave, round, notch }
 
 enum _Symbol { slash, doubleSlash, tripleSlash, zigzag, dot }
 
-const _paper = AnyBackground(color: Color(0xffd5f3ee));
+const _paper = Background(color: Color(0xffd5f3ee));
 const _corner = RoundedCorner(radius: 18);
-const _accent = AnySide(color: Color(0xffbb4624));
+const _accent = Side(color: Color(0xffbb4624));
 
 /// A custom marker can size itself to the local stroke.
-class DotMarker extends AnyMarker {
+class DotMarker extends Marker {
   const DotMarker({super.fill});
 
   @override
-  Path buildPath(AnySideFrame frame) => Path()
+  Path buildPath(SideFrame frame) => Path()
     ..addOval(Rect.fromCircle(center: frame.center, radius: frame.width * .4));
 
   @override
@@ -26,7 +27,7 @@ class DotMarker extends AnyMarker {
 }
 
 /// The point of the notch always faces the remaining paint.
-class NotchedSideEnd extends AnySideEnd {
+class NotchedSideEnd extends SideEnd {
   const NotchedSideEnd({required super.trim});
 
   @override
@@ -34,12 +35,12 @@ class NotchedSideEnd extends AnySideEnd {
       NotchedSideEnd(trim: trim ?? this.trim);
 
   @override
-  List<AnyCornerSegment> buildSegments(AnySideFrame frame) {
+  List<CornerSegment> buildSegments(SideFrame frame) {
     final depth = frame.width * .4;
     final tip = frame.at(frame.isStart ? depth : -depth, 0);
     return [
-      AnyCornerSegment.line(frame.outer, tip),
-      AnyCornerSegment.line(tip, frame.inner)
+      CornerSegment.line(frame.outer, tip),
+      CornerSegment.line(tip, frame.inner)
     ];
   }
 
@@ -52,22 +53,21 @@ class NotchedSideEnd extends AnySideEnd {
 
 /// The two vertical sides each have an extra point. Its marker stays put
 /// as the incoming and outgoing paint trims change independently.
-class _PointSplit extends AnyDecoration {
-  final AnySegment top;
-  final AnySideEnd before, after;
-  final AnyMarker? marker;
+class _PointSplit extends Decoration {
+  final Segment top;
+  final SideEnd before, after;
+  final Marker? marker;
 
-  _PointSplit(AnySide side, this.top, this.before, this.after, this.marker)
+  _PointSplit(Side side, this.top, this.before, this.after, this.marker)
       : super(
-            border: AnyBorder(sides: side, corners: _corner),
-            background: _paper);
+            border: Border(sides: side, corners: _corner), background: _paper);
 
   @override
-  List<AnyPoint> buildPoints(Rect bounds, TextDirection? direction,
-      AnyBorder border, List<double> sideOffsets) {
+  List<Point> buildPoints(Rect bounds, TextDirection? direction, Border border,
+      List<double> sideOffsets) {
     final entering = border.sides.copyWith(end: before);
     final leaving = border.sides.copyWith(start: after);
-    AnyPoint split(Offset position) => point(position,
+    Point split(Offset position) => point(position,
         border: border,
         shape: const RoundedCorner(),
         marker: marker,
@@ -104,15 +104,16 @@ class CurvedBorders extends StatefulWidget {
 
 class _CurvedBordersState extends State<CurvedBorders> {
   _Edge edge = _Edge.biarc;
-  AnyDashFlow flow = AnyDashFlow.continuous;
+  DashFlow flow = DashFlow.continuous;
   Set<DashResize> resizing = const {DashResize.dashes};
   double bend = .24, phase = 0, gap = 32;
   double before = 16, after = 16;
   bool dashed = true, markers = true, round = false, pointTrims = false;
+  bool flipSlashes = false;
   _End end = _End.zigzag;
   _Symbol symbol = _Symbol.doubleSlash;
 
-  AnySideEnd cut(double trim) => switch (end) {
+  SideEnd cut(double trim) => switch (end) {
         _End.straight => StraightSideEnd(trim: trim),
         _End.slanted => SlantedSideEnd(trim: trim),
         _End.zigzag => ZigZagSideEnd(trim: trim),
@@ -121,57 +122,62 @@ class _CurvedBordersState extends State<CurvedBorders> {
         _End.notch => NotchedSideEnd(trim: trim),
       };
 
-  AnyMarker? get marker => !markers
-      ? null
-      : switch (symbol) {
-          _Symbol.slash =>
-            const SlashMarker(overhang: 5, width: 2.5, fill: _accent),
-          _Symbol.doubleSlash => const SlashMarker.doubleSlash(
-              overhang: 5, width: 2.5, fill: _accent),
-          _Symbol.zigzag =>
-            const ZigZagMarker(overhang: 5, width: 2.5, fill: _accent),
-          _Symbol.dot => const DotMarker(fill: _accent),
-          _Symbol.tripleSlash =>
-            const SlashMarker(count: 3, overhang: 5, width: 2.5, fill: _accent),
-        };
+  Marker? get marker {
+    if (!markers) return null;
+    SlashMarker slashes(int count) => SlashMarker(
+          count: count,
+          flip: flipSlashes,
+          overhang: 5,
+          width: 2.5,
+          fill: _accent,
+        );
+    return switch (symbol) {
+      _Symbol.slash => slashes(1),
+      _Symbol.doubleSlash => slashes(2),
+      _Symbol.tripleSlash => slashes(3),
+      _Symbol.zigzag =>
+        const ZigZagMarker(overhang: 5, width: 2.5, fill: _accent),
+      _Symbol.dot => const DotMarker(fill: _accent),
+    };
+  }
 
-  AnyDecoration get decoration {
+  Decoration get decoration {
     final tangent = Offset(1, bend * 5);
     final segment = switch (edge) {
-      _Edge.line => const AnyLine(),
-      _Edge.arc => AnyArc(bulge: bend),
-      _Edge.biarc => AnyBiarc(startTangent: tangent, endTangent: tangent),
+      _Edge.line => const Line(),
+      _Edge.arc => Arc(bulge: bend),
+      _Edge.biarc => Biarc(startTangent: tangent, endTangent: tangent),
     };
-    final side = AnySide(
+    final side = Side(
       color: const Color(0xff005d62),
       width: 10,
-      align: AnySide.alignCenter,
+      align: Side.alignCenter,
       dash: dashed
-          ? AnyDash(
+          ? Dash(
               pattern: const [18, 14],
               phase: phase,
               flow: flow,
               resizing: resizing,
-              cap: round ? AnyDashCap.round : AnyDashCap.flat)
+              cap: round ? DashCap.round : DashCap.flat)
           : null,
     );
     if (pointTrims) {
       return _PointSplit(side, segment, cut(before), cut(after), marker);
     }
-    return AnyBoxDecoration(
+    return BoxDecoration(
       background: _paper,
-      border: AnyBoxBorder(
+      border: BoxBorder(
         sides: side,
-        profiles: AnyBoxBorderProfiles(top: AnySegmentProfile(segment)),
+        profiles: BoxBorderProfiles(top: SegmentProfile(segment)),
         corners: _corner,
         breaks: [
-          AnyBoxBreak.horizontal(ends: cut(gap / 2), marker: marker),
+          BoxBreak.horizontal(ends: cut(gap / 2), marker: marker),
         ],
       ),
     );
   }
 
-  void _changeFlow(AnyDashFlow? next) {
+  void _changeFlow(DashFlow? next) {
     if (next == null) return;
     setState(() {
       flow = next;
@@ -250,18 +256,18 @@ class _CurvedBordersState extends State<CurvedBorders> {
             Row(children: [
               const SizedBox(width: 64, child: Text('Flow')),
               Expanded(
-                child: DropdownButton<AnyDashFlow>(
+                child: DropdownButton<DashFlow>(
                   value: flow,
                   isExpanded: true,
                   items: [
-                    for (final mode in AnyDashFlow.values)
+                    for (final mode in DashFlow.values)
                       DropdownMenuItem(
                         value: mode,
                         child: Text(switch (mode) {
-                          AnyDashFlow.continuous => 'Continuous',
-                          AnyDashFlow.restartPerSide => 'Restart per side',
-                          AnyDashFlow.fitCorners => 'Fit corners',
-                          AnyDashFlow.solidCorners => 'Solid corners',
+                          DashFlow.continuous => 'Continuous',
+                          DashFlow.restartPerSide => 'Restart per side',
+                          DashFlow.fitCorners => 'Fit corners',
+                          DashFlow.solidCorners => 'Solid corners',
                         }),
                       ),
                   ],
@@ -364,6 +370,12 @@ class _CurvedBordersState extends State<CurvedBorders> {
                       label: const Text('Markers'),
                       selected: markers,
                       onSelected: (v) => setState(() => markers = v)),
+                  FilterChip(
+                      label: const Text('Flip slashes'),
+                      selected: flipSlashes,
+                      onSelected: marker is SlashMarker
+                          ? (v) => setState(() => flipSlashes = v)
+                          : null),
                 ]),
           ]),
         )),

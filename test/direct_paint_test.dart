@@ -2,10 +2,10 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 import 'package:any_borders/any_borders.dart';
 import 'package:any_borders/src/geometry_diagnostics.dart';
-import 'package:flutter/painting.dart';
+import 'package:flutter/painting.dart' hide BoxBorder, BoxDecoration;
 import 'package:flutter_test/flutter_test.dart';
 
-class _CustomSide extends AnySide {
+class _CustomSide extends Side {
   const _CustomSide() : super(width: 12, color: const Color(0x80994411));
 }
 
@@ -37,7 +37,7 @@ Future<(ByteData, GeometryDiagnostics)> render(
   return work.run(() async {
     final sides = List.generate(
         4,
-        (i) => AnySide(
+        (i) => Side(
             width: 12,
             color: Color(0x80224466 + i * 0x00201111),
             isAntiAlias: mode != 'noAA',
@@ -50,12 +50,12 @@ Future<(ByteData, GeometryDiagnostics)> render(
                 : null));
     if (mode == 'mixed' || mode == 'image') {
       sides[0] =
-          AnySide(width: 12, image: _Image(), color: const Color(0x40663399));
+          Side(width: 12, image: _Image(), color: const Color(0x40663399));
     }
     if (mode == 'mixed' || mode == 'custom') sides[1] = const _CustomSide();
-    final decoration = AnyBoxDecoration(
+    final decoration = BoxDecoration(
         enableCache: false,
-        border: AnyBoxBorder(
+        border: BoxBorder(
             corners: const RoundedCorner(radius: 24),
             top: sides[0],
             right: sides[1],

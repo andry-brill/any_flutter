@@ -1,7 +1,7 @@
 import 'dart:ui';
 
 import 'package:any_borders/any_borders.dart';
-import 'package:any_borders/any_extras.dart';
+import 'package:any_borders/extras.dart';
 import 'package:any_borders/src/geometry_diagnostics.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -16,18 +16,18 @@ import 'support/path_offset_regressions.dart';
 const _size = Size(100, 60);
 const _color = Color(0xff123456);
 
-AnyContour _box(double offset,
+Contour _box(double offset,
         {double borderOffset = 0,
         double width = 8,
         double align = 0,
-        AnyCorner corner = const RoundedCorner()}) =>
-    AnyBoxDecoration(
+        Corner corner = const RoundedCorner()}) =>
+    BoxDecoration(
             offset: offset,
             enableCache: false,
-            border: AnyBoxBorder(
+            border: BoxBorder(
                 offset: borderOffset,
                 corners: corner,
-                sides: AnySide(width: width, align: align, color: _color)))
+                sides: Side(width: width, align: align, color: _color)))
         .buildContour(_size, TextDirection.ltr);
 
 void _sameArea(Path actual, Path expected,
@@ -41,13 +41,13 @@ void _sameArea(Path actual, Path expected,
 }
 
 // A custom shape builds its diamond from adjusted, fitted bounds.
-class _Diamond extends AnyDecoration {
+class _Diamond extends Decoration {
   final bool reverse;
   const _Diamond({super.offset, super.border, this.reverse = false});
 
   @override
-  List<AnyPoint> buildPoints(Rect bounds, TextDirection? direction,
-      AnyBorder border, List<double> sideOffsets) {
+  List<Point> buildPoints(Rect bounds, TextDirection? direction, Border border,
+      List<double> sideOffsets) {
     if (bounds.isEmpty) return const [];
     final vertices = [
       bounds.topCenter,
@@ -74,7 +74,7 @@ class _CountCorner extends RoundedCorner {
   final List<(double, double)> calls;
   _CountCorner(this.calls, {super.p = 12, super.n = 12}) : super.elliptical();
   @override
-  AnyCornerGeometry get geometry => const _CountGeometry();
+  CornerGeometry get geometry => const _CountGeometry();
   @override
   _CountCorner copyWith({double? p, double? n, CornerConverter? converter}) =>
       _CountCorner(calls, p: p ?? this.p, n: n ?? this.n);
@@ -83,7 +83,7 @@ class _CountCorner extends RoundedCorner {
 class _CountGeometry extends RoundedCornerGeometry {
   const _CountGeometry();
   @override
-  AnyResolvedCorner resolveBoundary(AnyResolvedCorner source,
+  ResolvedCorner resolveBoundary(ResolvedCorner source,
       {required double previousDistance, required double nextDistance}) {
     (source.source as _CountCorner).calls.add((previousDistance, nextDistance));
     return super.resolveBoundary(source,
@@ -91,12 +91,12 @@ class _CountGeometry extends RoundedCornerGeometry {
   }
 }
 
-class _RecordingBox extends AnyBoxDecoration {
-  static final calls = <(Rect, TextDirection?, AnyBorder, double)>[];
+class _RecordingBox extends BoxDecoration {
+  static final calls = <(Rect, TextDirection?, Border, double)>[];
   const _RecordingBox({super.offset, super.border});
   @override
   Rect adjustBounds(Rect bounds, TextDirection? direction,
-      covariant AnyBoxBorder border, double offset, List<double> sideOffsets) {
+      covariant BoxBorder border, double offset, List<double> sideOffsets) {
     calls.add((bounds, direction, border, offset));
     return super.adjustBounds(bounds, direction, border, offset, sideOffsets);
   }
@@ -104,16 +104,15 @@ class _RecordingBox extends AnyBoxDecoration {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  setUp(AnyDecorationCache.clear);
+  setUp(DecorationCache.clear);
 
   test('combined offsets are applied by point builders before resolution', () {
-    expect(const AnyBorder().offset, 0);
-    expect(const AnyBoxBorder().offset, 0);
-    expect(const AnyBoxDecoration().offset, 0);
-    expect(const AnyTabDecoration().offset, 0);
-    const multi = AnyBoxDecoration.multi(
-        offset: 5,
-        borders: [AnyBoxBorder(offset: -2), AnyBoxBorder(offset: 4)]);
+    expect(const Border().offset, 0);
+    expect(const BoxBorder().offset, 0);
+    expect(const BoxDecoration().offset, 0);
+    expect(const TabDecoration().offset, 0);
+    const multi = BoxDecoration.multi(
+        offset: 5, borders: [BoxBorder(offset: -2), BoxBorder(offset: 4)]);
     expect(multi.points(Offset.zero & _size, null).first.point,
         const Offset(-3, -3));
     expect(multi.points(Offset.zero & _size, null, borderIndex: 1).first.point,
@@ -141,11 +140,11 @@ void main() {
         ]) {
           for (final align in [-1.0, 0.0, 1.0]) {
             final c = _box(offset, align: align);
-            for (final base in AnyShapeBase.values) {
+            for (final base in ShapeBase.values) {
               final distance = offset +
                   switch (base) {
-                    AnyShapeBase.outerBorder => 8 * (1 + align) / 2,
-                    AnyShapeBase.innerBorder => -8 * (1 - align) / 2,
+                    ShapeBase.outerBorder => 8 * (1 + align) / 2,
+                    ShapeBase.innerBorder => -8 * (1 - align) / 2,
                     _ => 0.0,
                   };
               final rect = (Offset.zero & _size).inflate(distance);
@@ -193,7 +192,7 @@ void main() {
 
   test('offset translates local geometry for every policy and custom provider',
       () {
-    for (final corner in <AnyCorner>[
+    for (final corner in <Corner>[
       for (final policy in CornerConverter.values) ...[
         RoundedCorner.elliptical(p: 20, n: 12, converter: policy),
         BevelCorner.elliptical(p: 20, n: 12, converter: policy),
@@ -268,15 +267,15 @@ void main() {
 
   test('authored boundaries use shifted frames and retain independent settings',
       () {
-    final c = const AnyBoxDecoration(
+    final c = const BoxDecoration(
             offset: 3,
             enableCache: false,
-            border: AnyBoxBorder(
+            border: BoxBorder(
                 offset: 2,
                 corners: RoundedCorner(radius: 15),
                 outerCorners: BevelCorner(radius: 10),
                 innerCorners: InverseRoundedCorner(radius: 8),
-                sides: AnySide(width: 4, align: 0)))
+                sides: Side(width: 4, align: 0)))
         .buildContour(_size, TextDirection.ltr);
     expect(c.shapeCorners.first.parameters!.p, 15);
     expect(c.outerCorners.first.parameters, const BevelCorner(radius: 10));
@@ -289,19 +288,19 @@ void main() {
   test('crossing authored boundaries retain XOR after path displacement', () {
     final work = GeometryDiagnostics();
     work.run(() {
-      final contour = const AnyBoxDecoration(
+      final contour = const BoxDecoration(
               offset: 6,
               enableCache: false,
-              border: AnyBoxBorder(
+              border: BoxBorder(
                   corners: RoundedCorner(radius: 12),
                   outerCorners: RoundedCorner(radius: 24),
                   innerCorners: BevelCorner(radius: 2),
-                  sides: AnySide(width: 3, align: 0, color: _color)))
+                  sides: Side(width: 3, align: 0, color: _color)))
           .buildContour(_size, null);
       final expected = Path.combine(
           PathOperation.xor,
-          contour.pathFor(AnyShapeBase.outerBorder),
-          contour.pathFor(AnyShapeBase.innerBorder));
+          contour.pathFor(ShapeBase.outerBorder),
+          contour.pathFor(ShapeBase.innerBorder));
       final actual = contour.regions(backgroundMerge: false).regions.single.$2;
       _sameArea(actual, expected);
       expect(work[GeometryWork.boolean], greaterThan(0));
@@ -313,12 +312,12 @@ void main() {
     const bounds = Rect.fromLTWH(13, 17, 100, 60);
     for (final reverse in [false, true]) {
       for (final offset in [-8.0, 9.0]) {
-        const border = AnyBorder(
+        const border = Border(
             offset: 2,
             corners: BevelCorner(radius: 7),
             outerCorners: RoundedCorner(radius: 3),
             innerCorners: NotchCorner(p: 2, n: 4),
-            sides: AnySide(width: 2));
+            sides: Side(width: 2));
         final points =
             _Diamond(offset: offset, border: border, reverse: reverse)
                 .points(bounds, null);
@@ -377,8 +376,8 @@ void main() {
         final crown = example.CrownDecoration(
             type: type,
             offset: decorationOffset,
-            border: AnyBorder(
-                offset: borderOffset, sides: AnySide(offset: sideOffset)));
+            border:
+                Border(offset: borderOffset, sides: Side(offset: sideOffset)));
         final effective = decorationOffset + borderOffset + sideOffset;
         final adjusted = (Offset.zero & _size).inflate(effective);
         final actual = crown.points(Offset.zero & _size, null);
@@ -387,17 +386,15 @@ void main() {
         expect(actual[5].point, adjusted.bottomRight);
       }
       final cancelled = example.CrownDecoration(
-              type: type, offset: 2, border: const AnyBorder(offset: -2))
+              type: type, offset: 2, border: const Border(offset: -2))
           .points(Offset.zero & _size, null);
       expect(cancelled.map((p) => p.point), reference.map((p) => p.point));
       final sideCancelled = example.CrownDecoration(
-          type: type,
-          offset: 2,
-          border: const AnyBorder(sides: AnySide(offset: -2)));
+          type: type, offset: 2, border: const Border(sides: Side(offset: -2)));
       final points = sideCancelled.points(Offset.zero & _size, null);
       expect(points.map((p) => p.point), reference.map((p) => p.point));
       expect(points.map((p) => p.side.offset), everyElement(-2));
-      final animated = AnyDecorationTween(
+      final animated = DecorationTween(
           begin: example.CrownDecoration(type: type), end: sideCancelled);
       expect(
           animated
@@ -412,7 +409,7 @@ void main() {
     for (final offset in [-30.0, -34.0, -80.0]) {
       final c = _box(offset, width: 80, align: 1);
       expect(c.count, 0);
-      for (final base in AnyShapeBase.values) {
+      for (final base in ShapeBase.values) {
         expect(c.pathFor(base).computeMetrics(), isEmpty);
       }
       expect(c.outerCorners, isEmpty);
@@ -425,34 +422,33 @@ void main() {
   test(
       'offset points retain direct/general assembly and exactly-once ownership',
       () {
-    for (final corner in <AnyCorner>[
+    for (final corner in <Corner>[
       const RoundedCorner(radius: 14),
       const BevelCorner(radius: 14),
       const InverseRoundedCorner(radius: 14),
       const NotchCorner(p: 14, n: 14)
     ]) {
       for (final offset in [-4.0, 4.0, 9.0]) {
-        final d = AnyBoxDecoration(
+        final d = BoxDecoration(
             offset: offset,
             enableCache: false,
-            border: AnyBoxBorder(
+            border: BoxBorder(
                 corners: corner,
-                top: const AnySide(width: 13, color: Color(0xff110000)),
-                right:
-                    const AnySide(width: 2, align: 1, color: Color(0xff220000)),
+                top: const Side(width: 13, color: Color(0xff110000)),
+                right: const Side(width: 2, align: 1, color: Color(0xff220000)),
                 bottom:
-                    const AnySide(width: 8, align: 0, color: Color(0xff330000)),
-                left: const AnySide(width: 0)));
+                    const Side(width: 8, align: 0, color: Color(0xff330000)),
+                left: const Side(width: 0)));
         final direct = d.buildContour(_size, null);
         final general = GeometryDiagnostics(forceGeneralRegions: true).run(() {
           final c = d.buildContour(_size, null);
           return (
-            [for (final base in AnyShapeBase.values) c.pathFor(base)],
+            [for (final base in ShapeBase.values) c.pathFor(base)],
             c.regions(backgroundMerge: false)
           );
         });
-        for (var i = 0; i < AnyShapeBase.values.length; i++) {
-          _sameArea(direct.pathFor(AnyShapeBase.values[i]), general.$1[i]);
+        for (var i = 0; i < ShapeBase.values.length; i++) {
+          _sameArea(direct.pathFor(ShapeBase.values[i]), general.$1[i]);
         }
         final a = direct.regions(backgroundMerge: false).regions;
         final b = general.$2.regions;
@@ -473,19 +469,19 @@ void main() {
 
   test('offset tab helpers retain all boundaries and side ownership', () {
     for (final offset in [-4.0, 5.0]) {
-      final decoration = AnyTabDecoration(
+      final decoration = TabDecoration(
           offset: offset,
           enableCache: false,
-          border: const AnyBoxBorder(
+          border: const BoxBorder(
               corners: RoundedCorner(radius: 12),
-              sides: AnySide(width: 4, align: 0, color: _color)));
+              sides: Side(width: 4, align: 0, color: _color)));
       final contour = decoration.buildContour(_size, null);
       final reference = GeometryDiagnostics(forceGeneralRegions: true).run(() {
         final c = decoration.buildContour(_size, null);
-        return [for (final base in AnyShapeBase.values) c.pathFor(base)];
+        return [for (final base in ShapeBase.values) c.pathFor(base)];
       });
-      for (var i = 0; i < AnyShapeBase.values.length; i++) {
-        _sameArea(contour.pathFor(AnyShapeBase.values[i]), reference[i]);
+      for (var i = 0; i < ShapeBase.values.length; i++) {
+        _sameArea(contour.pathFor(ShapeBase.values[i]), reference[i]);
       }
       expect(contour.clipPath.contains(const Offset(50, 30)), true);
       expect(contour.regions(backgroundMerge: false).regions, isNotEmpty);
@@ -495,11 +491,11 @@ void main() {
   test('tab offsets rebuild helper positions without changing corner extents',
       () {
     for (final outward in [false, true]) {
-      final d = AnyTabDecoration(
+      final d = TabDecoration(
           offset: 3,
           offsetOutward: outward,
-          border: const AnyBoxBorder(
-              offset: 2, corners: RoundedCorner(radius: 12)));
+          border:
+              const BoxBorder(offset: 2, corners: RoundedCorner(radius: 12)));
       final points = d.points(Offset.zero & _size, null);
       final expected = outward
           ? const [
@@ -528,11 +524,11 @@ void main() {
 
   test('ratio fitting follows offsets and primary effects select the layer',
       () {
-    const d = AnyBoxDecoration.multi(
+    const d = BoxDecoration.multi(
         offset: 3,
         primaryBorderIndex: 1,
-        borders: [AnyBoxBorder(offset: 4), AnyBoxBorder(offset: -8, ratio: 1)],
-        background: AnyBackground(color: _color));
+        borders: [BoxBorder(offset: 4), BoxBorder(offset: -8, ratio: 1)],
+        background: Background(color: _color));
     final contours = d.buildContours(const Size(200, 120), TextDirection.ltr);
     expect(contours[0].clipPath.getBounds(),
         const Rect.fromLTRB(-7, -7, 207, 127));
@@ -552,11 +548,10 @@ void main() {
   test(
       'cache identity includes both offsets and preserves equivalent constructors',
       () {
-    const a = AnyBoxDecoration(offset: 3, border: AnyBoxBorder(offset: 4));
-    const b =
-        AnyBoxDecoration.multi(offset: 3, borders: [AnyBoxBorder(offset: 4)]);
-    const c = AnyBoxDecoration(offset: 4, border: AnyBoxBorder(offset: 3));
-    const d = AnyBoxDecoration(offset: 3, border: AnyBoxBorder(offset: 5));
+    const a = BoxDecoration(offset: 3, border: BoxBorder(offset: 4));
+    const b = BoxDecoration.multi(offset: 3, borders: [BoxBorder(offset: 4)]);
+    const c = BoxDecoration(offset: 4, border: BoxBorder(offset: 3));
+    const d = BoxDecoration(offset: 3, border: BoxBorder(offset: 5));
     expect(a, b);
     expect(a.hashCode, b.hashCode);
     expect(a, isNot(c));
@@ -572,14 +567,13 @@ void main() {
   test('cache hits reuse already displaced points and misses pass the full sum',
       () {
     _RecordingBox.calls.clear();
-    const a =
-        _RecordingBox(offset: 3, border: AnyBoxBorder(offset: 4, ratio: 1));
+    const a = _RecordingBox(offset: 3, border: BoxBorder(offset: 4, ratio: 1));
     final first = a.buildContours(_size, TextDirection.ltr);
     expect(_RecordingBox.calls,
         [(Offset.zero & _size, TextDirection.ltr, a.border, 7.0)]);
     expect(a.buildContours(_size, TextDirection.ltr), same(first));
     expect(_RecordingBox.calls, hasLength(1));
-    const _RecordingBox(offset: 5, border: AnyBoxBorder(offset: 4, ratio: 1))
+    const _RecordingBox(offset: 5, border: BoxBorder(offset: 4, ratio: 1))
         .buildContours(_size, TextDirection.ltr);
     expect(_RecordingBox.calls.last.$4, 9);
     a.buildContours(_size, TextDirection.rtl);
@@ -589,14 +583,14 @@ void main() {
 
   test('tweens interpolate both offsets, including inserted and removed layers',
       () {
-    const a = AnyBoxDecoration(offset: -6, border: AnyBoxBorder(offset: 2));
-    const b = AnyBoxDecoration.multi(offset: 10, borders: [
-      AnyBoxBorder(offset: -2),
-      AnyBoxBorder(offset: 5, sides: AnySide(width: 4, color: _color))
+    const a = BoxDecoration(offset: -6, border: BoxBorder(offset: 2));
+    const b = BoxDecoration.multi(offset: 10, borders: [
+      BoxBorder(offset: -2),
+      BoxBorder(offset: 5, sides: Side(width: 4, color: _color))
     ]);
     for (final reverse in [false, true]) {
       final tween =
-          AnyDecorationTween(begin: reverse ? b : a, end: reverse ? a : b);
+          DecorationTween(begin: reverse ? b : a, end: reverse ? a : b);
       for (final t in [0.001, 0.25, 0.4999, 0.5, 0.5001, 0.75, 0.999]) {
         final u = reverse ? 1 - t : t;
         final d = tween.lerp(t);
@@ -615,13 +609,12 @@ void main() {
   });
 
   test('animated inset collapse stays empty past the threshold', () {
-    final tween = AnyDecorationTween(
-        begin: const AnyBoxDecoration(
-            offset: -15,
-            border: AnyBoxBorder(corners: RoundedCorner(radius: 12))),
-        end: const AnyBoxDecoration(
+    final tween = DecorationTween(
+        begin: const BoxDecoration(
+            offset: -15, border: BoxBorder(corners: RoundedCorner(radius: 12))),
+        end: const BoxDecoration(
             offset: -45,
-            border: AnyBoxBorder(corners: RoundedCorner(radius: 12))));
+            border: BoxBorder(corners: RoundedCorner(radius: 12))));
     for (final t in [0.49, 0.4999, 0.5, 0.5001, 0.51, 0.9]) {
       final contour = tween.lerp(t).buildContour(_size, null);
       final area = contour.clipPath;
@@ -657,17 +650,17 @@ void main() {
       double.infinity,
       double.negativeInfinity
     ]) {
-      expect(() => AnyBoxDecoration(offset: value).buildContour(_size, null),
+      expect(() => BoxDecoration(offset: value).buildContour(_size, null),
           throwsArgumentError);
       expect(
-          () => AnyBoxDecoration(border: AnyBoxBorder(offset: value))
+          () => BoxDecoration(border: BoxBorder(offset: value))
               .buildContour(_size, null),
           throwsArgumentError);
     }
     expect(
-        () => const AnyBoxDecoration(
-                offset: 1e308, border: AnyBoxBorder(offset: 1e308))
-            .buildContour(_size, null),
+        () =>
+            const BoxDecoration(offset: 1e308, border: BoxBorder(offset: 1e308))
+                .buildContour(_size, null),
         throwsArgumentError);
   });
 

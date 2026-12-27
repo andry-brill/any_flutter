@@ -4,30 +4,30 @@ import 'package:any_borders/any_borders.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  setUp(AnyDecorationCache.clear);
+  setUp(DecorationCache.clear);
 
   tearDown(() {
-    AnyDecorationCache.limit = 1000;
-    AnyDecorationCache.clear();
+    DecorationCache.limit = 1000;
+    DecorationCache.clear();
   });
 
   test('returns null for missing keys', () {
     final key = (_TestDecoration(1), const Size(10, 10), TextDirection.ltr);
 
-    expect(AnyDecorationCache.get(key), isNull);
+    expect(DecorationCache.get(key), isNull);
   });
 
   test('stores and returns contours by key', () {
     final key = (_TestDecoration(1), const Size(10, 10), TextDirection.ltr);
     final contour = _contour();
 
-    AnyDecorationCache.put(key, [contour]);
+    DecorationCache.put(key, [contour]);
 
-    expect(AnyDecorationCache.get(key)!.single, same(contour));
+    expect(DecorationCache.get(key)!.single, same(contour));
   });
 
   test('evicts least recently used contours when limit is exceeded', () {
-    AnyDecorationCache.limit = 2;
+    DecorationCache.limit = 2;
     final firstKey =
         (_TestDecoration(1), const Size(10, 10), TextDirection.ltr);
     final secondKey =
@@ -38,17 +38,17 @@ void main() {
     final secondContour = _contour();
     final thirdContour = _contour();
 
-    AnyDecorationCache.put(firstKey, [firstContour]);
-    AnyDecorationCache.put(secondKey, [secondContour]);
-    AnyDecorationCache.put(thirdKey, [thirdContour]);
+    DecorationCache.put(firstKey, [firstContour]);
+    DecorationCache.put(secondKey, [secondContour]);
+    DecorationCache.put(thirdKey, [thirdContour]);
 
-    expect(AnyDecorationCache.get(firstKey), isNull);
-    expect(AnyDecorationCache.get(secondKey)!.single, same(secondContour));
-    expect(AnyDecorationCache.get(thirdKey)!.single, same(thirdContour));
+    expect(DecorationCache.get(firstKey), isNull);
+    expect(DecorationCache.get(secondKey)!.single, same(secondContour));
+    expect(DecorationCache.get(thirdKey)!.single, same(thirdContour));
   });
 
   test('refreshes key recency on get', () {
-    AnyDecorationCache.limit = 2;
+    DecorationCache.limit = 2;
     final firstKey =
         (_TestDecoration(1), const Size(10, 10), TextDirection.ltr);
     final secondKey =
@@ -59,67 +59,67 @@ void main() {
     final secondContour = _contour();
     final thirdContour = _contour();
 
-    AnyDecorationCache.put(firstKey, [firstContour]);
-    AnyDecorationCache.put(secondKey, [secondContour]);
+    DecorationCache.put(firstKey, [firstContour]);
+    DecorationCache.put(secondKey, [secondContour]);
 
-    expect(AnyDecorationCache.get(firstKey)!.single, same(firstContour));
+    expect(DecorationCache.get(firstKey)!.single, same(firstContour));
 
-    AnyDecorationCache.put(thirdKey, [thirdContour]);
+    DecorationCache.put(thirdKey, [thirdContour]);
 
-    expect(AnyDecorationCache.get(secondKey), isNull);
-    expect(AnyDecorationCache.get(firstKey)!.single, same(firstContour));
-    expect(AnyDecorationCache.get(thirdKey)!.single, same(thirdContour));
+    expect(DecorationCache.get(secondKey), isNull);
+    expect(DecorationCache.get(firstKey)!.single, same(firstContour));
+    expect(DecorationCache.get(thirdKey)!.single, same(thirdContour));
   });
 
   test('clear removes stored contours', () {
     final key = (_TestDecoration(1), const Size(10, 10), TextDirection.ltr);
 
-    AnyDecorationCache.put(key, [_contour()]);
-    AnyDecorationCache.clear();
+    DecorationCache.put(key, [_contour()]);
+    DecorationCache.clear();
 
-    expect(AnyDecorationCache.get(key), isNull);
+    expect(DecorationCache.get(key), isNull);
   });
 }
 
-AnyContour _contour() {
-  return AnyContour(
+Contour _contour() {
+  return Contour(
     points: [
-      AnyPoint(
+      Point(
         shape: const RoundedCorner(),
         point: Offset.zero,
-        side: const AnySide(),
+        side: const Side(),
       ),
-      AnyPoint(
+      Point(
         shape: const RoundedCorner(),
         point: const Offset(10, 0),
-        side: const AnySide(),
+        side: const Side(),
       ),
-      AnyPoint(
+      Point(
         shape: const RoundedCorner(),
         point: const Offset(10, 10),
-        side: const AnySide(),
+        side: const Side(),
       ),
-      AnyPoint(
+      Point(
         shape: const RoundedCorner(),
         point: const Offset(0, 10),
-        side: const AnySide(),
+        side: const Side(),
       ),
     ],
     background: null,
-    backgroundBase: AnyShapeBase.zeroBorder,
-    clipBase: AnyShapeBase.zeroBorder,
-    shadowBase: AnyShapeBase.zeroBorder,
+    backgroundBase: ShapeBase.zeroBorder,
+    clipBase: ShapeBase.zeroBorder,
+    shadowBase: ShapeBase.zeroBorder,
   );
 }
 
-class _TestDecoration extends AnyDecoration {
+class _TestDecoration extends Decoration {
   final int value;
 
   const _TestDecoration(this.value);
 
   @override
-  List<AnyPoint> buildPoints(Rect bounds, TextDirection? textDirection,
-      AnyBorder border, List<double> sideOffsets) {
+  List<Point> buildPoints(Rect bounds, TextDirection? textDirection,
+      Border border, List<double> sideOffsets) {
     if (bounds.isEmpty) return const [];
     final side = border.sides.copyWith(offset: sideOffsets.single);
     return [

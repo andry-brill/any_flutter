@@ -1,7 +1,7 @@
 part of 'core.dart';
 
-extension _ContourGeometry on AnyContour {
-  void _prepareGeometry(List<AnyPoint> points) {
+extension _ContourGeometry on Contour {
+  void _prepareGeometry(List<Point> points) {
     _points = points;
     if (points.isEmpty) {
       count = 0;
@@ -14,18 +14,18 @@ extension _ContourGeometry on AnyContour {
       return;
     }
     if (points.length < 3 &&
-        (points.length < 2 || points.every((p) => p.segment is AnyLine))) {
+        (points.length < 2 || points.every((p) => p.segment is Line))) {
       throw ArgumentError('At least 3 active points are required.');
     }
     count = points.length;
     var curved = false;
     for (final p in points) {
-      if (p.segment is! AnyLine) curved = true;
+      if (p.segment is! Line) curved = true;
       if (p.side.dash != null ||
           p.side.start != null ||
           p.side.end != null ||
           p.marker != null ||
-          p.boxEdge != null) {
+          p._boxEdge != null) {
         _hasEffects = true;
       }
       if (!p.point.dx.isFinite ||
@@ -72,7 +72,7 @@ extension _ContourGeometry on AnyContour {
       sideLength = List.unmodifiable(lengths);
       frames = List.unmodifiable(List.generate(
           count,
-          (i) => AnyCornerFrame._fromEdges(points[i].point,
+          (i) => CornerFrame._fromEdges(points[i].point,
               directions[_wrap(i - 1)], directions[i], winding)));
       if (prepared?.fixedPoints ?? false) {
         prepared!._frames = frames;
@@ -117,20 +117,19 @@ extension _ContourGeometry on AnyContour {
     if (prepared?.fixedSource ?? false) prepared!._sourceCorners = shapeCorners;
   }
 
-  bool _overridesCorner(int i, AnyShapeBase base) =>
+  bool _overridesCorner(int i, ShapeBase base) =>
       _transition?.overridesCorner(_authoredIndex(i), base) ?? false;
 
-  AnyResolvedCorner? _transitionCorner(
-          int i, AnyShapeBase base, AnyCornerFrame frame) =>
+  ResolvedCorner? _transitionCorner(int i, ShapeBase base, CornerFrame frame) =>
       _transition?.corner(_authoredIndex(i), base, frame, _progress);
 
-  AnyContour? _boundaryFallback(AnyShapeBase base) =>
+  Contour? _boundaryFallback(ShapeBase base) =>
       _transition?.boundaryFallback(base, _progress, _owners);
 
-  List<bool> _explicitSettings(List<AnyCorner?> settings, AnyShapeBase base) {
+  List<bool> _explicitSettings(List<Corner?> settings, ShapeBase base) {
     final fallback = _boundaryFallback(base);
     if (fallback != null) {
-      return base == AnyShapeBase.outerBorder
+      return base == ShapeBase.outerBorder
           ? fallback._explicitOuter
           : fallback._explicitInner;
     }
@@ -143,15 +142,14 @@ extension _ContourGeometry on AnyContour {
             (settings[i] != null || _overridesCorner(i, base))));
   }
 
-  List<AnyResolvedCorner> _resolveZeroBand() {
+  List<ResolvedCorner> _resolveZeroBand() {
     if (_curved != null) {
-      return _curved!.band(AnyShapeBase.zeroBorder, List.filled(count, null));
+      return _curved!.band(ShapeBase.zeroBorder, List.filled(count, null));
     }
-    final fallback = _boundaryFallback(AnyShapeBase.zeroBorder);
+    final fallback = _boundaryFallback(ShapeBase.zeroBorder);
     if (fallback != null) return fallback.zeroCorners;
     return List.unmodifiable(List.generate(count, (i) {
-      final transition =
-          _transitionCorner(i, AnyShapeBase.zeroBorder, frames[i]);
+      final transition = _transitionCorner(i, ShapeBase.zeroBorder, frames[i]);
       if (transition != null) return transition;
       // Return along the original side normals. The sloped edges of an
       // alignment change exist only while that boundary has an offset.
@@ -162,8 +160,7 @@ extension _ContourGeometry on AnyContour {
     }));
   }
 
-  List<AnyResolvedCorner> _resolveBand(
-      List<AnyCorner?> overrides, AnyShapeBase base) {
+  List<ResolvedCorner> _resolveBand(List<Corner?> overrides, ShapeBase base) {
     if (_curved != null) return _curved!.band(base, overrides);
     final fallback = _boundaryFallback(base);
     if (fallback != null) return fallback._corners(base);
@@ -193,7 +190,7 @@ extension _ContourGeometry on AnyContour {
         List.generate(count, (i) => overrides[i] ?? shapeCorners[i].source),
         frames,
         sideLength);
-    AnyResolvedCorner referenceAt(int i) => overrides[i] == null
+    ResolvedCorner referenceAt(int i) => overrides[i] == null
         ? shapeCorners[i]
         : unshifted[i].geometry.resolve(unshifted[i], frames[i]);
     return List.unmodifiable(List.generate(count, (i) {
@@ -222,27 +219,27 @@ extension _ContourGeometry on AnyContour {
     }));
   }
 
-  // Optional descriptors on AnyPoint switch at the midpoint. For a cap
+  // Optional descriptors on Point switch at the midpoint. For a cap
   // transition retain the effective profiles of both endpoints (and samples).
-  AnyCorner _reversalSetting(int i, AnyShapeBase base) {
+  Corner _reversalSetting(int i, ShapeBase base) {
     final transition = _transition;
     final owner = _authoredIndex(i);
     if (transition != null && transition.overridesCorner(owner, base)) {
       final fallback = _boundaryFallback(base);
       if (fallback != null) return fallback._reversalSetting(i, base);
-      AnyCorner setting(AnyContour c) =>
+      Corner setting(Contour c) =>
           c._reversalSetting(c._resolvedIndex(owner)!, base);
-      return AnyCorner.lerp(
+      return Corner.lerp(
           setting(transition._begin), setting(transition._end), _progress);
     }
     final p = _points[i];
-    return (base == AnyShapeBase.outerBorder ? p.outer : p.inner) ?? p.shape;
+    return (base == ShapeBase.outerBorder ? p.outer : p.inner) ?? p.shape;
   }
 
   // A reversal's size comes from its side offsets. Blend differing profiles
   // between the current contacts so a width or alignment tween stays attached.
-  AnyResolvedCorner _blendReversal(
-      AnyCorner setting, AnyCornerFrame frame, double dp, double dn) {
+  ResolvedCorner _blendReversal(
+      Corner setting, CornerFrame frame, double dp, double dn) {
     if (setting is _LerpCorner &&
         (setting.from is _LerpCorner ||
             setting.from.runtimeType != setting.to.runtimeType)) {
@@ -261,10 +258,9 @@ extension _ContourGeometry on AnyContour {
   // Where an entire incident span was consumed, the visible tangent belongs
   // to the neighboring curve. Using the vanished rail's normal at this tip
   // would send the cap back past the displaced flank.
-  AnyCornerFrame _reversalFrame(
-      int i, AnyResolvedCorner Function(int) referenceAt) {
+  CornerFrame _reversalFrame(int i, ResolvedCorner Function(int) referenceAt) {
     final frame = frames[i];
-    Offset tangent(AnyResolvedCorner neighbor, double t, Offset fallback) {
+    Offset tangent(ResolvedCorner neighbor, double t, Offset fallback) {
       final contact = t == 0 ? neighbor.start : neighbor.end;
       if ((contact - frame.vertex).distance > 1e-9) return fallback;
       final actual = neighbor.tangentAt(t);
@@ -279,17 +275,17 @@ extension _ContourGeometry on AnyContour {
     if (incoming == -frame.previousRay && outgoing == frame.nextRay) {
       return frame;
     }
-    final tangents = AnyCornerFrame._fromEdges(
-        frame.vertex, incoming, outgoing, frame.winding);
-    return AnyCornerFrame._fromEdges(
+    final tangents =
+        CornerFrame._fromEdges(frame.vertex, incoming, outgoing, frame.winding);
+    return CornerFrame._fromEdges(
         frame.vertex, -frame.previousRay, frame.nextRay, frame.winding,
         turnEdges: tangents);
   }
 
   // Only a point on a straight source edge can introduce an alignment ramp.
   // An edge profile can occupy a whole straight frame with its own curves.
-  List<AnyResolvedCorner> _fitAlignmentJoins(List<AnyResolvedCorner> band,
-      List<AnyCorner?> overrides, AnyShapeBase base) {
+  List<ResolvedCorner> _fitAlignmentJoins(
+      List<ResolvedCorner> band, List<Corner?> overrides, ShapeBase base) {
     if (_curved != null ||
         _straightVertices.isEmpty ||
         _boundaryFallback(base) != null) {
@@ -331,7 +327,7 @@ extension _ContourGeometry on AnyContour {
     final actual = List.generate(count, (i) {
       final f = band[i].frame;
       if (!refit.contains(i)) return f;
-      return AnyCornerFrame._fromEdges(
+      return CornerFrame._fromEdges(
           f.vertex,
           directions[_wrap(i - 1)] ?? -f.previousRay,
           directions[i] ?? f.nextRay,
@@ -374,37 +370,37 @@ extension _ContourGeometry on AnyContour {
     }));
   }
 
-  List<AnyResolvedCorner> _corners(AnyShapeBase base) => switch (base) {
-        AnyShapeBase.shapeBorder => shapeCorners,
-        AnyShapeBase.outerBorder => outerCorners,
-        AnyShapeBase.innerBorder => innerCorners,
-        AnyShapeBase.zeroBorder => zeroCorners,
+  List<ResolvedCorner> _corners(ShapeBase base) => switch (base) {
+        ShapeBase.shapeBorder => shapeCorners,
+        ShapeBase.outerBorder => outerCorners,
+        ShapeBase.innerBorder => innerCorners,
+        ShapeBase.zeroBorder => zeroCorners,
       };
 
-  Path _outlineFor(List<AnyResolvedCorner> corners, {bool reverse = false}) =>
+  Path _outlineFor(List<ResolvedCorner> corners, {bool reverse = false}) =>
       _curved?.boundaries[corners]?.path(reverse) ??
       _outline(corners, reverse: reverse);
 
-  List<AnyCornerSegment> _segmentsFor(List<AnyResolvedCorner> corners) =>
+  List<CornerSegment> _segmentsFor(List<ResolvedCorner> corners) =>
       _curved?.boundaries[corners]?.outline ?? _outlineSegments(corners);
 
-  Path _areaFor(AnyShapeBase base) {
+  Path _areaFor(ShapeBase base) {
     final cached = _paths[base];
     if (cached != null) return cached;
     if (count == 0) return _paths[base] = Path();
     final fallback = _boundaryFallback(base);
     if (fallback != null) return _paths[base] = fallback._areaFor(base);
-    if (base == AnyShapeBase.shapeBorder || base == AnyShapeBase.zeroBorder) {
+    if (base == ShapeBase.shapeBorder || base == ShapeBase.zeroBorder) {
       return _paths[base] = _outlineFor(_corners(base));
     }
-    final source = _areaFor(AnyShapeBase.shapeBorder);
-    if (base == AnyShapeBase.innerBorder && _emptySharpInner()) {
+    final source = _areaFor(ShapeBase.shapeBorder);
+    if (base == ShapeBase.innerBorder && _emptySharpInner()) {
       return _paths[base] = Path();
     }
     final boundary = _corners(base);
     if (identical(boundary, shapeCorners)) return _paths[base] = source;
     final explicit =
-        base == AnyShapeBase.outerBorder ? _explicitOuter : _explicitInner;
+        base == ShapeBase.outerBorder ? _explicitOuter : _explicitInner;
     if (explicit.any((e) => e)) {
       // Preserve authored silhouettes even where they cross the source. A
       // contracted reversal can additionally trace a backwards loop beyond
@@ -430,7 +426,7 @@ extension _ContourGeometry on AnyContour {
           ? sweep
           : _combinePaths(PathOperation.union, swept, sweep);
     }
-    final operation = base == AnyShapeBase.outerBorder
+    final operation = base == ShapeBase.outerBorder
         ? PathOperation.union
         : PathOperation.difference;
     try {
@@ -446,7 +442,7 @@ extension _ContourGeometry on AnyContour {
     }
   }
 
-  bool _simpleBoxBand(List<AnyResolvedCorner> boundary) {
+  bool _simpleBoxBand(List<ResolvedCorner> boundary) {
     if (_curved != null || count != 4) return false;
     for (var i = 0; i < count; i++) {
       final f = frames[i];
@@ -468,7 +464,7 @@ extension _ContourGeometry on AnyContour {
     if (_curved != null ||
         diagnostics.forceGeneralRegions ||
         count != 4 ||
-        _boundaryFallback(AnyShapeBase.innerBorder) != null ||
+        _boundaryFallback(ShapeBase.innerBorder) != null ||
         _explicitInner.any((e) => e)) {
       return false;
     }
@@ -492,7 +488,7 @@ extension _ContourGeometry on AnyContour {
         .any((span) => span <= 0);
   }
 
-  bool _simpleBand(List<AnyResolvedCorner> band) =>
+  bool _simpleBand(List<ResolvedCorner> band) =>
       _simpleBands.putIfAbsent(band, () {
         if (!band.every(_directCorner)) return false;
         if (_curved != null) {
@@ -510,7 +506,7 @@ extension _ContourGeometry on AnyContour {
         return _simpleBoxBand(band) || !_sourceCrosses(band);
       });
 
-  bool _directBand(AnyShapeBase base) {
+  bool _directBand(ShapeBase base) {
     // A selected boundary's filled area can be split or empty; its local
     // outline alone cannot certify a direct ring in the current source frame.
     if (diagnostics.forceGeneralRegions || _boundaryFallback(base) != null) {
@@ -520,24 +516,24 @@ extension _ContourGeometry on AnyContour {
       final band = _corners(base);
       if (!_simpleBand(band)) return false;
       final explicit =
-          base == AnyShapeBase.outerBorder ? _explicitOuter : _explicitInner;
+          base == ShapeBase.outerBorder ? _explicitOuter : _explicitInner;
       if (explicit.any((e) => e) || identical(band, shapeCorners)) return true;
       // Convex box rounded/bevel policies preserve nesting while all directed
       // spans survive. No curve-pair search is needed to establish these strips.
       if (_simpleBoxBand(shapeCorners) && _simpleBoxBand(band)) return true;
       // Prove the actual swept strips as well as the resulting outline.
-      return base == AnyShapeBase.outerBorder
+      return base == ShapeBase.outerBorder
           ? _certifyPartition(band, shapeCorners)
           : _certifyPartition(shapeCorners, band);
     });
   }
 
   bool _certifyPartition(
-          List<AnyResolvedCorner> outer, List<AnyResolvedCorner> inner) =>
+          List<ResolvedCorner> outer, List<ResolvedCorner> inner) =>
       _partitions.putIfAbsent((outer, inner), () {
         if (!_simpleBand(outer) || !_simpleBand(inner)) return false;
         if (identical(outer, inner)) return true;
-        final connectors = <AnyCornerSegment>[];
+        final connectors = <CornerSegment>[];
         for (var i = 0; i < count; i++) {
           final prev = sides[_wrap(i - 1)].width > 0, next = sides[i].width > 0;
           final t = prev == next
@@ -547,7 +543,7 @@ extension _ContourGeometry on AnyContour {
                   : 0.0;
           final a = outer[i].pointAt(t), b = inner[i].pointAt(t);
           if ((a - b).distance > 1e-9) {
-            connectors.add(AnyCornerSegment.line(a, b));
+            connectors.add(CornerSegment.line(a, b));
           }
         }
         final a = _curved?.boundaries[outer]?.native;
@@ -594,9 +590,9 @@ extension _ContourGeometry on AnyContour {
 
   bool _directRing() =>
       !diagnostics.forceGeneralRegions &&
-      _directBand(AnyShapeBase.outerBorder) &&
+      _directBand(ShapeBase.outerBorder) &&
       (_emptySharpInner() ||
-          _directBand(AnyShapeBase.innerBorder) &&
+          _directBand(ShapeBase.innerBorder) &&
               (!_explicitOuter.any((e) => e) && !_explicitInner.any((e) => e) ||
                   _certifyPartition(outerCorners, innerCorners)));
 
@@ -614,18 +610,17 @@ extension _ContourGeometry on AnyContour {
         _explicitOuter.any((e) => e) || _explicitInner.any((e) => e);
     return _combinePaths(
         artistic ? PathOperation.xor : PathOperation.difference,
-        _areaFor(AnyShapeBase.outerBorder),
-        _areaFor(AnyShapeBase.innerBorder));
+        _areaFor(ShapeBase.outerBorder),
+        _areaFor(ShapeBase.innerBorder));
   }
 
-  Path _sideSweep(
-      List<AnyResolvedCorner> a, List<AnyResolvedCorner> b, int side,
+  Path _sideSweep(List<ResolvedCorner> a, List<ResolvedCorner> b, int side,
       {bool simple = false}) {
     if (_curved != null) return _curved!.sweep(a, b, side, simple);
     final next = _wrap(side + 1), prev = _wrap(side - 1);
     final from = sides[prev].width > 0 ? 0.5 : 0.0;
     final to = sides[next].width > 0 ? 0.5 : 1.0;
-    Path strip(List<AnyResolvedCorner> a, List<AnyResolvedCorner> b) {
+    Path strip(List<ResolvedCorner> a, List<ResolvedCorner> b) {
       final path = Path();
       a[side].appendTo(path, from: from, moveTo: true);
       path.lineTo(a[next].start.dx, a[next].start.dy);
@@ -641,11 +636,11 @@ extension _ContourGeometry on AnyContour {
     if (simple) {
       final segments = _stripSegments([
         ...a[side]._range(from, 1),
-        AnyCornerSegment.line(a[side].end, a[next].start),
+        CornerSegment.line(a[side].end, a[next].start),
         ...a[next]._range(0, to)
       ], [
         ...b[side]._range(from, 1),
-        AnyCornerSegment.line(b[side].end, b[next].start),
+        CornerSegment.line(b[side].end, b[next].start),
         ...b[next]._range(0, to)
       ]);
       return _curveArea(segments) >= 0 ? strip(a, b) : strip(b, a);
@@ -678,8 +673,8 @@ extension _ContourGeometry on AnyContour {
               : _sideSweep(outerCorners, innerCorners, i, simple: true)));
     }
     assert(diagnostics.record(diagnostics.GeometryWork.assembly));
-    final outer = _areaFor(AnyShapeBase.outerBorder),
-        inner = _areaFor(AnyShapeBase.innerBorder);
+    final outer = _areaFor(ShapeBase.outerBorder),
+        inner = _areaFor(ShapeBase.innerBorder);
     // Oppositely authored explicit boundaries may intentionally cross.
     final artistic =
         _explicitOuter.any((e) => e) || _explicitInner.any((e) => e);
@@ -740,13 +735,13 @@ extension _ContourGeometry on AnyContour {
         _certifyPartition(outerCorners, innerCorners);
   }
 
-  AnyRegions _buildRegions(bool backgroundMerge) {
-    if (count == 0) return AnyRegions(regions: const []);
+  Regions _buildRegions(bool backgroundMerge) {
+    if (count == 0) return Regions(regions: const []);
     if (_hasEffects) return _IntervalPaint(this).build();
     final backgroundFill = background;
     var backgroundTarget = backgroundPath;
     if (!sides.any((s) => s.width > 0 && s.hasFill)) {
-      return AnyRegions(
+      return Regions(
           background: backgroundTarget != null && backgroundFill != null
               ? (backgroundFill, backgroundTarget)
               : null,
@@ -761,27 +756,27 @@ extension _ContourGeometry on AnyContour {
           backgroundTarget != null &&
           backgroundFill != null &&
           fill.isSameAs(backgroundFill) &&
-          sides.every((s) => s.align == AnySide.alignOutside)) {
-        return AnyRegions(background: (
+          sides.every((s) => s.align == Side.alignOutside)) {
+        return Regions(background: (
           backgroundFill,
           _mergeBackground(backgroundTarget, ring, certified: _directRing())
         ), regions: const []);
       }
-      return AnyRegions(
+      return Regions(
           background: backgroundTarget != null && backgroundFill != null
               ? (backgroundFill, backgroundTarget)
               : null,
           regions: List.unmodifiable([(fill, ring)]));
     }
     final paths = _sideAreas();
-    final fills = <AnyFill>[], regions = <Path>[];
+    final fills = <Fill>[], regions = <Path>[];
     for (var i = 0; i < count; i++) {
       final side = sides[i];
       if (side.width == 0 || !side.hasFill) continue;
       if (backgroundMerge &&
           backgroundTarget != null &&
           backgroundFill != null &&
-          side.align == AnySide.alignOutside &&
+          side.align == Side.alignOutside &&
           side.isSameAs(backgroundFill)) {
         backgroundTarget = _mergeBackground(backgroundTarget, paths[i],
             certified: _simpleSidePartition());
@@ -799,7 +794,7 @@ extension _ContourGeometry on AnyContour {
             _combinePaths(PathOperation.union, regions[index], paths[i]);
       }
     }
-    return AnyRegions(
+    return Regions(
         background: backgroundTarget != null && backgroundFill != null
             ? (backgroundFill, backgroundTarget)
             : null,
@@ -813,22 +808,21 @@ extension _ContourGeometry on AnyContour {
     // operands have nonnegative winding, so concatenation is their union.
     if (certified &&
         frames.first.winding > 0 &&
-        (backgroundBase == AnyShapeBase.shapeBorder &&
-                _simpleBand(shapeCorners) ||
-            backgroundBase == AnyShapeBase.outerBorder ||
-            backgroundBase == AnyShapeBase.innerBorder)) {
+        (backgroundBase == ShapeBase.shapeBorder && _simpleBand(shapeCorners) ||
+            backgroundBase == ShapeBase.outerBorder ||
+            backgroundBase == ShapeBase.innerBorder)) {
       return Path.from(background)..addPath(region, Offset.zero);
     }
     return _combinePaths(PathOperation.union, background, region);
   }
 }
 
-bool _directCorner(AnyResolvedCorner c) => c.traits.directCandidate;
+bool _directCorner(ResolvedCorner c) => c.traits.directCandidate;
 
-List<AnyCornerSegment> _outlineSegments(List<AnyResolvedCorner> corners) => [
+List<CornerSegment> _outlineSegments(List<ResolvedCorner> corners) => [
       for (var i = 0; i < corners.length; i++) ...[
         ...corners[i].segments,
-        AnyCornerSegment.line(
+        CornerSegment.line(
             corners[i].end, corners[(i + 1) % corners.length].start),
       ],
     ];
@@ -836,7 +830,7 @@ List<AnyCornerSegment> _outlineSegments(List<AnyResolvedCorner> corners) => [
 // Structural lists of expression identities avoid recursively hashing/equating
 // shared corner trees. The memo is scoped to one frame/length context.
 class _CornerInputs {
-  final List<AnyCorner> corners;
+  final List<Corner> corners;
   _CornerInputs(this.corners);
   @override
   bool operator ==(Object other) {
@@ -853,13 +847,13 @@ class _CornerInputs {
   int get hashCode => Object.hashAll(corners.map(identityHashCode));
 }
 
-List<AnyCorner> _normalizeSettings(
-    List<AnyCorner> input, List<AnyCornerFrame> frames, List<double> lengths) {
+List<Corner> _normalizeSettings(
+    List<Corner> input, List<CornerFrame> frames, List<double> lengths) {
   if (!input.any((c) => c is _LerpCorner)) {
     return _normalizeConcreteSettings(input, frames, lengths);
   }
-  final memo = <_CornerInputs, List<AnyCorner>>{};
-  List<AnyCorner> resolve(List<AnyCorner> values) =>
+  final memo = <_CornerInputs, List<Corner>>{};
+  List<Corner> resolve(List<Corner> values) =>
       memo.putIfAbsent(_CornerInputs(values), () {
         if (!values.any((c) => c is _LerpCorner)) {
           return _normalizeConcreteSettings(values, frames, lengths);
@@ -872,7 +866,7 @@ List<AnyCorner> _normalizeSettings(
             List.generate(
                 values.length,
                 (i) => values[i] is _LerpCorner
-                    ? AnyCorner._lerpResolved(
+                    ? Corner._lerpResolved(
                         from[i], to[i], (values[i] as _LerpCorner).t)
                     : from[i]),
             frames,
@@ -881,8 +875,8 @@ List<AnyCorner> _normalizeSettings(
   return resolve(input);
 }
 
-List<AnyCorner> _normalizeConcreteSettings(
-    List<AnyCorner> input, List<AnyCornerFrame> frames, List<double> lengths) {
+List<Corner> _normalizeConcreteSettings(
+    List<Corner> input, List<CornerFrame> frames, List<double> lengths) {
   final count = input.length;
   double factor(int i) => frames[i].parallel
       ? 0
@@ -942,7 +936,7 @@ List<AnyCorner> _normalizeConcreteSettings(
       (i) => input[i].copyWith(p: p[i] * scales[i], n: n[i] * scales[i]));
 }
 
-Path _outline(List<AnyResolvedCorner> corners, {bool reverse = false}) {
+Path _outline(List<ResolvedCorner> corners, {bool reverse = false}) {
   final path = Path();
   if (reverse) {
     corners.last.appendTo(path, from: 1, to: 0, moveTo: true);
@@ -975,29 +969,28 @@ Path _trimTurnFolds(Path outline, int turns) {
   return area;
 }
 
-bool _sourceCrosses(List<AnyResolvedCorner> corners) {
-  final segments = <AnyCornerSegment>[];
+bool _sourceCrosses(List<ResolvedCorner> corners) {
+  final segments = <CornerSegment>[];
   for (var i = 0; i < corners.length; i++) {
     final corner = corners[i], next = corners[(i + 1) % corners.length];
     segments.addAll(corner.segments);
-    segments.add(AnyCornerSegment.line(corner.end, next.start));
+    segments.add(CornerSegment.line(corner.end, next.start));
   }
   return _segmentsCross(
       segments, corners.map((c) => c.tolerance * 0.25).reduce(math.min));
 }
 
-List<AnyCornerSegment> _stripSegments(
-        List<AnyCornerSegment> a, List<AnyCornerSegment> b) =>
+List<CornerSegment> _stripSegments(
+        List<CornerSegment> a, List<CornerSegment> b) =>
     [
       ...a,
-      AnyCornerSegment.line(a.last.end, b.last.end),
+      CornerSegment.line(a.last.end, b.last.end),
       for (final s in b.reversed)
-        AnyCornerSegment(s.end, s.control2, s.control1, s.start,
-            isLine: s.isLine),
-      AnyCornerSegment.line(b.first.start, a.first.start)
+        CornerSegment(s.end, s.control2, s.control1, s.start, isLine: s.isLine),
+      CornerSegment.line(b.first.start, a.first.start)
     ];
 
-double _curveArea(List<AnyCornerSegment> segments) {
+double _curveArea(List<CornerSegment> segments) {
   // Three-point Gauss integration is exact for the degree-five cubic area
   // integrand. Rebase first so translation does not amplify round-off.
   const delta = 0.3872983346207417;
@@ -1016,7 +1009,7 @@ double _curveArea(List<AnyCornerSegment> segments) {
 // In particular, a normal rounded box must not allocate thousands of samples
 // merely to discover that its four corner regions are far apart.
 class _CurvePiece {
-  final AnyCornerSegment segment;
+  final CornerSegment segment;
   late final Rect bounds = Rect.fromLTRB(
       math.min(math.min(segment.start.dx, segment.end.dx),
           math.min(segment.control1.dx, segment.control2.dx)),
@@ -1101,7 +1094,7 @@ bool _pieceLoops(_CurvePiece piece, double error, [int depth = 0]) {
       _pieceLoops(b, error, depth + 1);
 }
 
-bool _segmentsCross(List<AnyCornerSegment> segments, double error) {
+bool _segmentsCross(List<CornerSegment> segments, double error) {
   final pieces = segments.map(_CurvePiece.new).toList()
     ..sort((a, b) => a.bounds.left.compareTo(b.bounds.left));
   for (var i = 0; i < pieces.length; i++) {
@@ -1144,14 +1137,14 @@ void _sweepQuad(_SweepArea path, Offset a, Offset b, Offset c, Offset d) {
   _triangle(path, a, d, c);
 }
 
-void _sweepCorner(_SweepArea area, AnyResolvedCorner a, AnyResolvedCorner b,
+void _sweepCorner(_SweepArea area, ResolvedCorner a, ResolvedCorner b,
     double from, double to) {
   final samples = [
     ..._cornerSamples(a, from, to),
     ..._cornerSamples(b, from, to).reversed
   ];
   if (!_pointsCross(samples)) {
-    Path strip(AnyResolvedCorner a, AnyResolvedCorner b) {
+    Path strip(ResolvedCorner a, ResolvedCorner b) {
       final path = Path();
       a.appendTo(path, from: from, to: to, moveTo: true);
       final p = b.pointAt(to);
@@ -1176,7 +1169,7 @@ void _sweepCorner(_SweepArea area, AnyResolvedCorner a, AnyResolvedCorner b,
   }
 }
 
-List<Offset> _cornerSamples(AnyResolvedCorner c, double from, double to) => [
+List<Offset> _cornerSamples(ResolvedCorner c, double from, double to) => [
       c.pointAt(from),
       ...c
           ._flatten(error: 0.01)

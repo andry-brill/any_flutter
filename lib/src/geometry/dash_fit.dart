@@ -17,7 +17,7 @@ typedef _DashCandidate = void Function(
 /// One continuous run, an authored side, or the span between two corner
 /// reservations. Odd patterns repeat twice so each entry plays both roles.
 sealed class _DashLayout {
-  final AnyDash dash;
+  final Dash dash;
   final double length, capWidth;
   final List<double> pattern;
   final bool resizeDashes, resizeGaps, resizeCorners;
@@ -27,7 +27,7 @@ sealed class _DashLayout {
   _DashLayout(this.dash, this.length, double width,
       {this.resizeCorners = false})
       : pattern = dash.pattern,
-        capWidth = dash.cap == AnyDashCap.round ? width : 0,
+        capWidth = dash.cap == DashCap.round ? width : 0,
         resizeDashes = dash.resizing.contains(DashResize.dashes),
         resizeGaps = dash.resizing.contains(DashResize.gaps) {
     pairs = pattern.length.isOdd ? pattern.length : pattern.length ~/ 2;
@@ -139,7 +139,7 @@ final class _PeriodicDashLayout extends _DashLayout {
 
 /// Each end contributes a reserved portion of the corner dash.
 final class _CornerDashLayout extends _DashLayout {
-  _CornerDashLayout(AnyDash dash, double length, double width)
+  _CornerDashLayout(Dash dash, double length, double width)
       : super(dash, length, width,
             resizeCorners: dash.resizing.contains(DashResize.corners));
 
@@ -174,7 +174,7 @@ final class _CornerDashLayout extends _DashLayout {
   @override
   void emit(double startTurn, double endTurn, _DashSink paint) {
     final half = pattern.first / 2;
-    final solid = dash.flow == AnyDashFlow.solidCorners;
+    final solid = dash.flow == DashFlow.solidCorners;
     final start = solid ? math.max(half, startTurn) : half;
     final end = solid ? math.max(half, endTurn) : half;
     final fit = _fitPattern(start + end);

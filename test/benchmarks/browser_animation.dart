@@ -1,7 +1,7 @@
 // From example/: flutter run --profile -d chrome -t ../test/benchmarks/browser_animation.dart
 // A fixed visible subset of the real gallery, without scroll/load variability.
 import 'package:any_borders/any_borders.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide DecorationTween;
 // Exercise the example package from the root package test suite.
 // ignore: avoid_relative_lib_imports
 import '../../example/lib/main.dart' as demo;
@@ -24,7 +24,7 @@ class _AnimationSceneState extends State<_AnimationScene>
     for (final i in [0, 1, 2, 3, 6, 11]) examples[i]
   ];
   late final tweens = [
-    for (final e in selected) AnyDecorationTween(begin: e.begin, end: e.end)
+    for (final e in selected) DecorationTween(begin: e.begin, end: e.end)
   ];
 
   @override

@@ -1,26 +1,26 @@
 import 'dart:ui';
 
 import 'package:any_borders/any_borders.dart';
-import 'package:any_borders/any_extras.dart';
+import 'package:any_borders/extras.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _size = Size(200, 100);
 const _blue = Color(0xFF0000FF);
-const _a = AnyBoxBorder(
-    corners: RoundedCorner(radius: 20), sides: AnySide(width: 4, color: _blue));
-const _b = AnyBoxBorder(
+const _a = BoxBorder(
+    corners: RoundedCorner(radius: 20), sides: Side(width: 4, color: _blue));
+const _b = BoxBorder(
     corners: BevelCorner(radius: 10),
     ratio: 1,
-    sides: AnySide(width: 8, color: _blue));
+    sides: Side(width: 8, color: _blue));
 
 void main() {
-  setUp(AnyDecorationCache.clear);
+  setUp(DecorationCache.clear);
 
   test('const multi layers have independent ratios and a primary contour', () {
-    const decoration = AnyBoxDecoration.multi(
+    const decoration = BoxDecoration.multi(
         borders: [_a, _b],
         primaryBorderIndex: 1,
-        background: AnyBackground(color: _blue));
+        background: Background(color: _blue));
     expect(decoration.border, _b);
     final contours = decoration.buildContours(_size, TextDirection.ltr);
     expect(contours, hasLength(2));
@@ -37,18 +37,18 @@ void main() {
   });
 
   test('all selectors use primary and clipping honors the paint origin', () {
-    for (final base in AnyShapeBase.values) {
-      final multi = AnyBoxDecoration.multi(
+    for (final base in ShapeBase.values) {
+      final multi = BoxDecoration.multi(
           borders: const [_a, _b],
           primaryBorderIndex: 1,
           clipBase: base,
           shadowBase: base,
-          background: AnyBackground(color: _blue, shapeBase: base));
-      final single = AnyBoxDecoration(
+          background: Background(color: _blue, shapeBase: base));
+      final single = BoxDecoration(
           border: _b,
           clipBase: base,
           shadowBase: base,
-          background: AnyBackground(color: _blue, shapeBase: base));
+          background: Background(color: _blue, shapeBase: base));
       final actual = multi.buildContour(_size, TextDirection.ltr);
       final expected = single.buildContour(_size, TextDirection.ltr);
       for (final pair in [
@@ -67,8 +67,8 @@ void main() {
   });
 
   test('single and one-layer multi compare and hash equally', () {
-    const single = AnyBoxDecoration(border: _a);
-    const multi = AnyBoxDecoration.multi(borders: [_a]);
+    const single = BoxDecoration(border: _a);
+    const multi = BoxDecoration.multi(borders: [_a]);
     expect(single, multi);
     expect(single.hashCode, multi.hashCode);
     expect(single.buildContour(_size, TextDirection.ltr),
@@ -76,26 +76,26 @@ void main() {
   });
 
   test('equality and cache include order, primary, and new corner fields', () {
-    const a = AnyBoxDecoration.multi(borders: [_a, _b]);
-    const reversed = AnyBoxDecoration.multi(borders: [_b, _a]);
+    const a = BoxDecoration.multi(borders: [_a, _b]);
+    const reversed = BoxDecoration.multi(borders: [_b, _a]);
     const primary =
-        AnyBoxDecoration.multi(borders: [_a, _b], primaryBorderIndex: 1);
+        BoxDecoration.multi(borders: [_a, _b], primaryBorderIndex: 1);
     expect(a, isNot(reversed));
     expect(a, isNot(primary));
     expect(a.buildContours(_size, TextDirection.ltr),
         isNot(same(primary.buildContours(_size, TextDirection.ltr))));
-    const shape = AnyBoxBorder(topLeft: RoundedCorner(radius: 7));
-    const outer = AnyBoxBorder(outerTopLeft: RoundedCorner(radius: 7));
-    const inner = AnyBoxBorder(innerTopLeft: RoundedCorner(radius: 7));
+    const shape = BoxBorder(topLeft: RoundedCorner(radius: 7));
+    const outer = BoxBorder(outerTopLeft: RoundedCorner(radius: 7));
+    const inner = BoxBorder(innerTopLeft: RoundedCorner(radius: 7));
     expect(shape, isNot(outer));
     expect(outer, isNot(inner));
-    expect(const AnyBorder(outerCorners: BevelCorner(radius: 2)),
-        isNot(const AnyBorder()));
+    expect(const Border(outerCorners: BevelCorner(radius: 2)),
+        isNot(const Border()));
   });
 
   test('disabled cache builds fresh complete collections', () {
     const decoration =
-        AnyBoxDecoration.multi(borders: [_a, _b], enableCache: false);
+        BoxDecoration.multi(borders: [_a, _b], enableCache: false);
     final a = decoration.buildContours(_size, TextDirection.ltr);
     final b = decoration.buildContours(_size, TextDirection.ltr);
     expect(a, isNot(same(b)));
@@ -104,26 +104,25 @@ void main() {
 
   test('rejects empty layers and invalid primary or point indices', () {
     expect(
-        () => const AnyBoxDecoration.multi(borders: [])
+        () => const BoxDecoration.multi(borders: [])
             .buildContours(_size, TextDirection.ltr),
         throwsArgumentError);
     expect(
-        () =>
-            AnyBoxDecoration.multi(borders: const [_a], primaryBorderIndex: -1),
+        () => BoxDecoration.multi(borders: const [_a], primaryBorderIndex: -1),
         throwsAssertionError);
     expect(
-        () => const AnyBoxDecoration.multi(borders: [_a], primaryBorderIndex: 1)
+        () => const BoxDecoration.multi(borders: [_a], primaryBorderIndex: 1)
             .buildContours(_size, TextDirection.ltr),
         throwsRangeError);
-    const decoration = AnyBoxDecoration.multi(borders: [_a, _b]);
+    const decoration = BoxDecoration.multi(borders: [_a, _b]);
     expect(
         () => decoration.points(Offset.zero & _size, TextDirection.ltr,
             borderIndex: 2),
         throwsRangeError);
     // Even when a caller violates the immutable-input contract, construction
     // must fail before trying to index or calculate geometry in release mode.
-    final input = <AnyBoxBorder>[_a];
-    final invalid = AnyBoxDecoration.multi(borders: input);
+    final input = <BoxBorder>[_a];
+    final invalid = BoxDecoration.multi(borders: input);
     input.clear();
     expect(() => invalid.buildContours(_size, TextDirection.ltr),
         throwsArgumentError);
@@ -131,7 +130,7 @@ void main() {
 
   test('point retrieval and default resolution use the selected index', () {
     const decoration =
-        AnyBoxDecoration.multi(borders: [_a, _b], primaryBorderIndex: 1);
+        BoxDecoration.multi(borders: [_a, _b], primaryBorderIndex: 1);
     final primary = decoration.points(Offset.zero & _size, TextDirection.ltr);
     final first = decoration.points(Offset.zero & _size, TextDirection.ltr,
         borderIndex: 0);
@@ -142,9 +141,9 @@ void main() {
   });
 
   test('tab multi derives each tab outline from its own shape corners', () {
-    const decoration = AnyTabDecoration.multi(borders: [
-      AnyBoxBorder(bottomLeft: RoundedCorner(radius: 10)),
-      AnyBoxBorder(
+    const decoration = TabDecoration.multi(borders: [
+      BoxBorder(bottomLeft: RoundedCorner(radius: 10)),
+      BoxBorder(
           bottomLeft: RoundedCorner(radius: 25),
           outerBottomLeft: BevelCorner(radius: 40)),
     ], primaryBorderIndex: 1);
@@ -160,8 +159,8 @@ void main() {
 
   test('custom decorations can invoke the abstract multi constructor', () {
     const decoration = _Polygon.multi(borders: [
-      AnyBorder(),
-      AnyBorder(corners: BevelCorner(radius: 4), sides: AnySide(width: 2))
+      Border(),
+      Border(corners: BevelCorner(radius: 4), sides: Side(width: 2))
     ]);
     expect(
         decoration
@@ -173,11 +172,10 @@ void main() {
   });
 
   test('layer tween animates insertion and removal without changing fills', () {
-    const one = AnyBoxDecoration(border: _a);
-    const two =
-        AnyBoxDecoration.multi(borders: [_a, _b], primaryBorderIndex: 1);
+    const one = BoxDecoration(border: _a);
+    const two = BoxDecoration.multi(borders: [_a, _b], primaryBorderIndex: 1);
     for (final pair in [(one, two), (two, one)]) {
-      final tween = AnyDecorationTween(begin: pair.$1, end: pair.$2);
+      final tween = DecorationTween(begin: pair.$1, end: pair.$2);
       expect(tween.lerp(0), same(pair.$1));
       expect(tween.lerp(1), same(pair.$2));
       final mid = tween.lerp(0.25);
@@ -195,15 +193,15 @@ void main() {
   });
 
   test('matched layer ratios and shape corners interpolate independently', () {
-    const begin = AnyBoxDecoration.multi(borders: [
-      AnyBoxBorder(ratio: 1, corners: RoundedCorner(radius: 10)),
-      AnyBoxBorder(ratio: 2, corners: RoundedCorner(radius: 20)),
+    const begin = BoxDecoration.multi(borders: [
+      BoxBorder(ratio: 1, corners: RoundedCorner(radius: 10)),
+      BoxBorder(ratio: 2, corners: RoundedCorner(radius: 20)),
     ]);
-    const end = AnyBoxDecoration.multi(borders: [
-      AnyBoxBorder(ratio: 2, corners: RoundedCorner(radius: 30)),
-      AnyBoxBorder(ratio: 4, corners: RoundedCorner(radius: 40)),
+    const end = BoxDecoration.multi(borders: [
+      BoxBorder(ratio: 2, corners: RoundedCorner(radius: 30)),
+      BoxBorder(ratio: 4, corners: RoundedCorner(radius: 40)),
     ]);
-    final contours = AnyDecorationTween(begin: begin, end: end)
+    final contours = DecorationTween(begin: begin, end: end)
         .lerp(0.5)
         .buildContours(_size, TextDirection.ltr);
     expect(contours[0].clipPath.getBounds().width, closeTo(150, 1e-8));
@@ -215,27 +213,27 @@ void main() {
   test(
       'nullable override and mismatched point-count interpolation stays defined',
       () {
-    const a = AnyPoint(
-        shape: RoundedCorner(radius: 10), point: Offset.zero, side: AnySide());
-    const b = AnyPoint(
+    const a = Point(
+        shape: RoundedCorner(radius: 10), point: Offset.zero, side: Side());
+    const b = Point(
         shape: BevelCorner(radius: 20),
         outer: RoundedCorner(radius: 30),
         inner: BevelCorner(radius: 5),
         point: Offset.zero,
-        side: AnySide());
-    final before = AnyPoint.lerp([a], [b], 0.25)!.single;
-    final after = AnyPoint.lerp([a], [b], 0.75)!.single;
+        side: Side());
+    final before = Point.lerp([a], [b], 0.25)!.single;
+    final after = Point.lerp([a], [b], 0.75)!.single;
     expect(before.outer, isNull);
     expect(before.inner, isNull);
     expect(after.outer, b.outer);
     expect(after.inner, b.inner);
-    expect(AnyPoint.lerp([a], [b, b], 0.25), [a]);
-    expect(AnyPoint.lerp([a], [b, b], 0.75), [b, b]);
-    final tween = AnyDecorationTween(
-        begin: const AnyBoxDecoration(
-            border: AnyBoxBorder(corners: RoundedCorner.infinity())),
-        end: const AnyBoxDecoration(
-            border: AnyBoxBorder(corners: BevelCorner(radius: 20))));
+    expect(Point.lerp([a], [b, b], 0.25), [a]);
+    expect(Point.lerp([a], [b, b], 0.75), [b, b]);
+    final tween = DecorationTween(
+        begin: const BoxDecoration(
+            border: BoxBorder(corners: RoundedCorner.infinity())),
+        end: const BoxDecoration(
+            border: BoxBorder(corners: BevelCorner(radius: 20))));
     for (final t in [0.25, 0.5, 0.75]) {
       expect(
           tween
@@ -249,12 +247,12 @@ void main() {
   });
 }
 
-class _Polygon extends AnyDecoration {
+class _Polygon extends Decoration {
   const _Polygon.multi({required super.borders}) : super.multi();
 
   @override
-  List<AnyPoint> buildPoints(Rect bounds, TextDirection? textDirection,
-      AnyBorder border, List<double> sideOffsets) {
+  List<Point> buildPoints(Rect bounds, TextDirection? textDirection,
+      Border border, List<double> sideOffsets) {
     if (bounds.isEmpty) return const [];
     final side = border.sides.copyWith(offset: sideOffsets.single);
     return [

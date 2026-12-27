@@ -1,24 +1,58 @@
 import 'dart:ui' as ui;
 
 import 'package:any_borders/any_borders.dart';
-import 'package:flutter/painting.dart';
+import 'package:flutter/painting.dart' hide BoxBorder, BoxDecoration;
+
+/// Both endpoints fit. Wrapping the start tangent through the backward
+/// direction makes the top intersect the left edge for part of the tween.
+int checkBiarcTween() {
+  const size = Size(100, 60);
+  const from = Offset(-1, -1), to = Offset(1, 2);
+  BoxDecoration box(Offset heading) => BoxDecoration(
+        border: BoxBorder(
+          sides: const Side(width: 4, color: Color(0xff00ff00)),
+          profiles: BoxBorderProfiles(
+              top: SegmentProfile(Biarc(
+                  startTangent: heading, endTangent: const Offset(1, 0)))),
+        ),
+      );
+  var checks = 0;
+  for (final (start, end) in [(from, to), (to, from)]) {
+    final tween = DecorationTween(begin: box(start), end: box(end));
+    for (var i = 0; i <= 100; i++) {
+      final t = i / 100;
+      final c = tween.lerp(t).buildContour(size, TextDirection.ltr);
+      final top = c.segmentAt(0);
+      final expected = Offset.fromDirection(
+          ui.lerpDouble(start.direction, end.direction, t)!);
+      if ((top.tangentAtDistance(0) - expected).distance > 1e-8 ||
+          (top.tangentAtDistance(top.length) - const Offset(1, 0)).distance >
+              1e-8 ||
+          c.regions(backgroundMerge: false).regions.isEmpty) {
+        throw StateError('Incorrect biarc at $t from $start to $end');
+      }
+      checks++;
+    }
+  }
+  return checks;
+}
 
 /// Exercise the same paths in the native and CanvasKit renderers. Sample the
 /// interior of strips and holes, away from antialiased edges.
 Future<int> checkCurvedRegressions() async {
   const size = Size(200, 160);
-  const curve = AnyArc(bulge: .25);
-  const side = AnySide(width: 10, align: 0, color: Color(0xff246193));
-  const decoration = AnyBoxDecoration(
-    border: AnyBoxBorder(
+  const curve = Arc(bulge: .25);
+  const side = Side(width: 10, align: 0, color: Color(0xff246193));
+  const decoration = BoxDecoration(
+    border: BoxBorder(
       sides: side,
-      top: AnySide(
+      top: Side(
           width: 10,
           align: 0,
           color: Color(0xff246193),
-          dash: AnyDash(pattern: [16, 12], resizing: {})),
-      profiles: AnyBoxBorderProfiles(top: AnySegmentProfile(curve)),
-      breaks: [AnyBoxBreak.horizontal(ends: ZigZagSideEnd(trim: 12))],
+          dash: Dash(pattern: [16, 12], resizing: {})),
+      profiles: BoxBorderProfiles(top: SegmentProfile(curve)),
+      breaks: [BoxBreak.horizontal(ends: ZigZagSideEnd(trim: 12))],
     ),
   );
   const offset = Offset(20, 40);

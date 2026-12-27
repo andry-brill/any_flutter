@@ -1,7 +1,7 @@
 import 'dart:ui';
 
 // Shared implementation utilities; not part of the package's public API.
-abstract class AnyUtils {
+abstract class Utils {
   static const double epsilon = 1.0e-6;
 
   static T? pickLerpNullable<T>(T? a, T? b, double t) => t < 0.5 ? a : b;

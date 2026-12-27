@@ -1,7 +1,7 @@
 part of 'core.dart';
 
 /// A vertex frame independent of traversal direction. Normals face material.
-class AnyCornerFrame {
+class CornerFrame {
   final Offset vertex;
   final Offset previousRay;
   final Offset nextRay;
@@ -10,8 +10,8 @@ class AnyCornerFrame {
   final double winding;
   // Incident tangents of the resolved boundary when a neighboring corner
   // consumes a whole edge at a reversing source vertex.
-  final AnyCornerFrame? _turnEdges;
-  const AnyCornerFrame(
+  final CornerFrame? _turnEdges;
+  const CornerFrame(
       {required this.vertex,
       required this.previousRay,
       required this.nextRay,
@@ -21,13 +21,13 @@ class AnyCornerFrame {
       : _turnEdges = null;
 
   /// Construct a frame from the two unit tangents in traversal order.
-  AnyCornerFrame.fromEdges(
+  CornerFrame.fromEdges(
       Offset vertex, Offset incoming, Offset outgoing, double winding)
       : this._fromEdges(vertex, incoming, outgoing, winding);
 
-  AnyCornerFrame._fromEdges(
+  CornerFrame._fromEdges(
       this.vertex, Offset incoming, this.nextRay, this.winding,
-      {AnyCornerFrame? turnEdges})
+      {CornerFrame? turnEdges})
       : _turnEdges = turnEdges,
         previousRay = -incoming,
         previousNormal = geometryLeft(incoming) * winding,
@@ -65,8 +65,8 @@ class AnyCornerFrame {
                 det);
   }
 
-  AnyCornerFrame shifted(double previousDistance, double nextDistance) =>
-      AnyCornerFrame(
+  CornerFrame shifted(double previousDistance, double nextDistance) =>
+      CornerFrame(
           vertex: shiftedVertex(previousDistance, nextDistance),
           previousRay: previousRay,
           nextRay: nextRay,
@@ -100,7 +100,7 @@ class AnyCornerFrame {
 
 /// A canonical cubic (or exact line) with its interval in corner parameter space.
 /// Subdivision preserves the original polynomial, including reversed traversal.
-class AnyCornerSegment {
+class CornerSegment {
   final Offset start;
   final Offset control1;
   final Offset control2;
@@ -108,12 +108,11 @@ class AnyCornerSegment {
   final double from;
   final double to;
   final bool isLine;
-  const AnyCornerSegment(this.start, this.control1, this.control2, this.end,
+  const CornerSegment(this.start, this.control1, this.control2, this.end,
       {this.from = 0, this.to = 1, this.isLine = false});
-  factory AnyCornerSegment.line(Offset a, Offset b,
+  factory CornerSegment.line(Offset a, Offset b,
           {double from = 0, double to = 1}) =>
-      AnyCornerSegment(
-          a, Offset.lerp(a, b, 1 / 3)!, Offset.lerp(a, b, 2 / 3)!, b,
+      CornerSegment(a, Offset.lerp(a, b, 1 / 3)!, Offset.lerp(a, b, 2 / 3)!, b,
           from: from, to: to, isLine: true);
   Offset pointAt(double t) {
     final u = 1 - t;
@@ -127,7 +126,7 @@ class AnyCornerSegment {
       (control1 - start) * (3 * (1 - t) * (1 - t)) +
       (control2 - control1) * (6 * t * (1 - t)) +
       (end - control2) * (3 * t * t);
-  (AnyCornerSegment, AnyCornerSegment) split(double t) {
+  (CornerSegment, CornerSegment) split(double t) {
     final a = Offset.lerp(start, control1, t)!;
     final b = Offset.lerp(control1, control2, t)!;
     final c = Offset.lerp(control2, end, t)!;
@@ -136,12 +135,12 @@ class AnyCornerSegment {
     final f = Offset.lerp(d, e, t)!;
     final mid = from + (to - from) * t;
     return (
-      AnyCornerSegment(start, a, d, f, from: from, to: mid, isLine: isLine),
-      AnyCornerSegment(f, e, c, end, from: mid, to: to, isLine: isLine)
+      CornerSegment(start, a, d, f, from: from, to: mid, isLine: isLine),
+      CornerSegment(f, e, c, end, from: mid, to: to, isLine: isLine)
     );
   }
 
-  AnyCornerSegment range(double a, double b) {
+  CornerSegment range(double a, double b) {
     var result = b < 1 ? split(b).$1 : this;
     if (a > 0) result = result.split(a / b).$2;
     return result;
@@ -162,11 +161,11 @@ class AnyCornerSegment {
 /// Immutable, inspectable corner geometry. [source] is the normalized source
 /// setting. [parameters] exists only when one descriptor represents this curve.
 /// Extents measure actual distances from the boundary's shifted vertex.
-class AnyResolvedCorner {
-  final AnyCorner source;
-  final AnyCorner? parameters;
-  final AnyCornerFrame frame;
-  final List<AnyCornerSegment> segments;
+class ResolvedCorner {
+  final Corner source;
+  final Corner? parameters;
+  final CornerFrame frame;
+  final List<CornerSegment> segments;
   final double previousExtent;
   final double nextExtent;
 
@@ -179,27 +178,27 @@ class AnyResolvedCorner {
   /// Immutable state owned by the source's geometry provider. The engine never
   /// interprets it; a provider can use it to continue boundary derivation.
   final Object? geometryState;
-  final AnyCornerTraits? _declaredTraits;
+  final CornerTraits? _declaredTraits;
   // Classification is only needed for requested areas. Intermediate boundary
   // curves and shape-only requests must not eagerly classify unused results.
-  late final AnyCornerTraits traits = _declaredTraits ??
+  late final CornerTraits traits = _declaredTraits ??
       source.geometry.traitsFor(source, parameters, circleRadius);
   // Local memoization lives only as long as this immutable resolved corner.
   // Tween contours still bypass the decoration LRU cache.
   final Map<double, List<(double, Offset)>> _flattened = {};
 
   /// Build custom resolved geometry with canonical segment intervals covering
-  /// [0, 1]. Custom geometry providers can use this in their resolve method.
-  factory AnyResolvedCorner(
-      {required AnyCorner source,
-      required AnyCornerFrame frame,
-      required List<AnyCornerSegment> segments,
-      AnyCorner? parameters,
+  /// `[0, 1]`. Custom geometry providers can use this in their resolve method.
+  factory ResolvedCorner(
+      {required Corner source,
+      required CornerFrame frame,
+      required List<CornerSegment> segments,
+      Corner? parameters,
       Offset? center,
       double? circleRadius,
       double tolerance = 0.001,
       Object? geometryState,
-      AnyCornerTraits traits = AnyCornerTraits.none}) {
+      CornerTraits traits = CornerTraits.none}) {
     if (segments.isEmpty ||
         segments.first.from != 0 ||
         segments.last.to != 1 ||
@@ -228,10 +227,10 @@ class AnyResolvedCorner {
         geometryState: geometryState,
         traits: traits);
   }
-  AnyResolvedCorner._(
+  ResolvedCorner._(
       {required this.source,
       required this.frame,
-      required List<AnyCornerSegment> segments,
+      required List<CornerSegment> segments,
       required this.previousExtent,
       required this.nextExtent,
       this.parameters,
@@ -239,13 +238,13 @@ class AnyResolvedCorner {
       this.circleRadius,
       this.tolerance = 0.001,
       this.geometryState,
-      AnyCornerTraits? traits})
+      CornerTraits? traits})
       : _declaredTraits = traits,
         segments = List.unmodifiable(segments);
 
   Offset get start => segments.first.start;
   Offset get end => segments.last.end;
-  AnyCornerSegment _segmentAt(double t) =>
+  CornerSegment _segmentAt(double t) =>
       segments.firstWhere((s) => t <= s.to, orElse: () => segments.last);
   Offset pointAt(double t) {
     t = t.clamp(0.0, 1.0);
@@ -277,7 +276,7 @@ class AnyResolvedCorner {
     }
   }
 
-  Iterable<AnyCornerSegment> _range(double from, double to) sync* {
+  Iterable<CornerSegment> _range(double from, double to) sync* {
     for (final s in segments) {
       final a = math.max(from, s.from), b = math.min(to, s.to);
       if (b > a) {
@@ -293,7 +292,7 @@ class AnyResolvedCorner {
     if (cached != null) return cached;
     assert(diagnostics.record(diagnostics.GeometryWork.flatten));
     final result = <(double, Offset)>[(0, start)];
-    void visit(AnyCornerSegment s, int depth) {
+    void visit(CornerSegment s, int depth) {
       final chord = s.end - s.start;
       final length = chord.distance;
       final flatness = length == 0
@@ -320,16 +319,16 @@ class AnyResolvedCorner {
   }
 }
 
-class AnyCornerCurve {
+class CornerCurve {
   final Offset Function(double) at;
   final Offset Function(double) derivative;
-  const AnyCornerCurve(this.at, this.derivative);
+  const CornerCurve(this.at, this.derivative);
 }
 
-AnyResolvedCorner _turnArc(
-    AnyCorner corner, AnyCornerFrame frame, Offset a, Offset b, double sweep) {
+ResolvedCorner _turnArc(
+    Corner corner, CornerFrame frame, Offset a, Offset b, double sweep) {
   if (sweep.abs() < geometryAngleTolerance) {
-    return _resolved(corner, frame, [AnyCornerSegment.line(a, b)]);
+    return _resolved(corner, frame, [CornerSegment.line(a, b)]);
   }
   final radial = (a - b) / 2;
   final middle = a - radial, normal = geometryLeft(radial);
@@ -338,7 +337,7 @@ AnyResolvedCorner _turnArc(
   final center = sweep.abs() == math.pi
       ? middle
       : middle - normal * (math.cos(half) / sine);
-  final curve = AnyCornerCurve((t) {
+  final curve = CornerCurve((t) {
     if (t == 0) return a;
     if (t == 1) return b;
     // Chord-relative coordinates avoid cancellation for shallow sweeps.
@@ -358,8 +357,8 @@ AnyResolvedCorner _turnArc(
 // Cubic Hermite interpolation has error <= B * deltaAngle^4 / 384 for
 // an affine circular arc with maximum stretch B. Use the same quarter-budget
 // and angular parameter as _fit, without constructing/rejecting candidates.
-List<AnyCornerSegment> _directArc(
-    AnyCornerCurve curve, double sweep, double stretch, double tolerance) {
+List<CornerSegment> _directArc(
+    CornerCurve curve, double sweep, double stretch, double tolerance) {
   var count = 1;
   while (true) {
     final angle = sweep.abs() / count, squared = angle * angle;
@@ -370,11 +369,11 @@ List<AnyCornerSegment> _directArc(
     }
     count *= 2;
   }
-  final result = <AnyCornerSegment>[];
+  final result = <CornerSegment>[];
   var p = curve.at(0), velocity = curve.derivative(0);
   for (var i = 1; i <= count; i++) {
     final t = i / count, q = curve.at(t), nextVelocity = curve.derivative(t);
-    final s = AnyCornerSegment(
+    final s = CornerSegment(
         p, p + velocity / (3.0 * count), q - nextVelocity / (3.0 * count), q,
         from: (i - 1) / count, to: t);
     if (![s.start, s.control1, s.control2, s.end]
@@ -388,13 +387,13 @@ List<AnyCornerSegment> _directArc(
   return result;
 }
 
-List<AnyCornerSegment> _fit(AnyCornerCurve curve, double tolerance,
+List<CornerSegment> _fit(CornerCurve curve, double tolerance,
     {double from = 0, double to = 1}) {
   assert(diagnostics.record(diagnostics.GeometryWork.fit));
-  final result = <AnyCornerSegment>[];
+  final result = <CornerSegment>[];
   void fit(double a, double b, int depth) {
     final p = curve.at(a), q = curve.at(b);
-    final s = AnyCornerSegment(p, p + curve.derivative(a) * ((b - a) / 3),
+    final s = CornerSegment(p, p + curve.derivative(a) * ((b - a) / 3),
         q - curve.derivative(b) * ((b - a) / 3), q,
         from: a, to: b);
     if (![s.start, s.control1, s.control2, s.end]
@@ -422,15 +421,15 @@ List<AnyCornerSegment> _fit(AnyCornerCurve curve, double tolerance,
   return result;
 }
 
-AnyResolvedCorner _resolved(
-    AnyCorner source, AnyCornerFrame frame, List<AnyCornerSegment> segments,
-    {AnyCorner? parameters,
+ResolvedCorner _resolved(
+    Corner source, CornerFrame frame, List<CornerSegment> segments,
+    {Corner? parameters,
     Offset? center,
     double? circleRadius,
     double tolerance = 0.001,
     Object? geometryState,
-    AnyCornerTraits? traits}) {
-  return AnyResolvedCorner._(
+    CornerTraits? traits}) {
+  return ResolvedCorner._(
       source: source,
       frame: frame,
       segments: segments,

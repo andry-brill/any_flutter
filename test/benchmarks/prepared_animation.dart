@@ -11,9 +11,9 @@ void main() {
   test('persistent animation transitions', () {
     final examples = gallery.examples().whereType<gallery.E>().toList();
     final tweens = [
-      for (final e in examples) AnyDecorationTween(begin: e.begin, end: e.end)
+      for (final e in examples) DecorationTween(begin: e.begin, end: e.end)
     ];
-    void frame(AnyDecorationTween tween, double t) {
+    void frame(DecorationTween tween, double t) {
       final contours =
           tween.lerp(t).buildContours(const Size(200, 100), TextDirection.ltr);
       for (final c in contours) {

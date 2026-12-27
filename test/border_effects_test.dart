@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 import 'package:any_borders/any_borders.dart';
-import 'package:flutter/painting.dart';
+import 'package:flutter/painting.dart' hide BoxBorder, BoxDecoration;
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/custom_effects.dart';
@@ -31,23 +31,49 @@ class _Capture implements DecorationImagePainter {
 }
 
 const ink = Color(0xff224466);
-const paint = AnySide(width: 8, color: ink, align: 0);
+const paint = Side(width: 8, color: ink, align: 0);
 const size = Size(160, 100);
 
-AnyContour box(AnySide side,
-        {List<AnyBoxBreak> breaks = const [],
-        AnyCorner corner = const RoundedCorner(),
-        AnyBoxBorderProfiles profiles = const AnyBoxBorderProfiles()}) =>
-    AnyBoxDecoration(
-            border: AnyBoxBorder(
+Contour box(Side side,
+        {List<BoxBreak> breaks = const [],
+        Corner corner = const RoundedCorner(),
+        BoxBorderProfiles profiles = const BoxBorderProfiles()}) =>
+    BoxDecoration(
+            border: BoxBorder(
                 sides: side,
                 corners: corner,
                 breaks: breaks,
                 profiles: profiles),
-            background: const AnyBackground(color: ink))
+            background: const Background(color: ink))
         .buildContour(size, TextDirection.ltr);
 
 void main() {
+  test('layer insertion and removal retain the profiled edge and its break',
+      () {
+    const base = BoxDecoration();
+    const layered = BoxDecoration.multi(borders: [
+      BoxBorder(),
+      BoxBorder(
+          sides: paint,
+          profiles: BoxBorderProfiles(top: ZigZagProfile(count: 3, depth: 8)),
+          breaks: [
+            BoxBreak.vertical(
+                ends: StraightSideEnd(trim: 10), marker: SlashMarker())
+          ]),
+    ]);
+    for (final (begin, end) in [(base, layered), (layered, base)]) {
+      final frame = DecorationTween(begin: begin, end: end).lerp(.5);
+      final layer = frame.buildContours(size, null).last;
+      expect(layer.count, greaterThan(4));
+      expect(layer.sides.first.width, 4);
+      final regions = layer.regions(backgroundMerge: false);
+      expect(regions.overlays, hasLength(2));
+      expect(
+          regions.regions.single.$2.contains(const Offset(80, 100)), isFalse);
+      expect(regions.regions.single.$2.contains(const Offset(60, 100)), isTrue);
+    }
+  });
+
   test('round caps cross corner splits on uniform, mixed and folded borders',
       () async {
     expect(await checkRoundDashRegressions(), 70);
@@ -60,19 +86,17 @@ void main() {
       for (final cut in [false, true]) {
         final side = paint.copyWith(
             width: 10,
-            dash: AnyDash(
+            dash: Dash(
                 pattern: const [18, 14],
                 resizing: const {},
                 phase: 30,
-                cap: AnyDashCap.round,
-                flow: restart
-                    ? AnyDashFlow.restartPerSide
-                    : AnyDashFlow.continuous));
+                cap: DashCap.round,
+                flow: restart ? DashFlow.restartPerSide : DashFlow.continuous));
         const blue = Color(0xff0000ff);
         final left = side.copyWith(
             color: blue, end: cut ? const StraightSideEnd(trim: 3) : null);
-        final c = AnyBoxDecoration(
-                border: AnyBoxBorder(
+        final c = BoxDecoration(
+                border: BoxBorder(
                     sides: side,
                     left: left,
                     corners: const RoundedCorner(radius: 18)))
@@ -93,13 +117,12 @@ void main() {
 
   test('unequal round dashes stay inside their original paint areas', () {
     final horizontal = paint.copyWith(
-        width: 10,
-        dash: const AnyDash(pattern: [18, 14], cap: AnyDashCap.round));
+        width: 10, dash: const Dash(pattern: [18, 14], cap: DashCap.round));
     final vertical = horizontal.copyWith(
-        width: 26, align: AnySide.alignInside, color: const Color(0xff0000ff));
-    final c = AnyBoxDecoration(
-            border: AnyBoxBorder(
-                sides: horizontal, right: vertical, left: vertical))
+        width: 26, align: Side.alignInside, color: const Color(0xff0000ff));
+    final c = BoxDecoration(
+            border:
+                BoxBorder(sides: horizontal, right: vertical, left: vertical))
         .buildContour(const Size(120, 78), TextDirection.ltr);
     final r = c.regions(backgroundMerge: false);
     expect(r.regions, hasLength(2));
@@ -120,17 +143,17 @@ void main() {
 
   test('trims grow from zero while discrete effects switch at the midpoint',
       () {
-    const dash = AnyDash(pattern: [12, 6]);
+    const dash = Dash(pattern: [12, 6]);
     const end = StraightSideEnd(trim: 8);
     final decorated = paint.copyWith(dash: dash, end: end);
-    const plain = AnyBoxDecoration(border: AnyBoxBorder(sides: paint));
-    final marked = AnyBoxDecoration(
-        border: AnyBoxBorder(sides: decorated, breaks: const [
-      AnyBoxBreak.horizontal(
+    const plain = BoxDecoration(border: BoxBorder(sides: paint));
+    final marked = BoxDecoration(
+        border: BoxBorder(sides: decorated, breaks: const [
+      BoxBreak.horizontal(
           ends: StraightSideEnd(trim: 8), marker: SlashMarker.doubleSlash())
     ]));
     for (final reverse in [false, true]) {
-      final tween = AnyDecorationTween(
+      final tween = DecorationTween(
           begin: reverse ? marked : plain, end: reverse ? plain : marked);
       for (final t in [.49, .5, .51]) {
         final c = tween.lerp(t).buildContour(size, TextDirection.ltr);
@@ -150,14 +173,14 @@ void main() {
 
   test('dashes bypass the solid ring shortcut and keep paths intact', () {
     final full = box(paint);
-    final c = box(paint.copyWith(dash: const AnyDash(pattern: [16, 8])));
+    final c = box(paint.copyWith(dash: const Dash(pattern: [16, 8])));
     final r = c.regions(backgroundMerge: true);
     expect(r.background, isNotNull);
     final path = r.regions.single.$2;
     expect(path.contains(const Offset(10, 0)), isTrue);
     expect(path.contains(const Offset(20, 0)), isFalse);
     expect(path.contains(const Offset(25, 0)), isTrue);
-    for (final base in AnyShapeBase.values) {
+    for (final base in ShapeBase.values) {
       expect(c.pathFor(base).getBounds(), full.pathFor(base).getBounds());
     }
     expect(c.shadowPath.getBounds(), full.shadowPath.getBounds());
@@ -168,14 +191,13 @@ void main() {
 
   test('phase continues across a paint change and can restart', () {
     for (final flow in const [
-      AnyDashFlow.continuous,
-      AnyDashFlow.restartPerSide,
+      DashFlow.continuous,
+      DashFlow.restartPerSide,
     ]) {
-      final p =
-          paint.copyWith(dash: AnyDash(pattern: const [12, 12], flow: flow));
+      final p = paint.copyWith(dash: Dash(pattern: const [12, 12], flow: flow));
       final r = const Color(0xffcc1122);
-      final c = AnyBoxDecoration(
-              border: AnyBoxBorder(sides: p, right: p.copyWith(color: r)))
+      final c = BoxDecoration(
+              border: BoxBorder(sides: p, right: p.copyWith(color: r)))
           .buildContour(size, TextDirection.ltr);
       final right = c
           .regions(backgroundMerge: false)
@@ -183,15 +205,15 @@ void main() {
           .firstWhere((e) => e.$1.color == r)
           .$2;
       expect(right.contains(const Offset(160, 3)),
-          flow == AnyDashFlow.restartPerSide);
+          flow == DashFlow.restartPerSide);
       expect(right.contains(const Offset(160, 10)), isTrue);
     }
   });
 
   test('round ends extend by half width and odd patterns alternate', () {
-    final flat = box(paint.copyWith(dash: const AnyDash(pattern: [12])));
-    final rounded = box(paint.copyWith(
-        dash: const AnyDash(pattern: [12], cap: AnyDashCap.round)));
+    final flat = box(paint.copyWith(dash: const Dash(pattern: [12])));
+    final rounded = box(
+        paint.copyWith(dash: const Dash(pattern: [12], cap: DashCap.round)));
     expect(
         flat
             .regions(backgroundMerge: false)
@@ -208,11 +230,11 @@ void main() {
 
   test('biarc cuts share the same normal and never restart at a joint', () {
     const segment =
-        AnyBiarc(startTangent: Offset(40, 90), endTangent: Offset(40, 90));
+        Biarc(startTangent: Offset(40, 90), endTangent: Offset(40, 90));
     final c = box(
         paint.copyWith(
-            width: 36, dash: const AnyDash(pattern: [87, 28], resizing: {})),
-        profiles: const AnyBoxBorderProfiles(top: AnySegmentProfile(segment)));
+            width: 36, dash: const Dash(pattern: [87, 28], resizing: {})),
+        profiles: const BoxBorderProfiles(top: SegmentProfile(segment)));
     final path = c.regions(backgroundMerge: false).regions.single.$2,
         s = c.segmentAt(0);
     for (final d in [-16.0, 0.0, 16.0]) {
@@ -224,19 +246,18 @@ void main() {
   });
 
   test('a closed two-arc disk carries phase across the seam', () {
-    const arc = AnyArc(bulge: 1);
+    const arc = Arc(bulge: 1);
     const corner = RoundedCorner();
     final side =
-        paint.copyWith(dash: const AnyDash(pattern: [15, 10], resizing: {}));
-    final c = AnyContour(
+        paint.copyWith(dash: const Dash(pattern: [15, 10], resizing: {}));
+    final c = Contour(
         background: null,
-        backgroundBase: AnyShapeBase.shapeBorder,
-        shadowBase: AnyShapeBase.outerBorder,
-        clipBase: AnyShapeBase.innerBorder,
+        backgroundBase: ShapeBase.shapeBorder,
+        shadowBase: ShapeBase.outerBorder,
+        clipBase: ShapeBase.innerBorder,
         points: [
           for (final x in [-50.0, 50.0])
-            AnyPoint(
-                point: Offset(x, 0), shape: corner, side: side, segment: arc)
+            Point(point: Offset(x, 0), shape: corner, side: side, segment: arc)
         ]);
     final p = c.regions(backgroundMerge: false).regions.single.$2;
     for (int i = 0; i < 30; i++) {
@@ -249,13 +270,13 @@ void main() {
 
   test('opposite breaks use the same fitted coordinates with different corners',
       () {
-    final c = const AnyBoxDecoration(
-        border: AnyBoxBorder(
+    final c = const BoxDecoration(
+        border: BoxBorder(
             sides: paint,
             topRight: RoundedCorner(radius: 24),
             bottomLeft: BevelCorner(radius: 10),
             breaks: [
-          AnyBoxBreak.horizontal(position: .4, ends: StraightSideEnd(trim: 6))
+          BoxBreak.horizontal(position: .4, ends: StraightSideEnd(trim: 6))
         ])).buildContour(size, TextDirection.ltr);
     final p = c.regions(backgroundMerge: false).regions.single.$2;
     for (final x in [0.0, 160.0]) {
@@ -267,13 +288,11 @@ void main() {
   });
 
   test('gap overrides a dash without moving the later pattern', () {
-    final c = box(paint.copyWith(dash: const AnyDash(pattern: [16, 8])),
-        breaks: const [
-          AnyBoxBreak.vertical(
-              position: 32 / 160, ends: StraightSideEnd(trim: 5)),
-          AnyBoxBreak.vertical(
-              position: 37 / 160, ends: StraightSideEnd(trim: 6))
-        ]);
+    final c =
+        box(paint.copyWith(dash: const Dash(pattern: [16, 8])), breaks: const [
+      BoxBreak.vertical(position: 32 / 160, ends: StraightSideEnd(trim: 5)),
+      BoxBreak.vertical(position: 37 / 160, ends: StraightSideEnd(trim: 6))
+    ]);
     final p = c.regions(backgroundMerge: false).regions.single.$2;
     expect(p.contains(const Offset(25, 0)), isTrue);
     expect(p.contains(const Offset(32, 0)), isFalse);
@@ -283,10 +302,10 @@ void main() {
   });
 
   test('marker overhang, offset, independent fill and zero bounds', () {
-    const custom = AnySide(color: Color(0xff00ff00));
+    const custom = Side(color: Color(0xff00ff00));
     for (final h in [0.0, 5.0]) {
       final c = box(paint, breaks: [
-        AnyBoxBreak.horizontal(
+        BoxBreak.horizontal(
             ends: const ZigZagSideEnd(trim: 9),
             marker: SlashMarker.doubleSlash(fill: custom, overhang: h))
       ]);
@@ -309,9 +328,9 @@ void main() {
   });
 
   test('custom end and marker paths receive local contacts', () {
-    final cuts = <AnySideFrame>[], marks = <AnySideFrame>[];
+    final cuts = <SideFrame>[], marks = <SideFrame>[];
     final c = box(paint, breaks: [
-      AnyBoxBreak.vertical(
+      BoxBreak.vertical(
           ends: RecordingEnd(cuts, trim: 12), marker: RecordingCircle(marks))
     ]);
     final r = c.regions(backgroundMerge: true);
@@ -324,11 +343,9 @@ void main() {
   test('explicit breaks clip nearby round caps without moving later dashes',
       () {
     final c = box(
-        paint.copyWith(
-            dash: const AnyDash(pattern: [10, 10], cap: AnyDashCap.round)),
+        paint.copyWith(dash: const Dash(pattern: [10, 10], cap: DashCap.round)),
         breaks: const [
-          AnyBoxBreak.vertical(
-              position: 15 / 160, ends: StraightSideEnd(trim: 4))
+          BoxBreak.vertical(position: 15 / 160, ends: StraightSideEnd(trim: 4))
         ]);
     final path = c.regions(backgroundMerge: false).regions.single.$2;
     expect(path.contains(const Offset(9, 0)), isTrue);
@@ -339,7 +356,7 @@ void main() {
 
   test('linked gaps clip at the ends of the two opposing edges', () {
     final c = box(paint, breaks: const [
-      AnyBoxBreak.horizontal(position: .05, ends: StraightSideEnd(trim: 14))
+      BoxBreak.horizontal(position: .05, ends: StraightSideEnd(trim: 14))
     ]);
     final p = c.regions(backgroundMerge: false).regions.single.$2;
     for (final x in [0.0, 160.0]) {
@@ -349,14 +366,14 @@ void main() {
   });
 
   test('multiple profiles restart dashes only at the owning box edge', () {
-    const zigzag = AnyZigZagProfile(count: 4, depth: 8);
+    const zigzag = ZigZagProfile(count: 4, depth: 8);
     final c = box(
         paint.copyWith(
-            dash: const AnyDash(
+            dash: const Dash(
                 pattern: [18, 15],
                 resizing: {},
-                flow: AnyDashFlow.restartPerSide)),
-        profiles: const AnyBoxBorderProfiles(top: zigzag));
+                flow: DashFlow.restartPerSide)),
+        profiles: const BoxBorderProfiles(top: zigzag));
     final path = c.regions(backgroundMerge: false).regions.single.$2;
     var distance = 0.0;
     expect(c.count, greaterThan(6));
@@ -376,12 +393,12 @@ void main() {
   test('a partial dash paints a gradient in full side coordinates', () async {
     const gradient =
         LinearGradient(colors: [Color(0xff000000), Color(0xffffffff)]);
-    const d = AnyBoxDecoration(
-        border: AnyBoxBorder(
-            top: AnySide(
+    const d = BoxDecoration(
+        border: BoxBorder(
+            top: Side(
                 width: 8,
                 gradient: gradient,
-                dash: AnyDash(pattern: [48, 300], resizing: {}))));
+                dash: Dash(pattern: [48, 300], resizing: {}))));
     final recorder = ui.PictureRecorder();
     final painter = d.createBoxPainter();
     painter.paint(Canvas(recorder), const Offset(16, 12),
@@ -401,12 +418,12 @@ void main() {
 
   test('image receives full bounds and a clipped patterned path', () {
     final image = _Image();
-    final d = AnyBoxDecoration(
-        border: AnyBoxBorder(
-            top: AnySide(
+    final d = BoxDecoration(
+        border: BoxBorder(
+            top: Side(
                 width: 8,
                 image: image,
-                dash: const AnyDash(pattern: [48, 300], resizing: {}))));
+                dash: const Dash(pattern: [48, 300], resizing: {}))));
     final painter = d.createBoxPainter(() {});
     final recorder = ui.PictureRecorder();
     painter.paint(Canvas(recorder), const Offset(10, 20),
@@ -419,9 +436,9 @@ void main() {
   });
 
   test('custom overhang is bounded and both merge modes reuse the mask', () {
-    final builds = <AnySideFrame>[];
+    final builds = <SideFrame>[];
     final c = box(paint, breaks: [
-      AnyBoxBreak.horizontal(
+      BoxBreak.horizontal(
           ends: StraightSideEnd(trim: 9),
           marker: RecordingRect(builds, const Size(100, 6), overhang: 4))
     ]);
@@ -439,7 +456,7 @@ void main() {
       [double.infinity],
       [-1.0]
     ]) {
-      expect(() => box(paint.copyWith(dash: AnyDash(pattern: pattern))),
+      expect(() => box(paint.copyWith(dash: Dash(pattern: pattern))),
           throwsArgumentError);
     }
     expect(() => box(paint.copyWith(start: const StraightSideEnd(trim: -1))),
@@ -448,16 +465,16 @@ void main() {
 
   test('compatible styles tween and markers paint with the cached renderer',
       () async {
-    AnyBoxDecoration decoration(double length) => AnyBoxDecoration(
-            border: AnyBoxBorder(
-                sides: paint.copyWith(dash: AnyDash(pattern: [length, 5])),
+    BoxDecoration decoration(double length) => BoxDecoration(
+            border: BoxBorder(
+                sides: paint.copyWith(dash: Dash(pattern: [length, 5])),
                 breaks: [
-              AnyBoxBreak.horizontal(
+              BoxBreak.horizontal(
                   ends: StraightSideEnd(trim: length / 2),
                   marker: const SlashMarker.doubleSlash())
             ]));
     final m =
-        AnyDecorationTween(begin: decoration(10), end: decoration(20)).lerp(.5);
+        DecorationTween(begin: decoration(10), end: decoration(20)).lerp(.5);
     final c = m.buildContour(size, TextDirection.ltr);
     expect(c.sides.first.dash!.pattern, [15, 5]);
     expect(c.regions(backgroundMerge: false).overlays, hasLength(2));

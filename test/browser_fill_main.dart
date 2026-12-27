@@ -18,7 +18,7 @@ Future<void> main() async {
     final sideCount = await checkSideFillRegressions();
     final offsetCount = await checkPathOffsetRegressions();
     final transitionCount = await checkTransitionRegressions();
-    final curvedCount = await checkCurvedRegressions();
+    final curvedCount = checkBiarcTween() + await checkCurvedRegressions();
     final capCount = await checkRoundDashRegressions();
     final resizeCount = await checkDashResizeRegressions();
     final endCount = await checkSideEnds();

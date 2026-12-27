@@ -4,46 +4,46 @@ import 'dart:convert';
 import 'dart:math' as math;
 import 'package:any_borders/any_borders.dart';
 import 'package:any_borders/src/geometry_diagnostics.dart';
-import 'package:flutter/painting.dart';
+import 'package:flutter/painting.dart' hide BoxBorder, BoxDecoration;
 import 'package:flutter_test/flutter_test.dart';
 
-const _side = AnySide(color: Color(0xff224466), width: 6, align: 0);
+const _side = Side(color: Color(0xff224466), width: 6, align: 0);
 const _size = Size(240, 160);
-const _biarc = AnyBiarc(startTangent: Offset(1, 1), endTangent: Offset(1, 1));
-const _arc = AnyArc(bulge: .2);
-const _profile = AnyBoxBorderProfiles(top: AnySegmentProfile(_biarc));
+const _biarc = Biarc(startTangent: Offset(1, 1), endTangent: Offset(1, 1));
+const _arc = Arc(bulge: .2);
+const _profile = BoxBorderProfiles(top: SegmentProfile(_biarc));
 
-AnyBoxDecoration _box(AnyBoxBorderProfiles profiles,
-        {AnySide side = _side, List<AnyBoxBreak> breaks = const []}) =>
-    AnyBoxDecoration(
+BoxDecoration _box(BoxBorderProfiles profiles,
+        {Side side = _side, List<BoxBreak> breaks = const []}) =>
+    BoxDecoration(
         enableCache: false,
-        border: AnyBoxBorder(
+        border: BoxBorder(
             sides: side,
             corners: const RoundedCorner(radius: 12),
             profiles: profiles,
             breaks: breaks));
 
-AnyContour _disk(int count) {
+Contour _disk(int count) {
   final angle = 2 * math.pi / count;
-  return AnyContour(
+  return Contour(
     background: null,
-    backgroundBase: AnyShapeBase.shapeBorder,
-    clipBase: AnyShapeBase.innerBorder,
-    shadowBase: AnyShapeBase.outerBorder,
+    backgroundBase: ShapeBase.shapeBorder,
+    clipBase: ShapeBase.innerBorder,
+    shadowBase: ShapeBase.outerBorder,
     points: [
       for (int i = 0; i < count; i++)
-        AnyPoint(
+        Point(
             point: Offset.fromDirection(angle * i, 100),
             side: _side,
             shape: const RoundedCorner(),
-            segment: AnyArc.sweep(angle))
+            segment: Arc.sweep(angle))
     ],
   );
 }
 
 void main() {
   test('native curve preparation and region assembly', () {
-    void report(String name, AnyContour Function(int) build) {
+    void report(String name, Contour Function(int) build) {
       final counts = GeometryDiagnostics();
       counts.run(() => build(0).regions(backgroundMerge: false));
       const samples = 60;
@@ -75,24 +75,23 @@ void main() {
       report('$n arcs', (_) => _disk(n));
     }
     for (final (name, box) in [
-      ('arc', _box(const AnyBoxBorderProfiles(top: AnySegmentProfile(_arc)))),
+      ('arc', _box(const BoxBorderProfiles(top: SegmentProfile(_arc)))),
       ('biarc', _box(_profile)),
       (
         'dense dashes',
-        _box(_profile,
-            side: _side.copyWith(dash: const AnyDash(pattern: [3, 2])))
+        _box(_profile, side: _side.copyWith(dash: const Dash(pattern: [3, 2])))
       ),
       (
         'linked gaps',
         _box(_profile, breaks: const [
-          AnyBoxBreak.horizontal(
+          BoxBreak.horizontal(
               ends: ZigZagSideEnd(trim: 15), marker: SlashMarker.doubleSlash()),
         ])
       ),
     ]) {
       report(name, (_) => box.buildContour(_size, TextDirection.ltr));
     }
-    final tween = AnyDecorationTween(
+    final tween = DecorationTween(
         begin: _box(_profile),
         end: _box(_profile, side: _side.copyWith(width: 20)));
     report(

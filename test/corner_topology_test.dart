@@ -3,22 +3,21 @@ import 'dart:math' as math;
 import 'package:any_borders/any_borders.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-AnyContour outlined(List<Offset> points, AnyCorner corner, double width) =>
-    AnyContour(
+Contour outlined(List<Offset> points, Corner corner, double width) => Contour(
         points: [
           for (var i = 0; i < points.length; i++)
-            AnyPoint(
+            Point(
                 point: points[i],
                 shape: corner,
-                side: AnySide(
+                side: Side(
                     width: width,
                     align: -1,
                     color: Color(0xff000000 + i * 123456)))
         ],
         background: null,
-        backgroundBase: AnyShapeBase.shapeBorder,
-        clipBase: AnyShapeBase.innerBorder,
-        shadowBase: AnyShapeBase.shapeBorder);
+        backgroundBase: ShapeBase.shapeBorder,
+        clipBase: ShapeBase.innerBorder,
+        shadowBase: ShapeBase.shapeBorder);
 
 void main() {
   test('inside widths consume an entire box without reopening reversed edges',
@@ -36,7 +35,7 @@ void main() {
           const Offset(100, 100),
           const Offset(0, 100)
         ], corner, width);
-        expect(c.pathFor(AnyShapeBase.innerBorder).computeMetrics(), isEmpty,
+        expect(c.pathFor(ShapeBase.innerBorder).computeMetrics(), isEmpty,
             reason: '$corner width=$width');
       }
     }
@@ -57,7 +56,7 @@ void main() {
       Offset(60, 60),
       Offset(0, 60)
     ], const RoundedCorner(), 12);
-    final inner = c.pathFor(AnyShapeBase.innerBorder);
+    final inner = c.pathFor(ShapeBase.innerBorder);
     expect(inner.computeMetrics().length, 2);
     expect(inner.contains(const Offset(30, 30)), isTrue);
     expect(inner.contains(const Offset(130, 30)), isTrue);
@@ -77,8 +76,8 @@ void main() {
           Offset(100, 100),
           Offset(0, 100)
         ], corner, width);
-        final outer = c.pathFor(AnyShapeBase.outerBorder),
-            inner = c.pathFor(AnyShapeBase.innerBorder);
+        final outer = c.pathFor(ShapeBase.outerBorder),
+            inner = c.pathFor(ShapeBase.innerBorder);
         final regions =
             c.regions(backgroundMerge: false).regions.map((r) => r.$2).toList();
         for (var x = 0.713; x < 100; x += 3) {
@@ -97,14 +96,14 @@ void main() {
     for (final width in [4.0, 20.0, 25.0]) {
       for (final align in [-1.0, 1.0]) {
         final d = -align * width;
-        final c = AnyBoxDecoration(
+        final c = BoxDecoration(
                 enableCache: false,
-                border: AnyBoxBorder(
+                border: BoxBorder(
                     topLeft: const InverseRoundedCorner(radius: 20),
-                    sides: AnySide(width: width, align: align)))
+                    sides: Side(width: width, align: align)))
             .buildContour(const Size(200, 160), TextDirection.ltr);
-        final path = c.pathFor(
-            align < 0 ? AnyShapeBase.innerBorder : AnyShapeBase.outerBorder);
+        final path = c
+            .pathFor(align < 0 ? ShapeBase.innerBorder : ShapeBase.outerBorder);
         for (var x = -26.317; x < 210; x += 2.5) {
           for (var y = -26.713; y < 170; y += 2.5) {
             final point = Offset(x, y),

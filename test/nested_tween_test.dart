@@ -2,28 +2,27 @@ import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:any_borders/any_borders.dart';
-import 'package:any_borders/extras/any_tab_decoration.dart';
+import 'package:any_borders/extras/tab_decoration.dart';
 import 'package:any_borders/src/geometry_diagnostics.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _size = Size(200, 120);
 
-List<AnyResolvedCorner> _corners(AnyContour contour, AnyShapeBase base) =>
+List<ResolvedCorner> _corners(Contour contour, ShapeBase base) =>
     switch (base) {
-      AnyShapeBase.shapeBorder => contour.shapeCorners,
-      AnyShapeBase.outerBorder => contour.outerCorners,
-      AnyShapeBase.innerBorder => contour.innerCorners,
-      AnyShapeBase.zeroBorder => contour.zeroCorners,
+      ShapeBase.shapeBorder => contour.shapeCorners,
+      ShapeBase.outerBorder => contour.outerCorners,
+      ShapeBase.innerBorder => contour.innerCorners,
+      ShapeBase.zeroBorder => contour.zeroCorners,
     };
 
-void _sameCurves(AnyContour actual, AnyContour expected,
-    {double tolerance = 1e-5}) {
-  for (final base in AnyShapeBase.values) {
+void _sameCurves(Contour actual, Contour expected, {double tolerance = 1e-5}) {
+  for (final base in ShapeBase.values) {
     _sameBoundary(actual, expected, base, tolerance: tolerance);
   }
 }
 
-void _sameBoundary(AnyContour actual, AnyContour expected, AnyShapeBase base,
+void _sameBoundary(Contour actual, Contour expected, ShapeBase base,
     {double tolerance = 1e-5}) {
   final a = _corners(actual, base), b = _corners(expected, base);
   expect(a.length, b.length);
@@ -41,7 +40,7 @@ void _sameArea(Path actual, Path expected) {
       isEmpty);
 }
 
-class _ProbeBox extends AnyBoxDecoration {
+class _ProbeBox extends BoxDecoration {
   static final discoveries = <(int, Rect, TextDirection?)>[];
   static final adjustments = <(int, double, List<double>)>[];
   static final builds = <int>[];
@@ -55,21 +54,21 @@ class _ProbeBox extends AnyBoxDecoration {
 
   @override
   List<double> sideOffsetsForBorder(
-      Rect bounds, TextDirection? direction, AnyBorder border) {
+      Rect bounds, TextDirection? direction, Border border) {
     discoveries.add((id, bounds, direction));
     return super.sideOffsetsForBorder(bounds, direction, border);
   }
 
   @override
   Rect adjustBounds(Rect bounds, TextDirection? direction,
-      covariant AnyBoxBorder border, double offset, List<double> slots) {
+      covariant BoxBorder border, double offset, List<double> slots) {
     adjustments.add((id, offset, List.of(slots)));
     return super.adjustBounds(bounds, direction, border, offset, slots);
   }
 
   @override
-  List<AnyPoint> buildPoints(Rect bounds, TextDirection? direction,
-      covariant AnyBoxBorder border, List<double> slots) {
+  List<Point> buildPoints(Rect bounds, TextDirection? direction,
+      covariant BoxBorder border, List<double> slots) {
     builds.add(id);
     return super.buildPoints(bounds, direction, border, slots);
   }
@@ -81,24 +80,24 @@ class _ProbeBox extends AnyBoxDecoration {
   int get hashCode => Object.hash(super.hashCode, id);
 }
 
-class _SlotShape extends AnyDecoration {
+class _SlotShape extends Decoration {
   final List<double> slots;
   static final adjusted = <List<double>>[];
   const _SlotShape(this.slots);
   @override
   List<double> sideOffsetsForBorder(
-          Rect bounds, TextDirection? direction, AnyBorder border) =>
+          Rect bounds, TextDirection? direction, Border border) =>
       slots;
   @override
-  Rect adjustBounds(Rect bounds, TextDirection? direction, AnyBorder border,
+  Rect adjustBounds(Rect bounds, TextDirection? direction, Border border,
       double offset, List<double> slots) {
     adjusted.add(List.of(slots));
     return bounds.inflate(offset + slots.fold<double>(0, (a, b) => a + b));
   }
 
   @override
-  List<AnyPoint> buildPoints(Rect bounds, TextDirection? direction,
-      AnyBorder border, List<double> slots) {
+  List<Point> buildPoints(Rect bounds, TextDirection? direction, Border border,
+      List<double> slots) {
     final side =
         border.sides.copyWith(offset: slots.fold<double>(0, (a, b) => a + b));
     return [
@@ -108,7 +107,7 @@ class _SlotShape extends AnyDecoration {
         bounds.bottomRight,
         bounds.bottomLeft
       ])
-        AnyPoint(point: point, shape: border.corners, side: side)
+        Point(point: point, shape: border.corners, side: side)
     ];
   }
 
@@ -121,7 +120,7 @@ class _SlotShape extends AnyDecoration {
 class _CountingCorner extends RoundedCorner {
   const _CountingCorner(double radius) : super(radius: radius);
   @override
-  AnyCornerGeometry get geometry => const _CountingGeometry();
+  CornerGeometry get geometry => const _CountingGeometry();
   @override
   _CountingCorner copyWith(
           {double? p, double? n, CornerConverter? converter}) =>
@@ -132,13 +131,13 @@ class _CountingGeometry extends RoundedCornerGeometry {
   static int contacts = 0, boundaries = 0;
   const _CountingGeometry();
   @override
-  double contactScale(AnyCorner corner, AnyCornerFrame frame) {
+  double contactScale(Corner corner, CornerFrame frame) {
     contacts++;
     return super.contactScale(corner, frame);
   }
 
   @override
-  AnyResolvedCorner resolveBoundary(AnyResolvedCorner source,
+  ResolvedCorner resolveBoundary(ResolvedCorner source,
       {required double previousDistance, required double nextDistance}) {
     boundaries++;
     return super.resolveBoundary(source,
@@ -149,7 +148,7 @@ class _CountingGeometry extends RoundedCornerGeometry {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(() {
-    AnyDecorationCache.clear();
+    DecorationCache.clear();
     _ProbeBox.reset();
     _SlotShape.adjusted.clear();
     _CountingGeometry.contacts = _CountingGeometry.boundaries = 0;
@@ -158,15 +157,15 @@ void main() {
   test(
       'saved changing source corners retarget without assertions and refit at each size',
       () {
-    const a = AnyBoxDecoration(
-        border: AnyBoxBorder(corners: RoundedCorner(radius: 0)));
-    const b = AnyBoxDecoration(
-        border: AnyBoxBorder(corners: RoundedCorner(radius: 20)));
-    const c = AnyBoxDecoration(
-        border: AnyBoxBorder(corners: RoundedCorner(radius: 40)));
-    final first = AnyDecorationTween(begin: a, end: b);
+    const a =
+        BoxDecoration(border: BoxBorder(corners: RoundedCorner(radius: 0)));
+    const b =
+        BoxDecoration(border: BoxBorder(corners: RoundedCorner(radius: 20)));
+    const c =
+        BoxDecoration(border: BoxBorder(corners: RoundedCorner(radius: 40)));
+    final first = DecorationTween(begin: a, end: b);
     final saved = first.lerp(.25);
-    final second = AnyDecorationTween(begin: saved, end: c);
+    final second = DecorationTween(begin: saved, end: c);
     final nested = second.lerp(.5);
     first.end = a;
     for (final size in [_size, const Size(40, 20)]) {
@@ -180,23 +179,23 @@ void main() {
       _sameCurves(second.lerp(1 - 1e-8).buildContour(size, null),
           c.buildContour(size, null));
     }
-    final deeper = AnyDecorationTween(begin: nested, end: saved).lerp(.5);
+    final deeper = DecorationTween(begin: nested, end: saved).lerp(.5);
     expect(deeper.buildContour(_size, null).shapeCorners.first.parameters!.p,
         closeTo(13.75, 1e-9));
   });
 
   test('nested mixed corner types and infinite corners normalize before use',
       () {
-    for (final corner in const <AnyCorner>[
+    for (final corner in const <Corner>[
       RoundedCorner.infinity(),
       BevelCorner(radius: 20),
       InverseRoundedCorner(radius: 12)
     ]) {
-      const a = AnyBoxDecoration(
-          border: AnyBoxBorder(corners: RoundedCorner(radius: 6)));
-      final b = AnyBoxDecoration(border: AnyBoxBorder(corners: corner));
-      final saved = AnyDecorationTween(begin: a, end: b).lerp(.3);
-      final next = AnyDecorationTween(begin: saved, end: a);
+      const a =
+          BoxDecoration(border: BoxBorder(corners: RoundedCorner(radius: 6)));
+      final b = BoxDecoration(border: BoxBorder(corners: corner));
+      final saved = DecorationTween(begin: a, end: b).lerp(.3);
+      final next = DecorationTween(begin: saved, end: a);
       _sameCurves(next.lerp(1e-8).buildContour(_size, null),
           saved.buildContour(_size, null));
       for (final t in [.1, .5, .9]) {
@@ -209,33 +208,33 @@ void main() {
   test(
       'nested samples preserve automatic/explicit outer inner and zero boundaries',
       () {
-    const a = AnyBoxDecoration(
-        border: AnyBoxBorder(
+    const a = BoxDecoration(
+        border: BoxBorder(
             corners: RoundedCorner(radius: 20),
             outerCorners: RoundedCorner(radius: 40),
             innerCorners: RoundedCorner(radius: 5),
-            sides: AnySide(width: 10, align: 1)));
-    const b = AnyBoxDecoration(
-        border: AnyBoxBorder(
+            sides: Side(width: 10, align: 1)));
+    const b = BoxDecoration(
+        border: BoxBorder(
             corners: RoundedCorner(radius: 20),
-            sides: AnySide(width: 10, align: 1)));
+            sides: Side(width: 10, align: 1)));
     for (final reverse in [false, true]) {
       final first =
-          AnyDecorationTween(begin: reverse ? b : a, end: reverse ? a : b);
+          DecorationTween(begin: reverse ? b : a, end: reverse ? a : b);
       for (final progress in [.25, .75]) {
         final saved = first.lerp(progress);
         final expected = saved.buildContour(_size, null);
-        final next = AnyDecorationTween(begin: saved, end: b);
+        final next = DecorationTween(begin: saved, end: b);
         _sameCurves(next.lerp(1e-8).buildContour(_size, null), expected);
         final middle = next.lerp(.5).buildContour(_size, null);
         final target = b.buildContour(_size, null);
-        for (final base in AnyShapeBase.values) {
+        for (final base in ShapeBase.values) {
           final e = _corners(expected, base).first.parameters!.p;
           final t = _corners(target, base).first.parameters!.p;
           expect(_corners(middle, base).first.parameters!.p,
               closeTo((e + t) / 2, 1e-8));
         }
-        final third = AnyDecorationTween(begin: next.lerp(.5), end: a);
+        final third = DecorationTween(begin: next.lerp(.5), end: a);
         _sameCurves(third.lerp(1e-8).buildContour(_size, null), middle);
         _sameCurves(next.lerp(1 - 1e-8).buildContour(_size, null), target);
       }
@@ -245,24 +244,24 @@ void main() {
   test(
       'nested canonical boundary curves stay continuous with layout and offset changes',
       () {
-    const a = AnyBoxDecoration(
+    const a = BoxDecoration(
         offset: 2,
-        border: AnyBoxBorder(
+        border: BoxBorder(
             corners: InverseRoundedCorner.elliptical(p: 24, n: 16),
             outerCorners: InverseRoundedCorner.elliptical(p: 18, n: 12),
-            sides: AnySide(width: 6, align: 0)));
-    const b = AnyBoxDecoration(
+            sides: Side(width: 6, align: 0)));
+    const b = BoxDecoration(
         offset: 2,
-        border: AnyBoxBorder(
+        border: BoxBorder(
             corners: InverseRoundedCorner.elliptical(p: 24, n: 16),
-            sides: AnySide(width: 6, align: 0)));
-    const target = AnyBoxDecoration(
+            sides: Side(width: 6, align: 0)));
+    const target = BoxDecoration(
         offset: 7,
-        border: AnyBoxBorder(
+        border: BoxBorder(
             corners: InverseRoundedCorner.elliptical(p: 24, n: 16),
-            sides: AnySide(width: 6, align: 0)));
-    final saved = AnyDecorationTween(begin: a, end: b).lerp(.25);
-    final next = AnyDecorationTween(begin: saved, end: target);
+            sides: Side(width: 6, align: 0)));
+    final saved = DecorationTween(begin: a, end: b).lerp(.25);
+    final next = DecorationTween(begin: saved, end: target);
     for (final size in [_size, const Size(260, 180)]) {
       _sameCurves(next.lerp(1e-8).buildContour(size, null),
           saved.buildContour(size, null));
@@ -288,20 +287,18 @@ void main() {
     test(
         'point topology fallback preserves complete samples (reverse=$reverse)',
         () {
-      const side = AnySide(width: 6, align: 0, color: Color(0xff123456));
-      const a = AnyBoxDecoration(
-          border: AnyBoxBorder(
+      const side = Side(width: 6, align: 0, color: Color(0xff123456));
+      const a = BoxDecoration(
+          border: BoxBorder(
               corners: RoundedCorner(radius: 20),
               outerCorners: RoundedCorner(radius: 40),
               sides: side));
-      const b = AnyBoxDecoration(
-          border:
-              AnyBoxBorder(corners: RoundedCorner(radius: 20), sides: side));
-      const target = AnyTabDecoration(
-          border:
-              AnyBoxBorder(corners: RoundedCorner(radius: 20), sides: side));
-      final saved = AnyDecorationTween(begin: a, end: b).lerp(.25);
-      final tween = AnyDecorationTween(
+      const b = BoxDecoration(
+          border: BoxBorder(corners: RoundedCorner(radius: 20), sides: side));
+      const target = TabDecoration(
+          border: BoxBorder(corners: RoundedCorner(radius: 20), sides: side));
+      final saved = DecorationTween(begin: a, end: b).lerp(.25);
+      final tween = DecorationTween(
           begin: reverse ? target : saved, end: reverse ? saved : target);
       const size = Size(200, 100);
       expect(saved.buildContour(size, null).outerCorners.first.parameters!.p,
@@ -314,12 +311,12 @@ void main() {
         // Replacing the tween's prepared context must not mutate this sample.
         tween.lerp(.6).buildContour(const Size(240, 140), TextDirection.rtl);
         _sameCurves(actual, expected);
-        for (final base in AnyShapeBase.values) {
+        for (final base in ShapeBase.values) {
           _sameArea(actual.pathFor(base), expected.pathFor(base));
         }
         _sameArea(actual.regions(backgroundMerge: false).regions.single.$2,
             expected.regions(backgroundMerge: false).regions.single.$2);
-        final nested = AnyDecorationTween(begin: sample, end: b);
+        final nested = DecorationTween(begin: sample, end: b);
         _sameCurves(
             nested.lerp(1e-9).buildContour(size, TextDirection.ltr), expected);
       }
@@ -328,21 +325,20 @@ void main() {
     test(
         'exhausted boundary fallback preserves curves and area (reverse=$reverse)',
         () {
-      const side = AnySide(width: 6, align: 0, color: Color(0xff123456));
-      const a = AnyBoxDecoration(
-          border: AnyBoxBorder(
+      const side = Side(width: 6, align: 0, color: Color(0xff123456));
+      const a = BoxDecoration(
+          border: BoxBorder(
               corners: RoundedCorner(radius: 20),
               innerCorners: RoundedCorner(radius: 12),
               sides: side));
-      const b = AnyBoxDecoration(
-          border:
-              AnyBoxBorder(corners: RoundedCorner(radius: 20), sides: side));
-      const target = AnyBoxDecoration(
-          border: AnyBoxBorder(
+      const b = BoxDecoration(
+          border: BoxBorder(corners: RoundedCorner(radius: 20), sides: side));
+      const target = BoxDecoration(
+          border: BoxBorder(
               corners: RoundedCorner(radius: 20),
-              sides: AnySide(width: 80, color: Color(0xff123456))));
-      final saved = AnyDecorationTween(begin: a, end: b).lerp(.25);
-      final tween = AnyDecorationTween(
+              sides: Side(width: 80, color: Color(0xff123456))));
+      final saved = DecorationTween(begin: a, end: b).lerp(.25);
+      final tween = DecorationTween(
           begin: reverse ? target : saved, end: reverse ? saved : target);
       const size = Size(200, 100);
       expect(saved.buildContour(size, null).innerCorners.first.parameters!.p,
@@ -353,33 +349,32 @@ void main() {
         final expected = selected.buildContour(size, null);
         final actual = sample.buildContour(size, null);
         tween.lerp(.6).buildContour(const Size(240, 140), TextDirection.rtl);
-        _sameBoundary(actual, expected, AnyShapeBase.innerBorder);
-        _sameArea(actual.pathFor(AnyShapeBase.innerBorder),
-            expected.pathFor(AnyShapeBase.innerBorder));
+        _sameBoundary(actual, expected, ShapeBase.innerBorder);
+        _sameArea(actual.pathFor(ShapeBase.innerBorder),
+            expected.pathFor(ShapeBase.innerBorder));
         // Other bands and side metadata continue interpolating.
         final progress = reverse ? 1 - t : t;
         expect(actual.sides.first.width, closeTo(6 + 74 * progress, 1e-9));
-        expect(actual.pathFor(AnyShapeBase.outerBorder).getBounds().left,
+        expect(actual.pathFor(ShapeBase.outerBorder).getBounds().left,
             closeTo(-(6 + 74 * progress) * (1 - progress) / 2, 1e-5));
         if (t < 1e-8 || t > 1 - 1e-8) _sameCurves(actual, expected);
         final general = GeometryDiagnostics(forceGeneralRegions: true).run(() {
           // Resolve lazy paths inside the diagnostic scope as well.
-          final contour =
-              AnyDecorationTween(begin: tween.begin!, end: tween.end!)
-                  .lerp(t)
-                  .buildContour(size, null);
+          final contour = DecorationTween(begin: tween.begin!, end: tween.end!)
+              .lerp(t)
+              .buildContour(size, null);
           return (
-            contour.pathFor(AnyShapeBase.innerBorder),
+            contour.pathFor(ShapeBase.innerBorder),
             contour.regions(backgroundMerge: false).regions.single.$2
           );
         });
-        _sameArea(actual.pathFor(AnyShapeBase.innerBorder), general.$1);
+        _sameArea(actual.pathFor(ShapeBase.innerBorder), general.$1);
         _sameArea(actual.regions(backgroundMerge: false).regions.single.$2,
             general.$2);
         // Retarget a saved fallback again, including the endpoint whose local
         // corner outline differs from its exhausted filled area.
         for (final againReverse in [false, true]) {
-          final nested = AnyDecorationTween(
+          final nested = DecorationTween(
               begin: againReverse ? b : sample, end: againReverse ? sample : b);
           _sameCurves(
               nested
@@ -393,14 +388,14 @@ void main() {
 
   test('identity tweens return their endpoint and do not grow the sample graph',
       () {
-    final saved = AnyDecorationTween(
+    final saved = DecorationTween(
             begin: const _ProbeBox(0),
             end: const _ProbeBox(1,
-                border: AnyBoxBorder(corners: RoundedCorner(radius: 20))))
+                border: BoxBorder(corners: RoundedCorner(radius: 20))))
         .lerp(.25);
-    AnyDecoration d = saved;
+    Decoration d = saved;
     for (var i = 0; i < 40; i++) {
-      d = AnyDecorationTween(begin: d, end: d).lerp(.5);
+      d = DecorationTween(begin: d, end: d).lerp(.5);
     }
     expect(d, same(saved));
     d.buildContour(_size, null);
@@ -411,14 +406,13 @@ void main() {
   test(
       'shared nonidentical sample nodes evaluate once per layout and input context',
       () {
-    AnyDecoration older = const _ProbeBox(0);
-    AnyDecoration newer = AnyDecorationTween(
+    Decoration older = const _ProbeBox(0);
+    Decoration newer = DecorationTween(
             begin: older,
-            end: const _ProbeBox(1,
-                border: AnyBoxBorder(sides: AnySide(width: 2))))
+            end: const _ProbeBox(1, border: BoxBorder(sides: Side(width: 2))))
         .lerp(.3);
     for (var i = 0; i < 18; i++) {
-      final next = AnyDecorationTween(begin: newer, end: older).lerp(.4);
+      final next = DecorationTween(begin: newer, end: older).lerp(.4);
       older = newer;
       newer = next;
     }
@@ -441,9 +435,9 @@ void main() {
 
   test('shared nodes keep distinct offset contexts separate', () {
     const a = _SlotShape([0]), b = _SlotShape([10, 20, 30]);
-    final left = AnyDecorationTween(begin: a, end: b).lerp(.5);
-    final right = AnyDecorationTween(begin: b, end: a).lerp(.25);
-    final root = AnyDecorationTween(begin: left, end: right).lerp(.5);
+    final left = DecorationTween(begin: a, end: b).lerp(.5);
+    final right = DecorationTween(begin: b, end: a).lerp(.25);
+    final root = DecorationTween(begin: left, end: right).lerp(.5);
     final contour = root.buildContour(const Size(100, 60), null);
     expect(_SlotShape.adjusted, [
       [5],
@@ -457,15 +451,15 @@ void main() {
   });
 
   test('shared changing corner expressions normalize with bounded work', () {
-    AnyDecoration older = const AnyBoxDecoration(
-        border: AnyBoxBorder(corners: _CountingCorner(4)));
-    AnyDecoration newer = AnyDecorationTween(
+    Decoration older =
+        const BoxDecoration(border: BoxBorder(corners: _CountingCorner(4)));
+    Decoration newer = DecorationTween(
             begin: older,
-            end: const AnyBoxDecoration(
-                border: AnyBoxBorder(corners: _CountingCorner(20))))
+            end: const BoxDecoration(
+                border: BoxBorder(corners: _CountingCorner(20))))
         .lerp(.3);
     for (var i = 0; i < 16; i++) {
-      final next = AnyDecorationTween(begin: newer, end: older).lerp(.4);
+      final next = DecorationTween(begin: newer, end: older).lerp(.4);
       older = newer;
       newer = next;
     }
@@ -475,16 +469,16 @@ void main() {
   });
 
   test('nested boundary evaluation remains lazy for a source-only request', () {
-    const a = AnyBoxDecoration(
-        border: AnyBoxBorder(
+    const a = BoxDecoration(
+        border: BoxBorder(
             corners: _CountingCorner(20),
             outerCorners: RoundedCorner(radius: 40),
-            sides: AnySide(width: 6, align: 1)));
-    const b = AnyBoxDecoration(
-        border: AnyBoxBorder(
-            corners: _CountingCorner(20), sides: AnySide(width: 6, align: 1)));
-    final saved = AnyDecorationTween(begin: a, end: b).lerp(.25);
-    final next = AnyDecorationTween(begin: saved, end: b).lerp(.5);
+            sides: Side(width: 6, align: 1)));
+    const b = BoxDecoration(
+        border: BoxBorder(
+            corners: _CountingCorner(20), sides: Side(width: 6, align: 1)));
+    final saved = DecorationTween(begin: a, end: b).lerp(.25);
+    final next = DecorationTween(begin: saved, end: b).lerp(.5);
     final contour = next.buildContour(_size, null);
     contour.clipPath;
     expect(_CountingGeometry.boundaries, 0);

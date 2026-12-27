@@ -1,6 +1,6 @@
 import 'dart:ui' as ui;
 import 'package:any_borders/any_borders.dart';
-import 'package:flutter/painting.dart';
+import 'package:flutter/painting.dart' hide BoxBorder, BoxDecoration;
 import 'package:flutter_test/flutter_test.dart';
 import 'support/fill_regressions.dart';
 
@@ -23,12 +23,11 @@ void main() {
     test(
         '${corner.runtimeType} uniform border retains its hole after translation',
         () {
-      final c = AnyBoxDecoration(
+      final c = BoxDecoration(
               enableCache: false,
-              background: const AnyBackground(color: _background),
-              border: AnyBoxBorder(
-                  corners: corner,
-                  sides: const AnySide(width: 6, color: _border)))
+              background: const Background(color: _background),
+              border: BoxBorder(
+                  corners: corner, sides: const Side(width: 6, color: _border)))
           .buildContour(const Size(100, 80), TextDirection.ltr);
       final regions = c.regions(backgroundMerge: false);
       expect(regions.background!.$2.contains(const Offset(50, 40)), isTrue);
@@ -42,11 +41,11 @@ void main() {
   test('border painting leaves the solid background visible at the center',
       () async {
     final recorder = ui.PictureRecorder(), canvas = Canvas(recorder);
-    final painter = const AnyBoxDecoration(
-            background: AnyBackground(color: _background),
-            border: AnyBoxBorder(
+    final painter = const BoxDecoration(
+            background: Background(color: _background),
+            border: BoxBorder(
                 corners: RoundedCorner(radius: 20),
-                sides: AnySide(width: 6, color: _border)))
+                sides: Side(width: 6, color: _border)))
         .createBoxPainter();
     painter.paint(
         canvas,

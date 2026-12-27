@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 import 'package:any_borders/any_borders.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide BoxBorder, BoxDecoration;
 
 /// Inspect the canonical curves used by both complete paths and side fills.
 class CornerInspector extends StatefulWidget {
@@ -111,7 +111,7 @@ class _CornerInspectorState extends State<CornerInspector> {
 }
 
 class _InspectorPainter extends CustomPainter {
-  final AnyCorner corner;
+  final Corner corner;
   final double angle, width, nextWidth, align;
   final bool reflex, reported;
   const _InspectorPainter(
@@ -134,7 +134,7 @@ class _InspectorPainter extends CustomPainter {
     painter.paint(canvas, point);
   }
 
-  void drawCorner(Canvas canvas, AnyResolvedCorner c, Color color) {
+  void drawCorner(Canvas canvas, ResolvedCorner c, Color color) {
     final path = Path();
     c.appendTo(path, moveTo: true);
     canvas.drawPath(
@@ -164,22 +164,22 @@ class _InspectorPainter extends CustomPainter {
     canvas.translate(size.width / 2, size.height / 2);
     canvas.scale(scale);
     if (reported) {
-      const decoration = AnyBoxDecoration(
-          border: AnyBoxBorder(
+      const decoration = BoxDecoration(
+          border: BoxBorder(
               corners: RoundedCorner(radius: 10),
               innerCorners: RoundedCorner(radius: 10),
-              left: AnySide(width: 10, align: -1),
-              top: AnySide(width: 20, align: 0),
-              right: AnySide(width: 30, align: 1),
-              bottom: AnySide(width: 40, align: 0)));
+              left: Side(width: 10, align: -1),
+              top: Side(width: 20, align: 0),
+              right: Side(width: 30, align: 1),
+              bottom: Side(width: 40, align: 0)));
       final c =
           decoration.buildContour(const Size(210, 110), TextDirection.ltr);
       canvas.scale(1.6);
       canvas.translate(-105, -55);
       for (final entry in [
-        (AnyShapeBase.outerBorder, orange, c.outerCorners),
-        (AnyShapeBase.innerBorder, green, c.innerCorners),
-        (AnyShapeBase.shapeBorder, blue, c.shapeCorners)
+        (ShapeBase.outerBorder, orange, c.outerCorners),
+        (ShapeBase.innerBorder, green, c.innerCorners),
+        (ShapeBase.shapeBorder, blue, c.shapeCorners)
       ]) {
         canvas.drawPath(
             c.pathFor(entry.$1),
@@ -198,7 +198,7 @@ class _InspectorPainter extends CustomPainter {
       final theta = angle * math.pi / 180 * (reflex ? -1 : 1),
           u = Offset(math.cos(theta), math.sin(theta)),
           v = const Offset(1, 0);
-      final f = AnyCornerFrame(
+      final f = CornerFrame(
           vertex: Offset.zero,
           previousRay: u,
           nextRay: v,

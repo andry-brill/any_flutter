@@ -1,7 +1,8 @@
 import 'dart:convert';
 import 'dart:ui' as ui;
 import 'package:any_borders/any_borders.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart'
+    hide BoxBorder, BoxDecoration, Decoration;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 // Exercise the example package from the root package test suite.
@@ -58,9 +59,9 @@ void main() {
     await tester.tap(find.byTooltip('Curves and breaks'));
     await tester.pumpAndSettle();
     final preview = find.byKey(const ValueKey('border-preview'));
-    AnyDecoration decoration() =>
-        tester.widget<DecoratedBox>(preview).decoration as AnyDecoration;
-    AnyContour contour() =>
+    Decoration decoration() =>
+        tester.widget<DecoratedBox>(preview).decoration as Decoration;
+    Contour contour() =>
         decoration().buildContour(const Size(340, 188), TextDirection.ltr);
     expect(contour().segmentAt(0).pieceCount, 2);
     for (final type in ['Line', 'Arc', 'Biarc']) {
@@ -75,10 +76,10 @@ void main() {
       await tester.pumpAndSettle();
     }
     final c = contour();
-    expect(c.sides.first.dash!.cap, AnyDashCap.round);
+    expect(c.sides.first.dash!.cap, DashCap.round);
     expect(c.regions(backgroundMerge: false).overlays, isEmpty);
 
-    final menu = find.byType(DropdownButton<AnyDashFlow>);
+    final menu = find.byType(DropdownButton<DashFlow>);
     Slider phase() => tester.widget<Slider>(find.byType(Slider).at(1));
     FilterChip chip(String label) =>
         tester.widget<FilterChip>(find.widgetWithText(FilterChip, label));
@@ -88,6 +89,7 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    expect(chip('Flip slashes').onSelected, isNull);
     expect(chip('Corners').onSelected, isNull);
     expect(chip('Dash length').selected, isTrue);
     await toggle('Dash length');
@@ -95,10 +97,10 @@ void main() {
     phase().onChanged!(14.1);
     await tester.pumpAndSettle();
     for (final (label, mode) in const [
-      ('Fit corners', AnyDashFlow.fitCorners),
-      ('Solid corners', AnyDashFlow.solidCorners),
-      ('Restart per side', AnyDashFlow.restartPerSide),
-      ('Continuous', AnyDashFlow.continuous),
+      ('Fit corners', DashFlow.fitCorners),
+      ('Solid corners', DashFlow.solidCorners),
+      ('Restart per side', DashFlow.restartPerSide),
+      ('Continuous', DashFlow.continuous),
     ]) {
       await tester.ensureVisible(menu);
       await tester.tap(menu);
@@ -108,7 +110,7 @@ void main() {
       expect(contour().sides.first.dash!.flow, mode);
       expect(phase().onChanged != null, mode.usesPhase);
       expect(phase().value, 14.1);
-      if (mode == AnyDashFlow.fitCorners) {
+      if (mode == DashFlow.fitCorners) {
         // Entering a corner flow with no targets restores the default.
         expect(chip('Dash length').selected, isTrue);
         expect(chip('Dash length').onSelected, isNull);
@@ -119,7 +121,7 @@ void main() {
         await toggle('Gap length');
         expect(contour().sides.first.dash!.resizing, {DashResize.corners});
         expect(chip('Corners').onSelected, isNull);
-      } else if (mode == AnyDashFlow.solidCorners) {
+      } else if (mode == DashFlow.solidCorners) {
         expect(chip('Corners').selected, isTrue);
         await toggle('Gap length');
         expect(contour().sides.first.dash!.resizing,
@@ -134,11 +136,15 @@ void main() {
     await tester.ensureVisible(find.text('Dashes'));
     await tester.tap(find.text('Dashes'));
     await tester.pumpAndSettle();
-    expect(tester.widget<DropdownButton<AnyDashFlow>>(menu).onChanged, isNull);
+    expect(tester.widget<DropdownButton<DashFlow>>(menu).onChanged, isNull);
     expect(contour().sides.first.dash, isNull);
     expect(chip('Gap length').onSelected, isNull);
 
     await toggle('Markers');
+    await toggle('Flip slashes');
+    final flipped = (decoration().border as BoxBorder).breaks.single.marker;
+    expect((flipped as SlashMarker).flip, isTrue);
+    await toggle('Flip slashes');
     await toggle('Point trims');
     expect(contour().count, 6);
     expect(contour().regions(backgroundMerge: false).overlays, hasLength(2));
@@ -146,6 +152,7 @@ void main() {
     await toggle('Wave');
     await toggle('Double slash');
     await toggle('Dot');
+    expect(chip('Flip slashes').onSelected, isNull);
     final sliders = tester.widgetList<Slider>(find.byType(Slider)).toList();
     sliders[2].onChanged!(9);
     sliders[3].onChanged!(20);
@@ -161,7 +168,7 @@ void main() {
     await toggle('Triple slash');
     expect(contour().sides[1].end, const NotchedSideEnd(trim: 9));
     await toggle('Box break');
-    final box = decoration().border as AnyBoxBorder;
+    final box = decoration().border as BoxBorder;
     expect(box.breaks.single.ends, isA<NotchedSideEnd>());
     expect(
         box.breaks.single.marker,
@@ -169,7 +176,7 @@ void main() {
             count: 3,
             overhang: 5,
             width: 2.5,
-            fill: AnySide(color: Color(0xffbb4624))));
+            fill: Side(color: Color(0xffbb4624))));
     expect(contour().count, 4);
     expect(contour().regions(backgroundMerge: false).overlays, hasLength(2));
     expect(tester.takeException(), isNull);
@@ -270,21 +277,21 @@ void main() {
     Finder tile(String title) =>
         find.byWidgetPredicate((w) => w is example.E && w.title == title);
     final first = tile('No horizontal');
-    final peer = tile('Any corner');
+    final peer = tile('Mixed corners');
     final otherRow = tile('Gradient steps');
-    AnyDecoration decoration(Finder e) => tester
+    Decoration decoration(Finder e) => tester
         .widget<DecoratedBox>(
             find.descendant(of: e, matching: find.byType(DecoratedBox)).first)
-        .decoration as AnyDecoration;
+        .decoration as Decoration;
     final widget = tester.widget<example.E>(first);
     final otherBegin = tester.widget<example.E>(otherRow).begin;
     expect(decoration(first), widget.begin);
     expect(find.byType(example.E).evaluate().length, lessThan(21));
-    await tester.tap(find.text('AnyBoxDecoration'));
+    await tester.tap(find.text('BoxDecoration'));
     await tester.pumpAndSettle();
     expect(decoration(first), widget.begin);
 
-    final title = tester.getRect(find.text('AnyBoxDecoration'));
+    final title = tester.getRect(find.text('BoxDecoration'));
     final list = tester.getRect(find.byType(ListView));
     final a = tester.getRect(first), b = tester.getRect(otherRow);
     final gutter = (list.left + title.left) / 2;

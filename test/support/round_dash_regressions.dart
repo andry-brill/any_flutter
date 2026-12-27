@@ -1,42 +1,42 @@
 import 'dart:ui' as ui;
 
 import 'package:any_borders/any_borders.dart';
-import 'package:flutter/painting.dart';
+import 'package:flutter/painting.dart' hide BoxBorder, BoxDecoration;
 
 const _red = Color(0x80ff0000);
 const _blue = Color(0x800000ff);
 
-AnyBoxDecoration _example(double phase, bool mixed,
-    {AnyDashFlow flow = AnyDashFlow.continuous}) {
+BoxDecoration _example(double phase, bool mixed,
+    {DashFlow flow = DashFlow.continuous}) {
   const tangent = Offset(1, -1.75);
-  final horizontal = AnySide(
+  final horizontal = Side(
     width: 10,
     align: 0,
     color: _red,
-    dash: AnyDash(
+    dash: Dash(
         pattern: const [18, 14],
         phase: phase,
         // Reproduce the original phase-sensitive cuts at exact distances.
         resizing: flow.usesPhase ? const {} : const {DashResize.dashes},
-        cap: AnyDashCap.round,
+        cap: DashCap.round,
         flow: flow),
   );
   final vertical = mixed
       ? horizontal.copyWith(
           gradient: const LinearGradient(colors: [_blue, _blue]))
       : horizontal;
-  return AnyBoxDecoration(
+  return BoxDecoration(
     enableCache: false,
-    border: AnyBoxBorder(
+    border: BoxBorder(
       sides: horizontal,
       right: vertical,
       left: vertical,
       corners: const RoundedCorner(radius: 18),
-      profiles: const AnyBoxBorderProfiles(
-          top: AnySegmentProfile(
-              AnyBiarc(startTangent: tangent, endTangent: tangent))),
+      profiles: const BoxBorderProfiles(
+          top: SegmentProfile(
+              Biarc(startTangent: tangent, endTangent: tangent))),
       breaks: const [
-        AnyBoxBreak.horizontal(
+        BoxBreak.horizontal(
           ends: ZigZagSideEnd(trim: 13.8, depth: 3),
           marker: SlashMarker.doubleSlash(overhang: 5, width: 2.5),
         )
@@ -47,7 +47,7 @@ AnyBoxDecoration _example(double phase, bool mixed,
 
 // A 20 px neck collapses between the two 12 px inside borders. Keep
 // the corner under test well away from the collapsed part of the ring.
-AnyContour _neck() {
+Contour _neck() {
   const vertices = [
     Offset(100, 0),
     Offset(160, 0),
@@ -62,25 +62,25 @@ AnyContour _neck() {
     Offset(60, 20),
     Offset(100, 20),
   ];
-  return AnyContour(
+  return Contour(
     background: null,
-    backgroundBase: AnyShapeBase.shapeBorder,
-    clipBase: AnyShapeBase.innerBorder,
-    shadowBase: AnyShapeBase.outerBorder,
+    backgroundBase: ShapeBase.shapeBorder,
+    clipBase: ShapeBase.innerBorder,
+    shadowBase: ShapeBase.outerBorder,
     points: [
       for (var i = 0; i < vertices.length; i++)
-        AnyPoint(
+        Point(
           point: vertices[i],
           shape: RoundedCorner(radius: i == 1 ? 18 : 0),
-          side: AnySide(
+          side: Side(
               width: 12,
-              align: AnySide.alignInside,
+              align: Side.alignInside,
               color: i.isEven ? _red : _blue,
-              dash: const AnyDash(
+              dash: const Dash(
                   pattern: [18, 14],
                   resizing: {},
                   phase: 27,
-                  cap: AnyDashCap.round)),
+                  cap: DashCap.round)),
         ),
     ],
   );
@@ -155,11 +155,11 @@ Future<int> checkRoundDashRegressions() async {
   // Probe both owners of each corner, including the closing seam. The
   // top-right turn measures 39.37 px. At 16 px from its split the fitted
   // dash has ended (9 px plus its cap), while a solid turn still paints.
-  for (final flow in [AnyDashFlow.fitCorners, AnyDashFlow.solidCorners]) {
+  for (final flow in [DashFlow.fitCorners, DashFlow.solidCorners]) {
     final d = _example(14.1, true, flow: flow);
     final renderer = d.resolveRenderer(config);
     final corners = d.buildContour(size, TextDirection.ltr).shapeCorners;
-    final solid = flow == AnyDashFlow.solidCorners;
+    final solid = flow == DashFlow.solidCorners;
     try {
       await verify(
           'biarc $flow', (canvas) => renderer.paint(canvas, Offset.zero), {
@@ -182,21 +182,21 @@ Future<int> checkRoundDashRegressions() async {
   // These caps meet short diagonal rails tangentially. PathOps can
   // reject different intersections on CanvasKit and the native engine.
   for (final (phase, x) in const [(5.0, 105.0), (15.0, 75.0), (28.0, 65.0)]) {
-    final tooth = AnySide(
+    final tooth = Side(
         width: 10,
         align: 0,
         color: _red,
-        dash: AnyDash(
+        dash: Dash(
             pattern: const [18, 14],
             resizing: const {},
             phase: phase,
-            cap: AnyDashCap.round));
-    final zigzag = AnyBoxDecoration(
-        border: AnyBoxBorder(
+            cap: DashCap.round));
+    final zigzag = BoxDecoration(
+        border: BoxBorder(
       sides: tooth,
       corners: const RoundedCorner(radius: 18),
-      profiles: const AnyBoxBorderProfiles(
-          top: AnyZigZagProfile(count: 6, depth: 10)),
+      profiles:
+          const BoxBorderProfiles(top: ZigZagProfile(count: 6, depth: 10)),
     ));
     final renderer = zigzag.resolveRenderer(const ImageConfiguration(
         size: Size(120, 78),

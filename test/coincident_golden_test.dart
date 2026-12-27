@@ -1,23 +1,23 @@
 import 'dart:ui' as ui;
 
 import 'package:any_borders/any_borders.dart';
-import 'package:any_borders/any_extras.dart';
-import 'package:flutter/painting.dart';
+import 'package:any_borders/extras.dart';
+import 'package:flutter/painting.dart' hide Border, BoxBorder, Decoration;
 import 'package:flutter_test/flutter_test.dart';
 
 const _size = Size(112, 66);
-const _background = AnyBackground(color: Color(0xffd9f3ef));
-const _top = AnySide(width: 7, align: 0, color: Color(0xff005d62));
-const _right = AnySide(width: 9, align: 0, color: Color(0xff2051a4));
-const _bottom = AnySide(width: 6, align: 0, color: Color(0xffbb4624));
-const _left = AnySide(width: 5, align: 0, color: Color(0xff84499c));
+const _background = Background(color: Color(0xffd9f3ef));
+const _top = Side(width: 7, align: 0, color: Color(0xff005d62));
+const _right = Side(width: 9, align: 0, color: Color(0xff2051a4));
+const _bottom = Side(width: 6, align: 0, color: Color(0xffbb4624));
+const _left = Side(width: 5, align: 0, color: Color(0xff84499c));
 
-AnyTabDecoration _tab(double left, double right, {bool outward = true}) =>
-    AnyTabDecoration(
+TabDecoration _tab(double left, double right, {bool outward = true}) =>
+    TabDecoration(
       enableCache: false,
       offsetOutward: outward,
       background: _background,
-      border: AnyBoxBorder(
+      border: BoxBorder(
         top: _top,
         right: _right,
         bottom: _bottom,
@@ -28,7 +28,7 @@ AnyTabDecoration _tab(double left, double right, {bool outward = true}) =>
       ),
     );
 
-class _ExtraVertices extends AnyDecoration {
+class _ExtraVertices extends Decoration {
   final bool curved;
   const _ExtraVertices(this.curved)
       : super(background: _background, enableCache: false);
@@ -40,17 +40,17 @@ class _ExtraVertices extends AnyDecoration {
   int get hashCode => Object.hash(runtimeType, curved);
 
   @override
-  List<AnyPoint> buildPoints(Rect bounds, TextDirection? direction,
-      AnyBorder border, List<double> sideOffsets) {
-    AnyPoint extra(Offset position) => point(position,
+  List<Point> buildPoints(Rect bounds, TextDirection? direction, Border border,
+      List<double> sideOffsets) {
+    Point extra(Offset position) => point(position,
         border: border,
         shape: const BevelCorner(radius: 23),
-        side: const AnySide(width: 20, color: Color(0xffff00ff)));
+        side: const Side(width: 20, color: Color(0xffff00ff)));
     return [
       point(bounds.topLeft,
           border: border,
           side: _top,
-          segment: curved ? const AnyArc(bulge: .22) : const AnyLine(),
+          segment: curved ? const Arc(bulge: .22) : const Line(),
           shape: const RoundedCorner(radius: 11)),
       extra(bounds.topRight),
       extra(bounds.topRight),
@@ -58,7 +58,7 @@ class _ExtraVertices extends AnyDecoration {
           border: border,
           shape: const RoundedCorner(radius: 16),
           side: _right.copyWith(
-              dash: const AnyDash(pattern: [12, 13], cap: AnyDashCap.round))),
+              dash: const Dash(pattern: [12, 13], cap: DashCap.round))),
       point(bounds.bottomRight,
           border: border, side: _bottom, shape: const BevelCorner(radius: 10)),
       point(bounds.bottomLeft,
@@ -79,7 +79,7 @@ void main() {
       _tab(0, 0),
       _tab(0, 16),
       _tab(16, 0, outward: false),
-      AnyDecorationTween(begin: _tab(0, 6), end: _tab(0, 18)).lerp(.5),
+      DecorationTween(begin: _tab(0, 6), end: _tab(0, 18)).lerp(.5),
       const _ExtraVertices(false),
       const _ExtraVertices(true),
     ];

@@ -24,7 +24,7 @@ String signature(Object value) {
   return '${bytes.length}:${a.toRadixString(16)}:${b.toRadixString(16)}';
 }
 
-Object cornerData(AnyResolvedCorner corner) => [
+Object cornerData(ResolvedCorner corner) => [
       corner.source.runtimeType.toString(),
       corner.source.p,
       corner.source.n,
@@ -131,7 +131,7 @@ void main() {
 
   test('canonical geometry, ownership and work characterization', () {
     final actual = <String, Object>{};
-    void capture(String name, List<AnyContour> Function() build) {
+    void capture(String name, List<Contour> Function() build) {
       final work = GeometryDiagnostics();
       final data = work.run(() {
         final contours = build();
@@ -189,7 +189,7 @@ void main() {
       for (final t in [0.1, 0.5, 0.9]) {
         capture(
             '[$index] ${example.title} t=$t',
-            () => AnyDecorationTween(begin: example.begin, end: example.end)
+            () => DecorationTween(begin: example.begin, end: example.end)
                 .lerp(t)
                 .buildContours(const Size(200, 100), TextDirection.ltr));
       }
@@ -198,7 +198,7 @@ void main() {
       for (final angle in [30, 90, 150]) {
         final a = sign * angle * math.pi / 180;
         final u = Offset(math.cos(a), math.sin(a));
-        final frame = AnyCornerFrame(
+        final frame = CornerFrame(
           vertex: const Offset(17, -31),
           previousRay: u,
           nextRay: const Offset(1, 0),
@@ -206,7 +206,7 @@ void main() {
           nextNormal: const Offset(0, 1),
           winding: 1,
         );
-        for (final c in <AnyCorner>[
+        for (final c in <Corner>[
           for (final converter in CornerConverter.values) ...[
             RoundedCorner.elliptical(p: 30, n: 10, converter: converter),
             BevelCorner.elliptical(p: 30, n: 10, converter: converter),

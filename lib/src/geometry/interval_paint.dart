@@ -3,7 +3,7 @@ part of 'core.dart';
 // Arc length is only needed for paint effects. Polynomial corner pieces use
 // adaptive Gauss integration. Native rails use their exact length.
 class _CornerMeasure {
-  final AnyResolvedCorner corner;
+  final ResolvedCorner corner;
   final List<double> times = [0], distances = [0];
   _CornerMeasure(this.corner) {
     for (final s in corner.segments) {
@@ -23,7 +23,7 @@ class _CornerMeasure {
       visit(0, 1, _length(s, 0, 1), 0);
     }
   }
-  static double _length(AnyCornerSegment s, double a, double b) {
+  static double _length(CornerSegment s, double a, double b) {
     if (s.isLine) return (s.end - s.start).distance * (b - a);
     final m = (a + b) / 2,
         h = (b - a) / 2,
@@ -93,7 +93,7 @@ sealed class _Section {
 }
 
 final class _SideSection extends _Section {
-  final AnySegmentChain rail, outer, inner;
+  final SegmentChain rail, outer, inner;
   _SideSection(this.rail, this.outer, this.inner) : super(0, 1, rail.length);
 
   @override
@@ -125,7 +125,7 @@ final class _SideSection extends _Section {
 
 final class _CornerSection extends _Section {
   final _CornerMeasure measure;
-  final AnyResolvedCorner outer, inner;
+  final ResolvedCorner outer, inner;
   final double start;
   _CornerSection(this.measure, this.outer, this.inner, double low, double high)
       : start = measure.distance(low),
@@ -177,9 +177,8 @@ class _Track {
     return part.point(part.param(s - starts[i]), which);
   }
 
-  AnySideFrame frame(double s, double gap, bool isStart,
-      [double overhang = 0]) {
-    return AnySideFrame._(
+  SideFrame frame(double s, double gap, bool isStart, [double overhang = 0]) {
+    return SideFrame._(
         point(s, 1), point(s, 2), directionAt(s), gap, overhang, isStart);
   }
 
@@ -238,10 +237,8 @@ Iterable<_Section> _matchedSections(_Span s, _Span x, _Span y) sync* {
     final vx = i == cuts.length ? 1.0 : map(a, u),
         vy = i == cuts.length ? 1.0 : map(b, u);
     if (u > prev || vx - px > 1e-9 || vy - py > 1e-9) {
-      yield _SideSection(
-          AnySegmentChain._([s.slice(prev, u)]),
-          AnySegmentChain._([x.slice(px, vx)]),
-          AnySegmentChain._([y.slice(py, vy)]));
+      yield _SideSection(SegmentChain._([s.slice(prev, u)]),
+          SegmentChain._([x.slice(px, vx)]), SegmentChain._([y.slice(py, vy)]));
     }
     prev = u;
     px = vx;
@@ -252,23 +249,23 @@ Iterable<_Section> _matchedSections(_Span s, _Span x, _Span y) sync* {
 class _Gap {
   final double start, end;
   // Preserve the two exposed ends independently when cuts overlap.
-  final AnySideEnd before, after;
-  final AnyMarker? marker;
+  final SideEnd before, after;
+  final Marker? marker;
   const _Gap(this.start, this.end, this.before, this.after, [this.marker]);
 }
 
 class _IntervalPaint {
-  final AnyContour c;
+  final Contour c;
   _IntervalPaint(this.c);
   late final measures =
       List.generate(c.count, (i) => _CornerMeasure(c.shapeCorners[i]));
   late final tracks = List.generate(c.count, _track);
-  AnySegmentChain _rail(List<AnyResolvedCorner> corners, int i) =>
+  SegmentChain _rail(List<ResolvedCorner> corners, int i) =>
       c._curved?.rail(corners, i) ??
-      AnySegmentChain._(
+      SegmentChain._(
           [_Span.line(corners[i].end, corners[c._wrap(i + 1)].start)]);
 
-  List<int>? _matches(AnySegmentChain source, AnySegmentChain target) {
+  List<int>? _matches(SegmentChain source, SegmentChain target) {
     final result = <int>[];
     int j = 0;
     for (final s in source._parts) {
@@ -305,7 +302,7 @@ class _IntervalPaint {
         if (xi < a || yi < b) {
           final pos = m == s.pieceCount ? s.end : s._parts[m].a;
           sections.add(_SideSection(
-              AnySegmentChain._([_Span.line(pos, pos)]),
+              SegmentChain._([_Span.line(pos, pos)]),
               x._slice(x._starts[xi], x._starts[a]),
               y._slice(y._starts[yi], y._starts[b])));
         }
@@ -322,15 +319,16 @@ class _IntervalPaint {
     return _Track(sections);
   }
 
-  late final groups = List.generate(c.count, (i) => c._points[i].boxEdge?.edge);
+  late final groups =
+      List.generate(c.count, (i) => c._points[i]._boxEdge?.edge);
   late final gaps = List.generate(c.count, (_) => <_Gap>[]);
-  final overlays = <(AnyFill, Path)>[];
+  final overlays = <(Fill, Path)>[];
   late final areas = c._sideAreas();
   bool _same(int a, int b) => groups[a] != null && groups[a] == groups[b];
 
   // Each box profile is one logical side, including any intermediate bends.
   void _cuts(int first, int last) {
-    final info = c._points[first].boxEdge, side = c.sides[first];
+    final info = c._points[first]._boxEdge, side = c.sides[first];
     final start = side.start, end = side.end;
     if (start == null && end == null && (info == null || info.breaks.isEmpty)) {
       return;
@@ -429,7 +427,7 @@ class _IntervalPaint {
     }
   }
 
-  void _pointMarker(int i, AnyMarker marker) {
+  void _pointMarker(int i, Marker marker) {
     final j = c._wrap(i - 1), prev = c.sides[j], side = c.sides[i];
     final joint = c.frames[i];
     var tangent = c.shapeCorners[i].tangentAt(.5);
@@ -441,12 +439,12 @@ class _IntervalPaint {
     // Generated vertices inside a profile have no trims of their own.
     final gap =
         _same(j, i) ? 0.0 : (prev.end?.trim ?? 0.0) + (side.start?.trim ?? 0.0);
-    final frame = AnySideFrame._(c.outerCorners[i].pointAt(.5),
+    final frame = SideFrame._(c.outerCorners[i].pointAt(.5),
         c.innerCorners[i].pointAt(.5), tangent, gap, marker.overhang, false);
     _marker(i, frame, marker, previous: j);
   }
 
-  void _marker(int i, AnySideFrame f, AnyMarker marker, {int? previous}) {
+  void _marker(int i, SideFrame f, Marker marker, {int? previous}) {
     assert(diagnostics.record(diagnostics.GeometryWork.marker));
     final side = c.sides[i];
     final fill = marker.fill ??
@@ -487,7 +485,7 @@ class _IntervalPaint {
         t.width > 0 &&
         a != null &&
         b != null &&
-        (a.flow == AnyDashFlow.continuous || _same(i, j)) &&
+        (a.flow == DashFlow.continuous || _same(i, j)) &&
         a._samePattern(b);
   }
 
@@ -684,7 +682,7 @@ class _IntervalPaint {
   void _roundRuns(List<List<(double, double)>> runs) {
     for (int i = 0; i < c.count; i++) {
       final side = c.sides[i];
-      if (side.dash?.cap != AnyDashCap.round || !side.hasFill) continue;
+      if (side.dash?.cap != DashCap.round || !side.hasFill) continue;
       final t = tracks[i];
       final prev = c._wrap(i - 1), next = c._wrap(i + 1);
       final joinPrev = _continuous(prev, i) &&
@@ -728,7 +726,7 @@ class _IntervalPaint {
       _Track track,
       double s,
       bool reverse,
-      AnySideEnd? style,
+      SideEnd? style,
       double outsideAt,
       double insideAt,
       int? roundSide,
@@ -739,7 +737,7 @@ class _IntervalPaint {
     final target = reverse ? a : b;
     if (style != null) {
       final frame =
-          AnySideFrame._(a, b, track.directionAt(s), room, 0, reverse != cut);
+          SideFrame._(a, b, track.directionAt(s), room, 0, reverse != cut);
       final pieces = style.buildSegments(frame);
       if (pieces.isEmpty ||
           (pieces.first.start - a).distance > .001 ||
@@ -774,7 +772,7 @@ class _IntervalPaint {
     final startEnd = cut ? before?.before : before?.after;
     final finishEnd = cut ? after?.after : after?.before;
     ({double outer, double inner}) contacts(
-        double s, _Gap? g, AnySideEnd? style, bool isStart) {
+        double s, _Gap? g, SideEnd? style, bool isStart) {
       if (g == null || style == null) return (outer: s, inner: s);
       final limit = math.min((hi - lo) * .45, (g.end - g.start) * .45);
       final delta = style.boundaryOffsets(isStart: isStart, limit: limit);
@@ -801,7 +799,7 @@ class _IntervalPaint {
 
   Path _sideMask(int i, List<(double, double)> ranges, Path original) {
     final side = c.sides[i];
-    if (side.dash?.cap == AnyDashCap.round) return _roundMask(i, original);
+    if (side.dash?.cap == DashCap.round) return _roundMask(i, original);
     final cuts = gaps[i];
     if (cuts.isEmpty && side.dash == null) return original;
     final path = Path(), t = tracks[i];
@@ -835,7 +833,7 @@ class _IntervalPaint {
     return path;
   }
 
-  AnyRegions build() {
+  Regions build() {
     assert(diagnostics.record(diagnostics.GeometryWork.distanceMap));
     final bg = c.backgroundPath, fill = c.background;
     for (int i = 0; i < c.count;) {
@@ -852,7 +850,7 @@ class _IntervalPaint {
     }
     final runs = _ranges();
     _roundRuns(runs);
-    final groups = <AnySide>[], paths = <Path>[], refs = <Path>[];
+    final groups = <Side>[], paths = <Path>[], refs = <Path>[];
     for (int i = 0; i < c.count; i++) {
       final side = c.sides[i];
       if (side.width == 0 || !side.hasFill) continue;
@@ -872,7 +870,7 @@ class _IntervalPaint {
       for (int i = 0; i < paths.length; i++)
         if (!paths[i].getBounds().isEmpty) i
     ];
-    return AnyRegions(
+    return Regions(
         background: bg != null && fill != null ? (fill, bg) : null,
         regions:
             List.unmodifiable([for (final i in visible) (groups[i], paths[i])]),

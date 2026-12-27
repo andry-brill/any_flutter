@@ -1,7 +1,7 @@
 import 'dart:ui';
 
 import 'package:any_borders/any_borders.dart';
-import 'package:any_borders/any_extras.dart';
+import 'package:any_borders/extras.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -10,18 +10,18 @@ void main() {
       () {
     for (final outward in [true, false]) {
       for (final align in [-1.0, 0.0, 1.0]) {
-        final decoration = AnyTabDecoration(
+        final decoration = TabDecoration(
             offsetOutward: outward,
             enableCache: false,
-            border: AnyBoxBorder(
+            border: BoxBorder(
                 corners: const RoundedCorner(radius: 18),
-                sides: AnySide(
+                sides: Side(
                     width: 10, align: align, color: const Color(0xff000000))));
         final c =
             decoration.buildContour(const Size(100, 70), TextDirection.ltr);
         final inside = 10 * (1 - align) / 2, outside = 10 * (1 + align) / 2;
-        final inner = c.pathFor(AnyShapeBase.innerBorder),
-            outer = c.pathFor(AnyShapeBase.outerBorder);
+        final inner = c.pathFor(ShapeBase.innerBorder),
+            outer = c.pathFor(ShapeBase.outerBorder);
         expect(inner.contains(Offset(50, 70 - inside - 0.1)), isTrue);
         expect(inner.contains(Offset(50, 70 - inside + 0.1)), isFalse);
         expect(outer.contains(Offset(50, 70 + outside - 0.1)), isTrue);
@@ -38,8 +38,8 @@ void main() {
     }
   });
   test('derives outward tab offsets from bottom corner extents by default', () {
-    const decoration = AnyTabDecoration(
-      border: AnyBoxBorder(
+    const decoration = TabDecoration(
+      border: BoxBorder(
         bottomLeft: RoundedCorner.elliptical(p: 12, n: 4),
         bottomRight: RoundedCorner.elliptical(p: 8, n: 24),
       ),
@@ -59,9 +59,9 @@ void main() {
   });
 
   test('can inset tab offsets inside the bounds', () {
-    const decoration = AnyTabDecoration(
+    const decoration = TabDecoration(
       offsetOutward: false,
-      border: AnyBoxBorder(
+      border: BoxBorder(
         bottomLeft: RoundedCorner.elliptical(p: 12, n: 4),
         bottomRight: RoundedCorner.elliptical(p: 8, n: 24),
       ),
@@ -81,8 +81,8 @@ void main() {
   });
 
   test('normalizes oversized bottom corner extents to fit width', () {
-    const decoration = AnyTabDecoration(
-      border: AnyBoxBorder(
+    const decoration = TabDecoration(
+      border: BoxBorder(
         bottomLeft: RoundedCorner.elliptical(p: 80, n: 0),
         bottomRight: RoundedCorner.elliptical(p: 0, n: 40),
       ),
@@ -99,9 +99,43 @@ void main() {
     expect(points[5].point.dx, 120);
   });
 
+  test('oversized inset feet keep a visible body at finite and infinite radii',
+      () {
+    const size = Size(100, 60);
+    for (final radius in [50.0, 60.0, double.infinity]) {
+      final tab = TabDecoration(
+          offsetOutward: false,
+          border: BoxBorder(
+              corners: RoundedCorner(radius: radius),
+              sides: const Side(width: 4, color: Color(0xff224466))));
+      final c = tab.buildContour(size, null);
+      expect(c.count, 6);
+      expect(c.segmentAt(2).length, 50);
+      expect(c.clipPath.contains(const Offset(50, 30)), isTrue);
+      expect(c.regions(backgroundMerge: false).regions, isNotEmpty);
+    }
+  });
+
+  test('oversized asymmetric inset feet scale together inside fitted bounds',
+      () {
+    const size = Size(160, 100);
+    const tab = TabDecoration(
+        offsetOutward: false,
+        border: BoxBorder(
+            ratio: 1,
+            bottomLeft: RoundedCorner.elliptical(p: 80),
+            bottomRight: RoundedCorner.elliptical(n: 20)));
+    final points = tab.points(Offset.zero & size, null);
+    expect(points[0].point.dx, 30);
+    expect(points[1].point.dx, 70);
+    expect(points[4].point.dx, 120);
+    expect(points[5].point.dx, 130);
+    expect(tab.buildContour(size, null).clipPath.getBounds().isEmpty, isFalse);
+  });
+
   test('resolves collapsed tab feet while keeping all authored points', () {
-    const decoration = AnyTabDecoration(
-      border: AnyBoxBorder(
+    const decoration = TabDecoration(
+      border: BoxBorder(
         bottomLeft: RoundedCorner.elliptical(p: 0, n: 0),
         bottomRight: RoundedCorner.elliptical(p: 0, n: 0),
       ),
@@ -124,18 +158,18 @@ void main() {
   });
 
   test('lerp moves the collapsed outward tab foot continuously', () {
-    const collapsed = AnyTabDecoration(
-      border: AnyBoxBorder(
+    const collapsed = TabDecoration(
+      border: BoxBorder(
         bottomLeft: RoundedCorner.elliptical(p: 0, n: 0),
       ),
     );
-    const expanded = AnyTabDecoration(
-      border: AnyBoxBorder(
+    const expanded = TabDecoration(
+      border: BoxBorder(
         bottomLeft: RoundedCorner.elliptical(p: 20, n: 0),
       ),
     );
 
-    final points = AnyPoint.lerp(
+    final points = Point.lerp(
       collapsed.points(Offset.zero & const Size(100, 40), TextDirection.ltr),
       expanded.points(Offset.zero & const Size(100, 40), TextDirection.ltr),
       0.75,
@@ -145,29 +179,28 @@ void main() {
     expect(points[0].point, const Offset(-15, 40));
   });
 
-  test('AnyTabDecoration equality is based on AnyBoxBorder and runtimeType',
-      () {
-    const a = AnyTabDecoration(
-      border: AnyBoxBorder(
+  test('TabDecoration equality is based on BoxBorder and runtimeType', () {
+    const a = TabDecoration(
+      border: BoxBorder(
         bottomLeft: RoundedCorner.elliptical(p: 12, n: 4),
         bottomRight: RoundedCorner.elliptical(p: 8, n: 24),
       ),
     );
-    const b = AnyTabDecoration(
-      border: AnyBoxBorder(
+    const b = TabDecoration(
+      border: BoxBorder(
         bottomLeft: RoundedCorner.elliptical(p: 12, n: 4),
         bottomRight: RoundedCorner.elliptical(p: 8, n: 24),
       ),
     );
-    const c = AnyTabDecoration(
-      border: AnyBoxBorder(
+    const c = TabDecoration(
+      border: BoxBorder(
         bottomLeft: RoundedCorner.elliptical(p: 16, n: 4),
         bottomRight: RoundedCorner.elliptical(p: 8, n: 24),
       ),
     );
-    const d = AnyTabDecoration(
+    const d = TabDecoration(
       offsetOutward: false,
-      border: AnyBoxBorder(
+      border: BoxBorder(
         bottomLeft: RoundedCorner.elliptical(p: 12, n: 4),
         bottomRight: RoundedCorner.elliptical(p: 8, n: 24),
       ),
@@ -176,6 +209,6 @@ void main() {
     expect(a, b);
     expect(a, isNot(c));
     expect(a, isNot(d));
-    expect(a, isNot(AnyBoxDecoration(border: a.border)));
+    expect(a, isNot(BoxDecoration(border: a.border)));
   });
 }

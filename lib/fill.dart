@@ -2,10 +2,10 @@ import 'package:flutter/painting.dart';
 
 /// Shared fill contract for decorations, sides, backgrounds, and shadows.
 ///
-/// An [AnyFill] can paint a solid [color], a [gradient], an [image], or a
+/// A [Fill] can paint a solid [color], a [gradient], an [image], or a
 /// combination of a base fill and an image. Implementers usually mix in
-/// [MAnyFill] to get consistent fill comparison and paint creation behavior.
-abstract class AnyFill {
+/// [MFill] to get consistent fill comparison and paint creation behavior.
+abstract class Fill {
   /// Solid color used as the base fill.
   Color? get color;
 
@@ -24,7 +24,7 @@ abstract class AnyFill {
   bool get isAntiAlias;
 
   /// Returns true when this fill has the same visual fill options as [other].
-  bool isSameAs(AnyFill other);
+  bool isSameAs(Fill other);
 
   /// Whether this fill has any paintable content.
   bool get hasFill;
@@ -36,14 +36,14 @@ abstract class AnyFill {
   Paint? createBasePaint(Path path, ImageConfiguration configuration);
 }
 
-/// Default implementation for [AnyFill].
+/// Default implementation for [Fill].
 ///
-/// Use this mixin on classes that expose [AnyFill] fields directly. It keeps
+/// Use this mixin on classes that expose [Fill] fields directly. It keeps
 /// equality-style fill comparison and base paint creation consistent across
-/// [AnySide], [AnyBackground], and [AnyShadow].
-mixin MAnyFill implements AnyFill {
+/// [Side], [Background], and [Shadow].
+mixin MFill implements Fill {
   @override
-  bool isSameAs(AnyFill? other) {
+  bool isSameAs(Fill? other) {
     if (other == null) return false;
     return color == other.color &&
         gradient == other.gradient &&

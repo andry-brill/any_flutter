@@ -4,7 +4,7 @@ import 'dart:convert';
 import 'dart:ui' as ui;
 
 import 'package:any_borders/any_borders.dart';
-import 'package:flutter/painting.dart';
+import 'package:flutter/painting.dart' hide BoxBorder, BoxDecoration;
 import 'package:flutter_test/flutter_test.dart';
 
 // ignore: avoid_relative_lib_imports
@@ -32,14 +32,14 @@ void main() {
     }
 
     const size = Size(200, 120);
-    const side = AnySide(width: 6, color: Color(0xff224466));
-    const box = AnyBoxDecoration(border: AnyBoxBorder(sides: side));
-    const round = AnyBoxDecoration(
-        border: AnyBoxBorder(sides: side, corners: RoundedCorner(radius: 28)));
+    const side = Side(width: 6, color: Color(0xff224466));
+    const box = BoxDecoration(border: BoxBorder(sides: side));
+    const round = BoxDecoration(
+        border: BoxBorder(sides: side, corners: RoundedCorner(radius: 28)));
     for (final f in directGeometryFixtures().where((f) => f.ordinary)) {
       measure(f.name, 700, (_) => f.build().regions(backgroundMerge: false));
     }
-    final tween = AnyDecorationTween(begin: box, end: round);
+    final tween = DecorationTween(begin: box, end: round);
     measure(
         'persistent tween',
         1500,
@@ -77,7 +77,7 @@ void main() {
     measure('point interpolation (24 vertices)', 4800, (i) {
       final t = (i % 120 + .5) / 120;
       for (final (a, b) in endpoints) {
-        final points = AnyPoint.lerp(a, b, t)!;
+        final points = Point.lerp(a, b, t)!;
         sum += points[i % points.length].side.width;
       }
     });

@@ -5,9 +5,9 @@ import 'package:flutter/painting.dart' show Axis;
 import 'package:flutter_test/flutter_test.dart';
 
 /// Deliberately independent of every built-in end class.
-class _OffsetEnd extends AnySideEnd {
+class _OffsetEnd extends SideEnd {
   final double outer, inner;
-  final List<AnySideFrame> frames;
+  final List<SideFrame> frames;
   const _OffsetEnd(this.frames,
       {required super.trim, this.outer = -3, this.inner = 3});
 
@@ -21,13 +21,13 @@ class _OffsetEnd extends AnySideEnd {
       (outer: outer, inner: inner);
 
   @override
-  List<AnyCornerSegment> buildSegments(AnySideFrame frame) {
+  List<CornerSegment> buildSegments(SideFrame frame) {
     frames.add(frame);
-    return [AnyCornerSegment.line(frame.outer, frame.inner)];
+    return [CornerSegment.line(frame.outer, frame.inner)];
   }
 }
 
-class _Diamond extends AnyMarker {
+class _Diamond extends Marker {
   final double radius;
   const _Diamond(this.radius, {super.fill, super.overhang});
 
@@ -44,23 +44,22 @@ class _Diamond extends AnyMarker {
           overhang: lerpDouble(overhang, other.overhang, t)!);
 
   @override
-  Path buildPath(AnySideFrame f) => Path()
+  Path buildPath(SideFrame f) => Path()
     ..addPolygon(
         [f.at(-radius, 0), f.at(0, radius), f.at(radius, 0), f.at(0, -radius)],
         true);
 }
 
-const _ink = AnySide(color: Color(0xff112233), width: 10, align: 0);
+const _ink = Side(color: Color(0xff112233), width: 10, align: 0);
 const _size = Size(160, 100);
 
-AnyRegions _regions(AnySideEnd end, {AnyMarker? marker, AnyDash? dash}) =>
-    AnyBoxDecoration(
-            enableCache: false,
-            border: AnyBoxBorder(
-                sides: _ink.copyWith(dash: dash),
-                breaks: [AnyBoxBreak.vertical(ends: end, marker: marker)]))
-        .buildContour(_size, null)
-        .regions(backgroundMerge: false);
+Regions _regions(SideEnd end, {Marker? marker, Dash? dash}) => BoxDecoration(
+        enableCache: false,
+        border: BoxBorder(
+            sides: _ink.copyWith(dash: dash),
+            breaks: [BoxBreak.vertical(ends: end, marker: marker)]))
+    .buildContour(_size, null)
+    .regions(backgroundMerge: false);
 
 void main() {
   test(
@@ -68,13 +67,13 @@ void main() {
       () {
     for (final dash in [
       null,
-      const AnyDash(
+      const Dash(
           pattern: [130, 10],
           resizing: {},
-          flow: AnyDashFlow.restartPerSide,
-          cap: AnyDashCap.round)
+          flow: DashFlow.restartPerSide,
+          cap: DashCap.round)
     ]) {
-      final frames = <AnySideFrame>[];
+      final frames = <SideFrame>[];
       final custom =
           _regions(_OffsetEnd(frames, trim: 12), dash: dash).regions.single.$2;
       final builtIn = _regions(const SlantedSideEnd(trim: 12), dash: dash)
@@ -98,7 +97,7 @@ void main() {
   });
 
   test('rail offsets are independent, bounded, and finite', () {
-    final frames = <AnySideFrame>[];
+    final frames = <SideFrame>[];
     _regions(_OffsetEnd(frames, trim: 10, outer: -1000, inner: 1));
     final end = frames.firstWhere((f) => !f.isStart && f.tangent.dx > 0);
     expect(end.outer.dx, closeTo(61, .001));
@@ -110,12 +109,11 @@ void main() {
   test('only the trim interpolates across different side end types', () {
     const a = SlantedSideEnd(trim: 4, depth: 8);
     const b = RoundedSideEnd(trim: 12);
-    expect(AnySideEnd.lerp(a, b, .25), const SlantedSideEnd(trim: 6, depth: 8));
-    expect(AnySideEnd.lerp(a, b, .5), const RoundedSideEnd(trim: 8));
-    expect(
-        AnySideEnd.lerp(a, null, .75), const SlantedSideEnd(trim: 1, depth: 8));
-    expect(AnySideEnd.lerp(null, b, .5), const RoundedSideEnd(trim: 6));
-    expect(AnySideEnd.lerp(a, a.copyWith(trim: 6, depth: -4), .5),
+    expect(SideEnd.lerp(a, b, .25), const SlantedSideEnd(trim: 6, depth: 8));
+    expect(SideEnd.lerp(a, b, .5), const RoundedSideEnd(trim: 8));
+    expect(SideEnd.lerp(a, null, .75), const SlantedSideEnd(trim: 1, depth: 8));
+    expect(SideEnd.lerp(null, b, .5), const RoundedSideEnd(trim: 6));
+    expect(SideEnd.lerp(a, a.copyWith(trim: 6, depth: -4), .5),
         const SlantedSideEnd(trim: 5, depth: 2));
     expect(const StraightSideEnd(trim: 4), isNot(a));
     expect(a, isNot(const StraightSideEnd(trim: 4)));
@@ -128,10 +126,9 @@ void main() {
     const pair = SlashMarker.doubleSlash();
     expect(pair, const SlashMarker(count: 2));
     expect(pair.hashCode, const SlashMarker(count: 2).hashCode);
-    expect(AnyMarker.lerp(const SlashMarker(width: 1), pair, .5),
+    expect(Marker.lerp(const SlashMarker(width: 1), pair, .5),
         const SlashMarker.doubleSlash(width: 1.5));
-    expect(
-        AnyMarker.lerp(pair, const ZigZagMarker(), .5), const ZigZagMarker());
+    expect(Marker.lerp(pair, const ZigZagMarker(), .5), const ZigZagMarker());
     for (final n in [1, 2, 3]) {
       final mask =
           _regions(cut, marker: SlashMarker(count: n)).overlays.first.$2;
@@ -144,11 +141,44 @@ void main() {
         throwsArgumentError);
   });
 
+  test('flip mirrors the slant on both pairs of opposite edges', () {
+    const cut = StraightSideEnd(trim: 16);
+    const pair = SlashMarker.doubleSlash();
+    const flipped = SlashMarker.doubleSlash(flip: true);
+    expect(flipped, const SlashMarker(count: 2, flip: true));
+    expect(flipped, isNot(pair));
+    expect(Marker.lerp(pair, flipped, .49), pair);
+    expect(Marker.lerp(pair, flipped, .5), flipped);
+
+    for (final flip in [false, true]) {
+      final marker = SlashMarker(flip: flip);
+      final box = BoxDecoration(
+        border: BoxBorder(sides: _ink, breaks: [
+          BoxBreak.vertical(ends: cut, marker: marker),
+          BoxBreak.horizontal(ends: cut, marker: marker),
+        ]),
+      );
+      final overlays = box
+          .buildContour(_size, null)
+          .regions(backgroundMerge: false)
+          .overlays;
+      expect(overlays, hasLength(4));
+      for (final (_, path) in overlays) {
+        final center = path.getBounds().center;
+        final horizontalEdge = (center.dx - _size.width / 2).abs() < .01;
+        final dx = horizontalEdge ? 1.5 : 3.0;
+        final dy = horizontalEdge ? 3.0 : 1.5;
+        final forward = horizontalEdge ? flip : !flip;
+        expect(path.contains(center + Offset(dx, -dy)), forward);
+        expect(path.contains(center + Offset(-dx, -dy)), !forward);
+      }
+    }
+  });
+
   test('marker subclasses own validation, path and interpolation', () {
     const a = _Diamond(4, fill: _ink);
-    const b =
-        _Diamond(16, overhang: 4, fill: AnySide(color: Color(0xff334455)));
-    final m = AnyMarker.lerp(a, b, .5) as _Diamond;
+    const b = _Diamond(16, overhang: 4, fill: Side(color: Color(0xff334455)));
+    final m = Marker.lerp(a, b, .5) as _Diamond;
     expect(m.radius, 10);
     expect(m.overhang, 2);
     expect(m.fill!.color, const Color(0xff223344));
@@ -161,12 +191,12 @@ void main() {
 
   test('box axis presets carry one source of truth for the gap', () {
     const ends = ZigZagSideEnd.wave(trim: 10);
-    const vertical = AnyBoxBreak.vertical(ends: ends, position: .3);
+    const vertical = BoxBreak.vertical(ends: ends, position: .3);
     expect(vertical,
-        const AnyBoxBreak(axis: Axis.vertical, ends: ends, position: .3));
+        const BoxBreak(axis: Axis.vertical, ends: ends, position: .3));
     expect(vertical.length, 20);
     expect(vertical.ends, same(ends));
-    expect(vertical,
-        isNot(const AnyBoxBreak.horizontal(ends: ends, position: .3)));
+    expect(
+        vertical, isNot(const BoxBreak.horizontal(ends: ends, position: .3)));
   });
 }

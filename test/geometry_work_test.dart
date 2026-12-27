@@ -17,13 +17,13 @@ class _GeneralRounded extends RoundedCorner {
           n: n ?? this.n,
           converter: converter ?? this.converter);
   @override
-  AnyCornerGeometry get geometry => const _GeneralRoundedGeometry();
+  CornerGeometry get geometry => const _GeneralRoundedGeometry();
 }
 
 class _GeneralRoundedGeometry extends RoundedCornerGeometry {
   const _GeneralRoundedGeometry();
   @override
-  AnyResolvedCorner resolveBoundary(AnyResolvedCorner source,
+  ResolvedCorner resolveBoundary(ResolvedCorner source,
       {required double previousDistance, required double nextDistance}) {
     (source.source as _GeneralRounded)
         .calls
@@ -46,12 +46,12 @@ class _GeneralBevel extends BevelCorner {
 void main() {
   test('shape-only painting performs no unused boundary resolutions', () {
     final calls = <(double, double)>[];
-    final c = AnyBoxDecoration(
+    final c = BoxDecoration(
             enableCache: false,
-            border: AnyBoxBorder(
+            border: BoxBorder(
                 corners: _GeneralRounded(calls, p: 20, n: 20),
-                sides: const AnySide(width: 4, align: 1)),
-            background: const AnyBackground(color: Color(0xff00ff00)))
+                sides: const Side(width: 4, align: 1)),
+            background: const Background(color: Color(0xff00ff00)))
         .buildContour(const Size(100, 100), TextDirection.ltr);
     expect(calls, isEmpty);
     c.clipPath;
@@ -71,10 +71,10 @@ void main() {
   });
 
   test('uniform fill shortcut exposes a read-only region collection', () {
-    final c = const AnyBoxDecoration(
-            border: AnyBoxBorder(
+    final c = const BoxDecoration(
+            border: BoxBorder(
                 corners: RoundedCorner(radius: 20),
-                sides: AnySide(width: 4, color: Color(0xff00ff00))))
+                sides: Side(width: 4, color: Color(0xff00ff00))))
         .buildContour(const Size(100, 100), TextDirection.ltr);
     final regions = c.regions(backgroundMerge: false).regions;
     expect(regions, hasLength(1));
@@ -114,22 +114,22 @@ void main() {
           ? _GeneralRounded([], p: p, n: n, converter: CornerConverter.equal)
           : const RoundedCorner.elliptical(
               p: p, n: n, converter: CornerConverter.equal);
-      final contour = AnyContour(
+      final contour = Contour(
           background: null,
-          backgroundBase: AnyShapeBase.shapeBorder,
-          clipBase: AnyShapeBase.shapeBorder,
-          shadowBase: AnyShapeBase.shapeBorder,
+          backgroundBase: ShapeBase.shapeBorder,
+          clipBase: ShapeBase.shapeBorder,
+          shadowBase: ShapeBase.shapeBorder,
           points: List.generate(
               4,
-              (i) => AnyPoint(
+              (i) => Point(
                   point: vertices[i],
                   shape: corner,
-                  side: AnySide(
+                  side: Side(
                       width: widths[i],
                       align: alignments[i],
                       color: Color(0xff001100 + 31 * i)))));
-      final outer = contour.pathFor(AnyShapeBase.outerBorder);
-      final inner = contour.pathFor(AnyShapeBase.innerBorder);
+      final outer = contour.pathFor(ShapeBase.outerBorder);
+      final inner = contour.pathFor(ShapeBase.innerBorder);
       final regions = contour.regions(backgroundMerge: false).regions;
       expect(regions, hasLength(4));
       // Check an interior neighborhood, not points on an antialiased edge.
@@ -157,7 +157,7 @@ void main() {
       final converter = CornerConverter.values[caseIndex % 3];
       final sideSettings = List.generate(
           4,
-          (i) => AnySide(
+          (i) => Side(
               width: caseIndex % 11 == i ? 0 : random.nextDouble() * 70,
               align: random.nextDouble() * 2 - 1,
               color: Color(0xff001100 + 31 * i)));
@@ -172,22 +172,22 @@ void main() {
         const Offset(180, 130),
         const Offset(0, 130)
       ].map(transform).toList();
-      AnyContour build(bool general) {
-        final AnyCorner corner = bevel
+      Contour build(bool general) {
+        final Corner corner = bevel
             ? general
                 ? _GeneralBevel(p: p, n: n, converter: converter)
                 : BevelCorner.elliptical(p: p, n: n, converter: converter)
             : general
                 ? _GeneralRounded([], p: p, n: n, converter: converter)
                 : RoundedCorner.elliptical(p: p, n: n, converter: converter);
-        return AnyContour(
+        return Contour(
             background: null,
-            backgroundBase: AnyShapeBase.shapeBorder,
-            clipBase: AnyShapeBase.shapeBorder,
-            shadowBase: AnyShapeBase.shapeBorder,
+            backgroundBase: ShapeBase.shapeBorder,
+            clipBase: ShapeBase.shapeBorder,
+            shadowBase: ShapeBase.shapeBorder,
             points: List.generate(
                 4,
-                (i) => AnyPoint(
+                (i) => Point(
                     point: vertices[i], shape: corner, side: sideSettings[i])));
       }
 
@@ -201,8 +201,8 @@ void main() {
         try {
           final c = build(general);
           return [
-            c.pathFor(AnyShapeBase.outerBorder),
-            c.pathFor(AnyShapeBase.innerBorder),
+            c.pathFor(ShapeBase.outerBorder),
+            c.pathFor(ShapeBase.innerBorder),
             ...c.regions(backgroundMerge: false).regions.map((r) => r.$2)
           ];
         } catch (error, stack) {

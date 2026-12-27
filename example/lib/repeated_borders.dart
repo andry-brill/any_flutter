@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:any_borders/any_borders.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide BoxBorder, BoxDecoration;
 import 'example_animation.dart';
 
 /// One full gallery row, painted with a single retained decoration renderer.
@@ -36,25 +36,25 @@ class _RepeatedBordersExampleState extends State<RepeatedBordersExample> {
         (_) => (random.nextDouble() * 2 - 1) * maxAngle));
   }
 
-  final _decoration = AnyBoxDecoration(
-    background: AnyBackground(
+  final _decoration = BoxDecoration(
+    background: Background(
       color: blueD.withValues(alpha: 0.1),
     ),
-    border: AnyBoxBorder(
-      sides: AnySide(
+    border: BoxBorder(
+      sides: Side(
         color: greenD.withValues(alpha: 0.15),
         width: 2,
-        align: AnySide.alignInside,
+        align: Side.alignInside,
       ),
       corners: const RoundedCorner(radius: 4),
-      profiles: const AnyBoxBorderProfiles(
-        horizontal: AnyWaveProfile(
+      profiles: const BoxBorderProfiles(
+        horizontal: WaveProfile(
           count: 5,
           depth: 2,
           startClearance: 4,
           endClearance: 4,
         ),
-        vertical: AnyWaveProfile(
+        vertical: WaveProfile(
           count: 3,
           depth: 2,
           startClearance: 4,
@@ -64,7 +64,7 @@ class _RepeatedBordersExampleState extends State<RepeatedBordersExample> {
     ),
   );
 
-  AnyDecorationRenderer? _renderer;
+  DecorationRenderer? _renderer;
 
   @override
   void didChangeDependencies() {
@@ -125,7 +125,7 @@ class _RepeatedBordersPainter extends CustomPainter {
       this.endRotations, this.animation, Listenable repaint)
       : super(repaint: Listenable.merge([repaint, animation]));
 
-  final AnyDecorationRenderer renderer;
+  final DecorationRenderer renderer;
   final List<Offset> positions;
   final List<double> beginRotations;
   final List<double> endRotations;

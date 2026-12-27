@@ -8,31 +8,31 @@ import 'package:flutter_test/flutter_test.dart';
 import 'support/custom_effects.dart';
 import 'support/side_end_regressions.dart';
 
-const _side = AnySide(width: 10, align: 0, color: Color(0xff135e69));
+const _side = Side(width: 10, align: 0, color: Color(0xff135e69));
 const _bounds = Rect.fromLTWH(0, 0, 160, 100);
 const _corner = RoundedCorner();
 
-AnyPoint _point(Offset at,
-        {AnySide side = _side,
-        AnyMarker? marker,
-        AnyCorner shape = _corner,
-        AnySegment segment = const AnyLine()}) =>
-    AnyPoint(
+Point _point(Offset at,
+        {Side side = _side,
+        Marker? marker,
+        Corner shape = _corner,
+        Segment segment = const Line()}) =>
+    Point(
         point: at, side: side, marker: marker, shape: shape, segment: segment);
 
-AnyContour _shape(List<AnyPoint> points) => AnyContour(
+Contour _shape(List<Point> points) => Contour(
     background: null,
-    backgroundBase: AnyShapeBase.shapeBorder,
-    clipBase: AnyShapeBase.shapeBorder,
-    shadowBase: AnyShapeBase.outerBorder,
+    backgroundBase: ShapeBase.shapeBorder,
+    clipBase: ShapeBase.shapeBorder,
+    shadowBase: ShapeBase.outerBorder,
     points: points);
 
-AnyContour _split(
-        {AnySideEnd? before,
-        AnySideEnd? after,
-        AnyMarker? marker,
-        AnyPoint? extra,
-        AnySide outgoing = _side}) =>
+Contour _split(
+        {SideEnd? before,
+        SideEnd? after,
+        Marker? marker,
+        Point? extra,
+        Side outgoing = _side}) =>
     _shape([
       _point(_bounds.topLeft, side: _side.copyWith(end: before)),
       if (extra != null) extra,
@@ -43,7 +43,7 @@ AnyContour _split(
       _point(_bounds.bottomLeft),
     ]);
 
-AnyRegions _paint(AnyContour c) => c.regions(backgroundMerge: false);
+Regions _paint(Contour c) => c.regions(backgroundMerge: false);
 
 void main() {
   test('side ends, asymmetric point markers and round dashes at DPR 1–3',
@@ -64,7 +64,7 @@ void main() {
     }
     expect(r.fillReferences!.single.getBounds(),
         _paint(full).regions.single.$2.getBounds());
-    for (final base in AnyShapeBase.values) {
+    for (final base in ShapeBase.values) {
       expect(
           Path.combine(
                   PathOperation.xor, full.pathFor(base), split.pathFor(base))
@@ -76,11 +76,11 @@ void main() {
 
   test('straight trims cut round dashes at the exact distance on both fills',
       () {
-    const side = AnySide(
+    const side = Side(
         width: 12,
         align: 0,
         color: Color(0xffcc2244),
-        dash: AnyDash(pattern: [72, 12], resizing: {}, cap: AnyDashCap.round));
+        dash: Dash(pattern: [72, 12], resizing: {}, cap: DashCap.round));
     final c = _shape([
       _point(_bounds.topLeft,
           side: side.copyWith(end: const StraightSideEnd(trim: 12))),
@@ -105,7 +105,7 @@ void main() {
   test('point marker spans both uncut fills and survives without trims', () {
     const color = Color(0xff2266bb);
     for (final h in [0.0, 3.0]) {
-      final frames = <AnySideFrame>[];
+      final frames = <SideFrame>[];
       final shape = _split(
           outgoing: _side.copyWith(color: color),
           extra: _point(_bounds.topCenter, marker: const SlashMarker()),
@@ -129,7 +129,7 @@ void main() {
       'circle trims include the two owned corners and the marker follows the join',
       () {
     const cut = StraightSideEnd(trim: 12);
-    final frames = <AnySideFrame>[];
+    final frames = <SideFrame>[];
     final circle = _shape([
       for (final at in [
         Offset.zero,
@@ -161,9 +161,9 @@ void main() {
   });
 
   test('end trims follow arc length on arcs and biarcs', () {
-    for (final segment in const <AnySegment>[
-      AnyArc(bulge: .25),
-      AnyBiarc(startTangent: Offset(1, 1), endTangent: Offset(1, 1)),
+    for (final segment in const <Segment>[
+      Arc(bulge: .25),
+      Biarc(startTangent: Offset(1, 1), endTangent: Offset(1, 1)),
     ]) {
       final c = _shape([
         _point(_bounds.topLeft,
@@ -186,7 +186,7 @@ void main() {
   test('trims consuming a side remove the paint and keep the point marker', () {
     for (final dash in [
       null,
-      const AnyDash(pattern: [20, 14], cap: AnyDashCap.round)
+      const Dash(pattern: [20, 14], cap: DashCap.round)
     ]) {
       final side = _side.copyWith(dash: dash);
       final contour = _shape([
@@ -210,8 +210,8 @@ void main() {
   test(
       'profile trim runs once across generated segments, including during a tween',
       () {
-    AnyBoxDecoration box(bool trim) => AnyBoxDecoration(
-        border: AnyBoxBorder(
+    BoxDecoration box(bool trim) => BoxDecoration(
+        border: BoxBorder(
             sides: _side.copyWith(width: 2),
             top: trim
                 ? _side.copyWith(
@@ -219,9 +219,9 @@ void main() {
                     start: const StraightSideEnd(trim: 35),
                     end: const StraightSideEnd(trim: 20))
                 : null,
-            profiles: const AnyBoxBorderProfiles(
-                top: AnyZigZagProfile(count: 4, depth: 8))));
-    final tween = AnyDecorationTween(begin: box(false), end: box(true));
+            profiles: const BoxBorderProfiles(
+                top: ZigZagProfile(count: 4, depth: 8))));
+    final tween = DecorationTween(begin: box(false), end: box(true));
     for (final t in [.25, .5, .99, 1.0]) {
       final c = tween.lerp(t).buildContour(_bounds.size, null);
       final mask = _paint(c).regions.single.$2;
@@ -246,8 +246,8 @@ void main() {
   test(
       'custom ends receive independent frames and a malformed chain is rejected',
       () {
-    final frames = <AnySideFrame>[];
-    AnySideEnd end(double trim) => RecordingEnd(frames, trim: trim);
+    final frames = <SideFrame>[];
+    SideEnd end(double trim) => RecordingEnd(frames, trim: trim);
     final c = _split(before: end(7), after: end(11));
     _paint(c);
     expect(frames.map((f) => f.isStart), [false, true]);
@@ -266,10 +266,10 @@ void main() {
     expect(a.copyWith(start: cut, end: wave), b);
     expect(a.hashCode, a.copyWith().hashCode);
     expect(a, isNot(b));
-    final half = AnySide.lerp(a, b, .5);
+    final half = Side.lerp(a, b, .5);
     expect(half.start, const ZigZagSideEnd(trim: 5, depth: 2));
     expect(half.end, const ZigZagSideEnd(trim: 12, depth: 3, rounding: .5));
-    final points = AnyPoint.lerp([
+    final points = Point.lerp([
       _point(_bounds.topCenter,
           marker: const SlashMarker(width: 1, overhang: 2))
     ], [
@@ -278,9 +278,8 @@ void main() {
     ], .5);
     expect(points!.single.marker, const SlashMarker(width: 2, overhang: 3));
     expect(
-        const AnyBoxBreak(
-            axis: Axis.horizontal, ends: StraightSideEnd(trim: 8)),
-        const AnyBoxBreak.horizontal(ends: StraightSideEnd(trim: 8)));
+        const BoxBreak(axis: Axis.horizontal, ends: StraightSideEnd(trim: 8)),
+        const BoxBreak.horizontal(ends: StraightSideEnd(trim: 8)));
   });
 
   test(

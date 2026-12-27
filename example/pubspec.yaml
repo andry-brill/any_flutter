@@ -2,14 +2,18 @@ name: example
 description: Example
 
 environment:
-  sdk: ">=3.0.0 <4.0.0"
+  sdk: '>=3.3.0 <4.0.0'
+  flutter: '>=3.35.0'
 
 dependencies:
   flutter:
     sdk: flutter
-  collection: ^1.19.1
+  cupertino_icons: ^1.0.8
   any_borders:
     path: ../
+
+dev_dependencies:
+  lints: ^6.0.0
 
 flutter:
   uses-material-design: true

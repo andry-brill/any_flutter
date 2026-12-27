@@ -2,7 +2,7 @@ import 'package:any_borders/any_borders.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'corner_matrix_test.dart' show contour;
 
-List<AnyPoint> fixture600() {
+List<Point> fixture600() {
   const vertices = [
     Offset(269.9665736882554, 152.8321718698547),
     Offset(245.39028801367482, 222.8058579557179),
@@ -42,25 +42,25 @@ List<AnyPoint> fixture600() {
   const aligns = [0.0, -1.0, 0.5, -1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0];
   return List.generate(
       vertices.length,
-      (i) => AnyPoint(
+      (i) => Point(
           point: vertices[i],
           shape: switch (i % 3) {
             0 => RoundedCorner(radius: radii[i]),
             1 => InverseRoundedCorner(radius: radii[i]),
             _ => BevelCorner(radius: radii[i])
           },
-          side: AnySide(width: widths[i], align: aligns[i])));
+          side: Side(width: widths[i], align: aligns[i])));
 }
 
-List<AnyPoint> reversePoints(List<AnyPoint> points) =>
+List<Point> reversePoints(List<Point> points) =>
     List.generate(points.length, (i) {
       final old = points.length - 1 - i, p = points[old];
-      return AnyPoint(
+      return Point(
           point: p.point,
           shape: p.shape.copyWith(p: p.shape.n, n: p.shape.p),
           side: points[(old - 1) % points.length].side);
     });
-List<AnyPoint> fixture80() {
+List<Point> fixture80() {
   const vertices = [
     Offset(54.10000067754845, 222.13314168919715),
     Offset(31.18262652658784, 133.19429380003055),
@@ -104,19 +104,19 @@ List<AnyPoint> fixture80() {
   const aligns = [0.0, 1.0, 0.5, -0.5, -1.0, 0.5, 0.5, 1.0];
   return List.generate(
       vertices.length,
-      (i) => AnyPoint(
+      (i) => Point(
           point: vertices[i],
           shape: switch (i % 3) {
             0 => BevelCorner.elliptical(p: p[i], n: n[i]),
             1 => RoundedCorner.elliptical(p: p[i], n: n[i]),
             _ => InverseRoundedCorner.elliptical(p: p[i], n: n[i])
           },
-          side: AnySide(width: widths[i], align: aligns[i])));
+          side: Side(width: widths[i], align: aligns[i])));
 }
 
 // Seed 20260915, case 280: subtracting the compound sweep from the source
 // failed in PathOps despite every individual swept region being finite.
-List<AnyPoint> fixture280() {
+List<Point> fixture280() {
   const data = [
     (
       42.361197495625504,
@@ -201,14 +201,14 @@ List<AnyPoint> fixture280() {
   ];
   return List.generate(data.length, (i) {
     final d = data[i];
-    return AnyPoint(
+    return Point(
       point: Offset(d.$1, d.$2),
       shape: switch (i % 3) {
         0 => InverseRoundedCorner.elliptical(p: d.$3, n: d.$4),
         1 => BevelCorner.elliptical(p: d.$3, n: d.$4),
         _ => RoundedCorner.elliptical(p: d.$3, n: d.$4),
       },
-      side: AnySide(width: d.$5, align: d.$6),
+      side: Side(width: d.$5, align: d.$6),
     );
   });
 }
@@ -219,9 +219,9 @@ void main() {
     final forward = contour(fixture280());
     final reverse = contour(reversePoints(fixture280()));
     for (final c in [forward, reverse]) {
-      final shape = c.pathFor(AnyShapeBase.shapeBorder);
-      final inner = c.pathFor(AnyShapeBase.innerBorder);
-      final outer = c.pathFor(AnyShapeBase.outerBorder);
+      final shape = c.pathFor(ShapeBase.shapeBorder);
+      final inner = c.pathFor(ShapeBase.innerBorder);
+      final outer = c.pathFor(ShapeBase.outerBorder);
       expect(inner.getBounds().isFinite, isTrue);
       expect(inner.contains(const Offset(150, 150)), isTrue);
       for (var x = 0.37; x < 300; x += 5) {
@@ -230,7 +230,7 @@ void main() {
           if (inner.contains(p)) expect(shape.contains(p), isTrue);
           if (shape.contains(p)) expect(outer.contains(p), isTrue);
           expect(inner.contains(p),
-              forward.pathFor(AnyShapeBase.innerBorder).contains(p));
+              forward.pathFor(ShapeBase.innerBorder).contains(p));
         }
       }
     }
@@ -240,11 +240,11 @@ void main() {
       () {
     for (final points in [fixture80(), reversePoints(fixture80())]) {
       final c = contour(points);
-      for (final base in AnyShapeBase.values) {
+      for (final base in ShapeBase.values) {
         expect(c.pathFor(base).getBounds().isFinite, isTrue);
       }
-      final outer = c.pathFor(AnyShapeBase.outerBorder),
-          inner = c.pathFor(AnyShapeBase.innerBorder);
+      final outer = c.pathFor(ShapeBase.outerBorder),
+          inner = c.pathFor(ShapeBase.innerBorder);
       for (var x = 0.37; x < 300; x += 5) {
         for (var y = 0.73; y < 300; y += 5) {
           final point = Offset(x, y);
@@ -257,8 +257,8 @@ void main() {
   test('generated 600: outer assembly retains source in either winding', () {
     for (final points in [fixture600(), reversePoints(fixture600())]) {
       final c = contour(points),
-          shape = c.pathFor(AnyShapeBase.shapeBorder),
-          outer = c.pathFor(AnyShapeBase.outerBorder);
+          shape = c.pathFor(ShapeBase.shapeBorder),
+          outer = c.pathFor(ShapeBase.outerBorder);
       const point = Offset(81.28755287760812, 102.71432712837196);
       expect(shape.contains(point), isTrue);
       expect(outer.contains(point), isTrue);

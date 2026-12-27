@@ -1,39 +1,40 @@
 import 'dart:ui' as ui;
 
 import 'package:any_borders/any_borders.dart';
-import 'package:flutter/painting.dart';
+import 'package:flutter/painting.dart'
+    hide BoxBorder, BoxDecoration, Decoration, Shadow;
 
 /// Independent pixel expectations shared by native and standalone CanvasKit runs.
 Future<int> checkPathOffsetRegressions() async {
   const size = Size(100, 60), origin = Offset(20, 20);
   const white = Color(0xffffffff), blue = Color(0xff0000ff);
   const green = Color(0xff00ff00), red = Color(0x80ff0000);
-  const layered = AnyBoxDecoration.multi(
+  const layered = BoxDecoration.multi(
       offset: 2,
       borders: [
-        AnyBoxBorder(offset: -6),
-        AnyBoxBorder(offset: 4, sides: AnySide(width: 4, color: blue)),
-        AnyBoxBorder(offset: -10, sides: AnySide(width: 3, color: red)),
+        BoxBorder(offset: -6),
+        BoxBorder(offset: 4, sides: Side(width: 4, color: blue)),
+        BoxBorder(offset: -10, sides: Side(width: 3, color: red)),
       ],
-      background: AnyBackground(color: green));
-  const shadow = AnyBoxDecoration.multi(
+      background: Background(color: green));
+  const shadow = BoxDecoration.multi(
       offset: 2,
       primaryBorderIndex: 1,
-      borders: [AnyBoxBorder(offset: 10), AnyBoxBorder(offset: -6)],
-      shadows: [AnyShadow(color: Color(0xff000000), offset: Offset(6, 0))]);
-  const roundedOut = AnyBoxDecoration(
+      borders: [BoxBorder(offset: 10), BoxBorder(offset: -6)],
+      shadows: [Shadow(color: Color(0xff000000), offset: Offset(6, 0))]);
+  const roundedOut = BoxDecoration(
       offset: 8,
-      border: AnyBoxBorder(corners: RoundedCorner(radius: 20)),
-      background: AnyBackground(color: green));
-  const roundedIn = AnyBoxDecoration(
+      border: BoxBorder(corners: RoundedCorner(radius: 20)),
+      background: Background(color: green));
+  const roundedIn = BoxDecoration(
       offset: -8,
-      border: AnyBoxBorder(corners: RoundedCorner(radius: 20)),
-      background: AnyBackground(color: green));
-  const empty = AnyBoxDecoration(
+      border: BoxBorder(corners: RoundedCorner(radius: 20)),
+      background: Background(color: green));
+  const empty = BoxDecoration(
       offset: -31,
-      border: AnyBoxBorder(sides: AnySide(width: 80, align: 1, color: blue)),
-      background: AnyBackground(color: green),
-      shadows: [AnyShadow(color: Color(0xff000000), offset: Offset(6, 0))]);
+      border: BoxBorder(sides: Side(width: 80, align: 1, color: blue)),
+      background: Background(color: green),
+      shadows: [Shadow(color: Color(0xff000000), offset: Offset(6, 0))]);
   var checks = 0;
   for (final dpr in [1, 2, 3]) {
     for (final mode in [
@@ -150,26 +151,26 @@ Future<int> _checkSideOffsetPixels() async {
   const size = Size(100, 60), origin = Offset(20, 20);
   const white = Color(0xffffffff), green = Color(0xff00ff00);
   const blue = Color(0xff0000ff);
-  const border = AnyBoxBorder(
-      top: AnySide(offset: 8, width: 4, color: blue),
-      right: AnySide(offset: -6, width: 4, color: blue),
-      bottom: AnySide(offset: -4, width: 4, color: blue),
-      left: AnySide(offset: 3, width: 4, color: blue));
+  const border = BoxBorder(
+      top: Side(offset: 8, width: 4, color: blue),
+      right: Side(offset: -6, width: 4, color: blue),
+      bottom: Side(offset: -4, width: 4, color: blue),
+      left: Side(offset: 3, width: 4, color: blue));
   const asymmetric =
-      AnyBoxDecoration(border: border, background: AnyBackground(color: green));
-  const shadow = AnyBoxDecoration(
-      border: AnyBoxBorder(
-          top: AnySide(offset: 8),
-          right: AnySide(offset: -6),
-          bottom: AnySide(offset: -4),
-          left: AnySide(offset: 3)),
-      shadows: [AnyShadow(color: Color(0xff000000), offset: Offset(6, 0))]);
-  final tween = AnyDecorationTween(
-      begin: const AnyBoxDecoration(background: AnyBackground(color: green)),
-      end: const AnyBoxDecoration(
-          border: AnyBoxBorder(right: AnySide(offset: -120)),
-          background: AnyBackground(color: green)));
-  final fixtures = <(String, AnyDecoration, bool, List<(int, int, List<int>)>)>[
+      BoxDecoration(border: border, background: Background(color: green));
+  const shadow = BoxDecoration(
+      border: BoxBorder(
+          top: Side(offset: 8),
+          right: Side(offset: -6),
+          bottom: Side(offset: -4),
+          left: Side(offset: 3)),
+      shadows: [Shadow(color: Color(0xff000000), offset: Offset(6, 0))]);
+  final tween = DecorationTween(
+      begin: const BoxDecoration(background: Background(color: green)),
+      end: const BoxDecoration(
+          border: BoxBorder(right: Side(offset: -120)),
+          background: Background(color: green)));
+  final fixtures = <(String, Decoration, bool, List<(int, int, List<int>)>)>[
     (
       'asymmetric',
       asymmetric,

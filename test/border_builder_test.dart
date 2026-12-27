@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 const _size = Size(100, 60);
 
-class _ShapeBorder extends AnyBorder {
+class _ShapeBorder extends Border {
   final double shift;
   const _ShapeBorder(
       {this.shift = 0, super.offset, super.sides, super.corners});
@@ -18,9 +18,9 @@ class _ShapeBorder extends AnyBorder {
   int get hashCode => Object.hash(super.hashCode, shift);
 }
 
-class _ShapeDecoration extends AnyDecoration {
-  static final discovered = <AnyBorder>[];
-  static final built = <(AnyBorder, double, List<double>)>[];
+class _ShapeDecoration extends Decoration {
+  static final discovered = <Border>[];
+  static final built = <(Border, double, List<double>)>[];
 
   const _ShapeDecoration.multi({
     required List<_ShapeBorder> borders,
@@ -29,7 +29,7 @@ class _ShapeDecoration extends AnyDecoration {
 
   @override
   List<double> sideOffsetsForBorder(
-      Rect bounds, TextDirection? direction, AnyBorder border) {
+      Rect bounds, TextDirection? direction, Border border) {
     discovered.add(border);
     return super.sideOffsetsForBorder(bounds, direction, border);
   }
@@ -42,7 +42,7 @@ class _ShapeDecoration extends AnyDecoration {
   }
 
   @override
-  List<AnyPoint> buildPoints(Rect bounds, TextDirection? direction,
+  List<Point> buildPoints(Rect bounds, TextDirection? direction,
       covariant _ShapeBorder border, List<double> sideOffsets) {
     if (bounds.isEmpty) return const [];
     bounds = bounds.shift(Offset(border.shift, 0));
@@ -61,16 +61,16 @@ class _ShapeDecoration extends AnyDecoration {
 
 void main() {
   setUp(() {
-    AnyDecorationCache.clear();
+    DecorationCache.clear();
     _ShapeDecoration.discovered.clear();
     _ShapeDecoration.built.clear();
   });
 
   test('builders and discovery receive the selected custom border instance',
       () {
-    const a = _ShapeBorder(shift: 7, sides: AnySide(offset: 2));
+    const a = _ShapeBorder(shift: 7, sides: Side(offset: 2));
     const b = _ShapeBorder(
-        shift: 11, sides: AnySide(offset: -3), corners: BevelCorner(radius: 4));
+        shift: 11, sides: Side(offset: -3), corners: BevelCorner(radius: 4));
     const decoration =
         _ShapeDecoration.multi(borders: [a, b], primaryBorderIndex: 1);
     final primary = decoration.points(Offset.zero & _size, null);
@@ -86,13 +86,13 @@ void main() {
   });
 
   test('point defaults come from the supplied border without list lookup', () {
-    const decoration = AnyBoxDecoration();
-    const selected = AnyBorder(
+    const decoration = BoxDecoration();
+    const selected = Border(
         offset: 12,
         corners: BevelCorner(radius: 8),
         outerCorners: RoundedCorner(radius: 10),
         innerCorners: RoundedCorner(radius: 3),
-        sides: AnySide(offset: 9, width: 5));
+        sides: Side(offset: 9, width: 5));
     final p = decoration.point(const Offset(7, 8), border: selected);
     expect(p.point, const Offset(7, 8));
     expect(p.shape, same(selected.corners));
@@ -103,10 +103,10 @@ void main() {
 
   test('animation passes original custom borders alongside current offsets',
       () {
-    const a = _ShapeBorder(offset: 1, sides: AnySide(offset: 2, width: 4));
+    const a = _ShapeBorder(offset: 1, sides: Side(offset: 2, width: 4));
     const b =
-        _ShapeBorder(shift: 10, offset: 3, sides: AnySide(offset: 6, width: 8));
-    final tween = AnyDecorationTween(
+        _ShapeBorder(shift: 10, offset: 3, sides: Side(offset: 6, width: 8));
+    final tween = DecorationTween(
         begin: const _ShapeDecoration.multi(borders: [a]),
         end: const _ShapeDecoration.multi(borders: [b]));
     final middle = tween.lerp(.5);
@@ -132,19 +132,19 @@ void main() {
   test('equal and shared borders keep separate tween layers and saved samples',
       () {
     for (final sharedInstance in [false, true]) {
-      final first = AnyBoxBorder(sides: const AnySide(offset: 2, width: 4));
+      final first = BoxBorder(sides: const Side(offset: 2, width: 4));
       final second = sharedInstance
           ? first
-          : AnyBoxBorder(sides: const AnySide(offset: 2, width: 4));
+          : BoxBorder(sides: const Side(offset: 2, width: 4));
       expect(first, second);
       expect(identical(first, second), sharedInstance);
-      final begin = AnyBoxDecoration.multi(
-          borders: [first, second], primaryBorderIndex: 1);
-      const end = AnyBoxDecoration.multi(borders: [
-        AnyBoxBorder(sides: AnySide(offset: 6, width: 8)),
-        AnyBoxBorder(sides: AnySide(offset: -8, width: 12)),
+      final begin =
+          BoxDecoration.multi(borders: [first, second], primaryBorderIndex: 1);
+      const end = BoxDecoration.multi(borders: [
+        BoxBorder(sides: Side(offset: 6, width: 8)),
+        BoxBorder(sides: Side(offset: -8, width: 12)),
       ], primaryBorderIndex: 1);
-      final tween = AnyDecorationTween(begin: begin, end: end);
+      final tween = DecorationTween(begin: begin, end: end);
       final saved = tween.lerp(.5);
       const expected = [
         Rect.fromLTRB(-4, -4, 104, 64),

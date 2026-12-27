@@ -1,31 +1,31 @@
 import 'dart:math' as math;
 import 'package:any_borders/any_borders.dart';
 import 'package:any_borders/src/geometry_diagnostics.dart';
-import 'package:flutter/painting.dart';
+import 'package:flutter/painting.dart' hide BoxBorder, BoxDecoration;
 import 'package:flutter_test/flutter_test.dart';
 
 // ignore: avoid_relative_lib_imports
 import '../example/lib/custom_corner.dart';
+import 'support/curved_regressions.dart';
 
-const side = AnySide(width: 4, align: 0, color: Color(0xff224466));
-const line = AnyLine();
-const sBend =
-    AnyBiarc(startTangent: Offset(40, 90), endTangent: Offset(40, 90));
-const arc = AnyArc.sweep(math.pi / 6);
+const side = Side(width: 4, align: 0, color: Color(0xff224466));
+const line = Line();
+const sBend = Biarc(startTangent: Offset(40, 90), endTangent: Offset(40, 90));
+const arc = Arc.sweep(math.pi / 6);
 
-AnyContour shape(List<AnyPoint> points) => AnyContour(
+Contour shape(List<Point> points) => Contour(
     background: null,
-    backgroundBase: AnyShapeBase.shapeBorder,
-    clipBase: AnyShapeBase.shapeBorder,
-    shadowBase: AnyShapeBase.outerBorder,
+    backgroundBase: ShapeBase.shapeBorder,
+    clipBase: ShapeBase.shapeBorder,
+    shadowBase: ShapeBase.outerBorder,
     points: points);
-AnyPoint p(Offset at,
-        {AnyCorner corner = const RoundedCorner(),
-        AnySide paint = side,
-        AnySegment segment = line,
-        AnyCorner? outer,
-        AnyCorner? inner}) =>
-    AnyPoint(
+Point p(Offset at,
+        {Corner corner = const RoundedCorner(),
+        Side paint = side,
+        Segment segment = line,
+        Corner? outer,
+        Corner? inner}) =>
+    Point(
         point: at,
         shape: corner,
         side: paint,
@@ -33,13 +33,13 @@ AnyPoint p(Offset at,
         outer: outer,
         inner: inner);
 
-AnyContour fixture(AnyCorner corner,
+Contour fixture(Corner corner,
     {bool incoming = true,
     bool outgoing = true,
-    AnyCorner? inner,
-    AnyCorner? outer,
-    AnySide first = side,
-    AnySide second = side}) {
+    Corner? inner,
+    Corner? outer,
+    Side first = side,
+    Side second = side}) {
   final v = 100 - 50 * math.sqrt(3);
   return shape([
     p(Offset(-50, incoming ? v : 0),
@@ -58,28 +58,49 @@ AnyContour fixture(AnyCorner corner,
 class _StraightOnly extends BevelCorner {
   const _StraightOnly({super.p = 9, super.n = 9}) : super.elliptical();
   @override
-  AnyCornerGeometry get geometry => const _StraightGeometry();
+  CornerGeometry get geometry => const _StraightGeometry();
   @override
   _StraightOnly copyWith({double? p, double? n, CornerConverter? converter}) =>
       _StraightOnly(p: p ?? this.p, n: n ?? this.n);
 }
 
-class _StraightGeometry extends AnyCornerGeometry {
+class _StraightGeometry extends CornerGeometry {
   const _StraightGeometry();
   @override
-  AnyResolvedCorner resolve(AnyCorner corner, AnyCornerFrame frame) =>
+  ResolvedCorner resolve(Corner corner, CornerFrame frame) =>
       const BevelCornerGeometry().resolve(corner, frame);
   @override
-  AnyResolvedCorner buildBoundary(
-          AnyResolvedCorner source,
-          AnyCorner parameters,
-          AnyCornerFrame shifted,
-          double previousDistance,
-          double nextDistance) =>
+  ResolvedCorner buildBoundary(ResolvedCorner source, Corner parameters,
+          CornerFrame shifted, double previousDistance, double nextDistance) =>
       resolve(parameters, shifted);
 }
 
 void main() {
+  test('biarc tween stays on the forward branch in both directions', () {
+    expect(checkBiarcTween(), 202);
+  });
+
+  test('a crossing biarc sample falls back only during interpolation', () {
+    const size = Size(100, 60);
+    BoxDecoration box(Offset start) => BoxDecoration(
+        border: BoxBorder(
+            sides: side,
+            profiles: BoxBorderProfiles(
+                top: SegmentProfile(Biarc(
+                    startTangent: start, endTangent: const Offset(0, -1))))));
+    final a = box(const Offset(1, 0)), b = box(const Offset(0, 1));
+    for (final (begin, end) in [(a, b), (b, a)]) {
+      final tween = DecorationTween(begin: begin, end: end);
+      final sample = tween.lerp(.5);
+      // The same authored outline remains an error outside a tween.
+      expect(() => shape(sample.points(Offset.zero & size, null)),
+          throwsArgumentError);
+      final c = sample.buildContour(size, null);
+      expect(c.sideLength, end.buildContour(size, null).sideLength);
+      expect(c.regions(backgroundMerge: false).regions, isNotEmpty);
+    }
+  });
+
   test(
       'providers can intersect finite pieces and choose the closest contact from either end',
       () {
@@ -96,7 +117,7 @@ void main() {
     expect(side.circleContact(p, 5, fromEnd: true), closeTo(70, .0001));
     expect(() => side.lineContact(p, Offset.zero), throwsArgumentError);
     expect(() => side.circleContact(p, -1), throwsArgumentError);
-    final chain = const AnyArc.sweep(math.pi * 1.5)
+    final chain = const Arc.sweep(math.pi * 1.5)
         .resolve(Offset.zero, const Offset(20, 0));
     expect(chain.pieceCount, 2);
     final first = chain.pieceAt(0);
@@ -114,29 +135,29 @@ void main() {
     final a = p(Offset(200, 120), segment: sBend);
     final b =
         p(Offset(200, 120), segment: sBend, paint: side.copyWith(width: 12));
-    final at = AnyPoint.lerp([a], [b], .008335)!.single;
+    final at = Point.lerp([a], [b], .008335)!.single;
     expect(at.point, same(a.point));
     expect(at.segment, same(sBend));
     expect(at.side.width, closeTo(4 + 8 * .008335, 1e-10));
 
-    final moving = AnyPoint.lerp(
-            [a], [p(const Offset(400, 120), segment: sBend)], .008335)!
-        .single;
+    final moving =
+        Point.lerp([a], [p(const Offset(400, 120), segment: sBend)], .008335)!
+            .single;
     expect(moving.point.dx, closeTo(200 + 200 * .008335, 1e-10));
     expect(moving.point.dy, 120);
     expect(moving.segment, same(sBend));
   });
 
   test('changing biarc tangents still follow the next active point', () {
-    const turn = AnyBiarc(startTangent: Offset(0, 1), endTangent: Offset(0, 1));
+    const turn = Biarc(startTangent: Offset(0, 1), endTangent: Offset(0, 1));
     final a = [p(Offset.zero), p(const Offset(80, 0)), p(const Offset(80, 0))];
     final b = [
       p(Offset.zero, segment: turn),
       p(const Offset(0, 80)),
       p(const Offset(0, 80))
     ];
-    final middle = AnyPoint.lerp(a, b, .5)!;
-    final segment = middle.first.segment as AnyBiarc;
+    final middle = Point.lerp(a, b, .5)!;
+    final segment = middle.first.segment as Biarc;
     expect(middle[1].point, middle.last.point);
     expect(middle.last.point, const Offset(40, 40));
     expect(segment.startTangent.direction, closeTo(math.pi / 4, 1e-10));
@@ -177,35 +198,34 @@ void main() {
   test('degenerate and semicircle cases', () {
     const a = Offset.zero, b = Offset(100, 0);
     expect(
-        const AnyBiarc(startTangent: Offset(1, 0), endTangent: Offset(2, 0))
+        const Biarc(startTangent: Offset(1, 0), endTangent: Offset(2, 0))
             .resolve(a, b)
             .isLine,
         isTrue);
     expect(
-        const AnyBiarc(startTangent: Offset(1, -1), endTangent: Offset(1, 1))
+        const Biarc(startTangent: Offset(1, -1), endTangent: Offset(1, 1))
             .resolve(a, b)
             .pieceCount,
         1);
     expect(
-        const AnyBiarc(startTangent: Offset(0, 1), endTangent: Offset(0, 1))
+        const Biarc(startTangent: Offset(0, 1), endTangent: Offset(0, 1))
             .resolve(a, b)
             .length,
         closeTo(50 * math.pi, 1e-9));
-    expect(const AnyArc(bulge: 0).resolve(a, b).isLine, isTrue);
-    expect(const AnyArc.sweep(1.5 * math.pi).resolve(a, b).pieceCount, 2);
-    expect(() => const AnyArc.sweep(2 * math.pi).resolve(a, b),
-        throwsArgumentError);
+    expect(const Arc(bulge: 0).resolve(a, b).isLine, isTrue);
+    expect(const Arc.sweep(1.5 * math.pi).resolve(a, b).pieceCount, 2);
     expect(
-        () =>
-            const AnyBiarc(startTangent: Offset.zero, endTangent: Offset(1, 1))
-                .resolve(a, b),
+        () => const Arc.sweep(2 * math.pi).resolve(a, b), throwsArgumentError);
+    expect(
+        () => const Biarc(startTangent: Offset.zero, endTangent: Offset(1, 1))
+            .resolve(a, b),
         throwsArgumentError);
     expect(() => line.resolve(a, a), throwsArgumentError);
   });
 
   for (final sign in [-1.0, 1.0]) {
     test('two semicircles enclose a disk in winding $sign', () {
-      final curve = AnyArc(bulge: sign);
+      final curve = Arc(bulge: sign);
       final c = shape([
         p(const Offset(-50, 0), segment: curve),
         p(const Offset(50, 0), segment: curve)
@@ -214,10 +234,10 @@ void main() {
       expect(c.frames.first.winding, sign);
       expect(c.sideLength.first, closeTo(math.pi * 50, 1e-9));
       for (final (base, r) in [
-        (AnyShapeBase.shapeBorder, 50),
-        (AnyShapeBase.innerBorder, 48),
-        (AnyShapeBase.outerBorder, 52),
-        (AnyShapeBase.zeroBorder, 50)
+        (ShapeBase.shapeBorder, 50),
+        (ShapeBase.innerBorder, 48),
+        (ShapeBase.outerBorder, 52),
+        (ShapeBase.zeroBorder, 50)
       ]) {
         final path = c.pathFor(base);
         expect(path.contains(Offset.zero), isTrue);
@@ -243,7 +263,7 @@ void main() {
   });
 
   for (final (left, right) in [(false, true), (true, false), (true, true)]) {
-    for (final corner in const <AnyCorner>[
+    for (final corner in const <Corner>[
       RoundedCorner(radius: 9),
       RoundedCorner.elliptical(p: 10, n: 6),
       BevelCorner(radius: 11),
@@ -276,7 +296,7 @@ void main() {
           expect(f.center, Offset.zero);
           expect(f.end.distance, greaterThan(5));
         }
-        for (final base in AnyShapeBase.values) {
+        for (final base in ShapeBase.values) {
           expect(c.pathFor(base).getBounds().isFinite, isTrue);
         }
         expect(c.regions(backgroundMerge: false).regions, isNotEmpty);
@@ -285,14 +305,14 @@ void main() {
   }
 
   test('box segments keep one side and interpolate from a line', () {
-    const a = AnyBoxDecoration(
-        border: AnyBoxBorder(sides: side, corners: RoundedCorner(radius: 6)));
-    const b = AnyBoxDecoration(
-        border: AnyBoxBorder(
+    const a = BoxDecoration(
+        border: BoxBorder(sides: side, corners: RoundedCorner(radius: 6)));
+    const b = BoxDecoration(
+        border: BoxBorder(
             sides: side,
             corners: RoundedCorner(radius: 6),
-            profiles: AnyBoxBorderProfiles(top: AnySegmentProfile(sBend))));
-    final tween = AnyDecorationTween(begin: a, end: b);
+            profiles: BoxBorderProfiles(top: SegmentProfile(sBend))));
+    final tween = DecorationTween(begin: a, end: b);
     double length = 159;
     for (final t in [0.0, .1, .3, .5, .75, .9, 1.0]) {
       final c =
@@ -307,12 +327,12 @@ void main() {
 
   test('collapsed and overrun concentric inner arcs leave a filled disk', () {
     for (final width in [50.0, 65.0]) {
-      final ink = side.copyWith(width: width, align: AnySide.alignInside);
+      final ink = side.copyWith(width: width, align: Side.alignInside);
       final c = shape([
         for (final x in [-50.0, 50.0])
-          p(Offset(x, 0), paint: ink, segment: const AnyArc(bulge: 1))
+          p(Offset(x, 0), paint: ink, segment: const Arc(bulge: 1))
       ]);
-      final inner = c.pathFor(AnyShapeBase.innerBorder);
+      final inner = c.pathFor(ShapeBase.innerBorder);
       expect(inner.contains(Offset.zero), isFalse);
       expect(inner.getBounds().isEmpty, isTrue);
       final border = c.regions(backgroundMerge: false).regions.single.$2;
@@ -325,7 +345,7 @@ void main() {
     for (final radius in [100.0, double.infinity]) {
       final f = RoundedCorner(radius: radius);
       final c = shape([
-        p(Offset.zero, corner: f, segment: const AnyArc(bulge: .15)),
+        p(Offset.zero, corner: f, segment: const Arc(bulge: .15)),
         p(const Offset(90, 0), corner: f),
         p(const Offset(90, 120)),
         p(const Offset(0, 120)),
@@ -349,12 +369,11 @@ void main() {
     expect(c.shapeCorners[1].segments, hasLength(2));
     expect(c.outerCorners[1].source, isA<RoundedCorner>());
     expect(c.innerCorners[1].source, isA<BevelCorner>());
-    expect(
-        c.trimsAt(1, base: AnyShapeBase.innerBorder).start, closeTo(9, 1e-6));
+    expect(c.trimsAt(1, base: ShapeBase.innerBorder).start, closeTo(9, 1e-6));
     expect(c.regions(backgroundMerge: false).regions, isNotEmpty);
     final auto = fixture(const NotchCorner(p: 9, n: 5));
-    expect(auto.trimsAt(1, base: AnyShapeBase.outerBorder).start,
-        closeTo(5, 1e-6));
+    expect(
+        auto.trimsAt(1, base: ShapeBase.outerBorder).start, closeTo(5, 1e-6));
   });
 
   test(
@@ -378,15 +397,15 @@ void main() {
 
   test('smooth width change and a reversal use endpoint tangents', () {
     final smooth = shape([
-      p(const Offset(-50, 0), segment: const AnyArc(bulge: 1)),
+      p(const Offset(-50, 0), segment: const Arc(bulge: 1)),
       p(const Offset(50, 0),
-          segment: const AnyArc(bulge: 1), paint: side.copyWith(width: 10)),
+          segment: const Arc(bulge: 1), paint: side.copyWith(width: 10)),
     ]);
     expect(smooth.frames.first.parallel, isTrue);
     expect(smooth.outerCorners.first.start.dx, closeTo(-53.5, .001));
     expect(smooth.regions(backgroundMerge: false).regions, isNotEmpty);
     final reversal = shape([
-      p(Offset.zero, segment: const AnyArc(bulge: 1)),
+      p(Offset.zero, segment: const Arc(bulge: 1)),
       p(const Offset(80, 0), corner: const RoundedCorner(radius: 5)),
       p(const Offset(80, -20)),
       p(const Offset(90, -20)),
@@ -399,14 +418,14 @@ void main() {
 
   test('prepared width tween reuses fitted source and honours nested animation',
       () {
-    AnyBoxDecoration box(double width) => AnyBoxDecoration(
+    BoxDecoration box(double width) => BoxDecoration(
         enableCache: false,
-        border: AnyBoxBorder(
+        border: BoxBorder(
             sides: side.copyWith(width: width),
             corners: const RoundedCorner(radius: 8),
-            profiles: const AnyBoxBorderProfiles(top: AnySegmentProfile(arc))));
+            profiles: const BoxBorderProfiles(top: SegmentProfile(arc))));
     final d = GeometryDiagnostics();
-    final tween = AnyDecorationTween(begin: box(4), end: box(12));
+    final tween = DecorationTween(begin: box(4), end: box(12));
     const size = Size(180, 120);
     final frames = d.run(() => [
           for (final t in [.2, .4, .6, .8])
@@ -416,7 +435,7 @@ void main() {
     expect(frames[0].shapeCorners, same(frames[1].shapeCorners));
     expect(frames.last.outerCorners.first.circleRadius,
         greaterThan(frames.first.outerCorners.first.circleRadius!));
-    final nested = AnyDecorationTween(begin: tween.lerp(.5), end: box(16));
+    final nested = DecorationTween(begin: tween.lerp(.5), end: box(16));
     final c = nested.lerp(.5).buildContour(size, TextDirection.ltr);
     expect(c.sides.first.width, closeTo(12, 1e-7));
     expect(c.sideLength.first, closeTo(frames.first.sideLength.first, 1e-7));
@@ -435,14 +454,14 @@ void main() {
   });
 
   test('a rounded override tween stays tangent to the shifted arc', () {
-    AnyBoxDecoration box(AnyCorner? outer) => AnyBoxDecoration(
-        border: AnyBoxBorder(
+    BoxDecoration box(Corner? outer) => BoxDecoration(
+        border: BoxBorder(
             sides: side,
             corners: const RoundedCorner(radius: 8),
             outerTopLeft: outer,
-            profiles: const AnyBoxBorderProfiles(
-                top: AnySegmentProfile(AnyArc(bulge: .25)))));
-    final tween = AnyDecorationTween(
+            profiles:
+                const BoxBorderProfiles(top: SegmentProfile(Arc(bulge: .25)))));
+    final tween = DecorationTween(
         begin: box(null), end: box(const RoundedCorner(radius: 20)));
     const center = Offset(80, 150);
     for (final t in [.01, .2, .5, .8, .99]) {
@@ -460,7 +479,7 @@ void main() {
   test('near-straight arcs approach a fillet on two lines', () {
     for (final angle in [-1e-8, -1e-6, 1e-6, 1e-8]) {
       final c = shape([
-        p(Offset.zero, segment: AnyArc.sweep(angle)),
+        p(Offset.zero, segment: Arc.sweep(angle)),
         p(const Offset(100, 0), corner: const RoundedCorner(radius: 12)),
         p(const Offset(100, 100)),
         p(const Offset(0, 100))
@@ -473,7 +492,7 @@ void main() {
   });
 
   test('direct and swept curved regions agree away from the boundary', () {
-    for (final corner in const <AnyCorner>[
+    for (final corner in const <Corner>[
       RoundedCorner(radius: 8),
       BevelCorner(radius: 8),
       RoundedCorner.elliptical(p: 10, n: 7),
@@ -505,9 +524,9 @@ void main() {
   test('default contours do no segment or interval work', () {
     final d = GeometryDiagnostics();
     d.run(() {
-      const box = AnyBoxDecoration(
+      const box = BoxDecoration(
           enableCache: false,
-          border: AnyBoxBorder(sides: side, corners: RoundedCorner(radius: 9)));
+          border: BoxBorder(sides: side, corners: RoundedCorner(radius: 9)));
       box
           .buildContour(const Size(140, 90), TextDirection.ltr)
           .regions(backgroundMerge: true);

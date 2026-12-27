@@ -1,29 +1,29 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
-import 'package:any_borders/any_box_decoration.dart';
-import 'package:any_borders/any_contour.dart';
+import 'package:any_borders/box_decoration.dart';
+import 'package:any_borders/contour.dart';
 
 import '../src/utils.dart';
 
-/// Tab-shaped [AnyDecoration] configured through an [AnyBoxBorder].
+/// Tab-shaped [Decoration] configured through a [BoxBorder].
 ///
-/// The lower tab offsets are derived from [AnyBoxBorder.bottomLeft] and
-/// [AnyBoxBorder.bottomRight]. The left offset uses the bottom-left corner's
+/// The lower tab offsets are derived from [BoxBorder.bottomLeft] and
+/// [BoxBorder.bottomRight]. The left offset uses the bottom-left corner's
 /// previous-side extent, and the right offset uses the bottom-right corner's
 /// next-side extent. Each reversing tip inherits that bottom corner's shape
 /// and its inner and outer corner overrides.
 ///
-/// When [offsetOutward] is false, the tab is inset inward:
-///   L, L + offset, R - offset, R
+/// By default the feet extend beyond the box. Set [offsetOutward] to false
+/// to fit them inside, sharing at most half the box width between both feet.
 ///
-/// When [offsetOutward] is true, the tab expands outward:
-///   L - offset, L, R, R + offset
-class AnyTabDecoration extends AnyDecoration {
+/// The tab defines its own outline. [BoxBorder.profiles] and
+/// [BoxBorder.breaks] apply only to BoxDecoration.
+class TabDecoration extends Decoration {
   final bool offsetOutward;
-  const AnyTabDecoration({
+  const TabDecoration({
     this.offsetOutward = true,
-    AnyBoxBorder border = const AnyBoxBorder(),
+    BoxBorder border = const BoxBorder(),
     super.shadows,
     super.clipBase,
     super.shadowBase,
@@ -32,9 +32,9 @@ class AnyTabDecoration extends AnyDecoration {
     super.offset,
   }) : super(border: border);
 
-  const AnyTabDecoration.multi({
+  const TabDecoration.multi({
     this.offsetOutward = true,
-    required List<AnyBoxBorder> borders,
+    required List<BoxBorder> borders,
     super.primaryBorderIndex,
     super.shadows,
     super.clipBase,
@@ -45,27 +45,27 @@ class AnyTabDecoration extends AnyDecoration {
   }) : super.multi(borders: borders);
 
   @override
-  List<AnyBoxBorder> get borders => super.borders.cast<AnyBoxBorder>();
+  List<BoxBorder> get borders => super.borders.cast<BoxBorder>();
 
   @override
-  AnyBoxBorder get border => super.border as AnyBoxBorder;
+  BoxBorder get border => super.border as BoxBorder;
 
   @override
   Rect adjustBounds(
           Rect layoutBounds,
           TextDirection? textDirection,
-          covariant AnyBoxBorder border,
+          covariant BoxBorder border,
           double offset,
           List<double> sideOffsets) =>
-      AnyUtils.displaceBox(layoutBounds, offset,
+      Utils.displaceBox(layoutBounds, offset,
           top: sideOffsets[0],
           right: sideOffsets[1],
           bottom: sideOffsets[2],
           left: sideOffsets[3]);
 
   @override
-  List<AnyPoint> buildPoints(Rect bounds, TextDirection? textDirection,
-      covariant AnyBoxBorder border, List<double> sideOffsets) {
+  List<Point> buildPoints(Rect bounds, TextDirection? textDirection,
+      covariant BoxBorder border, List<double> sideOffsets) {
     final resolved = border.resolvedSides;
     final sides = [
       for (var i = 0; i < resolved.length; i++)
@@ -162,29 +162,33 @@ class AnyTabDecoration extends AnyDecoration {
 
   (double, double) _offsets(
     double width,
-    AnyCorner bottomLeft,
-    AnyCorner bottomRight,
+    Corner bottomLeft,
+    Corner bottomRight,
   ) {
-    final safeWidth = math.max(0.0, width);
+    // Inset feet and the body share one width. Reserve half for the body
+    // so even two infinite corners leave a nonzero top edge.
+    final budget = offsetOutward ? width : width / 2;
     final left = _safeExtent(bottomLeft.p);
     final right = _safeExtent(bottomRight.n);
 
     if (!left.isFinite && !right.isFinite) {
-      final half = safeWidth / 2.0;
+      final half = budget / 2;
       return (half, half);
     }
 
     if (left.isFinite && !right.isFinite) {
-      return (left, math.max(0.0, safeWidth - left));
+      final fixed = math.min(left, budget);
+      return (fixed, budget - fixed);
     }
 
     if (!left.isFinite && right.isFinite) {
-      return (math.max(0.0, safeWidth - right), right);
+      final fixed = math.min(right, budget);
+      return (budget - fixed, fixed);
     }
 
     final total = left + right;
-    if (total > safeWidth && total > 0.0) {
-      final factor = safeWidth / total;
+    if (total > budget) {
+      final factor = budget / total;
       return (left * factor, right * factor);
     }
 
@@ -200,12 +204,11 @@ class AnyTabDecoration extends AnyDecoration {
   bool operator ==(Object other) {
     if (identical(this, other)) return true;
 
-    return other is AnyTabDecoration &&
+    return other is TabDecoration &&
         other.offsetOutward == offsetOutward &&
         super == other;
   }
 
   @override
-  int get hashCode =>
-      Object.hash(super.hashCode, AnyTabDecoration, offsetOutward);
+  int get hashCode => Object.hash(super.hashCode, TabDecoration, offsetOutward);
 }

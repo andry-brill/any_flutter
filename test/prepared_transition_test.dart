@@ -11,14 +11,14 @@ import '../example/lib/custom_corner.dart';
 import 'support/transition_regressions.dart';
 
 const size = Size(200, 100);
-const side = AnySide(width: 6, align: 0, color: Color(0xff123456));
+const side = Side(width: 6, align: 0, color: Color(0xff123456));
 
-class _CountingBox extends AnyBoxDecoration {
+class _CountingBox extends BoxDecoration {
   static int builds = 0;
   const _CountingBox({super.border, super.offset});
   @override
-  List<AnyPoint> buildPoints(Rect bounds, TextDirection? direction,
-      covariant AnyBoxBorder border, List<double> sideOffsets) {
+  List<Point> buildPoints(Rect bounds, TextDirection? direction,
+      covariant BoxBorder border, List<double> sideOffsets) {
     builds++;
     return super.buildPoints(bounds, direction, border, sideOffsets);
   }
@@ -27,7 +27,7 @@ class _CountingBox extends AnyBoxDecoration {
 class _CountingCorner extends RoundedCorner {
   const _CountingCorner({super.p = 12, super.n = 12}) : super.elliptical();
   @override
-  AnyCornerGeometry get geometry => const _CountingGeometry();
+  CornerGeometry get geometry => const _CountingGeometry();
   @override
   _CountingCorner copyWith(
           {double? p, double? n, CornerConverter? converter}) =>
@@ -38,13 +38,13 @@ class _CountingGeometry extends RoundedCornerGeometry {
   static int sources = 0, boundaries = 0, preparations = 0;
   const _CountingGeometry();
   @override
-  AnyResolvedCorner resolve(AnyCorner c, AnyCornerFrame f) {
+  ResolvedCorner resolve(Corner c, CornerFrame f) {
     sources++;
     return super.resolve(c, f);
   }
 
   @override
-  AnyResolvedCorner resolveBoundary(AnyResolvedCorner c,
+  ResolvedCorner resolveBoundary(ResolvedCorner c,
       {required double previousDistance, required double nextDistance}) {
     boundaries++;
     return super.resolveBoundary(c,
@@ -52,15 +52,13 @@ class _CountingGeometry extends RoundedCornerGeometry {
   }
 
   @override
-  AnyCornerTransition? prepareTransition(
-      AnyResolvedCorner a, AnyResolvedCorner b) {
+  CornerTransition? prepareTransition(ResolvedCorner a, ResolvedCorner b) {
     preparations++;
     return parameterTransition(a.parameters!, b.parameters!);
   }
 }
 
-void sameCurve(AnyResolvedCorner a, AnyResolvedCorner b,
-    {double tolerance = 1e-7}) {
+void sameCurve(ResolvedCorner a, ResolvedCorner b, {double tolerance = 1e-7}) {
   for (var i = 0; i <= 50; i++) {
     expect(
         (a.pointAt(i / 50) - b.pointAt(i / 50)).distance, lessThan(tolerance));
@@ -70,7 +68,7 @@ void sameCurve(AnyResolvedCorner a, AnyResolvedCorner b,
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(() {
-    AnyDecorationCache.clear();
+    DecorationCache.clear();
     _CountingBox.builds = 0;
     _CountingGeometry.sources =
         _CountingGeometry.boundaries = _CountingGeometry.preparations = 0;
@@ -84,7 +82,7 @@ void main() {
     const bounds = Size(200, 120);
     // First ticks at 16,667 and 16,670 microseconds of a two-second tween.
     for (final first in [.0083335, .008335]) {
-      final tween = AnyDecorationTween(begin: e.begin, end: e.end);
+      final tween = DecorationTween(begin: e.begin, end: e.end);
       for (final t in [first, .25, .5, .75]) {
         final c = tween.lerp(t).buildContour(bounds, TextDirection.ltr);
         expect(c.frames[2].vertex, const Offset(200, 120));
@@ -99,7 +97,7 @@ void main() {
         .whereType<gallery.E>()
         .singleWhere((e) => e.title == 'No horizontal');
     for (final reverse in [false, true]) {
-      final tween = AnyDecorationTween(
+      final tween = DecorationTween(
           begin: reverse ? e.end : e.begin, end: reverse ? e.begin : e.end);
       expect(tween.lerp(0), same(tween.begin));
       expect(tween.lerp(1), same(tween.end));
@@ -121,7 +119,7 @@ void main() {
         .examples()
         .whereType<gallery.E>()
         .singleWhere((e) => e.title == 'No horizontal');
-    final tween = AnyDecorationTween(begin: e.begin, end: e.end);
+    final tween = DecorationTween(begin: e.begin, end: e.end);
     final work = GeometryDiagnostics();
     work.run(() {
       for (final t in [.2, .4999, .5, .5001, .8]) {
@@ -139,11 +137,11 @@ void main() {
         .examples()
         .whereType<gallery.E>()
         .singleWhere((e) => e.title == 'No horizontal');
-    final tween = AnyDecorationTween(
-        begin: AnyBoxDecoration(
-            border: e.begin.borders.single as AnyBoxBorder, offset: -2),
-        end: AnyBoxDecoration(
-            border: e.end.borders.single as AnyBoxBorder, offset: 6));
+    final tween = DecorationTween(
+        begin: BoxDecoration(
+            border: e.begin.borders.single as BoxBorder, offset: -2),
+        end: BoxDecoration(
+            border: e.end.borders.single as BoxBorder, offset: 6));
     for (final t in [.1, .4999, .5, .5001, .9]) {
       final c = tween.lerp(t).buildContour(Size(200 + 20 * t, 100), null);
       final outer = c.outerCorners.first;
@@ -155,13 +153,13 @@ void main() {
 
   test('preparation is lazy, reusable and custom-provider controlled', () {
     const a = _CountingBox(
-        border: AnyBoxBorder(
+        border: BoxBorder(
             corners: _CountingCorner(),
             outerCorners: _CountingCorner(p: 16, n: 16),
             sides: side));
     const b = _CountingBox(
-        border: AnyBoxBorder(corners: _CountingCorner(), sides: side));
-    final tween = AnyDecorationTween(begin: a, end: b);
+        border: BoxBorder(corners: _CountingCorner(), sides: side));
+    final tween = DecorationTween(begin: a, end: b);
     final first = tween.lerp(.2).buildContour(size, null);
     first.clipPath;
     expect(_CountingBox.builds, 2);
@@ -189,10 +187,10 @@ void main() {
       'layout, direction, offset and retargeting invalidate relevant preparation',
       () {
     const a =
-        _CountingBox(border: AnyBoxBorder(corners: RoundedCorner(radius: 12)));
+        _CountingBox(border: BoxBorder(corners: RoundedCorner(radius: 12)));
     const b =
-        _CountingBox(border: AnyBoxBorder(corners: RoundedCorner(radius: 20)));
-    final tween = AnyDecorationTween(begin: a, end: b);
+        _CountingBox(border: BoxBorder(corners: RoundedCorner(radius: 20)));
+    final tween = DecorationTween(begin: a, end: b);
     final saved = tween.lerp(.5);
     saved.buildContour(size, TextDirection.ltr);
     tween.lerp(.7).buildContour(size, TextDirection.ltr);
@@ -201,7 +199,7 @@ void main() {
     saved.buildContour(size, TextDirection.rtl);
     expect(_CountingBox.builds, 6);
     tween.end = const _CountingBox(
-        offset: 5, border: AnyBoxBorder(corners: RoundedCorner(radius: 28)));
+        offset: 5, border: BoxBorder(corners: RoundedCorner(radius: 28)));
     final changed = tween.lerp(.5).buildContour(size, TextDirection.ltr);
     expect(changed.frames.first.vertex, const Offset(-2.5, -2.5));
     expect(changed.shapeCorners.first.parameters!.p, 20);
@@ -216,16 +214,16 @@ void main() {
   test(
       'canonical fallback matches endpoint curves without repeated scoop fitting',
       () {
-    const a = AnyBoxDecoration(
-        border: AnyBoxBorder(
+    const a = BoxDecoration(
+        border: BoxBorder(
             corners: InverseRoundedCorner.elliptical(p: 24, n: 16),
             outerCorners: InverseRoundedCorner.elliptical(p: 18, n: 12),
             sides: side));
-    const b = AnyBoxDecoration(
-        border: AnyBoxBorder(
+    const b = BoxDecoration(
+        border: BoxBorder(
             corners: InverseRoundedCorner.elliptical(p: 24, n: 16),
             sides: side));
-    final tween = AnyDecorationTween(begin: a, end: b);
+    final tween = DecorationTween(begin: a, end: b);
     final from = a.buildContour(size, null).outerCorners;
     final to = b.buildContour(size, null).outerCorners;
     final first = GeometryDiagnostics();
@@ -250,14 +248,14 @@ void main() {
 
   test('generic custom transition and zero boundary reach both endpoint limits',
       () {
-    const a = AnyBoxDecoration(
-        border: AnyBoxBorder(
+    const a = BoxDecoration(
+        border: BoxBorder(
             corners: NotchCorner(),
             outerCorners: RoundedCorner(radius: 18),
             sides: side));
-    const b = AnyBoxDecoration(
-        border: AnyBoxBorder(corners: NotchCorner(), sides: side));
-    final tween = AnyDecorationTween(begin: a, end: b);
+    const b =
+        BoxDecoration(border: BoxBorder(corners: NotchCorner(), sides: side));
+    final tween = DecorationTween(begin: a, end: b);
     for (final (t, endpoint) in [(1e-8, a), (1 - 1e-8, b)]) {
       final actual = tween.lerp(t).buildContour(size, null);
       final expected = endpoint.buildContour(size, null);
@@ -276,19 +274,19 @@ void main() {
   test(
       'inner transitions preserve sampled side ownership and forced-general areas',
       () {
-    const a = AnyBoxDecoration(
-        border: AnyBoxBorder(
+    const a = BoxDecoration(
+        border: BoxBorder(
             corners: RoundedCorner(radius: 20),
             innerCorners: BevelCorner(radius: 10),
             sides: side));
-    const b = AnyBoxDecoration(
-        border: AnyBoxBorder(corners: RoundedCorner(radius: 20), sides: side));
-    final tween = AnyDecorationTween(begin: a, end: b);
+    const b = BoxDecoration(
+        border: BoxBorder(corners: RoundedCorner(radius: 20), sides: side));
+    final tween = DecorationTween(begin: a, end: b);
     for (final t in [.1, .4999, .5, .5001, .9]) {
       final c = tween.lerp(t).buildContour(size, null);
       final actual = c.regions(backgroundMerge: false).regions.single.$2;
       final expected = GeometryDiagnostics(forceGeneralRegions: true).run(() =>
-          AnyDecorationTween(begin: a, end: b)
+          DecorationTween(begin: a, end: b)
               .lerp(t)
               .buildContour(size, null)
               .regions(backgroundMerge: false)
@@ -306,22 +304,22 @@ void main() {
 
   test('exhausted automatic interiors retain their existing topology fallback',
       () {
-    const a = AnyBoxDecoration(
-        border: AnyBoxBorder(
+    const a = BoxDecoration(
+        border: BoxBorder(
             corners: RoundedCorner(radius: 12),
             innerCorners: RoundedCorner(radius: 8),
-            sides: AnySide(width: 4, color: Color(0xff123456))));
-    const b = AnyBoxDecoration(
-        border: AnyBoxBorder(
+            sides: Side(width: 4, color: Color(0xff123456))));
+    const b = BoxDecoration(
+        border: BoxBorder(
             corners: RoundedCorner(radius: 12),
-            sides: AnySide(width: 80, color: Color(0xff123456))));
-    final tween = AnyDecorationTween(begin: a, end: b);
+            sides: Side(width: 80, color: Color(0xff123456))));
+    final tween = DecorationTween(begin: a, end: b);
     for (final t in [.8, .99, 1 - 1e-8, 1.0]) {
       expect(
           tween
               .lerp(t)
               .buildContour(size, null)
-              .pathFor(AnyShapeBase.innerBorder)
+              .pathFor(ShapeBase.innerBorder)
               .computeMetrics(),
           isEmpty);
     }
