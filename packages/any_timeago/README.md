@@ -4,6 +4,8 @@
 
 Show how long ago an event happened in 197 locales. Choose from four label lengths, control rounding and calendar cutoffs, and keep live timestamps synchronized.
 
+**Beyond [`DateTime.difference`](https://api.dart.dev/dart-core/DateTime/difference.html)** · `197 locales` · `Live updates` · `Calendar cutoffs` · `Custom units` · `Multi-unit labels`
+
 ![Rounding the same interval two ways, cutoffs, calendar dates, custom decades and multiple time units](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_timeago/screenshots/overview.png)
 
 **Any packages** · [any_borders](https://pub.dev/packages/any_borders) · [any_compact_format](https://pub.dev/packages/any_compact_format) · [any_layout](https://pub.dev/packages/any_layout) · [any_sparklines](https://pub.dev/packages/any_sparklines) · [any_text](https://pub.dev/packages/any_text) · [any_timeago](https://pub.dev/packages/any_timeago) · [any_treemap](https://pub.dev/packages/any_treemap)

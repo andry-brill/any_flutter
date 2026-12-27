@@ -4,6 +4,8 @@
 
 Compute Flexbox, Grid and Wrap geometry in pure Dart. Supply content measurements from your renderer and get the size and position of each box, including fractional tracks and gaps.
 
+**Layout without Flutter** · `Pure Dart` · `Flexbox` · `Grid` · `Wrap` · `Custom measurement` · `Resolved geometry`
+
 ![Terminal Flex rows shorten the same actions with middle ellipsis or compact labels and icons](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_layout_engine/screenshots/overview.png)
 
 **Any packages** · [any_borders](https://pub.dev/packages/any_borders) · [any_compact_format](https://pub.dev/packages/any_compact_format) · [any_layout](https://pub.dev/packages/any_layout) · [any_sparklines](https://pub.dev/packages/any_sparklines) · [any_text](https://pub.dev/packages/any_text) · [any_timeago](https://pub.dev/packages/any_timeago) · [any_treemap](https://pub.dev/packages/any_treemap)

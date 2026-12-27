@@ -4,6 +4,8 @@
 
 Turn large counts, small decimals and measurements into readable labels. Format localized numbers, file sizes and metric units with exact decimal scaling and configurable rounding.
 
+**Beyond [`NumberFormat.compact`](https://pub.dev/documentation/intl/latest/intl/NumberFormat/NumberFormat.compact.html) from `intl`** · `Exact decimals` · `Custom rounding` · `SI prefixes` · `Unit conversion` · `Binary sizes`
+
 ![Compact numbers, tiny decimals, large integers, scientific and engineering notation, and SI prefixes](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_compact_format/screenshots/overview.png)
 
 **Any packages** · [any_borders](https://pub.dev/packages/any_borders) · [any_compact_format](https://pub.dev/packages/any_compact_format) · [any_layout](https://pub.dev/packages/any_layout) · [any_sparklines](https://pub.dev/packages/any_sparklines) · [any_text](https://pub.dev/packages/any_text) · [any_timeago](https://pub.dev/packages/any_timeago) · [any_treemap](https://pub.dev/packages/any_treemap)

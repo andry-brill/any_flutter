@@ -30,6 +30,11 @@
 
 - Package READMEs include CI and pub.dev badges, examples, features and relevant migrations and benchmarks.
   Verify links on GitHub and pub.dev.
+- When Flutter has a direct alternative, put one **Beyond** line between the description and first overview.
+  Link the built-in API and list 4–6 short feature tags in inline code separated by ·. Omit this line for
+  Sparklines and Treemap. A general drawing API such as `CustomPaint` is not a chart alternative.
+- Keep the comparisons to `intl` in Compact Format and Dart's `DateTime.difference` in Timeago.
+  Use **Layout without Flutter** for the pure Dart layout engine.
 - After the first overview in every package README, use the same **Any packages** line. List all Flutter
   libraries alphabetically, including the current one, with pub.dev links separated by ·. Update all guides together.
 - Put **License** on the next line. Link **Full terms** to the package's Community License on pub.dev, then use

@@ -4,6 +4,8 @@
 
 Give Flutter several ways to display the same information. As a file row narrows, it can drop folders from the path, abbreviate the size and finally shorten the filename in the middle.
 
+**Beyond [`Text`](https://api.flutter.dev/flutter/widgets/Text-class.html)** · `Start & middle ellipsis` · `Compact alternatives` · `Stretched pairs` · `Text modifiers`
+
 ![One stretched file row at six widths, with a shorter path, compact size and middle ellipsis](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_text/screenshots/overview.png)
 
 **Any packages** · [any_borders](https://pub.dev/packages/any_borders) · [any_compact_format](https://pub.dev/packages/any_compact_format) · [any_layout](https://pub.dev/packages/any_layout) · [any_sparklines](https://pub.dev/packages/any_sparklines) · [any_text](https://pub.dev/packages/any_text) · [any_timeago](https://pub.dev/packages/any_timeago) · [any_treemap](https://pub.dev/packages/any_treemap)

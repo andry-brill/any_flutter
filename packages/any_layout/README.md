@@ -4,6 +4,8 @@
 
 Arrange Flutter widgets in rows, grids and wrapping groups. Let a label shrink to fit, keep columns aligned across rows, or move items by dragging their handles.
 
+**Beyond [`Flex`](https://api.flutter.dev/flutter/widgets/Flex-class.html) & [`Wrap`](https://api.flutter.dev/flutter/widgets/Wrap-class.html)** · `Auto-shrink` · `Grid spans` · `Named areas` · `Overflow indicators` · `Drag reordering`
+
 ![A photo toolbar adapts to less space using middle ellipsis, compact labels and icons](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_layout/screenshots/overview.png)
 
 **Any packages** · [any_borders](https://pub.dev/packages/any_borders) · [any_compact_format](https://pub.dev/packages/any_compact_format) · [any_layout](https://pub.dev/packages/any_layout) · [any_sparklines](https://pub.dev/packages/any_sparklines) · [any_text](https://pub.dev/packages/any_text) · [any_timeago](https://pub.dev/packages/any_timeago) · [any_treemap](https://pub.dev/packages/any_treemap)
