@@ -62,12 +62,12 @@ class DataPointPipelineContext {
   double globalMinY = double.infinity;
   double globalMaxY = double.negativeInfinity;
 
-  /// Bounds used by [RescaleModifier] when currentMin/currentMax are not finite.
+  /// Bounds used by [DataPointPipeline.rescale] when the source limits are not finite.
   /// Accumulated across all input lists (similar to stacking).
   double rescaleMinY = double.infinity;
   double rescaleMaxY = double.negativeInfinity;
 
-  /// Bounds used by [_RescaleZModifier] when currentMin/currentMax are not finite.
+  /// Bounds used by [DataPointPipeline.rescaleZ] when the source limits are not finite.
   /// Accumulated across all registered input lists.
   double rescaleMinZ = double.infinity;
   double rescaleMaxZ = double.negativeInfinity;
@@ -261,8 +261,8 @@ class DataPointPipeline {
     return this;
   }
 
-  /// Linearly rescale intervals [DataPoint.y..DataPoint.fy]
-  /// from [currentMin..currentMax] to [targetMin..targetMax].
+  /// Linearly rescale each interval between [DataPoint.y] and [DataPoint.fy]
+  /// from `currentMin..currentMax` to `targetMin..targetMax`.
   ///
   /// Both y and fy are transformed, and dy is recalculated as (fy - y).
   DataPointPipeline rescale({
@@ -283,8 +283,8 @@ class DataPointPipeline {
     return this;
   }
 
-  /// Linearly rescale point.z from [currentMin..currentMax]
-  /// to [targetMin..targetMax].
+  /// Linearly rescale [DataPoint.z] from `currentMin..currentMax`
+  /// to `targetMin..targetMax`.
   ///
   /// Non-finite source bounds are computed across all registered input lists.
   /// When the resolved source bounds are equal, z maps to the target midpoint.

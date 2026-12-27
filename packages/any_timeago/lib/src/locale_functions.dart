@@ -77,7 +77,7 @@ const englishTimeAgoLocaleFunctions = EnTimeAgoLocaleFunctions();
 
 /// Const, non-Intl US English locale operations.
 ///
-/// Use this as [fallbackFunctions] with the `en-US` locale when Intl date
+/// Use this as `fallbackFunctions` with the `en-US` locale when Intl date
 /// symbols may not have been initialized.
 class EnUsTimeAgoLocaleFunctions extends EnTimeAgoLocaleFunctions {
   const EnUsTimeAgoLocaleFunctions();

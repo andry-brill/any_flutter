@@ -66,27 +66,70 @@ Future<void> run(String directory, String executable, List<String> args, {bool l
   if (code != 0) throw ProcessException(executable, args, 'Check failed in $directory', code);
 }
 
+/// Read the tree printed by pub on the pinned SDK, accepting Unicode and ASCII.
+Set<String> archiveEntries(String output) {
+  final entries = <String>{};
+  final parents = <String>[];
+  final item = RegExp(r'^((?:[│| ]   )*)(?:[├└]──|[|+\\`]--) (.+?)(?: \([^()]*\))?$');
+  for (final line in const LineSplitter().convert(output.split('Total compressed archive size:').first)) {
+    final match = item.firstMatch(line);
+    if (match == null) continue;
+    final depth = match[1]!.length ~/ 4;
+    if (depth > parents.length) throw FormatException('Unexpected archive indentation in $line');
+    parents.length = depth;
+    parents.add(match[2]!);
+    entries.add(parents.join('/'));
+  }
+  return entries;
+}
+
 void inspectArchive(String directory, String output) {
-  final archive = output.split('Total compressed archive size:').first;
+  final archive = archiveEntries(output);
+  final app = File('$directory/example/pubspec.yaml').existsSync();
   for (final file in [
     'README.md',
     'CHANGELOG.md',
     'LICENSE',
     'pubspec.yaml',
-    '${path.basename(directory)}.dart',
-    'overview.png',
-    'main.dart',
+    'lib/${path.basename(directory)}.dart',
+    'screenshots/overview.png',
+    if (app) ...[
+      'example/pubspec.yaml',
+      'example/lib/main.dart',
+      'example/lib/demo_palette.dart',
+      'example/web/index.html',
+    ] else
+      'example/main.dart',
     ...Directory(directory)
         .listSync()
         .map((file) => path.basename(file.path))
         .where((n) => n.startsWith('THIRD_PARTY_LICENSE_')),
+    for (final folder in ['assets', 'images'])
+      if (Directory('$directory/example/$folder').existsSync())
+        for (final file in Directory(
+          '$directory/example/$folder',
+        ).listSync(recursive: true, followLinks: false).whereType<File>())
+          path.posix.joinAll(path.split(path.relative(file.path, from: directory))),
   ]) {
     if (!archive.contains(file)) throw StateError('$directory archive is missing $file');
   }
-  final forbidden = RegExp(
-    r'(?:── |-- )(?:test|site|tool|benchmark|build|coverage|goldens|pubspec\.lock|pubspec_overrides\.yaml|AGENTS\.md|analysis_options\.yaml)(?:\s|$)',
-    multiLine: true,
-  );
-  final match = forbidden.firstMatch(archive);
-  if (match != null) throw StateError('Unexpected archive entry in $directory: ${match[0]}');
+  const excluded = {
+    '.dart_tool',
+    'test',
+    'site',
+    'tool',
+    'benchmark',
+    'build',
+    'coverage',
+    'goldens',
+    'integration_test',
+    'test_driver',
+    'pubspec.lock',
+    'pubspec_overrides.yaml',
+    'AGENTS.md',
+    'analysis_options.yaml',
+  };
+  for (final entry in archive) {
+    if (entry.split('/').any(excluded.contains)) throw StateError('Unexpected archive entry in $directory: $entry');
+  }
 }

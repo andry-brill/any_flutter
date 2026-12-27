@@ -220,15 +220,16 @@ void main() {
   testWidgets('Spending taps drill down and breadcrumbs return to the overview', (tester) async {
     await pumpDemo(tester, const ShowcaseSettings(spending: SpendingOptions(levels: SpendingLevels.one)));
     final controller = chartOf(tester).controller!;
-    await tester.tap(find.text('Home'));
+    // The chart handles input at the tile coordinates. Its labels ignore pointer events.
+    await tester.tapAt(tester.getCenter(find.text('Home')));
     await tester.pumpAndSettle();
     expect(controller.focusKey, const TreemapKey.source('spending-home'));
     expect(tilesOf(tester).snapshot.visibleNodes, hasLength(3));
-    await tester.tap(find.text('Housing'));
+    await tester.tapAt(tester.getCenter(find.text('Housing')));
     await tester.pumpAndSettle();
     expect(controller.focusKey, const TreemapKey.source('housing'));
     expect(find.text('Rent'), findsOneWidget);
-    await tester.tap(find.text('Rent'));
+    await tester.tapAt(tester.getCenter(find.text('Rent')));
     await tester.pumpAndSettle();
     expect(controller.focusKey, const TreemapKey.source('housing'));
     expect(controller.selectedKeys, contains('housing-0'));

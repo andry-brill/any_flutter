@@ -42,7 +42,10 @@ Future<void> golden(String name, Decoration decoration, Size layout, Offset orig
   final image = await picture.toImage((viewport.width * dpr).round(), (viewport.height * dpr).round());
   picture.dispose();
   try {
-    await expectLater(image, matchesGoldenFile('goldens/$name.png'));
+    // A plain test has no widget-test teardown to report errors caught by
+    // the image matcher's binding.runAsync. Compare encoded pixels directly.
+    final png = await image.toByteData(format: ui.ImageByteFormat.png);
+    await expectLater(png!.buffer.asUint8List(), matchesGoldenFile('goldens/$name.png'));
   } finally {
     image.dispose();
   }

@@ -5,7 +5,7 @@ import 'locale_functions.dart';
 
 /// A plural form and localized-number pattern for cutoff output.
 ///
-/// [pattern] receives the localized cutoff amount as `{0}`.
+/// The `pattern` field uses `{0}` for the localized cutoff amount.
 typedef TimeAgoCutoffFormat = ({
   TimeAgoPluralCategory plural,
   String pattern,

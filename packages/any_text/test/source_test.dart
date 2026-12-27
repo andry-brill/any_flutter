@@ -64,7 +64,7 @@ void main() {
     );
     await pumpText(tester, text.Text(pair), width: 75, loose: true);
     final box = tester.renderObject<RenderBox>(find.byType(text.Text));
-    expect(box.getMaxIntrinsicWidth(double.infinity), 3 * 14 + 4 * 20);
+    expect(box.getMaxIntrinsicWidth(double.infinity), ahemWidth(3 * 14 + 4 * 20));
     expect(box.size.width, 75);
     expect(find.semantics.byLabel('A  ok'), findsOne);
   });

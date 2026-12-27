@@ -9,7 +9,7 @@ The ongoing development and release rules live in [AGENTS.md](../AGENTS.md).
 - [x] 4. Move validation to root workflows and exercise consumer compatibility.
 - [x] 5. Standardize package documentation, navigation and changelogs.
 - [x] 6. Align the demos and capture and inspect the eight package overviews.
-- [ ] 7. Generate the catalogue and audit packages, tests, web builds and archives.
+- [x] 7. Generate the catalogue and audit packages, tests, web builds and archives.
 
 ## Baseline
 
@@ -41,3 +41,54 @@ passed independently. The Sparkline transforms now use operations available
 in vector_math 2.1.4. Its 157 tests passed, as did isolated consumer checks
 for all eight packages at their declared minimum Flutter or Dart versions.
 Layout uses the matching local engine during development.
+
+## Final verification
+
+The table records local results on the pinned SDK. The application column
+counts each demo's own tests. Sparklines also has a separate site.
+
+| Package | Library tests | Application tests | Minimum consumer SDK |
+| --- | ---: | ---: | --- |
+| Borders | 521 | 1 | Flutter 3.35.0 |
+| Compact Format | 101 | 7 | Flutter 3.47.9 |
+| Layout | 91 | 3 | Flutter 3.47.9 |
+| Layout Engine | 199 | Standalone example | Dart 3.13.7 |
+| Sparklines | 157 | 1 gallery + 1 site | Flutter 3.10.0 |
+| Text | 51 | 3 | Flutter 3.47.9 |
+| Timeago | 153 | 1 | Flutter 3.22.0 |
+| Treemap | 413 | 112 | Flutter 3.47.0 |
+| **Total** | **1,686** | **129** | |
+
+- Formatting, analysis and all eight web builds passed. All eight API guides
+  generated without warnings after repairing documentation references.
+  The engine verified 124 imported cases and ran its example with assertions.
+  Treemap passed its JIT and AOT smoke checks and layout performance budgets.
+- The Flutter 3.50.3 compatibility run passed all eight packages with upgraded
+  dependencies and separate lower-bound consumers. Existing library SDK floors
+  and all 16 original manifest versions stayed unchanged. Private Flutter
+  applications use the development SDK as their lower bound.
+- The five repository tests passed. The overview suite reproduced all eight
+  images byte for byte. Each was reviewed at full and catalogue sizes.
+- All eight publication dry runs passed from a clean working tree with
+  zero warnings. The archive checks verified the library entry points,
+  runnable examples, assets, licenses and overview files. The separate site,
+  test fixtures, local overrides and lockfiles stayed out of the archives.
+  Actionlint passed all three workflows.
+- All 51 Text tests and its three demo tests passed in Chrome. On Windows a
+  temporary copy of the pinned test runner served CanvasKit using URL path
+  separators. CI runs these suites on Linux. Ahem is loaded explicitly on the
+  web. Only nonzero browser font advances allow 0.001 logical pixels of rounding.
+- Two Borders comparisons reported success despite creating difference images.
+  Passing PNG bytes to the matcher exposed both failures. The original import,
+  consolidated code and newer SDK produced identical ticket and gem renders.
+  After reviewing the edge differences, only those two fixtures were refreshed.
+  All 521 tests then passed on both SDKs with exact image comparisons.
+
+## Release boundaries
+
+Layout's development override produces a Pub hint. A separate hosted consumer
+confirmed that Layout cannot resolve until Layout Engine is published. Release
+the engine first. The repository has no automatic publishing step. Run the
+[release checklist](development.md#release-checklist) for each authorized release.
+GitHub-hosted workflow runs and public links to the new main-branch paths
+require the repository changes to be pushed.

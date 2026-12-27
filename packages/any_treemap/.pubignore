@@ -23,3 +23,5 @@
 /example/analysis_options.yaml
 /example/pubspec.lock
 /example/pubspec_overrides.yaml
+# Historic image retained in the repository. The demo uses Spending.
+/example/web/categories.png

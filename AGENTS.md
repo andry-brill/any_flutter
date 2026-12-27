@@ -53,6 +53,10 @@ Sparklines site are private apps. The engine has a standalone Dart example.
 - Keep catalogue descriptions in package introductions. Run
   `fvm dart run tool/update_readme.dart` after changing them or the catalogue.
   Use relative paths in the root gallery. Do not hand-edit generated sections.
+  List each package once in `tool/src/catalogue.dart`. Update `sourceOnly`
+  and package badges together after a first publication. Keep the first Dart
+  block under Quick start self-contained and import the public entry point.
+  CI compiles it in a fresh project at the minimum SDK.
 - Share example colors, readable typography, spacing and surfaces. Change
   the palette in `tool/palette.dart`, run `fvm dart run tool/palette.dart`
   and commit the generated copies with the apps. Keep
@@ -71,6 +75,9 @@ Sparklines site are private apps. The engine has a standalone Dart example.
 - Run `fvm dart run tool/check.dart` from the root. Check affected packages
   and all dependents. Include Layout when the engine changes. Update tests
   alongside behavior and cover demo interaction in the app's own tests.
+  Stage new files for the tracked-file checks. Keep workflows under
+  `.github/workflows/` and the package matrix in `tool/src/repository.dart`.
+  Use `fvm dart run tool/check.dart <name>` for one package or `--all` for all.
 - In Flutter libraries run `fvm flutter pub get --no-example`, then
   `fvm flutter analyze --no-pub` and `fvm flutter test --no-pub`. In each app
   resolve with `--enforce-lockfile`, analyze, run its tests and build web
@@ -79,6 +86,9 @@ Sparklines site are private apps. The engine has a standalone Dart example.
   `fvm dart run --enable-asserts example/main.dart`.
 - Preserve platform checks, benchmark budgets, core smoke tests and exact
   pixel comparisons. Review golden differences on the pinned Windows runner.
+  In plain Dart tests with a Flutter binding, compare encoded PNG bytes so
+  asynchronous image matcher failures reach the test runner. Use Linux for
+  Chrome tests. Keep SDK-specific test setup out of runtime code.
   Validate documentation, consumer resolution and package contents before release.
 - Use independent semantic versions and newest-first changelogs with
   `## Unreleased` for pending changes. Use hyphen bullets, group substantial
@@ -88,6 +98,7 @@ Sparklines site are private apps. The engine has a standalone Dart example.
   Exclude tests, benchmark data, build output, developer tools, local settings,
   locks, overrides and the separate site. Inspect `pub publish --dry-run`
   output using the package's SDK. Fix unexpected files, warnings and links.
+  Recheck archives from a clean checkout with `fvm dart run tool/check.dart --archives`.
 - Never bump a version, tag, publish or push without explicit authorization.
   Use `<package>-v<version>` for authorized release tags. Keep workflows
   read-only with respect to releases.

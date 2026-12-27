@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:path/path.dart' as path;
 
+import 'src/metadata.dart';
 import 'src/repository.dart';
 
 final dart = Platform.resolvedExecutable;
@@ -12,9 +13,20 @@ Future<void> main(List<String> args) async {
     print('packages=${jsonEncode(packages.map((p) => p.matrix).toList())}');
     return;
   }
+  if (args.length == 1 && args.single == '--archives') {
+    for (final p in packages) {
+      await checkArchive(p.directory, p.pure ? dart : flutter);
+    }
+    return;
+  }
   if (args.isEmpty) {
     await format('.');
     await run('.', dart, ['analyze', 'tool']);
+    await run('.', dart, ['analyze', 'test']);
+    await run('.', dart, ['test', '-r', 'expanded']);
+    checkMetadata();
+    await run('.', dart, ['run', 'tool/palette.dart', '--check']);
+    await run('.', dart, ['run', 'tool/update_readme.dart', '--check']);
     return;
   }
   final selected = args.first == '--all' ? packages : [packages.singleWhere((p) => p.name == args.first)];
@@ -55,7 +67,17 @@ Future<void> validate(Package p, {required bool upgrade, required bool release})
     await run(dir, dart, ['run', 'benchmark/layout_benchmark.dart', '--verify']);
   }
   // The bundled dartdoc in Flutter 3.47.9 crashes while parsing SDK doc imports.
-  if (!upgrade) await run('.', dart, ['run', 'dartdoc', '--input', dir, '--output', '$dir/doc/api']);
+  if (!upgrade) {
+    await run('.', dart, [
+      'run',
+      'dartdoc',
+      '--input',
+      dir,
+      '--output',
+      '$dir/doc/api',
+      '--errors=unresolved-doc-reference',
+    ]);
+  }
   for (final app in p.apps) {
     await run(app, flutter, ['pub', get, if (!upgrade) '--enforce-lockfile']);
     if (!upgrade) await format(app);
@@ -64,9 +86,12 @@ Future<void> validate(Package p, {required bool upgrade, required bool release})
     await run(app, flutter, ['build', 'web', '--no-pub']);
   }
   await run('.', dart, ['tool/consumer.dart', p.name, if (upgrade) '--downgrade', if (release) '--hosted']);
-  if (!upgrade) await run(dir, sdk, ['pub', 'publish', '--dry-run'], logArchive: true);
+  if (!upgrade) await checkArchive(dir, sdk);
   if (release) await checkRelease(p);
 }
+
+Future<void> checkArchive(String directory, String sdk) =>
+    run(directory, sdk, ['pub', 'publish', '--dry-run'], logArchive: true);
 
 Future<void> checkRelease(Package p) async {
   final tag = Platform.environment['GITHUB_REF'];
@@ -99,7 +124,7 @@ Future<void> checkRelease(Package p) async {
       final clean = '${temp.path}/${p.directory}';
       await run(clean, flutter, ['pub', 'get', '--no-example']);
       await run(clean, flutter, ['test', '--no-pub', '-r', 'expanded']);
-      await run(clean, flutter, ['pub', 'publish', '--dry-run'], logArchive: true);
+      await checkArchive(clean, flutter);
     } finally {
       await temp.delete(recursive: true);
     }

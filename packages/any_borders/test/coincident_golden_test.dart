@@ -90,7 +90,8 @@ void main() {
     final image = await picture.toImage(960, 448);
     picture.dispose();
     try {
-      await expectLater(image, matchesGoldenFile('goldens/coincident_points.png'));
+      final png = await image.toByteData(format: ui.ImageByteFormat.png);
+      await expectLater(png!.buffer.asUint8List(), matchesGoldenFile('goldens/coincident_points.png'));
     } finally {
       image.dispose();
     }

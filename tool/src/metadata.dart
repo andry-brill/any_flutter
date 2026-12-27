@@ -1,0 +1,149 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:path/path.dart' as path;
+import 'package:pub_semver/pub_semver.dart';
+import 'package:yaml/yaml.dart';
+
+import 'catalogue.dart';
+import 'links.dart';
+import 'repository.dart';
+
+void require(bool condition, String problem) {
+  if (!condition) throw StateError(problem);
+}
+
+void checkChangelog(String name, String version, String contents) {
+  final titles = const LineSplitter()
+      .convert(contents)
+      .where((line) => line.startsWith('## '))
+      .map((t) => t.substring(3))
+      .toList();
+  if (titles.isNotEmpty && titles.first == 'Unreleased') titles.removeAt(0);
+  require(
+    contents.startsWith('# Changelog\n') && titles.isNotEmpty && titles.first == version,
+    '$name needs a changelog headed by $version, optionally after Unreleased.',
+  );
+  final versions = titles.map(Version.parse).toList();
+  for (var i = 1; i < versions.length; i++) {
+    require(versions[i] < versions[i - 1], '$name changelog versions must be unique and newest first.');
+  }
+}
+
+void checkOwner(String directory, {bool private = false}) {
+  final spec = manifest(directory);
+  final prefix = directory == '.' ? '' : '$directory/';
+  require((spec['publish_to'] == 'none') == private, 'Wrong publish_to in ${prefix}pubspec.yaml.');
+  require(
+    spec['dev_dependencies']?['lints'] == manifest('.')['dev_dependencies']['lints'],
+    'Align lints in $directory.',
+  );
+  final config = loadYaml(read('${prefix}analysis_options.yaml'));
+  final include = directory == '.'
+      ? 'package:lints/core.yaml'
+      : path.posix.relative('analysis_options.yaml', from: directory);
+  require(config['include'] == include, '$directory must include $include.');
+  final environment = spec['environment'];
+  final current = Version.parse(Platform.version.split(' ').first);
+  require(VersionConstraint.parse(environment['sdk']).allows(current), '$directory must support Dart $current.');
+  if (private && directory != '.') {
+    require(
+      environment['flutter'] == '>=$flutterPin' && environment['sdk'] == manifest('.')['environment']['sdk'],
+      'Align the development SDK constraints for $directory with the root.',
+    );
+  }
+}
+
+void checkPackage(Package p, Set<String> tracked) {
+  final dir = p.directory;
+  final spec = p.spec;
+  checkOwner(dir);
+  for (final file in [
+    'lib/${p.name}.dart',
+    'LICENSE',
+    'CHANGELOG.md',
+    'README.md',
+    'pubspec.yaml',
+    'analysis_options.yaml',
+    '.pubignore',
+    'screenshots/overview.png',
+    if (p.pure) 'example/main.dart' else 'example/lib/main.dart',
+  ]) {
+    require(tracked.contains('$dir/$file'), 'Track $dir/$file.');
+  }
+  require(tracked.any((f) => f.startsWith('$dir/test/') && f.endsWith('_test.dart')), 'Missing tests in $dir.');
+  require(
+    spec['name'] == p.name &&
+        spec['homepage'] == repository &&
+        spec['repository'] == '$repository/tree/main/$dir' &&
+        spec['issue_tracker'] == '$repository/issues',
+    'Check name and repository metadata in $dir/pubspec.yaml.',
+  );
+  final topics = spec['topics'] as List;
+  require(topics.isNotEmpty && topics.length <= 5 && topics.toSet().length == topics.length, 'Check topics in $dir.');
+  final image = spec['screenshots'].first;
+  require(
+    image['path'] == 'screenshots/overview.png' &&
+        (image['description'] as String).length >= 15 &&
+        File('$dir/${image['path']}').lengthSync() < 4 * 1024 * 1024,
+    'Check the overview and its caption in $dir.',
+  );
+  if (p.pure) {
+    require(spec['dependencies']?['flutter'] == null, 'Keep Flutter out of ${p.name}.');
+  } else {
+    require(Version.parse(p.minimum) <= Version.parse(flutterPin), '${p.name} requires a newer SDK than the pin.');
+    require(p.apps.contains('$dir/example'), 'Missing Flutter example for ${p.name}.');
+  }
+  for (final dependency in (spec['dependencies'] as Map? ?? {}).entries) {
+    if (dependency.key.toString().startsWith('any_')) {
+      require(dependency.value is String, 'Use a hosted constraint for ${dependency.key} in $dir.');
+      final version = manifest('packages/${dependency.key}')['version'];
+      require(
+        VersionConstraint.parse(dependency.value).allows(Version.parse(version)),
+        '${dependency.key} $version does not satisfy ${p.name}.',
+      );
+    }
+  }
+  checkChangelog(p.name, p.version, read('$dir/CHANGELOG.md'));
+  for (final app in p.apps) {
+    checkOwner(app, private: true);
+    final appSpec = manifest(app);
+    require(
+      appSpec['name'] == '${p.name}_${path.basename(app)}' && appSpec['dependencies'][p.name]?['path'] == '..',
+      'Check the application name and local dependency in $app.',
+    );
+    for (final file in ['web/index.html', 'lib/main.dart', 'lib/demo_palette.dart']) {
+      require(tracked.contains('$app/$file'), 'Track $app/$file.');
+    }
+    require(tracked.any((f) => f.startsWith('$app/test/') && f.endsWith('_test.dart')), 'Missing app tests in $app.');
+  }
+}
+
+void checkTrackedFiles(Set<String> files, Iterable<String> apps) {
+  final locks = {'pubspec.lock', 'tool/screenshots/pubspec.lock', for (final app in apps) '$app/pubspec.lock'};
+  final overrides = {
+    'packages/any_layout/pubspec_overrides.yaml',
+    'packages/any_layout/example/pubspec_overrides.yaml',
+  };
+  for (final file in files) {
+    if (path.basename(file) == 'pubspec.lock') require(locks.remove(file), 'Unexpected library lockfile $file.');
+    if (file.endsWith('pubspec_overrides.yaml')) require(overrides.contains(file), 'Unexpected override $file.');
+    require(!file.contains('/.github/workflows/'), 'Move $file to the repository workflows.');
+  }
+  require(locks.isEmpty, 'Missing application lockfiles: ${locks.join(', ')}.');
+}
+
+void checkMetadata() {
+  final git = Process.runSync('git', ['ls-files', '-z'], stdoutEncoding: utf8);
+  if (git.exitCode != 0) throw StateError(git.stderr.toString());
+  final files = (git.stdout as String).split('\x00').where((file) => file.isNotEmpty).toSet();
+  final entries = packages;
+  checkTrackedFiles(files, entries.expand((p) => p.apps));
+  checkOwner('.', private: true);
+  checkOwner('tool/screenshots', private: true);
+  for (final p in entries) {
+    checkPackage(p, files);
+  }
+  checkLinks({for (final file in files.where((file) => file.endsWith('.md'))) file: read(file)}, files);
+  print('Verified ${entries.length} packages, their apps, lockfiles and documentation links.');
+}

@@ -44,7 +44,7 @@ void main() {
     const paddedWidth = 11 * 14.0; // "··A··  ·BC·" in the test font.
     await pumpText(tester, sample, width: paddedWidth);
     final box = tester.renderObject<RenderBox>(find.byType(text.Text));
-    expect(box.getMaxIntrinsicWidth(double.infinity), paddedWidth);
+    expect(box.getMaxIntrinsicWidth(double.infinity), ahemWidth(paddedWidth));
     expect(find.semantics.byLabel('A  BC'), findsOne);
     await pumpText(tester, sample, width: paddedWidth - 1);
     expect(find.semantics.byLabel('X'), findsOne);

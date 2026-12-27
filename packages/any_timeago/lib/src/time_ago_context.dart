@@ -85,7 +85,7 @@ class TimeAgoMinTimeContext extends TimeAgoContext {
   /// The number of base units represented by the step being resolved.
   final int unitMultiplier;
 
-  /// Calculates the library's inferred threshold for [unit] at this position.
+  /// Calculates the inferred threshold for the supplied [TimeAgoUnit] at this position.
   ///
   /// The result accounts for the preceding unit and [rounding] policy.
   final Duration Function(TimeAgoUnit unit) inferredMinTimeFor;

@@ -14,6 +14,18 @@ its apps. Replace the name with `--all` for the full matrix. Include
 `any_layout` whenever you change `any_layout_engine`. Use the pinned Windows
 environment for pixel-exact goldens. CI also tests Text in Chrome on Linux.
 
+The repository check validates the files in the Git index. Stage new sources,
+images and app locks before running it. To refresh the gallery, edit each
+package's introduction and image caption, then run
+`fvm dart run tool/update_readme.dart`. The group order and list of
+source-only packages live in [catalogue.dart](../tool/src/catalogue.dart).
+The first Dart block under Quick start is compiled in a temporary consumer.
+
+Run the Text browser suites on Linux with `fvm flutter test --no-pub --platform chrome`
+in each of the two owners. The Windows test server in Flutter 3.47.9 can
+return HTTP 404 for the local CanvasKit module during startup. Browser tests
+load Ahem from the Flutter test server to match native font measurements.
+
 ## Working on a demo
 
 From `packages/<name>/example` or `packages/any_sparklines/site`, run
@@ -79,7 +91,9 @@ that fixture just to refresh documentation.
    API documentation under the package's `doc/api/`. Confirm Windows and Chrome
    checks for Text and the [performance policy](../packages/any_treemap/benchmark/performance.md)
    for Treemap. Review UI changes before accepting golden updates.
-3. Run `fvm dart run tool/check.dart <package> --release` with the package
+3. After resolving dependencies, recheck all eight package archives with
+   `fvm dart run tool/check.dart --archives` from a clean working tree.
+   Run `fvm dart run tool/check.dart <package> --release` with the package
    name substituted. Inspect the dry-run file list, license notices, assets
    and compressed size. Verify sources, badges and screenshots on the public
    main branch before releasing.

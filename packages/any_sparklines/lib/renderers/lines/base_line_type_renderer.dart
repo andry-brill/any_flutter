@@ -247,7 +247,7 @@ class GradientStops {
 
   const GradientStops(this.colors, this.stops) : assert(colors.length == stops.length);
 
-  /// Sample color at normalized t [0..1]
+  /// Sample the color at a normalized position `t` between 0 and 1.
   Color sample(double t) {
     if (t <= stops.first) return colors.first;
     if (t >= stops.last) return colors.last;

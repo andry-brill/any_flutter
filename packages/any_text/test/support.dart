@@ -1,5 +1,10 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+// CanvasKit reports fractional Ahem advances (e.g. 41.9998 for three
+// 14 px glyphs). Keep exact comparisons for the VM and all zero widths.
+Matcher ahemWidth(num expected) => kIsWeb && expected != 0 ? closeTo(expected, .001) : equals(expected);
 
 Future<void> pumpText(
   WidgetTester tester,

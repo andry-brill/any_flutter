@@ -142,7 +142,7 @@ void main() {
     );
     await pumpText(tester, sample, width: 30, loose: true);
     final box = tester.renderObject<RenderBox>(find.byType(text.Text));
-    expect(box.getMaxIntrinsicWidth(double.infinity), 40);
+    expect(box.getMaxIntrinsicWidth(double.infinity), ahemWidth(40));
     expect(box.size.width, 20);
     expect(box.getDryLayout(box.constraints), box.size);
     expect(box.getDryBaseline(box.constraints, TextBaseline.alphabetic), isNotNull);
@@ -195,7 +195,10 @@ void main() {
       ),
     );
     expect(find.semantics.byLabel('A  Bravoi'), findsOne);
-    expect(tester.renderObject<RenderBox>(find.byType(text.Text)).getMaxIntrinsicWidth(double.infinity), 7 * 14);
+    expect(
+      tester.renderObject<RenderBox>(find.byType(text.Text)).getMaxIntrinsicWidth(double.infinity),
+      ahemWidth(7 * 14),
+    );
   });
 
   testWidgets('each stretched endpoint runs its complete list once before the next endpoint', (tester) async {
@@ -218,7 +221,7 @@ void main() {
     );
     expect(find.semantics.byLabel('A!  B!'), findsOne);
     final box = tester.renderObject<RenderBox>(find.byType(text.Text));
-    expect(box.getMaxIntrinsicWidth(double.infinity), 6 * 14);
+    expect(box.getMaxIntrinsicWidth(double.infinity), ahemWidth(6 * 14));
     expect(box.getDryLayout(box.constraints), box.size);
     expect(events, ['early a', 'late A', 'early b', 'late B']);
   });

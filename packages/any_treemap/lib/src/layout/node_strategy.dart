@@ -11,7 +11,7 @@ abstract interface class TreemapNodeStrategy<K> {
   const factory TreemapNodeStrategy.hideSmall() = _HideSmallNodes<K>;
   const factory TreemapNodeStrategy.readable() = _ReadableNodes<K>;
 
-  /// Return exactly one decision per [context.items] key. All aggregate
+  /// Return one decision for each key in [TreemapNodeStrategyContext.items]. All aggregate
   /// decisions form one group of at least two siblings. Exceptions propagate.
   Map<TreemapKey<K>, TreemapNodeDisposition> resolve(TreemapNodeStrategyContext<K> context);
 }
