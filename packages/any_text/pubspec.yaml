@@ -13,6 +13,10 @@ topics:
   - responsive
   - accessibility
 
+screenshots:
+  - description: One label at three widths with compact alternatives, plus rich start and middle ellipses
+    path: screenshots/overview.png
+
 environment:
   sdk: '>=3.13.7 <4.0.0'
   flutter: '>=3.47.9'

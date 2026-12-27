@@ -1,5 +1,5 @@
 import 'package:any_borders/any_borders.dart';
-import 'package:flutter/material.dart' hide Border, BoxBorder, BoxDecoration, Decoration;
+import 'package:material_ui/material_ui.dart' hide Border, BoxBorder, BoxDecoration, Decoration;
 
 enum _Edge { line, arc, biarc }
 
@@ -52,7 +52,10 @@ class _PointSplit extends Decoration {
   final Marker? marker;
 
   _PointSplit(Side side, this.top, this.before, this.after, this.marker)
-      : super(border: Border(sides: side, corners: _corner), background: _paper);
+    : super(
+        border: Border(sides: side, corners: _corner),
+        background: _paper,
+      );
 
   @override
   List<Point> buildPoints(Rect bounds, TextDirection? direction, Border border, List<double> sideOffsets) {
@@ -102,23 +105,18 @@ class _CurvedBordersState extends State<CurvedBorders> {
   _Symbol symbol = _Symbol.doubleSlash;
 
   SideEnd cut(double trim) => switch (end) {
-        _End.straight => StraightSideEnd(trim: trim),
-        _End.slanted => SlantedSideEnd(trim: trim),
-        _End.zigzag => ZigZagSideEnd(trim: trim),
-        _End.wave => ZigZagSideEnd.wave(trim: trim, depth: 5),
-        _End.round => RoundedSideEnd(trim: trim),
-        _End.notch => NotchedSideEnd(trim: trim),
-      };
+    _End.straight => StraightSideEnd(trim: trim),
+    _End.slanted => SlantedSideEnd(trim: trim),
+    _End.zigzag => ZigZagSideEnd(trim: trim),
+    _End.wave => ZigZagSideEnd.wave(trim: trim, depth: 5),
+    _End.round => RoundedSideEnd(trim: trim),
+    _End.notch => NotchedSideEnd(trim: trim),
+  };
 
   Marker? get marker {
     if (!markers) return null;
-    SlashMarker slashes(int count) => SlashMarker(
-          count: count,
-          flip: flipSlashes,
-          overhang: 5,
-          width: 2.5,
-          fill: _accent,
-        );
+    SlashMarker slashes(int count) =>
+        SlashMarker(count: count, flip: flipSlashes, overhang: 5, width: 2.5, fill: _accent);
     return switch (symbol) {
       _Symbol.slash => slashes(1),
       _Symbol.doubleSlash => slashes(2),
@@ -145,7 +143,8 @@ class _CurvedBordersState extends State<CurvedBorders> {
               phase: phase,
               flow: flow,
               resizing: resizing,
-              cap: round ? DashCap.round : DashCap.flat)
+              cap: round ? DashCap.round : DashCap.flat,
+            )
           : null,
     );
     if (pointTrims) {
@@ -157,9 +156,7 @@ class _CurvedBordersState extends State<CurvedBorders> {
         sides: side,
         profiles: BoxBorderProfiles(top: SegmentProfile(segment)),
         corners: _corner,
-        breaks: [
-          BoxBreak.horizontal(ends: cut(gap / 2), marker: marker),
-        ],
+        breaks: [BoxBreak.horizontal(ends: cut(gap / 2), marker: marker)],
       ),
     );
   }
@@ -184,158 +181,195 @@ class _CurvedBordersState extends State<CurvedBorders> {
       onSelected: !dashed || !available || required
           ? null
           : (value) => setState(() {
-                resizing = value ? {...resizing, target} : ({...resizing}..remove(target));
-              }),
+              resizing = value ? {...resizing, target} : ({...resizing}..remove(target));
+            }),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    Widget slider(String name, double value, double a, double b, ValueChanged<double>? change) => Row(children: [
-          SizedBox(width: 64, child: Text(name)),
-          Expanded(child: Slider(value: value, min: a, max: b, onChanged: change)),
-          SizedBox(
-              width: 46,
-              child: Text(change == null ? '—' : value.toStringAsFixed(b < 1 ? 2 : 1), textAlign: TextAlign.end)),
-        ]);
+    Widget slider(String name, double value, double a, double b, ValueChanged<double>? change) => Row(
+      children: [
+        SizedBox(width: 64, child: Text(name)),
+        Expanded(
+          child: Slider(value: value, min: a, max: b, onChanged: change),
+        ),
+        SizedBox(
+          width: 46,
+          child: Text(change == null ? '—' : value.toStringAsFixed(b < 1 ? 2 : 1), textAlign: TextAlign.end),
+        ),
+      ],
+    );
     return Scaffold(
       appBar: AppBar(title: const Text('Curves and breaks')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
         child: Center(
-            child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 440),
-          child: Column(children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(24, 78, 24, 34),
-              child: DecoratedBox(
-                key: const ValueKey('border-preview'),
-                decoration: decoration,
-                child: const SizedBox(
-                    width: 340,
-                    height: 188,
-                    child: Center(
-                        child: Text('Same shape and clip',
-                            style: TextStyle(color: Color(0xff005d62), fontWeight: FontWeight.w600)))),
-              ),
-            ),
-            SegmentedButton<_Edge>(
-              segments: const [
-                ButtonSegment(value: _Edge.line, label: Text('Line')),
-                ButtonSegment(value: _Edge.arc, label: Text('Arc')),
-                ButtonSegment(value: _Edge.biarc, label: Text('Biarc')),
-              ],
-              selected: {edge},
-              onSelectionChanged: (v) => setState(() => edge = v.single),
-            ),
-            const SizedBox(height: 12),
-            slider('Bend', bend, -.35, .35, edge == _Edge.line ? null : (v) => setState(() => bend = v)),
-            Row(children: [
-              const SizedBox(width: 64, child: Text('Flow')),
-              Expanded(
-                child: DropdownButton<DashFlow>(
-                  value: flow,
-                  isExpanded: true,
-                  items: [
-                    for (final mode in DashFlow.values)
-                      DropdownMenuItem(
-                        value: mode,
-                        child: Text(switch (mode) {
-                          DashFlow.continuous => 'Continuous',
-                          DashFlow.restartPerSide => 'Restart per side',
-                          DashFlow.fitCorners => 'Fit corners',
-                          DashFlow.solidCorners => 'Solid corners',
-                        }),
-                      ),
-                  ],
-                  onChanged: dashed ? _changeFlow : null,
-                ),
-              ),
-            ]),
-            Row(children: [
-              const SizedBox(width: 64, child: Text('Resize')),
-              Expanded(
-                child: Wrap(spacing: 8, children: [
-                  _resizeChip(DashResize.dashes, 'Dash length'),
-                  _resizeChip(DashResize.gaps, 'Gap length'),
-                  _resizeChip(DashResize.corners, 'Corners'),
-                ]),
-              ),
-            ]),
-            slider('Phase', phase, 0, 32, dashed && flow.usesPhase ? (v) => setState(() => phase = v) : null),
-            const SizedBox(height: 6),
-            SegmentedButton<bool>(
-              segments: const [
-                ButtonSegment(value: false, label: Text('Box break')),
-                ButtonSegment(value: true, label: Text('Point trims')),
-              ],
-              selected: {pointTrims},
-              onSelectionChanged: (v) => setState(() => pointTrims = v.single),
-            ),
-            const SizedBox(height: 6),
-            Row(children: [
-              const SizedBox(width: 64, child: Text('Ends')),
-              Expanded(
-                  child: DropdownButton<_End>(
-                value: end,
-                isExpanded: true,
-                items: [
-                  for (final style in _End.values)
-                    DropdownMenuItem(
-                        value: style,
-                        child: Text(switch (style) {
-                          _End.straight => 'Straight',
-                          _End.slanted => 'Slanted',
-                          _End.zigzag => 'Zigzag',
-                          _End.wave => 'Wave',
-                          _End.round => 'Round',
-                          _End.notch => 'Notch',
-                        }))
-                ],
-                onChanged: (v) => setState(() => end = v!),
-              )),
-              const SizedBox(width: 16),
-              Expanded(
-                  child: DropdownButton<_Symbol>(
-                value: symbol,
-                isExpanded: true,
-                items: [
-                  for (final style in _Symbol.values)
-                    DropdownMenuItem(
-                        value: style,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 440),
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 78, 24, 34),
+                  child: DecoratedBox(
+                    key: const ValueKey('border-preview'),
+                    decoration: decoration,
+                    child: const SizedBox(
+                      width: 340,
+                      height: 188,
+                      child: Center(
                         child: Text(
-                            switch (style) {
-                              _Symbol.slash => 'Slash',
-                              _Symbol.doubleSlash => 'Double slash',
-                              _Symbol.zigzag => 'Zigzag mark',
-                              _Symbol.dot => 'Dot',
-                              _Symbol.tripleSlash => 'Triple slash',
-                            },
-                            overflow: TextOverflow.ellipsis))
-                ],
-                onChanged: markers ? (v) => setState(() => symbol = v!) : null,
-              )),
-            ]),
-            if (pointTrims) ...[
-              slider('Before', before, 0, 36, (v) => setState(() => before = v)),
-              slider('After', after, 0, 36, (v) => setState(() => after = v)),
-            ] else
-              slider('Break', gap, 0, 72, (v) => setState(() => gap = v)),
-            Wrap(spacing: 8, runSpacing: 4, alignment: WrapAlignment.center, children: [
-              FilterChip(label: const Text('Dashes'), selected: dashed, onSelected: (v) => setState(() => dashed = v)),
-              FilterChip(
-                  label: const Text('Round caps'),
-                  selected: round,
-                  onSelected: dashed ? (v) => setState(() => round = v) : null),
-              FilterChip(
-                  label: const Text('Markers'), selected: markers, onSelected: (v) => setState(() => markers = v)),
-              FilterChip(
-                  label: const Text('Flip slashes'),
-                  selected: flipSlashes,
-                  onSelected: marker is SlashMarker ? (v) => setState(() => flipSlashes = v) : null),
-            ]),
-          ]),
-        )),
+                          'Same shape and clip',
+                          style: TextStyle(color: Color(0xff005d62), fontWeight: FontWeight.w600),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+                SegmentedButton<_Edge>(
+                  segments: const [
+                    ButtonSegment(value: _Edge.line, label: Text('Line')),
+                    ButtonSegment(value: _Edge.arc, label: Text('Arc')),
+                    ButtonSegment(value: _Edge.biarc, label: Text('Biarc')),
+                  ],
+                  selected: {edge},
+                  onSelectionChanged: (v) => setState(() => edge = v.single),
+                ),
+                const SizedBox(height: 12),
+                slider('Bend', bend, -.35, .35, edge == _Edge.line ? null : (v) => setState(() => bend = v)),
+                Row(
+                  children: [
+                    const SizedBox(width: 64, child: Text('Flow')),
+                    Expanded(
+                      child: DropdownButton<DashFlow>(
+                        value: flow,
+                        isExpanded: true,
+                        items: [
+                          for (final mode in DashFlow.values)
+                            DropdownMenuItem(
+                              value: mode,
+                              child: Text(switch (mode) {
+                                DashFlow.continuous => 'Continuous',
+                                DashFlow.restartPerSide => 'Restart per side',
+                                DashFlow.fitCorners => 'Fit corners',
+                                DashFlow.solidCorners => 'Solid corners',
+                              }),
+                            ),
+                        ],
+                        onChanged: dashed ? _changeFlow : null,
+                      ),
+                    ),
+                  ],
+                ),
+                Row(
+                  children: [
+                    const SizedBox(width: 64, child: Text('Resize')),
+                    Expanded(
+                      child: Wrap(
+                        spacing: 8,
+                        children: [
+                          _resizeChip(DashResize.dashes, 'Dash length'),
+                          _resizeChip(DashResize.gaps, 'Gap length'),
+                          _resizeChip(DashResize.corners, 'Corners'),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                slider('Phase', phase, 0, 32, dashed && flow.usesPhase ? (v) => setState(() => phase = v) : null),
+                const SizedBox(height: 6),
+                SegmentedButton<bool>(
+                  segments: const [
+                    ButtonSegment(value: false, label: Text('Box break')),
+                    ButtonSegment(value: true, label: Text('Point trims')),
+                  ],
+                  selected: {pointTrims},
+                  onSelectionChanged: (v) => setState(() => pointTrims = v.single),
+                ),
+                const SizedBox(height: 6),
+                Row(
+                  children: [
+                    const SizedBox(width: 64, child: Text('Ends')),
+                    Expanded(
+                      child: DropdownButton<_End>(
+                        value: end,
+                        isExpanded: true,
+                        items: [
+                          for (final style in _End.values)
+                            DropdownMenuItem(
+                              value: style,
+                              child: Text(switch (style) {
+                                _End.straight => 'Straight',
+                                _End.slanted => 'Slanted',
+                                _End.zigzag => 'Zigzag',
+                                _End.wave => 'Wave',
+                                _End.round => 'Round',
+                                _End.notch => 'Notch',
+                              }),
+                            ),
+                        ],
+                        onChanged: (v) => setState(() => end = v!),
+                      ),
+                    ),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: DropdownButton<_Symbol>(
+                        value: symbol,
+                        isExpanded: true,
+                        items: [
+                          for (final style in _Symbol.values)
+                            DropdownMenuItem(
+                              value: style,
+                              child: Text(switch (style) {
+                                _Symbol.slash => 'Slash',
+                                _Symbol.doubleSlash => 'Double slash',
+                                _Symbol.zigzag => 'Zigzag mark',
+                                _Symbol.dot => 'Dot',
+                                _Symbol.tripleSlash => 'Triple slash',
+                              }, overflow: TextOverflow.ellipsis),
+                            ),
+                        ],
+                        onChanged: markers ? (v) => setState(() => symbol = v!) : null,
+                      ),
+                    ),
+                  ],
+                ),
+                if (pointTrims) ...[
+                  slider('Before', before, 0, 36, (v) => setState(() => before = v)),
+                  slider('After', after, 0, 36, (v) => setState(() => after = v)),
+                ] else
+                  slider('Break', gap, 0, 72, (v) => setState(() => gap = v)),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  alignment: WrapAlignment.center,
+                  children: [
+                    FilterChip(
+                      label: const Text('Dashes'),
+                      selected: dashed,
+                      onSelected: (v) => setState(() => dashed = v),
+                    ),
+                    FilterChip(
+                      label: const Text('Round caps'),
+                      selected: round,
+                      onSelected: dashed ? (v) => setState(() => round = v) : null,
+                    ),
+                    FilterChip(
+                      label: const Text('Markers'),
+                      selected: markers,
+                      onSelected: (v) => setState(() => markers = v),
+                    ),
+                    FilterChip(
+                      label: const Text('Flip slashes'),
+                      selected: flipSlashes,
+                      onSelected: marker is SlashMarker ? (v) => setState(() => flipSlashes = v) : null,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

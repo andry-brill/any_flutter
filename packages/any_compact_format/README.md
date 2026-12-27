@@ -4,7 +4,7 @@
 
 Turn large counts, small decimals and measurements into readable labels. Format localized numbers, file sizes and metric units with exact decimal scaling and configurable rounding.
 
-![Compact numbers, scientific notation and measurement conversions alongside their inputs](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_compact_format/example/web/screenshot.png)
+![Compact numbers, scientific notation and measurement conversions alongside their inputs](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_compact_format/screenshots/overview.png)
 
 **Related packages** · [any_timeago](https://pub.dev/packages/any_timeago) · [any_text](https://github.com/andry-brill/any_flutter/tree/main/packages/any_text) · [any_sparklines](https://pub.dev/packages/any_sparklines) · [Full collection](https://github.com/andry-brill/any_flutter)
 

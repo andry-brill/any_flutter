@@ -2,7 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
 import 'package:any_text/any_text.dart' as text;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support.dart';
@@ -51,7 +51,7 @@ void main() {
         text: 'FGHIJ',
         style: TextStyle(color: Color(0xff0000ff)),
       ),
-      style: TextStyle(color: Colors.green),
+      style: TextStyle(color: const Color(0xFF4CAF50)),
       ellipsis: text.TextEllipsis.end,
       overflow: TextOverflow.fade,
     );

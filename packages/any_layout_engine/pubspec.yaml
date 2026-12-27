@@ -13,6 +13,10 @@ topics:
   - geometry
   - algorithm
 
+screenshots:
+  - description: Computed grid tracks, gaps and child rectangles at two available widths
+    path: screenshots/overview.png
+
 environment:
   sdk: '>=3.13.7 <4.0.0'
 

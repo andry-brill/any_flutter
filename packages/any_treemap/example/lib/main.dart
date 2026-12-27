@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'demo_palette.dart';
 import 'showcase/location.dart';
 import 'showcase/router.dart';
 import 'showcase/store.dart';
@@ -66,7 +67,7 @@ class _TreemapExampleAppState extends State<TreemapExampleApp> {
       colorSchemeSeed: const Color(0xFF5061A7),
       useMaterial3: true,
       fontFamily: 'Inter',
-      scaffoldBackgroundColor: const Color(0xFFF3F5FA),
+      scaffoldBackgroundColor: DemoColors.background,
     ),
     darkTheme: ThemeData(
       brightness: Brightness.dark,

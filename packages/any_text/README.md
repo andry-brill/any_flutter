@@ -4,7 +4,7 @@
 
 Give Flutter several ways to display the same information. A wide row can show “Completed tasks” and “128 of 150”, then switch to “Done” and “128/150” or just “85%” as space narrows.
 
-![The same labels at several widths with compact alternatives and rich ellipses](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_text/screenshots/overview.png)
+![One label at three widths with compact alternatives, plus rich start and middle ellipses](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_text/screenshots/overview.png)
 
 **Related packages** · [any_layout](https://github.com/andry-brill/any_flutter/tree/main/packages/any_layout) · [any_compact_format](https://pub.dev/packages/any_compact_format) · [any_timeago](https://pub.dev/packages/any_timeago) · [Full collection](https://github.com/andry-brill/any_flutter)
 

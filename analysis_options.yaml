@@ -4,6 +4,7 @@ analyzer:
   exclude:
     - build/**
     - doc/api/**
+    - tool/screenshots/**
 
 formatter:
   page_width: 120

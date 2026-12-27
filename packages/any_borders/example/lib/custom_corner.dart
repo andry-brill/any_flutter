@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'dart:ui';
+
 import 'package:any_borders/any_borders.dart';
 
 /// A two-segment corner. p/n are edge contact lengths; bend controls the
@@ -49,9 +50,9 @@ class NotchCornerGeometry extends CornerGeometry implements CurvedCornerGeometry
       source.p == 0 && source.n == 0 ? CornerTraits.sharpDirect : CornerTraits.direct;
 
   List<CornerSegment> _facets(Offset start, Offset bend, Offset end) => [
-        CornerSegment.line(start, bend, to: .5),
-        CornerSegment.line(bend, end, from: .5),
-      ];
+    CornerSegment.line(start, bend, to: .5),
+    CornerSegment.line(bend, end, from: .5),
+  ];
 
   @override
   ResolvedCorner buildReversal(Corner settings, CornerFrame frame, Offset start, Offset end, double sweep) {
@@ -78,7 +79,11 @@ class NotchCornerGeometry extends CornerGeometry implements CurvedCornerGeometry
   /// This example keeps cut lengths at the shifted side intersection. It is an
   /// authored boundary policy, not a constant-distance offset of the notch.
   @override
-  ResolvedCorner buildBoundary(ResolvedCorner source, Corner parameters, CornerFrame shifted, double previousDistance,
-          double nextDistance) =>
-      parameters.geometry.resolve(parameters, shifted);
+  ResolvedCorner buildBoundary(
+    ResolvedCorner source,
+    Corner parameters,
+    CornerFrame shifted,
+    double previousDistance,
+    double nextDistance,
+  ) => parameters.geometry.resolve(parameters, shifted);
 }

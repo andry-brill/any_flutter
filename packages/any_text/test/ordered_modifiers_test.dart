@@ -1,5 +1,5 @@
 import 'package:any_text/any_text.dart' as text;
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support.dart';
@@ -61,7 +61,7 @@ void main() {
         _Edit((v) {
           final last = v.editableRuns.last;
           last.text += 'D';
-          last.style = last.style.copyWith(color: Colors.blue);
+          last.style = last.style.copyWith(color: const Color(0xFF2196F3));
           v.surround(start: '!');
         }, priority: text.ModifierPriority.typography),
         _Edit((v) {
@@ -75,7 +75,7 @@ void main() {
     );
     expect(value.text, '!a\uFFFCc');
     final last = value.editableRuns.last;
-    expect(last.style.color, Colors.blue);
+    expect(last.style.color, const Color(0xFF2196F3));
     expect(last.style.fontWeight, FontWeight.bold);
     expect(() => last.style = const TextStyle(), throwsStateError);
     expect(() => last.text = 'D', throwsStateError);
@@ -99,7 +99,7 @@ void main() {
     const shared = TextSpan(text: 'B', semanticsLabel: 'Bravo', locale: Locale('fr'));
     const source = TextSpan(
       text: 'A',
-      style: TextStyle(color: Colors.green),
+      style: TextStyle(color: const Color(0xFF4CAF50)),
       children: [shared, shared],
     );
     await pumpText(
@@ -109,7 +109,7 @@ void main() {
         modifiers: [
           _Edit((v) {
             for (final run in v.editableRuns) {
-              if (run.index == 0) run.style = run.style.copyWith(color: Colors.red);
+              if (run.index == 0) run.style = run.style.copyWith(color: const Color(0xFFF44336));
               if (run.index == 1) run.style = run.style.copyWith(fontWeight: FontWeight.bold);
             }
           }, priority: text.ModifierPriority.styling),
@@ -117,8 +117,8 @@ void main() {
       ),
     );
     final span = tester.widget<Text>(find.byType(Text)).textSpan! as TextSpan;
-    expect(span.style!.color, Colors.green);
-    expect(span.children![0].style!.color, Colors.red);
+    expect(span.style!.color, const Color(0xFF4CAF50));
+    expect(span.children![0].style!.color, const Color(0xFFF44336));
     expect(span.children![1].style!.fontWeight, FontWeight.bold);
     expect((span.children![1] as TextSpan).locale, const Locale('fr'));
     expect(span.children![2], same(shared));

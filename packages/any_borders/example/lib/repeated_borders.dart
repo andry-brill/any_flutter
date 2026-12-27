@@ -1,7 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:any_borders/any_borders.dart';
-import 'package:flutter/material.dart' hide BoxBorder, BoxDecoration;
+import 'package:material_ui/material_ui.dart' hide BoxBorder, BoxDecoration;
+
 import 'example_animation.dart';
 
 /// One full gallery row, painted with a single retained decoration renderer.
@@ -32,33 +33,18 @@ class _RepeatedBordersExampleState extends State<RepeatedBordersExample> {
     final random = math.Random(seed);
     const maxAngle = 17 * math.pi / 180;
     return List<double>.unmodifiable(
-        List.generate(RepeatedBordersExample.count, (_) => (random.nextDouble() * 2 - 1) * maxAngle));
+      List.generate(RepeatedBordersExample.count, (_) => (random.nextDouble() * 2 - 1) * maxAngle),
+    );
   }
 
   final _decoration = BoxDecoration(
-    background: Background(
-      color: blueD.withValues(alpha: 0.1),
-    ),
+    background: Background(color: blueD.withValues(alpha: 0.1)),
     border: BoxBorder(
-      sides: Side(
-        color: greenD.withValues(alpha: 0.15),
-        width: 2,
-        align: Side.alignInside,
-      ),
+      sides: Side(color: greenD.withValues(alpha: 0.15), width: 2, align: Side.alignInside),
       corners: const RoundedCorner(radius: 4),
       profiles: const BoxBorderProfiles(
-        horizontal: WaveProfile(
-          count: 5,
-          depth: 2,
-          startClearance: 4,
-          endClearance: 4,
-        ),
-        vertical: WaveProfile(
-          count: 3,
-          depth: 2,
-          startClearance: 4,
-          endClearance: 4,
-        ),
+        horizontal: WaveProfile(count: 5, depth: 2, startClearance: 4, endClearance: 4),
+        vertical: WaveProfile(count: 3, depth: 2, startClearance: 4, endClearance: 4),
       ),
     ),
   );
@@ -68,16 +54,10 @@ class _RepeatedBordersExampleState extends State<RepeatedBordersExample> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final configuration = createLocalImageConfiguration(
-      context,
-      size: RepeatedBordersExample.boxSize,
-    );
+    final configuration = createLocalImageConfiguration(context, size: RepeatedBordersExample.boxSize);
     if (_renderer?.configuration == configuration) return;
     _renderer?.dispose();
-    _renderer = _decoration.resolveRenderer(
-      configuration,
-      onChanged: () => _repaint.value++,
-    );
+    _renderer = _decoration.resolveRenderer(configuration, onChanged: () => _repaint.value++);
   }
 
   @override
@@ -121,8 +101,13 @@ class _RepeatedBordersExampleState extends State<RepeatedBordersExample> {
 
 class _RepeatedBordersPainter extends CustomPainter {
   _RepeatedBordersPainter(
-      this.renderer, this.positions, this.beginRotations, this.endRotations, this.animation, Listenable repaint)
-      : super(repaint: Listenable.merge([repaint, animation]));
+    this.renderer,
+    this.positions,
+    this.beginRotations,
+    this.endRotations,
+    this.animation,
+    Listenable repaint,
+  ) : super(repaint: Listenable.merge([repaint, animation]));
 
   final DecorationRenderer renderer;
   final List<Offset> positions;

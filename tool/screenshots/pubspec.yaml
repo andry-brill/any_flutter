@@ -1,0 +1,40 @@
+name: any_flutter_screenshots
+description: Render documentation images from the collection's public APIs and demo widgets.
+publish_to: none
+
+environment:
+  sdk: '>=3.13.7 <4.0.0'
+  flutter: '>=3.47.9'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  any_borders_example:
+    path: ../../packages/any_borders/example
+  any_compact_format_example:
+    path: ../../packages/any_compact_format/example
+  any_layout_example:
+    path: ../../packages/any_layout/example
+  any_sparklines_example:
+    path: ../../packages/any_sparklines/example
+  any_text:
+    path: ../../packages/any_text
+  any_timeago_example:
+    path: ../../packages/any_timeago/example
+  any_treemap_example:
+    path: ../../packages/any_treemap/example
+  any_layout_engine:
+    path: ../../packages/any_layout_engine
+  material_ui: ^1.11.1
+
+dependency_overrides:
+  any_layout_engine:
+    path: ../../packages/any_layout_engine
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

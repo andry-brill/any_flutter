@@ -4,7 +4,7 @@
 
 Explore a hierarchy as nested rectangles in Flutter. Choose among eight layouts, drill into a category, and customize tiles, labels, legends and tooltips independently.
 
-![Monthly spending grouped by category in the default Spending demo](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_treemap/example/web/example.png)
+![Monthly spending grouped by category in the default Spending demo](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_treemap/screenshots/overview.png)
 
 **Related packages** · [any_sparklines](https://pub.dev/packages/any_sparklines) · [any_compact_format](https://pub.dev/packages/any_compact_format) · [any_layout](https://github.com/andry-brill/any_flutter/tree/main/packages/any_layout) · [Full collection](https://github.com/andry-brill/any_flutter)
 

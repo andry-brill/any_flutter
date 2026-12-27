@@ -14,8 +14,8 @@ topics:
   - gradient
 
 screenshots:
-  - description: any-borders examples
-    path: example/web/screenshot.png
+  - description: Mixed corners, gradients, shadows, dashed curves and three custom shapes
+    path: screenshots/overview.png
 
 environment:
   sdk: '>=3.3.0 <4.0.0'
@@ -27,6 +27,7 @@ dependencies:
   vector_math: ^2.2.0
 
 dev_dependencies:
+  material_ui: ^1.11.1
   flutter_test:
     sdk: flutter
   lints: ^6.0.0

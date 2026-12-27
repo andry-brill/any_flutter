@@ -14,8 +14,8 @@ topics:
   - duration
 
 screenshots:
-  - description: any-timeago examples
-    path: example/web/screenshot.png
+  - description: Relative times in several languages across the long, short, narrow and mini formats
+    path: screenshots/overview.png
 
 environment:
   sdk: '>=3.3.0 <4.0.0'

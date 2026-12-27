@@ -1,6 +1,6 @@
 import 'package:any_text/any_text.dart' as text;
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support.dart';
@@ -113,7 +113,7 @@ void main() {
         embedded,
         TextSpan(
           text: 'link',
-          style: const TextStyle(color: Colors.red),
+          style: const TextStyle(color: const Color(0xFFF44336)),
           recognizer: tap,
           semanticsLabel: 'Visit',
           locale: const Locale('de'),
@@ -127,7 +127,7 @@ void main() {
     expect(result.children![1], same(embedded));
     final link = result.children!.last as TextSpan;
     expect(link.text, 'LINK');
-    expect(link.style!.color, Colors.red);
+    expect(link.style!.color, const Color(0xFFF44336));
     expect(link.recognizer, same(tap));
     expect(link.semanticsLabel, 'Visit');
     expect(link.locale, const Locale('de'));

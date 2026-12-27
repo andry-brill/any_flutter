@@ -13,6 +13,10 @@ topics:
   - wrap
   - responsive
 
+screenshots:
+  - description: An account dashboard at wide and narrow widths, with chips and controls reflowing
+    path: screenshots/overview.png
+
 environment:
   sdk: '>=3.13.7 <4.0.0'
   flutter: '>=3.47.9'
@@ -23,6 +27,7 @@ dependencies:
   any_layout_engine: ^1.0.0
 
 dev_dependencies:
+  material_ui: ^1.11.1
   flutter_test:
     sdk: flutter
   lints: ^6.0.0

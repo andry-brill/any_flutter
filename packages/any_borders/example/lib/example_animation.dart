@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Tapping a gallery row moves all examples in that row toward the other endpoint.
 class ExampleAnimationRow extends StatefulWidget {
@@ -58,20 +58,20 @@ class _ExampleAnimationRowState extends State<ExampleAnimationRow> with SingleTi
     );
     final heading = widget.heading;
     if (heading == null) return body;
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      Stack(children: [
-        // The title stays a heading. Its surrounding whitespace belongs to
-        // the same row as the examples immediately below it.
-        Positioned.fill(
-            child: InkWell(
-          onTap: _toggle,
-          canRequestFocus: false,
-          excludeFromSemantics: true,
-        )),
-        heading,
-      ]),
-      body,
-    ]);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Stack(
+          children: [
+            // The title stays a heading. Its surrounding whitespace belongs to
+            // the same row as the examples immediately below it.
+            Positioned.fill(child: InkWell(onTap: _toggle, canRequestFocus: false, excludeFromSemantics: true)),
+            heading,
+          ],
+        ),
+        body,
+      ],
+    );
   }
 }
 

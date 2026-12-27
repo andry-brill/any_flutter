@@ -11,12 +11,19 @@ class TicketDecoration extends Decoration {
 
   @override
   List<Point> buildPoints(Rect bounds, TextDirection? textDirection, Border border, List<double> sideOffsets) {
-    final outside =
-        Side(width: 12, align: Side.alignOutside, offset: sideOffsets.single, color: const Color(0xffc37746));
+    final outside = Side(
+      width: 12,
+      align: Side.alignOutside,
+      offset: sideOffsets.single,
+      color: const Color(0xffc37746),
+    );
     final inside = Side(width: 16, align: Side.alignInside, offset: sideOffsets.single, color: const Color(0xff8d4935));
-    Point at(double x, double y, Side side, {Corner? corner}) =>
-        point(Offset(bounds.left + x * bounds.width, bounds.top + y * bounds.height),
-            border: border, side: side, shape: corner);
+    Point at(double x, double y, Side side, {Corner? corner}) => point(
+      Offset(bounds.left + x * bounds.width, bounds.top + y * bounds.height),
+      border: border,
+      side: side,
+      shape: corner,
+    );
     final notch = border.corners.copyWith(p: 20, n: 20);
     final panel = border.corners.copyWith(p: 72, n: 72);
     return [
@@ -52,10 +59,18 @@ class GemDecoration extends Decoration {
 
   @override
   List<Point> buildPoints(Rect bounds, TextDirection? textDirection, Border border, List<double> sideOffsets) {
-    final rim =
-        Side(width: rimWidth, align: Side.alignOutside, offset: sideOffsets.single, color: const Color(0xff8c80bd));
-    final facet =
-        Side(width: facetWidth, align: Side.alignInside, offset: sideOffsets.single, color: const Color(0xff554878));
+    final rim = Side(
+      width: rimWidth,
+      align: Side.alignOutside,
+      offset: sideOffsets.single,
+      color: const Color(0xff8c80bd),
+    );
+    final facet = Side(
+      width: facetWidth,
+      align: Side.alignInside,
+      offset: sideOffsets.single,
+      color: const Color(0xff554878),
+    );
     final table = Side(width: 10, align: Side.alignCenter, offset: sideOffsets.single, color: const Color(0xffb4a6d9));
     final left = bounds.topLeft + Offset(0, bounds.height * .28);
     final right = bounds.topRight + Offset(0, bounds.height * .28);

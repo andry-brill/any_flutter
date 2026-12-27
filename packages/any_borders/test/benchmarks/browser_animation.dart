@@ -1,7 +1,7 @@
 // From example/: flutter run --profile -d chrome -t ../test/benchmarks/browser_animation.dart
 // A fixed visible subset of the real gallery, without scroll/load variability.
 import 'package:any_borders/any_borders.dart';
-import 'package:flutter/material.dart' hide DecorationTween;
+import 'package:material_ui/material_ui.dart' hide DecorationTween;
 // Exercise the example package from the root package test suite.
 // ignore: avoid_relative_lib_imports
 import '../../example/lib/main.dart' as demo;

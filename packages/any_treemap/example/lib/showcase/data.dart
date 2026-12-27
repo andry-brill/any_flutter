@@ -1,13 +1,14 @@
 import 'package:any_treemap/any_treemap.dart';
 import 'package:flutter/painting.dart';
 
+import '../demo_palette.dart';
 import 'settings.dart';
 
 const categoryColors = [
-  Color(0xFF355CDE),
-  Color(0xFF159A8C),
-  Color(0xFF8257C9),
-  Color(0xFFD98331),
+  DemoColors.blue,
+  DemoColors.teal,
+  DemoColors.purple,
+  DemoColors.orange,
   Color(0xFF4D83C4),
   Color(0xFFB75B85),
   Color(0xFF477C79),

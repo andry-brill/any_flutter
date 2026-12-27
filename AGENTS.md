@@ -34,7 +34,8 @@ Sparklines site are private apps. The engine has a standalone Dart example.
   issue tracker, topics, screenshots, environment, dependencies, development
   dependencies and Flutter assets. Point the repository at the package directory
   on main and issues at the shared tracker. Name apps `<name>_example` and
-  `<name>_site` and set `publish_to: none`.
+  `<name>_site` and set `publish_to: none`. Use the pinned development
+  SDK as the minimum for private apps, including the screenshot renderer.
 - Inherit root analysis options using `package:lints/core.yaml` and declare
   `lints` directly. Use the pinned Dart formatter with 120 columns and automatic
   commas where the language version supports them. Format explicit edited Dart
@@ -52,7 +53,9 @@ Sparklines site are private apps. The engine has a standalone Dart example.
 - Keep catalogue descriptions in package introductions. Run
   `fvm dart run tool/update_readme.dart` after changing them or the catalogue.
   Use relative paths in the root gallery. Do not hand-edit generated sections.
-- Share example colors, readable typography, spacing and surfaces. Keep
+- Share example colors, readable typography, spacing and surfaces. Change
+  the palette in `tool/palette.dart`, run `fvm dart run tool/palette.dart`
+  and commit the generated copies with the apps. Keep
   meaningful chart and accessibility colors. Use deterministic data, fixed
   locale, clock, text scale and viewport for documentation. Retain the original
   Treemap fixture and use default Spending for its overview. Bundle fonts
@@ -60,7 +63,8 @@ Sparklines site are private apps. The engine has a standalone Dart example.
 - Regenerate documentation images from actual demos or calculated engine
   geometry. Inspect every changed image at full size and at catalogue size.
   Keep images small, use descriptive pubspec captions, and keep regression
-  goldens separate. Never automatically accept golden failures.
+  goldens separate. Follow the [capture workflow](doc/development.md#package-overviews)
+  on the pinned Windows SDK. Never automatically accept golden failures.
 
 ## Validation and release
 

@@ -28,6 +28,32 @@ library and app after resolving each independently. Rebuild the app with
 and `dart run tool/import_taffy.dart --verify`. Keep fixture line endings
 and the third-party notices intact.
 
+## Package overviews
+
+Edit the shared color values in `tool/palette.dart` and run
+`fvm dart run tool/palette.dart` from the root. The generated files keep each
+app runnable outside the repository. Leave chart data colors, deliberate
+contrast examples and visual regression fixtures intact.
+
+Use Windows with the pinned SDK. In `tool/screenshots`, run
+
+```sh
+fvm flutter pub get --enforce-lockfile
+fvm flutter test --no-pub --dart-define=UPDATE_OVERVIEWS=true
+fvm flutter test --no-pub
+```
+
+The first test command writes the eight package overviews. The second
+compares fresh renders with the files on disk and saves differences in
+`build/previews/`. Review changed PNGs at full size and in the root gallery.
+Check labels, alignment, contrast and small widths. Match the first image
+caption in each README with its pubspec description.
+
+The renderer uses the apps' bundled fonts, fixed viewports and sample data.
+The engine diagram uses calculated track positions. Treemap uses the reviewed
+Spending golden, verified independently by its example tests. Do not update
+that fixture just to refresh documentation.
+
 ## CI checks
 
 - [CI](../.github/workflows/ci.yml) discovers every library under `packages/`.

@@ -1,6 +1,8 @@
 import 'package:any_layout_engine/any_layout_engine.dart';
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/gestures.dart' show EagerGestureRecognizer, kPrimaryButton;
+// SDK Material descendants in existing apps need their own Theme and ink ancestor in the overlay.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart' show Material, MaterialType, Theme;
 import 'package:flutter/widgets.dart';
 

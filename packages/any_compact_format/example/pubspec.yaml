@@ -8,6 +8,7 @@ environment:
   flutter: '>=3.47.9'
 
 dependencies:
+  material_ui: ^1.11.1
   flutter:
     sdk: flutter
   any_compact_format:

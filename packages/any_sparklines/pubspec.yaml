@@ -14,8 +14,8 @@ topics:
   - visualization
 
 screenshots:
-  - description: any-sparklines examples
-    path: example/web/example.png
+  - description: Line, area, pie, bar and scatter charts with custom point markers
+    path: screenshots/overview.png
 
 environment:
   sdk: '>=3.0.0 <4.0.0'

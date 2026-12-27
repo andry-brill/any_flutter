@@ -2,41 +2,30 @@ import 'dart:math' as math;
 
 import 'package:any_borders/any_borders.dart';
 import 'package:any_borders/extras.dart';
-
-import 'package:flutter/material.dart'
-    hide Border, BoxBorder, BoxDecoration, BoxShape, Decoration, DecorationTween, Shadow;
 import 'package:flutter/painting.dart' as flutter show Border, BoxDecoration;
+import 'package:material_ui/material_ui.dart'
+    hide Border, BoxBorder, BoxDecoration, BoxShape, Decoration, DecorationTween, Shadow;
+
 import 'alignment_figures.dart';
 import 'corner_inspector.dart';
 import 'curved_borders.dart';
 import 'custom_corner.dart';
+import 'demo_palette.dart';
 import 'example_animation.dart';
 import 'repeated_borders.dart';
 
 List<Widget> examples() {
   const stepsBorder = LinearGradient(colors: [greenD, greenL, greenD]);
-  const stepsBackground = Background(
-    gradient: LinearGradient(colors: [blueD, blueClear, blueD]),
-  );
+  const stepsBackground = Background(gradient: LinearGradient(colors: [blueD, blueClear, blueD]));
   const stepsBreaks = [
     BoxBreak.vertical(
       ends: ZigZagSideEnd(trim: 10),
-      marker: SlashMarker.doubleSlash(
-        flip: true,
-        width: 2.5,
-        overhang: 4,
-        fill: Side(color: greenD),
-      ),
+      marker: SlashMarker.doubleSlash(flip: true, width: 2.5, overhang: 4, fill: Side(color: greenD)),
     ),
   ];
-  const dashGradient = SweepGradient(
-    colors: [blueD, greenD, blueD, greenD, blueD],
-  );
+  const dashGradient = SweepGradient(colors: [blueD, greenD, blueD, greenD, blueD]);
   const dashProfiles = BoxBorderProfiles(
-    horizontal: SegmentProfile(Biarc(
-      startTangent: Offset(1, -.7),
-      endTangent: Offset(1, -.7),
-    )),
+    horizontal: SegmentProfile(Biarc(startTangent: Offset(1, -.7), endTangent: Offset(1, -.7))),
   );
   const cornerDash = Dash(
     pattern: [10, 10],
@@ -50,120 +39,123 @@ List<Widget> examples() {
     E(
       title: 'Side alignment\nLTRB(in:center:out:center)',
       begin: BoxDecoration(
-          border: BoxBorder(
-              left: Side(color: greenD, width: 10, align: Side.alignInside),
-              top: Side(color: greenD, width: 20, align: Side.alignCenter),
-              right: Side(color: greenD, width: 30, align: Side.alignOutside),
-              bottom: Side(color: greenD, width: 40, align: Side.alignCenter),
-              outerCorners: RoundedCorner(radius: 10),
-              innerCorners: RoundedCorner(radius: 10)),
-          background: Background(color: greenL)),
+        border: BoxBorder(
+          left: Side(color: greenD, width: 10, align: Side.alignInside),
+          top: Side(color: greenD, width: 20, align: Side.alignCenter),
+          right: Side(color: greenD, width: 30, align: Side.alignOutside),
+          bottom: Side(color: greenD, width: 40, align: Side.alignCenter),
+          outerCorners: RoundedCorner(radius: 10),
+          innerCorners: RoundedCorner(radius: 10),
+        ),
+        background: Background(color: greenL),
+      ),
       end: BoxDecoration(
-          border: BoxBorder(
-              left: Side(color: greenD, width: 40, align: Side.alignOutside),
-              top: Side(color: greenD, width: 30, align: Side.alignInside),
-              right: Side(color: greenD, width: 20, align: Side.alignCenter),
-              bottom: Side(color: greenD, width: 10, align: Side.alignOutside),
-              outerCorners: RoundedCorner(radius: 10),
-              innerCorners: RoundedCorner(radius: 10)),
-          background: Background(color: greenL)),
+        border: BoxBorder(
+          left: Side(color: greenD, width: 40, align: Side.alignOutside),
+          top: Side(color: greenD, width: 30, align: Side.alignInside),
+          right: Side(color: greenD, width: 20, align: Side.alignCenter),
+          bottom: Side(color: greenD, width: 10, align: Side.alignOutside),
+          outerCorners: RoundedCorner(radius: 10),
+          innerCorners: RoundedCorner(radius: 10),
+        ),
+        background: Background(color: greenL),
+      ),
     ),
     E(
       title: 'No horizontal',
       begin: BoxDecoration(
         border: BoxBorder(
-            vertical: Side(color: greenD, width: 30, align: Side.alignOutside),
-            horizontal: Side(color: greenL, align: Side.alignInside),
-            outerCorners: RoundedCorner(radius: 30),
-            innerCorners: RoundedCorner(radius: 30)),
+          vertical: Side(color: greenD, width: 30, align: Side.alignOutside),
+          horizontal: Side(color: greenL, align: Side.alignInside),
+          outerCorners: RoundedCorner(radius: 30),
+          innerCorners: RoundedCorner(radius: 30),
+        ),
       ),
       end: BoxDecoration(
         border: BoxBorder(
-            vertical: Side(color: greenD, width: 10, align: Side.alignOutside),
-            horizontal: Side(color: greenL, align: Side.alignInside),
-            corners: RoundedCorner(radius: 20),
-            innerCorners: RoundedCorner(radius: 20)),
+          vertical: Side(color: greenD, width: 10, align: Side.alignOutside),
+          horizontal: Side(color: greenL, align: Side.alignInside),
+          corners: RoundedCorner(radius: 20),
+          innerCorners: RoundedCorner(radius: 20),
+        ),
       ),
     ),
     E(
       title: 'Mixed corners',
       begin: BoxDecoration(
         border: BoxBorder(
-            vertical: Side(color: greenD, width: 20, align: Side.alignOutside),
-            horizontal: Side(color: greenL, width: 20, align: Side.alignInside),
-            topLeft: RoundedCorner(radius: 2),
-            outerTopLeft: RoundedCorner(radius: 2),
-            innerTopLeft: BevelCorner(radius: 30),
-            topRight: InverseRoundedCorner(radius: 20),
-            outerTopRight: InverseRoundedCorner(radius: 20),
-            innerTopRight: BevelCorner(radius: 10),
-            bottomRight: BevelCorner(radius: 20),
-            outerBottomRight: BevelCorner(radius: 20),
-            innerBottomRight: RoundedCorner(radius: 40),
-            bottomLeft: InverseRoundedCorner(radius: 20),
-            outerBottomLeft: InverseRoundedCorner(radius: 20),
-            innerBottomLeft: RoundedCorner(radius: 2)),
+          vertical: Side(color: greenD, width: 20, align: Side.alignOutside),
+          horizontal: Side(color: greenL, width: 20, align: Side.alignInside),
+          topLeft: RoundedCorner(radius: 2),
+          outerTopLeft: RoundedCorner(radius: 2),
+          innerTopLeft: BevelCorner(radius: 30),
+          topRight: InverseRoundedCorner(radius: 20),
+          outerTopRight: InverseRoundedCorner(radius: 20),
+          innerTopRight: BevelCorner(radius: 10),
+          bottomRight: BevelCorner(radius: 20),
+          outerBottomRight: BevelCorner(radius: 20),
+          innerBottomRight: RoundedCorner(radius: 40),
+          bottomLeft: InverseRoundedCorner(radius: 20),
+          outerBottomLeft: InverseRoundedCorner(radius: 20),
+          innerBottomLeft: RoundedCorner(radius: 2),
+        ),
       ),
       end: BoxDecoration(
         border: BoxBorder(
-            vertical: Side(color: greenD, width: 25, align: Side.alignOutside),
-            horizontal: Side(color: greenL, width: 25, align: Side.alignOutside),
-            topLeft: RoundedCorner(radius: 2),
-            outerTopLeft: RoundedCorner(radius: 2),
-            innerTopLeft: BevelCorner(radius: 30),
-            topRight: InverseRoundedCorner(radius: 20),
-            outerTopRight: InverseRoundedCorner(radius: 20),
-            innerTopRight: BevelCorner(radius: 30),
-            bottomRight: BevelCorner(radius: 20),
-            outerBottomRight: BevelCorner(radius: 20),
-            innerBottomRight: RoundedCorner(radius: 40),
-            bottomLeft: InverseRoundedCorner(radius: 20),
-            outerBottomLeft: InverseRoundedCorner(radius: 20),
-            innerBottomLeft: RoundedCorner(radius: 40)),
+          vertical: Side(color: greenD, width: 25, align: Side.alignOutside),
+          horizontal: Side(color: greenL, width: 25, align: Side.alignOutside),
+          topLeft: RoundedCorner(radius: 2),
+          outerTopLeft: RoundedCorner(radius: 2),
+          innerTopLeft: BevelCorner(radius: 30),
+          topRight: InverseRoundedCorner(radius: 20),
+          outerTopRight: InverseRoundedCorner(radius: 20),
+          innerTopRight: BevelCorner(radius: 30),
+          bottomRight: BevelCorner(radius: 20),
+          outerBottomRight: BevelCorner(radius: 20),
+          innerBottomRight: RoundedCorner(radius: 40),
+          bottomLeft: InverseRoundedCorner(radius: 20),
+          outerBottomLeft: InverseRoundedCorner(radius: 20),
+          innerBottomLeft: RoundedCorner(radius: 40),
+        ),
       ),
     ),
     E(
       title: 'Back+T+B',
       begin: BoxDecoration(
-          border: BoxBorder(
-              left: Side(color: greenD, width: 30, align: Side.alignInside),
-              top: Side(color: greenL, width: 20, align: Side.alignOutside),
-              right: Side(color: greenD, width: 30, align: Side.alignInside),
-              bottom: Side(color: greenL, width: 20, align: Side.alignOutside),
-              corners: RoundedCorner(radius: 50),
-              outerCorners: RoundedCorner(radius: 50),
-              innerTopLeft: RoundedCorner.elliptical(p: 20, n: 30),
-              innerTopRight: RoundedCorner.elliptical(p: 30, n: 20),
-              innerBottomRight: RoundedCorner.elliptical(p: 20, n: 30),
-              innerBottomLeft: RoundedCorner.elliptical(p: 30, n: 20)),
-          background: Background(color: greenL, shapeBase: ShapeBase.outerBorder)),
+        border: BoxBorder(
+          left: Side(color: greenD, width: 30, align: Side.alignInside),
+          top: Side(color: greenL, width: 20, align: Side.alignOutside),
+          right: Side(color: greenD, width: 30, align: Side.alignInside),
+          bottom: Side(color: greenL, width: 20, align: Side.alignOutside),
+          corners: RoundedCorner(radius: 50),
+          outerCorners: RoundedCorner(radius: 50),
+          innerTopLeft: RoundedCorner.elliptical(p: 20, n: 30),
+          innerTopRight: RoundedCorner.elliptical(p: 30, n: 20),
+          innerBottomRight: RoundedCorner.elliptical(p: 20, n: 30),
+          innerBottomLeft: RoundedCorner.elliptical(p: 30, n: 20),
+        ),
+        background: Background(color: greenL, shapeBase: ShapeBase.outerBorder),
+      ),
       end: BoxDecoration(
-          border: BoxBorder(
-              left: Side(color: greenD, width: 5, align: Side.alignOutside),
-              top: Side(color: greenL, width: 40, align: Side.alignInside),
-              right: Side(color: greenD, width: 5, align: Side.alignOutside),
-              bottom: Side(color: greenL, width: 40, align: Side.alignInside),
-              corners: RoundedCorner(radius: 20),
-              outerCorners: RoundedCorner(radius: 20),
-              innerCorners: RoundedCorner()),
-          background: Background(color: greenL, shapeBase: ShapeBase.outerBorder)),
+        border: BoxBorder(
+          left: Side(color: greenD, width: 5, align: Side.alignOutside),
+          top: Side(color: greenL, width: 40, align: Side.alignInside),
+          right: Side(color: greenD, width: 5, align: Side.alignOutside),
+          bottom: Side(color: greenL, width: 40, align: Side.alignInside),
+          corners: RoundedCorner(radius: 20),
+          outerCorners: RoundedCorner(radius: 20),
+          innerCorners: RoundedCorner(),
+        ),
+        background: Background(color: greenL, shapeBase: ShapeBase.outerBorder),
+      ),
     ),
     E(
       title: 'Gradient steps',
       begin: BoxDecoration(
         border: BoxBorder(
-          sides: Side(
-            gradient: stepsBorder,
-            width: 5,
-            align: Side.alignCenter,
-          ),
+          sides: Side(gradient: stepsBorder, width: 5, align: Side.alignCenter),
           profiles: BoxBorderProfiles(
-            vertical: StepsProfile(
-              count: 3,
-              depth: 16,
-              startClearance: 12,
-              endClearance: 12,
-            ),
+            vertical: StepsProfile(count: 3, depth: 16, startClearance: 12, endClearance: 12),
           ),
           corners: RoundedCorner(radius: 10),
           breaks: stepsBreaks,
@@ -172,11 +164,7 @@ List<Widget> examples() {
       ),
       end: BoxDecoration(
         border: BoxBorder(
-          sides: Side(
-            gradient: stepsBorder,
-            width: 5,
-            align: Side.alignOutside,
-          ),
+          sides: Side(gradient: stepsBorder, width: 5, align: Side.alignOutside),
           profiles: BoxBorderProfiles(
             vertical: StepsProfile(
               count: 3,
@@ -196,24 +184,14 @@ List<Widget> examples() {
       title: 'Gradient dash',
       begin: BoxDecoration(
         border: BoxBorder(
-          sides: Side(
-            gradient: dashGradient,
-            width: 5,
-            align: Side.alignCenter,
-            dash: cornerDash,
-          ),
+          sides: Side(gradient: dashGradient, width: 5, align: Side.alignCenter, dash: cornerDash),
           profiles: dashProfiles,
           corners: RoundedCorner(radius: 14),
         ),
       ),
       end: BoxDecoration(
         border: BoxBorder(
-          sides: Side(
-            gradient: dashGradient,
-            width: 7,
-            align: Side.alignOutside,
-            dash: cornerDash,
-          ),
+          sides: Side(gradient: dashGradient, width: 7, align: Side.alignOutside, dash: cornerDash),
           profiles: dashProfiles,
           corners: RoundedCorner(radius: 8),
         ),
@@ -222,29 +200,47 @@ List<Widget> examples() {
     E(
       title: 'Images',
       begin: BoxDecoration(
-        border: BoxBorder(sides: Side(image: marbleBlue, width: 20, align: Side.alignOutside), shape: BoxShape.circle),
+        border: BoxBorder(
+          sides: Side(image: marbleBlue, width: 20, align: Side.alignOutside),
+          shape: BoxShape.circle,
+        ),
         background: Background(image: marbleGreen),
       ),
       end: BoxDecoration(
-          border: BoxBorder(
-              sides: Side(image: marbleBlue, width: 20, align: Side.alignOutside),
-              corners: BevelCorner(radius: double.infinity)),
-          background: Background(image: marbleGreen)),
+        border: BoxBorder(
+          sides: Side(image: marbleBlue, width: 20, align: Side.alignOutside),
+          corners: BevelCorner(radius: double.infinity),
+        ),
+        background: Background(image: marbleGreen),
+      ),
     ),
     E(
       title: 'Multi',
-      begin: BoxDecoration.multi(offset: 20, borders: [
-        BoxBorder(
-            corners: InverseRoundedCorner(radius: 20), sides: Side(width: 20, align: Side.alignInside, color: greenD)),
-        BoxBorder(
-            corners: InverseRoundedCorner(radius: 20), sides: Side(width: 10, align: Side.alignInside, color: greenL)),
-      ]),
-      end: BoxDecoration.multi(borders: [
-        BoxBorder(
-            corners: InverseRoundedCorner(radius: 28), sides: Side(width: 30, align: Side.alignOutside, color: greenD)),
-        BoxBorder(
-            corners: InverseRoundedCorner(radius: 28), sides: Side(width: 15, align: Side.alignOutside, color: greenL)),
-      ]),
+      begin: BoxDecoration.multi(
+        offset: 20,
+        borders: [
+          BoxBorder(
+            corners: InverseRoundedCorner(radius: 20),
+            sides: Side(width: 20, align: Side.alignInside, color: greenD),
+          ),
+          BoxBorder(
+            corners: InverseRoundedCorner(radius: 20),
+            sides: Side(width: 10, align: Side.alignInside, color: greenL),
+          ),
+        ],
+      ),
+      end: BoxDecoration.multi(
+        borders: [
+          BoxBorder(
+            corners: InverseRoundedCorner(radius: 28),
+            sides: Side(width: 30, align: Side.alignOutside, color: greenD),
+          ),
+          BoxBorder(
+            corners: InverseRoundedCorner(radius: 28),
+            sides: Side(width: 15, align: Side.alignOutside, color: greenL),
+          ),
+        ],
+      ),
     ),
   ];
 
@@ -257,83 +253,58 @@ List<Widget> examples() {
           sides: Side(color: greenD, width: 5, align: Side.alignInside),
           corners: RoundedCorner(radius: 16),
           profiles: BoxBorderProfiles(
-            horizontal: WaveProfile(
-              count: 7,
-              depth: 3,
-              startClearance: 16,
-              endClearance: 16,
-            ),
-            vertical: WaveProfile(
-              count: 3,
-              depth: 3,
-              startClearance: 16,
-              endClearance: 16,
-            ),
+            horizontal: WaveProfile(count: 7, depth: 3, startClearance: 16, endClearance: 16),
+            vertical: WaveProfile(count: 3, depth: 3, startClearance: 16, endClearance: 16),
           ),
         ),
         background: Background(color: Color(0xFFFFFFFF)),
-        shadows: [
-          Shadow(color: Color(0x553C716B), blurRadius: 4, offset: Offset(0, 3)),
-        ],
+        shadows: [Shadow(color: Color(0x553C716B), blurRadius: 4, offset: Offset(0, 3))],
       ),
       end: BoxDecoration(
         border: BoxBorder(
           sides: Side(color: greenD, width: 2, align: Side.alignInside),
           corners: RoundedCorner(radius: 16),
           profiles: BoxBorderProfiles(
-            horizontal: WaveProfile(
-              count: 7,
-              depth: 5,
-              startClearance: 16,
-              endClearance: 16,
-            ),
-            vertical: WaveProfile(
-              count: 3,
-              depth: 5,
-              startClearance: 16,
-              endClearance: 16,
-            ),
+            horizontal: WaveProfile(count: 7, depth: 5, startClearance: 16, endClearance: 16),
+            vertical: WaveProfile(count: 3, depth: 5, startClearance: 16, endClearance: 16),
           ),
         ),
         background: Background(color: Color(0xFFFFFFFF)),
-        shadows: [
-          Shadow(color: Color(0x553C716B), blurRadius: 10, offset: Offset(8, 8)),
-        ],
+        shadows: [Shadow(color: Color(0x553C716B), blurRadius: 10, offset: Offset(8, 8))],
       ),
     ),
     // Replace the plain normal-shadow sample; keep the other shadow styles.
     ...buildShadows(blurRadius: 10, colors: [greenL], images: [], profileAxes: true).skip(1),
     ...buildShadows(
-        blurRadius: 10,
-        colors: [],
-        images: [marbleBlue],
-        spreadRadius: Offset(40, 40),
-        corners: BevelCorner(radius: 30)),
+      blurRadius: 10,
+      colors: [],
+      images: [marbleBlue],
+      spreadRadius: Offset(40, 40),
+      corners: BevelCorner(radius: 30),
+    ),
   ];
 
   final custom = [
     const H('Custom'),
-    E(
-      title: 'Tab',
-      begin: borderedTab(Side.alignInside),
-      end: borderedTab(Side.alignOutside),
-    ),
+    E(title: 'Tab', begin: borderedTab(Side.alignInside), end: borderedTab(Side.alignOutside)),
     const E(
       title: 'Crown',
       begin: CrownDecoration(
         type: CrownType.flat,
         border: Border(
-            corners: BevelCorner(radius: 20),
-            outerCorners: BevelCorner(radius: 20),
-            innerCorners: BevelCorner(radius: 8)),
+          corners: BevelCorner(radius: 20),
+          outerCorners: BevelCorner(radius: 20),
+          innerCorners: BevelCorner(radius: 8),
+        ),
       ),
       end: CrownDecoration(
         type: CrownType.spike,
         bandCorner: RoundedCorner(radius: 140),
         border: Border(
-            corners: RoundedCorner(radius: 20),
-            outerCorners: RoundedCorner(radius: 20),
-            innerCorners: RoundedCorner(radius: 8)),
+          corners: RoundedCorner(radius: 20),
+          outerCorners: RoundedCorner(radius: 20),
+          innerCorners: RoundedCorner(radius: 8),
+        ),
       ),
     ),
     const E(
@@ -358,19 +329,11 @@ List<Widget> examples() {
       showLayoutBounds: true,
       begin: BoxDecoration(
         background: Background(color: greenL),
-        border: BoxBorder(
-          shape: BoxShape.circle,
-          top: Side(offset: 25),
-          bottom: Side(offset: 25),
-        ),
+        border: BoxBorder(shape: BoxShape.circle, top: Side(offset: 25), bottom: Side(offset: 25)),
       ),
       end: BoxDecoration(
         background: Background(color: blueL),
-        border: BoxBorder(
-          shape: BoxShape.circle,
-          left: Side(offset: 25),
-          right: Side(offset: 25),
-        ),
+        border: BoxBorder(shape: BoxShape.circle, left: Side(offset: 25), right: Side(offset: 25)),
       ),
     ),
     const E(
@@ -401,23 +364,18 @@ List<Widget> examples() {
     ),
   ];
 
-  return [
-    ...box,
-    ...shadows,
-    ...custom,
-    const H('Reusable renderer'),
-    const RepeatedBordersExample(),
-  ];
+  return [...box, ...shadows, ...custom, const H('Reusable renderer'), const RepeatedBordersExample()];
 }
 
-List<E> buildShadows(
-    {required List<Color> colors,
-    required List<DecorationImage> images,
-    double blurRadius = 3.0,
-    Offset spreadRadius = const Offset(20, 20),
-    Offset shadowOffset = const Offset(15, 15),
-    bool profileAxes = false,
-    Corner corners = const RoundedCorner(radius: 40)}) {
+List<E> buildShadows({
+  required List<Color> colors,
+  required List<DecorationImage> images,
+  double blurRadius = 3.0,
+  Offset spreadRadius = const Offset(20, 20),
+  Offset shadowOffset = const Offset(15, 15),
+  bool profileAxes = false,
+  Corner corners = const RoundedCorner(radius: 40),
+}) {
   final beginColor = colors.firstOrNull;
   final endColor = colors.lastOrNull;
 
@@ -444,18 +402,17 @@ List<E> buildShadows(
     E(
       title: 'Normal',
       begin: BoxDecoration(
-        border: BoxBorder(sides: Side(color: greenD, width: 5, align: Side.alignCenter), corners: corners),
-        shadows: [
-          Shadow(
-            color: beginColor,
-            image: beginImage,
-            spreadRadius: spreadRadius,
-            blurRadius: blurRadius,
-          )
-        ],
+        border: BoxBorder(
+          sides: Side(color: greenD, width: 5, align: Side.alignCenter),
+          corners: corners,
+        ),
+        shadows: [Shadow(color: beginColor, image: beginImage, spreadRadius: spreadRadius, blurRadius: blurRadius)],
       ),
       end: BoxDecoration(
-        border: BoxBorder(sides: Side(color: greenD, width: 2, align: Side.alignCenter), corners: corners),
+        border: BoxBorder(
+          sides: Side(color: greenD, width: 2, align: Side.alignCenter),
+          corners: corners,
+        ),
         shadows: [
           Shadow(
             color: endColor,
@@ -463,7 +420,7 @@ List<E> buildShadows(
             spreadRadius: spreadRadius,
             blurRadius: blurRadius * 2,
             offset: shadowOffset,
-          )
+          ),
         ],
       ),
     ),
@@ -471,9 +428,10 @@ List<E> buildShadows(
       title: profileAxes ? 'Inner\nhorizontal waves' : 'Inner',
       begin: BoxDecoration(
         border: BoxBorder(
-            sides: Side(color: greenD, width: 5, align: Side.alignCenter),
-            corners: axisCorners,
-            profiles: axisProfiles(Axis.horizontal, 3)),
+          sides: Side(color: greenD, width: 5, align: Side.alignCenter),
+          corners: axisCorners,
+          profiles: axisProfiles(Axis.horizontal, 3),
+        ),
         shadows: [
           Shadow(
             style: BlurStyle.inner,
@@ -481,14 +439,15 @@ List<E> buildShadows(
             image: beginImage,
             spreadRadius: spreadRadius,
             blurRadius: blurRadius,
-          )
+          ),
         ],
       ),
       end: BoxDecoration(
         border: BoxBorder(
-            sides: Side(color: greenD, width: 2, align: Side.alignCenter),
-            corners: axisCorners,
-            profiles: axisProfiles(Axis.horizontal, 5)),
+          sides: Side(color: greenD, width: 2, align: Side.alignCenter),
+          corners: axisCorners,
+          profiles: axisProfiles(Axis.horizontal, 5),
+        ),
         shadows: [
           Shadow(
             style: BlurStyle.inner,
@@ -497,7 +456,7 @@ List<E> buildShadows(
             spreadRadius: spreadRadius,
             blurRadius: blurRadius * 2,
             offset: shadowOffset,
-          )
+          ),
         ],
       ),
     ),
@@ -505,9 +464,10 @@ List<E> buildShadows(
       title: profileAxes ? 'Outer\nvertical waves' : 'Outer',
       begin: BoxDecoration(
         border: BoxBorder(
-            sides: Side(color: greenD, width: 5, align: Side.alignCenter),
-            corners: axisCorners,
-            profiles: axisProfiles(Axis.vertical, 3)),
+          sides: Side(color: greenD, width: 5, align: Side.alignCenter),
+          corners: axisCorners,
+          profiles: axisProfiles(Axis.vertical, 3),
+        ),
         shadows: [
           Shadow(
             style: BlurStyle.outer,
@@ -515,14 +475,15 @@ List<E> buildShadows(
             image: beginImage,
             spreadRadius: spreadRadius,
             blurRadius: blurRadius,
-          )
+          ),
         ],
       ),
       end: BoxDecoration(
         border: BoxBorder(
-            sides: Side(color: greenD, width: 2, align: Side.alignCenter),
-            corners: axisCorners,
-            profiles: axisProfiles(Axis.vertical, 5)),
+          sides: Side(color: greenD, width: 2, align: Side.alignCenter),
+          corners: axisCorners,
+          profiles: axisProfiles(Axis.vertical, 5),
+        ),
         shadows: [
           Shadow(
             style: BlurStyle.outer,
@@ -531,14 +492,17 @@ List<E> buildShadows(
             spreadRadius: spreadRadius,
             blurRadius: blurRadius * 2,
             offset: shadowOffset,
-          )
+          ),
         ],
       ),
     ),
     E(
       title: 'Solid',
       begin: BoxDecoration(
-        border: BoxBorder(sides: Side(color: greenD, width: 5, align: Side.alignCenter), corners: corners),
+        border: BoxBorder(
+          sides: Side(color: greenD, width: 5, align: Side.alignCenter),
+          corners: corners,
+        ),
         shadows: [
           Shadow(
             style: BlurStyle.solid,
@@ -546,11 +510,14 @@ List<E> buildShadows(
             image: beginImage,
             spreadRadius: spreadRadius,
             blurRadius: blurRadius,
-          )
+          ),
         ],
       ),
       end: BoxDecoration(
-        border: BoxBorder(sides: Side(color: greenD, width: 2, align: Side.alignCenter), corners: corners),
+        border: BoxBorder(
+          sides: Side(color: greenD, width: 2, align: Side.alignCenter),
+          corners: corners,
+        ),
         shadows: [
           Shadow(
             style: BlurStyle.solid,
@@ -559,7 +526,7 @@ List<E> buildShadows(
             spreadRadius: spreadRadius,
             blurRadius: blurRadius * 2,
             offset: shadowOffset,
-          )
+          ),
         ],
       ),
     ),
@@ -577,20 +544,18 @@ enum CrownType {
 }
 
 TabDecoration borderedTab(double alignment, {Corner corners = const RoundedCorner(radius: 30)}) => TabDecoration(
-    background: const Background(color: greenL),
-    border: BoxBorder(corners: corners, sides: Side(width: 8, align: alignment, color: greenD)));
+  background: const Background(color: greenL),
+  border: BoxBorder(
+    corners: corners,
+    sides: Side(width: 8, align: alignment, color: greenD),
+  ),
+);
 
 class CrownDecoration extends Decoration {
   final CrownType type;
   final Corner? bandCorner;
 
-  const CrownDecoration({
-    super.background,
-    super.border,
-    super.offset,
-    required this.type,
-    this.bandCorner,
-  });
+  const CrownDecoration({super.background, super.border, super.offset, required this.type, this.bandCorner});
 
   @override
   bool operator ==(Object other) {
@@ -606,18 +571,8 @@ class CrownDecoration extends Decoration {
     final w4 = bounds.width / 4.0;
     final w2 = bounds.width / 2.0;
 
-    final outer = Side(
-      offset: sideOffset,
-      width: 20,
-      align: Side.alignOutside,
-      color: type.light,
-    );
-    final inner = Side(
-      offset: sideOffset,
-      width: 20,
-      align: Side.alignInside,
-      color: type.dark,
-    );
+    final outer = Side(offset: sideOffset, width: 20, align: Side.alignOutside, color: type.light);
+    final inner = Side(offset: sideOffset, width: 20, align: Side.alignInside, color: type.dark);
 
     final subLx = bounds.left + w4;
     final subRx = bounds.right - w4;
@@ -641,8 +596,9 @@ class CrownDecoration extends Decoration {
       if ((i == 0 || i == 4) && type == CrownType.flat) {
         innerCorner = (border.innerCorners ?? border.corners).copyWith(p: 0, n: 0);
       } else if (i == 1 || i == 3) {
-        innerCorner =
-            type == CrownType.flat ? BevelCorner(radius: 20 * (3 - math.sqrt(2))) : const RoundedCorner(radius: 40);
+        innerCorner = type == CrownType.flat
+            ? BevelCorner(radius: 20 * (3 - math.sqrt(2)))
+            : const RoundedCorner(radius: 40);
       } else {
         innerCorner = border.innerCorners ?? border.corners;
       }
@@ -664,11 +620,13 @@ class CrownDecoration extends Decoration {
         return corner * factor;
       }
 
-      return point(vertices[i],
-          border: border,
-          side: sideSettings[i],
-          outer: contacts(border.outerCorners ?? border.corners),
-          inner: contacts(innerCorner));
+      return point(
+        vertices[i],
+        border: border,
+        side: sideSettings[i],
+        outer: contacts(border.outerCorners ?? border.corners),
+        inner: contacts(innerCorner),
+      );
     });
   }
 }
@@ -702,8 +660,8 @@ const rowLimit = 4;
 const duration = ExampleAnimationRow.duration;
 const curve = ExampleAnimationRow.curve;
 
-const titleStyle = TextStyle(color: alpha99);
-const headerStyle = TextStyle(color: alpha99, fontSize: 24, fontWeight: FontWeight.w600);
+const titleStyle = TextStyle(color: DemoColors.ink, fontWeight: FontWeight.w500);
+const headerStyle = TextStyle(color: DemoColors.ink, fontSize: 24, fontWeight: FontWeight.w600);
 
 class H extends StatelessWidget {
   final String title;
@@ -726,8 +684,13 @@ class MyApp extends StatelessWidget {
       title: 'Any Borders examples',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: blueD),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: DemoColors.blue,
+          primary: DemoColors.blue,
+          onSurface: DemoColors.ink,
+        ),
         useMaterial3: true,
+        scaffoldBackgroundColor: DemoColors.background,
       ),
       home: const _ExamplePage(),
     );
@@ -752,11 +715,7 @@ class _ExamplePage extends StatelessWidget {
 
     void flush() {
       if (tiles.isEmpty) return;
-      addRow(Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: spacing,
-        children: tiles,
-      ));
+      addRow(Row(crossAxisAlignment: CrossAxisAlignment.start, spacing: spacing, children: tiles));
       tiles = [];
     }
 
@@ -776,12 +735,11 @@ class _ExamplePage extends StatelessWidget {
     return rows;
   }
 
+  static const galleryWidth = rowLimit * w + (rowLimit - 1) * spacing;
+
   static Widget _center(Widget child) => Center(
-        child: SizedBox(
-          width: rowLimit * w + (rowLimit - 1) * spacing,
-          child: child,
-        ),
-      );
+    child: SizedBox(width: galleryWidth, child: child),
+  );
 
   Widget _buildRow(BuildContext context, int index) {
     final row = _rows[index], heading = row.heading;
@@ -810,23 +768,37 @@ class _ExamplePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Any Borders'), actions: [
-        IconButton(
+      appBar: AppBar(
+        title: const Text('Any Borders'),
+        actions: [
+          IconButton(
             tooltip: 'Curves and breaks',
             icon: const Icon(Icons.timeline),
-            onPressed: () =>
-                Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const CurvedBorders()))),
-        TextButton.icon(
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const CurvedBorders())),
+          ),
+          TextButton.icon(
             icon: const Icon(Icons.architecture),
             label: const Text('Inspect corners'),
             onPressed: () =>
-                Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const CornerInspector()))),
-      ]),
-      body: ListView.builder(
-        padding: EdgeInsets.zero,
-        addAutomaticKeepAlives: false,
-        itemCount: _rows.length,
-        itemBuilder: _buildRow,
+                Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const CornerInspector())),
+          ),
+        ],
+      ),
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final gallery = ListView.builder(
+            padding: EdgeInsets.zero,
+            addAutomaticKeepAlives: false,
+            itemCount: _rows.length,
+            itemBuilder: _buildRow,
+          );
+          // Preserve the shapes' exact dimensions and row animation groups on small screens.
+          if (constraints.maxWidth >= galleryWidth) return gallery;
+          return SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: SizedBox(width: galleryWidth, child: gallery),
+          );
+        },
       ),
     );
   }
@@ -862,10 +834,7 @@ class _EState extends State<E> {
     super.didUpdateWidget(oldWidget);
 
     if (oldWidget.begin != widget.begin || oldWidget.end != widget.end) {
-      _tween = DecorationTween(
-        begin: widget.begin,
-        end: widget.end,
-      );
+      _tween = DecorationTween(begin: widget.begin, end: widget.end);
     }
   }
 
@@ -889,9 +858,7 @@ class _EState extends State<E> {
               foregroundDecoration: widget.showLayoutBounds
                   ? flutter.BoxDecoration(border: flutter.Border.all(color: Colors.black38))
                   : null,
-              child: Center(
-                child: Text(widget.title, style: titleStyle),
-              ),
+              child: Center(child: Text(widget.title, style: titleStyle)),
             ),
           ),
         );

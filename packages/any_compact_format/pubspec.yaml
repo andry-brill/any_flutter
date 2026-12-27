@@ -14,8 +14,8 @@ topics:
   - localization
 
 screenshots:
-  - description: any-compact-format examples
-    path: example/web/screenshot.png
+  - description: Compact numbers, scientific notation and measurement conversions alongside their inputs
+    path: screenshots/overview.png
 
 environment:
   sdk: '>=3.13.7 <4.0.0'

@@ -1,6 +1,6 @@
 import 'package:any_compact_format/any_compact_format.dart';
 import 'package:any_compact_format_example/main.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

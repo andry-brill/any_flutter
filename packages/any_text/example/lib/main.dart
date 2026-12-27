@@ -1,12 +1,14 @@
 import 'package:any_text/any_text.dart' as text;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'demo_palette.dart';
 
 void main() => runApp(const TextExample());
 
-const _ink = Color(0xff142f32);
-const _accent = Color(0xff006f65);
-const _muted = Color(0xff506969);
-const _paper = Color(0xfff5f6f1);
+const _ink = DemoColors.ink;
+const _accent = DemoColors.blue;
+const _muted = DemoColors.secondary;
+const _paper = DemoColors.background;
 const _highlight = TextStyle(fontWeight: FontWeight.bold, color: _accent);
 
 class _HighlightUppercase extends text.TextModifier {
@@ -164,7 +166,7 @@ class _SpecimenState extends State<_Specimen> {
                         if (uppercase) const text.UppercaseModifier(),
                         if (padded) const text.PadModifier(minCharacters: 4, character: '·'),
                       ],
-                      style: const TextStyle(backgroundColor: Color(0xffbce6dc)),
+                      style: const TextStyle(backgroundColor: DemoColors.sky),
                     ),
                   ),
                 ];
@@ -231,7 +233,10 @@ class _SpecimenState extends State<_Specimen> {
                         itemBuilder: (context, i) {
                           final (title, sample) = samples[i];
                           return DecoratedBox(
-                            decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14)),
+                            decoration: BoxDecoration(
+                              color: DemoColors.surface,
+                              borderRadius: BorderRadius.circular(14),
+                            ),
                             child: Padding(
                               padding: const EdgeInsets.all(16),
                               child: Column(
@@ -264,8 +269,8 @@ class _SpecimenState extends State<_Specimen> {
                                     width: width,
                                     child: DecoratedBox(
                                       decoration: const BoxDecoration(
-                                        color: Color(0xffecf6f2),
-                                        border: Border.symmetric(vertical: BorderSide(color: Color(0xff84b9ae))),
+                                        color: Color(0xffeff4ff),
+                                        border: Border.symmetric(vertical: BorderSide(color: DemoColors.sky)),
                                       ),
                                       child: Padding(
                                         padding: const EdgeInsets.symmetric(vertical: 10),

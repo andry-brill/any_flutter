@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:ui' as ui;
 import 'package:any_borders/any_borders.dart';
-import 'package:flutter/material.dart' hide BoxBorder, BoxDecoration, Decoration;
+import 'package:material_ui/material_ui.dart' hide BoxBorder, BoxDecoration, Decoration;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 // Exercise the example package from the root package test suite.

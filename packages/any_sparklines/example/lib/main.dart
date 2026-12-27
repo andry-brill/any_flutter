@@ -1,7 +1,9 @@
 import 'dart:math';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:any_sparklines/any_sparklines.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'demo_palette.dart';
 
 final bigPie = PieData(
   pies: [
@@ -491,10 +493,10 @@ class _ExamplePageState extends State<_ExamplePage> {
       body: GestureDetector(
         onTap: () => setState(() => _toggled = !_toggled),
         child: Container(
-          padding: EdgeInsets.only(top: 60, bottom: 30, left: 30, right: 30),
+          padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             border: Border.all(color: frameColor),
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(16),
           ),
           alignment: Alignment.center,
           child: AspectRatio(
@@ -589,7 +591,15 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Sparklines Example',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: chartMainColor), useMaterial3: true),
+      theme: ThemeData(
+        scaffoldBackgroundColor: DemoColors.background,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: chartMainColor,
+          primary: DemoColors.blue,
+          onSurface: DemoColors.ink,
+        ),
+        useMaterial3: true,
+      ),
       home: const _ExamplePage(),
     );
   }
@@ -602,16 +612,16 @@ class _ExamplePage extends StatefulWidget {
   State<_ExamplePage> createState() => _ExamplePageState();
 }
 
-const chartDarkColor = Color(0xff0d47a1);
-const chartSecondaryColor = Color(0xff1e88e5);
-const chartMainColor = Color(0xff2196f3);
-const chartLightColor = Color(0xff64b5f6);
-const chartSoftColor = Color(0xff90caf9);
-const chartPaleColor = Color(0xffbbdefb);
+const chartDarkColor = Color(0xff213E9D);
+const chartSecondaryColor = DemoColors.teal;
+const chartMainColor = DemoColors.blue;
+const chartLightColor = Color(0xff729CFF);
+const chartSoftColor = Color(0xff93C8E9);
+const chartPaleColor = DemoColors.sky;
 const bookedDarkColor = Color(0xff9e9e9e);
 const bookedColor = Color(0xffbdbdbd);
 const bookedLightColor = Color(0xffbdbdbd);
-const frameColor = Color(0xffe0e0e0);
+const frameColor = DemoColors.divider;
 
 class ChairDataPointStyle extends ADataPointData<ChairDataPointStyle> implements IDataPointStyle {
   static const IDataPointRenderer defaultRenderer = ChairDataPointRenderer();

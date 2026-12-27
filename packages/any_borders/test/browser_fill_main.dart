@@ -1,6 +1,6 @@
 // Standalone browser regression runner, independent of package:test's host.
 // From example/: flutter run -d chrome -t ../test/browser_fill_main.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'support/curved_regressions.dart';
 import 'support/dash_resize_regressions.dart';

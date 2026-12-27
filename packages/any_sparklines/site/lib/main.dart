@@ -1,7 +1,9 @@
 import 'dart:math';
 
-import 'package:material_ui/material_ui.dart';
 import 'package:any_sparklines/any_sparklines.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'demo_palette.dart';
 
 part 'line_charts.dart';
 part 'bar_charts.dart';
@@ -37,7 +39,15 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Sparklines Examples',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.blueGrey), useMaterial3: true),
+      theme: ThemeData(
+        scaffoldBackgroundColor: DemoColors.background,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: DemoColors.blue,
+          primary: DemoColors.blue,
+          onSurface: DemoColors.ink,
+        ),
+        useMaterial3: true,
+      ),
       home: const MyHomePage(title: 'Sparklines Examples'),
     );
   }
@@ -152,6 +162,7 @@ class _MyHomePageState extends State<MyHomePage> with SingleTickerProviderStateM
         scrolledUnderElevation: 0,
         surfaceTintColor: Colors.transparent,
         bottom: TabBar(
+          isScrollable: MediaQuery.sizeOf(context).width < 600,
           dividerColor: Colors.transparent,
           dividerHeight: 0,
           controller: _tabController,
@@ -164,7 +175,7 @@ class _MyHomePageState extends State<MyHomePage> with SingleTickerProviderStateM
           Container(
             padding: const EdgeInsets.all(16.0),
             decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.surfaceContainerHighest,
+              color: DemoColors.surface,
               boxShadow: [
                 BoxShadow(color: Colors.black.withValues(alpha: 0.1), blurRadius: 4, offset: const Offset(0, 2)),
               ],
@@ -194,10 +205,11 @@ class _MyHomePageState extends State<MyHomePage> with SingleTickerProviderStateM
                       ),
                     ),
                     const SizedBox(width: 16),
-                    Expanded(
+                    SizedBox(
+                      width: 160,
                       child: Row(
                         children: [
-                          Text('Animation:'),
+                          const Expanded(child: Text('Animation')),
                           const SizedBox(width: 8),
                           Switch(
                             value: _animation,
@@ -235,10 +247,11 @@ class _MyHomePageState extends State<MyHomePage> with SingleTickerProviderStateM
                       ),
                     ),
                     const SizedBox(width: 16),
-                    Expanded(
+                    SizedBox(
+                      width: 160,
                       child: Row(
                         children: [
-                          Text('Crop:'),
+                          const Expanded(child: Text('Crop')),
                           const SizedBox(width: 8),
                           Switch(
                             value: _crop,
@@ -316,7 +329,7 @@ class _MyHomePageState extends State<MyHomePage> with SingleTickerProviderStateM
               onTap: () => _toggleChart(category, chart.title),
               child: Container(
                 decoration: BoxDecoration(
-                  border: Border.all(color: Colors.grey.shade200),
+                  border: Border.all(color: DemoColors.divider),
                   borderRadius: BorderRadius.circular(3),
                 ),
                 child: Container(

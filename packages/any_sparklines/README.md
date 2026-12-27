@@ -4,7 +4,7 @@
 
 Draw compact line, scatter, bar and pie charts in Flutter. Combine several series on a shared coordinate system, animate changes and customize the way each point is drawn.
 
-![Line, area, pie, bar and scatter charts with custom point markers](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_sparklines/example/web/example.png)
+![Line, area, pie, bar and scatter charts with custom point markers](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_sparklines/screenshots/overview.png)
 
 **Related packages** · [any_treemap](https://pub.dev/packages/any_treemap) · [any_compact_format](https://pub.dev/packages/any_compact_format) · [any_borders](https://pub.dev/packages/any_borders) · [Full collection](https://github.com/andry-brill/any_flutter)
 

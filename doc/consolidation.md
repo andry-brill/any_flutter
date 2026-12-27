@@ -8,7 +8,7 @@ The ongoing development and release rules live in [AGENTS.md](../AGENTS.md).
 - [x] 3. Apply the core lint set and format maintained Dart sources.
 - [x] 4. Move validation to root workflows and exercise consumer compatibility.
 - [x] 5. Standardize package documentation, navigation and changelogs.
-- [ ] 6. Align the demos and capture and inspect the eight package overviews.
+- [x] 6. Align the demos and capture and inspect the eight package overviews.
 - [ ] 7. Generate the catalogue and audit packages, tests, web builds and archives.
 
 ## Baseline

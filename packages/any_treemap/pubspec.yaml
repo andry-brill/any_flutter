@@ -14,8 +14,8 @@ topics:
   - graph
 
 screenshots:
-  - description: any-treemap examples
-    path: example/web/example.png
+  - description: Monthly spending grouped by category in the default Spending demo
+    path: screenshots/overview.png
 
 environment:
   sdk: '>=3.13.0 <4.0.0'

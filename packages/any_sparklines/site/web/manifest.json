@@ -1,23 +1,11 @@
 {
-    "name": "Sparklines Examples",
-    "short_name": "Sparklines Examples",
-    "start_url": ".",
-    "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "Examples demonstrating the sparklines library",
-    "orientation": "portrait-primary",
-    "prefer_related_applications": false,
-    "icons": [
-        {
-            "src": "icons/Icon-192.png",
-            "sizes": "192x192",
-            "type": "image/png"
-        },
-        {
-            "src": "icons/Icon-512.png",
-            "sizes": "512x512",
-            "type": "image/png"
-        }
-    ]
+  "name": "Sparklines playground",
+  "short_name": "Sparklines playground",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#F3F5FA",
+  "theme_color": "#355CDE",
+  "description": "Explore chart types and compare different dimensions, animations and cropping.",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false
 }

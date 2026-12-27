@@ -1,9 +1,8 @@
 import 'package:any_compact_format/any_compact_format.dart';
-import 'package:any_compact_format/locales/en.dart' as en;
-import 'package:any_compact_format/locales/uk.dart' as uk;
 import 'package:any_compact_format/locales/bg.dart' as bg;
 import 'package:any_compact_format/locales/cs.dart' as cs;
 import 'package:any_compact_format/locales/de.dart' as de;
+import 'package:any_compact_format/locales/en.dart' as en;
 import 'package:any_compact_format/locales/es.dart' as es;
 import 'package:any_compact_format/locales/fr.dart' as fr;
 import 'package:any_compact_format/locales/hi.dart' as hi;
@@ -21,9 +20,12 @@ import 'package:any_compact_format/locales/ru.dart' as ru;
 import 'package:any_compact_format/locales/sk.dart' as sk;
 import 'package:any_compact_format/locales/sv.dart' as sv;
 import 'package:any_compact_format/locales/tr.dart' as tr;
+import 'package:any_compact_format/locales/uk.dart' as uk;
 import 'package:any_compact_format/locales/vi.dart' as vi;
 import 'package:any_compact_format/locales/zh.dart' as zh;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'demo_palette.dart';
 
 void main() => runApp(const CompactExampleApp());
 
@@ -34,13 +36,15 @@ class CompactExampleApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) => CompactFormatProvider(
     child: MaterialApp(
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
+        scaffoldBackgroundColor: DemoColors.background,
+        colorScheme: ColorScheme.fromSeed(seedColor: DemoColors.blue, primary: DemoColors.blue),
         fontFamily: 'Noto Sans',
       ),
       title: 'any_compact_format',
       home: Scaffold(
-        appBar: AppBar(title: const Text('any_compact_format')),
+        appBar: AppBar(title: const Text('Compact numbers')),
         body: SafeArea(
           child: SingleChildScrollView(
             key: const ValueKey('page-scroll'),
@@ -153,12 +157,12 @@ class _FeatureShowcase extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const accent = Color(0xFFbde3ff);
-    const background = Color(0xFFfbf9ff);
-    const ink = Color(0xFF252936);
-    const secondary = Color(0xFF596273);
+    const accent = DemoColors.sky;
+    const background = DemoColors.background;
+    const ink = DemoColors.ink;
+    const secondary = DemoColors.secondary;
     const radius = BorderRadius.all(Radius.circular(14));
-    const side = BorderSide(color: accent);
+    const side = BorderSide(color: DemoColors.divider);
     Widget text(String value, {double size = 20, bool bold = false, Color color = ink}) => Text(
       value,
       textAlign: TextAlign.center,
@@ -216,9 +220,9 @@ class _FeatureShowcase extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          text('any_compact_format', size: paired ? 36 : 28, bold: true),
+                          text('Number formats', size: paired ? 36 : 28, bold: true),
                           const SizedBox(height: 8),
-                          text('Tiny decimals. Huge integers. Everyday units.', size: 18, color: secondary),
+                          text('Compare compact labels, notation and units.', size: 18, color: secondary),
                           const SizedBox(height: 28),
                           if (paired)
                             Expanded(
@@ -271,10 +275,13 @@ class _FeatureShowcase extends StatelessWidget {
                                                         fit: true,
                                                       ),
                                                       cell(
-                                                        text(
-                                                          _samples[row * 2 + half].input,
-                                                          size: 18,
-                                                          color: secondary,
+                                                        FittedBox(
+                                                          fit: BoxFit.scaleDown,
+                                                          child: text(
+                                                            _samples[row * 2 + half].input,
+                                                            size: 18,
+                                                            color: secondary,
+                                                          ),
                                                         ),
                                                         rowHeight,
                                                       ),
