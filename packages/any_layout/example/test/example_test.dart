@@ -184,6 +184,39 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('alignment menus move the category chips and runs independently', (tester) async {
+    await tester.pumpWidget(const LayoutExample());
+    await tester.pumpAndSettle();
+    final categories = find.descendant(of: button('categories'), matching: find.byType(layout.Wrap));
+    final box = tester.renderObject<layout.RenderLayoutBox>(categories);
+    Future<void> choose(String label, String value) async {
+      final menu = button(label);
+      await tester.ensureVisible(menu);
+      await tester.pumpAndSettle();
+      await tester.tap(menu);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(value).last);
+      await tester.pumpAndSettle();
+    }
+
+    final initial = box.resolvedRuns.single.bounds;
+    expect(initial.right, box.size.width);
+    expect(initial.y, greaterThan(0));
+    expect(initial.y, (box.size.height - initial.height) / 2);
+    await choose('Chip alignment', 'Start');
+    expect(box.resolvedRuns.single.bounds.x, 0);
+    expect(box.resolvedRuns.single.bounds.y, initial.y);
+    await choose('Run alignment', 'End');
+    expect(box.resolvedRuns.single.bounds.bottom, box.size.height);
+    expect(box.resolvedRuns.single.bounds.x, 0);
+    await tester.ensureVisible(button('toggle-categories'));
+    await tester.tap(button('toggle-categories'));
+    await tester.pumpAndSettle();
+    expect(box.resolvedRuns.length, greaterThan(1));
+    expect(box.resolvedRuns.last.bounds.bottom, box.size.height);
+    expect(box.resolvedRuns.last.bounds.x, 0);
+  });
+
   testWidgets('resize preview keeps nested Flex and Grid attached while paragraph reflows', (tester) async {
     await tester.pumpWidget(const LayoutExample());
     final grid = find.byKey(const ValueKey('grid')), description = find.byKey(const ValueKey('description'));

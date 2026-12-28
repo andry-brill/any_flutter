@@ -99,6 +99,23 @@ Future<void> _checkGapsAndWrapping() async {
       throw StateError('Unexpected live or dry wrap layout at width $width.');
     }
   }
+  await _show(
+    SizedBox(
+      height: 80,
+      child: layout.Wrap(
+        key: wrap,
+        alignment: WrapAlignment.end,
+        runAlignment: WrapAlignment.spaceBetween,
+        spacing: 8,
+        children: const [SizedBox(width: 64, height: 20), SizedBox(width: 48, height: 20)],
+      ),
+    ),
+    100,
+  );
+  final aligned = (wrap.currentContext!.findRenderObject() as layout.RenderLayoutBox).resolvedRuns;
+  if (aligned.length != 2 || aligned.first.bounds.x != 0 || aligned.last.bounds.x != 0 || aligned.last.bounds.y != 60) {
+    throw StateError('Expected two trailing RTL runs at opposite vertical edges.');
+  }
   // The overflow label is remeasured after the first frame. Inspect the
   // committed layout once the final number of hidden items has been reported.
   final visible = Completer<({int visibleCount, bool collapsible})>();

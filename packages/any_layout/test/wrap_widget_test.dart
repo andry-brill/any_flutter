@@ -8,6 +8,187 @@ void main() {
   layout.RenderLayoutBox box(WidgetTester tester) =>
       tester.renderObject<layout.RenderLayoutBox>(find.byType(layout.Wrap));
 
+  for (final direction in TextDirection.values) {
+    testWidgets('all alignment pairs match Flutter Wrap in $direction', (t) async {
+      List<Widget> children(String id) => [
+        tile('$id-a', 20, 20),
+        tile('$id-b', 24, 12),
+        tile('$id-c', 24, 16),
+        tile('$id-d', 60, 18),
+      ];
+      final native = children('native'), actual = children('actual');
+      for (final alignment in WrapAlignment.values) {
+        for (final runs in WrapAlignment.values) {
+          await t.pumpWidget(
+            frame(
+              Stack(
+                fit: StackFit.expand,
+                children: [
+                  Wrap(
+                    alignment: alignment,
+                    runAlignment: runs,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 8,
+                    runSpacing: 4,
+                    children: native,
+                  ),
+                  layout.Wrap(
+                    alignment: alignment,
+                    runAlignment: runs,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    spacing: 8,
+                    runSpacing: 4,
+                    children: actual,
+                  ),
+                ],
+              ),
+              width: 120,
+              height: 78,
+              direction: direction,
+            ),
+          );
+          for (final (i, child) in actual.indexed) {
+            expect(
+              t.getRect(find.byWidget(child)),
+              t.getRect(find.byWidget(native[i])),
+              reason: '$alignment, $runs, child $i',
+            );
+          }
+        }
+      }
+    });
+
+    testWidgets('unequal actions stay at the trailing edge when wrapping and resizing in $direction', (t) async {
+      final actions = layout.Wrap(
+        alignment: WrapAlignment.end,
+        spacing: 8,
+        runSpacing: 4,
+        children: [tile('save', 80, 20), tile('cancel', 60, 20)],
+      );
+      for (final width in [200.0, 148.0, 147.0, 100.0, 200.0]) {
+        await t.pumpWidget(frame(actions, width: width, direction: direction));
+        final first = t.getRect(key('save')), second = t.getRect(key('cancel'));
+        final together = width >= 148;
+        expect(second.top, together ? first.top : first.bottom + 4);
+        if (direction == TextDirection.ltr) {
+          expect(second.right, width);
+          expect(first.right, together ? second.left - 8 : width);
+        } else {
+          expect(second.left, 0);
+          expect(first.left, together ? second.right + 8 : 0);
+        }
+      }
+    });
+  }
+
+  testWidgets('alignment preserves loose and unbounded sizes and handles empty runs', (t) async {
+    final wrap = layout.Wrap(
+      alignment: WrapAlignment.end,
+      runAlignment: WrapAlignment.spaceAround,
+      spacing: 4,
+      children: [tile('a', 40), tile('b', 30)],
+    );
+    for (final child in [wrap, UnconstrainedBox(child: wrap)]) {
+      await t.pumpWidget(frame(child));
+      final render = box(t);
+      expect(render.size, const Size(74, 10));
+      expect(render.getDryLayout(render.constraints), render.size);
+      expect(render.resolvedRuns.single.bounds.x, 0);
+      expect(render.resolvedRuns.single.bounds.y, 0);
+    }
+    await t.pumpWidget(
+      frame(
+        const layout.Wrap(alignment: WrapAlignment.spaceEvenly, runAlignment: WrapAlignment.spaceAround),
+        width: 80,
+        height: 40,
+      ),
+    );
+    expect(box(t).size, const Size(80, 40));
+    expect(box(t).resolvedRuns, isEmpty);
+  });
+
+  testWidgets('extra spacing preserves pair gaps, stretch and intrinsic measurements', (t) async {
+    await t.pumpWidget(
+      frame(
+        layout.Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          runAlignment: WrapAlignment.spaceEvenly,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 4,
+          gapBetween: (a, b) => a == 0 ? 0 : 8,
+          children: [tile('a', 20), tile('b', 20, 20), tile('c', 20)],
+        ),
+        width: 92,
+        height: 60,
+      ),
+    );
+    final render = box(t), runs = render.resolvedRuns;
+    expect(runs.single.children.map((item) => item.bounds.x), [0, 32, 72]);
+    expect(t.getRect(key('c')), const Rect.fromLTWH(72, 20, 20, 20));
+    expect(render.getMinIntrinsicWidth(double.infinity), 20);
+    expect(render.getMaxIntrinsicWidth(double.infinity), 60);
+    expect(render.getDryLayout(const BoxConstraints.tightFor(width: 92)), const Size(92, 20));
+    expect(render.resolvedRuns, same(runs));
+  });
+
+  testWidgets('partial columns align weighted children and spans without changing widths', (t) async {
+    await t.pumpWidget(
+      frame(
+        layout.Wrap.columns(
+          columns: 4,
+          alignment: WrapAlignment.spaceBetween,
+          runAlignment: WrapAlignment.end,
+          spacing: 4,
+          children: [
+            layout.Expanded(flex: 2, child: tile('a', 1, 20)),
+            layout.WrapItem(span: 2, child: tile('b', 1)),
+          ],
+        ),
+        width: 112,
+        height: 60,
+      ),
+    );
+    expect(t.getRect(key('a')), const Rect.fromLTWH(0, 40, 40, 20));
+    expect(t.getRect(key('b')), const Rect.fromLTWH(68, 45, 44, 10));
+    expect(box(t).resolvedRuns.single.children.last.span, 2);
+  });
+
+  testWidgets('the aligned overflow action remains tappable when collapsed and expanded', (t) async {
+    var expanded = false;
+    await t.pumpWidget(
+      frame(
+        StatefulBuilder(
+          builder: (_, update) => layout.Wrap(
+            alignment: WrapAlignment.end,
+            runAlignment: WrapAlignment.center,
+            spacing: 4,
+            runSpacing: 4,
+            maxRuns: 1,
+            expanded: expanded,
+            overflowBuilder: (_, count) => GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () => update(() => expanded = !expanded),
+              child: tile('more', 30, 20),
+            ),
+            children: [for (var i = 0; i < 4; i++) tile('item $i', 36, 20)],
+          ),
+        ),
+        width: 90,
+        height: 104,
+      ),
+    );
+    await t.pumpAndSettle();
+    expect(t.getTopLeft(key('item 0')), const Offset(20, 42));
+    expect(t.getTopLeft(key('more')), const Offset(60, 42));
+    await t.tapAt(const Offset(75, 52));
+    await t.pumpAndSettle();
+    expect(box(t).resolvedRuns.map((run) => run.bounds.y), [18, 42, 66]);
+    expect(t.getTopLeft(key('more')), const Offset(60, 66));
+    await t.tapAt(const Offset(75, 76));
+    await t.pumpAndSettle();
+    expect(box(t).resolvedRuns.single.children.last.isOverflow, isTrue);
+  });
+
   testWidgets('responsive children receive the full loose width and unlimited height on every run', (t) async {
     final widths = <double>[];
     final preferred = ValueNotifier<double>(50);

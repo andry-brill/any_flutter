@@ -83,6 +83,8 @@ class ReorderableWrap extends _ReorderableCollection {
     this.spacing = 0,
     this.runSpacing = 0,
     this.gapBetween,
+    this.alignment = WrapAlignment.start,
+    this.runAlignment = WrapAlignment.start,
     this.crossAxisAlignment = CrossAxisAlignment.start,
     this.textBaseline,
   }) : columns = null;
@@ -103,6 +105,8 @@ class ReorderableWrap extends _ReorderableCollection {
     super.children,
     this.spacing = 0,
     this.runSpacing = 0,
+    this.alignment = WrapAlignment.start,
+    this.runAlignment = WrapAlignment.start,
     this.crossAxisAlignment = CrossAxisAlignment.center,
     this.textBaseline,
   }) : assert(columns > 0),
@@ -112,6 +116,13 @@ class ReorderableWrap extends _ReorderableCollection {
   final int? columns;
   final double spacing, runSpacing;
   final double Function(int previous, int next)? gapBetween;
+
+  /// Distributes extra width within each run as in [layout.Wrap.alignment].
+  final WrapAlignment alignment;
+
+  /// Distributes extra height among runs as in [layout.Wrap.runAlignment].
+  final WrapAlignment runAlignment;
+
   final CrossAxisAlignment crossAxisAlignment;
   final TextBaseline? textBaseline;
 
@@ -122,6 +133,8 @@ class ReorderableWrap extends _ReorderableCollection {
           spacing: spacing,
           runSpacing: runSpacing,
           gapBetween: gapBetween,
+          alignment: alignment,
+          runAlignment: runAlignment,
           crossAxisAlignment: crossAxisAlignment,
           textDirection: textDirection,
           textBaseline: textBaseline,
@@ -133,6 +146,8 @@ class ReorderableWrap extends _ReorderableCollection {
           columns: columns!,
           spacing: spacing,
           runSpacing: runSpacing,
+          alignment: alignment,
+          runAlignment: runAlignment,
           crossAxisAlignment: crossAxisAlignment,
           textDirection: textDirection,
           textBaseline: textBaseline,

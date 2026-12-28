@@ -57,9 +57,9 @@ Drag **Preview width** to compare two shrinkable Flex rows in `PhotoToolbar`. Th
 
 Each `layout.Shrinkable` button fits the label chosen by [any_text](https://pub.dev/packages/any_text). Shorter labels return unused space to the row, so the spacer between the first two buttons can grow again. The second overview shows `CategoryGrid`, where five named areas span three columns and three rows.
 
-The interactive account preview combines a two-column grid with a flex toolbar, wrapping chips and independently weighted rows. Tap the category count to show the remaining chips.
+The interactive account preview combines a two-column grid with a flex toolbar, wrapping chips and independently weighted rows. Use **Chip alignment** to move the categories within each row and **Run alignment** to move the rows vertically. Tap the category count to expand the list, then change **Preview width** to see where the chips wrap.
 
-![Named grid areas, collapsed and expanded category chips, and a change in priority order](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_layout/screenshots/overview_2.png)
+![Named grid areas, end-aligned category chips before and after expansion, and a change in priority order](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_layout/screenshots/overview_2.png)
 
 From the repository root, run the [example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout/example/lib/main.dart) with the following commands.
 
@@ -161,23 +161,40 @@ If the sizes are known, `adaptive: layout.AdaptiveSize(expanded: 120, compact: 4
 
 `layout.Wrap` measures each child with a loose upper bound of the available width and unrestricted height. Children keep the width they choose. This works well for chips, responsive controls and `LayoutBuilder` children. For children that grow and shrink together within each line, use `layout.Row(wrap: layout.Wrapping.wrap)`.
 
+### Align children and runs
+
+Use `alignment` to position children horizontally within each run and `runAlignment` to position the runs vertically. Both default to `WrapAlignment.start` and accept all six Flutter `WrapAlignment` values — `start`, `end`, `center`, `spaceBetween`, `spaceAround` and `spaceEvenly`.
+
+This example keeps the chips at the trailing edge and centers the group of runs vertically. When a chip moves onto a line of its own, it still sits at the right edge in LTR or the left edge in RTL.
+
 ```dart
-layout.Wrap(
-  spacing: 8,
-  runSpacing: 4,
-  children: const [
-    Chip(label: Text('Personal')),
-    Chip(label: Text('EUR')),
-    Chip(label: Text('Active')),
-  ],
+const SizedBox(
+  width: 240,
+  height: 120,
+  child: layout.Wrap(
+    alignment: WrapAlignment.end,
+    runAlignment: WrapAlignment.center,
+    crossAxisAlignment: CrossAxisAlignment.center,
+    spacing: 8,
+    runSpacing: 4,
+    children: [
+      Chip(label: Text('Personal')),
+      Chip(label: Text('EUR')),
+      Chip(label: Text('Active')),
+    ],
+  ),
 )
 ```
 
-`gapBetween(previous, next)` overrides horizontal spacing for adjacent content indices. The gap counts when deciding if a pair fits and disappears at a line break. Horizontal runs follow `Directionality`. Without a finite width all children fit on one line.
+Alignment distributes only the space left after measuring children and applying gaps. With loose constraints the Wrap takes its natural size. Give it a width to align shorter runs across the available space and extra height to see `runAlignment`. Without a finite width all children fit on one line.
+
+`crossAxisAlignment` positions children vertically **within** a run. It takes Flutter's `CrossAxisAlignment`, including `stretch` and `baseline`, and defaults to `start` for natural runs.
+
+`gapBetween(previous, next)` overrides horizontal spacing for adjacent content indices. The gap counts when deciding if a pair fits and disappears at a line break. Horizontal runs follow `Directionality`.
 
 ### Fixed columns
 
-`Wrap.columns` requires a bounded width. Rows divide the available space independently and center their children vertically. Unused columns keep their share. Use `layout.Expanded` to change one column's weight or `layout.WrapItem` to span columns.
+`Wrap.columns` requires a bounded width. Rows divide the available space independently and center their children vertically by default. Unused columns keep their share when sizing children. In a partial row, `alignment` distributes the unused width without resizing the children. Use `layout.Expanded` to change one column's weight or `layout.WrapItem` to span columns.
 
 ```dart
 layout.Wrap.columns(
@@ -197,7 +214,7 @@ The first row divides space into three equal columns. The second uses weights 2,
 
 ### Collapsible runs
 
-Keep `expanded` in your widget's state. The final visible run reserves space for the measured action when content exceeds `maxRuns`.
+Keep `expanded` in your widget's state. The final visible run reserves space for the measured action when content exceeds `maxRuns`. Alignment includes the visible action and ignores hidden children.
 
 ```dart
 layout.Wrap(
@@ -263,6 +280,8 @@ Use `layout.Track.minTrack(a, b)` or `layout.Track.maxTrack(a, b)` to take the s
 ## Reordering
 
 Use `layout.ReorderableWrap` for flowing chips, `layout.ReorderableWrap.columns` for independently weighted rows, or `layout.ReorderableGrid` for shared tracks. Wrap each movable child in a `layout.ReorderableItem` with a unique, stable key. Put a `layout.ReorderableDragStartListener` around the handle or the entire item. Ordinary children stay in their original positions.
+
+Both reorderable Wrap constructors accept the same `alignment` and `runAlignment` settings as `layout.Wrap`. Drag handles and drop targets follow the aligned positions.
 
 This example belongs in a Flutter `State`. Dragging a label past the other labels moves it to the end. The reset button stays in the last column.
 

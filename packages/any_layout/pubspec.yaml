@@ -1,6 +1,6 @@
 name: any_layout
 description: Build responsive Flutter rows, columns, grids and wraps with adaptive sizing, measured overflow and drag reordering.
-version: 1.0.0
+version: 1.1.0
 
 homepage: https://github.com/andry-brill/any_flutter
 repository: https://github.com/andry-brill/any_flutter/tree/main/packages/any_layout
@@ -18,7 +18,7 @@ screenshots:
     path: screenshots/screenshot.png
   - description: A photo toolbar adapts to less space using middle ellipsis, compact labels and icons
     path: screenshots/overview.png
-  - description: Named grid areas, collapsed and expanded category chips, and a change in priority order
+  - description: Named grid areas, end-aligned category chips before and after expansion, and a change in priority order
     path: screenshots/overview_2.png
 
 resolution: workspace
@@ -30,7 +30,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  any_layout_engine: ^1.0.0
+  any_layout_engine: ^1.1.0
 
 dev_dependencies:
   material_ui: ^1.11.1

@@ -12,7 +12,8 @@ import 'package:flutter/rendering.dart'
         MainAxisSize,
         RenderObject,
         TextBaseline,
-        TextDirection;
+        TextDirection,
+        WrapAlignment;
 import 'package:flutter/widgets.dart'
     show
         BuildContext,

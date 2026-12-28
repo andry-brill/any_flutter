@@ -28,6 +28,8 @@ class _Preview extends StatefulWidget {
 
 class _PreviewState extends State<_Preview> {
   double fraction = 1;
+  WrapAlignment alignment = WrapAlignment.end;
+  WrapAlignment runAlignment = WrapAlignment.center;
   static const originalPriorities = ['Rent', 'Savings', 'Travel'];
   final priorities = originalPriorities.toList();
 
@@ -67,6 +69,10 @@ class _PreviewState extends State<_Preview> {
                   LayoutBuilder(
                     builder: (context, constraints) {
                       final width = math.max(unit * 4, constraints.maxWidth * fraction);
+                      final controls = [
+                        _alignmentMenu('Chip alignment', alignment, (value) => setState(() => alignment = value)),
+                        _alignmentMenu('Run alignment', runAlignment, (value) => setState(() => runAlignment = value)),
+                      ];
                       Widget toolbar(bool compacts) {
                         // Keep the fixed actions readable, even on very narrow screens.
                         final scale = MediaQuery.textScalerOf(context).scale(18) / 18;
@@ -89,7 +95,18 @@ class _PreviewState extends State<_Preview> {
                           Text(PhotoToolbar.compactTitle, style: theme.textTheme.labelLarge),
                           toolbar(true),
                           Text('Account overview', style: theme.textTheme.titleMedium),
-                          SizedBox(key: const ValueKey('preview'), width: width, child: const AccountPreview()),
+                          SizedBox(
+                            key: const ValueKey('preview'),
+                            width: width,
+                            child: AccountPreview(alignment: alignment, runAlignment: runAlignment),
+                          ),
+                          if (constraints.maxWidth >= 24 * MediaQuery.textScalerOf(context).scale(unit))
+                            Row(
+                              spacing: unit,
+                              children: [for (final control in controls) Expanded(child: control)],
+                            )
+                          else
+                            ...controls,
                         ],
                       );
                     },
@@ -110,6 +127,31 @@ class _PreviewState extends State<_Preview> {
     );
   }
 }
+
+Widget _alignmentMenu(String label, WrapAlignment value, ValueChanged<WrapAlignment> select) =>
+    DropdownButtonFormField<WrapAlignment>(
+      key: ValueKey(label),
+      initialValue: value,
+      isExpanded: true,
+      decoration: InputDecoration(labelText: label, border: const OutlineInputBorder()),
+      items: [
+        for (final mode in WrapAlignment.values)
+          DropdownMenuItem(
+            value: mode,
+            child: Text(switch (mode) {
+              WrapAlignment.start => 'Start',
+              WrapAlignment.end => 'End',
+              WrapAlignment.center => 'Center',
+              WrapAlignment.spaceBetween => 'Space between',
+              WrapAlignment.spaceAround => 'Space around',
+              WrapAlignment.spaceEvenly => 'Space evenly',
+            }, overflow: TextOverflow.ellipsis),
+          ),
+      ],
+      onChanged: (mode) {
+        if (mode != null) select(mode);
+      },
+    );
 
 ReorderCallback reorder(List<String> items, StateSetter setState) => (from, to) {
   setState(() => items.insert(to > from ? to - 1 : to, items.removeAt(from)));
@@ -275,7 +317,9 @@ class CategoryGrid extends StatelessWidget {
 
 /// The same interactive card can be embedded at any available width.
 class AccountPreview extends StatefulWidget {
-  const AccountPreview({super.key});
+  const AccountPreview({super.key, required this.alignment, required this.runAlignment});
+
+  final WrapAlignment alignment, runAlignment;
 
   @override
   State<AccountPreview> createState() => _AccountPreviewState();
@@ -365,7 +409,19 @@ class _AccountPreviewState extends State<AccountPreview> {
             ),
             layout.GridPlacement(
               columnSpan: 2,
-              child: categoryWrap(expanded, unit, () => setState(() => expanded = !expanded)),
+              child: Container(
+                key: const ValueKey('categories'),
+                decoration: BoxDecoration(color: DemoColors.canvas, borderRadius: BorderRadius.circular(12)),
+                constraints: BoxConstraints(minHeight: unit * (expanded ? 13 : 6)),
+                padding: EdgeInsets.all(unit / 2),
+                child: categoryWrap(
+                  expanded,
+                  unit,
+                  () => setState(() => expanded = !expanded),
+                  alignment: widget.alignment,
+                  runAlignment: widget.runAlignment,
+                ),
+              ),
             ),
           ],
         ),
@@ -393,7 +449,15 @@ Widget priorityGrid(List<String> priorities, double unit, ReorderCallback onReor
       ],
     );
 
-Widget categoryWrap(bool expanded, double unit, VoidCallback toggle) => layout.Wrap(
+Widget categoryWrap(
+  bool expanded,
+  double unit,
+  VoidCallback toggle, {
+  required WrapAlignment alignment,
+  required WrapAlignment runAlignment,
+}) => layout.Wrap(
+  alignment: alignment,
+  runAlignment: runAlignment,
   maxRuns: 1,
   expanded: expanded,
   spacing: unit / 2,

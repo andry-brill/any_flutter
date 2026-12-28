@@ -501,6 +501,39 @@ void main() {
     expect(reader.alphabetic, box.getDryBaseline(box.constraints, TextBaseline.alphabetic));
     expect(reader.ideographic, box.getDryBaseline(box.constraints, TextBaseline.ideographic));
   });
+  testWidgets('changing Wrap alignment moves the live and dry baseline without remeasuring children', (t) async {
+    final counts = Counts();
+    final children = [_Probe(counts, 20), SizedBox(height: 20, child: _Probe(counts, 20))];
+    for (final (alignment, runs, x, top) in [
+      (WrapAlignment.start, WrapAlignment.start, 0, 0),
+      (WrapAlignment.end, WrapAlignment.start, 60, 0),
+      (WrapAlignment.end, WrapAlignment.center, 60, 20),
+    ]) {
+      await t.pumpWidget(
+        frame(
+          _BaselineReader(
+            child: layout.Wrap(
+              alignment: alignment,
+              runAlignment: runs,
+              crossAxisAlignment: CrossAxisAlignment.baseline,
+              textBaseline: TextBaseline.alphabetic,
+              children: children,
+            ),
+          ),
+          width: 100,
+          height: 60,
+        ),
+      );
+      final render = t.renderObject<layout.RenderLayoutBox>(find.byType(layout.Wrap));
+      final reader = t.renderObject<_Reader>(find.byType(_BaselineReader));
+      expect(t.getTopLeft(find.byWidget(children.first)), Offset(x.toDouble(), top + 7.0));
+      expect(reader.alphabetic, top + 14);
+      expect(render.getDryBaseline(render.constraints, TextBaseline.alphabetic), reader.alphabetic);
+      expect(render.getDryLayout(render.constraints), render.size);
+      expect(counts.live, 2);
+    }
+  });
+
   testWidgets('Grid live and dry baselines follow placement and first-row baseline alignment', (t) async {
     final gridKey = GlobalKey();
     const columns = [layout.Track.px(20), layout.Track.px(20)];

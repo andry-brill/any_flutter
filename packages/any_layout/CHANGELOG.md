@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+## 1.1.0
+
+### Wrap alignment
+
+- Added `alignment` and `runAlignment` to `Wrap`, `Wrap.columns`,
+  `ReorderableWrap` and `ReorderableWrap.columns`. Both accept all six
+  Flutter `WrapAlignment` values and default to `WrapAlignment.start`.
+- Each run positions its children independently in LTR and RTL. Runs share
+  extra height after wrapping. Alignment preserves custom gaps, weighted
+  spans, overflow actions and the existing `crossAxisAlignment` defaults.
+- Updated `any_layout_engine` to `^1.1.0`. The account preview now includes
+  controls for chip and run alignment.
+
 ## 1.0.0
 
 ### Flex and adaptive sizing

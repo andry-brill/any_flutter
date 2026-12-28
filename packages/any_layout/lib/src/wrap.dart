@@ -1,5 +1,14 @@
 part of 'layout.dart';
 
+AlignmentMode _wrapAlignment(WrapAlignment value) => switch (value) {
+  WrapAlignment.start => AlignmentMode.start,
+  WrapAlignment.end => AlignmentMode.end,
+  WrapAlignment.center => AlignmentMode.center,
+  WrapAlignment.spaceBetween => AlignmentMode.spaceBetween,
+  WrapAlignment.spaceAround => AlignmentMode.spaceAround,
+  WrapAlignment.spaceEvenly => AlignmentMode.spaceEvenly,
+};
+
 /// Horizontal runs. Each child gets the available width as a loose limit.
 /// Use [Wrap.columns] to divide each row into independently weighted tracks.
 class Wrap extends StatefulWidget {
@@ -9,6 +18,8 @@ class Wrap extends StatefulWidget {
     this.spacing = 0,
     this.runSpacing = 0,
     this.gapBetween,
+    this.alignment = WrapAlignment.start,
+    this.runAlignment = WrapAlignment.start,
     this.crossAxisAlignment = CrossAxisAlignment.start,
     this.textDirection,
     this.textBaseline,
@@ -28,6 +39,8 @@ class Wrap extends StatefulWidget {
     this.children = const [],
     this.spacing = 0,
     this.runSpacing = 0,
+    this.alignment = WrapAlignment.start,
+    this.runAlignment = WrapAlignment.start,
     this.crossAxisAlignment = CrossAxisAlignment.center,
     this.textDirection,
     this.textBaseline,
@@ -43,6 +56,16 @@ class Wrap extends StatefulWidget {
   final List<Widget> children;
   final int? columns;
   final double spacing, runSpacing;
+
+  /// Distributes extra width within each run, following [textDirection].
+  /// In a partial [Wrap.columns] row, child widths keep their allocated shares.
+  final WrapAlignment alignment;
+
+  /// Distributes extra height among the visible runs, from top to bottom.
+  final WrapAlignment runAlignment;
+
+  /// Positions children vertically within a run. Defaults to start for
+  /// natural runs and center for [Wrap.columns].
   final CrossAxisAlignment crossAxisAlignment;
   final TextDirection? textDirection;
   final TextBaseline? textBaseline;
@@ -144,7 +167,9 @@ class _WrapState extends State<Wrap> {
       direction: _direction(context, widget.textDirection),
       gap: widget.spacing,
       runGap: widget.runSpacing,
+      justify: _wrapAlignment(widget.alignment),
       align: _cross(widget.crossAxisAlignment),
+      alignContent: _wrapAlignment(widget.runAlignment),
       maxRuns: widget.maxRuns,
       expanded: widget.expanded,
     );

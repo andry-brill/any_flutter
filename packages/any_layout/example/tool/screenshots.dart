@@ -21,7 +21,7 @@ Map<String, Widget> screenshots(BuildContext context, Widget Function(int, List<
     'overview_2': gallery(1, [
       ('Named grid areas', _grid(icons: false)),
       (
-        'Collapsible wrap',
+        'End-aligned categories',
         Theme(
           data: Theme.of(context)
               .copyWith(colorScheme: DemoColors.scheme, materialTapTargetSize: MaterialTapTargetSize.shrinkWrap),
@@ -30,7 +30,8 @@ Map<String, Widget> screenshots(BuildContext context, Widget Function(int, List<
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: 10,
             children: [
-              for (final expanded in [false, true]) categoryWrap(expanded, unit, () {}),
+              for (final expanded in [false, true])
+                categoryWrap(expanded, unit, () {}, alignment: WrapAlignment.end, runAlignment: WrapAlignment.center),
             ],
           ),
         ),

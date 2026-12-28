@@ -71,6 +71,50 @@ void main() {
   });
 
   for (final direction in TextDirection.values) {
+    testWidgets('aligned natural and fixed runs use the displayed drag and drop bounds in $direction', (tester) async {
+      for (final fixed in [false, true]) {
+        final moves = <(int, int)>[];
+        final children = [_item('a'), _item('b'), _item('c')];
+        void reorder(int from, int to) => moves.add((from, to));
+        Widget proxy(BuildContext context, Widget child, int index) => tile('proxy', 40, 20);
+        final wrap = fixed
+            ? layout.ReorderableWrap.columns(
+                columns: 2,
+                alignment: WrapAlignment.end,
+                runAlignment: WrapAlignment.end,
+                spacing: 10,
+                runSpacing: 8,
+                onReorder: reorder,
+                proxyBuilder: proxy,
+                children: children,
+              )
+            : layout.ReorderableWrap(
+                alignment: WrapAlignment.end,
+                runAlignment: WrapAlignment.end,
+                spacing: 10,
+                runSpacing: 8,
+                onReorder: reorder,
+                proxyBuilder: proxy,
+                children: children,
+              );
+        await tester.pumpWidget(MaterialApp(home: frame(wrap, width: 100, height: 100, direction: direction)));
+        final source = tester.getRect(key('a')), tail = tester.getRect(key('c'));
+        final rtl = direction == TextDirection.rtl;
+        expect(source.top, 52);
+        expect(tail.top, 80);
+        expect(rtl ? tail.left : tail.right, rtl ? 0 : 100);
+        final drag = await tester.startGesture(source.center);
+        await tester.pump();
+        expect(tester.getRect(key('proxy')), source);
+        // Drop just before the midpoint of the aligned last child.
+        await drag.moveTo(tail.center + Offset(rtl ? 4 : -4, 0));
+        await tester.pump();
+        await drag.up();
+        await tester.pumpAndSettle();
+        expect(moves, [(0, 2)]);
+      }
+    });
+
     testWidgets('natural runs move across a fixed slot in $direction and preserve focus', (tester) async {
       final ids = ['a', 'b', 'c'];
       final events = <String>[];
