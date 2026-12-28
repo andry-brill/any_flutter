@@ -34,6 +34,7 @@ class _PreviewState extends State<_Preview> {
   static const originalPriorities = ['Rent', 'Savings', 'Travel'];
   final priorities = originalPriorities.toList();
   bool keepFirst = false;
+  bool growChart = false;
 
   @override
   Widget build(BuildContext context) {
@@ -139,6 +140,14 @@ class _PreviewState extends State<_Preview> {
                     () => setState(() => priorities.setAll(0, originalPriorities)),
                     keepFirst: keepFirst,
                   ),
+                  SwitchListTile(
+                    key: const ValueKey('grow-chart'),
+                    contentPadding: EdgeInsets.zero,
+                    title: const Text('Allow chart to grow'),
+                    value: growChart,
+                    onChanged: (value) => setState(() => growChart = value),
+                  ),
+                  _spendingChart(growChart ? layout.RemainingMin.grow : layout.RemainingMin.fixed, theme.textTheme),
                 ],
               ),
             ),
@@ -147,6 +156,60 @@ class _PreviewState extends State<_Preview> {
       ),
     );
   }
+}
+
+// The surrounding scroll view leaves height unbounded. The title can wrap
+// without the chart having to know its height or the space between them.
+Widget _spendingChart(layout.RemainingMin mode, TextTheme text) {
+  const daily = [('Mon', 42), ('Tue', 68), ('Wed', 35), ('Thu', 76), ('Fri', 55), ('Sat', 92), ('Sun', 48)];
+  return ConstrainedBox(
+    constraints: const BoxConstraints(minHeight: 200),
+    child: layout.Column(
+      key: const ValueKey('spending'),
+      spacing: 10,
+      children: [
+        Text('Daily spending this week', style: text.titleMedium),
+        layout.FlexItem(
+          remainingMin: mode,
+          child: LayoutBuilder(
+            builder: (_, bounds) => SizedBox(
+              key: const ValueKey('spending-chart'),
+              height: 260,
+              child: Column(
+                spacing: 8,
+                children: [
+                  Expanded(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      spacing: 8,
+                      children: [
+                        for (final (day, euros) in daily)
+                          Expanded(
+                            child: Tooltip(
+                              message: '$day · €$euros',
+                              child: FractionallySizedBox(
+                                heightFactor: euros / 100,
+                                child: const DecoratedBox(
+                                  decoration: BoxDecoration(
+                                    color: DemoColors.blue,
+                                    borderRadius: BorderRadius.vertical(top: Radius.circular(6)),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  Text('Minimum chart height ${bounds.minHeight.round()} px', style: text.bodySmall),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 Widget _alignmentMenu(String label, WrapAlignment? value, ValueChanged<WrapAlignment> select, {VoidCallback? reset}) =>

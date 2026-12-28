@@ -69,4 +69,19 @@ void _checkGeometry() {
   final compact = computeLayout(tree, toolbar, LayoutInput.tight(width: 100, height: 12));
   assert(compact[action].rect.width == 24);
   assert(compact[label].rect.width == 76); // The action accepted 24 of its 40 px offer.
+
+  final headline = tree.leaf(measure: (_) => const Measurement(120, 40));
+  final chart = tree.leaf(
+    style: const NodeStyle(flex: FlexChild(remainingMin: RemainingMin.grow)),
+    measure: (input) => Measurement(120, input.y.constrain(260)),
+  );
+  final column = tree.flex(
+    layout: const FlexStyle(axis: LayoutAxis.vertical, gap: 10),
+    children: [headline, chart],
+  );
+  final scrolling = computeLayout(tree, column, const LayoutInput(y: AxisOffer(min: 200)));
+  assert(scrolling[chart].offer.y.min == 150 && scrolling[chart].offer.y.max.isInfinite);
+  assert(scrolling[column].rect.height == 310);
+  final bounded = computeLayout(tree, column, const LayoutInput(y: AxisOffer(min: 200, max: 280)));
+  assert(bounded[chart].rect.height == 230);
 }

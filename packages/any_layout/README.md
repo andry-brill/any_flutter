@@ -61,6 +61,8 @@ The interactive account preview combines a two-column grid with a flex toolbar, 
 
 Drag the priority chips to change their order. Turn on **Keep first priority in place** to lock the first chip and try moving another chip ahead of it. You can still swap the other two.
 
+Toggle **Allow chart to grow** below the priorities. The weekly spending chart displays the minimum height it receives after the heading and gap. With growth enabled it can take its full 260 px inside the scroll view.
+
 ![Named grid areas, end-aligned category chips before and after expansion, and a change in priority order](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_layout/screenshots/overview_2.png)
 
 From the repository root, run the [example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout/example/lib/main.dart) with the following commands.
@@ -85,11 +87,39 @@ The main axis is horizontal in a row and vertical in a column. Use `layout.Flex(
 | `layout.Flexible` | Can use up to its share. The default `FlexFit.loose` lets a small child leave part of its share unused. On an indefinite main axis the zero percent basis falls back to the child's natural size. A zero flex factor keeps its natural size within its bounds. |
 | `layout.Spacer` | Reserves a share as empty space. Use `spacing` for a fixed gap. |
 | `layout.Shrinkable` | Starts at its preferred size. If a loose child chooses a smaller size, siblings can use the space it gives back during the same layout. |
+| `layout.FlexItem(remainingMin: …)` | Receives the minimum space left after siblings and gaps. Choose `RemainingMin.fixed` to take exactly that much or `RemainingMin.grow` to allow more. |
 | `layout.FlexItem` | Sets the starting size (`basis`), growth and shrink factors, bounds and individual alignment. Use `shrink: 0` for a child that should keep its starting size during a shortage. |
 
 A direct child uses `basis: layout.Dimension.auto()`, `grow: 0` and `shrink: 1`. To choose a starting size, give `layout.FlexItem` a basis such as `layout.Dimension.px(120)`. In a row of known width, `layout.Dimension.percent(0.5)` starts the child at half that width.
 
 With numeric shrink, each child's share of a shortage depends on its factor multiplied by its starting size. Two items with `shrink: 1` starting at 100 and 50 px give up 20 and 10 px of a 30 px shortage if their minimums allow it.
+
+### Fill a remaining minimum
+
+In a vertical scroll view the maximum height is unbounded. Give the column a minimum height and let its heading take its natural height. The chart receives the remaining range directly, so a `LayoutBuilder` inside it can use `constraints.minHeight` on its first build.
+
+```dart
+Widget summary(Widget headline, Widget chart) => SingleChildScrollView(
+  child: ConstrainedBox(
+    constraints: const BoxConstraints(minHeight: 200),
+    child: layout.Column(
+      spacing: 10,
+      children: [
+        headline,
+        layout.FlexItem(remainingMin: layout.RemainingMin.grow, child: chart),
+      ],
+    ),
+  ),
+);
+```
+
+With a 40 px heading and a 10 px gap, the chart's minimum is 150 px. A 100 px chart takes 150 px and the column takes 200 px. A 260 px chart takes 260 px and the column takes 310 px. For a column constrained to 200–280 px the chart gets 150–230 px. Switch to `layout.RemainingMin.fixed` for exactly 150 px in either case. A heading and gap that already reach the minimum leave a floor of zero.
+
+Rows use the same rules for width. `MainAxisSize.max` fills a finite maximum while preserving the incoming minimum for this calculation. `MainAxisSize.min` sizes the container to the space actually used, within its constraints. Any spare space follows the usual alignment.
+
+Ordinary siblings grow or shrink first. An `Expanded` or `Spacer` can use the entire surplus, leaving a remaining minimum of zero. Use `minMain` on the participating item to reserve space before that split. A loose `Flexible` counts only the size it takes. A `Shrinkable` can also give space back to other ordinary siblings before the remaining range is calculated.
+
+On a participating item, `remainingMin` replaces `basis`, `grow`, `shrink` and `fit`. Size bounds and alignment still apply. Multiple participants share each line's minimum by `weight` (equal by default). Fixed items keep that share and growing items split the remaining finite maximum by weight. With an unbounded maximum each can grow to its own limit. Wrapping uses each participant's explicit minimum to choose its line.
 
 ### Bound a child's size
 
@@ -356,7 +386,7 @@ If you update the list yourself, remove the item at `move.oldIndex` and insert i
 Grid exposes `RenderLayoutBox.resolvedPlacements` in source order after layout. Each `GridItemPlacement` includes the zero-based child index, one-based logical row and column, spans, the allocated `cellBounds` and the aligned child's `bounds`. Both rectangles use physical coordinates relative to the Grid, including in RTL. Wrap exposes `resolvedRuns`. These immutable snapshots change on live layout. Dry and intrinsic measurements leave them intact.
 
 - **Gaps.** Use finite, nonnegative values for `spacing`, `runSpacing`, `gapBetween`, `columnGap` and `rowGap`. Negative values trigger a debug assertion and count as zero in release builds. A negative `gapBetween` result therefore removes spacing for just that pair in release. NaN and infinities are rejected in every build.
-- **Parent constraints.** Grid fills a bounded width and takes its natural height by default, within the parent's constraints. Use `expandWidth` and `expandHeight` to change the fit. In a scroll view, a flex container needs a finite extent on its main axis for `layout.Expanded` or `layout.Spacer` to have surplus space to divide.
+- **Parent constraints.** Grid fills a bounded width and takes its natural height by default, within the parent's constraints. Use `expandWidth` and `expandHeight` to change the fit. On an unbounded main axis, `layout.Expanded` and `layout.Spacer` can divide surplus space when a minimum extent exceeds the children's natural sizes and gaps.
 - **Intrinsic size and baselines.** Flutter can ask for a size or text baseline before live layout. These dry measurements preserve the displayed layout. A `LayoutBuilder` can require live layout to answer. For a declared adaptive control, `expandedCross` and `compactCross` supply its cross-axis sizes when that axis is loose. Supply `dryBaseline` if the caller also needs its baseline. An unsupported dry query produces a debug diagnostic and falls back to the smallest permitted size or a null baseline.
 - **Inspect geometry.** After layout, use a `GlobalKey` on the container and read its `layout.RenderLayoutBox` with `findRenderObject()`. `resolvedColumns` and `resolvedRows` expose grid track sizes. `overflowBounds` gives the local bounds including overflow. Later grid children paint on top and receive hits first where cells overlap. Set `clipBehavior: Clip.hardEdge` to clip painting to the container.
 - **Scrolling and positioning.** Flex, Grid and Wrap lay out in-flow boxes in horizontal writing modes, including RTL. Use Flutter scroll views or slivers for scrolling and lazy lists, and `Stack` for independently positioned children.

@@ -23,7 +23,16 @@ enum _Shape {
   final Map<int, double?> referenceMs;
 }
 
-const _samples = 5;
+class _Sampling {
+  const _Sampling(this.warmups, this.samples);
+  final int warmups, samples;
+  int get total => warmups + samples;
+}
+
+const _single = _Sampling(1, 5);
+const _batched = _Sampling(3, 15);
+const _batchSize = 2500;
+
 // Keep the original tree first. Other seeds exercise different placements of
 // fixed and percentage dimensions, including near the root of a deep tree.
 const _seeds = [12345, 0, 1, 2, 5];
@@ -120,7 +129,7 @@ void _measure(SendPort port, _Shape shape, int target, int seed) {
   final (:tree, :root, :input) = _build(shape, target, seed);
   final size = _dimensions(tree, root);
   port.send(size);
-  for (var i = 0; i <= _samples; i++) {
+  for (var i = 0; i < _single.total; i++) {
     port.send((0, _timeSolve(tree, root, input, size.nodes)));
   }
 }
@@ -193,7 +202,7 @@ void _measureToolbars(SendPort port, int rows) {
     for (final width in _toolbarWidths)
       LayoutInput.tight(width: width.toDouble(), height: rows * _ToolbarTree.rowHeight),
   ];
-  for (var sample = 0; sample <= _samples; sample++) {
+  for (var sample = 0; sample < _single.total; sample++) {
     // Alternate which policy goes first. Both see the expanded and compact offers.
     final order = sample.isEven ? const [1.0, FlexShrink.auto] : const [FlexShrink.auto, 1.0];
     for (final shrink in order) {
@@ -213,20 +222,129 @@ void _measureToolbars(SendPort port, int rows) {
   }
 }
 
+enum _RemainingLayout {
+  column('Scrolling column', LayoutInput(x: AxisOffer.tight(40), y: AxisOffer(min: 200))),
+  row('Mixed row', LayoutInput(x: AxisOffer(min: 200, max: 220), y: AxisOffer.tight(40)));
+
+  const _RemainingLayout(this.label, this.input);
+  final String label;
+  final LayoutInput input;
+}
+
+class _RemainingTree extends LayoutTree {
+  _RemainingTree(this.layout, this.mode) {
+    final style = NodeStyle(
+      minWidth: row ? const Dimension.px(20) : auto,
+      flex: FlexChild(remainingMin: mode),
+    );
+    body = _item(row ? 50 : 260, style);
+    if (!row) {
+      root = flex(
+        layout: const FlexStyle(axis: LayoutAxis.vertical, gap: 10),
+        children: [_item(40), body],
+      );
+      return;
+    }
+
+    // Equivalent to Expanded, Spacer, Flexible and Shrinkable, with a
+    // 10-unit gap between content endpoints across the spacer.
+    const basis = Dimension.percent(0);
+    Object sibling(double width, FlexChild flex, {Dimension max = auto}) =>
+        _item(width, NodeStyle(minWidth: zero, maxWidth: max, flex: flex));
+    root = flex(
+      layout: const FlexStyle(expandMain: true),
+      children: [
+        body,
+        sibling(10, const FlexChild(basis: basis, grow: 1, gapBefore: 10), max: const Dimension.px(30)),
+        sibling(0, const FlexChild(basis: zero, grow: 1, isSpacer: true, gapBefore: 0)),
+        sibling(10, const FlexChild(basis: basis, grow: 1, looseAllocation: true, gapBefore: 10)),
+        sibling(40, const FlexChild(shrink: FlexShrink.auto, gapBefore: 10)),
+      ],
+    );
+  }
+
+  final _RemainingLayout layout;
+  final RemainingMin mode;
+  late final Object root, body;
+  final _calls = <int>[];
+  bool get row => layout == _RemainingLayout.row;
+
+  Object _item(double extent, [NodeStyle style = const NodeStyle()]) {
+    final index = _calls.length;
+    _calls.add(0);
+    final width = row ? extent : 40.0, height = row ? 40.0 : extent;
+    return leaf(
+      style: style,
+      measure: (input) {
+        _calls[index]++;
+        return Measurement(input.x.constrain(width), input.y.constrain(height));
+      },
+    );
+  }
+
+  // These individual solves are too short to time in whole microseconds.
+  int timeBatch() {
+    _calls.fillRange(0, _calls.length, 0);
+    late LayoutResult result;
+    final watch = Stopwatch()..start();
+    for (var i = 0; i < _batchSize; i++) {
+      result = computeLayout(this, root, layout.input, round: true);
+    }
+    watch.stop();
+
+    final item = result[body], container = result[root].rect;
+    final offer = row ? item.offer.x : item.offer.y;
+    // Main-axis minimum, maximum, child extent and container extent.
+    final (double, double, double, double) expected = switch ((layout, mode)) {
+      (_RemainingLayout.column, RemainingMin.fixed) => (150, 150, 150, 200),
+      (_RemainingLayout.column, RemainingMin.grow) => (150, double.infinity, 260, 310),
+      (_RemainingLayout.row, RemainingMin.fixed) => (40, 40, 40, 220),
+      (_RemainingLayout.row, RemainingMin.grow) => (40, 60, 50, 220),
+    };
+    final actual = row
+        ? (offer.min, offer.max, item.rect.width, container.width)
+        : (offer.min, offer.max, item.rect.height, container.height);
+    if (result.nodes.length != _calls.length + 1 || _calls.any((n) => n != _batchSize) || actual != expected) {
+      throw StateError(
+        '${layout.label} ${mode.name} expected $expected, got $actual '
+        'with $_calls measurements for $_batchSize solves.',
+      );
+    }
+    return watch.elapsedMicroseconds;
+  }
+}
+
+void _measureRemaining(SendPort port, _RemainingLayout layout) {
+  final trees = [for (final mode in RemainingMin.values) _RemainingTree(layout, mode)];
+  port.send(_dimensions(trees.first, trees.first.root));
+  for (var sample = 0; sample < _batched.total; sample++) {
+    for (final tree in sample.isEven ? trees : trees.reversed) {
+      port.send((tree.mode.index, tree.timeBatch()));
+    }
+  }
+}
+
 String _count(int n) => n.toString().replaceAllMapped(RegExp(r'\d(?=(?:\d{3})+$)'), (m) => '${m[0]},');
 
 class _Samples {
+  _Samples(this.sampling);
+  final _Sampling sampling;
   final micros = <int>[];
 
-  double? get medianMs {
-    if (micros.length != _samples + 1) return null;
-    final measured = micros.skip(1).toList()..sort();
-    return measured[_samples ~/ 2] / 1000;
+  double? _median(int divisor) {
+    if (micros.length != sampling.total) return null;
+    final measured = micros.skip(sampling.warmups).toList()..sort();
+    return measured[sampling.samples ~/ 2] / divisor;
   }
 
-  String display(Duration limit) =>
-      medianMs?.toStringAsFixed(3) ??
-      'timeout (${limit.inSeconds}s, ${micros.isEmpty ? 'warm-up' : 'sample ${micros.length}'})';
+  double? get medianMs => _median(1000);
+
+  String display(Duration limit, {int? batchSize}) {
+    final time = batchSize == null ? medianMs : _median(batchSize);
+    if (time != null) return time.toStringAsFixed(3);
+    final next = micros.length - sampling.warmups + 1;
+    return 'timeout (${limit.inSeconds}s, ${next <= 0 ? 'warm-up' : 'sample $next'})';
+  }
 }
 
 Future<({int nodes, int depth, List<_Samples> samples})> _collect(
@@ -234,10 +352,11 @@ Future<({int nodes, int depth, List<_Samples> samples})> _collect(
   void Function(SendPort) run,
   Duration limit, {
   int seriesCount = 1,
+  _Sampling sampling = _single,
 }) async {
   final events = ReceivePort(), exited = ReceivePort();
   final worker = await Isolate.spawn(run, events.sendPort, onError: events.sendPort, onExit: exited.sendPort);
-  final samples = List.generate(seriesCount, (_) => _Samples());
+  final samples = List.generate(seriesCount, (_) => _Samples(sampling));
   var nodes = 0, depth = 0, received = 0;
   try {
     // Timing out the receiver alone would leave a synchronous solve running in the background.
@@ -247,7 +366,7 @@ Future<({int nodes, int depth, List<_Samples> samples})> _collect(
         depth = levels;
       } else if (event case (int series, int micros)) {
         samples[series].micros.add(micros);
-        if (++received == seriesCount * (_samples + 1)) break;
+        if (++received == seriesCount * sampling.total) break;
       } else {
         throw StateError('Benchmark worker failed: $event');
       }
@@ -295,20 +414,8 @@ Future<void> _reportToolbars(int rows, Duration limit) async {
   }
 }
 
-Future<void> main(List<String> args) async {
-  const usage = 'Usage: benchmark_solve [seconds-per-solve] (default 30)';
-  if (args.length == 1 && args.first == '--help') {
-    stdout.writeln(usage);
-    return;
-  }
-  final seconds = args.isEmpty ? 30 : int.tryParse(args.first);
-  if (args.length > 1 || seconds == null || seconds < 1) {
-    stderr.writeln(usage);
-    exitCode = 64;
-    return;
-  }
-  final limit = Duration(seconds: seconds);
-  stderr.writeln('Dart ${Platform.version}. One warm-up, $_samples measured layouts, ${limit.inSeconds}s per solve.');
+Future<void> _reportLargeTrees(Duration limit) async {
+  stderr.writeln('One warm-up, ${_single.samples} measured layouts, ${limit.inSeconds}s per solve.');
   stdout.writeln('| Workload | Target | Actual nodes | Depth | Dart median (ms) | Taffy (ms) | Dart / Taffy |');
   stdout.writeln('| --- | ---: | ---: | ---: | ---: | ---: | ---: |');
   for (final seed in _seeds) {
@@ -332,4 +439,47 @@ Future<void> main(List<String> args) async {
   for (final rows in [333, 3333, 33333]) {
     await _reportToolbars(rows, limit);
   }
+}
+
+Future<void> _reportRemaining(Duration limit) async {
+  stderr.writeln(
+    '${_batched.warmups} warm-up and ${_batched.samples} measured batches of $_batchSize solves per mode, '
+    '${limit.inSeconds}s per batch.',
+  );
+  stdout.writeln('| `remainingMin` layout | Nodes | `fixed` (µs/solve) | `grow` (µs/solve) |');
+  stdout.writeln('| --- | ---: | ---: | ---: |');
+  for (final layout in _RemainingLayout.values) {
+    final result = await _collect(
+      layout.label,
+      (port) => _measureRemaining(port, layout),
+      limit,
+      seriesCount: RemainingMin.values.length,
+      sampling: _batched,
+    );
+    String time(RemainingMin mode) => result.samples[mode.index].display(limit, batchSize: _batchSize);
+    stdout.writeln('| ${layout.label} | ${result.nodes} | ${time(RemainingMin.fixed)} | ${time(RemainingMin.grow)} |');
+  }
+}
+
+Future<void> main(List<String> args) async {
+  const usage = 'Usage: benchmark_solve [--remaining-min] [timeout-seconds] (default 30)';
+  if (args.length == 1 && args.first == '--help') {
+    stdout.writeln(usage);
+    return;
+  }
+  final remainingOnly = args.firstOrNull == '--remaining-min';
+  final options = remainingOnly ? args.skip(1) : args;
+  final seconds = options.isEmpty ? 30 : int.tryParse(options.first);
+  if (options.length > 1 || seconds == null || seconds < 1) {
+    stderr.writeln(usage);
+    exitCode = 64;
+    return;
+  }
+  final limit = Duration(seconds: seconds);
+  stderr.writeln('Dart ${Platform.version}.');
+  if (!remainingOnly) {
+    await _reportLargeTrees(limit);
+    stdout.writeln();
+  }
+  await _reportRemaining(limit);
 }

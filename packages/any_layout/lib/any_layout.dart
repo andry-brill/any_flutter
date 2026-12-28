@@ -7,6 +7,7 @@ export 'package:any_layout_engine/any_layout_engine.dart'
         Dimension,
         AdaptiveSize,
         FlexShrink,
+        RemainingMin,
         AlignmentMode,
         GridFlow,
         Wrapping,

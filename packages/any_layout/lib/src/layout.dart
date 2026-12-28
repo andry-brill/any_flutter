@@ -79,6 +79,7 @@ class Flex extends StatelessWidget {
   Widget build(BuildContext context) {
     final style = FlexStyle(
       axis: direction == Axis.horizontal ? LayoutAxis.horizontal : LayoutAxis.vertical,
+      expandMain: mainAxisSize == MainAxisSize.max,
       direction: _direction(context, textDirection),
       reverse: reverse,
       wrap: wrap,
@@ -90,8 +91,8 @@ class Flex extends StatelessWidget {
     );
     return _Layout(
       style: style,
-      expandWidth: mainAxisSize == MainAxisSize.max && direction == Axis.horizontal,
-      expandHeight: mainAxisSize == MainAxisSize.max && direction == Axis.vertical,
+      expandWidth: false,
+      expandHeight: false,
       baseline: textBaseline,
       clip: clipBehavior,
       gapBetween: gapBetween,
@@ -237,6 +238,7 @@ class FlexItem extends _Metadata {
     this.basis = const Dimension.auto(),
     this.grow = 0,
     this.shrink = 1,
+    this.remainingMin,
     this.weight = 1,
     FlexFit? fit,
     this.minMain,
@@ -267,6 +269,12 @@ class FlexItem extends _Metadata {
   final Dimension basis;
   final double grow, shrink, weight;
 
+  /// Allocate the minimum left after siblings and gaps on this Flex line.
+  /// [RemainingMin.fixed] takes that share exactly. [RemainingMin.grow] can
+  /// use more, up to the remaining maximum. Peers share space by [weight].
+  /// This replaces [basis], [grow], [shrink] and [fit], keeping size bounds.
+  final RemainingMin? remainingMin;
+
   /// Width bounds in a row and height bounds in a column.
   final double? minMain, maxMain;
 
@@ -292,6 +300,7 @@ class FlexItem extends _Metadata {
     basis: basis,
     grow: grow,
     shrink: shrink,
+    remainingMin: remainingMin,
     weight: weight,
     fit: fit,
     minMain: minMain,
@@ -329,6 +338,7 @@ class FlexItem extends _Metadata {
         basis: basis,
         grow: grow,
         shrink: shrink,
+        remainingMin: remainingMin,
         weight: weight,
         looseAllocation: fit == FlexFit.loose,
         adaptive: adaptive,
@@ -343,6 +353,7 @@ class FlexItem extends _Metadata {
     basis,
     grow,
     shrink,
+    remainingMin,
     weight,
     fit,
     minMain,

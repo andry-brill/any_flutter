@@ -21,7 +21,7 @@ class _Item {
   final bool autoStart, autoEnd, autoCrossStart, autoCrossEnd;
   double get margins => marginMainStart + marginMainEnd;
   double basis = 0, minimum = 0, maximum = double.infinity, target = 0, gap = 0, innerInset = 0;
-  bool frozen = false;
+  bool needsBasis = false, frozen = false;
   double? specified;
   double? measuredCross;
   _Frame? frame;
@@ -30,7 +30,42 @@ class _Item {
 
 class _Line {
   final items = <_Item>[];
-  double cross = 0, ascent = 0;
+  List<_Item>? remaining;
+  bool grows = false;
+  double cross = 0, ascent = 0, occupied = 0;
+}
+
+// Each peer takes clamp(level * weight, minimum, cap). Redistribute any
+// excess or shortfall among the peers that have room to adjust.
+void _shareByWeight(List<_Item> peers, double budget, double Function(_Item) cap) {
+  if (peers.length == 1 || budget.isInfinite) {
+    for (final i in peers) {
+      i.target = budget.clamp(i.minimum, cap(i));
+    }
+    return;
+  }
+  final remaining = peers.toList();
+  while (remaining.isNotEmpty) {
+    // Normalize again after each freeze so that even very different finite
+    // weights can claim the budget left by a peer at its upper bound.
+    final largest = remaining.fold(0.0, (w, i) => math.max(w, i.flex.weight));
+    final total = _sum(remaining.map((i) => i.flex.weight / largest));
+    var allocated = 0.0;
+    for (final i in remaining) {
+      final share = budget * ((i.flex.weight / largest) / total);
+      i.target = share.clamp(i.minimum, cap(i));
+      allocated += i.target;
+    }
+    if ((allocated - budget).abs() <= 1e-9) return;
+    final freezeMinima = allocated > budget;
+    final previousCount = remaining.length;
+    remaining.removeWhere((i) {
+      if (i.target != (freezeMinima ? i.minimum : cap(i))) return false;
+      budget -= i.target;
+      return true;
+    });
+    if (remaining.length == previousCount) return; // Only rounding error remains.
+  }
 }
 
 class _FlexPass {
@@ -39,6 +74,7 @@ class _FlexPass {
   final FlexStyle style;
   final LayoutInput input;
   List<_Item>? _pending;
+  bool hasRemaining = false;
   bool get row => style.axis == LayoutAxis.horizontal;
   AxisOffer get main => row ? input.x : input.y;
   AxisOffer get cross => row ? input.y : input.x;
@@ -120,7 +156,11 @@ class _FlexPass {
 
   double basis(_Item i, {double limit = double.infinity}) {
     final natural = main.max.isInfinite && !i.autoShrink && i.flex.grow == 0;
-    final shrinkWrapped = main.min == 0 && style.wrap == Wrapping.none && (i.autoShrink || main.max.isInfinite);
+    // A positive minimum doesn't necessarily cause growth. Keep an unbounded
+    // natural layout until the line tells us whether its target changed.
+    final shrinkWrapped =
+        style.wrap == Wrapping.none &&
+        (main.max.isInfinite ? main.min == 0 || hasRemaining : main.min == 0 && i.autoShrink);
     final loose = i.autoShrink && i.flex.looseAllocation;
     final reusable = natural || loose || shrinkWrapped;
     final container = solver.host.containerStyle(i.id);
@@ -162,8 +202,9 @@ class _FlexPass {
     return available.clamp(min, math.max(min, max));
   }
 
-  double? fixedCross(_Item i) => style.wrap == Wrapping.none && cross.exact != null && stretch(i)
-      ? stretched(i, cross.exact! - i.marginCrossStart - i.marginCrossEnd)
+  double? fixedCross(_Item i, {bool lineFull = false}) =>
+      style.wrap == Wrapping.none && (cross.exact != null || lineFull) && stretch(i)
+      ? stretched(i, cross.max - i.marginCrossStart - i.marginCrossEnd)
       : null;
 
   _Item item(Object id) {
@@ -210,12 +251,22 @@ class _FlexPass {
 
     i.minimum = resolve(row ? ns.minWidth : ns.minHeight) ?? i.innerInset;
     i.maximum = math.max(i.minimum, resolve(row ? ns.maxWidth : ns.maxHeight) ?? double.infinity);
+    // Reserve only explicit bounds when choosing lines. The first measurement
+    // must see the space left by the other items, even for a live-only child.
+    if (flex.remainingMin != null) {
+      hasRemaining = true;
+      i.basis = i.minimum;
+      return i;
+    }
     i.specified = resolve(row ? ns.width : ns.height);
     final declared = resolve(flex.basis) ?? i.specified ?? (i.autoShrink ? adaptive?.expanded : null);
-    if (declared == null && i.autoShrink && main.max.isFinite) {
+    if (declared != null) {
+      i.basis = declared;
+    } else if (i.autoShrink && main.max.isFinite) {
       (_pending ??= []).add(i);
     } else {
-      i.basis = declared ?? basis(i);
+      // Collect the whole line's sizing policies before measuring any sibling.
+      i.needsBasis = true;
     }
     return i;
   }
@@ -226,6 +277,7 @@ class _FlexPass {
     var natural = 0.0, available = main.max, seenContent = false;
     for (var index = 0; index < items.length; index++) {
       final i = items[index];
+      if (i.needsBasis) i.basis = basis(i);
       if (i.flex.gapBefore == null) {
         i.gap = index == 0 ? 0 : gap;
       } else if (!seenContent || i.flex.isSpacer) {
@@ -236,7 +288,9 @@ class _FlexPass {
         available -= i.margins + i.gap;
         // A numeric sibling that can still shrink must compete in the
         // allocation. Reserve its basis only when it cannot shrink.
-        if (!i.autoShrink && !i.flex.isSpacer) {
+        if (i.flex.remainingMin != null) {
+          available -= i.minimum;
+        } else if (!i.autoShrink && !i.flex.isSpacer) {
           if (i.flex.shrink != 0 && i.hypothetical > i.minimum) autoMinimum(i, true);
           if (i.flex.shrink == 0 || i.hypothetical == i.minimum) available -= i.hypothetical;
         }
@@ -257,6 +311,7 @@ class _FlexPass {
   }
 
   void autoMinimum(_Item i, bool shortage) {
+    if (i.flex.remainingMin != null) return;
     final box = i.style;
     if ((row ? box.minWidth : box.minHeight).resolve(main.exact) != null) return;
     if (i.flex.basis.resolve(main.exact) == null && !shortage) return;
@@ -268,12 +323,65 @@ class _FlexPass {
       if (input.query == QueryKind.dry) rethrow;
     }
   }
+
+  void allocateRemaining(_Line line, List<_Item> siblings, double minimum, double edges) {
+    final peers = line.remaining!;
+    var occupied = edges, lineFull = cross.exact != null;
+    for (final i in siblings) {
+      occupied += allocated(i);
+      // On a single line a sibling can establish the final stretch size
+      // even when the parent only supplied an upper bound.
+      if (!lineFull && cross.max.isFinite && style.wrap == Wrapping.none) {
+        lineFull = (i.measuredCross ?? breadth(i.frame!)) + i.marginCrossStart + i.marginCrossEnd >= cross.max;
+      }
+    }
+    final low = _nonneg(minimum - occupied), high = _nonneg(main.max - occupied);
+    _shareByWeight(peers, low, (i) => i.maximum);
+    for (final i in peers) {
+      i.minimum = i.target;
+      if (i.flex.remainingMin == RemainingMin.fixed) i.maximum = i.target;
+    }
+    if (line.grows && high > low) _shareByWeight(peers, high, (i) => i.maximum);
+    for (final i in peers) {
+      i.frame = child(
+        i,
+        minimum: i.minimum,
+        limit: i.target,
+        crossTight: fixedCross(i, lineFull: lineFull),
+      );
+    }
+  }
+
+  // Finish stretch before sizing and justification. Only a growing remaining
+  // item may change its main size in response to the final cross constraint.
+  void finishLine(_Line line) {
+    var occupied = 0.0;
+    for (final i in line.items) {
+      var f = i.frame;
+      if (f == null || stretch(i)) {
+        final size = stretched(i, _nonneg(line.cross - i.marginCrossStart - i.marginCrossEnd));
+        if (f == null || breadth(f) != size) {
+          final grow = i.flex.remainingMin == RemainingMin.grow;
+          f = i.frame = child(
+            i,
+            minimum: i.minimum,
+            limit: grow ? i.target : allocated(i),
+            tight: !grow,
+            // An unchanged cross size stays indefinite for percentage children.
+            crossTight: i.measuredCross == size ? null : size,
+          );
+        }
+      }
+      occupied += length(f) + i.gap + i.margins;
+    }
+    line.occupied = occupied;
+  }
 }
 
 // A definite allocation can resolve a percentage or bound an auto child's
 // first offer even when the allocated length equals the natural length.
 bool _needsAllocation(NodeStyle s, LayoutAxis axis) {
-  if (s.flex.basis.fraction || s.flex.shrink == FlexShrink.auto) return true;
+  if (s.flex.remainingMin == null && (s.flex.basis.fraction || s.flex.shrink == FlexShrink.auto)) return true;
   if (axis == LayoutAxis.vertical) return s.height.fraction || s.minHeight.fraction || s.maxHeight.fraction;
   bool relative(Edges e) => e.start.fraction || e.end.fraction || e.top.fraction || e.bottom.fraction;
   return s.width.fraction ||
@@ -295,6 +403,18 @@ _Frame _flex(
   final gap = resolveGap(style.gap, 'gap');
   final lineGap = resolveGap(style.lineGap, 'lineGap');
   final ids = solver.host.children(id);
+  final row = style.axis == LayoutAxis.horizontal;
+  final incoming = row ? input.x : input.y;
+  if (style.expandMain && incoming.exact == null && incoming.max.isFinite && incoming.intrinsic == IntrinsicSize.none) {
+    final filled = AxisOffer.tight(incoming.max, basis: incoming.max);
+    input = LayoutInput(
+      x: row ? filled : input.x,
+      y: row ? input.y : filled,
+      query: input.query,
+      baseline: input.baseline,
+      preferredAxis: input.preferredAxis,
+    );
+  }
   if (naturalFlex && ids.any((child) => _needsAllocation(solver.host.style(child), style.axis))) {
     requestedAxis = style.axis;
     input = LayoutInput(
@@ -310,7 +430,13 @@ _Frame _flex(
   final candidates = ids.map(pass.item).toList();
   // A loose offer is an upper bound. In a shrink-wrapped line the actual
   // child sizes determine the extent, even for a preferred-size query.
-  final shrinkWrap = pass.main.exact == null && candidates.any((i) => i.flex.looseAllocation);
+  // Fixed shares only fill an existing minimum. Their explicit floors are
+  // already in the basis, so a main-axis size query needn't lay them out.
+  final shrinkWrap =
+      pass.main.exact == null &&
+      candidates.any(
+        (i) => i.flex.remainingMin == null ? i.flex.looseAllocation : i.flex.remainingMin == RemainingMin.grow,
+      );
   if (shrinkWrap && requestedAxis == style.axis) requestedAxis = null;
   var natural = pass.measureLine(candidates, gap);
   final shortage = natural > pass.main.max;
@@ -338,6 +464,10 @@ _Frame _flex(
     hasContent |= !i.flex.isSpacer;
     used += i.gap + extent;
     line.items.add(i);
+    if (i.flex.remainingMin != null) {
+      (line.remaining ??= []).add(i);
+      line.grows |= i.flex.remainingMin == RemainingMin.grow;
+    }
   }
   if (line.items.isNotEmpty) lines.add(line);
   final naturalMain = lines.fold(
@@ -346,19 +476,30 @@ _Frame _flex(
   );
   var main = pass.main.constrain(naturalMain);
   if (requestedAxis == style.axis) return _Frame(id, pass.row ? main : 0, pass.row ? 0 : main, input);
-  for (final l in lines) {
-    final budget = main - _sum(l.items.map((i) => i.gap + i.margins));
-    if (l.items.any((i) => i.autoShrink)) {
-      _resolveAutoLine(pass, l.items, budget);
+  // A growing item can make a shrink-wrapped Flex wider or taller than
+  // its initial bases. Size those lines first so other lines can distribute
+  // that space to ordinary growers without laying them out twice.
+  final sizeFromGrowth = shrinkWrap && lines.length > 1 && lines.any((l) => l.grows);
+  final sizingOrder = sizeFromGrowth ? lines.where((l) => l.grows).followedBy(lines.where((l) => !l.grows)) : lines;
+  final naturalLineCross = style.alignContent != AlignmentMode.stretch || pass.cross.min == 0;
+  var grownMain = main;
+  for (final l in sizingOrder) {
+    final edges = _sum(l.items.map((i) => i.gap + i.margins));
+    final remaining = l.remaining;
+    final siblings = remaining == null ? l.items : l.items.where((i) => i.flex.remainingMin == null).toList();
+    final budget =
+        (l.grows ? main : grownMain) - edges - (remaining == null ? 0 : _sum(remaining.map((i) => i.minimum)));
+    if (siblings.any((i) => i.autoShrink)) {
+      _resolveAutoLine(pass, siblings, budget);
     } else {
-      _flexLengths(l.items, budget);
+      _flexLengths(siblings, budget);
     }
-    for (final i in l.items) {
-      if (i.frame != null && (i.flex.looseAllocation || pass.length(i.frame!) == i.target)) continue;
-      final fixed = pass.fixedCross(i), tight = !i.flex.looseAllocation;
+    for (final i in siblings) {
+      if (i.frame != null && pass.length(i.frame!) == i.target) continue;
+      final fixed = pass.fixedCross(i), tight = !i.flex.looseAllocation || i.autoShrink && i.target == i.minimum;
       // A stretched subtree may need a different cross size once its siblings
       // have been measured. Defer placement until the line size is known.
-      if ((requestedAxis != null && pass.alignment(i) != AlignmentMode.baseline) ||
+      if ((requestedAxis != null && (remaining == null || tight) && pass.alignment(i) != AlignmentMode.baseline) ||
           (tight && fixed == null && pass.stretch(i) && solver.host.containerStyle(i.id) is FlexStyle)) {
         i.frame = null;
         i.measuredCross = pass.preferred(
@@ -372,6 +513,9 @@ _Frame _flex(
         i.frame = pass.child(i, limit: i.target, tight: tight, crossTight: fixed);
       }
     }
+    if (remaining != null) {
+      pass.allocateRemaining(l, siblings, incoming.min, edges);
+    }
     var descent = 0.0;
     for (final i in l.items) {
       final f = i.frame, c = i.measuredCross ?? pass.breadth(f!);
@@ -383,45 +527,43 @@ _Frame _flex(
       }
     }
     l.cross = math.max(l.cross, l.ascent + descent);
-  }
-  if (shrinkWrap) {
-    final occupied = lines.fold(
-      0.0,
-      (largest, l) => math.max(largest, _sum(l.items.map((i) => pass.allocated(i) + i.gap + i.margins))),
-    );
-    main = pass.main.constrain(occupied);
+    if (sizeFromGrowth && l.grows) {
+      if (naturalLineCross && requestedAxis == null) {
+        pass.finishLine(l);
+      } else {
+        l.occupied = _sum(l.items.map((i) => pass.allocated(i) + i.gap + i.margins));
+      }
+      grownMain = math.max(grownMain, pass.main.constrain(l.occupied));
+    }
   }
   final naturalCross = _sum(lines.map((l) => l.cross)) + lineGap * math.max(0, lines.length - 1);
   final cross = pass.cross.constrain(naturalCross);
   if (requestedAxis != null) return _Frame(id, pass.row ? main : cross, pass.row ? cross : main, input);
   final spareCross = cross - naturalCross;
-  final lineSpacing = _spacing(style.alignContent, spareCross, lines.length);
-  var linePos = lineSpacing.lead;
   for (final l in lines) {
+    if (sizeFromGrowth && l.grows && naturalLineCross) continue;
     if (style.wrap == Wrapping.none) {
       l.cross = cross;
-      linePos = 0;
     } else if (style.alignContent == AlignmentMode.stretch && spareCross > 0) {
       l.cross += spareCross / lines.length;
     }
-    final free = main - _sum(l.items.map((i) => pass.allocated(i) + i.margins + i.gap));
+    pass.finishLine(l);
+  }
+  if (shrinkWrap) {
+    main = pass.main.constrain(lines.fold(0.0, (largest, l) => math.max(largest, l.occupied)));
+  }
+  final lineSpacing = _spacing(style.alignContent, spareCross, lines.length);
+  var linePos = lineSpacing.lead;
+  for (final l in lines) {
+    if (style.wrap == Wrapping.none) linePos = 0;
+    final free = main - l.occupied;
     final autos = l.items.fold(0, (n, i) => n + (i.autoStart ? 1 : 0) + (i.autoEnd ? 1 : 0));
     final autoSpace = autos == 0 ? 0.0 : _nonneg(free) / autos;
     final spacing = _spacing(style.justify, autoSpace > 0 ? 0 : free, l.items.length);
     var cursor = spacing.lead;
     for (final i in l.items) {
       final avail = _nonneg(l.cross - i.marginCrossStart - i.marginCrossEnd);
-      var f = i.frame;
-      if (f == null || pass.stretch(i) && pass.breadth(f) != pass.stretched(i, avail)) {
-        final size = pass.stretched(i, avail);
-        // An unchanged cross size must stay indefinite for percentage children.
-        f = i.frame = pass.child(
-          i,
-          limit: pass.allocated(i),
-          tight: true,
-          crossTight: i.measuredCross == size ? null : size,
-        );
-      }
+      final f = i.frame!;
       final c = pass.breadth(f), m = pass.length(f), extra = avail - c;
       final double alignOffset;
       if (i.autoCrossStart || i.autoCrossEnd) {

@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+## 2.0.0
+
+### Flex sizing
+
+- Added `FlexChild.remainingMin` for rows and columns. `RemainingMin.fixed`
+  allocates the remaining minimum exactly. `RemainingMin.grow` offers the
+  range up to the remaining maximum, which can be unbounded.
+- Resolve ordinary siblings, margins and gaps before measuring participants.
+  Each line shares its remaining space by `weight` within explicit size bounds.
+- Added `FlexStyle.expandMain` to fill a bounded main axis while preserving
+  the incoming minimum for these children. The default keeps content sizing.
+- Benchmarked both `remainingMin` modes in a scrolling column and a mixed
+  row. Run the benchmark with `--remaining-min` to isolate these cases.
+
 ## 1.2.0
 
 ### Wrap

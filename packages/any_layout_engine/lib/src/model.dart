@@ -24,6 +24,15 @@ abstract final class FlexShrink {
   static const double auto = double.infinity;
 }
 
+/// How a Flex child uses the main-axis minimum left by its siblings.
+enum RemainingMin {
+  /// Take exactly the remaining minimum.
+  fixed,
+
+  /// Use the remaining minimum as a floor and grow up to the remaining maximum.
+  grow,
+}
+
 enum BoxSizing { borderBox, contentBox }
 
 /// CSS length. Percentages are fractions of the definite containing dimension.
@@ -67,6 +76,7 @@ class FlexChild {
     this.grow = 0,
     this.shrink = 1,
     this.align,
+    this.remainingMin,
     this.weight = 1,
     this.adaptive,
     this.gapBefore,
@@ -83,7 +93,12 @@ class FlexChild {
   final Dimension basis;
   final double grow, shrink;
 
-  /// Relative share among auto peers when their combined budget is below their preferred sizes.
+  /// Measure this item after ordinary siblings on its line, using the space
+  /// left in the parent's main-axis constraints. Replaces basis, grow, shrink
+  /// and loose allocation. Explicit size bounds still apply.
+  final RemainingMin? remainingMin;
+
+  /// Relative share among remaining-minimum items, or among auto peers during a shortage.
   final double weight;
 
   /// Numeric items default to exact allocation. Auto items default to a loose offer.
@@ -125,6 +140,7 @@ sealed class ContainerStyle {
 class FlexStyle extends ContainerStyle {
   const FlexStyle({
     this.axis = LayoutAxis.horizontal,
+    this.expandMain = false,
     FlowDirection direction = FlowDirection.ltr,
     this.reverse = false,
     this.wrap = Wrapping.none,
@@ -137,6 +153,11 @@ class FlexStyle extends ContainerStyle {
        assert(lineGap >= 0 && lineGap < double.infinity),
        super(direction);
   final LayoutAxis axis;
+
+  /// Fill a bounded main axis while retaining the incoming minimum for
+  /// [FlexChild.remainingMin]. Unbounded layouts still size to their content.
+  final bool expandMain;
+
   final bool reverse;
   final Wrapping wrap;
   final double gap, lineGap;

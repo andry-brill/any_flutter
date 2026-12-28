@@ -1,33 +1,11 @@
 part of 'solver.dart';
 
 /// Redistribute only the auto peers' combined CSS allocation under shortage.
-/// Each peer takes clamp(level * weight, minimum, preferred).
 void _shareAutoBudget(List<_Item> peers) {
   if (peers.length < 2) return;
-  var budget = _sum(peers.map((i) => i.target));
+  final budget = _sum(peers.map((i) => i.target));
   if (budget >= _sum(peers.map((i) => i.hypothetical))) return;
-  final remaining = peers.toList();
-  while (remaining.isNotEmpty) {
-    // Normalize again after each freeze so that even very different finite
-    // weights can claim the budget left by a peer at its preferred size.
-    final largest = remaining.fold(0.0, (w, i) => math.max(w, i.flex.weight));
-    final total = _sum(remaining.map((i) => i.flex.weight / largest));
-    var allocated = 0.0;
-    for (final i in remaining) {
-      final share = budget * ((i.flex.weight / largest) / total);
-      i.target = share.clamp(i.minimum, i.hypothetical);
-      allocated += i.target;
-    }
-    if ((allocated - budget).abs() <= 1e-9) return;
-    final freezeMinima = allocated > budget;
-    final previousCount = remaining.length;
-    remaining.removeWhere((i) {
-      if (i.target != (freezeMinima ? i.minimum : i.hypothetical)) return false;
-      budget -= i.target;
-      return true;
-    });
-    if (remaining.length == previousCount) return; // Only rounding error remains.
-  }
+  _shareByWeight(peers, budget, (i) => i.hypothetical);
 }
 
 void _resolveAutoLine(_FlexPass pass, List<_Item> items, double budget) {
@@ -89,7 +67,9 @@ void _resolveAutoLine(_FlexPass pass, List<_Item> items, double budget) {
     _shareAutoBudget(peers);
     _Item? released;
     for (final i in peers.reversed) {
-      if (!i.flex.looseAllocation) continue;
+      // At its floor a peer cannot release any space. Wait for other
+      // releases before laying it out, since its target may still grow.
+      if (!i.flex.looseAllocation || i.target == i.minimum) continue;
       if (i.frame != null && pass.length(i.frame!) == i.target) continue;
       i.frame = pass.child(i, limit: i.target, minimum: i.minimum, crossTight: pass.fixedCross(i));
       if (pass.length(i.frame!) + 1e-8 < i.target) {

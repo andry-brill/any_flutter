@@ -77,6 +77,7 @@ class RenderLayoutBox extends RenderBox
         previous.gapBetween == null &&
         value.gapBetween == null &&
         before.axis == after.axis &&
+        before.expandMain == after.expandMain &&
         before.direction == after.direction &&
         before.reverse == after.reverse &&
         before.wrap == after.wrap &&
@@ -448,7 +449,7 @@ class _Host implements LayoutHost {
     }
     final data = child.parentData! as LayoutParentData;
     final flex = styles[child]!.flex;
-    if (flex.shrink == FlexShrink.auto && flex.adaptive != null) {
+    if (flex.remainingMin == null && flex.shrink == FlexShrink.auto && flex.adaptive != null) {
       final row = (parent._config.style as FlexStyle).axis == LayoutAxis.horizontal;
       final main = row ? input.x : input.y, cross = row ? input.y : input.x;
       final spec = flex.adaptive!, compact = main.max < spec.threshold;

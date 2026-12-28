@@ -30,7 +30,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  any_layout_engine: ^1.2.0
+  any_layout_engine: ^2.0.0
 
 dev_dependencies:
   material_ui: ^1.11.1

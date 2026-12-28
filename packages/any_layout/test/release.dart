@@ -8,6 +8,45 @@ Future<void> checkLibrary() async {
   await _checkButtons(widthFactor: 1);
   await _checkButtons(widthFactor: null);
   await _checkGapsAndWrapping();
+  await _checkRemainingMin();
+}
+
+Future<void> _checkRemainingMin() async {
+  for (final mode in layout.RemainingMin.values) {
+    final fixed = mode == layout.RemainingMin.fixed;
+    final offers = <BoxConstraints>[];
+    final column = GlobalKey();
+    await _show(
+      SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 200),
+          child: layout.Column(
+            key: column,
+            spacing: 10,
+            children: [
+              const SizedBox(height: 40),
+              layout.FlexItem(
+                remainingMin: mode,
+                child: LayoutBuilder(
+                  builder: (_, bounds) {
+                    offers.add(bounds);
+                    return const SizedBox(height: 260);
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+      100,
+    );
+    final box = column.currentContext!.findRenderObject() as RenderBox;
+    if (offers.single.minHeight != 150 ||
+        offers.single.maxHeight != (fixed ? 150 : double.infinity) ||
+        box.size.height != (fixed ? 200 : 310)) {
+      throw StateError('Unexpected $mode offer or column size: $offers, ${box.size}');
+    }
+  }
 }
 
 Future<void> _checkButtons({required double? widthFactor}) async {

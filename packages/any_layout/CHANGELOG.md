@@ -4,6 +4,16 @@
 
 ## 2.0.0
 
+### Flex sizing
+
+- Added `FlexItem.remainingMin` to rows and columns. Use `RemainingMin.fixed`
+  to take the minimum space left by siblings and gaps, or `RemainingMin.grow`
+  to allow natural growth up to the remaining maximum, including in a scroll view.
+- `LayoutBuilder` receives the allocated constraints during layout. Multiple
+  participants share space by `weight` on each line. The example compares
+  both modes in a weekly spending chart.
+- Updated `any_layout_engine` to `^2.0.0`.
+
 ### Reordering
 
 - **Breaking** — Replaced `onReorder` with `onMove(ReorderMove move)` on

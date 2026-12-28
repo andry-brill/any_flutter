@@ -179,6 +179,21 @@ void main() {
     expect(tester.getCenter(item('Travel')).dy, lessThan(tester.getCenter(item('Savings')).dy));
   });
 
+  testWidgets('weekly spending grows beyond the minimum when enabled', (tester) async {
+    await tester.pumpWidget(const LayoutExample());
+    final toggle = button('grow-chart'), chart = button('spending-chart');
+    await tester.ensureVisible(toggle);
+    await tester.pumpAndSettle();
+    final fixed = tester.getSize(chart).height;
+    expect(tester.getSize(button('spending')).height, 200);
+    expect(find.text('Minimum chart height ${fixed.round()} px'), findsOneWidget);
+    await tester.tap(toggle);
+    await tester.pumpAndSettle();
+    expect(tester.getSize(chart).height, 260);
+    expect(tester.getSize(button('spending')).height, 200 - fixed + 260);
+    expect(find.text('Minimum chart height ${fixed.round()} px'), findsOneWidget);
+  });
+
   testWidgets('preview lays out natural and fixed runs and expands the categories', (tester) async {
     await tester.pumpWidget(const LayoutExample());
     await tester.pumpAndSettle();
