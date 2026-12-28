@@ -19,4 +19,10 @@ export 'src/layout.dart'
     show Flex, Row, Column, FlexItem, Flexible, Expanded, Shrinkable, Spacer, Grid, GridPlacement, Wrap, WrapItem;
 export 'src/render.dart' show RenderLayoutBox;
 export 'src/reorderable.dart'
-    show ReorderableWrap, ReorderableGrid, ReorderableItem, ReorderableDragStartListener, ReorderProxyBuilder;
+    show
+        ReorderableWrap,
+        ReorderableGrid,
+        ReorderableItem,
+        ReorderableDragStartListener,
+        ReorderMove,
+        ReorderProxyBuilder;

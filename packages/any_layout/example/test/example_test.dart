@@ -167,6 +167,16 @@ void main() {
     await tester.tap(reset);
     await tester.pumpAndSettle();
     expect(tester.getCenter(item('Travel')).dy, greaterThan(tester.getCenter(item('Rent')).dy));
+
+    await tester.ensureVisible(button('keep-first'));
+    await tester.tap(button('keep-first'));
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.lock_outline), findsOneWidget);
+    await moveBefore('Travel', 'Rent');
+    expect(tester.getCenter(item('Travel')).dy, greaterThan(tester.getCenter(item('Rent')).dy));
+    await moveBefore('Travel', 'Savings');
+    expect(tester.getCenter(item('Rent')).dx, lessThan(tester.getCenter(item('Travel')).dx));
+    expect(tester.getCenter(item('Travel')).dy, lessThan(tester.getCenter(item('Savings')).dy));
   });
 
   testWidgets('preview lays out natural and fixed runs and expands the categories', (tester) async {

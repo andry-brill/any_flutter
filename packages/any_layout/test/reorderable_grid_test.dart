@@ -13,7 +13,7 @@ void main() {
   for (final direction in TextDirection.values) {
     testWidgets('a spanning grid slot reflows around fixed controls in $direction', (tester) async {
       final order = ['a', 'b', 'c'];
-      final calls = <(int, int)>[];
+      final calls = <layout.ReorderMove>[];
       Widget build(double width) => MaterialApp(
         home: StatefulBuilder(
           builder: (_, setState) => frame(
@@ -22,9 +22,9 @@ void main() {
               columnGap: 4,
               rowGap: 6,
               padding: const EdgeInsetsDirectional.only(start: 8, end: 2),
-              onReorder: (from, to) => setState(() {
-                calls.add((from, to));
-                order.insert(to > from ? to - 1 : to, order.removeAt(from));
+              onMove: (move) => setState(() {
+                calls.add(move);
+                move.applyTo(order);
               }),
               proxyBuilder: (_, child, index) => tile('proxy', 30, 20),
               children: [
@@ -63,13 +63,13 @@ void main() {
       await drag.up();
       await tester.pumpAndSettle();
       expect(order, ['c', 'a', 'b']);
-      expect(calls, [(2, 0)]);
+      expect(calls, [const layout.ReorderMove(oldIndex: 2, finalIndex: 0)]);
       expect(tester.element(key('c')), same(tail));
     });
   }
 
   testWidgets('the full cell is a target even when a centered child is small', (tester) async {
-    final calls = <(int, int)>[];
+    final calls = <layout.ReorderMove>[];
     await tester.pumpWidget(
       MaterialApp(
         home: frame(
@@ -78,7 +78,7 @@ void main() {
             rows: const [layout.Track.px(80)],
             justifyItems: layout.AlignmentMode.center,
             alignItems: layout.AlignmentMode.center,
-            onReorder: (a, b) => calls.add((a, b)),
+            onMove: calls.add,
             children: [_item('a'), _item('b')],
           ),
           width: 200,
@@ -89,7 +89,7 @@ void main() {
     await drag.moveTo(const Offset(190, 75));
     await drag.up();
     await tester.pumpAndSettle();
-    expect(calls, [(0, 2)]);
+    expect(calls, [const layout.ReorderMove(oldIndex: 0, finalIndex: 1)]);
   });
 
   testWidgets('crossing a fixed multi-row cell never inserts there', (tester) async {
@@ -98,7 +98,7 @@ void main() {
         home: frame(
           layout.ReorderableGrid(
             columns: const [layout.Track.fr(1), layout.Track.px(20)],
-            onReorder: (_, _) => fail('fixed control'),
+            onMove: (_) => fail('fixed control'),
             children: [
               _item('a'),
               _item('b'),
@@ -119,7 +119,7 @@ void main() {
 
   for (final flow in layout.GridFlow.values.where((value) => value != layout.GridFlow.row)) {
     testWidgets('rejects ambiguous $flow', (tester) async {
-      await tester.pumpWidget(frame(layout.ReorderableGrid(flow: flow, onReorder: (_, _) {}, children: [_item('a')])));
+      await tester.pumpWidget(frame(layout.ReorderableGrid(flow: flow, onMove: (_) {}, children: [_item('a')])));
       expect(tester.takeException().toString(), contains('GridFlow.row'));
     });
   }
@@ -130,7 +130,7 @@ void main() {
         home: frame(
           layout.ReorderableGrid(
             columns: const [layout.Track.fr(1), layout.Track.fr(1)],
-            onReorder: (_, _) => fail('invalid'),
+            onMove: (_) => fail('invalid'),
             children: [
               layout.GridPlacement(columnStart: 2, rowStart: 1, child: _item('a')),
               layout.GridPlacement(columnStart: 1, rowStart: 1, child: _item('b')),
@@ -151,7 +151,7 @@ void main() {
           layout.ReorderableGrid(
             columns: const [layout.Track.fr(1), layout.Track.fr(1)],
             rows: const [layout.Track.px(24), layout.Track.px(24)],
-            onReorder: (_, _) => fail('overlap'),
+            onMove: (_) => fail('overlap'),
             children: [
               layout.GridPlacement(columnStart: 1, rowStart: 1, rowSpan: 2, child: _item('a')),
               layout.GridPlacement(columnStart: 2, rowStart: 1, child: _item('b')),
@@ -170,7 +170,7 @@ void main() {
     await tester.pumpWidget(
       frame(
         layout.ReorderableGrid(
-          onReorder: (_, _) {},
+          onMove: (_) {},
           children: [
             layout.ReorderableItem(
               key: const ValueKey('a'),

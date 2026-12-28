@@ -59,6 +59,8 @@ Each `layout.Shrinkable` button fits the label chosen by [any_text](https://pub.
 
 The interactive account preview combines a two-column grid with a flex toolbar, wrapping chips and independently weighted rows. Use **Chip alignment** to position the categories and **Run alignment** to move the rows vertically. Set **When wrapped** to a different alignment, tap the category count to expand the list, then change **Preview width** to see how the chips move.
 
+Drag the priority chips to change their order. Turn on **Keep first priority in place** to lock the first chip and try moving another chip ahead of it. You can still swap the other two.
+
 ![Named grid areas, end-aligned category chips before and after expansion, and a change in priority order](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_layout/screenshots/overview_2.png)
 
 From the repository root, run the [example](https://github.com/andry-brill/any_flutter/blob/main/packages/any_layout/example/lib/main.dart) with the following commands.
@@ -291,12 +293,7 @@ This example belongs in a Flutter `State`. Dragging a label past the other label
 ```dart
 final labels = ['Rent', 'Food', 'Travel'];
 
-void move(int from, int to) {
-  setState(() {
-    final label = labels.removeAt(from);
-    labels.insert(to > from ? to - 1 : to, label);
-  });
-}
+void moveLabel(layout.ReorderMove move) => setState(() => move.applyTo(labels));
 
 Widget label(String name) => layout.ReorderableItem(
   key: ValueKey(name),
@@ -309,7 +306,7 @@ Widget priorities() => layout.ReorderableGrid(
   columns: const [layout.Track.fr(1), layout.Track.fr(1), layout.Track.maxContent()],
   columnGap: 8,
   rowGap: 8,
-  onReorder: move,
+  onMove: moveLabel,
   children: [
     label(labels.first),
     label(labels[1]),
@@ -325,20 +322,30 @@ Widget priorities() => layout.ReorderableGrid(
 );
 ```
 
-For a natural Wrap, reuse the same items and callback.
+For a natural Wrap, reuse the same items and callback. These optional guards keep the first label in place. `canDrag` prevents picking it up and `canMove` prevents another label from displacing it.
 
 ```dart
 layout.ReorderableWrap(
   spacing: 8,
   runSpacing: 8,
-  onReorder: move,
+  canDrag: (index) => index != 0,
+  canMove: (move) => move.finalIndex != 0,
+  onMove: moveLabel,
   children: [for (final name in labels) label(name)],
 )
 ```
 
+### Migrating from 1.x
+
+Replace `onReorder: (oldIndex, newIndex) { ... }` with `onMove: (move) { ... }` on both Wrap constructors and Grid. All indices count only movable items. Pass just those items to `move.applyTo(items)`. It updates a mutable list in place, including a fixed-length list.
+
+If you update the list yourself, remove the item at `move.oldIndex` and insert it at `move.finalIndex`. Remove the old forward-index adjustment. For example, moving the first of three labels to the end gives `oldIndex == 0` and `finalIndex == 2`. The equivalent boundary in the original list is `move.insertionIndex == 3`. Use `ReorderMove.fromInsertionIndex` to convert a stored boundary into a move.
+
 ### Drag behavior
 
-- **Indices** count movable children only. `onReorder` uses Flutter's `ReorderCallback` convention. The insertion index refers to the list before removal. `onReorderStart` and `onReorderEnd` receive the initial and final indices. A cancelled or unchanged drag emits no move.
+- **Pickup** checks `canDrag(index)` before showing a preview or calling `onReorderStart(index)`. A denied pickup emits no lifecycle callbacks.
+- **Preview** checks `canMove(move)` before rearranging items. Every proposal uses the original pickup index. The drag copy keeps following the pointer across forbidden destinations. Both guards are synchronous and can run more than once.
+- **Drop** checks both guards again before calling `onMove(move)`, then calls `onReorderEnd(move.finalIndex)`. A rejected, cancelled or unchanged drop restores the original order and reports the pickup index to `onReorderEnd` without calling `onMove`.
 - **Placement** belongs to the slot. Put `GridPlacement` or `WrapItem` outside `ReorderableItem`. A final slot can span two columns while different items move through it. In a column Wrap, a child's flex weight travels with it.
 - **Grid order** follows source order across rows in the current text direction. Automatic placement and explicit cells work together. Keep movable cells in reading order without overlap. Dense and column flows are unsupported for reordering.
 - **Changes during a drag** can resize the preview. The overlay keeps the source width and its share of `padding`. Set `dragEnabled: false` to cancel and disable dragging. Changing keys, order or `dragMembership` also cancels. Use `dragMembership` when a visible item represents a changing group.

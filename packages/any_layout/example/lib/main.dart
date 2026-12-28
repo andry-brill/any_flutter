@@ -33,6 +33,7 @@ class _PreviewState extends State<_Preview> {
   WrapAlignment runAlignment = WrapAlignment.center;
   static const originalPriorities = ['Rent', 'Savings', 'Travel'];
   final priorities = originalPriorities.toList();
+  bool keepFirst = false;
 
   @override
   Widget build(BuildContext context) {
@@ -124,11 +125,19 @@ class _PreviewState extends State<_Preview> {
                     },
                   ),
                   Text('Drag to change priority', style: theme.textTheme.titleMedium),
+                  SwitchListTile(
+                    key: const ValueKey('keep-first'),
+                    contentPadding: EdgeInsets.zero,
+                    title: const Text('Keep first priority in place'),
+                    value: keepFirst,
+                    onChanged: (value) => setState(() => keepFirst = value),
+                  ),
                   priorityGrid(
                     priorities,
                     unit,
-                    reorder(priorities, setState),
+                    (move) => setState(() => move.applyTo(priorities)),
                     () => setState(() => priorities.setAll(0, originalPriorities)),
+                    keepFirst: keepFirst,
                   ),
                 ],
               ),
@@ -170,17 +179,13 @@ Widget _alignmentMenu(String label, WrapAlignment? value, ValueChanged<WrapAlign
       },
     );
 
-ReorderCallback reorder(List<String> items, StateSetter setState) => (from, to) {
-  setState(() => items.insert(to > from ? to - 1 : to, items.removeAt(from)));
-};
-
-Widget movable(String name) => layout.ReorderableItem(
+Widget movable(String name, {bool locked = false}) => layout.ReorderableItem(
   key: ValueKey(name),
   child: layout.ReorderableDragStartListener(
     child: Material(
       type: MaterialType.transparency,
       child: Chip(
-        avatar: const Icon(Icons.drag_indicator),
+        avatar: locked ? const Icon(Icons.lock_outline, semanticLabel: 'Locked') : const Icon(Icons.drag_indicator),
         label: Text(name, overflow: TextOverflow.ellipsis),
       ),
     ),
@@ -405,7 +410,7 @@ class _AccountPreviewState extends State<AccountPreview> {
             layout.GridPlacement(
               columnSpan: 2,
               child: layout.ReorderableWrap(
-                onReorder: reorder(labels, setState),
+                onMove: (move) => setState(() => move.applyTo(labels)),
                 spacing: unit / 2,
                 runSpacing: unit / 2,
                 children: [for (final label in labels) movable(label)],
@@ -449,24 +454,31 @@ class _AccountPreviewState extends State<AccountPreview> {
   }
 }
 
-Widget priorityGrid(List<String> priorities, double unit, ReorderCallback onReorder, VoidCallback onReset) =>
-    layout.ReorderableGrid(
-      onReorder: onReorder,
-      columns: const [layout.Track.fr(1), layout.Track.fr(1), layout.Track.maxContent()],
-      rowGap: unit / 2,
-      columnGap: unit / 2,
-      children: [
-        movable(priorities.first),
-        movable(priorities[1]),
-        layout.GridPlacement(columnSpan: 2, child: movable(priorities.last)),
-        layout.GridPlacement(
-          columnStart: 3,
-          rowStart: 1,
-          rowSpan: 2,
-          child: IconButton(tooltip: 'Reset priorities', onPressed: onReset, icon: const Icon(Icons.restart_alt)),
-        ),
-      ],
-    );
+Widget priorityGrid(
+  List<String> priorities,
+  double unit,
+  ValueChanged<layout.ReorderMove> onMove,
+  VoidCallback onReset, {
+  bool keepFirst = false,
+}) => layout.ReorderableGrid(
+  canDrag: (index) => !keepFirst || index != 0,
+  canMove: (move) => !keepFirst || move.finalIndex != 0,
+  onMove: onMove,
+  columns: const [layout.Track.fr(1), layout.Track.fr(1), layout.Track.maxContent()],
+  rowGap: unit / 2,
+  columnGap: unit / 2,
+  children: [
+    movable(priorities.first, locked: keepFirst),
+    movable(priorities[1]),
+    layout.GridPlacement(columnSpan: 2, child: movable(priorities.last)),
+    layout.GridPlacement(
+      columnStart: 3,
+      rowStart: 1,
+      rowSpan: 2,
+      child: IconButton(tooltip: 'Reset priorities', onPressed: onReset, icon: const Icon(Icons.restart_alt)),
+    ),
+  ],
+);
 
 Widget categoryWrap(
   bool expanded,

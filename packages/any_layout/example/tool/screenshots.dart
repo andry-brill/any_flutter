@@ -9,7 +9,7 @@ Map<String, Widget> screenshots(BuildContext context, Widget Function(int, List<
     child: PhotoToolbar(compacts: compacts),
   );
   final unit = Theme.of(context).textTheme.bodyLarge!.fontSize!;
-  Widget priorities(List<String> items) => SizedBox(width: 282, child: priorityGrid(items, unit, (_, _) {}, () {}));
+  Widget priorities(List<String> items) => SizedBox(width: 282, child: priorityGrid(items, unit, (_) {}, () {}));
   return {
     'screenshot': gallery(1, [('', _grid(icons: true))]),
     'overview': gallery(1, [

@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+## 2.0.0
+
+### Reordering
+
+- **Breaking** — Replaced `onReorder` with `onMove(ReorderMove move)` on
+  `ReorderableWrap`, `ReorderableWrap.columns` and `ReorderableGrid`. Use
+  `move.applyTo(items)` or remove at `move.oldIndex` and insert at
+  `move.finalIndex` without subtracting one on forward moves. Only movable
+  items count. Use `move.insertionIndex` for the boundary before removal.
+- Added synchronous `canDrag` and `canMove` guards. A drag can cross forbidden
+  destinations. Both guards run again before committing a move.
+- `onReorderEnd` reports the final index after `onMove`. Rejected, cancelled
+  and unchanged drops report the pickup index and skip `onMove`.
+
 ## 1.2.0
 
 ### Wrap alignment

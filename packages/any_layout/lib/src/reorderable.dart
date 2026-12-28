@@ -9,6 +9,67 @@ import 'package:flutter/widgets.dart';
 import 'layout.dart' as layout;
 import 'render.dart' show RenderLayoutBox;
 
+/// A single move in the list of movable items, excluding fixed children.
+///
+/// [finalIndex] is the item's index after the move. For example, moving the
+/// first of three items to the end has indices 0 and 2, and [insertionIndex] 3.
+@immutable
+final class ReorderMove {
+  const ReorderMove({required this.oldIndex, required this.finalIndex})
+    : assert(oldIndex >= 0),
+      assert(finalIndex >= 0);
+
+  /// Converts a boundary in the original list to a move. Either boundary
+  /// immediately beside the original item produces the same no-op.
+  const ReorderMove.fromInsertionIndex({required int oldIndex, required int insertionIndex})
+    : this(oldIndex: oldIndex, finalIndex: insertionIndex > oldIndex ? insertionIndex - 1 : insertionIndex);
+
+  /// The index at pickup, before any drag previews.
+  final int oldIndex;
+
+  /// Where to insert the item after removing it from [oldIndex].
+  final int finalIndex;
+
+  /// The equivalent boundary before removal. A no-op uses [oldIndex].
+  int get insertionIndex => isForward ? finalIndex + 1 : finalIndex;
+
+  /// Whether the item stays in its original position.
+  bool get isNoOp => oldIndex == finalIndex;
+
+  /// Whether the item moves toward the end of the list.
+  bool get isForward => finalIndex > oldIndex;
+
+  /// Whether the item moves toward the start of the list.
+  bool get isBackward => finalIndex < oldIndex;
+
+  /// Moves the item in place, preserving the relative order of other items.
+  ///
+  /// [items] may have a fixed length. Both indices must be valid element
+  /// indices or a [RangeError] is thrown before the list is changed.
+  void applyTo<T>(List<T> items) {
+    RangeError.checkValidIndex(oldIndex, items, 'oldIndex');
+    RangeError.checkValidIndex(finalIndex, items, 'finalIndex');
+    if (isNoOp) return;
+    final item = items[oldIndex];
+    if (isForward) {
+      items.setRange(oldIndex, finalIndex, items, oldIndex + 1);
+    } else {
+      items.setRange(finalIndex + 1, oldIndex + 1, items, finalIndex);
+    }
+    items[finalIndex] = item;
+  }
+
+  @override
+  bool operator ==(Object other) =>
+      other is ReorderMove && oldIndex == other.oldIndex && finalIndex == other.finalIndex;
+
+  @override
+  int get hashCode => Object.hash(oldIndex, finalIndex);
+
+  @override
+  String toString() => 'ReorderMove(oldIndex: $oldIndex, finalIndex: $finalIndex)';
+}
+
 /// Builds a passive drag copy. [index] counts only movable items at pickup.
 typedef ReorderProxyBuilder = Widget Function(BuildContext context, Widget child, int index);
 
@@ -29,8 +90,6 @@ class ReorderableDragStartListener extends StatelessWidget {
   final Widget child;
   final bool enabled;
 
-  static bool _primary(int buttons) => buttons == kPrimaryButton;
-
   @override
   Widget build(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<_HandleScope>();
@@ -39,21 +98,12 @@ class ReorderableDragStartListener extends StatelessWidget {
     return Listener(
       behavior: HitTestBehavior.opaque,
       onPointerDown: (event) {
-        if (_primary(event.buttons)) owner._start(scope!.slot, event);
+        if (event.buttons == kPrimaryButton) owner._start(scope!.slot, event);
       },
       onPointerMove: owner._update,
       onPointerUp: (event) => owner._finish(event.pointer),
       onPointerCancel: (event) => owner._finish(event.pointer, cancelled: true),
-      child: RawGestureDetector(
-        behavior: HitTestBehavior.opaque,
-        gestures: {
-          EagerGestureRecognizer: GestureRecognizerFactoryWithHandlers<EagerGestureRecognizer>(
-            () => EagerGestureRecognizer(allowedButtonsFilter: _primary),
-            (_) {},
-          ),
-        },
-        child: child,
-      ),
+      child: child,
     );
   }
 }
@@ -70,7 +120,9 @@ class _HandleScope extends InheritedWidget {
 class ReorderableWrap extends _ReorderableCollection {
   const ReorderableWrap({
     super.key,
-    required super.onReorder,
+    required super.onMove,
+    super.canDrag,
+    super.canMove,
     super.onReorderStart,
     super.onReorderEnd,
     super.dragEnabled,
@@ -94,7 +146,9 @@ class ReorderableWrap extends _ReorderableCollection {
   const ReorderableWrap.columns({
     super.key,
     required int columns,
-    required super.onReorder,
+    required super.onMove,
+    super.canDrag,
+    super.canMove,
     super.onReorderStart,
     super.onReorderEnd,
     super.dragEnabled,
@@ -179,7 +233,9 @@ class ReorderableWrap extends _ReorderableCollection {
 class ReorderableGrid extends _ReorderableCollection {
   const ReorderableGrid({
     super.key,
-    required super.onReorder,
+    required super.onMove,
+    super.canDrag,
+    super.canMove,
     super.onReorderStart,
     super.onReorderEnd,
     super.dragEnabled,
@@ -263,7 +319,9 @@ class ReorderableGrid extends _ReorderableCollection {
 abstract class _ReorderableCollection extends StatefulWidget {
   const _ReorderableCollection({
     super.key,
-    required this.onReorder,
+    required this.onMove,
+    this.canDrag,
+    this.canMove,
     this.onReorderStart,
     this.onReorderEnd,
     this.dragEnabled = true,
@@ -275,9 +333,25 @@ abstract class _ReorderableCollection extends StatefulWidget {
     this.children = const [],
   });
 
-  /// Indices count movable items only. The destination is before removal.
-  final ReorderCallback onReorder;
-  final ValueChanged<int>? onReorderStart, onReorderEnd;
+  /// Whether a movable item can be picked up. Checked again before committing.
+  /// A denied pickup leaves the pointer available for other gestures.
+  final bool Function(int index)? canDrag;
+
+  /// Whether to preview a move from the original index. Checked again at drop.
+  /// A rejected destination can be crossed without ending the drag.
+  final bool Function(ReorderMove move)? canMove;
+
+  /// Called once on pickup with the index among movable items.
+  final ValueChanged<int>? onReorderStart;
+
+  /// Commits a changed, accepted drop before [onReorderEnd]. Use
+  /// [ReorderMove.applyTo] to update the list of movable items.
+  final ValueChanged<ReorderMove> onMove;
+
+  /// Called with the final movable index, or the pickup index if the drag
+  /// was cancelled, rejected or unchanged.
+  final ValueChanged<int>? onReorderEnd;
+
   final bool dragEnabled;
 
   /// Extra identity values, for example the members represented by a group.
@@ -315,17 +389,14 @@ class _ItemKey extends ValueKey<Key> {
 typedef _Target = ({int slot, LayoutRect bounds, LayoutRect cell, EdgeInsets padding});
 
 class _Drag {
-  _Drag(
-    this.pointer,
-    this.source,
-    this.start,
-    this.size,
-    this.padding,
-    this.overlayBox,
-    Offset topLeft,
-    Offset position,
-  ) : origin = ValueNotifier(overlayBox.globalToLocal(topLeft)),
-      anchor = position - topLeft;
+  _Drag(PointerDownEvent event, this.source, this.start, this.size, this.padding, this.overlayBox, Offset topLeft)
+    : pointer = event.pointer,
+      origin = ValueNotifier(overlayBox.globalToLocal(topLeft)),
+      anchor = event.position - topLeft {
+    // Only an admitted drag should claim the pointer from taps and scrolls.
+    _recognizer.addPointer(event);
+  }
+  final _recognizer = EagerGestureRecognizer();
   final int pointer, source, start;
   final Size size;
   final EdgeInsets padding;
@@ -334,9 +405,16 @@ class _Drag {
   final ValueNotifier<Offset> origin;
   late final OverlayEntry overlay;
   Duration? lastMove;
-  int? pendingMove;
+  late int previewIndex = start;
+  ReorderMove? proposal;
+
+  void preview(List<int> order, int index) {
+    ReorderMove(oldIndex: previewIndex, finalIndex: index).applyTo(order);
+    previewIndex = index;
+  }
 
   void dispose() {
+    _recognizer.dispose();
     overlay.remove();
     overlay.dispose();
     origin.dispose();
@@ -496,26 +574,20 @@ class _CollectionState extends State<_ReorderableCollection> {
     }
   }
 
+  bool _canDrag(int index) => widget.dragEnabled && (widget.canDrag?.call(index) ?? true);
+  bool _canMove(ReorderMove move) => widget.canMove?.call(move) ?? true;
+
   void _start(int slot, PointerDownEvent event) {
     final box = _box;
     final start = _positions[slot];
-    if (_drag != null || !widget.dragEnabled || box == null || !box.hasSize || start == null) return;
+    if (_drag != null || box == null || !box.hasSize || start == null || !_canDrag(start)) return;
     if (widget is ReorderableGrid) _checkGridOrder(box.resolvedPlacements);
     final target = _targets(box).firstWhere((item) => item.slot == slot);
     final overlay = Overlay.of(context, rootOverlay: true);
     final rect = target.bounds;
     final origin = box.localToGlobal(Offset(rect.x, rect.y)) - target.padding.topLeft;
     final overlayBox = overlay.context.findRenderObject()! as RenderBox;
-    final drag = _Drag(
-      event.pointer,
-      slot,
-      start,
-      Size(rect.width, rect.height),
-      target.padding,
-      overlayBox,
-      origin,
-      event.position,
-    );
+    final drag = _Drag(event, slot, start, Size(rect.width, rect.height), target.padding, overlayBox, origin);
     drag.overlay = OverlayEntry(builder: (_) => _proxy(drag));
     overlay.insert(drag.overlay);
     setState(() => _drag = drag);
@@ -555,7 +627,7 @@ class _CollectionState extends State<_ReorderableCollection> {
     final padding = widget.padding.resolve(_direction);
     if (center.dx < -padding.left || center.dx >= box.size.width + padding.right) return current;
     final rtl = _direction == TextDirection.rtl;
-    var result = current;
+    var boundary = current;
     var found = false;
     for (final target in _targets(box)) {
       final cell = target.cell;
@@ -566,12 +638,12 @@ class _CollectionState extends State<_ReorderableCollection> {
         continue;
       }
       if (position == current || found) continue;
-      final index = position > current ? position - 1 : position;
       final middle = cell.x + cell.width / 2;
       found = rtl ? center.dx >= middle : center.dx < middle;
-      result = found ? index : index + 1;
+      boundary = found ? position : position + 1;
     }
-    return result;
+    // Hit testing uses the displayed order, which still includes the preview.
+    return ReorderMove.fromInsertionIndex(oldIndex: current, insertionIndex: boundary).finalIndex;
   }
 
   void _update(PointerMoveEvent event) {
@@ -581,31 +653,33 @@ class _CollectionState extends State<_ReorderableCollection> {
     final origin = event.position - drag.anchor;
     drag.origin.value = drag.overlayBox.globalToLocal(origin);
     final center = box.globalToLocal(origin + drag.padding.topLeft + drag.size.center(Offset.zero));
-    final current = _order.indexOf(drag.source);
-    final target = _destination(box, center, current);
-    drag.pendingMove = null;
-    if (current == target) return;
-    // Limit preview churn while crossing cells. A quick release must still
-    // commit the last destination the pointer reached.
-    if (drag.lastMove != null && event.timeStamp - drag.lastMove! < const Duration(milliseconds: 80)) {
-      drag.pendingMove = target;
-      return;
+    final target = _destination(box, center, drag.previewIndex);
+    final move = ReorderMove(oldIndex: drag.start, finalIndex: target);
+    // The release follows the latest proposal, even when the visible preview
+    // lags behind it. A veto must also discard any earlier accepted proposal.
+    drag.proposal = null;
+    if (!move.isNoOp) {
+      if (!_canMove(move)) return;
+      drag.proposal = move;
     }
+    if (drag.previewIndex == target) return;
+    if (drag.lastMove != null && event.timeStamp - drag.lastMove! < const Duration(milliseconds: 80)) return;
     drag.lastMove = event.timeStamp;
-    setState(() => _order.insert(target, _order.removeAt(current)));
+    setState(() => drag.preview(_order, target));
   }
 
   void _finish(int pointer, {bool cancelled = false}) {
     final drag = _drag;
     if (drag == null || pointer != drag.pointer) return;
-    final end = cancelled ? drag.start : drag.pendingMove ?? _order.indexOf(drag.source);
     drag.dispose();
     setState(() {
       _drag = null;
-      _order.sort();
+      drag.preview(_order, drag.start);
     });
-    if (end != drag.start) widget.onReorder(drag.start, end > drag.start ? end + 1 : end);
-    widget.onReorderEnd?.call(end);
+    final move = drag.proposal;
+    final accepted = !cancelled && move != null && _canDrag(drag.start) && _canMove(move);
+    if (accepted) widget.onMove(move);
+    widget.onReorderEnd?.call(accepted ? move.finalIndex : drag.start);
   }
 
   @override

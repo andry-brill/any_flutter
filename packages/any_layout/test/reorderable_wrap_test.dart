@@ -13,14 +13,14 @@ void main() {
   testWidgets('pickup keeps the source position in an offset overlay and a fast release uses the latest target', (
     tester,
   ) async {
-    final moves = <(int, int)>[];
+    final moves = <layout.ReorderMove>[];
     await tester.pumpWidget(
       Padding(
         padding: const EdgeInsets.only(left: 70, top: 40),
         child: MaterialApp(
           home: frame(
             layout.ReorderableWrap(
-              onReorder: (a, b) => moves.add((a, b)),
+              onMove: moves.add,
               proxyBuilder: (_, child, index) => tile('proxy', 40, 20),
               children: [_item('a'), _item('b'), _item('c')],
             ),
@@ -37,7 +37,7 @@ void main() {
     await drag.moveTo(tester.getCenter(key('c')) + const Offset(5, 0), timeStamp: const Duration(milliseconds: 20));
     await drag.up();
     await tester.pumpAndSettle();
-    expect(moves, [(0, 3)]);
+    expect(moves, [const layout.ReorderMove(oldIndex: 0, finalIndex: 2)]);
   });
 
   testWidgets('cancellation can safely update state in the parent holding the list', (tester) async {
@@ -52,7 +52,7 @@ void main() {
             return frame(
               layout.ReorderableWrap(
                 dragEnabled: enabled,
-                onReorder: (_, _) => fail('disabled'),
+                onMove: (_) => fail('disabled'),
                 onReorderEnd: (index) => setState(() => end = index),
                 children: [_item('a'), _item('b')],
               ),
@@ -73,9 +73,8 @@ void main() {
   for (final direction in TextDirection.values) {
     testWidgets('aligned natural and fixed runs use the displayed drag and drop bounds in $direction', (tester) async {
       for (final fixed in [false, true]) {
-        final moves = <(int, int)>[];
+        final moves = <layout.ReorderMove>[];
         final children = [_item('a'), _item('b'), _item('c')];
-        void reorder(int from, int to) => moves.add((from, to));
         Widget proxy(BuildContext context, Widget child, int index) => tile('proxy', 40, 20);
         final wrap = fixed
             ? layout.ReorderableWrap.columns(
@@ -84,7 +83,7 @@ void main() {
                 runAlignment: WrapAlignment.end,
                 spacing: 10,
                 runSpacing: 8,
-                onReorder: reorder,
+                onMove: moves.add,
                 proxyBuilder: proxy,
                 children: children,
               )
@@ -93,7 +92,7 @@ void main() {
                 runAlignment: WrapAlignment.end,
                 spacing: 10,
                 runSpacing: 8,
-                onReorder: reorder,
+                onMove: moves.add,
                 proxyBuilder: proxy,
                 children: children,
               );
@@ -111,27 +110,26 @@ void main() {
         await tester.pump();
         await drag.up();
         await tester.pumpAndSettle();
-        expect(moves, [(0, 2)]);
+        expect(moves, [const layout.ReorderMove(oldIndex: 0, finalIndex: 1)]);
       }
     });
 
     testWidgets('overflowAlignment moves reorderable drag handles with their runs in $direction', (tester) async {
       for (final fixed in [false, true]) {
-        final moves = <(int, int)>[];
+        final moves = <layout.ReorderMove>[];
         final items = [_item('a'), _item('b'), _item('c')];
-        void reorder(int from, int to) => moves.add((from, to));
         final wrap = fixed
             ? layout.ReorderableWrap.columns(
                 columns: 2,
                 spacing: 10,
                 overflowAlignment: WrapAlignment.end,
-                onReorder: reorder,
+                onMove: moves.add,
                 children: items,
               )
             : layout.ReorderableWrap(
                 spacing: 10,
                 overflowAlignment: WrapAlignment.end,
-                onReorder: reorder,
+                onMove: moves.add,
                 children: items,
               );
         await tester.pumpWidget(MaterialApp(home: frame(wrap, width: 100, direction: direction)));
@@ -146,7 +144,7 @@ void main() {
         await tester.pump();
         await drag.up();
         await tester.pumpAndSettle();
-        expect(moves, [(2, 0)]);
+        expect(moves, [const layout.ReorderMove(oldIndex: 2, finalIndex: 0)]);
       }
     });
 
@@ -169,9 +167,9 @@ void main() {
                   runSpacing: 8,
                   onReorderStart: (i) => events.add('start $i'),
                   onReorderEnd: (i) => events.add('end $i'),
-                  onReorder: (from, to) => setState(() {
-                    events.add('$from $to');
-                    ids.insert(to > from ? to - 1 : to, ids.removeAt(from));
+                  onMove: (move) => setState(() {
+                    events.add('${move.oldIndex} ${move.finalIndex}');
+                    move.applyTo(ids);
                   }),
                   proxyBuilder: (_, child, index) => tile('proxy', 40, 20),
                   children: [item(ids.first), tile('fixed', 40, 20), item(ids[1]), item(ids.last)],
@@ -198,7 +196,7 @@ void main() {
       await drag.up();
       await tester.pumpAndSettle();
       expect(ids, ['b', 'c', 'a']);
-      expect(events, ['start 0', '0 3', 'end 2']);
+      expect(events, ['start 0', '0 2', 'end 2']);
       expect(tester.element(key('a')), same(element));
       expect(focus.hasFocus, isTrue);
       expect(key('proxy'), findsNothing);
@@ -208,14 +206,14 @@ void main() {
   testWidgets('columns keep a wide tail span at the destination while the weight travels with its owner', (
     tester,
   ) async {
-    final calls = <(int, int)>[];
+    final calls = <layout.ReorderMove>[];
     await tester.pumpWidget(
       MaterialApp(
         home: frame(
           layout.ReorderableWrap.columns(
             columns: 3,
             padding: const EdgeInsets.fromLTRB(2, 3, 4, 5),
-            onReorder: (a, b) => calls.add((a, b)),
+            onMove: calls.add,
             proxyBuilder: (_, child, index) => tile('proxy', 10, 20),
             children: [
               layout.Expanded(flex: 2, child: _item('a')),
@@ -242,7 +240,7 @@ void main() {
     expect(tester.getSize(key('c')).width, 120);
     await drag.up();
     await tester.pumpAndSettle();
-    expect(calls, [(3, 0)]);
+    expect(calls, [const layout.ReorderMove(oldIndex: 3, finalIndex: 0)]);
   });
 
   for (final action in ['pointer cancel', 'disabled', 'membership changed', 'key changed', 'unmounted']) {
@@ -253,7 +251,7 @@ void main() {
           layout.ReorderableWrap(
             dragEnabled: enabled,
             dragMembership: [member],
-            onReorder: (_, _) => fail('cancelled move'),
+            onMove: (_) => fail('cancelled move'),
             onReorderEnd: events.add,
             children: [_item('a'), _item(id)],
           ),
@@ -293,7 +291,7 @@ void main() {
       MaterialApp(
         home: frame(
           layout.ReorderableWrap(
-            onReorder: (_, _) => fail('move'),
+            onMove: (_) => fail('move'),
             onReorderStart: (_) => fail('start'),
             children: [
               _item(
@@ -318,9 +316,7 @@ void main() {
   });
 
   testWidgets('duplicate keys identify the ambiguous item', (tester) async {
-    await tester.pumpWidget(
-      frame(layout.ReorderableWrap(onReorder: (_, _) {}, children: [_item('one'), _item('one')])),
-    );
+    await tester.pumpWidget(frame(layout.ReorderableWrap(onMove: (_) {}, children: [_item('one'), _item('one')])));
     expect(tester.takeException().toString(), contains('Duplicate key'));
   });
 }
