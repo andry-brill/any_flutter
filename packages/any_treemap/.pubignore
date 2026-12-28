@@ -7,7 +7,6 @@
 /benchmark/
 /tool/
 /site/
-/analysis_options.yaml
 /AGENTS.md
 /pubspec.lock
 /pubspec_overrides.yaml

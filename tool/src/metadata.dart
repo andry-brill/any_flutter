@@ -43,6 +43,25 @@ void checkInstallation(String name, String readme, {required bool pure}) {
   );
 }
 
+void checkAnalysisOptions(String directory, Map config, {bool private = false}) {
+  final app = private && directory != '.';
+  final include = app ? path.posix.relative('analysis_options.yaml', from: directory) : 'package:lints/core.yaml';
+  require(config['include'] == include, '$directory must include $include.');
+  if (app) {
+    require(!config.containsKey('formatter'), '$directory must inherit the workspace formatter.');
+  } else if (!private) {
+    // Pana sees the package archive without the workspace above it.
+    final expected = loadYaml(_read('analysis_options.yaml'))['formatter'] as Map;
+    final actual = config['formatter'];
+    require(
+      actual is Map &&
+          actual.length == expected.length &&
+          expected.entries.every((entry) => actual[entry.key] == entry.value),
+      'Copy the workspace formatter settings into $directory/analysis_options.yaml.',
+    );
+  }
+}
+
 void checkOwner(String directory, {bool private = false}) {
   final spec = manifest(directory);
   final prefix = directory == '.' ? '' : '$directory/';
@@ -55,11 +74,7 @@ void checkOwner(String directory, {bool private = false}) {
     spec['dev_dependencies']?['lints'] == manifest('.')['dev_dependencies']['lints'],
     'Align lints in $directory.',
   );
-  final config = loadYaml(_read('${prefix}analysis_options.yaml'));
-  final include = directory == '.'
-      ? 'package:lints/core.yaml'
-      : path.posix.relative('analysis_options.yaml', from: directory);
-  require(config['include'] == include, '$directory must include $include.');
+  checkAnalysisOptions(directory, loadYaml(_read('${prefix}analysis_options.yaml')), private: private);
   final environment = spec['environment'];
   final current = Version.parse(Platform.version.split(' ').first);
   require(VersionConstraint.parse(environment['sdk']).allows(current), '$directory must support Dart $current.');

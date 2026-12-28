@@ -26,8 +26,12 @@
   Retain third-party notices for code, fonts and fixtures.
 - Keep rendering portable. Base fallbacks on operation results or failures. Match dry and actual layout under
   identical constraints. Release owned resources on replacement and disposal.
-- Declare `lints` directly. Inherit [root settings](analysis_options.yaml). Format edited Dart files explicitly.
-  Regenerate fixtures through importers, preserving line endings. Never suppress warnings to pass checks.
+- Declare `lints` directly. Each publishable library ships its own `analysis_options.yaml` with
+  `include: package:lints/core.yaml` and the same `formatter` block as the [workspace](analysis_options.yaml)
+  (120 columns, automatic trailing commas). Update all copies together. A relative include outside a package
+  cannot resolve on pub.dev. Private examples and sites inherit the workspace file and keep their options out of archives.
+- Format edited Dart files explicitly. Regenerate fixtures through importers, preserving line endings.
+  Never suppress warnings to pass checks.
 
 ## Documentation and examples
 
@@ -86,11 +90,20 @@ Use `--all` instead of `<name>` for full package, browser and upgrade runs.
 | Documentation or AGENTS.md | `fvm dart run tool/check.dart` (repository checks including links) |
 | Quick start | Repository checks and [minimum SDK consumer](#dependency-compatibility) |
 | Dart formatting or comments only | `fvm dart format <files>` and `fvm dart analyze <files>` |
+| Analysis settings or archive filters | Repository checks, affected package format and analysis checks, and `fvm dart run tool/check.dart --archives` |
 | Tools or CI | Repository checks, affected commands and validation of changed workflows |
 | Library or app implementation | Repository checks and `fvm dart run tool/check.dart <name>` |
 | Flutter rendering, interaction or web behavior | Package checks plus `fvm dart run tool/check_web.dart <name>` on Linux |
 | Dependencies or SDK constraints | Package checks, `fvm dart run tool/check.dart <name> --upgrade` and minimum SDK consumers |
 | Release preparation | All repository, package, web and compatibility checks plus the [release checklist](#release-checklist) |
+
+### Reproducing pub.dev analysis
+
+Use the [Pana](https://pub.dev/packages/pana) and SDK versions shown on the package's Scores tab.
+Run `pana --no-dartdoc --hosted <name> <version>` to reproduce a published result. For a candidate,
+copy only the files listed by the publication dry run to a disposable directory outside the workspace.
+Run `pana --no-dartdoc <directory>` with the same SDKs and check **Pass static analysis** for 50/50.
+Supply `--flutter-sdk <path>` for Flutter packages. A workspace check alone can hide missing formatter settings.
 
 ### Dependency compatibility
 

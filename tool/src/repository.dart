@@ -204,6 +204,7 @@ void inspectArchive(String directory, String output) {
     'CHANGELOG.md',
     'LICENSE',
     'pubspec.yaml',
+    'analysis_options.yaml',
     'lib/${path.basename(directory)}.dart',
     for (final name in screenshotFiles) 'screenshots/$name',
     if (app) ...[
@@ -241,9 +242,10 @@ void inspectArchive(String directory, String output) {
     'pubspec.lock',
     'pubspec_overrides.yaml',
     'AGENTS.md',
-    'analysis_options.yaml',
   };
   for (final entry in archive) {
-    if (entry.split('/').any(excluded.contains)) throw StateError('Unexpected archive entry in $directory: $entry');
+    if (entry.endsWith('/analysis_options.yaml') || entry.split('/').any(excluded.contains)) {
+      throw StateError('Unexpected archive entry in $directory: $entry');
+    }
   }
 }

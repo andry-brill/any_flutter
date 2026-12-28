@@ -1,4 +1,4 @@
-include: ../../analysis_options.yaml
+include: package:lints/core.yaml
 
 analyzer:
   exclude:
@@ -6,3 +6,7 @@ analyzer:
     - doc/api/**
     - example/**
     - site/**
+
+formatter:
+  page_width: 120
+  trailing_commas: automate

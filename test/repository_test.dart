@@ -268,6 +268,40 @@ void main() {
     expect(() => checkLibrarySdk('app', {...flutter, 'sdk': '^3.13.0'}, flutter: true), throwsStateError);
   });
 
+  test('published libraries carry the workspace formatter and use core lints directly', () {
+    const directory = 'packages/any_layout_engine';
+    const core = 'package:lints/core.yaml';
+    const formatter = {'page_width': 120, 'trailing_commas': 'automate'};
+    checkAnalysisOptions(directory, {'include': core, 'formatter': formatter});
+    for (final options in [
+      {'include': '../../analysis_options.yaml', 'formatter': formatter},
+      {'include': core},
+      {
+        'include': core,
+        'formatter': {...formatter, 'page_width': 80},
+      },
+      {
+        'include': core,
+        'formatter': {...formatter, 'trailing_commas': 'preserve'},
+      },
+    ]) {
+      expect(() => checkAnalysisOptions(directory, options), throwsStateError);
+    }
+  });
+
+  test('private apps inherit the workspace formatter', () {
+    const directory = 'packages/any_layout/example';
+    const options = {'include': '../../../analysis_options.yaml'};
+    checkAnalysisOptions(directory, options, private: true);
+    expect(
+      () => checkAnalysisOptions(directory, {
+        ...options,
+        'formatter': {'page_width': 80},
+      }, private: true),
+      throwsStateError,
+    );
+  });
+
   test('changelogs require release notes for the manifest version and descending history', () {
     const header = '# Changelog\n\n## Unreleased\n\n';
     const current = '## 1.0.0\n\n### Added\n\n- First feature.\n\n';
@@ -349,9 +383,10 @@ void main() {
     }
   });
 
-  test('archive checks require licenses and samples and reject development files', () {
+  test('archives require package analysis options, licenses and samples and reject development files', () {
     const directory = 'packages/any_layout_engine';
     const contents = '''
+├── analysis_options.yaml
 ├── README.md
 ├── CHANGELOG.md
 ├── LICENSE
@@ -377,6 +412,7 @@ void main() {
       throwsStateError,
     );
     for (final file in [
+      'analysis_options.yaml',
       'THIRD_PARTY_LICENSE_GRID',
       'THIRD_PARTY_LICENSE_ROBOTO_MONO',
       'main.dart',
@@ -388,5 +424,7 @@ void main() {
     for (final file in ['site', 'test', 'pubspec.lock', 'pubspec_overrides.yaml', 'tool']) {
       expect(() => inspectArchive(directory, '$contents└── $file\n'), throwsStateError);
     }
+    final nested = contents.replaceFirst('│   ├── console.dart', '│   ├── analysis_options.yaml\n│   ├── console.dart');
+    expect(() => inspectArchive(directory, nested), throwsStateError);
   });
 }

@@ -1,6 +1,10 @@
-include: ../../analysis_options.yaml
+include: package:lints/core.yaml
 
 analyzer:
   exclude:
     - build/**
     - doc/api/**
+
+formatter:
+  page_width: 120
+  trailing_commas: automate
