@@ -145,14 +145,16 @@ class FlexStyle extends ContainerStyle {
 
 /// Horizontal runs of loosely measured children or independently weighted rows.
 ///
-/// [justify] and [alignContent] distribute spare space after wrapping. Both
-/// support start, end, center, spaceBetween, spaceAround and spaceEvenly.
+/// [justify], [overflowAlignment] and [alignContent] distribute spare space
+/// after wrapping. Each supports start, end, center, spaceBetween, spaceAround
+/// and spaceEvenly.
 class WrapStyle extends ContainerStyle {
   const WrapStyle({
     this.columns,
     this.gap = 0,
     this.runGap = 0,
     this.justify = AlignmentMode.start,
+    this.overflowAlignment,
     AlignmentMode? align,
     this.alignContent = AlignmentMode.start,
     FlowDirection direction = FlowDirection.ltr,
@@ -163,6 +165,7 @@ class WrapStyle extends ContainerStyle {
        assert(gap >= 0 && gap < double.infinity),
        assert(runGap >= 0 && runGap < double.infinity),
        assert(justify != AlignmentMode.stretch && justify != AlignmentMode.baseline),
+       assert(overflowAlignment != AlignmentMode.stretch && overflowAlignment != AlignmentMode.baseline),
        assert(alignContent != AlignmentMode.stretch && alignContent != AlignmentMode.baseline),
        assert(
          align == null ||
@@ -180,6 +183,10 @@ class WrapStyle extends ContainerStyle {
 
   /// Distributes extra width within each run from the logical start edge.
   final AlignmentMode justify;
+
+  /// Overrides [justify] for every run when more than one run is visible.
+  /// A Wrap collapsed to a single run still uses [justify].
+  final AlignmentMode? overflowAlignment;
 
   /// Positions children vertically within a run. Defaults to start for
   /// natural runs and center for fixed columns.

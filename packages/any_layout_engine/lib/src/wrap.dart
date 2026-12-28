@@ -200,13 +200,14 @@ _Frame _wrap(_Solver solver, Object id, WrapStyle style, LayoutInput input) {
   }
   final width = input.x.constrain(columns != null && runs.isNotEmpty ? available : naturalWidth);
   final height = input.y.constrain(naturalHeight);
+  final justify = runs.length > 1 ? style.overflowAlignment ?? style.justify : style.justify;
   final runSpacing = _spacing(style.alignContent, _nonneg(height - naturalHeight), runs.length);
   var top = runSpacing.lead;
   Object? source;
   double? distance;
   for (final run in runs) {
     if (run != runs.first) top += runGap + runSpacing.between;
-    final spacing = _spacing(style.justify, _nonneg(width - run.width), run.items.length);
+    final spacing = _spacing(justify, _nonneg(width - run.width), run.items.length);
     var shift = spacing.lead;
     for (final item in run.items) {
       if (style.align == AlignmentMode.stretch && item.frame.h != run.height) {

@@ -49,14 +49,48 @@ void main() {
     }
   });
 
-  test('both distributions default to start and reserve stretch and baseline for align', () {
+  test('Wrap defaults to start without an override and reserves stretch and baseline for align', () {
     for (final style in const [WrapStyle(), WrapStyle(columns: 2)]) {
       expect(style.justify, AlignmentMode.start);
+      expect(style.overflowAlignment, isNull);
       expect(style.alignContent, AlignmentMode.start);
     }
     for (final mode in [AlignmentMode.stretch, AlignmentMode.baseline]) {
       expect(() => WrapStyle(justify: mode), throwsA(isA<AssertionError>()));
+      expect(() => WrapStyle(overflowAlignment: mode), throwsA(isA<AssertionError>()));
       expect(() => WrapStyle(alignContent: mode), throwsA(isA<AssertionError>()));
+    }
+  });
+
+  test('overflowAlignment switches at the wrap boundary and resets when the children fit again', () {
+    final first = box(40), second = box(30, wrap: const WrapChild(gapBefore: 6));
+    for (final direction in FlowDirection.values) {
+      final root = tree.wrap(
+        layout: WrapStyle(
+          gap: 2,
+          runGap: 4,
+          justify: AlignmentMode.center,
+          overflowAlignment: AlignmentMode.end,
+          alignContent: AlignmentMode.end,
+          direction: direction,
+        ),
+        children: [first, second],
+      );
+      for (final query in QueryKind.values) {
+        for (final (width, firstStart, secondStart, firstTop) in const [
+          (100.0, 12, 58, 40),
+          (76.0, 0, 46, 40),
+          (75.0, 35, 45, 16),
+          (100.0, 12, 58, 40),
+        ]) {
+          final result = computeLayout(tree, root, LayoutInput.tight(width: width, height: 60, query: query));
+          final a = result[first].rect, b = result[second].rect;
+          double start(LayoutRect rect) => direction == FlowDirection.ltr ? rect.x : width - rect.right;
+          expect(result[root].runs, hasLength(width < 76 ? 2 : 1));
+          expect((start(a), start(b)), (firstStart, secondStart));
+          expect((a.y, b.y), (firstTop, 40));
+        }
+      }
     }
   });
 
@@ -70,32 +104,43 @@ void main() {
     (AlignmentMode.spaceAround, [6, 32, 72, 24], [9, 53]),
     (AlignmentMode.spaceEvenly, [9, 32, 69, 24], [12, 50]),
   ]) {
-    test('${mode.name} distributes space per run and between runs in both directions', () {
-      final items = [
-        box(10),
-        box(20, wrap: const WrapChild(gapBefore: 4)),
-        box(10),
-        box(40, height: 10, wrap: const WrapChild(gapBefore: 0)),
-      ];
-      for (final direction in FlowDirection.values) {
-        final root = tree.wrap(
-          layout: WrapStyle(gap: 8, runGap: 6, direction: direction, justify: mode, alignContent: mode),
-          children: items,
-        );
-        for (final query in QueryKind.values) {
-          final layout = computeLayout(tree, root, LayoutInput.tight(width: 88, height: 72, query: query));
-          final runs = layout[root].runs;
-          expect(runs.map((run) => run.bounds.y), tops);
-          expect(runs.map((run) => run.bounds.height), [20, 10]);
-          expect(runs.first.children.map((child) => child.index), [0, 1, 2]);
-          for (final (i, item) in items.indexed) {
-            final rect = layout[item].rect;
-            expect(direction == FlowDirection.ltr ? rect.x : 88 - rect.right, starts[i]);
-            expect(rect.y, tops[i == 3 ? 1 : 0]);
+    final fallback = mode == AlignmentMode.start ? AlignmentMode.end : AlignmentMode.start;
+    for (final (justify, overflowAlignment) in [(mode, null), (fallback, mode)]) {
+      final property = overflowAlignment == null ? 'justify' : 'overflowAlignment';
+      test('$property uses ${mode.name} on every run in both directions', () {
+        final items = [
+          box(10),
+          box(20, wrap: const WrapChild(gapBefore: 4)),
+          box(10),
+          box(40, height: 10, wrap: const WrapChild(gapBefore: 0)),
+        ];
+        for (final direction in FlowDirection.values) {
+          final root = tree.wrap(
+            layout: WrapStyle(
+              gap: 8,
+              runGap: 6,
+              direction: direction,
+              justify: justify,
+              overflowAlignment: overflowAlignment,
+              alignContent: mode,
+            ),
+            children: items,
+          );
+          for (final query in QueryKind.values) {
+            final layout = computeLayout(tree, root, LayoutInput.tight(width: 88, height: 72, query: query));
+            final runs = layout[root].runs;
+            expect(runs.map((run) => run.bounds.y), tops);
+            expect(runs.map((run) => run.bounds.height), [20, 10]);
+            expect(runs.first.children.map((child) => child.index), [0, 1, 2]);
+            for (final (i, item) in items.indexed) {
+              final rect = layout[item].rect;
+              expect(direction == FlowDirection.ltr ? rect.x : 88 - rect.right, starts[i]);
+              expect(rect.y, tops[i == 3 ? 1 : 0]);
+            }
           }
         }
-      }
-    });
+      });
+    }
   }
 
   test('a single child is measured once and its run uses the final snapped edges', () {
@@ -162,10 +207,33 @@ void main() {
     expect(layout[root].runs.single.children.first.span, 2);
   });
 
+  test('overflowAlignment applies to every partial fixed row without resizing weighted spans', () {
+    final items = [
+      box(1, wrap: const WrapChild(flex: 2)),
+      box(1, wrap: const WrapChild(span: 2)),
+      box(1, wrap: const WrapChild(span: 2)),
+    ];
+    final root = tree.wrap(
+      layout: const WrapStyle(columns: 4, gap: 4, overflowAlignment: AlignmentMode.end),
+      children: items,
+    );
+    for (final query in QueryKind.values) {
+      final result = solve(root, 112, query: query);
+      expect(result[root].runs.map((run) => run.children.length), [2, 1]);
+      expect(items.map((item) => result[item].rect.width), [40, 44, 54]);
+      expect(items.map((item) => result[item].rect.x), [24, 68, 58]);
+    }
+  });
+
   test('only visible children and runs share space with the overflow action', () {
     final items = [for (var i = 0; i < 4; i++) box(36)];
     final action = box(30, baseline: 8, wrap: const WrapChild(isOverflow: true, gapBefore: 8));
-    for (final expanded in [false, true]) {
+    for (final (expanded, overflowAlignment, firstX, actionX) in const [
+      (false, null, 8, 52),
+      (true, null, 7, 30),
+      (false, AlignmentMode.end, 8, 52),
+      (true, AlignmentMode.end, 14, 60),
+    ]) {
       final root = tree.wrap(
         layout: WrapStyle(
           gap: 4,
@@ -173,6 +241,7 @@ void main() {
           maxRuns: 1,
           expanded: expanded,
           justify: AlignmentMode.center,
+          overflowAlignment: overflowAlignment,
           alignContent: AlignmentMode.spaceBetween,
         ),
         children: [...items, action],
@@ -181,9 +250,9 @@ void main() {
       final runs = result[root].runs;
       expect(result[root].visibleCount, expanded ? 4 : 1);
       expect(runs.map((run) => run.bounds.y), expanded ? [0, 40, 80] : [0]);
-      expect(result[items.first].rect.x, expanded ? 7 : 8);
+      expect(result[items.first].rect.x, firstX);
       expect(runs.last.children.last.isOverflow, isTrue);
-      expect(runs.last.children.last.bounds.x, expanded ? 30 : 52);
+      expect(runs.last.children.last.bounds.x, actionX);
       expect(result[root].baselineChild, action);
       expect(result[root].baseline, expanded ? 88 : 8);
     }

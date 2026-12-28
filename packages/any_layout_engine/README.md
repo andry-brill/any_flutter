@@ -143,14 +143,15 @@ Use `tree.wrap(layout: const WrapStyle(gap: 8, runGap: 4), children: items)` for
 
 Use `justify` to distribute extra width within each run and `alignContent` to distribute extra height among visible runs. Both default to `AlignmentMode.start` and accept `start`, `end`, `center`, `spaceBetween`, `spaceAround` and `spaceEvenly`. In RTL, horizontal start is on the right. Runs always progress from top to bottom.
 
-For example, this layout adds equal space between children in each run and centers the runs vertically. A single child stays at the start of its run with `spaceBetween`.
+Set `overflowAlignment` to any of the same six modes to override `justify` for **every** run when two or more runs are visible. Omit it to use `justify` at every width. For example, the layout below centers the children when they fit on one line and aligns every run to the trailing edge when they wrap. The runs stay centered vertically.
 
 ```dart
 final wrap = tree.wrap(
   layout: const WrapStyle(
     gap: 8,
     runGap: 4,
-    justify: AlignmentMode.spaceBetween,
+    justify: AlignmentMode.center,
+    overflowAlignment: AlignmentMode.end,
     alignContent: AlignmentMode.center,
   ),
   children: items,
@@ -160,9 +161,11 @@ final result = computeLayout(tree, wrap, LayoutInput.tight(width: 320, height: 1
 
 Alignment uses the final container size after wrapping and preserves the specified gaps. A loose maximum alone leaves the Wrap at its natural size. Use `align` to position children vertically inside each run. It defaults to `start` for natural runs and `center` for fixed columns.
 
-For fixed columns, pass `WrapStyle(columns: 3)` and a finite width. Each row divides its remaining width independently. A `WrapChild(span: 2, flex: 3)` occupies a column weighted three and a second column weighted one, including the gap between them. Empty columns keep their shares when sizing children. In a partial row, `justify` distributes that unused space among the visible children.
+For fixed columns, pass `WrapStyle(columns: 3)` and a finite width. Each row divides its remaining width independently. A `WrapChild(span: 2, flex: 3)` occupies a column weighted three and a second column weighted one, including the gap between them. Empty columns keep their shares when sizing children. In a partial row, the active horizontal alignment distributes that unused space among the visible children.
 
-For collapsible natural runs, set `maxRuns` and optionally mark the last child with `WrapChild(isOverflow: true)`. If content exceeds the limit, the final visible run reserves space for that child. With `expanded: true` the action follows all content. Read `runs`, `visibleCount` and `collapsible` from the container result. Each run includes source indices and physical bounds. Skip nodes with `visible == false` when drawing.
+For collapsible natural runs, set `maxRuns` and optionally mark the last child with `WrapChild(isOverflow: true)`. If content exceeds the limit, the final visible run reserves space for that child. With `expanded: true` the action follows all content. A Wrap collapsed to one run uses `justify` even when it shows an overflow action. Expanding to multiple runs applies `overflowAlignment` if set.
+
+Read `runs`, `visibleCount` and `collapsible` from the container result. Each run includes source indices and physical bounds. Skip nodes with `visible == false` when drawing.
 
 ## Measuring content and reading results
 

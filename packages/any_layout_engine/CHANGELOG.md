@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 1.2.0
+
+### Wrap
+
+- Added `WrapStyle.overflowAlignment` to override `justify` for every run
+  when multiple runs are visible, including fixed-column rows and expanded
+  layouts. A single visible run or an omitted override keeps `justify`.
+
 ## 1.1.0
 
 ### Wrap
