@@ -144,12 +144,17 @@ class FlexStyle extends ContainerStyle {
 }
 
 /// Horizontal runs of loosely measured children or independently weighted rows.
+///
+/// [justify] and [alignContent] distribute spare space after wrapping. Both
+/// support start, end, center, spaceBetween, spaceAround and spaceEvenly.
 class WrapStyle extends ContainerStyle {
   const WrapStyle({
     this.columns,
     this.gap = 0,
     this.runGap = 0,
+    this.justify = AlignmentMode.start,
     AlignmentMode? align,
+    this.alignContent = AlignmentMode.start,
     FlowDirection direction = FlowDirection.ltr,
     this.maxRuns,
     this.expanded = false,
@@ -157,6 +162,8 @@ class WrapStyle extends ContainerStyle {
        assert(maxRuns == null || maxRuns > 0 && columns == null),
        assert(gap >= 0 && gap < double.infinity),
        assert(runGap >= 0 && runGap < double.infinity),
+       assert(justify != AlignmentMode.stretch && justify != AlignmentMode.baseline),
+       assert(alignContent != AlignmentMode.stretch && alignContent != AlignmentMode.baseline),
        assert(
          align == null ||
              align == AlignmentMode.start ||
@@ -170,7 +177,17 @@ class WrapStyle extends ContainerStyle {
 
   final int? columns, maxRuns;
   final double gap, runGap;
+
+  /// Distributes extra width within each run from the logical start edge.
+  final AlignmentMode justify;
+
+  /// Positions children vertically within a run. Defaults to start for
+  /// natural runs and center for fixed columns.
   final AlignmentMode align;
+
+  /// Distributes extra height among the visible runs, from top to bottom.
+  final AlignmentMode alignContent;
+
   final bool expanded;
 }
 

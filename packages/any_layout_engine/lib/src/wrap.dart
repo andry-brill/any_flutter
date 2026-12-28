@@ -15,11 +15,26 @@ class _WrapRun {
   final items = <_WrapItem>[];
   int columns = 0;
   double weight = 0;
+  double height = 0, ascent = 0;
   double get width => items.isEmpty ? 0 : items.last.start + items.last.frame.w;
 
   void add(_WrapItem item) {
     item.start = items.isEmpty ? 0 : width + item.gap;
     items.add(item);
+  }
+
+  void resolveHeight(AlignmentMode align) {
+    var descent = 0.0;
+    for (final item in items) {
+      final frame = item.frame;
+      height = math.max(height, frame.h);
+      if (align == AlignmentMode.baseline) {
+        final a = frame.baseline ?? frame.h;
+        ascent = math.max(ascent, a);
+        descent = math.max(descent, frame.h - a);
+      }
+    }
+    height = math.max(height, ascent + descent);
   }
 
   LayoutRun snapshot(Map<Object, NodeLayout> nodes) {
@@ -175,46 +190,48 @@ _Frame _wrap(_Solver solver, Object id, WrapStyle style, LayoutInput input) {
     }
   }
 
-  final natural = runs.fold(0.0, (width, run) => math.max(width, run.width));
-  final width = input.x.constrain(columns != null && runs.isNotEmpty ? available : natural);
-  var top = 0.0;
+  // Only the final visible items contribute to run sizes and free space.
+  var naturalWidth = 0.0, naturalHeight = 0.0;
+  for (final run in runs) {
+    run.resolveHeight(style.align);
+    naturalWidth = math.max(naturalWidth, run.width);
+    if (run != runs.first) naturalHeight += runGap;
+    naturalHeight += run.height;
+  }
+  final width = input.x.constrain(columns != null && runs.isNotEmpty ? available : naturalWidth);
+  final height = input.y.constrain(naturalHeight);
+  final runSpacing = _spacing(style.alignContent, _nonneg(height - naturalHeight), runs.length);
+  var top = runSpacing.lead;
   Object? source;
   double? distance;
   for (final run in runs) {
-    if (run != runs.first) top += runGap;
-    var height = 0.0, ascent = 0.0, descent = 0.0;
+    if (run != runs.first) top += runGap + runSpacing.between;
+    final spacing = _spacing(style.justify, _nonneg(width - run.width), run.items.length);
+    var shift = spacing.lead;
     for (final item in run.items) {
-      final frame = item.frame;
-      height = math.max(height, frame.h);
-      if (style.align == AlignmentMode.baseline) {
-        final a = frame.baseline ?? frame.h;
-        ascent = math.max(ascent, a);
-        descent = math.max(descent, frame.h - a);
-      }
-    }
-    height = math.max(height, ascent + descent);
-    for (final item in run.items) {
-      if (style.align == AlignmentMode.stretch && item.frame.h != height) {
-        item.frame = measure(item, width: item.frame.w, height: height);
+      if (style.align == AlignmentMode.stretch && item.frame.h != run.height) {
+        item.frame = measure(item, width: item.frame.w, height: run.height);
       }
       final frame = item.frame;
-      frame.x = style.direction == FlowDirection.ltr ? item.start : width - item.start - frame.w;
+      final start = item.start + shift;
+      frame.x = style.direction == FlowDirection.ltr ? start : width - start - frame.w;
+      shift += spacing.between;
       frame.y =
           top +
           (style.align == AlignmentMode.baseline
-              ? ascent - (frame.baseline ?? frame.h)
-              : _spacing(style.align, height - frame.h, 1).lead);
+              ? run.ascent - (frame.baseline ?? frame.h)
+              : _spacing(style.align, run.height - frame.h, 1).lead);
       if (source == null && frame.baseline != null) {
         source = item.id;
         distance = frame.y + frame.baseline!;
       }
     }
-    top += height;
+    top += run.height;
   }
   return _Frame(
     id,
     width,
-    input.y.constrain(top),
+    height,
     input,
     children: [for (final item in items) item.frame, if (action != null) action.frame],
     runs: runs,

@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 1.1.0
+
+### Wrap
+
+- Added `WrapStyle.justify` for children within each run and
+  `WrapStyle.alignContent` for runs within the container. Both support
+  `start`, `end`, `center`, `spaceBetween`, `spaceAround` and `spaceEvenly`.
+- Both options default to `start`, preserving existing layouts. Alignment
+  respects RTL, custom gaps, weighted columns and visible overflow actions.
+
 ## 1.0.0
 
 ### Layout and measurement
