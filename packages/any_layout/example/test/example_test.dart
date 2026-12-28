@@ -209,11 +209,17 @@ void main() {
     await choose('Run alignment', 'End');
     expect(box.resolvedRuns.single.bounds.bottom, box.size.height);
     expect(box.resolvedRuns.single.bounds.x, 0);
+    await choose('When wrapped', 'End');
+    expect(box.resolvedRuns.single.bounds.x, 0);
     await tester.ensureVisible(button('toggle-categories'));
     await tester.tap(button('toggle-categories'));
     await tester.pumpAndSettle();
     expect(box.resolvedRuns.length, greaterThan(1));
     expect(box.resolvedRuns.last.bounds.bottom, box.size.height);
+    for (final run in box.resolvedRuns) {
+      expect(run.bounds.right, box.size.width);
+    }
+    await choose('When wrapped', 'Same as chips');
     expect(box.resolvedRuns.last.bounds.x, 0);
   });
 

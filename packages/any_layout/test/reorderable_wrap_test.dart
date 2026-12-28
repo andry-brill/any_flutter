@@ -115,6 +115,41 @@ void main() {
       }
     });
 
+    testWidgets('overflowAlignment moves reorderable drag handles with their runs in $direction', (tester) async {
+      for (final fixed in [false, true]) {
+        final moves = <(int, int)>[];
+        final items = [_item('a'), _item('b'), _item('c')];
+        void reorder(int from, int to) => moves.add((from, to));
+        final wrap = fixed
+            ? layout.ReorderableWrap.columns(
+                columns: 2,
+                spacing: 10,
+                overflowAlignment: WrapAlignment.end,
+                onReorder: reorder,
+                children: items,
+              )
+            : layout.ReorderableWrap(
+                spacing: 10,
+                overflowAlignment: WrapAlignment.end,
+                onReorder: reorder,
+                children: items,
+              );
+        await tester.pumpWidget(MaterialApp(home: frame(wrap, width: 100, direction: direction)));
+        final tail = tester.getRect(key('c'));
+        final rtl = direction == TextDirection.rtl;
+        expect(tail.top, 20);
+        expect(rtl ? tail.left : tail.right, rtl ? 0 : 100);
+        final target = tester.getCenter(key('a'));
+        final drag = await tester.startGesture(tail.center);
+        await tester.pump();
+        await drag.moveTo(target + Offset(rtl ? 4 : -4, 0));
+        await tester.pump();
+        await drag.up();
+        await tester.pumpAndSettle();
+        expect(moves, [(2, 0)]);
+      }
+    });
+
     testWidgets('natural runs move across a fixed slot in $direction and preserve focus', (tester) async {
       final ids = ['a', 'b', 'c'];
       final events = <String>[];

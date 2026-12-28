@@ -84,6 +84,7 @@ class ReorderableWrap extends _ReorderableCollection {
     this.runSpacing = 0,
     this.gapBetween,
     this.alignment = WrapAlignment.start,
+    this.overflowAlignment,
     this.runAlignment = WrapAlignment.start,
     this.crossAxisAlignment = CrossAxisAlignment.start,
     this.textBaseline,
@@ -106,6 +107,7 @@ class ReorderableWrap extends _ReorderableCollection {
     this.spacing = 0,
     this.runSpacing = 0,
     this.alignment = WrapAlignment.start,
+    this.overflowAlignment,
     this.runAlignment = WrapAlignment.start,
     this.crossAxisAlignment = CrossAxisAlignment.center,
     this.textBaseline,
@@ -119,6 +121,9 @@ class ReorderableWrap extends _ReorderableCollection {
 
   /// Distributes extra width within each run as in [layout.Wrap.alignment].
   final WrapAlignment alignment;
+
+  /// Overrides [alignment] for multiple visible runs as in [layout.Wrap.overflowAlignment].
+  final WrapAlignment? overflowAlignment;
 
   /// Distributes extra height among runs as in [layout.Wrap.runAlignment].
   final WrapAlignment runAlignment;
@@ -134,6 +139,7 @@ class ReorderableWrap extends _ReorderableCollection {
           runSpacing: runSpacing,
           gapBetween: gapBetween,
           alignment: alignment,
+          overflowAlignment: overflowAlignment,
           runAlignment: runAlignment,
           crossAxisAlignment: crossAxisAlignment,
           textDirection: textDirection,
@@ -147,6 +153,7 @@ class ReorderableWrap extends _ReorderableCollection {
           spacing: spacing,
           runSpacing: runSpacing,
           alignment: alignment,
+          overflowAlignment: overflowAlignment,
           runAlignment: runAlignment,
           crossAxisAlignment: crossAxisAlignment,
           textDirection: textDirection,

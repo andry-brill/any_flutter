@@ -1,6 +1,6 @@
 name: any_layout
 description: Build responsive Flutter rows, columns, grids and wraps with adaptive sizing, measured overflow and drag reordering.
-version: 1.1.0
+version: 1.2.0
 
 homepage: https://github.com/andry-brill/any_flutter
 repository: https://github.com/andry-brill/any_flutter/tree/main/packages/any_layout
@@ -30,7 +30,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  any_layout_engine: ^1.1.0
+  any_layout_engine: ^1.2.0
 
 dev_dependencies:
   material_ui: ^1.11.1

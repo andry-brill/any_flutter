@@ -104,7 +104,8 @@ Future<void> _checkGapsAndWrapping() async {
       height: 80,
       child: layout.Wrap(
         key: wrap,
-        alignment: WrapAlignment.end,
+        alignment: WrapAlignment.center,
+        overflowAlignment: WrapAlignment.end,
         runAlignment: WrapAlignment.spaceBetween,
         spacing: 8,
         children: const [SizedBox(width: 64, height: 20), SizedBox(width: 48, height: 20)],

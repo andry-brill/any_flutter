@@ -79,6 +79,33 @@ void main() {
         }
       }
     });
+
+    testWidgets('overflowAlignment switches every run at the fit boundary in $direction', (t) async {
+      final wrap = layout.Wrap(
+        alignment: WrapAlignment.center,
+        overflowAlignment: WrapAlignment.end,
+        gapBetween: (previous, next) => previous == 0 ? 6 : 4,
+        runSpacing: 8,
+        children: [tile('a', 40), tile('b', 30), tile('c', 50)],
+      );
+      for (final width in [160.0, 130.0, 129.0, 160.0]) {
+        await t.pumpWidget(frame(wrap, width: width, direction: direction));
+        final render = box(t), runs = render.resolvedRuns;
+        final a = t.getRect(key('a')), b = t.getRect(key('b')), c = t.getRect(key('c'));
+        double start(Rect rect) => direction == TextDirection.ltr ? rect.left : width - rect.right;
+        if (width < 130) {
+          expect(runs, hasLength(2));
+          expect((start(a), start(b), start(c)), (53, 99, 79));
+          expect(c.top, a.bottom + 8);
+        } else {
+          expect(runs.single.bounds.width, 130);
+          final inset = (width - 130) / 2;
+          expect((start(a), start(b), start(c)), (inset, inset + 46, inset + 80));
+        }
+        expect(render.getDryLayout(render.constraints), render.size);
+        expect(render.resolvedRuns, same(runs));
+      }
+    });
   }
 
   testWidgets('alignment preserves loose and unbounded sizes and handles empty runs', (t) async {
@@ -153,6 +180,42 @@ void main() {
     expect(box(t).resolvedRuns.single.children.last.span, 2);
   });
 
+  testWidgets('changing and clearing overflowAlignment preserves column widths and spans', (t) async {
+    final items = [
+      layout.Expanded(flex: 2, child: tile('a', 1)),
+      layout.WrapItem(span: 2, child: tile('b', 1)),
+      layout.WrapItem(span: 2, child: tile('c', 1)),
+    ];
+    for (final (mode, starts) in const [
+      (WrapAlignment.start, [0, 44, 0]),
+      (WrapAlignment.end, [24, 68, 58]),
+      (WrapAlignment.center, [12, 56, 29]),
+      (WrapAlignment.spaceBetween, [0, 68, 0]),
+      (WrapAlignment.spaceAround, [6, 62, 29]),
+      (WrapAlignment.spaceEvenly, [8, 60, 29]),
+      (null, [12, 56, 29]),
+    ]) {
+      await t.pumpWidget(
+        frame(
+          layout.Wrap.columns(
+            columns: 4,
+            spacing: 4,
+            alignment: WrapAlignment.center,
+            overflowAlignment: mode,
+            children: items,
+          ),
+          width: 112,
+        ),
+      );
+      final runs = box(t).resolvedRuns;
+      expect(runs.map((run) => run.children.length), [2, 1]);
+      final placements = runs.expand((run) => run.children);
+      expect(placements.map((item) => item.span), [1, 2, 2]);
+      expect(placements.map((item) => item.bounds.width), [40, 44, 54]);
+      expect(placements.map((item) => item.bounds.x), starts);
+    }
+  });
+
   testWidgets('the aligned overflow action remains tappable when collapsed and expanded', (t) async {
     var expanded = false;
     await t.pumpWidget(
@@ -160,6 +223,7 @@ void main() {
         StatefulBuilder(
           builder: (_, update) => layout.Wrap(
             alignment: WrapAlignment.end,
+            overflowAlignment: WrapAlignment.center,
             runAlignment: WrapAlignment.center,
             spacing: 4,
             runSpacing: 4,
@@ -183,10 +247,12 @@ void main() {
     await t.tapAt(const Offset(75, 52));
     await t.pumpAndSettle();
     expect(box(t).resolvedRuns.map((run) => run.bounds.y), [18, 42, 66]);
-    expect(t.getTopLeft(key('more')), const Offset(60, 66));
-    await t.tapAt(const Offset(75, 76));
+    expect(t.getTopLeft(key('item 0')), const Offset(7, 18));
+    expect(t.getTopLeft(key('more')), const Offset(30, 66));
+    await t.tapAt(const Offset(45, 76));
     await t.pumpAndSettle();
     expect(box(t).resolvedRuns.single.children.last.isOverflow, isTrue);
+    expect(t.getTopLeft(key('more')), const Offset(60, 42));
   });
 
   testWidgets('responsive children receive the full loose width and unlimited height on every run', (t) async {

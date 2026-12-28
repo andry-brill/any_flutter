@@ -19,6 +19,7 @@ class Wrap extends StatefulWidget {
     this.runSpacing = 0,
     this.gapBetween,
     this.alignment = WrapAlignment.start,
+    this.overflowAlignment,
     this.runAlignment = WrapAlignment.start,
     this.crossAxisAlignment = CrossAxisAlignment.start,
     this.textDirection,
@@ -40,6 +41,7 @@ class Wrap extends StatefulWidget {
     this.spacing = 0,
     this.runSpacing = 0,
     this.alignment = WrapAlignment.start,
+    this.overflowAlignment,
     this.runAlignment = WrapAlignment.start,
     this.crossAxisAlignment = CrossAxisAlignment.center,
     this.textDirection,
@@ -60,6 +62,10 @@ class Wrap extends StatefulWidget {
   /// Distributes extra width within each run, following [textDirection].
   /// In a partial [Wrap.columns] row, child widths keep their allocated shares.
   final WrapAlignment alignment;
+
+  /// Overrides [alignment] for every run when more than one run is visible.
+  /// A Wrap collapsed to a single run still uses [alignment].
+  final WrapAlignment? overflowAlignment;
 
   /// Distributes extra height among the visible runs, from top to bottom.
   final WrapAlignment runAlignment;
@@ -161,6 +167,7 @@ class _WrapState extends State<Wrap> {
   @override
   Widget build(BuildContext context) {
     final builder = widget.overflowBuilder;
+    final overflowAlignment = widget.overflowAlignment;
     final limited = widget.maxRuns != null;
     final style = WrapStyle(
       columns: widget.columns,
@@ -168,6 +175,7 @@ class _WrapState extends State<Wrap> {
       gap: widget.spacing,
       runGap: widget.runSpacing,
       justify: _wrapAlignment(widget.alignment),
+      overflowAlignment: overflowAlignment == null ? null : _wrapAlignment(overflowAlignment),
       align: _cross(widget.crossAxisAlignment),
       alignContent: _wrapAlignment(widget.runAlignment),
       maxRuns: widget.maxRuns,

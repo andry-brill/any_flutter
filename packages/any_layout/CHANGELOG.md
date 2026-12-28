@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## 1.2.0
+
+### Wrap alignment
+
+- Added optional `overflowAlignment` to `Wrap`, `Wrap.columns`, `ReorderableWrap`
+  and `ReorderableWrap.columns`. It accepts all six Flutter `WrapAlignment`
+  values and overrides `alignment` for every run when multiple runs are visible.
+  A single visible run or an omitted override keeps the existing alignment.
+- Updated `any_layout_engine` to `^1.2.0` and added a **When wrapped** control
+  to the account preview.
+
 ## 1.1.0
 
 ### Wrap alignment

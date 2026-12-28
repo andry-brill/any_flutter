@@ -29,6 +29,7 @@ class _Preview extends StatefulWidget {
 class _PreviewState extends State<_Preview> {
   double fraction = 1;
   WrapAlignment alignment = WrapAlignment.end;
+  WrapAlignment? overflowAlignment;
   WrapAlignment runAlignment = WrapAlignment.center;
   static const originalPriorities = ['Rent', 'Savings', 'Travel'];
   final priorities = originalPriorities.toList();
@@ -71,6 +72,12 @@ class _PreviewState extends State<_Preview> {
                       final width = math.max(unit * 4, constraints.maxWidth * fraction);
                       final controls = [
                         _alignmentMenu('Chip alignment', alignment, (value) => setState(() => alignment = value)),
+                        _alignmentMenu(
+                          'When wrapped',
+                          overflowAlignment,
+                          (value) => setState(() => overflowAlignment = value),
+                          reset: () => setState(() => overflowAlignment = null),
+                        ),
                         _alignmentMenu('Run alignment', runAlignment, (value) => setState(() => runAlignment = value)),
                       ];
                       Widget toolbar(bool compacts) {
@@ -98,9 +105,14 @@ class _PreviewState extends State<_Preview> {
                           SizedBox(
                             key: const ValueKey('preview'),
                             width: width,
-                            child: AccountPreview(alignment: alignment, runAlignment: runAlignment),
+                            child: AccountPreview(
+                              alignment: alignment,
+                              overflowAlignment: overflowAlignment,
+                              runAlignment: runAlignment,
+                            ),
                           ),
-                          if (constraints.maxWidth >= 24 * MediaQuery.textScalerOf(context).scale(unit))
+                          if (constraints.maxWidth >=
+                              controls.length * 12 * MediaQuery.textScalerOf(context).scale(unit))
                             Row(
                               spacing: unit,
                               children: [for (final control in controls) Expanded(child: control)],
@@ -128,13 +140,14 @@ class _PreviewState extends State<_Preview> {
   }
 }
 
-Widget _alignmentMenu(String label, WrapAlignment value, ValueChanged<WrapAlignment> select) =>
+Widget _alignmentMenu(String label, WrapAlignment? value, ValueChanged<WrapAlignment> select, {VoidCallback? reset}) =>
     DropdownButtonFormField<WrapAlignment>(
       key: ValueKey(label),
       initialValue: value,
       isExpanded: true,
       decoration: InputDecoration(labelText: label, border: const OutlineInputBorder()),
       items: [
+        if (reset != null) const DropdownMenuItem<WrapAlignment>(child: Text('Same as chips')),
         for (final mode in WrapAlignment.values)
           DropdownMenuItem(
             value: mode,
@@ -149,7 +162,11 @@ Widget _alignmentMenu(String label, WrapAlignment value, ValueChanged<WrapAlignm
           ),
       ],
       onChanged: (mode) {
-        if (mode != null) select(mode);
+        if (mode == null) {
+          reset?.call();
+        } else {
+          select(mode);
+        }
       },
     );
 
@@ -317,9 +334,10 @@ class CategoryGrid extends StatelessWidget {
 
 /// The same interactive card can be embedded at any available width.
 class AccountPreview extends StatefulWidget {
-  const AccountPreview({super.key, required this.alignment, required this.runAlignment});
+  const AccountPreview({super.key, required this.alignment, this.overflowAlignment, required this.runAlignment});
 
   final WrapAlignment alignment, runAlignment;
+  final WrapAlignment? overflowAlignment;
 
   @override
   State<AccountPreview> createState() => _AccountPreviewState();
@@ -419,6 +437,7 @@ class _AccountPreviewState extends State<AccountPreview> {
                   unit,
                   () => setState(() => expanded = !expanded),
                   alignment: widget.alignment,
+                  overflowAlignment: widget.overflowAlignment,
                   runAlignment: widget.runAlignment,
                 ),
               ),
@@ -454,9 +473,11 @@ Widget categoryWrap(
   double unit,
   VoidCallback toggle, {
   required WrapAlignment alignment,
+  WrapAlignment? overflowAlignment,
   required WrapAlignment runAlignment,
 }) => layout.Wrap(
   alignment: alignment,
+  overflowAlignment: overflowAlignment,
   runAlignment: runAlignment,
   maxRuns: 1,
   expanded: expanded,
