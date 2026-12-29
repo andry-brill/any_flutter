@@ -16,7 +16,6 @@ import 'presentation.dart';
 /// order of preference. Only the visible alternative contributes semantics
 /// and participates in selection. In a Flutter SelectionArea, custom ellipses
 /// copy as three periods and a stretched gap copies as two spaces.
-/// Set [maxLines] to null to wrap ordinary text without a line limit.
 class Text extends StatelessWidget {
   /// Displays [content] with optional [compacts] in order of preference.
   ///
@@ -27,6 +26,7 @@ class Text extends StatelessWidget {
     super.key,
     this.compacts = const [],
     this.style,
+    this.softWrap,
     this.maxLines = 1,
     this.ellipsis,
     this.overflow,
@@ -48,7 +48,12 @@ class Text extends StatelessWidget {
   /// Base typography shared by all alternatives.
   final TextStyle? style;
 
-  /// Positive line limit, or null for ordinary, unlimited text.
+  /// Whether ordinary text can wrap at soft line breaks.
+  /// Defaults to [DefaultTextStyle.softWrap]. Use false with [TextOverflow.clip]
+  /// to clip each line at the available width.
+  final bool? softWrap;
+
+  /// Positive line limit, or null to inherit the limit for ordinary text.
   final int? maxLines;
 
   /// Placement for overflow. Defaults to end for labels and middle for pairs.
@@ -104,6 +109,7 @@ class Text extends StatelessWidget {
         textDirection: textDirection,
         textScaler: textScaler,
         locale: locale,
+        softWrap: softWrap,
         overflow: policy,
         maxLines: maxLines,
         semanticsLabel: semanticsLabel,

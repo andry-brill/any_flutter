@@ -44,7 +44,7 @@ const progress = text.Text(
 
 ## Example
 
-Change the width, text scale and reading direction. Drag across the text samples to copy a selection. The last two samples combine uppercase and padding modifiers and paint three calendar cells with one custom painter.
+Change the width, text scale and reading direction. As you narrow the samples, the paragraph wraps and the train details stay on two lines. Drag across the text to copy a selection. The last two samples combine uppercase and padding modifiers and paint three calendar cells with one custom painter.
 
 ![Start, middle and end ellipsis on the same filename, styled spans, combined modifiers and multiline text](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_text/screenshots/overview_2.png)
 
@@ -228,6 +228,19 @@ const file = text.Text(
 
 `maxLines` defaults to 1. Set it to a larger positive integer or null for native multiline rendering. Multiline ignores alternatives and preserves authored line breaks. A stretched primary or custom start/middle ellipsis requires a single line.
 
+Use `softWrap` on `text.Text` or `text.TextLayout` to control automatic line breaks. Both inherit `DefaultTextStyle.softWrap` when you omit it. A layout without a context defaults to wrapping. This example keeps each line at its natural width and clips the excess.
+
+```dart
+const trip = text.Text(
+  text.TextContent.plain('London King’s Cross to Edinburgh Waverley\nPlatform 6 · Departs at 14:35'),
+  softWrap: false,
+  maxLines: null,
+  overflow: TextOverflow.clip,
+);
+```
+
+Disabling wrapping leaves the line limit and whitespace policy in place. With a finite line limit, ordinary text defaults to `TextOverflow.ellipsis`. Flutter still uses the available width for ellipsis even with `softWrap: false`. Choose `clip`, `fade` or `visible` for horizontal overflow.
+
 Single-line labels default to `text.WhitespaceModifier.collapse`. This collapses adjacent ordinary spaces, CR, LF, U+2028 and U+2029 across runs, preserving tabs, nonbreaking spaces and one space at either edge. Multiline labels default to `text.WhitespaceModifier.preserve`. Use `modifiers: [text.WhitespaceModifier.preserve]` to keep authored spacing on a single line, or choose `collapse` for multiline text. The last explicit whitespace modifier wins, including over an adapter default. An empty list keeps the line-based default.
 
 For non-widget consumers, `text.WhitespaceModifier.collapse.startSequence()` returns a function that accepts successive strings. Pass null at a protected object to start a new sequence. Use a fresh sequence per label.
@@ -267,7 +280,7 @@ Only the displayed alternative participates. Copy uses the characters after norm
 
 ## Canvas layout
 
-`text.TextLayout` prepares a label without building widgets. Measure it before positioning it, then paint it as often as needed. This example centers a chart label beneath two matching plots.
+`text.TextLayout` prepares a label without building widgets. Measure it before positioning it, then paint it as often as needed. This example centers a chart label beneath two matching plots. If even the shortest date is too wide, it fades at the trailing edge.
 
 ```dart
 void paintLabels(Canvas canvas, double plotWidth) {
@@ -277,6 +290,8 @@ void paintLabels(Canvas canvas, double plotWidth) {
       text.TextContent.plain('Wed, 16 Dec'),
       text.TextContent.plain('16 Dec'),
     ],
+    softWrap: false,
+    overflow: TextOverflow.fade,
     style: const TextStyle(fontSize: 14, color: Color(0xff343943)),
   );
   try {

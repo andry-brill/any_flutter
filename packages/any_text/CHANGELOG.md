@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## 1.2.0
+
+### Layout
+
+- Added `softWrap` to `Text` and `TextLayout` to control automatic line breaks
+  independently of line limits and whitespace handling. Omit it to keep the
+  inherited setting, or use `softWrap: false` with `TextOverflow.clip` to clip
+  each line at the available width.
+
 ## 1.1.0
 
 ### Selection

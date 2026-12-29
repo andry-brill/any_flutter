@@ -24,11 +24,15 @@ final class TextLayout {
   /// are an empty [TextStyle], left-to-right direction, start alignment and
   /// no scaling. Supply [context] during build to resolve deferred sources and
   /// inherit typography, direction, scaling and locale. It is not retained.
+  ///
+  /// [softWrap] controls automatic line breaks for ordinary text. It defaults
+  /// to [DefaultTextStyle.softWrap] with a [context] and true without one.
   TextLayout(
     TextSource content, {
     BuildContext? context,
     List<TextSource> compacts = const [],
     TextStyle? style,
+    bool? softWrap,
     int? maxLines = 1,
     TextEllipsis? ellipsis,
     TextOverflow? overflow,
@@ -76,7 +80,7 @@ final class TextLayout {
                    (context == null ? null : DefaultTextHeightBehavior.maybeOf(context)),
              ),
              policy,
-             defaults?.softWrap ?? true,
+             softWrap ?? defaults?.softWrap ?? true,
            );
          },
        );

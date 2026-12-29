@@ -199,6 +199,105 @@ void main() {
     recorder.endRecording().dispose();
   });
 
+  testWidgets('soft wrapping inherits or overrides the surrounding style and keeps explicit breaks', (tester) async {
+    const label = text.TextContent.plain('AA BB\nCC');
+    for (final (inherited, softWrap, height) in [
+      (false, null, 28.0),
+      (false, true, 42.0),
+      (true, false, 28.0),
+      (true, null, 42.0),
+    ]) {
+      await pumpText(
+        tester,
+        DefaultTextStyle.merge(
+          softWrap: inherited,
+          child: text.Text(label, softWrap: softWrap, maxLines: null),
+        ),
+        width: 42,
+      );
+      final target = find.byType(text.Text);
+      final box = tester.renderObject<RenderBox>(target);
+      final layout = text.TextLayout(label, context: tester.element(target), softWrap: softWrap, maxLines: null);
+      addTearDown(layout.dispose);
+      expect(box.size, Size(42, height));
+      expect(layout.layout(box.constraints), box.size);
+      expect(layout.size, box.getDryLayout(box.constraints));
+      expect(layout.baseline(), box.getDryBaseline(box.constraints, TextBaseline.alphabetic));
+      expect(layout.naturalWidth, 70);
+      expect(layout.plainText, 'AA BB\nCC');
+    }
+  });
+
+  testWidgets('an inherited one-line limit still truncates at an explicit break with soft wrapping off', (
+    tester,
+  ) async {
+    const label = text.TextContent.plain('AA BB\nCC');
+    await pumpText(
+      tester,
+      DefaultTextStyle.merge(maxLines: 1, child: const text.Text(label, maxLines: null, softWrap: false)),
+      width: 42,
+    );
+    final target = find.byType(text.Text);
+    final paragraph = tester.renderObject<RenderParagraph>(target);
+    final layout = text.TextLayout(label, context: tester.element(target), maxLines: null, softWrap: false);
+    addTearDown(layout.dispose);
+    expect(layout.layout(paragraph.constraints), const Size(42, 14));
+    expect(paragraph.size, layout.size);
+    expect(layout.plainText, 'AA BB\nCC');
+    expect(paragraph.text.toPlainText(), layout.plainText);
+    expect(paragraph.didExceedMaxLines, isTrue);
+    expect(layout.didExceedMaxLines, isTrue);
+  });
+
+  testWidgets('standalone wrapping respects line limits, native ellipsis and whitespace overrides', (tester) async {
+    const label = text.TextContent.plain('AA BB\nCC');
+    for (final (wrap, lines, overflow, whitespace, height, exceeded) in [
+      (null, null, TextOverflow.clip, null, 42.0, false),
+      (true, 1, TextOverflow.clip, null, 14.0, true),
+      (false, 1, TextOverflow.clip, null, 14.0, false),
+      (false, 1, TextOverflow.clip, text.WhitespaceModifier.preserve, 14.0, true),
+      (false, 2, TextOverflow.clip, null, 28.0, false),
+      (false, 2, null, null, 28.0, true),
+      (false, null, TextOverflow.clip, text.WhitespaceModifier.collapse, 14.0, false),
+    ]) {
+      final layout = text.TextLayout(
+        label,
+        style: _style,
+        softWrap: wrap,
+        maxLines: lines,
+        overflow: overflow,
+        modifiers: [?whitespace],
+      );
+      addTearDown(layout.dispose);
+      expect(layout.layout(const BoxConstraints(maxWidth: 42)).height, height);
+      expect(layout.didExceedMaxLines, exceeded);
+    }
+  });
+
+  testWidgets('a single line fades at the bottom when wrapping and at the trailing edge otherwise', (tester) async {
+    const label = text.TextContent.plain('AB CD EF');
+    for (final wrap in [true, false]) {
+      await pumpText(
+        tester,
+        RepaintBoundary(
+          key: const Key('capture'),
+          child: text.Text(label, softWrap: wrap, maxLines: 1, overflow: TextOverflow.fade),
+        ),
+        width: 70,
+      );
+      final layout = text.TextLayout(label, style: _style, softWrap: wrap, maxLines: 1, overflow: TextOverflow.fade);
+      addTearDown(layout.dispose);
+      expect(layout.layout(const BoxConstraints.tightFor(width: 70)), const Size(70, 14));
+      expect(layout.didExceedMaxLines, wrap);
+      final pixels = await _comparePixels(tester, layout, 'single-line fade softWrap=$wrap', offset: Offset.zero);
+      // The test font fills each 14 px glyph. Sample the bottom of A and the right edge of D.
+      int alpha(int x, int y) => pixels[(y * 70 + x) * 4 + 3];
+      final faded = inExclusiveRange(0, 255);
+      expect(alpha(3, 11), wrap ? faded : 255);
+      expect(alpha(66, 3), wrap ? 255 : faded);
+    }
+  });
+
   testWidgets('inherited typography and horizontal fades survive relayout in both directions', (tester) async {
     const label = text.TextContent.rich(
       TextSpan(
@@ -260,43 +359,58 @@ void main() {
       text.Text(text.TextContent.plain('One\nTwo\nThree'), maxLines: 2, overflow: TextOverflow.fade),
       text.Text(text.TextContent.plain('Very long label'), overflow: TextOverflow.clip),
       text.Text(text.TextContent.plain('Very long label'), overflow: TextOverflow.visible),
+      text.Text(_rich, softWrap: false, overflow: TextOverflow.clip),
+      text.Text(_rich, softWrap: false, maxLines: null, overflow: TextOverflow.visible),
+      text.Text(_rich, softWrap: false, maxLines: 2, overflow: TextOverflow.ellipsis),
+      text.Text(_rich, softWrap: true, ellipsis: text.TextEllipsis.middle),
+      text.Text(_pair, softWrap: true),
+      text.Text(
+        text.TextContent.plain('Long primary label'),
+        compacts: [_rich],
+        softWrap: false,
+        overflow: TextOverflow.fade,
+      ),
     ];
     final registrar = _Registrar();
     for (final sample in paragraphs) {
-      for (final (width, direction) in [(125.0, TextDirection.rtl), (267.0, TextDirection.ltr)]) {
-        for (final selectable in [false, true]) {
-          await pumpText(
-            tester,
-            RepaintBoundary(
-              key: const Key('capture'),
-              child: Padding(
-                padding: const EdgeInsets.all(7),
-                child: selectable ? SelectionRegistrarScope(registrar: registrar, child: sample) : sample,
-              ),
-            ),
-            width: width + 14,
-            scale: 1.25,
-            direction: direction,
-          );
-          final layout = text.TextLayout(
-            sample.content,
-            context: tester.element(find.byType(text.Text)),
-            compacts: sample.compacts,
-            textAlign: sample.textAlign,
-            maxLines: sample.maxLines,
-            ellipsis: sample.ellipsis,
-            overflow: sample.overflow,
-            modifiers: sample.modifiers,
-          );
-          try {
-            expect(layout.layout(BoxConstraints.tightFor(width: width)), tester.getSize(find.byType(text.Text)));
-            await _comparePixels(
+      for (final width in [125.0, 267.0]) {
+        for (final direction in TextDirection.values) {
+          for (final selectable in [false, true]) {
+            await pumpText(
               tester,
-              layout,
-              '${sample.content} ${sample.ellipsis} $width $direction selectable=$selectable',
+              RepaintBoundary(
+                key: const Key('capture'),
+                child: Padding(
+                  padding: const EdgeInsets.all(7),
+                  child: selectable ? SelectionRegistrarScope(registrar: registrar, child: sample) : sample,
+                ),
+              ),
+              width: width + 14,
+              scale: 1.25,
+              direction: direction,
             );
-          } finally {
-            layout.dispose();
+            final layout = text.TextLayout(
+              sample.content,
+              context: tester.element(find.byType(text.Text)),
+              compacts: sample.compacts,
+              textAlign: sample.textAlign,
+              softWrap: sample.softWrap,
+              maxLines: sample.maxLines,
+              ellipsis: sample.ellipsis,
+              overflow: sample.overflow,
+              modifiers: sample.modifiers,
+            );
+            try {
+              expect(layout.layout(BoxConstraints.tightFor(width: width)), tester.getSize(find.byType(text.Text)));
+              await _comparePixels(
+                tester,
+                layout,
+                '${sample.content} ${sample.ellipsis} ${sample.overflow} softWrap=${sample.softWrap} '
+                '$width $direction selectable=$selectable',
+              );
+            } finally {
+              layout.dispose();
+            }
           }
         }
       }
@@ -306,26 +420,32 @@ void main() {
   });
 }
 
-Future<void> _comparePixels(WidgetTester tester, text.TextLayout layout, String description) async {
+Future<Uint8List> _comparePixels(
+  WidgetTester tester,
+  text.TextLayout layout,
+  String description, {
+  Offset offset = const Offset(7, 7),
+}) async {
   final boundary = tester.renderObject<RenderRepaintBoundary>(find.byKey(const Key('capture')));
-  final samePixels = await tester.runAsync(() async {
+  final pixels = await tester.runAsync(() async {
     final expected = await boundary.toImage();
     final recorder = ui.PictureRecorder();
     final canvas = Canvas(recorder);
     final before = canvas.getSaveCount();
-    layout.paint(canvas, const Offset(7, 7));
+    layout.paint(canvas, offset);
     expect(canvas.getSaveCount(), before);
     final picture = recorder.endRecording();
     final actual = await picture.toImage(expected.width, expected.height);
     try {
       final a = await actual.toByteData(format: ui.ImageByteFormat.rawRgba);
       final b = await expected.toByteData(format: ui.ImageByteFormat.rawRgba);
-      return listEquals(a!.buffer.asUint8List(), b!.buffer.asUint8List());
+      return (a!.buffer.asUint8List(), b!.buffer.asUint8List());
     } finally {
       expected.dispose();
       actual.dispose();
       picture.dispose();
     }
   });
-  expect(samePixels, isTrue, reason: description);
+  expect(listEquals(pixels!.$1, pixels.$2), isTrue, reason: description);
+  return pixels.$1;
 }

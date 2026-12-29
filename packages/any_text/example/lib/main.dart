@@ -173,6 +173,15 @@ class _SpecimenState extends State<_Specimen> {
         maxLines: 3,
       ),
     ),
+    (
+      'Train details · soft wrapping off',
+      text.Text(
+        text.TextContent.plain('London King’s Cross to Edinburgh Waverley\nPlatform 6 · Departs at 14:35'),
+        softWrap: false,
+        maxLines: null,
+        overflow: TextOverflow.clip,
+      ),
+    ),
   ];
 
   Widget slider(String name, String value, Slider control) => Column(

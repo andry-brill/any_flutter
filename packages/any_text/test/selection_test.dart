@@ -179,6 +179,20 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('select all keeps the full clipped compact when soft wrapping is disabled', (tester) async {
+    final selection = _Selection(tester);
+    await selection.pump(
+      const text.Text(
+        text.TextContent.plain('London to Edinburgh'),
+        compacts: [text.TextContent.plain('Train  407')],
+        softWrap: false,
+        overflow: TextOverflow.clip,
+      ),
+      width: 84,
+    );
+    expect(await selection.selectAll(), 'Train 407');
+  });
+
   testWidgets('ellipsis alone, an empty result and restored text follow the available width', (tester) async {
     final selection = _Selection(tester);
     const sample = text.Text(
