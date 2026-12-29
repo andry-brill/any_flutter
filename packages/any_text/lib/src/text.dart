@@ -6,12 +6,16 @@ import 'package:flutter/widgets.dart' as flutter show Text;
 
 import 'content.dart';
 import 'ellipsis.dart';
+import 'measured.dart';
 import 'modifiers.dart';
+import 'presentation.dart';
 
 /// Displays the first presentation that fits, or abbreviates the last one.
 ///
 /// The primary presentation is always tried first. Use [compacts] in descending
-/// order of preference. Only the visible alternative contributes semantics.
+/// order of preference. Only the visible alternative contributes semantics
+/// and participates in selection. In a Flutter SelectionArea, custom ellipses
+/// copy as three periods and a stretched gap copies as two spaces.
 /// Set [maxLines] to null to wrap ordinary text without a line limit.
 class Text extends StatelessWidget {
   /// Displays [content] with optional [compacts] in order of preference.
@@ -78,101 +82,63 @@ class Text extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (maxLines != null && maxLines! <= 0) throw ArgumentError.value(maxLines, 'maxLines');
-    final primary = _presentation(context, content);
-    if (maxLines != 1 || compacts.isEmpty) return primary;
-    return _CompactText(children: [primary, for (final alternative in compacts) _presentation(context, alternative)]);
-  }
-
-  Widget _presentation(BuildContext context, TextSource source) {
-    final value = source.resolve(context);
-    final base = style?.merge(value.style) ?? value.style;
-    final placement = value.ellipsis ?? ellipsis;
-    final pair = value is StretchedContent ? value : null;
-    final inherited = pair?.modifiers ?? modifiers;
-    final adapters = pair == null ? requiredModifiers : _combine(requiredModifiers, pair.requiredModifiers);
-
-    TextSpan prepare(TextContent label) {
-      final input = switch (label) {
-        PlainContent() => TextSpan(text: label.text),
-        RichContent() => label.span,
-        StretchedContent() => throw UnsupportedError(
-          'Stretched pairs cannot be nested. Use plain or rich text for each endpoint.',
-        ),
-      };
-      return applySpanModifiers(
-        input,
-        label.modifiers ?? inherited,
-        _combine(adapters, label.requiredModifiers),
-        singleLine: maxLines == 1,
-      );
-    }
-
-    final first = pair?.start.resolve(context) ?? value;
-    final last = pair?.end.resolve(context);
-    final span = prepare(first);
-    if (pair == null && (placement == null || placement == TextEllipsis.end)) {
-      return flutter.Text.rich(
+    final registrar = SelectionContainer.maybeOf(context);
+    final children = prepareText<Widget>(
+      content,
+      context: context,
+      compacts: compacts,
+      style: style,
+      maxLines: maxLines,
+      ellipsis: ellipsis,
+      overflow: overflow,
+      textAlign: textAlign,
+      textDirection: textDirection,
+      textScaler: textScaler,
+      locale: locale,
+      modifiers: modifiers,
+      requiredModifiers: requiredModifiers,
+      native: (span, base, policy) => flutter.Text.rich(
         span,
         style: base,
         textAlign: textAlign,
         textDirection: textDirection,
         textScaler: textScaler,
         locale: locale,
-        overflow: value.overflow ?? overflow ?? (maxLines == null ? null : TextOverflow.ellipsis),
+        overflow: policy,
         maxLines: maxLines,
         semanticsLabel: semanticsLabel,
-      );
-    }
-    if (maxLines != 1) throw UnsupportedError('Stretched pairs and custom ellipsis require maxLines: 1.');
-    final defaults = DefaultTextStyle.of(context);
-    final resolved = defaults.style.merge(base);
-    final resolvedStyle = pair == null ? resolved.merge(span.style) : resolved;
-    TextSpan measured(TextSpan run, TextStyle? endpointStyle) {
-      _validateMeasured(run);
-      return TextSpan(style: resolved.merge(endpointStyle), children: [run]);
-    }
-
-    return _EllipsizedText(
-      start: measured(span, pair == null ? null : first.style),
-      end: last == null ? null : measured(prepare(last), last.style),
-      style: resolvedStyle,
-      type: placement ?? TextEllipsis.middle,
-      textAlign: pair == null ? textAlign ?? defaults.textAlign ?? TextAlign.start : TextAlign.start,
-      direction: textDirection ?? Directionality.of(context),
-      scaler: textScaler ?? MediaQuery.textScalerOf(context),
-      locale: locale ?? resolvedStyle.locale ?? Localizations.maybeLocaleOf(context),
-      semanticsLabel: semanticsLabel,
+      ),
+      measured: (text) =>
+          registrar == null ? _EllipsizedText(text, semanticsLabel) : _SelectableText(text, semanticsLabel),
     );
+    if (children.length == 1) return children.single;
+    if (registrar == null) return _CompactText(children: children);
+    return _SelectableCompacts(registrar, children);
   }
 }
 
-List<TextModifier> _combine(List<TextModifier> outer, List<TextModifier> inner) {
-  if (outer.isEmpty) return inner;
-  if (inner.isEmpty) return outer;
-  return [...outer, ...inner];
-}
-
-void _validateMeasured(InlineSpan span) {
-  if (span is! TextSpan || span.recognizer != null || span.onEnter != null || span.onExit != null) {
-    throw UnsupportedError('Measured ellipsis requires non-interactive TextSpan trees without embedded widgets.');
-  }
-  for (final child in span.children ?? const <InlineSpan>[]) {
-    _validateMeasured(child);
-  }
-}
+typedef _CompactSelection = ({ValueChanged<int> select, Set<int> fragmented});
 
 /// Selects complete text presentations already resolved and normalized to one line.
 class _CompactText extends MultiChildRenderObjectWidget {
-  const _CompactText({required super.children}) : assert(children.length > 0);
+  const _CompactText({required super.children, this.selection}) : assert(children.length > 0);
+
+  final _CompactSelection? selection;
 
   @override
-  RenderObject createRenderObject(BuildContext context) => _RenderCompactText();
+  _RenderCompactText createRenderObject(BuildContext context) => _RenderCompactText(selection);
+
+  @override
+  void updateRenderObject(BuildContext context, _RenderCompactText renderObject) {
+    renderObject.selection = selection;
+  }
 }
 
 class _CompactParentData extends ContainerBoxParentData<RenderBox> {}
 
 class _RenderCompactText extends RenderBox with ContainerRenderObjectMixin<RenderBox, _CompactParentData> {
+  _RenderCompactText(this.selection);
+  _CompactSelection? selection;
   RenderBox? _selected;
 
   @override
@@ -180,15 +146,14 @@ class _RenderCompactText extends RenderBox with ContainerRenderObjectMixin<Rende
     if (child.parentData is! _CompactParentData) child.parentData = _CompactParentData();
   }
 
-  RenderBox _choose(double width) {
-    var child = firstChild!;
-    while (true) {
-      if (child.getMaxIntrinsicWidth(double.infinity) <= width) return child;
-      final next = childAfter(child);
-      if (next == null) return child;
-      child = next;
+  Iterable<RenderBox> get _candidates sync* {
+    for (var child = firstChild; child != null; child = childAfter(child)) {
+      yield child;
     }
   }
+
+  (int, RenderBox) _choose(double width) =>
+      choosePresentation(_candidates.indexed, width, (item) => item.$2.getMaxIntrinsicWidth(double.infinity));
 
   @override
   double computeMinIntrinsicWidth(double height) {
@@ -203,26 +168,35 @@ class _RenderCompactText extends RenderBox with ContainerRenderObjectMixin<Rende
   double computeMaxIntrinsicWidth(double height) => firstChild!.getMaxIntrinsicWidth(height);
 
   @override
-  double computeMinIntrinsicHeight(double width) => _choose(width).getMinIntrinsicHeight(width);
+  double computeMinIntrinsicHeight(double width) => _choose(width).$2.getMinIntrinsicHeight(width);
 
   @override
-  double computeMaxIntrinsicHeight(double width) => _choose(width).getMaxIntrinsicHeight(width);
+  double computeMaxIntrinsicHeight(double width) => _choose(width).$2.getMaxIntrinsicHeight(width);
 
   @override
-  Size computeDryLayout(BoxConstraints constraints) => _choose(constraints.maxWidth).getDryLayout(constraints);
+  Size computeDryLayout(BoxConstraints constraints) => _choose(constraints.maxWidth).$2.getDryLayout(constraints);
 
   @override
   double? computeDryBaseline(BoxConstraints constraints, TextBaseline baseline) =>
-      _choose(constraints.maxWidth).getDryBaseline(constraints, baseline);
+      _choose(constraints.maxWidth).$2.getDryBaseline(constraints, baseline);
 
   @override
   double? computeDistanceToActualBaseline(TextBaseline baseline) => _selected?.getDistanceToActualBaseline(baseline);
 
   @override
   void performLayout() {
-    final selected = _choose(constraints.maxWidth);
+    final (index, selected) = _choose(constraints.maxWidth);
     selected.layout(constraints, parentUsesSize: true);
     size = selected.size;
+    if (selection case final selection?) {
+      // Flutter sorts fragments by geometry even in an inactive paragraph.
+      if (selection.fragmented.isNotEmpty) {
+        for (final (i, child) in _candidates.indexed) {
+          if (i != index && selection.fragmented.contains(i)) child.layout(constraints, parentUsesSize: true);
+        }
+      }
+      selection.select(index);
+    }
     if (_selected != selected) {
       _selected = selected;
       markNeedsSemanticsUpdate();
@@ -242,67 +216,136 @@ class _RenderCompactText extends RenderBox with ContainerRenderObjectMixin<Rende
   }
 }
 
-const _ellipsis = '...';
-const _stretchedSeparator = '  ';
+// All candidates are mounted for intrinsic measurement. Forward registrations
+// only from the chosen subtree, including selections inside native WidgetSpans.
+class _SelectableCompacts extends StatefulWidget {
+  const _SelectableCompacts(this.registrar, this.children);
 
-class _EllipsizedText extends LeafRenderObjectWidget {
-  const _EllipsizedText({
-    required this.start,
-    required this.end,
-    required this.style,
-    required this.type,
-    required this.direction,
-    required this.scaler,
-    required this.locale,
-    required this.textAlign,
-    required this.semanticsLabel,
-  });
-
-  final TextSpan start;
-  final TextSpan? end;
-  final TextEllipsis type;
-  final TextStyle style;
-  final TextAlign textAlign;
-  final TextDirection direction;
-  final TextScaler scaler;
-  final Locale? locale;
-  final String? semanticsLabel;
+  final SelectionRegistrar registrar;
+  final List<Widget> children;
 
   @override
-  _RenderEllipsizedText createRenderObject(BuildContext context) => _RenderEllipsizedText(this);
-
-  @override
-  void updateRenderObject(BuildContext context, _RenderEllipsizedText renderObject) => renderObject.update(this);
+  State<_SelectableCompacts> createState() => _SelectableCompactsState();
 }
 
-class _RenderEllipsizedText extends RenderBox {
-  _RenderEllipsizedText(this._widget);
-  _EllipsizedText _widget;
-  _EllipsizedLayout? _layout;
+class _SelectableCompactsState extends State<_SelectableCompacts> {
+  final List<_CandidateRegistrar> _registrars = [];
+  _CandidateRegistrar? _active;
 
-  void update(_EllipsizedText widget) {
-    final old = _widget;
-    _widget = widget;
-    if (old.start != widget.start ||
-        old.end != widget.end ||
-        old.style != widget.style ||
-        old.type != widget.type ||
-        old.textAlign != widget.textAlign ||
-        old.scaler != widget.scaler ||
-        old.direction != widget.direction ||
-        old.locale != widget.locale) {
+  // RenderParagraph splits selectable text on U+FFFC, whether it comes
+  // from a WidgetSpan or appears literally in a run of text.
+  static final _placeholder = String.fromCharCode(PlaceholderSpan.placeholderCodeUnit);
+
+  static bool _isFragmented(InlineSpan text) =>
+      !text.visitChildren((span) => span is TextSpan && !(span.text?.contains(_placeholder) ?? false));
+
+  void _select(int index) {
+    final next = _registrars[index];
+    if (_active != next) {
+      _active?.target = null;
+      _active = next;
+    }
+    next.target = widget.registrar;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    while (_registrars.length < widget.children.length) {
+      _registrars.add(_CandidateRegistrar());
+    }
+    _registrars.length = widget.children.length;
+    if (_active != null) _active!.target = widget.registrar;
+    return _CompactText(
+      selection: (
+        select: _select,
+        fragmented: {
+          for (final (i, child) in widget.children.indexed)
+            if (child is flutter.Text && _isFragmented(child.textSpan!)) i,
+        },
+      ),
+      children: [
+        for (final (i, child) in widget.children.indexed)
+          SelectionRegistrarScope(registrar: _registrars[i], child: child),
+      ],
+    );
+  }
+}
+
+class _CandidateRegistrar implements SelectionRegistrar {
+  final _children = <Selectable>{};
+  SelectionRegistrar? _target;
+
+  set target(SelectionRegistrar? value) {
+    if (_target == value) return;
+    for (final child in _children) {
+      _target?.remove(child);
+      if (child.value.hasSelection) {
+        // Clearing a native selection queries handle geometry, which is not
+        // available while the compact parent is laying out its children.
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (_children.contains(child) && _target == value) child.dispatchSelectionEvent(const ClearSelectionEvent());
+        });
+      }
+      value?.add(child);
+    }
+    _target = value;
+  }
+
+  @override
+  void add(Selectable selectable) {
+    _children.add(selectable);
+    _target?.add(selectable);
+  }
+
+  @override
+  void remove(Selectable selectable) {
+    _children.remove(selectable);
+    _target?.remove(selectable);
+  }
+}
+
+class _EllipsizedText extends LeafRenderObjectWidget {
+  const _EllipsizedText(this.text, this.label);
+
+  final MeasuredText text;
+  final String? label;
+
+  @override
+  _RenderEllipsizedText createRenderObject(BuildContext context) => _RenderEllipsizedText(text, label);
+
+  @override
+  void updateRenderObject(BuildContext context, _RenderEllipsizedText renderObject) => renderObject.update(text, label);
+}
+
+class _RenderEllipsizedText extends RenderBox with RelayoutWhenSystemFontsChangeMixin {
+  _RenderEllipsizedText(this._text, this._label);
+  MeasuredText _text;
+  String? _label;
+  MeasuredLayout? _layout;
+
+  void update(MeasuredText text, String? label) {
+    if (_text != text) {
+      _text = text;
+      _layout?.dispose();
+      _layout = null;
       markNeedsLayout();
     }
-    if (old.start != widget.start ||
-        old.end != widget.end ||
-        old.direction != widget.direction ||
-        old.semanticsLabel != widget.semanticsLabel) {
+    if (_label != label) {
+      _label = label;
       markNeedsSemanticsUpdate();
     }
   }
 
-  T _measure<T>(T Function(_EllipsizedLayout layout) measure) {
-    final layout = _EllipsizedLayout(_widget);
+  @override
+  void systemFontsDidChange() {
+    _layout?.dispose();
+    _layout = null;
+    super.systemFontsDidChange();
+  }
+
+  // Speculative measurements must not replace the selected or painted line.
+  T _measure<T>(T Function(MeasuredLayout layout) measure) {
+    final layout = MeasuredLayout(_text);
     try {
       return measure(layout);
     } finally {
@@ -336,23 +379,20 @@ class _RenderEllipsizedText extends RenderBox {
 
   @override
   void performLayout() {
-    _layout?.dispose();
-    _layout = _EllipsizedLayout(_widget);
+    _layout ??= MeasuredLayout(_text);
     size = _layout!.layout(constraints);
   }
 
   @override
-  void paint(PaintingContext context, Offset offset) => _layout!.paint(context.canvas, offset, size.width);
+  void paint(PaintingContext context, Offset offset) => _layout!.paint(context.canvas, offset);
 
   @override
   void describeSemanticsConfiguration(SemanticsConfiguration config) {
     super.describeSemanticsConfiguration(config);
     config.isSemanticBoundary = true;
-    final end = _widget.end;
-    config.label =
-        _widget.semanticsLabel ??
-        (_widget.start.toPlainText() + (end == null ? '' : _stretchedSeparator + end.toPlainText()));
-    config.textDirection = _widget.direction;
+    final end = _text.end;
+    config.label = _label ?? _text.start.toPlainText() + (end == null ? '' : stretchedSeparator + end.toPlainText());
+    config.textDirection = _text.direction;
   }
 
   @override
@@ -362,134 +402,97 @@ class _RenderEllipsizedText extends RenderBox {
   }
 }
 
-/// Each speculative measurement owns its painters and leaves painted state alone.
-class _EllipsizedLayout {
-  final _EllipsizedText widget;
-  final TextPainter _text;
-  TextPainter? _start, _end;
-  bool _stretched = false;
+/// Let native paragraphs own the actual glyphs, selection geometry, highlights
+/// and handles. Only the fitted spans are exposed to the selection registrar.
+class _SelectableText extends AbstractLayoutBuilder<FittedLine> {
+  const _SelectableText(this.text, this.label);
 
-  _EllipsizedLayout(this.widget) : _text = _painter(widget, widget.textAlign);
+  final MeasuredText text;
+  final String? label;
 
-  static TextPainter _painter(_EllipsizedText widget, TextAlign align) => TextPainter(
-    textDirection: widget.direction,
-    textScaler: widget.scaler,
-    locale: widget.locale,
-    maxLines: 1,
-    textAlign: align,
-  );
+  @override
+  _RenderSelectableText createRenderObject(BuildContext context) => _RenderSelectableText(text, label);
 
-  double _measure(TextSpan span) {
-    _text.text = span;
-    _text.layout();
-    return _text.width;
-  }
+  @override
+  void updateRenderObject(BuildContext context, _RenderSelectableText renderObject) => renderObject.update(text, label);
 
-  double get naturalWidth {
-    final end = widget.end;
-    if (end == null) return _measure(widget.start);
-    _start = _painter(widget, TextAlign.start)
-      ..text = widget.start
-      ..layout();
-    _end = _painter(widget, TextAlign.start)
-      ..text = end
-      ..layout();
-    return _start!.width + _measure(TextSpan(text: _stretchedSeparator, style: widget.style)) + _end!.width;
-  }
+  @override
+  Widget Function(BuildContext, FittedLine) get builder => (context, line) {
+    final selection = DefaultSelectionStyle.of(context);
+    final registrar = SelectionContainer.maybeOf(context);
+    Widget paragraph(TextSpan span) => RichText(
+      text: span,
+      textAlign: text.textAlign,
+      textDirection: text.direction,
+      textScaler: text.scaler,
+      locale: text.locale,
+      maxLines: 1,
+      softWrap: false,
+      overflow: TextOverflow.visible,
+      selectionRegistrar: registrar,
+      selectionColor: selection.selectionColor ?? DefaultSelectionStyle.defaultColor,
+    );
 
-  Size layout(BoxConstraints constraints) {
-    final end = widget.end;
-    if (end != null && naturalWidth <= constraints.maxWidth) {
-      _stretched = true;
-      return constraints.constrain(
-        Size(
-          constraints.hasBoundedWidth ? constraints.maxWidth : _start!.width + _text.width + _end!.width,
-          math.max(_start!.height, _end!.height),
-        ),
-      );
-    }
-    final source = end == null
-        ? widget.start
-        : TextSpan(
-            style: widget.style,
-            children: [
-              widget.start,
-              const TextSpan(text: _stretchedSeparator),
-              end,
-            ],
-          );
-    var chosen = source;
-    if (_measure(source) > constraints.maxWidth) {
-      // Grapheme boundaries can cross span boundaries. Slice by UTF-16 offset
-      // only after segmenting the entire visible string, without semantic labels.
-      final offsets = [0];
-      for (final cluster in source.toPlainText(includeSemanticsLabels: false).characters) {
-        offsets.add(offsets.last + cluster.length);
-      }
-      TextSpan abbreviated(int length) {
-        final prefix = switch (widget.type) {
-          TextEllipsis.start => 0,
-          TextEllipsis.end => length,
-          TextEllipsis.middle => (length + 1) ~/ 2,
-        };
-        final suffix = length - prefix;
-        return TextSpan(
-          style: widget.style,
-          children: [
-            if (prefix > 0) _sliceText(source, 0, offsets[prefix]),
-            const TextSpan(text: _ellipsis),
-            if (suffix > 0) _sliceText(source, offsets[offsets.length - 1 - suffix], offsets.last),
-          ],
-        );
-      }
-
-      final dots = TextSpan(text: _ellipsis, style: widget.style);
-      chosen = _measure(dots) <= constraints.maxWidth ? dots : TextSpan(text: '', style: widget.style);
-      var low = 1;
-      var high = offsets.length - 2;
-      while (low <= high) {
-        final length = (low + high) ~/ 2;
-        final candidate = abbreviated(length);
-        if (_measure(candidate) <= constraints.maxWidth) {
-          chosen = candidate;
-          low = length + 1;
-        } else {
-          high = length - 1;
-        }
-      }
-    }
-    _text.text = chosen;
-    _text.layout(minWidth: end != null && constraints.hasBoundedWidth ? constraints.maxWidth : constraints.minWidth);
-    return constraints.constrain(Size(_text.width, _text.height));
-  }
-
-  double baseline(TextBaseline baseline) => (_stretched ? _start! : _text).computeDistanceToActualBaseline(baseline);
-
-  void paint(Canvas canvas, Offset offset, double width) {
-    if (_stretched) {
-      _start!.paint(canvas, offset);
-      _end!.paint(canvas, offset + Offset(width - _end!.width, 0));
-    } else {
-      _text.paint(canvas, offset);
-    }
-  }
-
-  void dispose() {
-    _text.dispose();
-    _start?.dispose();
-    _end?.dispose();
-  }
+    final end = line.end;
+    return MouseRegion(
+      cursor: selection.mouseCursor ?? SystemMouseCursors.text,
+      child: end == null
+          ? paragraph(line.start)
+          : Stack(
+              clipBehavior: Clip.none,
+              textDirection: TextDirection.ltr,
+              children: [
+                Positioned(left: 0, top: 0, child: paragraph(line.start)),
+                // Stretch only the two separator spaces. The transform also
+                // maps pointer positions and selection handles into the gap.
+                if (line.endOffset > line.startWidth)
+                  Positioned(
+                    left: line.startWidth,
+                    width: line.endOffset - line.startWidth,
+                    top: 0,
+                    height: line.height,
+                    child: FittedBox(
+                      fit: BoxFit.fill,
+                      child: paragraph(
+                        const TextSpan(
+                          text: stretchedSeparator,
+                          style: TextStyle(color: Color(0)),
+                        ),
+                      ),
+                    ),
+                  ),
+                Positioned(left: line.endOffset, top: 0, child: paragraph(end)),
+              ],
+            ),
+    );
+  };
 }
 
-TextSpan _sliceText(TextSpan source, int start, int end) {
-  var offset = 0;
-  TextSpan slice(TextSpan span) {
-    final text = span.text ?? '';
-    final from = (start - offset).clamp(0, text.length), to = (end - offset).clamp(0, text.length);
-    offset += text.length;
-    final children = [for (final child in span.children ?? const <InlineSpan>[]) slice(child as TextSpan)];
-    return TextSpan(style: span.style, locale: span.locale, text: text.substring(from, to), children: children);
+class _RenderSelectableText extends _RenderEllipsizedText
+    with
+        RenderObjectWithChildMixin<RenderBox>,
+        RenderObjectWithLayoutCallbackMixin,
+        RenderAbstractLayoutBuilderMixin<FittedLine, RenderBox> {
+  _RenderSelectableText(super.text, super.label);
+
+  @override
+  FittedLine get layoutInfo => _layout!.line;
+
+  @override
+  void performLayout() {
+    super.performLayout();
+    runLayoutCallback();
+    child!.layout(BoxConstraints.tight(size));
   }
 
-  return slice(source);
+  @override
+  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) =>
+      child!.hitTest(result, position: position);
+
+  @override
+  void paint(PaintingContext context, Offset offset) => context.paintChild(child!, offset);
+
+  // Keep the full spoken label once, even when the glyphs are truncated.
+  @override
+  void visitChildrenForSemantics(RenderObjectVisitor visitor) {}
 }

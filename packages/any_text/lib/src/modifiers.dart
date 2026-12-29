@@ -77,6 +77,7 @@ enum WhitespaceModifier implements TextModifier {
 /// A glyph with its own font that must survive text and style modifiers.
 /// Like an embedded widget, it separates adjacent whitespace sequences.
 final class ProtectedTextSpan extends TextSpan {
+  /// Preserves [text] and its style when modifiers transform surrounding runs.
   const ProtectedTextSpan({required String text, super.style, super.semanticsLabel}) : super(text: text);
 }
 

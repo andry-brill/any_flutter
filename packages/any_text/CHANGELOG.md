@@ -2,6 +2,27 @@
 
 ## Unreleased
 
+## 1.1.0
+
+### Selection
+
+- Select, highlight and copy start and middle ellipses and stretched pairs
+  alongside neighboring text in a Flutter `SelectionArea`. Only the displayed
+  alternative participates. Full accessibility labels remain available.
+- Copy the visible characters after modifiers, including the three periods
+  of a custom ellipsis. A stretched gap copies as two spaces.
+
+### Canvas
+
+- Added `TextLayout` to measure and paint plain labels, rich spans and stretched
+  pairs. Reuse prepared text across constraints and paints, inspect the chosen
+  alternative and baseline, and dispose the layout when finished.
+
+### Packaging
+
+- Included the package's analysis options so the published sources use the
+  same formatting settings as the workspace.
+
 ## 1.0.0
 
 ### Adaptive text

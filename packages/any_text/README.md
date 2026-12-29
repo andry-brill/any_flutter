@@ -2,9 +2,9 @@
 
 [![pub package](https://img.shields.io/pub/v/any_text.svg)](https://pub.dev/packages/any_text) [![CI](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml/badge.svg)](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml)
 
-Give Flutter several ways to display the same information. As a file row narrows, it can drop folders from the path, abbreviate the size and finally shorten the filename in the middle.
+Give Flutter several ways to display the same information. As a file row narrows, it can drop folders from the path, abbreviate the size and finally shorten the filename in the middle. Use the same presentations in selectable widgets and on a canvas.
 
-**Beyond [`Text`](https://api.flutter.dev/flutter/widgets/Text-class.html)** · `Start & middle ellipsis` · `Compact alternatives` · `Stretched pairs` · `Text modifiers`
+**Beyond [`Text`](https://api.flutter.dev/flutter/widgets/Text-class.html)** · `Start & middle ellipsis` · `Compact alternatives` · `Stretched pairs` · `Text modifiers` · `Canvas layout`
 
 ![One stretched file row at six widths, with a shorter path, compact size and middle ellipsis](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_text/screenshots/overview.png)
 
@@ -12,7 +12,7 @@ Give Flutter several ways to display the same information. As a file row narrows
 
 **License** · [Full terms](https://pub.dev/packages/any_text/license) · Free for non-commercial use. For commercial use, please become a [sponsor](https://github.com/sponsors/andry-brill).
 
-[Quick start](#quick-start) · [Example](#example) · [Choose a presentation](#choose-a-presentation)
+[Quick start](#quick-start) · [Example](#example) · [Choose a presentation](#choose-a-presentation) · [Selection](#selection) · [Canvas layout](#canvas-layout)
 
 ## Quick start
 
@@ -44,7 +44,7 @@ const progress = text.Text(
 
 ## Example
 
-Change the width, text scale and reading direction. The last sample combines uppercase and padding modifiers.
+Change the width, text scale and reading direction. Drag across the text samples to copy a selection. The last two samples combine uppercase and padding modifiers and paint three calendar cells with one custom painter.
 
 ![Start, middle and end ellipsis on the same filename, styled spans, combined modifiers and multiline text](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_text/screenshots/overview_2.png)
 
@@ -233,6 +233,68 @@ Single-line labels default to `text.WhitespaceModifier.collapse`. This collapses
 For non-widget consumers, `text.WhitespaceModifier.collapse.startSequence()` returns a function that accepts successive strings. Pass null at a protected object to start a new sequence. Use a fresh sequence per label.
 
 Use `style`, `textAlign`, `textDirection`, `textScaler` and `locale` to override inherited values. Supply unscaled font sizes. Scaling applies once.
+
+## Selection
+
+Wrap neighboring widgets in one Flutter `SelectionArea` to let a drag cross their boundaries. Flutter provides the selection color, handles, keyboard shortcuts and copy action. Use `SelectionContainer.disabled` to exclude a subtree.
+
+```dart
+const files = SelectionArea(
+  child: Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Text('Latest export'),
+      text.Text(
+        text.TextContent.plain('Reports/December/summary.pdf'),
+        ellipsis: text.TextEllipsis.start,
+      ),
+      text.Text(text.TextContent.stretched(
+        text.TextContent.plain('Downloaded'),
+        text.TextContent.plain('12 MB'),
+      )),
+    ],
+  ),
+);
+```
+
+Only the displayed alternative participates. Copy uses the characters after normalization and modifiers, including visible padding. Spoken substitutions and `semanticsLabel` stay separate.
+
+| Presentation | What a selection can copy |
+| --- | --- |
+| Ordinary text with native overflow | Flutter's paragraph text. Select all includes text hidden by native end overflow. |
+| Start or middle ellipsis, or an abbreviated pair | The retained characters and the literal `...`. Each period is selectable. If the line is empty, it contributes nothing. |
+| Stretched pair | Either endpoint, part of one, or both. The gap represents two spaces regardless of its width. |
+
+## Canvas layout
+
+`text.TextLayout` prepares a label without building widgets. Measure it before positioning it, then paint it as often as needed. This example centers a chart label beneath two matching plots.
+
+```dart
+void paintLabels(Canvas canvas, double plotWidth) {
+  final label = text.TextLayout(
+    const text.TextContent.plain('Wednesday, 16 December'),
+    compacts: const [
+      text.TextContent.plain('Wed, 16 Dec'),
+      text.TextContent.plain('16 Dec'),
+    ],
+    style: const TextStyle(fontSize: 14, color: Color(0xff343943)),
+  );
+  try {
+    final size = label.layout(BoxConstraints(maxWidth: plotWidth));
+    final x = (plotWidth - size.width) / 2;
+    label.paint(canvas, Offset(x, 120));
+    label.paint(canvas, Offset(x, 260));
+  } finally {
+    label.dispose();
+  }
+}
+```
+
+- Use concrete `TextContent` for a standalone layout. Supply the same style, direction, text scaler and locale as the widget. Defaults are an empty `TextStyle`, left-to-right direction, start alignment and no scaling.
+- Pass `context` during build or `didChangeDependencies` to inherit those settings and resolve `TextSource.builder` callbacks. The layout resolves each eligible source once and keeps the prepared spans without retaining the context. Use non-interactive spans throughout. Embedded widgets and gesture handlers require an ordinary text widget.
+- Read `naturalWidth` for the primary label before fitting. Call `layout()` for unbounded measurement, or pass `BoxConstraints.tightFor(width: cellWidth)` to align text inside a fixed cell. The same rules for rich text, compact alternatives, modifiers, line limits and overflow apply.
+- After layout, read `size`, `baseline()`, `didExceedMaxLines` and `plainText` (the selectable text described above). A `selectedIndex` of zero means the primary label won. The first compact has index one.
+- Call `layout` again when constraints change. It replaces the current measurement and reuses prepared text. Keep one layout per label across frames, then call `dispose()` on replacement or removal. Recreate it when text, styles, fonts or inherited settings change. For canvas content, provide accessibility labels through the surrounding widget or painter.
 
 ---
 

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:any_text/any_text.dart' as text;
 import 'package:material_ui/material_ui.dart';
 
@@ -201,7 +203,7 @@ class _SpecimenState extends State<_Specimen> {
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: LayoutBuilder(
               builder: (context, bounds) {
-                final samples = [
+                final samples = <(String, Widget)>[
                   ...examples,
                   (
                     'Combine modifiers',
@@ -215,6 +217,7 @@ class _SpecimenState extends State<_Specimen> {
                       style: const TextStyle(backgroundColor: DemoColors.blueTint),
                     ),
                   ),
+                  ('Calendar cells · canvas', const _CanvasDates()),
                 ];
                 final available = (bounds.maxWidth - 32).clamp(0.0, 788.0);
                 final width = (available * fraction).roundToDouble().clamp(0.0, available);
@@ -271,73 +274,80 @@ class _SpecimenState extends State<_Specimen> {
                       scaleSlider,
                     ],
                     const Divider(height: 1),
+                    const Padding(
+                      padding: EdgeInsets.only(top: 12),
+                      child: Text('Drag across the text samples to select and copy.', style: TextStyle(color: _muted)),
+                    ),
                     Expanded(
-                      child: ListView.separated(
-                        padding: const EdgeInsets.symmetric(vertical: 16),
-                        itemCount: samples.length,
-                        separatorBuilder: (_, _) => const SizedBox(height: 12),
-                        itemBuilder: (context, i) {
-                          final (title, sample) = samples[i];
-                          return DecoratedBox(
-                            decoration: BoxDecoration(
-                              color: DemoColors.background,
-                              borderRadius: BorderRadius.circular(14),
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.all(16),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    '${(i + 1).toString().padLeft(2, '0')}   $title',
-                                    style: const TextStyle(color: _muted, fontSize: 13, fontWeight: FontWeight.w600),
-                                  ),
-                                  if (i == examples.length)
-                                    Wrap(
-                                      children: [
-                                        FilterChip(
-                                          key: const Key('uppercase'),
-                                          label: const Text('Uppercase'),
-                                          selected: uppercase,
-                                          onSelected: (v) => setState(() => uppercase = v),
-                                        ),
-                                        FilterChip(
-                                          key: const Key('pad'),
-                                          label: const Text('Pad'),
-                                          selected: padded,
-                                          onSelected: (v) => setState(() => padded = v),
-                                        ),
-                                      ],
+                      child: SelectionArea(
+                        child: ListView.separated(
+                          padding: const EdgeInsets.symmetric(vertical: 16),
+                          itemCount: samples.length,
+                          separatorBuilder: (_, _) => const SizedBox(height: 12),
+                          itemBuilder: (context, i) {
+                            final (title, sample) = samples[i];
+                            return DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: DemoColors.background,
+                                borderRadius: BorderRadius.circular(14),
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.all(16),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      '${(i + 1).toString().padLeft(2, '0')}   $title',
+                                      style: const TextStyle(color: _muted, fontSize: 13, fontWeight: FontWeight.w600),
                                     ),
-                                  const SizedBox(height: 12),
-                                  SizedBox(
-                                    key: ValueKey('sample-$i'),
-                                    width: width,
-                                    child: DecoratedBox(
-                                      decoration: const BoxDecoration(
-                                        color: DemoColors.blueTint,
-                                        border: Border.symmetric(vertical: BorderSide(color: DemoColors.blueTint)),
+                                    if (i == examples.length)
+                                      Wrap(
+                                        children: [
+                                          FilterChip(
+                                            key: const Key('uppercase'),
+                                            label: const Text('Uppercase'),
+                                            selected: uppercase,
+                                            onSelected: (v) => setState(() => uppercase = v),
+                                          ),
+                                          FilterChip(
+                                            key: const Key('pad'),
+                                            label: const Text('Pad'),
+                                            selected: padded,
+                                            onSelected: (v) => setState(() => padded = v),
+                                          ),
+                                        ],
                                       ),
-                                      child: Padding(
-                                        padding: const EdgeInsets.symmetric(vertical: 10),
-                                        child: Directionality(
-                                          textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
-                                          child: MediaQuery(
-                                            data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(scale)),
-                                            child: DefaultTextStyle(
-                                              style: const TextStyle(fontSize: 18, height: 1.4, color: _ink),
-                                              child: sample,
+                                    const SizedBox(height: 12),
+                                    SizedBox(
+                                      key: ValueKey('sample-$i'),
+                                      width: width,
+                                      child: DecoratedBox(
+                                        decoration: const BoxDecoration(
+                                          color: DemoColors.blueTint,
+                                          border: Border.symmetric(vertical: BorderSide(color: DemoColors.blueTint)),
+                                        ),
+                                        child: Padding(
+                                          padding: const EdgeInsets.symmetric(vertical: 10),
+                                          child: Directionality(
+                                            textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
+                                            child: MediaQuery(
+                                              data: MediaQuery.of(context)
+                                                  .copyWith(textScaler: TextScaler.linear(scale)),
+                                              child: DefaultTextStyle(
+                                                style: const TextStyle(fontSize: 18, height: 1.4, color: _ink),
+                                                child: sample,
+                                              ),
                                             ),
                                           ),
                                         ),
                                       ),
                                     ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
-                            ),
-                          );
-                        },
+                            );
+                          },
+                        ),
                       ),
                     ),
                   ],
@@ -349,4 +359,83 @@ class _SpecimenState extends State<_Specimen> {
       ),
     ),
   );
+}
+
+class _CanvasDates extends StatefulWidget {
+  const _CanvasDates();
+
+  @override
+  State<_CanvasDates> createState() => _CanvasDatesState();
+}
+
+class _CanvasDatesState extends State<_CanvasDates> {
+  static const _days = [('Monday', '14'), ('Tuesday', '15'), ('Wednesday', '16')];
+  List<text.TextLayout> _labels = [];
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _releaseLabels();
+    _labels = [
+      for (final (day, date) in _days)
+        text.TextLayout(
+          text.TextContent.plain('$day $date'),
+          context: context,
+          compacts: [text.TextContent.plain('${day.substring(0, 3)} $date'), text.TextContent.plain(date)],
+          textAlign: TextAlign.center,
+        ),
+    ];
+  }
+
+  void _releaseLabels() {
+    for (final label in _labels) {
+      label.dispose();
+    }
+  }
+
+  @override
+  void dispose() {
+    _releaseLabels();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    container: true,
+    label: _days.map((day) => '${day.$1} ${day.$2}').join(', '),
+    child: LayoutBuilder(
+      builder: (context, bounds) {
+        final cell = BoxConstraints.tightFor(width: bounds.maxWidth / _labels.length);
+        final height = _labels.map((label) => label.layout(cell).height).reduce(math.max);
+        return CustomPaint(
+          key: const Key('calendar'),
+          size: Size(bounds.maxWidth, height),
+          painter: _CalendarPainter(_labels, Directionality.of(context)),
+        );
+      },
+    ),
+  );
+}
+
+class _CalendarPainter extends CustomPainter {
+  const _CalendarPainter(this.labels, this.direction);
+
+  final List<text.TextLayout> labels;
+  final TextDirection direction;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final divider = Paint()..color = DemoColors.divider;
+    final width = size.width / labels.length;
+    for (final (index, label) in labels.indexed) {
+      final column = direction == TextDirection.ltr ? index : labels.length - 1 - index;
+      final x = column * width;
+      if (column > 0) canvas.drawLine(Offset(x, 0), Offset(x, size.height), divider);
+      label.paint(canvas, Offset(x, (size.height - label.size.height) / 2));
+    }
+  }
+
+  @override
+  bool shouldRepaint(_CalendarPainter oldDelegate) =>
+      labels != oldDelegate.labels || direction != oldDelegate.direction;
 }

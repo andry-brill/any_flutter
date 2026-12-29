@@ -24,12 +24,57 @@ void main() {
   });
 
   testWidgets('the file row preserves its full description at narrow widths', (tester) async {
+    String? selected;
     await tester.pumpWidget(
-      const MaterialApp(
-        home: Center(child: SizedBox(width: 168, child: travelFileRow)),
+      MaterialApp(
+        home: Center(
+          child: SelectionArea(
+            onSelectionChanged: (content) => selected = content?.plainText,
+            child: const DefaultTextStyle(
+              style: TextStyle(fontSize: 14, fontFamily: 'FlutterTest'),
+              child: SizedBox(width: 168, child: travelFileRow),
+            ),
+          ),
+        ),
       ),
     );
+    await tester.pumpAndSettle();
+    tester.state<SelectionAreaState>(find.byType(SelectionArea)).selectableRegion.selectAll();
+    await tester.pump();
+    expect(selected, 'Summe...2 GB');
     expect(find.bySemanticsLabel('/Documents/Travel/Summer vacation.pdf, 1 200 MB'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('calendar cells paint three labels and remeasure at the selected scale', (tester) async {
+    await tester.pumpWidget(const TextExample());
+    final calendar = find.byKey(const Key('calendar'));
+    await tester.scrollUntilVisible(calendar, 230);
+    await tester.pumpAndSettle();
+    final height = tester.getSize(calendar).height;
+    expect(
+      calendar,
+      paints
+        ..paragraph()
+        ..paragraph()
+        ..paragraph(),
+    );
+    expect(find.bySemanticsLabel('Monday 14, Tuesday 15, Wednesday 16'), findsOneWidget);
+    final slider = find.byKey(const Key('scale'));
+    await tester.tapAt(tester.getCenter(slider) + Offset(tester.getSize(slider).width * .25, 0));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(calendar, 200);
+    expect(tester.getSize(calendar).height, greaterThan(height));
+    await tester.tap(find.byKey(const Key('rtl')));
+    await tester.pumpAndSettle();
+    expect(
+      calendar,
+      paints
+        ..paragraph()
+        ..paragraph()
+        ..paragraph(),
+    );
+    await tester.pumpWidget(const SizedBox());
     expect(tester.takeException(), isNull);
   });
 

@@ -1,6 +1,6 @@
 name: any_text
-description: Fit Flutter text to available space with ordered compact alternatives, stretched pairs and rich start or middle ellipses.
-version: 1.0.0
+description: Fit selectable Flutter text with compact alternatives, stretched pairs and custom ellipses. Measure and paint the same labels on a canvas.
+version: 1.1.0
 
 homepage: https://github.com/andry-brill/any_flutter
 repository: https://github.com/andry-brill/any_flutter/tree/main/packages/any_text

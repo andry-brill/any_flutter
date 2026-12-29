@@ -6,7 +6,8 @@ import 'modifiers.dart';
 /// Produces a presentation in the context where the text is displayed.
 ///
 /// Resolve synchronously and read inherited values here. Never retain the
-/// context. Each occurrence is resolved during build, before measurement.
+/// context. Each occurrence is resolved during build or layout preparation,
+/// before measurement.
 abstract interface class TextSource {
   /// Defers a presentation to a callback in the consuming widget's context.
   const factory TextSource.builder(TextContent Function(BuildContext context) builder) = _BuilderSource;
@@ -24,7 +25,7 @@ final class _BuilderSource implements TextSource {
   TextContent resolve(BuildContext context) => builder(context);
 }
 
-/// One complete presentation for the adaptive text widget.
+/// One complete presentation for a widget or canvas layout.
 ///
 /// Give each alternative its own typography or let it inherit the widget's
 /// style. A stretched pair competes as a unit, never as two separate labels.

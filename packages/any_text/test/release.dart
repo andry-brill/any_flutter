@@ -47,6 +47,20 @@ Future<void> checkEllipsis(Future<void> Function(Widget) pump) async {
           );
           final render = key.currentContext!.findRenderObject() as RenderBox;
           final expected = width == size.width ? size.width : 0.0;
+          final layout = text.TextLayout(
+            const text.TextContent.plain('WWWWWWWWWWW'),
+            style: style,
+            ellipsis: placement,
+            textDirection: direction,
+            textScaler: scaler,
+          );
+          try {
+            if (layout.layout(constraints) != render.size || layout.plainText != (expected == 0 ? '' : '...')) {
+              throw StateError('TextLayout disagrees with $placement at $width');
+            }
+          } finally {
+            layout.dispose();
+          }
           if (render.size.width != expected ||
               render.getDryLayout(constraints) != render.size ||
               (expected != 0 && render.size.height != size.height)) {

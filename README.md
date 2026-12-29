@@ -31,7 +31,7 @@ Each package is versioned independently. Follow its Quick start to install it fr
 
 | [any_text](packages/any_text/README.md) | [any_borders](packages/any_borders/README.md) |
 | --- | --- |
-| Fit Flutter text to available space with ordered compact alternatives, stretched pairs and rich start or middle ellipses. | Draw custom Flutter shapes with per-side borders, curved edges, dashes, gradients, shadows and clipping. |
+| Fit selectable Flutter text with compact alternatives, stretched pairs and custom ellipses. Measure and paint the same labels on a canvas. | Draw custom Flutter shapes with per-side borders, curved edges, dashes, gradients, shadows and clipping. |
 | [![One stretched file row at six widths, with a shorter path, compact size and middle ellipsis](packages/any_text/screenshots/overview.png)](packages/any_text/screenshots/overview.png) | [![Six borders showing side alignment, mixed corners, layers, gradients, image fills and shadows](packages/any_borders/screenshots/overview.png)](packages/any_borders/screenshots/overview.png) |
 | [pub.dev](https://pub.dev/packages/any_text) · [Example](packages/any_text/example/lib/main.dart) | [pub.dev](https://pub.dev/packages/any_borders) · [Example](packages/any_borders/example/lib/main.dart) |
 
