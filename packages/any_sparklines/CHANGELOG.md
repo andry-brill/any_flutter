@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 3.1.1
+
+- Included `analysis_options.yaml` in the published package so pub.dev uses
+  the same Dart formatter settings as the workspace.
+
 ## 3.1.0
 
 - Raised the minimum Flutter SDK from 3.10.0 to 3.47.9 and Dart from 3.0.0 to 3.13.7.

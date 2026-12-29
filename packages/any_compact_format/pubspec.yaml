@@ -1,6 +1,6 @@
 name: any_compact_format
 description: Format compact numbers, scientific notation, file sizes and metric units in Flutter with exact decimal scaling and localized patterns.
-version: 1.0.1
+version: 1.0.2
 
 homepage: https://github.com/andry-brill/any_flutter
 repository: https://github.com/andry-brill/any_flutter/tree/main/packages/any_compact_format

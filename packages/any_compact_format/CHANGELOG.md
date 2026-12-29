@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 1.0.2
+
+- Included `analysis_options.yaml` in the published package so pub.dev uses
+  the same Dart formatter settings as the workspace.
+
 ## 1.0.1
 
 - Refreshed the example and screenshots for compact numbers, scientific notation and units.

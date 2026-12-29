@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 4.0.1
+
+- Included `analysis_options.yaml` in the published package so pub.dev uses
+  the same Dart formatter settings as the workspace.
+
 ## 4.0.0
 
 ### Breaking changes since 3.3.0

@@ -1,6 +1,6 @@
 name: any_treemap
 description: Explore hierarchical data in Flutter with eight treemap layouts, drill-down navigation, legends, tooltips and replaceable visual layers.
-version: 6.1.0
+version: 6.1.1
 
 homepage: https://github.com/andry-brill/any_flutter
 repository: https://github.com/andry-brill/any_flutter/tree/main/packages/any_treemap

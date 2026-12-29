@@ -1,6 +1,6 @@
 name: any_borders
 description: Draw custom Flutter shapes with per-side borders, curved edges, dashes, gradients, shadows and clipping.
-version: 4.0.0
+version: 4.0.1
 
 homepage: https://github.com/andry-brill/any_flutter
 repository: https://github.com/andry-brill/any_flutter/tree/main/packages/any_borders
