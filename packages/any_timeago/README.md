@@ -2,7 +2,7 @@
 
 [![pub package](https://img.shields.io/pub/v/any_timeago.svg)](https://pub.dev/packages/any_timeago) [![CI](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml/badge.svg)](https://github.com/andry-brill/any_flutter/actions/workflows/ci.yml)
 
-Show how long ago an event happened in 197 locales. Choose from four label lengths, control rounding and calendar cutoffs, and keep live timestamps synchronized.
+Show relative times, calendar dates and timestamps in 197 locales. Choose from four label lengths, control rounding and calendar cutoffs, and keep live labels synchronized.
 
 **Beyond [`DateTime.difference`](https://api.dart.dev/dart-core/DateTime/difference.html)** · `197 locales` · `Live updates` · `Calendar cutoffs` · `Custom units` · `Multi-unit labels`
 
@@ -37,7 +37,7 @@ void main() {
 
 ## Example
 
-Compare the same interval across languages and label lengths, then explore live timestamps and custom units.
+Compare the same interval across languages and label lengths, then advance a payment due date through New Year in the [calendar example](#calendar-presets).
 
 ![Relative times in six languages across the long, short, narrow and mini formats](https://raw.githubusercontent.com/andry-brill/any_flutter/main/packages/any_timeago/screenshots/overview_2.png)
 
@@ -82,6 +82,8 @@ required arguments.
       30 minutes, then fully localized named-day or calendar date-time output.
   - Calendar with seconds: `timeAgo(..., steps: calendar.stepsWithSeconds)`
     - `gestern um 14:35:42`
+  - [Date only](#calendar-presets) — `timeAgo(..., steps: calendar.stepsDateOnly)`
+    - `tomorrow` — A payment due on 1 January as seen on 31 December.
 - Per-step rounding
   - Floor: `timeAgo(..., steps: [TimeAgoStep.unit(..., rounding: TimeAgoRounding.floor)])`
     - `1 minute ago` — Counts only completed minutes in a 1-minute,
@@ -150,7 +152,7 @@ using the `intl_twitter` or `intl_calendar` presets must call
 
 ## API
 
-- `timeAgo()` and `durationAgo()` format one localized relative-time unit.
+- `timeAgo()` and `durationAgo()` format one step, such as a relative-time unit or a calendar date.
 - `timeAgoMulti()` and `durationAgoMulti()` format a localized list of units.
 - Matching `*Result()` variants return `TimeAgoResult` with localized `text`,
   the pre-format `values`, the pending replacement step in `nextCutoff`, and
@@ -237,6 +239,46 @@ import 'package:any_timeago/steps/intl_calendar.dart' as calendar;
 - `calendar.stepsWithSeconds` — `now` → `1m` → `30m` →
   `today at 14:35:42` → … → `20 Jul 2025 at 14:35:42`
   - Uses the same stages while retaining seconds in calendar timestamps.
+- `calendar.stepsDateOnly` — `1 Jan 2027` → `tomorrow` → `today` → `yesterday` → `1 Jan`
+  - Compares calendar dates in both directions. It never adds a clock, relative units or directional wording.
+
+For a due date, birthday or transaction date, use `calendar.stepsDateOnly`.
+Call `initializeTimeAgoDateFormatting()` before `runApp()`. For example, a
+payment due on 1 January is already labeled `tomorrow` on 31 December,
+regardless of the time of day.
+
+```dart
+final dueDate = DateTime.utc(2027, 1, 1, 18);
+final result = timeAgoResult(
+  dueDate,
+  to: DateTime.utc(2026, 12, 31, 23, 45),
+  locale: en.locale,
+  steps: calendar.stepsDateOnly,
+);
+// result.text is 'tomorrow'. The next update is in 15 minutes.
+```
+
+Use the same steps with `timeAgo()` for a string or with a live widget
+under `TimeAgoProvider`. Omit `to` on the widget to follow the provider's clock.
+
+```dart
+TimeAgoBuilder(
+  time: dueDate,
+  steps: calendar.stepsDateOnly,
+  builder: (context, value) => Text(value),
+)
+```
+
+The preset uses the locale's day names and date patterns. Other dates show
+the month and day (`20 Jul` in British English, `Jul 20` in US English) and
+include the year only when it differs from the reference year. Each input
+keeps its own year, month and day. Use local dates with a local clock or
+UTC dates with a UTC clock for a consistent calendar.
+
+The next update falls at the first midnight that changes the label, in the
+reference clock's time zone. That can be the day before a future date or the
+start of its year. A past date outside the current year needs no further
+updates once it stops being `yesterday`.
 
 #### Twitter presets
 
@@ -606,6 +648,12 @@ Custom `nextUpdate` requests are combined with step and cutoff transitions, so
 structural boundaries cannot be skipped. Without `nextUpdate`, custom
 formatters retain fallback polling. `TimeAgoUpdate.unknown(maximumDelay: ...)`
 can cap that fallback when another exact deadline is known.
+
+By default, a future event also triggers an update as it passes. A single
+custom step that starts at zero and ignores direction can set
+`updateOnDirectionChange: false` and supply its own `nextUpdate`, as
+`calendar.stepsDateOnly` does. Cutoffs and additional steps keep their
+transition checks.
 
 ## Locale customization
 

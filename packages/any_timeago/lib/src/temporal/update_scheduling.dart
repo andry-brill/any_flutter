@@ -35,14 +35,20 @@ Duration? timeUntilAmountChange(Duration duration, Duration absoluteDuration, Ti
   return Duration(microseconds: math.max(1, absolute - boundary + 1));
 }
 
-Duration? timeUntilStepBoundary(Duration duration, Duration absolute, Duration currentMin, Duration? nextMin) {
+Duration? timeUntilStepBoundary(
+  Duration duration,
+  Duration absolute,
+  Duration currentMin,
+  Duration? nextMin, {
+  bool updateOnDirectionChange = true,
+}) {
   if (!duration.isNegative) {
     if (nextMin == null) {
       return null;
     }
     return nextMin > absolute ? nextMin - absolute : const Duration(microseconds: 1);
   }
-  if (absolute == Duration.zero) {
+  if (absolute == Duration.zero || (currentMin == Duration.zero && !updateOnDirectionChange)) {
     return null;
   }
   if (absolute > currentMin) {

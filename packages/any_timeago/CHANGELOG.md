@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 2.3.0
+
+- Added `calendar.stepsDateOnly` in `steps/intl_calendar.dart` for localized dates
+  without clocks or relative time units. Live labels update at midnight
+  only when the day name or displayed year changes.
+- Added `updateOnDirectionChange` to `TimeAgoStep.custom` so a single
+  always-active step can skip updates when the event time passes. Existing
+  steps keep their previous scheduling behavior.
+- Added an interactive example that follows a payment due date across New Year.
+
 ## 2.2.0
 
 - Raised the minimum Flutter SDK from 3.22.0 to 3.47.9 and Dart from 3.3.0 to 3.13.7.

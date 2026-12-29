@@ -1,6 +1,7 @@
 import 'package:any_timeago/any_timeago.dart';
 import 'package:any_timeago/locales/en.dart' as en;
 import 'package:any_timeago/locales/it.dart' as it;
+import 'package:any_timeago/steps/intl_calendar.dart' as calendar;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -306,6 +307,53 @@ void main() {
     expect(find.text('now'), findsOneWidget);
     expect(captured.durationAgo(Duration.zero), 'in a moment');
     expect(captured.durationAgo(Duration.zero, future: false), 'now');
+  });
+
+  testWidgets('date-only widgets rebuild at midnight, skip the event time and release stable labels', (tester) async {
+    var now = DateTime.utc(2026, 12, 31, 23, 59, 58);
+    final time = DateTime.utc(2026, 12, 31, 23, 59, 59);
+    final scheduler = TimeAgoScheduler(clock: () => now, clockCheckInterval: const Duration(days: 2));
+    addTearDown(scheduler.dispose);
+    var builds = 0;
+    await tester.pumpWidget(
+      TimeAgoProvider(
+        locale: en.locale,
+        scheduler: scheduler,
+        steps: calendar.stepsDateOnly,
+        child: Directionality(
+          textDirection: TextDirection.ltr,
+          child: Column(
+            children: [
+              TimeAgoBuilder(
+                time: time,
+                steps: calendar.stepsDateOnly,
+                builder: (context, value) {
+                  builds++;
+                  return Text(value);
+                },
+              ),
+              TimeAgoText(time: time),
+            ],
+          ),
+        ),
+      ),
+    );
+    expect(find.text('today'), findsNWidgets(2));
+
+    Future<void> advance(Duration duration) async {
+      now = now.add(duration);
+      await tester.pump(duration);
+    }
+
+    await advance(const Duration(milliseconds: 1500));
+    expect(builds, 1);
+    await advance(const Duration(milliseconds: 500));
+    expect(find.text('yesterday'), findsNWidgets(2));
+    await advance(const Duration(days: 1));
+    expect(find.text('31 Dec 2026'), findsNWidgets(2));
+    scheduler.refresh();
+    await tester.pump();
+    expect(builds, 3);
   });
 
   testWidgets('renderer exposes complete results and follows update deadlines', (tester) async {

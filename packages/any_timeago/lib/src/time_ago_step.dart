@@ -60,6 +60,7 @@ sealed class TimeAgoStep {
     int? cutoffAmount,
     required TimeAgoStepFormatter formatter,
     TimeAgoNextUpdateResolver? nextUpdate,
+    bool updateOnDirectionChange,
   }) = TimeAgoCustomStep;
 
   /// Creates a const-capable step from a reusable custom-unit definition.
@@ -166,6 +167,7 @@ final class TimeAgoCustomStep extends TimeAgoStep {
     super.cutoffAmount,
     required this.formatter,
     super.nextUpdate,
+    this.updateOnDirectionChange = true,
   }) : super._();
 
   @override
@@ -176,6 +178,13 @@ final class TimeAgoCustomStep extends TimeAgoStep {
 
   @override
   final TimeAgoStepFormatter formatter;
+
+  /// Whether to re-evaluate when a future time passes the reference clock.
+  ///
+  /// A single, always-active step whose text is independent of direction can
+  /// set this to false and supply its own [nextUpdate]. Step and cutoff
+  /// transitions still take precedence.
+  final bool updateOnDirectionChange;
 }
 
 /// A const-capable custom step backed by a reusable unit definition.

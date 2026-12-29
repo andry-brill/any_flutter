@@ -5,6 +5,7 @@ import 'package:any_timeago/locales/fr.dart' as fr;
 import 'package:any_timeago/locales/ja.dart' as ja;
 import 'package:any_timeago/locales/pl.dart' as pl;
 import 'package:any_timeago/locales/sv.dart' as sv;
+import 'package:any_timeago/steps/intl_calendar.dart' as calendar;
 import 'package:any_timeago/steps/intl_twitter.dart' as twitter;
 import 'package:material_ui/material_ui.dart';
 
@@ -82,6 +83,12 @@ class _ExamplePage extends StatelessWidget {
                 'Switches older values from relative units to a localized '
                 'calendar date.',
             result: TimeAgoText(time: DateTime(2020, 5, 20), steps: twitter.steps),
+          ),
+          const _ShowcaseRow(
+            shortcut: 'timeAgo(..., steps: calendar.stepsDateOnly)',
+            explanation:
+                'A payment is due on 1 Jan 2027. Advance the reference date to see the label change at midnight.',
+            result: _DateOnlyExample(),
           ),
         ],
       ),
@@ -236,6 +243,42 @@ class _ExamplePage extends StatelessWidget {
           ],
         ],
       ),
+    );
+  }
+}
+
+class _DateOnlyExample extends StatefulWidget {
+  const _DateOnlyExample();
+
+  @override
+  State<_DateOnlyExample> createState() => _DateOnlyExampleState();
+}
+
+class _DateOnlyExampleState extends State<_DateOnlyExample> {
+  var _day = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final reference = DateTime.utc(2026, 12, 30 + _day);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'As of ${en.locale.functions.formatYearMonthDay(reference)}',
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+        TimeAgoBuilder(
+          time: DateTime.utc(2027, 1, 1, 18),
+          to: reference,
+          steps: calendar.stepsDateOnly,
+          builder: (context, value) => Text(value, style: Theme.of(context).textTheme.titleMedium),
+        ),
+        TextButton(
+          key: const ValueKey('date-only-advance'),
+          onPressed: () => setState(() => _day = (_day + 1) % 5),
+          child: Text(_day == 4 ? 'Reset' : 'Next day'),
+        ),
+      ],
     );
   }
 }

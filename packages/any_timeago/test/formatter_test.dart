@@ -513,6 +513,17 @@ void main() {
       expect((dayAfterTomorrow.nextUpdate as TimeAgoUpdateAfter).duration, const Duration(hours: 12));
     });
 
+    test('future calendar timestamps still switch back to minutes before the event', () {
+      final to = DateTime.utc(2026, 7, 24, 12);
+      final time = DateTime.utc(2026, 7, 24, 13);
+      for (final steps in [calendar.steps, calendar.stepsWithSeconds]) {
+        final result = timeAgoResult(time, to: to, locale: en.locale, steps: steps);
+        final update = (result.nextUpdate as TimeAgoUpdateAfter).duration;
+        expect(update, const Duration(minutes: 30));
+        expect(timeAgo(time, to: to.add(update), locale: en.locale, steps: steps), 'in 30 minutes');
+      }
+    });
+
     test('calculates exact rounded-value and step transitions', () {
       final now = DateTime(2026);
       final stepResult = timeAgoResult(
@@ -550,6 +561,36 @@ void main() {
         expect(result.text, text);
         expect((result.nextUpdate as TimeAgoUpdateAfter).duration, nextUpdate);
       }
+    });
+
+    test('custom steps retain direction updates by default and cannot skip a step or cutoff', () {
+      final now = DateTime.utc(2026, 7, 24, 12);
+      final time = now.add(const Duration(hours: 1));
+      final directional = TimeAgoStep.custom(
+        minTime: Duration.zero,
+        formatter: (context) => context.isFuture ? 'upcoming' : 'past',
+        nextUpdate: (_) => const TimeAgoUpdate.never(),
+      );
+      final normal = timeAgoResult(time, to: now, locale: en.locale, steps: [directional]);
+      expect(normal.text, 'upcoming');
+      expect((normal.nextUpdate as TimeAgoUpdateAfter).duration, const Duration(hours: 1, microseconds: 1));
+
+      final mixed = timeAgoResult(
+        now,
+        to: time,
+        locale: en.locale,
+        steps: const [
+          ...calendar.stepsDateOnly,
+          TimeAgoStep.unit(TimeAgoUnit.hour, minTime: Duration(hours: 2)),
+        ],
+      );
+      expect(mixed.text, 'today');
+      expect((mixed.nextUpdate as TimeAgoUpdateAfter).duration, const Duration(hours: 1));
+
+      const cutoff = TimeAgoStep.unit(TimeAgoUnit.hour, cutoffAmount: 1);
+      final capped = timeAgoResult(now, to: time, locale: en.locale, steps: calendar.stepsDateOnly, cutoffStep: cutoff);
+      expect(capped.nextCutoff, same(cutoff));
+      expect((capped.nextUpdate as TimeAgoUpdateAfter).duration, const Duration(microseconds: 1));
     });
   });
 

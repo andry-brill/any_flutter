@@ -39,7 +39,7 @@ Each package is versioned independently. Follow its Quick start to install it fr
 
 | [any_compact_format](packages/any_compact_format/README.md) | [any_timeago](packages/any_timeago/README.md) |
 | --- | --- |
-| Format compact numbers, scientific notation, file sizes and metric units in Flutter with exact decimal scaling and localized patterns. | Format relative times in 197 locales with custom rounding, calendar labels and synchronized live updates in Flutter. |
+| Format compact numbers, scientific notation, file sizes and metric units in Flutter with exact decimal scaling and localized patterns. | Format relative times, calendar dates and timestamps in 197 locales with custom rounding and synchronized live updates in Flutter. |
 | [![Compact numbers, tiny decimals, large integers, scientific and engineering notation, and SI prefixes](packages/any_compact_format/screenshots/overview.png)](packages/any_compact_format/screenshots/overview.png) | [![Rounding the same interval two ways, cutoffs, calendar dates, custom decades and multiple time units](packages/any_timeago/screenshots/overview.png)](packages/any_timeago/screenshots/overview.png) |
 | [pub.dev](https://pub.dev/packages/any_compact_format) · [Example](packages/any_compact_format/example/lib/main.dart) | [pub.dev](https://pub.dev/packages/any_timeago) · [Example](packages/any_timeago/example/lib/main.dart) |
 

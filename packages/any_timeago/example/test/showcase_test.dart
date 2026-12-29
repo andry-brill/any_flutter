@@ -1,8 +1,24 @@
+import 'package:any_timeago/any_timeago.dart';
 import 'package:any_timeago_example/main.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
+  testWidgets('advance a due date through New Year and reset the preview', (tester) async {
+    await initializeTimeAgoDateFormatting();
+    await tester.pumpWidget(const TimeAgoExample());
+    final advance = find.byKey(const ValueKey('date-only-advance'));
+    await tester.scrollUntilVisible(advance, 300, scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
+    expect(find.text('As of 30 Dec 2026'), findsOneWidget);
+    expect(find.text('1 Jan 2027'), findsOneWidget);
+    for (final label in ['tomorrow', 'today', 'yesterday', '1 Jan', '1 Jan 2027']) {
+      await tester.tap(advance);
+      await tester.pump();
+      expect(find.text(label), findsOneWidget);
+    }
+  });
+
   testWidgets('the comparison includes every format and locale', (tester) async {
     await tester.pumpWidget(
       const MaterialApp(

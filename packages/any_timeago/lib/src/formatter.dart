@@ -483,11 +483,15 @@ TimeAgoResult _formatSingle(
   if (!basis.canUpdate) {
     return TimeAgoResult(text, const TimeAgoUpdate.never(), values, nextCutoff: nextCutoff);
   }
+  // Re-evaluate other steps, dynamic thresholds and cutoffs when the
+  // direction changes, even if the current label ignores direction.
+  final checkTransitions = steps.length > 1 || step.minTimeResolver != null || cutoffs.isNotEmpty;
   final stepUpdate = timeUntilStepBoundary(
     duration,
     absolute,
     thresholds[selectedIndex],
     selectedIndex + 1 < thresholds.length ? thresholds[selectedIndex + 1] : null,
+    updateOnDirectionChange: checkTransitions || step is! TimeAgoCustomStep || step.updateOnDirectionChange,
   );
   final structuralUpdate = earliestDuration(<Duration>[
     if (stepUpdate != null) stepUpdate,

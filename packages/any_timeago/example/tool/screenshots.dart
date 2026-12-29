@@ -1,6 +1,6 @@
 import 'package:any_timeago/any_timeago.dart';
 import 'package:any_timeago/locales/en.dart' as en;
-import 'package:any_timeago/steps/intl_twitter.dart' as calendar;
+import 'package:any_timeago/steps/intl_calendar.dart' as calendar;
 import 'package:any_timeago_example/demo_palette.dart';
 import 'package:any_timeago_example/main.dart';
 import 'package:material_ui/material_ui.dart';
@@ -59,7 +59,10 @@ Future<Map<String, Widget>> screenshots(
       ('Cutoff', comparison('10 years', english['Cutoff']!['Long']!)),
       (
         'Calendar date',
-        comparison('2020-05-20', timeAgo(DateTime.utc(2020, 5, 20), to: now, locale: en.locale, steps: calendar.steps)),
+        comparison(
+          '2020-05-20',
+          timeAgo(DateTime.utc(2020, 5, 20), to: now, locale: en.locale, steps: calendar.stepsDateOnly),
+        ),
       ),
       ('Custom unit', comparison('30 years', english['Custom unit']!['Long']!)),
       ('Multiple units', comparison('17 days', english['Multi-unit']!['Long']!)),
